@@ -1,0 +1,132 @@
+[
+{
+"id": "pascanu2005-c11-g1",
+"de_ce": "Denaturarea desparte ADN-ul dublu catenar în monocatene prin ruperea legăturilor de hidrogen (mediu alcalin sau căldură) și este reversibilă. La renaturare, două monocatene se asociază dacă sunt complementare, indiferent de origine: așa se formează heteroduplexuri ADN-ADN, ADN-ARN sau ARN-ARN (hibridizare).",
+"capcana": "Legăturile fosfodiester rămân întregi. Sondele sunt monocatene marcate cu izotopi sau fluorocromi, care caută o secvență; nu taie nimic."
+},
+{
+"id": "pascanu2005-c11-g2",
+"de_ce": "Enzimele de restricție sunt endonucleaze bacteriene care recunosc situsuri de 4–8 bp și taie ADN-ul acolo. Tăietura poate fi la același nivel pe ambele catene sau decalată. Eco RI taie decalat, între G și A, în secvența GAATTC. Capetele monocatenare rezultate se pot asocia cu alte molecule tăiate cu aceeași enzimă: ADN recombinat.",
+"capcana": "Clonarea amplifică in vivo, în bacterii; PCR amplifică in vitro."
+},
+{
+"id": "pascanu2005-c11-g3",
+"de_ce": "Un ciclu PCR: denaturare la 95 °C, hibridizarea amorselor la 50–60 °C, polimerizare la 72 °C. Amorsele sunt oligonucleotide de 15–25 pb, complementare cu capetele 3' ale secvenței. Taq polimeraza este termorezistentă și provine din Thermus aquaticus. Se folosesc cele patru dezoxiribonucleotide.",
+"capcana": "72 °C este temperatura polimerizării, nu a hibridizării. Didezoxiribonucleotidele țin de secvențierea Sanger."
+},
+{
+"id": "pascanu2005-c11-g4",
+"de_ce": "La fiecare ciclu se dublează numărul matrițelor, deci amplificarea este exponențială. Avantaje: sensibilitate, specificitate, rapiditate. Dezavantaje: secvența trebuie cunoscută măcar parțial, ca să se aleagă amorsele, iar sensibilitatea extremă poate da rezultate fals pozitive.",
+"capcana": "Fără amorse nu există PCR, deci o secvență complet necunoscută nu se poate amplifica."
+},
+{
+"id": "pascanu2005-c11-g5",
+"de_ce": "Ordinea Southern blotting: obținerea ADN-ului, fragmentare cu enzime de restricție, electroforeză în gel de agaroză, denaturare alcalină, transfer prin capilaritate pe membrană (nailon sau nitroceluloză), hibridizare cu sonde radioactive, autoradiografie (benzi negre). ADN-ul este electronegativ și migrează spre anod; fragmentele mici migrează mai repede.",
+"capcana": "Fragmentarea vine înaintea electroforezei, nu după transfer. ADN-ul nu migrează spre catod."
+},
+{
+"id": "pascanu2005-c11-g6",
+"de_ce": "Southern blotting stă la baza analizei indirecte prin RFLP și permite identificarea unor mutații în diagnosticul direct. La transfer, ordinea de jos în sus este: burete, gel, nitroceluloză, hârtie de filtru.",
+"capcana": "Metoda este laborioasă și folosește marcare radioactivă: acestea sunt dezavantajele ei. ADN-ul nefracționat pus direct pe membrană ține de tehnica ASO."
+},
+{
+"id": "pascanu2005-c11-g7",
+"de_ce": "În ASO, ADN-ul țintă nefracționat se pune direct pe nitroceluloză, ca pete (dot-blot) sau printr-o fantă (slot-dot). Apoi se imobilizează, se denaturează, se hibridizează cu sonde sintetice de 15–20 de baze, complementare cu alela normală și cu cele mutante, și se citește prin autoradiografie.",
+"capcana": "ASO nu are enzime de restricție și nici electroforeză. Sondele sunt scurte și există pentru fiecare alelă, nu doar pentru cea normală."
+},
+{
+"id": "pascanu2005-c11-g8",
+"de_ce": "ASO arată dacă alela normală și cea patologică sunt prezente, în stare homozigotă sau heterozigotă. Este rapidă și precisă și găsește purtătorii sănătoși ai mutațiilor recesive. Cere ca secvența alelelor să fie cunoscută, deci este utilă mai ales în bolile produse de puține mutații, precis definite.",
+"capcana": "Nu poate căuta mutații noi și nici gene cu secvență necunoscută."
+},
+{
+"id": "pascanu2005-c11-g9",
+"de_ce": "Chip-ul ADNc: un număr restrâns de oligo- sau polinucleotide sunt amplificate, purificate, denaturate și fixate cu un robot pe nailon sau pe lamă. Etape: ARNm de testat și de control sunt revers-transcriși și marcați cu doi fluorocromi diferiți; cohibridizare în condiții foarte restrictive; excitație laser și citire cu microscop de scanare confocal; analiză computerizată.",
+"capcana": "Cele 10.000–260.000 de oligonucleotide țin de cealaltă metodă: sinteză in situ pe silicon, prin fotolitografie. Citirea se face prin fluorescență, nu prin autoradiografie."
+},
+{
+"id": "pascanu2005-c11-g10",
+"de_ce": "Microarray analizează simultan mii de gene și expresia lor. Aplicații: substratul genetic al bolilor complexe, toxicologie și farmacogenetică, detectarea mutațiilor și analiza SNP, diferențe de expresie între țesuturi, momente sau boli. Dezavantaje: chip-uri puține, interpretare dificilă, mult ARNm necesar, cost ridicat.",
+"capcana": "SNP înseamnă variația unui singur nucleotid, nu a unui cromozom."
+},
+{
+"id": "pascanu2005-c11-g11",
+"de_ce": "SSC: fragmentare cu o enzimă de restricție, PCR, denaturare termică, electroforeză în gel de poliacrilamidă. Monocatenele iau o conformație tridimensională care depinde de secvență, deci orice diferență față de martor schimbă profilul. Metoda găsește 70–90% din mutații în fragmente de până la 200 pb și doar 50% în cele de peste 400 pb. Dacă apare o mutație, urmează secvențierea.",
+"capcana": "Sensibilitatea scade când fragmentul este mai lung, nu crește."
+},
+{
+"id": "pascanu2005-c11-g12",
+"de_ce": "Clivarea chimică a împerecherilor greșite lucrează pe fragmente lungi (până la 1,7 kb), localizează mutația, îi arată natura și poate ajunge la sensibilitate de 100%. Folosește marcare radioizotopică, hibridizarea monocatenelor normale cu cele mutante, modificarea chimică a împerecherilor greșite, clivare cu piperidină, electroforeză și autoradiografie.",
+"capcana": "SSC este limitată la fragmente de ordinul 10² bp și nu arată nici locul, nici tipul mutației. Limitele de mărime nu se inversează."
+},
+{
+"id": "pascanu2005-c11-g13",
+"de_ce": "În genomul uman există diferențe între indivizi la fiecare 100–500 bp, cele mai multe în afara genelor, fără efect fenotipic: polimorfismul ADN. O mutație punctiformă într-un situs de restricție îl desființează sau creează unul nou, deci schimbă lungimea fragmentelor. Diferența se vede prin Southern blotting.",
+"capcana": "Ajunge un singur nucleotid schimbat în situs; nu este nevoie de o deleție. Northern blotting lucrează pe ARN."
+},
+{
+"id": "pascanu2005-c11-g14",
+"de_ce": "RFLP servește la identificarea persoanelor și a originii probelor biologice în medicina legală și ca marker în analizele de linkage (cartografiere, diagnostic indirect). Microsateliții și minisateliții (VNTR) sunt hipervariabili și dau fragmente de lungimi diferite; modelul de benzi al fiecărui individ, moștenit și unic, este amprenta ADN.",
+"capcana": "Amprenta ADN este moștenită, nu dobândită. Microsateliții sunt secvențe scurte repetate în tandem, nu enzime."
+},
+{
+"id": "pascanu2005-c11-g15",
+"de_ce": "Analiza de înlănțuire se folosește când gena bolii nu este cunoscută: se urmărește cosegregarea bolii cu un marker polimorf. Fracția de recombinare θ este numărul recombinanților împărțit la totalul descendenților. 1 M = 100 cM; 1 cM înseamnă crossing over între cei doi loci în 1% din meioze. La loci complet înlănțuiți, θ = 0.",
+"capcana": "θ nu depășește 0,5: aceasta este valoarea pentru loci neînlănțuiți, care segregă independent (peste 50 cM)."
+},
+{
+"id": "pascanu2005-c11-g16",
+"de_ce": "Sunt utile familiile mari, cu cel puțin trei generații, și locii informativi: foarte polimorfi (minisateliți, microsateliți) și heterozigoți. Lod score egal cu 3 sau mai mare dovedește înlănțuire semnificativă; sub −2 indică segregare independentă. Linkage disequilibrium este asocierea preferențială dintre un marker și regiunea unei boli și permite aprecierea predispoziției, de exemplu HLA-B27 și spondilita anchilozantă.",
+"capcana": "Valorile dintre −2 și 3 nu dovedesc nimic, în niciun sens."
+},
+{
+"id": "pascanu2005-c11-g17",
+"de_ce": "θ = 4/50 = 0,08, adică 8% recombinări, deci aproximativ 8 cM. Lod score 3,6 este peste pragul 3: înlănțuire semnificativă, deci markerul poate fi folosit la diagnostic indirect și la localizarea genei. Microsatelitul heterozigot într-o familie cu patru generații este un locus informativ.",
+"capcana": "Înlănțuire semnificativă nu înseamnă înlănțuire completă: θ = 0 ar cere zero recombinanți. Segregarea independentă ar da θ = 0,5."
+},
+{
+"id": "pascanu2005-c11-g18",
+"de_ce": "Secvențierea arată structura genelor și a alelelor mutante și face posibile ASO și PCR, pentru că permite sinteza sondelor și a amorselor. În metoda Sanger, sinteza are loc în patru eprubete; în fiecare, un alt nucleotid este înlocuit cu didezoxiribonucleotidul lui, care nu are gruparea –OH în poziția 3' și oprește lanțul.",
+"capcana": "Lipsește –OH de la 3', nu fosfatul de la 5'. Citirea începe de la fragmentul cel mai scurt, cel care a migrat cel mai departe. Fluorocromii permit automatizarea."
+},
+{
+"id": "pascanu2005-c11-g19",
+"de_ce": "Fiecare bandă se citește după pista pe care se află, începând cu fragmentul cel mai scurt (baza gelului): G, G, T, G, C, C, A, G.",
+"capcana": "Variantele greșite citesc de sus în jos, dau catena complementară sau schimbă două baze între ele."
+},
+{
+"id": "pascanu2005-c11-g20",
+"de_ce": "Metoda chimică: se îndepărtează fosfatul de la capătul 5' cu fosfatază alcalină și se marchează capetele cu fosfat radioactiv; ADN-ul se denaturează și cele două monocatene se separă prin electroforeză; apoi patru tratamente chimice îndepărtează specific G; G și A; C; C și T. La citire: banda prezentă și pe pista G, și pe A+G este G; doar pe A+G este A; și pe C, și pe C+T este C; doar pe C+T este T.",
+"capcana": "Metoda chimică nu folosește ADN polimerază și didezoxiribonucleotide; acelea țin de metoda Sanger."
+},
+{
+"id": "pascanu2005-c11-g21",
+"de_ce": "Hărțile genetice vin din analize de înlănțuire și dau ordinea și distanța relativă, în cM (1 cM corespunde în medie la 1.000.000 bp). Hărțile fizice, făcute de exemplu prin FISH, dau distanța reală în baze: 1 Kb = 1.000 de baze, 1 Mb = 1.000.000 de baze. Secvențele CpG și EST ajută la găsirea rapidă a secvențelor codante.",
+"capcana": "cM ține de harta genetică, Kb și Mb de cea fizică. CpG și EST indică regiunile codante, nu le exclud."
+},
+{
+"id": "pascanu2005-c11-g22",
+"de_ce": "Genele umane (peste 25.000) ocupă circa 5% din genom. Într-o secvență cunoscută, regiunile exprimate se recunosc după codonii START și STOP, promotori și secvențele consens de la marginile intronilor. Clonarea pozițională localizează gena prin cosegregarea bolii cu markeri. Clonarea pozițională-funcțională clonează și secvențiază regiunea, apoi deduce proteina cu ajutorul codului genetic.",
+"capcana": "Clonarea funcțională pornește de la cauza biochimică a bolii, care în majoritatea bolilor nu este cunoscută exact: acesta este dezavantajul ei."
+},
+{
+"id": "pascanu2005-c11-g23",
+"de_ce": "ARNm se studiază direct prin RT-PCR și Northern blotting, ceea ce permite analiza expresiei genice. Lucrul cu ARN este mult mai dificil decât cu ADN, pentru că ARN-ul este foarte sensibil la ARN-aze.",
+"capcana": "Southern blotting și RFLP lucrează pe ADN."
+},
+{
+"id": "pascanu2005-c11-g24",
+"de_ce": "Fiecare bandă este o alelă: 50 bp normală, 47 bp cu deleția ΔF508. Două benzi: heterozigot, purtător sănătos (I/1, I/2, II/1). O singură bandă de 47 bp: homozigot mutant, bolnav (II/2). O singură bandă de 50 bp: homozigot normal (II/3, II/4). Dacă niciun părinte nu are alela, fătul nu o poate primi.",
+"capcana": "Riscul de 25% există doar când ambii părinți sunt purtători. Fratele sănătos al unui bolnav putea fi purtător, dar testul arată că nu este."
+},
+{
+"id": "pascanu2005-c11-g25",
+"de_ce": "În ASO, fiecare sondă arată prezența unei alele. Semnal doar cu sonda mutantă: homozigot mutant, bolnav (1 și 3). Semnal cu ambele: heterozigot, purtător sănătos (2 și 4). Semnal doar cu sonda normală: homozigot normal (5).",
+"capcana": "Un singur semnal înseamnă homozigot, dar contează care sondă l-a dat. Alela normală nu ascunde semnalul celei mutante: sondele se citesc separat."
+},
+{
+"id": "pascanu2005-c11-g26",
+"de_ce": "Din profilul probei se scot benzile victimei; ce rămâne (1, 2, 5, 6, 7, 9) aparține agresorului. Suspectul 2 are exact aceste benzi, deci nu poate fi exclus. Suspectul 1 are benzi (3, 4, 8, 10) care nu apar în probă, deci este exclus.",
+"capcana": "O singură bandă comună nu identifică pe nimeni: trebuie să coincidă tot profilul. Benzile victimei apar firesc într-o probă amestecată."
+}
+]

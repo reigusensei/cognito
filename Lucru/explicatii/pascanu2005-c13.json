@@ -1,0 +1,72 @@
+[
+{
+"id": "pascanu2005-c13-g1",
+"de_ce": "Strategiile se disting după ce se face. Substituție: se dă proteina sau hormonul care lipsește (α₁-antitripsină, tiroxină). Inducție enzimatică: fenobarbital în icterul nehemolitic congenital. Tratament medicamentos: penicilamină în boala Wilson, colestiramină în hipercolesterolemia familială.",
+"capcana": "Vitamina B6 în homocistinurie ține de „vitamine și coenzime”, nu de substituție. Barbituricele și sulfonamidele sunt medicamente de evitat, nu alimente: restricția alimentară privește lipidele, fenilalanina și galactoza."
+},
+{
+"id": "pascanu2005-c13-g2",
+"de_ce": "Primul obstacol al unui tratament etiopatogenic este că nu se cunoaște gena mutantă sau produsul ei anormal. Cele mai bune rezultate s-au obținut în unele boli monogenice de metabolism, unde intervenția la timp previne tabloul clinic sau ameliorează evoluția. Îngrijirea este muncă de echipă, coordonată de genetician, care se ocupă și de familie.",
+"capcana": "Bolile lizozomale, deși rare, au deja medicație etiopatogenetică; bolile mai frecvente (fibroza chistică, fenilcetonuria) încă nu au una accesibilă. Registrele internaționale online ajută la cunoașterea evoluției naturale și la proiectarea studiilor clinice."
+},
+{
+"id": "pascanu2005-c13-g3",
+"de_ce": "Sunt peste 40 de boli lizozomale monogenice, cu prevalență cumulată de 1:7.700 de nou-născuți vii. Enzima lipsă lasă substratul nedegradat să se acumuleze, de regulă cu afectare multisistemică. Clasificarea urmează substratul: mucopolizaharidoze (MPZ I 7%, MPZ II 6%), sfingolipidoze (Gaucher 14%, Fabry 7%), glicogenoze (Pompe 5%), glicoproteinoze (manozidoze), mucolipidoze (sialidoză).",
+"capcana": "Boala Pompe este glicogenoză și are 5%; 14% are boala Gaucher. Manozidozele sunt glicoproteinoze, nu mucopolizaharidoze."
+},
+{
+"id": "pascanu2005-c13-g4",
+"de_ce": "Fiecare nivel de tratament țintește o verigă: terapia genică, mutația; substituția enzimatică și terapia cu celule stem (HSCT), deficitul enzimatic; inhibiția sintezei de substrat, acumularea de substrat; tratamentul simptomatic și paliativ, leziunea de organ.",
+"capcana": "HSCT stă la același nivel cu substituția enzimatică, nu cu terapia genică. Inhibiția sintezei de substrat nu corectează enzima; reduce doar ce se acumulează."
+},
+{
+"id": "pascanu2005-c13-g5",
+"de_ce": "Boala Gaucher este cea mai frecventă boală lizozomală: lipsește glucocerebrozidaza, iar glucocerebrozida se adună în lizozomii macrofagelor (celule Gaucher). Tipul 1: cronic, fără afectare neurologică, cel mai frecvent (1:40.000; 1:450–1.500 la evreii Ashkenazi), cu debut la orice vârstă. Tipul 2: neuronopatic acut. Tipul 3: neuronopatic subacut. Ultimele două apar în copilărie.",
+"capcana": "Transmiterea este autozomal recesivă; mutația N370S (70% din cazuri) este adevărată, dar nu schimbă asta. Dintre bolile lizozomale prezentate, doar boala Fabry este legată de X."
+},
+{
+"id": "pascanu2005-c13-g6",
+"de_ce": "Diagnosticul definitiv al bolii Gaucher: activitate enzimatică redusă (cel mult 30% din normal) în leucocite sau în culturi de fibroblaști. Tratamentul: enzima recombinată (Cerezyme) în perfuzii intravenoase la 2 săptămâni; doza optimă de 60 U/kg se individualizează obligatoriu. Tratează sigur și eficient tipul 1.",
+"capcana": "Pragul de sub 1–10% din normal este al MPZ I, nu al bolii Gaucher. Doza nu este fixă."
+},
+{
+"id": "pascanu2005-c13-g14",
+"de_ce": "Crizele dureroase la mâini și picioare din copilărie, acroparesteziile, hipohidroza, angiokeratoamele, opacitățile corneene în spiță de roată, hipertrofia ventriculară stângă și insuficiența renală descriu boala Fabry. Unchiul matern afectat se potrivește cu transmiterea recesivă legată de X. Lipsește alfa-galactozidaza, se depune GL-3, iar tratamentul este Fabrazyme 1 mg/kg la 2 săptămâni.",
+"capcana": "Fiecare variantă greșită aduce o piesă din altă boală: glucocerebrozidaza și Cerezyme (Gaucher), α-L-iduronidaza și Aldurazyme (MPZ I), alfa-glucozidaza și Miozyme (Pompe). Fabrazyme curăță bine endoteliul renal și cutanat (98% și 96%)."
+},
+{
+"id": "pascanu2005-c13-g7",
+"de_ce": "Ordinea: se izolează plasmida, se taie cu o enzimă de restricție, se inserează gena enzimei deficitare, plasmida recombinată se introduce într-o celulă gazdă (de exemplu CHO), iar enzima secretată se extrage din mediul de cultură.",
+"capcana": "Plasmida se taie înainte de inserția genei și se recombină înainte de a intra în celulă. Enzima se ia din mediul de cultură, nu din nucleu."
+},
+{
+"id": "pascanu2005-c13-g8",
+"de_ce": "În boala Fabry lipsește alfa-galactozidaza și se acumulează GL-3 în organe și în endoteliul vascular. Se transmite recesiv legat de X (1:40.000 la bărbați). Domină afectarea renală și cardiacă (hipertrofie ventriculară stângă); angiokeratoamele și opacitățile corneene în spiță de roată sunt caracteristice. Netratată, duce la deces la vârsta de adult tânăr, prin insuficiență renală, boală cardiovasculară sau cerebrovasculară.",
+"capcana": "Boala începe de obicei în copilărie, cu crize dureroase; doar diagnosticul se pune adesea la adult."
+},
+{
+"id": "pascanu2005-c13-g9",
+"de_ce": "Boala Fabry se confirmă prin examen enzimatic, histologic și analiza mutațiilor, care este greoaie, pentru că se cunosc peste 170 de mutații. Fabrazyme, 1 mg/kg în perfuzii la 2 săptămâni, curăță GL-3 din endoteliul renal (98%), cutanat (96%) și cardiac (75%) după un an.",
+"capcana": "60 U/kg este doza de Cerezyme din boala Gaucher, iar mutația care explică 70% din cazuri (N370S) este tot a bolii Gaucher. Clearance-ul cel mai mic este la inimă, nu la rinichi."
+},
+{
+"id": "pascanu2005-c13-g10",
+"de_ce": "MPZ I se transmite autozomal recesiv; lipsește α-L-iduronidaza și se depun glicozaminoglicani (GAG). Forme: Hurler, severă, cu afectare neurologică gravă (1:100.000), mai frecventă; Hurler-Scheie, intermediară; Scheie, mai ușoară, fără afectarea sistemului nervos central (1:500.000). GAG dau obstrucție respiratorie, hepatosplenomegalie, valvulopatie, hernii, disostoză, contracturi, hipoacuzie, opacitate corneană, facies gargoilic, retard mintal și de creștere.",
+"capcana": "Scheie este forma ușoară și mai rară; afectarea neurologică gravă ține de Hurler."
+},
+{
+"id": "pascanu2005-c13-g11",
+"de_ce": "Dermatan- și heparansulfatul crescute în urină sprijină diagnosticul de MPZ I; confirmarea cere activitate enzimatică sub 1–10% din normal. Aldurazyme, 100 U/kg în perfuzii săptămânale, tratează manifestările non-neurologice. Pentru declinul cognitiv poate ajuta, în unele cazuri, transplantul medular sau terapia cu celule stem, cu morbiditate și mortalitate crescute.",
+"capcana": "Proba de urină nu confirmă singură diagnosticul. Aldurazyme nu este tratamentul declinului cognitiv."
+},
+{
+"id": "pascanu2005-c13-g12",
+"de_ce": "Boala Pompe este o glicogenoză musculară: lipsește alfa-glucozidaza, care degradează glicogenul în lizozomi. Este autozomal recesivă și panetnică (1:40.000). Forma infantilă: hipotonie severă (floppy baby), macroglosie, cardiomegalie, tulburări de alimentare și respirație, deces în primul an prin insuficiență cardiorespiratorie. Forma tardivă: din copilărie până la adult, cu slăbiciune musculară progresivă și/sau insuficiență respiratorie; severitatea variază mult, deci prognosticul este greu de dat.",
+"capcana": "Decesul în primul an ține de forma infantilă. Frecvența mare la evreii Ashkenazi este a bolii Gaucher."
+},
+{
+"id": "pascanu2005-c13-g13",
+"de_ce": "Boala Pompe se confirmă enzimatic, pe culturi de fibroblaști cutanați, biopsie musculară sau eventual sânge. GOT și GPT crescute și cardiomegalia la imagistică completează tabloul. Miozyme (alfa-glucozidază umană acidă recombinată) reduce depunerile de glicogen, ameliorează funcția motorie și cardiorespiratorie și crește speranța de viață.",
+"capcana": "Dermatan- și heparansulfatul urinar și Aldurazyme țin de MPZ I. Trombocitopenia ține de boala Gaucher."
+}
+]

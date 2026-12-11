@@ -1,0 +1,117 @@
+[
+{
+"id": "pascanu2005-c12-g1",
+"de_ce": "Triplul test dozează AFP, beta-hCG și estriolul neconjugat (E3) între săptămânile 15–18, preferabil în a 16-a. Markerii sunt proteine produse de făt sau hormoni ai unității feto-placentare. Test pozitiv înseamnă AFP scăzut, E3 scăzut și hCG crescut: apare în sindromul Down și în sindromul Turner cu higromă chistică.",
+"capcana": "În trisomia 18 toți cei trei parametri sunt scăzuți, inclusiv hCG. Pentru bolile cromozomiale contează AFP scăzut; AFP crescut ține de defectele de tub neural."
+},
+{
+"id": "pascanu2005-c12-g2",
+"de_ce": "Inhibina A crescută, adăugată la un triplu test pozitiv, identifică aproximativ 79% dintre feții cu trisomie 21, cu 5% rezultate fals pozitive. Gravida este trimisă la ecografie de înaltă rezoluție, dar și testul, și ecografia au doar valoare orientativă.",
+"capcana": "Certitudinea o dă numai examenul citogenetic al celulelor fetale, obținute invaziv. În trisomia 21 inhibina A crește, nu scade."
+},
+{
+"id": "pascanu2005-c12-g3",
+"de_ce": "AFP crește când un defect fetal o lasă să treacă în lichidul amniotic: defecte deschise de tub neural (spina bifida, anencefalie), omfalocel, gastroschizis, atrezie esofagiană și intestinală, sindrom nefrotic congenital, hipoplazie dermică, teratoame sacro-coccigiene, sindrom Meckel. Valoarea se exprimă în multipli ai medianei, ajustați pentru vârsta gestațională, grup etnic, obezitate, diabet gestațional și sarcină unică sau multiplă. AFP crește și în sarcini multiple, iminențe de avort tratate sau deces intrauterin.",
+"capcana": "Specificitatea pentru defectele de tub neural nu este 100%, tocmai pentru că AFP crește și din alte cauze."
+},
+{
+"id": "pascanu2005-c12-g4",
+"de_ce": "Ecografia de rutină este neinvazivă și se face în jurul a 12 săptămâni, apoi la 24. Cere echipament costisitor și multă experiență și poate rata anomalii din cauza timpului limitat sau a rezoluției aparatului.",
+"capcana": "La sarcinile cu risc crescut nu este suficientă: se recomandă ecografia de nivel II. Riscul de avort de 0,5–1% ține de amniocenteză."
+},
+{
+"id": "pascanu2005-c12-g5",
+"de_ce": "Diagnosticul prenatal este un act medical complex, făcut în echipă: obstetricieni, ultrasonografiști, biochimiști, geneticieni. Indicații majore: vârsta avansată a părinților (femei peste 35 de ani, bărbați peste 55), screening seric pozitiv sau anomalii la ecografia de nivel I, o anomalie cromozomială structurală la un părinte, un copil anterior cu anomalie cromozomială de novo, o boală monogenică în familie care se poate diagnostica biochimic sau prin ADN.",
+"capcana": "Contează și vârsta tatălui. Un copil anterior cu anomalie de novo este indicație."
+},
+{
+"id": "pascanu2005-c12-g6",
+"de_ce": "Alte indicații: stabilirea sexului fetal când în familie există o boală legată de X fără test specific; rude de gradul I cu defect de tub neural, malformație unică (mai ales cardiacă) sau sindrom plurimalformativ; agresiuni teratogene în sarcină; avorturi spontane recurente sau nou-născuți morți; consangvinitate, diabet insulino-dependent matern prost echilibrat, epilepsie maternă tratată cu anticonvulsivante cu acțiune antifolică.",
+"capcana": "Nu toate bolile legate de X au test specific; tocmai atunci se determină sexul fătului."
+},
+{
+"id": "pascanu2005-c12-g7",
+"de_ce": "Malformațiile și anomaliile structurale se pot vedea neinvaziv, prin ecografie de nivel II. Bolile care cer analize citogenetice, biochimice sau moleculare impun prelevarea de țesut fetal: biopsie de vilozități coriale, amniocenteză sau cordocenteză.",
+"capcana": "Investigațiile invazive se fac cât mai devreme, ca un eventual avort selectiv să fie posibil în termenul legal. Și bolile metabolice cer țesut fetal."
+},
+{
+"id": "pascanu2005-c12-g8",
+"de_ce": "Ecografia de nivel II este o analiză de finețe, făcută de specialiști în medicină fetală când există riscul unei anomalii specifice: focalizată pe un organ, Doppler sau tridimensională. Perioada optimă: săptămânile 16–18. Cere protocoale standardizate și însoțește obligatoriu procedurile de recoltare a celulelor fetale.",
+"capcana": "12 și 24 de săptămâni sunt momentele ecografiei de rutină, nu ale celei de nivel II."
+},
+{
+"id": "pascanu2005-c12-g9",
+"de_ce": "Sindrom Down: pliu nucal îngroșat (în trimestrul I), exces de piele pe ceafă, atrezie duodenală. Sindrom Turner: exces de piele pe ceafă, hidrops fetal sau higromă chistică. Trisomia 18: degete permanent flectate (descrise și în artrogripoze), călcâi proeminent, omfalocel. Trisomia 13: omfalocel, despicături labio-palatine cu hipoplazie facială.",
+"capcana": "Placenta mare apare în triploidii (și în talasemii sau în hidropsul fetal), nu în sindromul Down."
+},
+{
+"id": "pascanu2005-c12-g10",
+"de_ce": "Amniocenteza: se aspiră 5–10 ml de lichid amniotic, transabdominal, sub ghidaj ecografic. Lichidul conține celule fetale descuamate din piele și din mucoasele urinară și digestivă. Analize: dozări din supernatant, teste ADN, analiză cromozomială după cultivarea celulelor.",
+"capcana": "AFP și acetilcolinesteraza se dozează pentru defectele de tub neural; fosfataza alcalină intestinală pentru fibroza chistică. Cateterul transcervical ține de biopsia de vilozități coriale."
+},
+{
+"id": "pascanu2005-c12-g11",
+"de_ce": "Amniocenteza standard se face la 15–17 săptămâni și are risc de avort 0,5–1%; rar apar eșecul aspirării prin contracția reflexă a uterului, scurgeri mici de lichid, infecții sau lezarea fătului. Cea precoce (12–14 săptămâni) are risc de avort 2,5% și crește riscul de detresă respiratorie și de picior strâmb.",
+"capcana": "Dezavantajul principal rămâne la orice vârstă a sarcinii: rezultatul durează adesea peste 2–4 săptămâni, pentru că celulele se înmulțesc încet. 24–36 de ore este termenul biopsiei de vilozități, iar săptămânile 18–21 sunt ale cordocentezei."
+},
+{
+"id": "pascanu2005-c12-g18",
+"de_ce": "Metoda se alege după vârsta sarcinii și după țesutul necesar. 9–12 săptămâni și rezultat citogenetic în 24–36 de ore: biopsie de vilozități coriale. 18–21 de săptămâni, prezentare tardivă, amniocenteză neclară sau boală hematologică: cordocenteză. După 20 de săptămâni, pentru piele (genodermatoze): fetoscopie. Purtători de anomalii echilibrate care fac fertilizare in vitro: diagnostic preimplantatoriu.",
+"capcana": "Fosfataza alcalină intestinală se dozează din lichidul amniotic, deci prin amniocenteză. Fetoscopia este transabdominală."
+},
+{
+"id": "pascanu2005-c12-g12",
+"de_ce": "Vilozitățile coriale derivă din trofoblast, partea externă a blastocistului. Biopsia se face în primul trimestru (săptămânile 9–12), sub ghidaj ecografic, transcervical sau transabdominal. Proba conține și celule din decidua maternă, care se îndepărtează. Analiza directă dă un diagnostic provizoriu în 24–36 de ore; se poate face și după cultură.",
+"capcana": "Ambele căi de recoltare sunt admise, la fel și ambele feluri de analiză (directă sau după cultură)."
+},
+{
+"id": "pascanu2005-c12-g13",
+"de_ce": "Complicațiile biopsiei de vilozități: sângerări (40%), avort (1–2%), malformații ale membrelor (anomalii transverse) și ale feței, mai ales când se face înainte de 10 săptămâni. Un mozaicism găsit la biopsie cere monitorizarea sarcinii și repetarea cariotipului prin amniocenteză.",
+"capcana": "Mozaicismul din biopsie este de multe ori nerelevant: vine din contaminarea cu celule materne sau din artefacte de cultură. Singur nu confirmă afectarea fătului."
+},
+{
+"id": "pascanu2005-c12-g14",
+"de_ce": "Cordocenteza: 2–3 ml de sânge fetal de la rădăcina cordonului ombilical, sub ghidaj ecografic, de obicei în săptămânile 18–21. Indicații: prezentare tardivă, amniocenteză cu rezultat ambiguu, boli care se diagnostichează pe plasma sau celulele fetale (infecții congenitale, boli hematologice, deficite imune). Complicații: avort 2–3%, sângerare fetală, bradicardie prin spasm vascular.",
+"capcana": "Riscul de avort este mai mare decât la amniocenteza standard (0,5–1%), nu mai mic."
+},
+{
+"id": "pascanu2005-c12-g15",
+"de_ce": "Fetoscopul se introduce în uter transabdominal. Permite vederea fătului și recoltarea de piele, mușchi sau țesut hepatic, pentru boli care nu se pot detecta altfel (genodermatoze, distrofii musculare, boli metabolice hepatice), și tratament intrauterin. Se folosește doar în trimestrul II, de obicei după săptămâna 20, în centre specializate.",
+"capcana": "Este invazivă, tardivă și rezervată unor boli limitate; nu este metodă de primă linie."
+},
+{
+"id": "pascanu2005-c12-g16",
+"de_ce": "Diagnosticul preimplantatoriu se face doar în centre de fertilizare in vitro. La 3 zile de la fecundare, în stadiul de 8 celule, se scot 1–2 blastomere; fiind celule nediferențiate, embrionul se dezvoltă normal mai departe. Indicații: selecția sexului la mutații ale cromozomului X, unele boli monogenice (fibroza chistică, distrofia miotonică), purtătorii de anomalii cromozomiale echilibrate.",
+"capcana": "Metoda are puține indicații, multe limite tehnice și unele probleme etice. Nu are legătură cu lichidul amniotic."
+},
+{
+"id": "pascanu2005-c12-g17",
+"de_ce": "În sângele matern circulă trei feluri de celule fetale: eritroblaști, limfocite și celule ale sincițiotrofoblastului. Cel mai ușor se găsesc eritroblaștii: sunt nucleați, se pot cultiva și se identifică cu anticorpi monoclonali. Probleme nerezolvate: contaminarea cu celule materne, supraviețuirea celulelor fetale în incompatibilitatea AB0 sau Rh și persistența limfocitelor de la sarcinile anterioare.",
+"capcana": "Metoda este folosită mai mult în cercetare; nu a înlocuit amniocenteza și biopsia. Limfocitele fetale persistă după naștere, de aici riscul de a confunda genomurile."
+},
+{
+"id": "pascanu2005-c12-g19",
+"de_ce": "Sfatul genetic este un proces de comunicare despre diagnostic, evoluție, tratament, risc de recurență și prevenire, adresat persoanei sau familiei. Regula lui fundamentală: nondirectiv, imparțial, neutru. Respectă confidențialitatea, autonomia, convingerile etnice și religioase și libertatea deciziei informate.",
+"capcana": "Geneticianul sfătuiește, dar decizia o ia familia."
+},
+{
+"id": "pascanu2005-c12-g20",
+"de_ce": "Premarital: un partener afectat, o anomalie cromozomială echilibrată la un partener, consangvinitate, boli genetice în familie, femeie peste 35 de ani și bărbat peste 55, muncă în mediu mutagen. Postmarital: cuplul are un copil cu boală genetică; tulburări reproductive (sterilitate sau infertilitate); o boală a femeii al cărei tratament poate influența fătul.",
+"capcana": "Copilul deja afectat ține de sfatul postmarital. În text, avorturile repetate și nou-născuții morți malformați sunt numite infertilitate, deosebit de sterilitate."
+},
+{
+"id": "pascanu2005-c12-g21",
+"de_ce": "Etapele: 1) diagnosticul (anchetă familială, examen clinic detaliat, consulturi, analize), încheiat cu arborele genealogic pe cel puțin trei generații, cu toate rudele de gradul I și II din generația probandului; 2) componenta genetică și mecanismul de transmitere; 3) riscul de recurență; 4) comunicarea concluziilor. La comunicare poate ajuta compararea riscului cuplului cu cel din populația generală.",
+"capcana": "Concluziile se comunică ambilor părinți în același timp și după un interval de la evenimentul traumatizant, nu imediat."
+},
+{
+"id": "pascanu2005-c12-g22",
+"de_ce": "Concepțiile false de combătut sunt: lipsa altor cazuri în familie exclude ereditatea; orice afecțiune prezentă la naștere este ereditară; traumele psihice din sarcină produc malformații; dacă sunt afectați doar bărbații sau doar femeile, boala este legată de cromozomii sexuali; bolile genetice sunt netratabile; toate se văd la analiza citogenetică; un risc de 1:4 înseamnă că următorii trei copii vor fi sănătoși. Variantele corecte sunt negațiile lor.",
+"capcana": "Întrebarea cere explicațiile corecte, nu concepțiile false. Riscul de 1:4 se aplică fiecărei sarcini separat."
+},
+{
+"id": "pascanu2005-c12-g23",
+"de_ce": "La risc mare, foarte mare sau total, cuplul alege între: o nouă sarcină cu diagnostic prenatal și eventuală întrerupere, inseminare artificială, fertilizare in vitro cu diagnostic preimplantatoriu, adopție, contracepție reversibilă sau ireversibilă. Decizia rămâne a cuplului.",
+"capcana": "Conceptul psihosocial se aplică la fiecare etapă și nu elimină nondirectivismul. Când riscul este apropiat de cel al populației generale, se combate teama nejustificată; nu se recomandă contracepție."
+}
+]
