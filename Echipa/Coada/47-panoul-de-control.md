@@ -1,11 +1,9 @@
 Lucrător: claude
 Efort: high
 Dosar: ~/Desktop/Medicina/Cognito
-Depinde de: 46
+Depinde de: 46b
 
-# Sarcina 47 (ciornă, pornește cu acordul lui Andrei): panoul de control al agenților
-
-Stă în `Coada/ciorne/`, deci dirijorul n-o ia. Se mută în `Coada/` după ce Andrei alege între o pagină proprie (sarcina asta) și proba unui panou extern.
+# Sarcina 47: panoul de control al agenților
 
 Citești: `Echipa/Coada/stare/tablou.json` (făcut de sarcina 46) și locul din `Echipa/dirijor.py` care îl scrie; comenzile `porneste`, `opreste`, `reia`, `inchide`; din `../Tyto-nou/INTERFATA.md`, §2 („Principiile”) și §6 („Sistemul vizual”).
 
@@ -19,8 +17,9 @@ Citești: `Echipa/Coada/stare/tablou.json` (făcut de sarcina 46) și locul din 
    - „Ultimele lucrări, pe scurt”: rândurile „Pentru Andrei”.
    Pagina se reîmprospătează singură.
 3. **Ce poate face Andrei din ea:** pornește și oprește coada; pornește o ciornă (fișierul trece din `ciorne/` în `Coada/`); reia o sarcină oprită; închide o sarcină, cu motivul scris de el. Fiecare buton rulează o comandă fixă a dirijorului; pagina nu rulează nimic altceva și cere o confirmare la fiecare acțiune.
-4. **Cotele:** dacă pe Mac există comanda `codexbar`, cotele se iau din `codexbar usage --format json` (umple și cota Claude, azi „necunoscută”); altfel, din sursele de acum.
-5. **Paza:** pagina ascultă doar pe `127.0.0.1`; acțiunile cer un cod generat la pornire, ca o altă pagină din browser să nu le poată declanșa.
+4. **Cotele:** dacă pe Mac există comanda `codexbar`, cotele se iau din `codexbar usage --format json` (umple și cota Claude, azi „necunoscută”); altfel, din sursele de acum, iar unde cota lipsește pagina spune de ce și ce o rezolvă.
+5. **Anunțul:** când apare ceva la „De făcut de tine”, dirijorul trimite o notificare macOS, o singură dată pentru fiecare lucru.
+6. **Paza:** pagina ascultă doar pe `127.0.0.1`; acțiunile cer un cod generat la pornire, ca o altă pagină din browser să nu le poată declanșa.
 
 **Ce nu intră:** un ecran în Tyto nou, alt orchestrator, o căsuță de scris cereri către Octopus, schimbări în regulile cozii.
 
