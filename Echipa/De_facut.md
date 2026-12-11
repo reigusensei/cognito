@@ -21,7 +21,7 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 | 6 | Al doilea cititor: alt furnizor citește planul și sarcinile scrise de Octopus; părerea ajunge la Andrei în cuvinte simple | Gemini acum, GPT de marți | prima citire făcută (sarcina 43b); se repetă la fiecare plan sau sarcină mare |
 | 7 | Consumul: modelul ales pe sarcină (`Model:`, făcut în 46b); ce se încarcă la pornirea unei sarcini și producția la `Efort: medium`, sarcina 49: pornirea unei sesiuni Claude din coadă a scăzut de la circa 30,7 k la circa 13 k tokeni (estimat; se confirmă la următoarea sarcină); producția la `Efort: medium` nu s-a putut rula din sandbox și se măsoară la următorul capitol real, cerut direct cu `Efort: medium`; consumul unei sesiuni Corvus: citit de Gemini (sarcina 50): pornirea ar scădea de la 38 KB la circa 21 KB dacă salvarea, harta materiei, auditul și regulile echipei s-ar citi doar la nevoie | Claude Code, Gemini | 49 în coadă; împărțirea protocoalelor: aprobată de Andrei pe 11.12; ciornele le scrie Gemini (sarcina 53), le verifică și le aplică Octopus |
 
-**Ce mai trebuie ca firul 1 să se închidă (11.12, 23:30; Andrei: „tot ce ține de AI”, nimic din material până atunci):** puntea MCP pentru Claude Desktop (sarcina 60, în lucru) și proba ei reală pe Mac; cifrele RTK (`rtk gain`, de rulat de Andrei). MCP PubMed: acoperit de căutarea pe web a lui Octopus din chat. Proba cu un capitol real produs fără intervenție se face la primul capitol din firul 3.
+**Ce mai trebuie ca firul 1 să se închidă (11.12, 23:30; Andrei: „tot ce ține de AI”, nimic din material până atunci):** puntea MCP pentru Claude Desktop (sarcina 60, în lucru) și proba ei reală pe Mac; cifrele RTK: `rtk gain` rulat de Andrei pe 11.12, 23:31, dă „No tracking data yet”, pentru că în sandbox RTK nu-și poate scrie evidența; sarcina 62 îi dă un loc de scris și pune cifrele în panou. MCP PubMed: acoperit de căutarea pe web a lui Octopus din chat. Proba cu un capitol real produs fără intervenție se face la primul capitol din firul 3.
 
 **Mutarea folderului Medicina din Desktop (de decis după proba punții):** e reparația cauzei (macOS nu lasă procesele pornite de Claude Desktop să citească din Desktop). Măsurat pe 11.12: în cod sunt 17 fișiere care numesc drumul, aproape toate ca valoare implicită sau exemplu; dirijorul își găsește singur folderul. Costul e în afara folderului: coada oprită, legătura Git dintre `Aplicatia` și `Tyto-nou`, folderul ținut minte de Tyto și Tyto nou, folderele legate în Claude (și în chatul Octopus), legăturile MCP, încrederea celor trei agenți în folderul nou. Dacă puntea merge, mutarea nu mai e necesară pentru MCP; dacă nu merge, mutarea e pasul următor, cu un script rulat o dată de Andrei.
 
@@ -59,14 +59,13 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 | Agent | Rol | Acum |
 |---|---|---|
 | Octopus (chat) | planul, fișierele de sarcină, arbitrajul pe scan, protocoalele | firul 1, pasul 4 |
-| Claude Code | codul (dirijor, registru, aplicație) | sarcina 60 |
+| Claude Code | codul (dirijor, registru, aplicație) | sarcina 60, apoi 62 |
 | Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | liber |
 | GPT (Codex) | a treia verificare, revizia codului, Corvus | liber; cota săptămânală 6%, revine marți 15.12 |
 | Modelul local | extracția Apis | liber |
 
 ## Ce așteaptă Andrei
 - Firul 1: MCP Cognito e legat la Claude Code. În Claude Desktop îl oprește macOS: aplicația are deja acces la folderul Desktop (verificat de Andrei), dar procesele pe care le pornește nu-l moștenesc (jurnalul din 11.12; aceeași problemă e raportată public pentru folderele protejate). Soluția: puntea din afara Desktopului, care vorbește cu panoul (sarcina 60, după a doua citire a lui Gemini, sarcina 61). La sfârșit, Andrei rulează o singură comandă care mută intrarea `cognito` din configurarea lui Claude Desktop pe punte.
-- Firul 1: `rtk gain` în Terminal, pentru cifrele RTK.
 - Când pagina de stare cere „Închide Tyto și Tyto nou”: le închide, iar instalarea pornește singură (proba din sarcina 46b).
 - Unde face Corvus: cu GPT (de marți) sau cu Claude.
 - Care examen e primul.
@@ -74,7 +73,7 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 - GPT Pro: se cumpără când apare una dintre condițiile de mai jos.
 
 ## Mărunte de sistem, pentru următoarea sarcină de cod
-- `test_dirijor.py`, proba `test_ciorna_capitolului_xiii_se_citeste` caută ciorna comparației în `Coada/ciorne/` din folderul real. De când ciorna 59 a fost pornită (11.12, 23:15), proba pică la orice agent. Trebuie să-și facă singură fișierul de probă, nu să depindă de coada reală.
+- Proba `test_ciorna_capitolului_xiii_se_citeste`, legată de coada reală: intră în sarcina 62.
 - După instalare, dirijorul verifică dacă aplicația pornește.
 
 ## Protocoale, la zi
