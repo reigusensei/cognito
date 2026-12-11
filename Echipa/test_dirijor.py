@@ -33,9 +33,28 @@ intrare = sys.stdin.read() if verificare and args[-1] != "Răspunsul" else ""
 with calls.open("a") as f:
     f.write(json.dumps(args) + "\n")
 limited = mode in ("ora", "fara_ora") and len(calls.read_text().splitlines()) == 1
+if not verificare and mode == "esec":
+    sys.exit(1)
+if not verificare and mode == "esec_scrie":
+    Path("Lucru").mkdir(exist_ok=True)
+    Path("Lucru/jumatate.md").write_text("scris")
+    sys.exit(1)
+if not verificare and mode == "scrie_date":
+    Path("Sistem/.copii").mkdir(parents=True, exist_ok=True)
+    Path("Sistem/.copii/cognito-2026-01-01T00-00-00-000000.db").write_text("starea dinainte")
+    Path("Sistem/cognito.db").write_text("stricată")
 if verificare:
     apel = len(calls.read_text().splitlines())
     imagini = []
+    if worker == "claude":
+        schema = json.loads(args[args.index("--json-schema") + 1])
+    else:
+        optiune = "--json-schema" if worker == "agy" else "--output-schema"
+        schema = json.loads(Path(args[args.index(optiune) + 1]).read_text())
+    import re
+    # API-ul refuză cheile de schemă cu alte caractere (400 la Claude).
+    assert all(re.fullmatch(r"[a-zA-Z0-9_.-]{1,64}", k) for k in schema["properties"]), schema["properties"]
+    cheie = next(iter(schema["properties"]))
     if worker == "agy":
         assert args[0] == "-p=" and "--mode" in args and args[args.index("--mode") + 1] == "plan"
         assert "write_file(**)" in args[args.index("--settings") + 1]
@@ -70,14 +89,14 @@ if verificare:
         assert ("## Propunerea" in prompt) != faza_chei
         Path("etapa").write_text("1" if faza_chei else "2")
     if faza_chei:
-        doc = {"id": {"cheia_din_sursa": "AC"}}
+        doc = {cheie: {"cheia_din_sursa": "AC"}}
     else:
-        assert '"id": "AC"' in prompt or corectie
-        doc = {"id": {"verdict": "ok", "motiv": "Probă", "pagina": 69, "variante_corectate": None}}
+        assert f'"{cheie}": "AC"' in prompt or corectie
+        doc = {cheie: {"verdict": "ok", "motiv": "Probă", "pagina": 69, "variante_corectate": None}}
         if mode == "schimba_cheia":
-            doc["id"]["cheia_din_sursa"] = "AB"
+            doc[cheie]["cheia_din_sursa"] = "AB"
         if mode == "corectura":
-            doc["id"].update(verdict="corectura", variante_corectate=[
+            doc[cheie].update(verdict="corectura", variante_corectate=[
                 {"litera": "B", "text": "Nou", "corecta": True, "justificare": "Sursa", "pagina": 69}])
     text = json.dumps(doc)
     structurat = doc
@@ -368,21 +387,22 @@ print(json.dumps(dict(model='apis-local-v2:latest', pagini=[{'pagina': 51}],
         self.assertIn("Coada Pueue", pagina)
         self.assertEqual(initial, cale.read_text(encoding="utf-8"))
 
-    def pachet_verificare(self, mod, *, imagine=True, worker="agy", cheie="AC", semnale=(), aplica="OK"):
+    def pachet_verificare(self, mod, *, imagine=True, worker="agy", cheie="AC", semnale=(), aplica="OK", id_="id",
+                          antet=""):
         os.environ["COGNITO_PROBA"] = mod
         self.sarcina(worker=worker)
         sarcina = self.d.coada / "1-proba.md"
-        sarcina.write_text("Tip: verificare\nProfil: proba\n" + sarcina.read_text())
+        sarcina.write_text("Tip: verificare\nProfil: proba\n" + antet + sarcina.read_text())
         pachet = self.dosar / "Lucru/pachet"
         pachet.mkdir(parents=True)
-        (pachet / "pachet.md").write_text("Grila id.\n\n![Scanul paginii 69](p069.png)\n")
+        (pachet / "pachet.md").write_text(f"Grila {id_}.\n\n![Scanul paginii 69](p069.png)\n")
         if imagine:
             (pachet / "p069.png").write_bytes(b"\x89PNG proba")
-        (pachet / VERDICTE).write_text(json.dumps({"id": {"amprenta": "123", "cheia_din_sursa": None,
+        (pachet / VERDICTE).write_text(json.dumps({id_: {"amprenta": "123", "cheia_din_sursa": None,
                                                           "verdict": None, "motiv": None, "pagina": None}}))
         sistem = self.dosar / "Sistem"
         sistem.mkdir()
-        propunere = {"grile": {"id": {"cheie": cheie, "semnale": list(semnale)}}, "semnale_mecanice": []}
+        propunere = {"grile": {id_: {"cheie": cheie, "semnale": list(semnale)}}, "semnale_mecanice": []}
         (sistem / "pachet_verificare.py").write_text(f"""import json, sys
 from pathlib import Path
 pachet = Path({str(pachet)!r})
@@ -394,9 +414,9 @@ if sys.argv[1] == "pregateste":
     print(pachet)
 elif sys.argv[1] == "dezvaluie":
     verdicte = json.loads((pachet / {VERDICTE!r}).read_text())
-    assert verdicte["id"]["cheia_din_sursa"] == "AC"
+    assert verdicte[{id_!r}]["cheia_din_sursa"] == "AC"
     stare = json.loads(Path("Echipa/Coada/stare/1/stare.json").read_text())
-    assert stare["chei_fixate"] == {{"id": "AC"}}
+    assert stare["chei_fixate"] == {{{id_!r}: "AC"}}
     print(json.dumps({propunere!r}))
 else:
     lot = json.loads(Path(sys.argv[sys.argv.index("--dosar") + 2]).read_text())
@@ -547,6 +567,180 @@ else:
         self.assertEqual(self.d.ruleaza("1"), 1)
         rand, = self.randuri_consum()
         self.assertEqual((rand["rezultat"], rand["cache"], rand["rationament"]), ("neconfirmat", "20", "3"))
+
+    # --- Sarcina 30 ---------------------------------------------------------------------------
+    def test_id_cu_doua_puncte_are_cheie_sigura_in_schema(self):
+        id_ = "pascanu2005:c3:g011"
+        pachet = self.pachet_verificare("succes", worker="claude", id_=id_)
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
+        verdicte = json.loads((pachet / VERDICTE).read_text())
+        self.assertEqual(list(verdicte), [id_])
+        self.assertEqual(verdicte[id_]["verdict"], "ok")
+        self.assertEqual(self.d.citeste_stare("1")["chei_fixate"], {id_: "AC"})
+        self.assertIn("g1 = pascanu2005:c3:g011", (pachet / "prompt-1.txt").read_text())
+        (_, lot), = self.aplicari(pachet)
+        self.assertEqual(list(lot), [id_])
+
+    def test_chei_schema(self):
+        from dirijor import chei_schema
+        self.assertEqual(chei_schema(["a:1", "g1", "b-2", "c:3"]), {"a:1": "g2", "g1": "g1", "b-2": "b-2", "c:3": "g3"})
+
+    def pueue_simulat(self, tasks=None, grupuri=("default",)):
+        comenzi = []
+
+        def pueue(*args):
+            comenzi.append(args)
+            if args[0] == "add":
+                return str(100 + len(comenzi))
+            if args[:2] == ("status", "--json"):
+                return json.dumps({"groups": {g: {"status": "Running"} for g in grupuri}, "tasks": tasks or {}})
+            return ""
+        return comenzi, pueue
+
+    def test_porneste_fara_numere_in_ordine_si_cu_dependente(self):
+        self.sarcina("3")
+        self.sarcina("10", dupa="12")
+        self.sarcina("12")
+        self.sarcina("2b")
+        self.sarcina("5")                   # publicată
+        self.sarcina("7")                   # oprită cu scrieri posibile
+        self.sarcina("8", dupa="7")         # depinde de una oprită
+        self.d.salveaza("5", {"faza": "publicat"})
+        self.d.salveaza("7", {"faza": "neconfirmat", "motiv": "x"})
+        comenzi, pueue = self.pueue_simulat()
+        with patch.object(self.d, "porneste_daemon", return_value={"groups": {"default": {}}, "tasks": {}}), \
+                patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "stare"):
+            self.d.porneste()
+        adaugate = [c[c.index("--label") + 1] for c in comenzi if c[0] == "add" and "--label" in c]
+        self.assertEqual(adaugate, ["2b-proba", "3-proba", "12-proba", "10-proba", "veghe"])
+        dupa12 = next(c for c in comenzi if c[0] == "add" and "10-proba" in c)
+        self.assertEqual(dupa12[dupa12.index("--after") + 1], "104")   # ID-ul lui 12
+        self.assertIn(("start",), comenzi)
+        self.assertTrue((self.d.stari / "automat").exists())
+
+        # O sarcină nouă e luată la sfârșitul celei curente (callback) doar în modul automat, fără „start”.
+        self.sarcina("13")
+        comenzi.clear()
+        activi = {str(i): {"id": i, "label": e, "status": {"Queued": {}}}
+                  for i, e in enumerate(["2b-proba", "3-proba", "12-proba", "10-proba"])}
+        with patch.object(self.d, "porneste_daemon", return_value={"groups": {"default": {}}, "tasks": activi}), \
+                patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "stare"):
+            self.assertEqual(self.d.planifica(), ["2b", "3", "10", "12", "13"])
+        adaugate = [c[c.index("--label") + 1] for c in comenzi if c[0] == "add"]
+        self.assertEqual(adaugate, ["13-proba"])
+        self.assertNotIn(("start",), comenzi)
+        (self.d.stari / "automat").unlink()
+        self.assertEqual(self.d.planifica(), [])
+
+    def test_limita_unui_agent_nu_opreste_ceilalti(self):
+        os.environ["COGNITO_PROBA"] = "ora"
+        self.sarcina("1", "codex")
+        self.sarcina("2", "codex")
+        self.sarcina("3", "claude")
+        with patch.object(self.d, "stare"):
+            self.assertEqual(self.d.ruleaza("1", amana=True), 0)   # limită: eliberează locul
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "limita")
+        self.assertIn("codex", self.d.limite())
+        self.assertEqual(self.d.ruleaza("2", amana=True), 0)        # același agent: amânată, fără apel
+        self.assertEqual(len(self.apeluri()), 1)
+        self.assertIn("codex la limită", self.d.citeste_stare("2")["amanare"])
+        self.assertEqual(self.d.ruleaza("3", amana=True), 0)        # alt agent: merge
+        self.assertEqual(self.d.citeste_stare("3")["faza"], "publicat")
+        (self.d.stari / "automat").touch()
+        with patch.object(self.d, "adauga") as adauga:
+            self.d.planifica()
+        adauga.assert_not_called()                                 # 1 și 2 așteaptă ora de reluare
+        self.assertIn("la limită până la", "\n".join(self.d.tablou_agenti()))
+
+    def test_verificatorul_la_limita_e_inlocuit_de_alt_furnizor(self):
+        pachet = self.pachet_verificare("succes", worker="claude", antet="Producător: agy\n")
+        self.d.noteaza_limita("claude", time.time() + 3600, "0")
+        self.assertEqual(self.d.ruleaza("1", amana=True), 0)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual((stare["faza"], stare["lucrator"], stare["inlocuit"]["numit"]), ("publicat", "codex", "claude"))
+        (argv, _), = self.aplicari(pachet)
+        self.assertIn("--de=GPT (Codex)", argv)
+        # Fără producător cunoscut, sarcina așteaptă verificatorul numit.
+        self.setUp()
+        self.pachet_verificare("succes", worker="claude")
+        self.d.noteaza_limita("claude", time.time() + 3600, "0")
+        self.assertEqual(self.d.ruleaza("1", amana=True), 0)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "limita")
+        self.assertFalse((self.dosar / "apeluri").exists())
+
+    def test_esec_fara_scrieri_se_reia_iar_cel_cu_scrieri_ramane_oprit(self):
+        self.sarcina("1", "codex")
+        os.environ["COGNITO_PROBA"] = "esec"
+        self.assertEqual(self.d.ruleaza("1", amana=True), 1)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual((stare["faza"], stare["fara_scrieri"]), ("neconfirmat", True))
+        self.assertIn("reia 1`", "\n".join(self.d.de_decis()))
+        with patch.object(self.d, "adauga") as adauga:
+            self.d.reia("1")
+        adauga.assert_called_once_with(["1"])
+        self.assertNotIn("faza", self.d.citeste_stare("1"))
+        os.environ["COGNITO_PROBA"] = "succes"
+        self.assertEqual(self.d.ruleaza("1", amana=True), 0)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
+
+        self.sarcina("2", "codex")
+        os.environ["COGNITO_PROBA"] = "esec_scrie"
+        self.assertEqual(self.d.ruleaza("2", amana=True), 1)
+        stare = self.d.citeste_stare("2")
+        self.assertFalse(stare["fara_scrieri"])
+        self.assertIn("jumatate.md", stare["motiv"])
+        self.assertIn("`2-proba` e oprită și poate avea scrieri", "\n".join(self.d.de_decis()))
+        with self.assertRaisesRegex(RuntimeError, "poate avea scrieri"), patch.object(self.d, "adauga"):
+            self.d.reia("2")
+        with patch.object(self.d, "adauga"):
+            self.d.reia("2", forteaza=True)
+        stare = self.d.citeste_stare("2")
+        self.assertNotIn("faza", stare)
+        self.assertEqual(len(stare["incercari"]), 1)             # istoria rămâne; sesiunea, dacă există, continuă
+        with patch.object(self.d, "stare"):
+            self.d.inchide("2", "verificat de Octopus")
+        self.assertEqual(self.d.citeste_stare("2")["faza"], "publicat")
+
+    def test_paza_datelor_opreste_coada(self):
+        sistem = self.dosar / "Sistem"
+        (sistem / ".copii").mkdir(parents=True)
+        (sistem / ".copii/cognito-2025-12-31T00-00-00-000000.db").write_text("veche")
+        (sistem / "cognito.db").write_text("bună")
+        (sistem / "registru.py").write_text("import sys, pathlib\n"
+                                           "d = pathlib.Path(sys.argv[sys.argv.index('--dosar') + 1])\n"
+                                           "if (d / 'Sistem/cognito.db').read_text() != 'bună':\n"
+                                           "    sys.exit('EROARE: 1 probleme:\\n  itemul x e stricat')\n"
+                                           "print('OK: baza trece')\n")
+        self.sarcina("1", "codex")
+        self.sarcina("2", "codex")
+        self.assertEqual(self.d.ruleaza("1", amana=True), 0)
+        self.assertFalse((self.d.echipa / "PAUZA").exists())      # nimic scris în date: fără verificare
+        os.environ["COGNITO_PROBA"] = "scrie_date"
+        comenzi, pueue = self.pueue_simulat()
+        with patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "stare"):
+            self.assertEqual(self.d.ruleaza("2", amana=True), 0)
+        self.assertIn(("pause",), comenzi)
+        pauza = (self.d.echipa / "PAUZA").read_text()
+        self.assertIn("cognito-2026-01-01T00-00-00-000000.db", pauza)
+        self.assertIn("itemul x e stricat", pauza)
+        self.assertEqual((sistem / "cognito.db").read_text(), "stricată")       # nu restaurează
+        self.assertIn("Datele au picat verificarea", "\n".join(self.d.de_decis()))
+        self.sarcina("3")
+        with self.assertRaisesRegex(RuntimeError, "pauză"):
+            self.d.porneste()
+        self.assertEqual(self.d.planifica(automat=False), [])
+
+    def test_tabloul_agentilor(self):
+        self.sarcina("1", "claude")
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.d.salveaza("2", {"faza": "in_lucru", "lucrator": "agy", "inceput": time.time()})
+        (self.d.coada / "2-lunga.md").write_text("Lucrător: agy\n\n# Probă\n")
+        tablou = "\n".join(self.d.tablou_agenti())
+        self.assertIn("| Claude | liber | `1-proba` · publicat", tablou)
+        self.assertIn("| Gemini/agy | lucrează la `2-lunga`", tablou)
+        self.assertIn("| Model local | liber | — | 0 · 0 (doar coada) | locală, fără cotă |", tablou)
+        self.assertIn("17 · 17 (doar coada)", tablou)
 
 
 if __name__ == "__main__":
