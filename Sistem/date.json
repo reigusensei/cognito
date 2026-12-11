@@ -33,7 +33,9 @@
     "39": "Telomerele și telomeraza",
     "48": "Bolile genetice: impactul și clasificarea — memorare",
     "33b": "Compensarea de doză și ipoteza Lyon",
-    "34": "Cromatina X și cromatina Y"
+    "34": "Cromatina X și cromatina Y",
+    "42": "Genotipul: homozigot, heterozigot, dominant, recesiv, codominant; înlănțuirea",
+    "46": "Ereditatea, variabilitatea, genotipul și fenotipul"
    },
    "itemi": [
     {
@@ -8834,6 +8836,366 @@
      "leg": "t:quinacrina",
      "context": "Colorarea se face cu soluție de quinacrin dihidroclorid 0,5% (proaspăt preparată), timp de 2–5 minute.",
      "sursa": "Pașcanu 2005, p. 96"
+    },
+    {
+     "id": "pascanu2005-c9-d1",
+     "modul": "46",
+     "tip": "ordine",
+     "intrebare": "Care sunt cele două etape ale întocmirii unui arbore genealogic?",
+     "raspuns": "ancheta familială și reprezentarea grafică",
+     "variante": [
+      "cariotiparea și analiza ADN",
+      "screeningul prenatal și sfatul genetic",
+      "testul cromatinei sexuale și bandarea G"
+     ],
+     "leg": "t:arbore genealogic",
+     "context": "Întocmirea unui pedigree cuprinde două etape: ancheta familială și reprezentarea grafică a datelor obținute cu ajutorul unor simboluri.",
+     "sursa": "Pașcanu 2005, p. 97"
+    },
+    {
+     "id": "pascanu2005-c9-d2",
+     "modul": "46",
+     "tip": "nume",
+     "intrebare": "Cum se numerotează generațiile și persoanele într-un arbore genealogic?",
+     "raspuns": "generațiile cu cifre romane, persoanele cu cifre arabe",
+     "variante": [
+      "generațiile cu cifre arabe, persoanele cu cifre romane",
+      "generațiile cu litere mari, persoanele cu cifre arabe",
+      "ambele cu cifre arabe separate prin punct"
+     ],
+     "leg": "t:arbore genealogic",
+     "context": "Generațiile reprezentate se numerotează cu cifre romane, iar persoanele cu cifre arabe (de ex. IV/3).",
+     "sursa": "Pașcanu 2005, p. 98"
+    },
+    {
+     "id": "pascanu2005-c9-d3",
+     "modul": "46",
+     "tip": "nume",
+     "intrebare": "Cum se marchează grafic consultandul într-un arbore genealogic?",
+     "raspuns": "cu o săgeată",
+     "variante": [
+      "cu un punct în centru",
+      "între paranteze drepte",
+      "cu o linie oblică"
+     ],
+     "leg": "t:consultand",
+     "context": "Consultandul (persoana de la care pornește ancheta) se marchează cu o săgeată.",
+     "sursa": "Pașcanu 2005, p. 98"
+    },
+    {
+     "id": "pascanu2005-c9-d4",
+     "modul": "46",
+     "tip": "nume",
+     "intrebare": "Ce simbol reprezintă căsătoria consangvină într-un arbore genealogic?",
+     "raspuns": "linie orizontală dublă",
+     "variante": [
+      "două linii oblice paralele",
+      "linie orizontală punctată",
+      "linie verticală dublă"
+     ],
+     "leg": "t:casatorie consangvina",
+     "context": "Căsătoria consangvină este reprezentată printr-o linie orizontală dublă între pătrat și cerc.",
+     "sursa": "Pașcanu 2005, p. 99"
+    },
+    {
+     "id": "pascanu2005-c9-d5",
+     "modul": "46",
+     "tip": "nume",
+     "intrebare": "Ce simbol reprezintă o femeie purtătoare de mutație heterozomal recesivă legată de X?",
+     "raspuns": "cerc cu un punct în centru",
+     "variante": [
+      "cerc umplut pe jumătate",
+      "cerc umplut complet",
+      "cerc tăiat cu o linie oblică"
+     ],
+     "leg": "t:cromozomul x",
+     "context": "Purtătoarea de mutație cu transmitere heterozomal recesivă legată de X se notează printr-un cerc cu un punct central.",
+     "sursa": "Pașcanu 2005, p. 99"
+    },
+    {
+     "id": "pascanu2005-c9-d6",
+     "modul": "46",
+     "tip": "nume",
+     "intrebare": "Ce simbol reprezintă o persoană de sex neprecizat într-un arbore genealogic?",
+     "raspuns": "romb",
+     "variante": [
+      "triunghi",
+      "pătrat cu semn de întrebare",
+      "cerc cu punct în centru"
+     ],
+     "leg": "t:arbore genealogic",
+     "context": "În simbolistica convențională a arborelui genealogic, rombul desemnează o persoană de sex neprecizat.",
+     "sursa": "Pașcanu 2005, p. 99"
+    },
+    {
+     "id": "pascanu2005-c9-d7",
+     "modul": "46",
+     "tip": "nume",
+     "intrebare": "Ce semnifică un pătrat sau un cerc umplut pe jumătate într-un arbore genealogic?",
+     "raspuns": "heterozigot dedus sau bolnav cu afectare unilaterală",
+     "variante": [
+      "purtătoare recesivă legată de X",
+      "individ investigat și găsit sănătos",
+      "persoană adoptată"
+     ],
+     "leg": "t:arbore genealogic",
+     "context": "Simbolul pe jumătate colorat indică un heterozigot dedus sau un bolnav cu afectare unilaterală.",
+     "sursa": "Pașcanu 2005, p. 99"
+    },
+    {
+     "id": "pascanu2005-c9-d8",
+     "modul": "46",
+     "tip": "nume",
+     "intrebare": "Cum se marchează divorțul pe linia de căsătorie într-un arbore genealogic?",
+     "raspuns": "două linii oblice paralele",
+     "variante": [
+      "o linie orizontală dublă",
+      "paranteze drepte",
+      "o cruce în formă de X"
+     ],
+     "leg": "t:arbore genealogic",
+     "context": "Divorțul se notează cu două linii oblice paralele (//) pe linia de căsătorie.",
+     "sursa": "Pașcanu 2005, p. 99"
+    },
+    {
+     "id": "pascanu2005-c9-d24",
+     "modul": "46",
+     "tip": "nume",
+     "intrebare": "Cum se reprezintă un avort spontan într-un arbore genealogic?",
+     "raspuns": "punct negru pe linie verticală",
+     "variante": [
+      "romb gol",
+      "pătrat tăiat cu o linie oblică",
+      "cerc cu punct în centru"
+     ],
+     "leg": "t:arbore genealogic",
+     "context": "Avortul spontan se reprezintă printr-un punct mic negru la capătul unei linii verticale.",
+     "sursa": "Pașcanu 2005, p. 99"
+    },
+    {
+     "id": "pascanu2005-c9-d9",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Câte tipuri de transmitere monogenică (mendeliană) sunt clasificate în funcție de cromozom și exprimare?",
+     "raspuns": "5",
+     "variante": [
+      "3",
+      "4",
+      "6"
+     ],
+     "leg": "t:dominant",
+     "context": "Cele 5 tipuri sunt: autozomal dominantă, autozomal recesivă, heterozomal dominantă legată de X, heterozomal recesivă legată de X și holandrică (legată de Y).",
+     "sursa": "Pașcanu 2005, p. 101"
+    },
+    {
+     "id": "pascanu2005-c9-d10",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Ce proporție dintre trăsăturile și bolile monogenice se transmite autozomal dominant?",
+     "raspuns": "50%",
+     "variante": [
+      "30%",
+      "10%",
+      "75%"
+     ],
+     "leg": "t:dominant",
+     "context": "Dintre trăsăturile și bolile cu determinare monogenică, 50% se transmit autozomal dominant, 30% autozomal recesiv și ~10% legat de X.",
+     "sursa": "Pașcanu 2005, p. 101"
+    },
+    {
+     "id": "pascanu2005-c9-d11",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Ce proporție dintre trăsăturile și bolile monogenice se transmite autozomal recesiv?",
+     "raspuns": "30%",
+     "variante": [
+      "50%",
+      "25%",
+      "10%"
+     ],
+     "leg": "t:alela",
+     "context": "Dintre trăsăturile și bolile cu determinare monogenică, 30% au transmitere autozomal recesivă.",
+     "sursa": "Pașcanu 2005, p. 101"
+    },
+    {
+     "id": "pascanu2005-c9-d12",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Ce proporție dintre trăsăturile și bolile monogenice se transmite legat de cromozomul X?",
+     "raspuns": "aproximativ 10%",
+     "variante": [
+      "30%",
+      "50%",
+      "25%"
+     ],
+     "leg": "t:cromozomul x",
+     "context": "Aproximativ 10% dintre trăsăturile și bolile cu determinare monogenică se transmit legat de X.",
+     "sursa": "Pașcanu 2005, p. 101"
+    },
+    {
+     "id": "pascanu2005-c9-d13",
+     "modul": "42",
+     "tip": "valoare",
+     "intrebare": "În ce interval variază riscul de recurență în transmiterea autozomal dominantă (când cel puțin un părinte este afectat)?",
+     "raspuns": "50–100%",
+     "variante": [
+      "25–50%",
+      "25–75%",
+      "0–50%"
+     ],
+     "leg": "t:risc de recurenta",
+     "context": "În ereditatea autozomal dominantă riscul de recurență variază între 50% (Aa × aa), 75% (Aa × Aa) și 100% (când cel puțin un părinte este AA).",
+     "sursa": "Pașcanu 2005, pp. 102–103"
+    },
+    {
+     "id": "pascanu2005-c9-d14",
+     "modul": "50",
+     "tip": "nume",
+     "intrebare": "Ce factor parental constituie un factor de risc pentru apariția mutațiilor de novo?",
+     "raspuns": "vârsta paternă avansată",
+     "variante": [
+      "vârsta maternă sub 20 de ani",
+      "căsătoria consangvină între veri",
+      "inactivarea cromozomului X"
+     ],
+     "leg": "t:mutatie de novo",
+     "context": "Vârsta paternă avansată constituie un factor de risc pentru apariția mutațiilor de novo.",
+     "sursa": "Pașcanu 2005, p. 104"
+    },
+    {
+     "id": "pascanu2005-c9-d15",
+     "modul": "42",
+     "tip": "valoare",
+     "intrebare": "Care este riscul de recurență într-o boală autozomal recesivă dacă ambii părinți sunt sănătoși purtători (Aa × Aa)?",
+     "raspuns": "25%",
+     "variante": [
+      "50%",
+      "75%",
+      "100%"
+     ],
+     "leg": "t:risc de recurenta",
+     "context": "Din căsătoria Aa × Aa rezultă 1 AA + 2 Aa + 1 aa, deci 75% sănătoși și 25% bolnavi.",
+     "sursa": "Pașcanu 2005, pp. 104–105"
+    },
+    {
+     "id": "pascanu2005-c9-d16",
+     "modul": "42",
+     "tip": "valoare",
+     "intrebare": "Care este riscul de recurență în pseudodominanță (un părinte bolnav aa și celălalt purtător Aa)?",
+     "raspuns": "50%",
+     "variante": [
+      "25%",
+      "75%",
+      "100%"
+     ],
+     "leg": "t:pseudodominanta",
+     "context": "În pseudodominanță (Aa × aa → 2 Aa + 2 aa), două generații succesive sunt afectate și riscul de recurență este de 50%.",
+     "sursa": "Pașcanu 2005, pp. 104–105"
+    },
+    {
+     "id": "pascanu2005-c9-d17",
+     "modul": "42",
+     "tip": "formula",
+     "intrebare": "Ce termen din ecuația Hardy-Weinberg a frecvențelor genotipice reprezintă frecvența purtătorilor sănătoși (heterozigoților)?",
+     "raspuns": "2pq",
+     "variante": [
+      "q²",
+      "p²",
+      "p + q"
+     ],
+     "leg": "t:legea hardy-weinberg",
+     "context": "În legea Hardy-Weinberg, p² este frecvența homozigoților dominanți, 2pq frecvența purtătorilor sănătoși, iar q² frecvența homozigoților recesivi bolnavi.",
+     "sursa": "Pașcanu 2005, p. 105"
+    },
+    {
+     "id": "pascanu2005-c9-d18",
+     "modul": "48",
+     "tip": "lista",
+     "intrebare": "Ce boli sunt date ca exemple de transmitere autozomal dominantă?",
+     "raspuns": "neurofibromatoza, polidactilia, sindromul Marfan, acondroplazia, osteogeneza imperfectă, coreea Huntington",
+     "variante": [
+      "fibroza chistică, fenilcetonuria, boala Gaucher, anemia falciformă",
+      "hemofilia, distrofia musculară Duchenne, daltonismul, boala Fabry",
+      "rahitismul hipofosfatemic rezistent la vitamina D și incontinentia pigmenti"
+     ],
+     "leg": "t:dominant",
+     "context": "Alte exemple autozomal dominante menționate: brahidactilia, clinodactilia, polipoza intestinală și sferocitoza ereditară.",
+     "sursa": "Pașcanu 2005, p. 103"
+    },
+    {
+     "id": "pascanu2005-c9-d19",
+     "modul": "48",
+     "tip": "lista",
+     "intrebare": "Ce boli sunt date ca exemple de transmitere autozomal recesivă?",
+     "raspuns": "fibroza chistică, fenilcetonuria, galactozemia, boala Gaucher, mucopolizaharidozele, anemia falciformă, talasemiile",
+     "variante": [
+      "sindromul Marfan, acondroplazia, neurofibromatoza, coreea Huntington",
+      "hemofilia, daltonismul, distrofia musculară Duchenne, sindromul X fragil",
+      "rahitismul familial hipofosfatemic rezistent la vitamina D și incontinentia pigmenti"
+     ],
+     "leg": "t:alela",
+     "context": "Bolile autozomal recesive (inclusiv albinismul și alcaptonuria) sunt în general grave și se manifestă precoce.",
+     "sursa": "Pașcanu 2005, pp. 106, 113"
+    },
+    {
+     "id": "pascanu2005-c9-d20",
+     "modul": "48",
+     "tip": "lista",
+     "intrebare": "Ce boli sunt date ca exemple de transmitere heterozomal dominantă legată de X?",
+     "raspuns": "rahitismul familial hipofosfatemic rezistent la vitamina D și incontinentia pigmenti",
+     "variante": [
+      "hemofilia, daltonismul și distrofia musculară Duchenne",
+      "fibroza chistică, alcaptonuria și fenilcetonuria",
+      "acondroplazia, sferocitoza ereditară și polidactilia"
+     ],
+     "leg": "t:cromozomul x",
+     "context": "Exemplele clasice de transmitere heterozomal dominantă legată de X sunt rahitismul familial hipofosfatemic rezistent la vitamina D și incontinentia pigmenti.",
+     "sursa": "Pașcanu 2005, p. 107"
+    },
+    {
+     "id": "pascanu2005-c9-d21",
+     "modul": "48",
+     "tip": "lista",
+     "intrebare": "Ce boli sunt date ca exemple de transmitere heterozomal recesivă legată de X?",
+     "raspuns": "distrofia musculară Duchenne, sindromul X fragil, hemofilia, daltonismul, boala Fabry",
+     "variante": [
+      "rahitismul familial hipofosfatemic și incontinentia pigmenti",
+      "boala Gaucher, galactozemia, fenilcetonuria și talasemiile",
+      "osteogeneza imperfectă, polipoza intestinală și coreea Huntington"
+     ],
+     "leg": "t:cromozomul x",
+     "context": "În transmiterea heterozomal recesivă legată de X sunt afectați în general bărbații hemizigoți, iar riscul la băieți variază între 50 și 100%.",
+     "sursa": "Pașcanu 2005, p. 111"
+    },
+    {
+     "id": "pascanu2005-c9-d22",
+     "modul": "33b",
+     "tip": "valoare",
+     "intrebare": "În ce proporție din celulele organismului trebuie să rămână activ cromozomul X mutant (prin lyonizare) pentru ca o femeie să devină heterozigotă manifestă?",
+     "raspuns": "peste jumătate (>50%)",
+     "variante": [
+      "exact 25%",
+      "sub 10%",
+      "100% din celule"
+     ],
+     "leg": "t:heterozigota manifesta",
+     "context": "Femeile heterozigote pot manifesta boala atenuat dacă cromozomul X purtător de mutație rămâne activ în peste jumătate din celule în urma procesului de lyonizare.",
+     "sursa": "Pașcanu 2005, p. 111"
+    },
+    {
+     "id": "pascanu2005-c9-d23",
+     "modul": "42",
+     "tip": "valoare",
+     "intrebare": "În ce proporție vor moșteni acondroplazia copiii viabili ai doi parteneri afectați (mutație dominantă letală la homozigotul dominant)?",
+     "raspuns": "2/3 (66,7%)",
+     "variante": [
+      "75%",
+      "50%",
+      "100%"
+     ],
+     "leg": "t:risc de recurenta",
+     "context": "Ambii părinți afectați sunt heterozigoți (Aa × Aa → 1 AA letal, 2 Aa afectați, 1 aa sănătos), deci 2 din 3 copii supraviețuitori sunt afectați.",
+     "sursa": "Pașcanu 2005, p. 113"
     }
    ],
    "casete": {
