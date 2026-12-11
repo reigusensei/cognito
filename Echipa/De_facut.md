@@ -1,4 +1,4 @@
-# Planul Cognito · 11 decembrie 2026, 22:50
+# Planul Cognito · 11 decembrie 2026, 23:10
 
 **Regula (Andrei, 11.12):** trei fire în paralel, sistemul AI primul. În fiecare fir, pașii vin unul după altul. Un fir are un singur agent odată. În date scrie un singur agent odată. Fără date de calendar.
 
@@ -21,7 +21,7 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 | 6 | Al doilea cititor: alt furnizor citește planul și sarcinile scrise de Octopus; părerea ajunge la Andrei în cuvinte simple | Gemini acum, GPT de marți | prima citire făcută (sarcina 43b); se repetă la fiecare plan sau sarcină mare |
 | 7 | Consumul: modelul ales pe sarcină (`Model:`, făcut în 46b); ce se încarcă la pornirea unei sarcini și producția la `Efort: medium`, sarcina 49: pornirea unei sesiuni Claude din coadă a scăzut de la circa 30,7 k la circa 13 k tokeni (estimat; se confirmă la următoarea sarcină); producția la `Efort: medium` nu s-a putut rula din sandbox și se măsoară la următorul capitol real, cerut direct cu `Efort: medium`; consumul unei sesiuni Corvus: citit de Gemini (sarcina 50): pornirea ar scădea de la 38 KB la circa 21 KB dacă salvarea, harta materiei, auditul și regulile echipei s-ar citi doar la nevoie | Claude Code, Gemini | 49 în coadă; împărțirea protocoalelor: aprobată de Andrei pe 11.12; ciornele le scrie Gemini (sarcina 53), le verifică și le aplică Octopus |
 
-**Ce mai trebuie ca firul 1 să se închidă (11.12, 22:40; Andrei: „tot ce ține de AI”, nimic din material până atunci):** MCP Cognito (sarcina 55: serverul e făcut și probat de Octopus la `initialize` și la lista uneltelor; rămâne legarea, de către Andrei); comparația verificatorilor, în locul lui Promptfoo (sarcina 56, în lucru); proba RTK (instalat de Andrei pe 11.12; cifrele vin în raportul sarcinii 55); commitul și capturile aplicației făcute de dirijor, nu din Terminal (sarcina 58; commitul sarcinii 42 l-a făcut Octopus). MCP PubMed: acoperit de căutarea pe web a lui Octopus din chat; agenții din coadă n-au rețea. Proba cu un capitol real produs fără intervenție se face la primul capitol din firul 3, când se reia materialul.
+**Ce mai trebuie ca firul 1 să se închidă (11.12, 22:40; Andrei: „tot ce ține de AI”, nimic din material până atunci):** MCP Cognito (sarcina 55: serverul e făcut și probat de Octopus la `initialize` și la lista uneltelor; rămâne legarea, de către Andrei); comparația verificatorilor, în locul lui Promptfoo (sarcina 56: codul e pe `main`, adus de Octopus, fiindcă sandboxul n-a putut scrie `Sistem/pachet_verificare.py`; cele 6 probe noi trec; rămân închiderea sarcinii din panou și rularea reală, ciorna 59, pe capitolul XIII); proba RTK (instalat de Andrei pe 11.12; cifrele vin în raportul sarcinii 55); commitul și capturile aplicației făcute de dirijor, nu din Terminal (sarcina 58; commitul sarcinii 42 l-a făcut Octopus). MCP PubMed: acoperit de căutarea pe web a lui Octopus din chat; agenții din coadă n-au rețea. Proba cu un capitol real produs fără intervenție se face la primul capitol din firul 3, când se reia materialul.
 
 **Făcut pe 11.12, seara:** împărțirea protocoalelor în „pornire” și „la nevoie” (Nucleu v1.30, Corvus v3.13, Apis v1.34, Tyto v1.33, șase fișiere la nevoie; pornirea unei sesiuni Corvus: 40,1 KB → 26,9 KB). Pachetul de pornire e același pentru cei trei asistenți: `AGENTS.md`, Nucleul și protocolul cerut. Instrucțiunile Octopus sunt la zi (secțiunea „Planul și răspunsurile”).
 
@@ -55,13 +55,15 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 | Agent | Rol | Acum |
 |---|---|---|
 | Octopus (chat) | planul, fișierele de sarcină, arbitrajul pe scan, protocoalele | firul 1, pasul 4 |
-| Claude Code | codul (dirijor, registru, aplicație) | sarcina 56, apoi 58 |
+| Claude Code | codul (dirijor, registru, aplicație) | sarcina 58 (după închiderea sarcinii 56) |
 | Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | liber |
 | GPT (Codex) | a treia verificare, revizia codului, Corvus | liber; cota săptămânală 6%, revine marți 15.12 |
 | Modelul local | extracția Apis | liber |
 
 ## Ce așteaptă Andrei
-- Firul 1: leagă MCP Cognito la Claude Code și la Claude Desktop (comenzile sunt în raportul sarcinii 55) și rulează `rtk gain` în Terminal, ca să avem cifrele RTK.
+- Firul 1: în panou, „Închide…” la comparația verificatorilor (motiv: adusă pe `main` de Octopus), apoi pornește ciorna comparației pe capitolul XIII.
+- Firul 1: MCP Cognito nu pornește în Claude Desktop („No se ha podido iniciar cognito”, 22:49). Serverul merge cu Python 3.9 și mediu gol (probat de Octopus); cauza e pe Mac. De copiat jurnalul: `cp ~/Library/Logs/Claude/mcp-server-cognito*.log ~/Desktop/Medicina/Cognito/Lucru/`.
+- Firul 1: `rtk gain` în Terminal, pentru cifrele RTK.
 - Când pagina de stare cere „Închide Tyto și Tyto nou”: le închide, iar instalarea pornește singură (proba din sarcina 46b).
 - Unde face Corvus: cu GPT (de marți) sau cu Claude.
 - Care examen e primul.
@@ -69,6 +71,7 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 - GPT Pro: se cumpără când apare una dintre condițiile de mai jos.
 
 ## Protocoale, la zi
+- Regulă pentru sarcinile scrise de Octopus: o sarcină care schimbă un script din `Sistem/` are în antet `Scrie în Sistem: da`; fără el, agentul nu-și poate aduce munca pe `main` (sarcina 56, 11.12).
 - 11.12: Nucleu v1.29 (§3: punctul „Coada”, rolurile de acum, al doilea cititor), cu acordul lui Andrei.
 - 11.12, seara: Nucleu v1.30, Corvus v3.13, Apis v1.34, Tyto v1.33 și fișierele citite la nevoie (`Salvare_harta.md`, `Audit.md`, `Corvus_harta_materiei.md`, `Corvus_final.md`, `Faze.md`, `Sistem_echipa.md`), cu acordul lui Andrei pentru cele cinci clarificări. De urmărit la prima sesiune Corvus: citește `Salvare_harta.md` înainte de bloc și `Corvus_harta_materiei.md` la un material nou.
 - Trimiterile din `Tyto-nou/AGENTS.md`, `Aplicatia/AGENTS.md` și `Aplicatia/REGISTRU.md` duc acum la `Protocoale/Sistem_echipa.md`. `Aplicatia/AGENTS.md` avea deja schimbări necomise ale altcuiva: rândul e schimbat, commitul nu e făcut.
