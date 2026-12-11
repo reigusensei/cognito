@@ -1332,6 +1332,7 @@ class Dirijor:
         # fără bandă, sarcina face totul, iar scrierea ei în Sistem/ ia oricum lacătul benzii de date.
         self.banda_curenta = None
         self._date_tinut = False
+        self._paza = None                    # paza datelor a rulării curente (`ruleaza`, sarcina 67)
 
     # --- Benzile -------------------------------------------------------------------------------
     @contextmanager
@@ -2017,7 +2018,7 @@ class Dirijor:
             if not plan:
                 print("Sarcinile au deja rezultat publicat.")
                 return
-            scriu = [nr for nr, s in plan.items() if s.scrie_sistem]
+            scriu = [nr for nr, s in plan.items() if self.scrie_in_date(s)]
             if scriu and tyto_deschis():
                 raise RuntimeError("Închide Tyto și Tyto nou: sarcinile " + ", ".join(scriu)
                                    + " scriu în Sistem/.")
@@ -2057,7 +2058,7 @@ class Dirijor:
                     if self.citeste_stare(nr).get("faza") != "produs":
                         dupa = [job(s, s.fisier.stem, self.grup_lucru(s), "lucru", dupa)]
                     ids[nr] = job(s, s.fisier.stem + SUFIX_SCRIERE, BANDA_DATE, "date", dupa)
-                elif s.scrie_sistem:
+                elif self.scrie_in_date(s):
                     ids[nr] = job(s, s.fisier.stem, BANDA_DATE, "date", dupa)
                 else:
                     ids[nr] = job(s, s.fisier.stem, self.grup_lucru(s), "lucru", dupa)
@@ -2131,22 +2132,23 @@ class Dirijor:
         return r.returncode == 0, mesaj
 
     def pazeste_datele(self, s, inainte, necunoscut):
+        """False dacă datele au picat verificarea (coada e oprită); altfel True."""
         dupa = instantaneu_date(s.dosar)
         if not necunoscut and dupa == inainte:
-            return
+            return True
         # Sub lacătul benzii de date: verificarea nu vede o scriere pe jumătate a altei sarcini. Cu benzile în
         # paralel, schimbarea poate veni și de la o scriere din banda de date; verificarea o acoperă oricum.
         with self.banda_date(s.fisier.stem, "verificarea datelor"):
-            self._pazeste_datele(s, inainte, instantaneu_date(s.dosar))
+            return self._pazeste_datele(s, inainte, instantaneu_date(s.dosar))
 
     def _pazeste_datele(self, s, inainte, dupa):
         trecut, mesaj = self.verifica_datele(s.dosar)
         if trecut is None:
-            return
+            return True
         if trecut:
             scrie(self.stari / "date_ok.json", json.dumps(
                 {"ora": time.time(), "sarcina": s.fisier.stem}, ensure_ascii=False) + "\n")
-            return
+            return True
         noi = [c for c in dupa["copii"] if c not in inainte["copii"]]
         ok = obiect((self.stari / "date_ok.json").read_text(encoding="utf-8")) \
             if (self.stari / "date_ok.json").is_file() else {}
@@ -2177,6 +2179,7 @@ class Dirijor:
             self.stare()
         except (OSError, ValueError):
             pass
+        return False
 
     # --- Pornire, reluare, închidere ----------------------------------------------------------
     def numere_coada(self):
@@ -2218,7 +2221,7 @@ class Dirijor:
         plan.sort(key=lambda nr: not self.sarcina(nr).prioritate)      # stabil: apoi după număr
         # Doar scrierile în Sistem/ așteaptă Tyto închis: sarcinile care și le declară și pasul de scriere
         # al verificărilor și producțiilor gata de promovat sau de aplicat. Restul pornesc.
-        scriu = [nr for nr in plan if self.sarcina(nr).scrie_sistem
+        scriu = [nr for nr in plan if self.scrie_in_date(self.sarcina(nr))
                  or (self.sarcina(nr).pas_de_scriere and self.citeste_stare(nr).get("faza") == "produs")]
         # Instalarea aplicațiilor (după lucrul unei sarcini cu „Construiește:”) așteaptă și ea Tyto închis.
         instalari = [nr for nr in plan if self.sarcina(nr).construieste
@@ -2230,7 +2233,7 @@ class Dirijor:
                 print("Așteaptă Tyto închis (scriu în Sistem/ sau instalează aplicația): "
                       + ", ".join(scriu + instalari) + ".")
         # O sarcină din banda de date al cărei agent lucrează la alta așteaptă, ca să nu țină banda degeaba.
-        ocupati = [nr for nr in plan if self.sarcina(nr).scrie_sistem and nr not in oprite
+        ocupati = [nr for nr in plan if self.scrie_in_date(self.sarcina(nr)) and nr not in oprite
                    and self.agent_ocupat(self.sarcina(nr).lucrator)]
         oprite.update(ocupati)
         if ocupati and not automat:
@@ -2562,6 +2565,15 @@ class Dirijor:
                 stare["faza"] = "produs"
                 self.salveaza(nr, stare)
                 print(f"Sarcina {nr}: reiau construirea.")
+                faza = "produs"
+            if faza == "neconfirmat" and forteaza and ("promovare" in stare or "aplicare" in stare):
+                # Sarcina 67: pasul de scriere s-a oprit nepublicat (întrerupt, neîncheiat sau cu datele picate).
+                # După controlul lui Andrei, se publică fără o nouă promovare sau aplicare.
+                for camp in ("motiv", "fara_scrieri", "amanare"):
+                    stare.pop(camp, None)
+                stare["faza"] = "produs"
+                self.salveaza(nr, stare)
+                print(f"Sarcina {nr}: se publică fără o nouă scriere în date.")
                 faza = "produs"
             if faza == "neconfirmat":
                 fara_scrieri = stare.get("fara_scrieri")
@@ -3151,6 +3163,14 @@ class Dirijor:
             total = len(st.get("sablon_verdicte") or {}) or len(p.get("promovate", [])) + len(p.get("arbitraj", {}))
             arbitraj = len(p.get("arbitraj", {}))
             n = len(p.get("promovate", []))
+            if p.get("neconfirmata"):
+                # Sarcina 67 (defectul 3): o promovare neîncheiată nu spune „niciuna n-a intrat”.
+                sigur = (f"{n} {'a intrat' if n == 1 else 'au intrat'} sigur" if n else "niciuna nu a intrat sigur")
+                if total == 1 and not n:
+                    return ("Intrarea grilei verificate în banca ta de întrebări s-a întrerupt; nu se știe dacă a "
+                            "intrat, așa că trebuie controlată.")
+                return (f"Intrarea celor {total} grile verificate în banca ta de întrebări s-a întrerupt: {sigur}, "
+                        "iar pentru celelalte nu se știe, așa că trebuie controlate.")
             rand = (f"Din {total} {'grilă verificată' if total == 1 else 'grile verificate'}, "
                     + (f"{n} {'a intrat singură' if n == 1 else 'au intrat singure'} în banca ta de întrebări."
                        if n else "niciuna n-a intrat singură în banca ta de întrebări."))
@@ -3216,19 +3236,30 @@ class Dirijor:
             cod = self.comite_codex(s, stare)
             if cod is not None:
                 return cod
+        # Sarcina 67 (defectele 2 și 3): o promovare sau o aplicare întreruptă ori neîncheiată nu se publică.
+        # Sarcina se oprește („De decis”), iar cele dependente nu pornesc; după control, `reia N --forteaza`
+        # o publică fără o nouă scriere (cu avertismentul în rezultat), sau `inchide N`.
+        dupa_control = f" După control: `reia {s.nr} --forteaza` (publică fără o nouă scriere) sau `inchide {s.nr}`."
         if s.tip == "verificare":
             if "promovare" not in stare:
+                lot = Path(stare["pachet"]) / "promovare.json"
                 if stare.get("promovare_pornita"):
                     stare["promovare"] = {"promovate": [], "arbitraj": {}, "neconfirmata": (
                         "aplicarea automată a pornit și nu s-a confirmat; controlează grilele în registru "
-                        f"și `{Path(stare['pachet']) / 'promovare.json'}` înainte de o nouă aplicare.")}
-                else:
-                    if tyto_deschis():
-                        print("Tyto este deschis; promovarea grilelor așteaptă.", flush=True)
-                        return 75
-                    stare["promovare_pornita"] = True
-                    self.salveaza(s.nr, stare)
-                    stare["promovare"] = self.promoveaza(s, stare)
+                        f"și `{lot}` înainte de o nouă aplicare.")}
+                    return self.opreste_scrierea(s, stare, "Promovarea grilelor a fost întreruptă și nu s-a "
+                                                 f"confirmat; controlează registrul și `{lot}`." + dupa_control)
+                if tyto_deschis():
+                    print("Tyto este deschis; promovarea grilelor așteaptă.", flush=True)
+                    return 75
+                stare["promovare_pornita"] = True
+                self.salveaza(s.nr, stare)
+                stare["promovare"] = self.promoveaza(s, stare)
+                if stare["promovare"].get("neconfirmata"):
+                    n = len(stare["promovare"]["promovate"])
+                    return self.opreste_scrierea(s, stare, (
+                        f"Promovarea grilelor nu s-a încheiat ({stare['promovare']['eroare']}); {n} confirmate, "
+                        f"restul nesigure. Controlează registrul și `{lot}`.") + dupa_control)
                 self.salveaza(s.nr, stare)
             stare["rezultat"] = self.text_verificare(s, stare)
         if s.tip == "productie":
@@ -3237,6 +3268,9 @@ class Dirijor:
                     stare["aplicare"] = {"neconfirmata": (
                         "aplicarea a pornit și nu s-a confirmat; rulează `python3 Sistem/importa.py --recupereaza` "
                         f"și controlează registrul înainte de a aplica din nou `{Path(stare['pachet']) / CAPITOL}`.")}
+                    return self.opreste_scrierea(s, stare, (
+                        "Aplicarea capitolului a fost întreruptă și nu s-a confirmat; rulează "
+                        "`python3 Sistem/importa.py --recupereaza` și controlează registrul.") + dupa_control)
                 else:
                     if tyto_deschis():
                         print("Tyto este deschis; aplicarea capitolului așteaptă.", flush=True)
@@ -3249,16 +3283,28 @@ class Dirijor:
                         curat = aplicare["cod"] is not None and "EROARE:" in aplicare["iesire"]
                         if curat:
                             stare.pop("aplicare_pornita")
+                        else:
+                            # Ca la o aplicare întreruptă: după control, `reia --forteaza` publică fără a reaplica.
+                            stare["aplicare"] = {"neconfirmata": (
+                                "aplicarea a eșuat fără confirmare; rulează `python3 Sistem/importa.py "
+                                "--recupereaza` și controlează registrul înainte de a aplica din nou "
+                                f"`{Path(stare['pachet']) / CAPITOL}`.")}
                         stare.update(faza="neconfirmat", fara_scrieri=False, motiv=(
                             "Aplicarea capitolului a eșuat după proba reușită: " + aplicare["iesire"][-400:]
                             + (" Reia cu `dirijor.py reia " + s.nr + " --forteaza` (doar aplicarea)." if curat else
-                               " Rulează `python3 Sistem/importa.py --recupereaza` și controlează registrul.")))
+                               " Rulează `python3 Sistem/importa.py --recupereaza` și controlează registrul."
+                               + dupa_control)))
                         self.salveaza(s.nr, stare)
                         print(stare["motiv"], flush=True)
                         return 1
                     stare["aplicare"] = aplicare
                 self.salveaza(s.nr, stare)
             stare["rezultat"] = self.text_productie(s, stare)
+        if s.pas_de_scriere and not self.pazeste_scrierea(s):
+            # Sarcina 67 (defectul 6): paza datelor, cu banda ținută, înainte de „publicat”.
+            return self.opreste_scrierea(s, stare, (
+                f"Datele au picat verificarea după {'promovare' if s.tip == 'verificare' else 'aplicare'} "
+                "(vezi `Echipa/PAUZA`); sarcina nu s-a publicat.") + dupa_control)
         continut = stare["rezultat"].rstrip() + "\n"
         rezultate = {"rezultat.md": continut}
         if s.tip == "apis-local":
@@ -3303,6 +3349,13 @@ class Dirijor:
             self.curata_copii_sigur()
         return 0
 
+    def opreste_scrierea(self, s, stare, motiv):
+        """Pasul de scriere se oprește nepublicat, cu posibile scrieri: ajunge la „De decis”."""
+        stare.update(faza="neconfirmat", fara_scrieri=False, motiv=motiv)
+        self.salveaza(s.nr, stare)
+        print(motiv, flush=True)
+        return 1
+
     def ruleaza(self, nr, amana=False):
         """amana=True (în coadă): limita și dependențele neterminate eliberează locul, nu așteaptă în el."""
         self.verifica_pauza()
@@ -3310,18 +3363,31 @@ class Dirijor:
         dosar = self.marcaj(nr).parent
         dosar.mkdir(mode=0o700, parents=True, exist_ok=True)
         # O sarcină care își declară scrierile în Sistem/ ține banda de date de la început până după paza datelor.
-        banda = self.banda_date(s.fisier.stem, "sarcina") if s.scrie_sistem else nullcontext()
+        banda = self.banda_date(s.fisier.stem, "sarcina") if self.scrie_in_date(s) else nullcontext()
         with lacat(dosar / "lucru.lock"), banda:
-            inainte = instantaneu_date(s.dosar)
             # O rulare întreruptă poate fi scris orice: verificarea datelor se face oricum.
-            necunoscut = self.citeste_stare(nr).get("faza") == "in_lucru"
+            # Sarcina 67 (defectul 6): pasul de scriere (promovarea, aplicarea) face paza el însuși, cu banda de
+            # date ținută și înainte de „publicat”; aici rămâne doar dacă n-a făcut-o.
+            self._paza = {"inainte": instantaneu_date(s.dosar),
+                          "necunoscut": self.citeste_stare(nr).get("faza") == "in_lucru", "facuta": False}
             try:
                 # Lacătul agentului se eliberează înainte de paza datelor (care cere banda de date):
                 # ordinea e mereu banda de date → agent, deci fără blocaj între procese.
                 with ExitStack() as agent:
                     return self._ruleaza(s, dosar, amana, agent)
             finally:
-                self.pazeste_datele(s, inainte, necunoscut)
+                paza, self._paza = self._paza, None
+                if not paza["facuta"]:
+                    self.pazeste_datele(s, paza["inainte"], paza["necunoscut"])
+
+    def pazeste_scrierea(self, s):
+        """Paza datelor după pasul de scriere, cu banda de date ținută (o singură dată pe rulare).
+        True dacă datele sunt bune sau neatinse; în afara lui `ruleaza`, nimic de păzit aici."""
+        paza = getattr(self, "_paza", None)
+        if not paza or paza["facuta"]:
+            return True
+        paza["facuta"] = True
+        return self.pazeste_datele(s, paza["inainte"], paza["necunoscut"])
 
     def scrieri_interzise(self, s):
         """Sarcina 46b: o sarcină cu text liber fără „Scrie în Sistem: da” nu poate scrie în Sistem/ (al lui
@@ -3332,6 +3398,21 @@ class Dirijor:
         if (s.dosar / "Sistem").is_dir():
             sisteme.append(s.dosar / "Sistem")
         return tuple(dict.fromkeys(str(x.resolve()) for x in sisteme))
+
+    def scrieri_nepazite(self, s):
+        """Sarcina 67 (revizia lui Gemini, defectul 1): codex (`--sandbox workspace-write -C dosar`) și agy
+        (`--sandbox`) pot scrie oriunde în dosarul sarcinii; Sistem/ nu li se poate interzice ca lui claude.
+        Dacă datele reale (Sistem/ al lui Cognito) sunt în dosarul lor, sarcina e tratată ca una cu
+        „Scrie în Sistem: da”: așteaptă Tyto închis și ține banda de date. Într-o copie de lucru (alt dosar)
+        lucrează în paralel, ca până acum."""
+        if s.scrie_sistem or not s.text_liber or s.lucrator not in ("codex", "agy"):
+            return False
+        sistem = (self.radacina / "Sistem").resolve()
+        return sistem.is_dir() and sistem.is_relative_to(s.dosar.resolve())
+
+    def scrie_in_date(self, s):
+        """Sarcina poate scrie în date în timpul lucrului: își declară scrierile sau nu i se pot interzice."""
+        return s.scrie_sistem or self.scrieri_nepazite(s)
 
     def agent_ocupat(self, agent):
         cale = self.stari / f"agent-{agent}.lock"
@@ -3360,7 +3441,11 @@ class Dirijor:
             print("Lucrul s-a terminat; promovarea sau aplicarea trece prin banda de date.", flush=True)
             return 0
         with self.banda_date(s.fisier.stem, "promovare" if s.tip == "verificare" else "aplicare"):
-            return self.publica(s, stare)
+            try:
+                return self.publica(s, stare)
+            finally:
+                # Și când pasul se oprește înainte de publicare (sau aruncă): paza, înainte de eliberarea benzii.
+                self.pazeste_scrierea(s)
 
     def amana(self, nr, stare, motiv):
         stare["amanare"] = motiv
@@ -3459,7 +3544,7 @@ class Dirijor:
                                                      f"{ora_scurta(stare['reluare'])}")
                     time.sleep(min(60, ramas))
                 self.verifica_pauza()
-                if s.scrie_sistem and tyto_deschis():
+                if self.scrie_in_date(s) and tyto_deschis():
                     stare.update(faza="tyto_deschis", motiv=f"Tyto este deschis ({TYTO_DETALIU}).")
                     self.salveaza(nr, stare)
                     print(stare["motiv"])
@@ -3681,7 +3766,7 @@ class Dirijor:
                 arbitraj[i] = motive
             else:
                 sigure[i] = v
-        promovate = []
+        promovate, neconfirmate, eroare = [], [], ""
         if sigure:
             lot = pachet / "promovare.json"
             scrie(lot, json.dumps(sigure, ensure_ascii=False, indent=2) + "\n")
@@ -3691,7 +3776,11 @@ class Dirijor:
                                    cwd=s.dosar, text=True, capture_output=True, timeout=1800)
                 iesire, eroare = r.stdout, r.stderr.strip()
             except (OSError, subprocess.SubprocessError) as e:
-                iesire, eroare = "", str(e)
+                # Sarcina 67 (defectul 3): ce a apucat să confirme înainte de timeout rămâne promovat.
+                iesire = getattr(e, "stdout", None) or ""
+                eroare = (f"a depășit {e.timeout:g} s" if isinstance(e, subprocess.TimeoutExpired) else str(e))
+                if isinstance(iesire, bytes):
+                    iesire = iesire.decode("utf-8", "replace")
             for i in sigure:
                 ok = re.search(rf"^OK {re.escape(i)}: ", iesire, re.M)
                 refuz = re.search(rf"^REFUZAT {re.escape(i)}: (.*)$", iesire, re.M)
@@ -3700,9 +3789,19 @@ class Dirijor:
                 else:
                     arbitraj[i] = [f"aplicarea a refuzat: {refuz[1]}" if refuz else
                                    f"aplicarea nu a confirmat grila ({eroare or 'fără mesaj'})"]
+                    if not refuz:
+                        neconfirmate.append(i)
         de_sondat = [i for i in promovate
                      if any((x.split(" · ") + [""])[1] == "OCR" for x in propuse[i].get("semnale") or ())]
-        return {"promovate": promovate, "arbitraj": arbitraj, "de_sondat": de_sondat}
+        rezultat = {"promovate": promovate, "arbitraj": arbitraj, "de_sondat": de_sondat}
+        if neconfirmate:
+            # Aplicarea s-a oprit (timeout, eroare) înainte să spună ce a făcut cu aceste grile: pot fi scrise.
+            rezultat["eroare"] = " ".join((eroare or "fără mesaj").split())[-300:]
+            rezultat["neconfirmata"] = (
+                f"aplicarea automată nu s-a încheiat ({rezultat['eroare']}); grilele "
+                + ", ".join(f"`{i}`" for i in neconfirmate) + " pot fi intrate în bancă sau nu. Controlează-le "
+                f"în registru și `{pachet / 'promovare.json'}` înainte de o nouă aplicare.")
+        return rezultat
 
     def text_verificare(self, s, stare):
         pachet = Path(stare["pachet"])

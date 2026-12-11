@@ -656,9 +656,156 @@ else:
             with self.assertRaises(KeyboardInterrupt):
                 self.d.ruleaza("1")
         self.assertEqual(self.d.citeste_stare("1")["faza"], "produs")
+        # Sarcina 67 (defectul 2): promovarea întreruptă nu se publică; ajunge la „De decis”, iar cele
+        # dependente nu pornesc. Până la sarcina 67, aici se publica (0, „publicat”).
+        self.sarcina("2", "claude", dupa="1")
+        self.assertEqual(self.d.ruleaza("1"), 1)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual((stare["faza"], stare["fara_scrieri"]), ("neconfirmat", False))
+        self.assertIn("Promovarea grilelor a fost întreruptă", stare["motiv"])
+        self.assertIn("`1-proba` e oprită și poate avea scrieri", "\n".join(self.d.de_decis()))
+        self.assertEqual(self.d.ruleaza("2"), 1)
+        self.assertEqual(self.d.planifica(automat=False), [])
+        with self.assertRaisesRegex(RuntimeError, "poate avea scrieri"):
+            self.d.reia("1")
+        # După control: publicată fără o nouă aplicare, cu avertismentul.
+        with patch.object(self.d, "adauga"):
+            self.d.reia("1", forteaza=True)
         self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
         self.assertEqual(self.aplicari(pachet), [])
         self.assertIn("nu s-a confirmat", self.rezultat())
+        self.assertIn("nu se știe dacă a intrat", self.d.citeste_stare("1")["pentru_andrei"])
+
+    # --- Revizia lui Gemini, datele (sarcina 67) -------------------------------------------------
+    def verificare_produsa(self, aplica):
+        """O verificare cu două grile sigure, gata de promovat; `aplica` e scriptul simulat al aplicării."""
+        self.sarcina("1", "agy", extra="Tip: verificare\nProfil: proba\n")
+        self.sarcina("2", "claude", dupa="1")
+        pachet = self.dosar / "Lucru/pachet"
+        pachet.mkdir(parents=True)
+        (pachet / VERDICTE).write_text(json.dumps({i: {"verdict": "ok", "motiv": "Probă"} for i in "ab"}))
+        (pachet / "propunere.json").write_text(json.dumps({"grile": {i: {"cheie": "AC", "semnale": []} for i in "ab"}}))
+        (self.dosar / "Sistem").mkdir(exist_ok=True)
+        (self.dosar / "Sistem/pachet_verificare.py").write_text(aplica)
+        self.d.salveaza("1", {"faza": "produs", "lucrator": "agy", "efort": "high", "pachet": str(pachet),
+                              "chei_fixate": {"a": "AC", "b": "AC"}, "sablon_verdicte": {"a": {}, "b": {}},
+                              "incercari": [], "rezultat": "verificare"})
+        return pachet
+
+    def test_promovarea_neincheiata_pastreaza_ce_a_intrat_si_opreste_sarcina(self):
+        # Defectul 3: aplicarea confirmă grila `a`, apoi trece de timp. `b` poate fi intrată sau nu.
+        pachet = self.verificare_produsa("import pathlib, sys, time\n"
+                                         f"open({str(self.dosar / 'aplicari')!r}, 'a').write('x\\n')\n"
+                                         "print('OK a: verificare ok', flush=True)\ntime.sleep(30)\n")
+        rulare = subprocess.run
+
+        def scurt(*args, **kw):
+            if "aplica" in args[0]:
+                kw["timeout"] = 1
+            return rulare(*args, **kw)
+        self.d.banda_curenta = "date"
+        with patch("dirijor.subprocess.run", side_effect=scurt):
+            self.assertEqual(self.d.ruleaza("1"), 1)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual((stare["faza"], stare["fara_scrieri"]), ("neconfirmat", False))
+        self.assertEqual(stare["promovare"]["promovate"], ["a"])
+        self.assertIn("`b`", stare["promovare"]["neconfirmata"])
+        self.assertIn("nu s-a încheiat (a depășit 1 s)", stare["promovare"]["neconfirmata"])
+        self.assertIn("(a depășit 1 s); 1 confirmate", stare["motiv"])
+        self.assertIn("`1-proba` e oprită și poate avea scrieri", "\n".join(self.d.de_decis()))
+        self.assertEqual(self.d.ruleaza("2"), 1)                     # cele dependente nu pornesc
+        with patch.object(self.d, "adauga"):
+            self.d.reia("1", forteaza=True)
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual((self.dosar / "aplicari").read_text(), "x\n")       # fără o nouă aplicare
+        stare = self.d.citeste_stare("1")
+        self.assertEqual(stare["faza"], "publicat")
+        self.assertNotIn("niciuna", stare["pentru_andrei"])
+        self.assertIn("1 a intrat sigur", stare["pentru_andrei"])
+        self.assertIn("**Atenție:** aplicarea automată nu s-a încheiat", self.rezultat())
+
+    def test_refuzul_curat_al_aplicarii_nu_opreste_sarcina(self):
+        # Refuzurile explicite (REFUZAT) sunt sigure: grila nu a intrat, rămâne de arbitrat, sarcina se publică.
+        self.verificare_produsa("import sys\nprint('OK a: verificare ok')\nprint('REFUZAT b: registrul refuză')\n"
+                                "print('1 scrieri efectuate, 1 refuzate.')\nsys.exit(1)\n")
+        self.d.banda_curenta = "date"
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual(stare["faza"], "publicat")
+        self.assertNotIn("neconfirmata", stare["promovare"])
+        self.assertIn("1 a intrat singură", stare["pentru_andrei"])
+
+    def test_paza_datelor_inaintea_publicarii_cu_banda_tinuta(self):
+        # Defectul 6: verificarea bazei se face înainte de „publicat”, fără să elibereze banda de date între ele.
+        pachet = self.verificare_produsa(
+            "import pathlib, sys\n"
+            "pathlib.Path('Sistem/cognito.db').write_text('stricată')\n"
+            "print('OK a: verificare ok')\nprint('OK b: verificare ok')\n")
+        (self.dosar / "Sistem/cognito.db").write_text("bună")
+        (self.dosar / "Sistem/registru.py").write_text(
+            "import json, pathlib, sys\n"
+            "d = pathlib.Path(sys.argv[sys.argv.index('--dosar') + 1])\n"
+            "faza = json.loads((d / 'Echipa/Coada/stare/1/stare.json').read_text())['faza']\n"
+            "open(d / 'paza.txt', 'a').write(faza + '\\n')\n"
+            "if (d / 'Sistem/cognito.db').read_text() != 'bună':\n"
+            "    sys.exit('EROARE: 1 probleme:\\n  itemul a e stricat')\n")
+        tinut = []
+        pazeste = self.d.pazeste_datele
+
+        def urmarita(*args):
+            tinut.append(self.d._date_tinut)
+            return pazeste(*args)
+        comenzi, pueue = self.pueue_simulat()
+        self.d.banda_curenta = "date"
+        with patch.object(self.d, "pazeste_datele", side_effect=urmarita), \
+                patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "stare"):
+            self.assertEqual(self.d.ruleaza("1"), 1)
+        self.assertEqual(tinut, [True])                      # o singură pază, cu banda încă ținută
+        self.assertEqual((self.dosar / "paza.txt").read_text(), "produs\n")      # înainte de „publicat”
+        stare = self.d.citeste_stare("1")
+        self.assertEqual((stare["faza"], stare["fara_scrieri"]), ("neconfirmat", False))
+        self.assertIn("Datele au picat verificarea după promovare", stare["motiv"])
+        self.assertIn(("pause", "--all"), comenzi)
+        self.assertFalse((self.d.marcaj("1").parent / "rezultat.md").exists())
+        self.assertNotIn("pentru_andrei", stare)
+        # După decizia lui Andrei (PAUZA ștearsă), sarcina rămâne oprită, iar cea dependentă nu pornește.
+        (self.d.echipa / "PAUZA").unlink()
+        self.assertEqual(self.d.planifica(automat=False), [])
+        self.assertEqual(self.d.ruleaza("2"), 1)
+
+    def test_codex_si_agy_in_dosarul_datelor_trec_prin_banda_de_date(self):
+        # Defectul 1: codex și agy pot scrie oriunde în dosarul lor; cu datele reale acolo, sarcina lor
+        # așteaptă Tyto închis și ține banda de date, ca una cu „Scrie în Sistem: da”.
+        (self.dosar / "Sistem").mkdir()
+        self.sarcina("1", "codex")
+        self.sarcina("2", "agy")
+        self.sarcina("3", "claude")                        # claude: Sistem/ interzis prin sandbox
+        copie = Path(tempfile.mkdtemp(prefix="cognito-copie-", dir="/tmp"))
+        self.addCleanup(shutil.rmtree, copie, True)
+        (copie / "Sistem").mkdir()                         # o copie de lucru are alt Sistem/, nu datele reale
+        (self.d.coada / "4-proba.md").write_text(f"Lucrător: codex\nDosar: {copie}\n\n# Probă\n")
+        comenzi, pueue = self.pueue_simulat()
+        with patch.object(self.d, "porneste_daemon", return_value={"groups": {}, "tasks": {}}), \
+                patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "stare"):
+            self.d.adauga(["1", "2", "3", "4"])
+        grupuri = {c[c.index("--label") + 1]: c[c.index("--group") + 1] for c in comenzi if c[0] == "add"}
+        self.assertEqual(grupuri, {"1-proba": "date", "2-proba": "date", "3-proba": "lucru-claude",
+                                   "4-proba": "lucru-codex"})
+        with patch("dirijor.tyto_deschis", return_value=True):
+            with self.assertRaisesRegex(RuntimeError, "sarcinile 1, 2 scriu"):
+                self.d.adauga(["1", "2"])
+            self.assertEqual(self.d.ruleaza("1"), 75)
+            self.assertEqual(self.d.citeste_stare("1")["faza"], "tyto_deschis")
+            self.assertEqual(self.d.ruleaza("3"), 0)
+            self.assertEqual(self.d.ruleaza("4"), 0)
+        # Cât ține altă sarcină banda de date, sarcina codex din dosarul datelor așteaptă.
+        tinut = self.tine_lacat(self.d.stari / "date.lock", 1.5)
+        inceput = time.monotonic()
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertGreater(time.monotonic() - inceput, 1)
+        self.assertEqual(tinut.wait(timeout=5), 0)
+        self.assertEqual(self.d.citeste_stare("1")["banda"], "date")
 
     def test_acelasi_furnizor_refuza_sarcina(self):
         pachet = self.pachet_verificare("acelasi_furnizor")
@@ -2216,6 +2363,26 @@ class ProbeProductie(unittest.TestCase):
         self.assertEqual(self.d.ruleaza("1"), 0)
         self.assertEqual(len(self.apeluri_pachet(pachet)), 1)
         self.assertEqual(self.probe.read_text(), "proba\naplicat\n")
+
+    def test_aplicarea_intrerupta_nu_se_publica(self):
+        # Sarcina 67 (defectul 2), la producție: aplicarea întreruptă ajunge la „De decis”, nu la „publicat”.
+        self.productie()
+        with patch.object(self.d, "aplica_productia", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                self.d.ruleaza("1")
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "produs")
+        self.assertEqual(self.d.ruleaza("1"), 1)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual((stare["faza"], stare["fara_scrieri"]), ("neconfirmat", False))
+        self.assertIn("importa.py --recupereaza", stare["motiv"])
+        self.assertIn("`1-productie` e oprită și poate avea scrieri", "\n".join(self.d.de_decis()))
+        with patch.object(self.d, "adauga"):
+            self.d.reia("1", forteaza=True)
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual(stare["faza"], "publicat")
+        self.assertNotIn("aplicat", self.probe.read_text())                # fără o nouă aplicare
+        self.assertEqual(stare["pentru_andrei"], "Capitolul nou n-a putut fi confirmat în bancă și trebuie controlat.")
 
     def test_antetul_productiei(self):
         f = self.d.coada / "1-productie.md"
