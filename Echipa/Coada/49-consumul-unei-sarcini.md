@@ -1,7 +1,7 @@
 Lucrător: claude
 Efort: high
 Dosar: ~/Desktop/Medicina/Cognito
-Depinde de: 47, 48
+Depinde de: 47b, 48
 
 # Sarcina 49: consumul unei sarcini din coadă — ce se încarcă la pornire și producția la efort mediu
 
