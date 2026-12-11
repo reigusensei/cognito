@@ -482,6 +482,8 @@ const DECIZII = {
     butoane: [["Reia", "reia", true], ["Închide…", "inchide"]] }),
   construire: d => ({ text: "„" + titlu(d) + "” e gata, dar instalarea aplicației n-a mers. Se poate relua doar instalarea.",
     butoane: [["Reia instalarea", "reia", true], ["Închide…", "inchide"]] }),
+  commit: d => ({ text: "„" + titlu(d) + "” e gata și construită, dar salvarea schimbărilor aplicației (commitul) n-a mers singură. Vezi la Detalii ce fișiere sunt în joc.",
+    butoane: [["Reia commitul", "reia", true], ["Commit cu tot", "reia_forteaza"], ["Fără commit", "fara_commit"]] }),
   oprita: d => ({ text: "„" + titlu(d) + "” s-a oprit la jumătate și poate fi schimbat deja ceva. Uită-te întâi în jurnal, apoi decide.",
     butoane: [["Reia după control", "reia_forteaza", true], ["Închide…", "inchide"]] }),
   copie_de_lucru: d => ({ text: "Copia de lucru a lui „" + titlu(d) + "” n-a fost ștearsă singură. Spune în chat dacă o păstrăm sau o aruncăm." }),
@@ -620,7 +622,10 @@ const INTREBARI = {
   opreste: () => ["Oprești coada?", "Nu mai pornește nimic nou; ce rulează acum se oprește în loc."],
   ciorna: c => ["Pornești „" + titlu(c) + "”?", "Ciorna trece în coadă și pornește când îi vine rândul."],
   reia: d => ["Reiei „" + titlu(d) + "”?", "Sarcina intră din nou la rând."],
-  reia_forteaza: d => ["Reiei „" + titlu(d) + "” după control?", "Fă asta doar după ce ai văzut în jurnal că ce a apucat să schimbe nu strică nimic."],
+  reia_forteaza: d => d.fel === "commit"
+    ? ["Faci commitul „" + titlu(d) + "” cu tot?", "Intră în commit și fișierele de la Detalii, cu ce aveau modificat dinainte."]
+    : ["Reiei „" + titlu(d) + "” după control?", "Fă asta doar după ce ai văzut în jurnal că ce a apucat să schimbe nu strică nimic."],
+  fara_commit: d => ["Mergi mai departe fără commit la „" + titlu(d) + "”?", "Schimbările aplicației rămân necomise; le salvezi tu când vrei."],
   inchide: d => ["Închizi „" + titlu(d) + "”?", "Nu se mai lucrează la ea. Scrie pe scurt de ce:"],
 };
 function cere(actiune, obiect) {

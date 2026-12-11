@@ -17,6 +17,7 @@ import unittest
 from unittest.mock import patch
 
 from dirijor import COLOANE_VECHI, Dirijor, SCRIPT, VERDICTE, aplica_corectie, reluare_la
+from dirijor import PROBA_ELECTRON as PROBA_ELECTRON_NUME
 
 # Probele nu trimit notificări, nu pornesc panoul pe portul real și nu întreabă CodexBar-ul real.
 os.environ.update({"COGNITO_FARA_ANUNT": "1", "COGNITO_FARA_PANOU": "1", "COGNITO_CODEXBAR": ""})
@@ -39,6 +40,9 @@ intrare = sys.stdin.read() if verificare and args[-1] != "Răspunsul" else ""
 with calls.open("a") as f:
     f.write(json.dumps(args) + "\n")
 limited = mode in ("ora", "fara_ora") and len(calls.read_text().splitlines()) == 1
+if not verificare and os.environ.get("COGNITO_PROBA_LUCRU"):
+    # Ce „lucrează” agentul în probă (sarcina 58: schimbă fișiere în depozitul aplicației).
+    exec(Path(os.environ["COGNITO_PROBA_LUCRU"]).read_text())
 if mode == "lent":
     # Fereastra de lucru a fiecărui apel, ca probele benzilor să vadă ce a rulat deodată.
     inceput = time.time()
@@ -1238,6 +1242,168 @@ else:
         self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
         self.assertEqual(self.construiri(), ["tyto", "tyto-nou", "tyto-nou"])   # Tyto, gata, nu se reface
         self.assertEqual(len(self.apeluri()), 1)
+
+    # --- Commitul și capturile aplicației (sarcina 58) ---------------------------------------------
+    def depozit_aplicatie(self, lucru):
+        """Un depozit Git de probă în locul lui Tyto-nou/ (ramura interfata-noua), cu scriptul fals de construire
+        în el; `lucru` e codul pe care îl rulează agentul fals (`app` e depozitul)."""
+        self.scripturi_construire()
+        app = self.dosar / "Tyto-nou"
+        app.mkdir()
+
+        def git(*a):
+            return subprocess.run(["git", "-C", str(app), *a], check=True, capture_output=True, text=True).stdout
+        git("init", "-q", "-b", "interfata-noua")
+        git("config", "user.name", "Probă")
+        git("config", "user.email", "proba@example.invalid")
+        (app / "nou.html").write_text("vechi\n")
+        (app / "main.js").write_text("main\n")
+        (app / ".gitignore").write_text("construit/\n")
+        script = app / "construieste-nou.sh"
+        shutil.move(os.environ["COGNITO_CONSTRUIESTE_TYTO_NOU"], script)
+        os.environ["COGNITO_CONSTRUIESTE_TYTO_NOU"] = str(script)
+        git("add", "-A")
+        git("commit", "-q", "-m", "început")
+        (self.dosar / "lucru.py").write_text(f"app = Path({str(app)!r})\n{lucru}")
+        os.environ["COGNITO_PROBA_LUCRU"] = str(self.dosar / "lucru.py")
+        self.addCleanup(os.environ.pop, "COGNITO_PROBA_LUCRU", None)
+        os.environ["COGNITO_PROBA"] = "andrei"
+        return app, git
+
+    def test_commitul_ia_doar_fisierele_sarcinii(self):
+        app, git = self.depozit_aplicatie('(app / "nou.html").write_text("nou\\n")\n'
+                                          '(app / "fisa.js").write_text("fișă\\n")\n'
+                                          '(app / "construit").mkdir(exist_ok=True)\n'
+                                          '(app / "construit/x.txt").write_text("ignorat")\n')
+        (app / "main.js").write_text("schimbat de Andrei\n")         # deja modificat, chiar pus în index
+        git("add", "main.js")
+        (app / "notite.txt").write_text("ale lui Andrei\n")         # deja neurmărit
+        self.sarcina("1", "claude", extra="Construiește: tyto-nou\n")
+        with patch("dirijor.tyto_deschis", return_value=False):
+            self.assertEqual(self.d.ruleaza("1"), 0)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual(stare["faza"], "publicat")
+        self.assertEqual(git("log", "-1", "--format=%s").strip(), "Probă (sarcina 1)")
+        self.assertEqual(git("show", "--name-only", "--format=", "HEAD").split(), ["fisa.js", "nou.html"])
+        self.assertEqual(git("rev-parse", "--abbrev-ref", "HEAD").strip(), "interfata-noua")
+        self.assertEqual(sorted(git("status", "--porcelain").splitlines()), ["?? notite.txt", "M  main.js"])
+        self.assertEqual((app / "main.js").read_text(), "schimbat de Andrei\n")
+        commit = stare["commit"]["gata"][str(app.resolve())]
+        self.assertEqual((commit["fisiere"], commit["ramura"]), (2, "interfata-noua"))
+        self.assertEqual(stare["capturi"], [])                       # fără probă Electron în depozit
+        self.assertNotIn("Capturile", stare["pentru_andrei"])
+
+    def test_fisier_deja_modificat_ajunge_la_de_decis_fara_commit(self):
+        app, git = self.depozit_aplicatie('(app / "nou.html").write_text((app / "nou.html").read_text() + "nou\\n")\n'
+                                          '(app / "fisa.js").write_text("fișă\\n")\n')
+        (app / "nou.html").write_text("al lui Andrei\n")
+        self.sarcina("1", "claude", extra="Construiește: tyto-nou\n")
+        self.sarcina("2", "claude", dupa="1")
+        inceput = git("rev-parse", "HEAD")
+        with patch("dirijor.tyto_deschis", return_value=False):
+            self.assertEqual(self.d.ruleaza("1"), 1)
+            stare = self.d.citeste_stare("1")
+            self.assertEqual((stare["faza"], stare["commit"]["esuat"]["fisiere"]), ("neconfirmat", ["nou.html"]))
+            self.assertEqual(git("rev-parse", "HEAD"), inceput)
+            self.assertEqual(self.construiri(), ["tyto-nou"])
+            decis = "\n".join(self.d.de_decis())
+            self.assertIn("commitul în", decis)
+            self.assertIn("Fișiere în joc: `nou.html`.", decis)
+            self.assertIn("„Fără commit” (`reia 1 --fara-commit`)", decis)
+            self.assertNotIn("Se reia doar construirea", decis)
+            from dirijor import Panou
+            self.d.stare()                                           # tablou.json, din care citește panoul
+            self.assertIn({"fel": "commit", "sarcina": "1"},
+                          [{k: x[k] for k in ("fel", "sarcina")} for x in json.loads(
+                              (self.d.stari / "tablou.json").read_text())["de_decis"]])
+            panou = Panou(self.d, "cod", 0)
+            self.assertEqual(panou.argumente({"actiune": "fara_commit", "sarcina": "1"}),
+                             ["reia", "1", "--fara-commit"])
+            self.assertEqual(panou.argumente({"actiune": "reia_forteaza", "sarcina": "1"}),
+                             ["reia", "1", "--forteaza"])
+            (self.d.stari / "automat").touch()
+            with patch.object(self.d, "adauga"):
+                self.assertEqual(self.d.planifica(), [])            # nici 2, care depinde de ea
+            # Reia simplu: tot în joc, tot fără commit. Apoi un merge în curs: nici „cu tot” nu trece.
+            with patch.object(self.d, "adauga"):
+                self.d.reia("1")
+            self.assertEqual(self.d.ruleaza("1"), 1)
+            (Path(git("rev-parse", "--absolute-git-dir").strip()) / "MERGE_HEAD").write_text(inceput)
+            with patch.object(self.d, "adauga"):
+                self.d.reia("1", forteaza=True)
+            self.assertEqual(self.d.ruleaza("1"), 1)
+            self.assertIn("un merge", self.d.citeste_stare("1")["motiv"])
+            (Path(git("rev-parse", "--absolute-git-dir").strip()) / "MERGE_HEAD").unlink()
+            with patch.object(self.d, "adauga"):
+                self.d.reia("1", forteaza=True)
+            self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
+        self.assertEqual(git("show", "--name-only", "--format=", "HEAD").split(), ["fisa.js", "nou.html"])
+        self.assertEqual(self.construiri(), ["tyto-nou"])            # construirea nu se reface
+        self.assertEqual(len(self.apeluri()), 1)                     # agentul nu e chemat din nou
+        with self.assertRaisesRegex(ValueError, "nu așteaptă o decizie despre commit"):
+            self.d.reia("1", fara_commit=True)
+
+    def test_fara_commit_din_panou_publica_sarcina(self):
+        app, git = self.depozit_aplicatie('(app / "nou.html").write_text("nou\\n")\n')
+        (app / "nou.html").write_text("al lui Andrei\n")
+        self.sarcina("1", "claude", extra="Construiește: tyto-nou\n")
+        inceput = git("rev-parse", "HEAD")
+        with patch("dirijor.tyto_deschis", return_value=False):
+            self.assertEqual(self.d.ruleaza("1"), 1)
+            with patch.object(self.d, "adauga"):
+                self.d.reia("1", fara_commit=True)
+            self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
+        self.assertEqual(git("rev-parse", "HEAD"), inceput)
+        self.assertEqual((app / "nou.html").read_text(), "nou\n")
+
+    def test_proba_electron_face_capturi_pe_copie_si_cand_pica_nu_strica_sarcina(self):
+        app, git = self.depozit_aplicatie('(app / "nou.html").write_text(str(time.time()))\n')
+        (app / PROBA_ELECTRON_NUME).write_text("// proba\n")
+        git("add", "-A")
+        git("commit", "-q", "-m", "proba")
+        sistem = self.dosar / "Sistem"
+        sistem.mkdir()
+        for nume in ("lexic.json", "registru_apis.json", "date.json"):
+            (sistem / nume).write_text(f'{{"{nume}": 1}}')
+        (sistem / "cognito.db").write_text("baza")
+        inainte = {f.name: f.read_text() for f in sistem.iterdir()}
+        electron = self.dosar / "electron-fals"
+        self.executabil(electron, """import os, sys
+from pathlib import Path
+proba, copie, tinta = sys.argv[1:]
+assert proba == "test_electron_nou.cjs" and Path(proba).is_file()
+assert sorted(p.name for p in Path(copie, "Sistem").iterdir()) == ["date.json", "lexic.json", "registru_apis.json"]
+Path(copie, "Sistem", "lexic.json").write_text("schimbat în copie")
+Path(os.environ["COGNITO_PROBA_COPIE"]).write_text(copie)
+if os.environ.get("COGNITO_PROBA_ELECTRON_PICA"):
+    print("ok pornire\\nFAIL fișa nu se deschide")
+    sys.exit(1)
+Path(tinta, "1-start.png").write_bytes(b"png")
+""")
+        os.environ.update(COGNITO_ELECTRON=str(electron), COGNITO_PROBA_COPIE=str(self.dosar / "copie"),
+                          COGNITO_PROBA_ELECTRON_PICA="1")
+        for variabila in ("COGNITO_ELECTRON", "COGNITO_PROBA_COPIE", "COGNITO_PROBA_ELECTRON_PICA"):
+            self.addCleanup(os.environ.pop, variabila, None)
+        self.sarcina("1", "claude", extra="Construiește: tyto-nou\n")
+        self.sarcina("2", "claude", extra="Construiește: tyto-nou\n")
+        with patch("dirijor.tyto_deschis", return_value=False):
+            self.assertEqual(self.d.ruleaza("1"), 0)
+            stare = self.d.citeste_stare("1")
+            self.assertEqual(stare["faza"], "publicat")
+            self.assertFalse(stare["capturi"][0]["ok"])
+            self.assertIn("FAIL fișa nu se deschide", stare["capturi"][0]["motiv"])
+            self.assertIn("Proba cu capturi de ecran n-a mers", stare["pentru_andrei"])
+            self.assertEqual(git("log", "-1", "--format=%s").strip(), "Probă (sarcina 1)")
+            os.environ.pop("COGNITO_PROBA_ELECTRON_PICA")
+            self.assertEqual(self.d.ruleaza("2"), 0)
+        stare = self.d.citeste_stare("2")
+        self.assertTrue(stare["capturi"][0]["ok"])
+        self.assertEqual((self.d.echipa / "Imagini/sarcina2/1-start.png").read_bytes(), b"png")
+        self.assertIn("Capturile de ecran ale aplicației sunt în Echipa/Imagini.", stare["pentru_andrei"])
+        self.assertFalse(Path((self.dosar / "copie").read_text()).exists())     # copia se șterge
+        self.assertEqual({f.name: f.read_text() for f in sistem.iterdir()}, inainte)   # datele, neatinse
 
     def test_veghea_se_reporneste_singura_pe_codul_nou(self):
         cod = self.dosar / "cod/Echipa/dirijor.py"

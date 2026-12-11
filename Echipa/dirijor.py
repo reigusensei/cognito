@@ -8,6 +8,7 @@ import csv
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 import fcntl
+import hashlib
 import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -149,6 +150,16 @@ APLICATII = {"tyto": ("Tyto", "Aplicatia/construieste.sh", "COGNITO_CONSTRUIESTE
 # Sarcina 46b: scriptul construiește cu --fara-instalare (fără lacătul datelor) și spune unde („construit: …”);
 # înlocuirea din /Applications o face dirijorul, cu banda de date ținută. În probe, alt folder prin variabilă.
 CONSTRUIT = re.compile(r"^construit: (.+\.app)\s*$", re.M)
+# Sarcina 58: după construire, dirijorul face commitul în depozitul aplicației (doar fișierele schimbate de sarcină,
+# față de starea de dinainte) și rulează proba Electron, dacă există, pe o copie a datelor, pentru capturi.
+OPERATII_GIT = (("MERGE_HEAD", "un merge"), ("rebase-merge", "un rebase"), ("rebase-apply", "un rebase sau am"),
+                ("CHERRY_PICK_HEAD", "un cherry-pick"), ("REVERT_HEAD", "un revert"), ("BISECT_LOG", "un bisect"),
+                ("index.lock", "altă comandă git (index.lock)"))
+LIPSA = "-"
+PROBA_ELECTRON = "test_electron_nou.cjs"
+DATE_PROBA = ("registru_apis.json", "lexic.json", "date.json")     # ce citește proba din Sistem/ (pe copie)
+VAR_ELECTRON = "COGNITO_ELECTRON"
+TIMP_PROBA = 300
 VAR_APLICATII = "COGNITO_APLICATII"
 # „Model: …” în antet (sarcina 46b): merge la CLI ca --model (claude) sau -m (codex); fără câmp, modelul implicit.
 CAMP_MODEL = "Model"
@@ -256,6 +267,45 @@ def chei_schema(ids):
         harta[i] = f"g{n}"
         folosite.add(harta[i])
     return harta
+
+
+def amprenta_fisier(cale):
+    """Conținutul unui fișier din copia de lucru, ca sumă (LIPSA dacă nu există), pentru starea depozitului."""
+    try:
+        if cale.is_symlink():
+            return "legatura:" + os.readlink(cale)
+        if cale.is_dir():
+            return "dosar"
+        h = hashlib.sha1()
+        with cale.open("rb") as f:
+            for bucata in iter(lambda: f.read(1 << 20), b""):
+                h.update(bucata)
+        return h.hexdigest()
+    except FileNotFoundError:
+        return LIPSA
+
+
+def git_depozit(top, *args, timeout=120):
+    r = comanda("git", "-C", str(top), *args, timeout=timeout, env={**os.environ, "GIT_LITERAL_PATHSPECS": "1"})
+    if r.returncode != 0:
+        raise RuntimeError(f"git {args[0]} în {top}: " + (r.stderr.strip() or r.stdout.strip())[-400:])
+    return r.stdout
+
+
+def stare_depozit(top):
+    """{ramura, fisiere: {cale: amprentă}}: fișierele modificate, șterse sau neurmărite (nu cele ignorate)."""
+    iesire = git_depozit(top, "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames")
+    fisiere = {}
+    for intrare in iesire.split("\0"):
+        if len(intrare) > 3:
+            fisiere[intrare[3:]] = amprenta_fisier(Path(top) / intrare[3:])
+    return {"ramura": git_depozit(top, "rev-parse", "--abbrev-ref", "HEAD").strip(), "fisiere": fisiere}
+
+
+def operatie_git(top):
+    """Ce operație Git e în mijloc în depozit (merge, rebase…), sau None."""
+    dosar = Path(git_depozit(top, "rev-parse", "--absolute-git-dir").strip())
+    return next((nume for marcaj, nume in OPERATII_GIT if (dosar / marcaj).exists()), None)
 
 
 def stat_fisier(cale):
@@ -2383,13 +2433,15 @@ class Dirijor:
                 raise RuntimeError(f"Sarcina {nr} rulează acum.") from None
             yield
 
-    def reia(self, nr, forteaza=False):
+    def reia(self, nr, forteaza=False, fara_commit=False):
         self.verifica_pauza()
         if not NUMAR.fullmatch(nr):
             raise ValueError(f"Număr de sarcină nevalid: {nr}")
         with self.fara_rulare(nr):
             stare = self.citeste_stare(nr)
             faza = stare.get("faza")
+            if fara_commit and not (faza == "neconfirmat" and stare.get("commit", {}).get("esuat")):
+                raise ValueError(f"Sarcina {nr} nu așteaptă o decizie despre commit.")
             if faza == "publicat":
                 rezultat = self.marcaj(nr).parent / "rezultat.md"
                 text = rezultat.read_text(encoding="utf-8") if rezultat.is_file() else ""
@@ -2402,6 +2454,22 @@ class Dirijor:
                              motiv="Publicată fără „REZULTAT: făcut”; redeschisă cu reia --forteaza.")
                 stare.pop("terminat", None)
                 faza = "neconfirmat"
+            if faza == "neconfirmat" and stare.get("commit", {}).get("esuat") and "rezultat" in stare:
+                # Lucrul și construirea sunt gata: se reia doar commitul (sarcina 58). --forteaza: cu fișierele
+                # deja modificate înainte (sau pe altă ramură); --fara-commit: publicată fără commit.
+                commit = stare["commit"]
+                commit.pop("esuat")
+                if forteaza:
+                    commit["cu_tot"] = True
+                if fara_commit:
+                    commit["sarit"] = True
+                for camp in ("motiv", "fara_scrieri", "amanare"):
+                    stare.pop(camp, None)
+                stare["faza"] = "produs"
+                self.salveaza(nr, stare)
+                print(f"Sarcina {nr}: " + ("merge mai departe fără commit." if fara_commit else
+                                           "reiau commitul" + (", cu tot." if forteaza else ".")))
+                faza = "produs"
             if faza == "neconfirmat" and stare.get("construire", {}).get("esuata") and "rezultat" in stare:
                 # Lucrul agentului e gata: se reia doar construirea (aplicațiile deja instalate nu se refac).
                 stare["construire"].pop("esuata")
@@ -2427,7 +2495,8 @@ class Dirijor:
                 if fara_scrieri:
                     # Nimic de păstrat: pornește din nou, eventual cu alt lucrător sau efort din fișier.
                     stare["incercari_anterioare"] = stare.get("incercari_anterioare", []) + stare.pop("incercari", [])
-                    for camp in ("sesiune", "lucrator", "efort", "verificare", "apis_local", "inlocuit", "log"):
+                    for camp in ("sesiune", "lucrator", "efort", "verificare", "apis_local", "inlocuit", "log",
+                                 "depozite_inainte"):
                         stare.pop(camp, None)
                 if "pachet" in stare and not Path(stare["pachet"]).is_dir():
                     for camp in ("pachet", "sablon_verdicte", "chei_fixate"):
@@ -2691,6 +2760,146 @@ class Dirijor:
             print(f"Instalat: {nume}.", flush=True)
         return None
 
+    # --- Commitul și capturile aplicației (sarcina 58) -------------------------------------------
+    def depozite_aplicatii(self, s):
+        """Depozitele Git ale aplicațiilor din „Construiește:” (al folderului scriptului), fără dubluri."""
+        depozite = []
+        for aplicatie in s.construieste:
+            try:
+                r = comanda("git", "-C", str(self.script_construire(aplicatie).parent), "rev-parse",
+                            "--show-toplevel", timeout=60)
+            except (OSError, subprocess.SubprocessError):
+                continue
+            top = r.stdout.strip()
+            if r.returncode == 0 and top and top not in depozite:
+                depozite.append(top)
+        return depozite
+
+    def instantaneu_depozite(self, s):
+        """Starea depozitelor aplicațiilor înainte de agent: ce era deja modificat rămâne în afara commitului."""
+        inainte = {}
+        for top in self.depozite_aplicatii(s):
+            try:
+                inainte[top] = stare_depozit(top)
+            except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+                print(f"Starea depozitului {top} nu s-a putut citi: {e}", flush=True)
+        return inainte
+
+    def comite(self, s, stare):
+        """Commitul schimbărilor sarcinii în depozitele aplicațiilor, după construirea reușită. None: gata
+        (sau nimic de făcut); 1: nu se poate fără Andrei, sarcina merge la „De decis” (fel „commit”)."""
+        c = stare.setdefault("commit", {})
+        if c.get("sarit"):
+            return None
+        gata = c.setdefault("gata", {})
+        inainte_toate = stare.get("depozite_inainte")
+        cu_tot = c.get("cu_tot", False)
+        mesaj = f"{self.titlu(s.nr)} (sarcina {s.nr})"
+
+        def esuat(top, motiv, fisiere=()):
+            c["esuat"] = {"depozit": top, "motiv": motiv, "fisiere": list(fisiere)}
+            stare.update(faza="neconfirmat", fara_scrieri=True, motiv=(
+                f"Lucrul e gata și aplicația e construită, dar commitul în {top} nu s-a făcut: {motiv}"
+                + (" Fișiere în joc: " + ", ".join(fisiere) + "." if fisiere else "")))
+            self.salveaza(s.nr, stare)
+            print(stare["motiv"], flush=True)
+            return 1
+
+        for top in self.depozite_aplicatii(s):
+            if top in gata:
+                continue
+            try:
+                operatie = operatie_git(top)
+                if operatie:
+                    return esuat(top, f"depozitul e în mijlocul unei alte operații ({operatie}).")
+                acum = stare_depozit(top)
+                inainte = (inainte_toate or {}).get(top)
+                if inainte is None:
+                    schimbate = sorted(acum["fisiere"])
+                    if schimbate and not cu_tot:
+                        return esuat(top, "starea dinainte de sarcină nu e cunoscută, deci nu se știe care "
+                                          "fișiere sunt ale ei.", schimbate)
+                else:
+                    schimbate = sorted(f for f, h in acum["fisiere"].items() if inainte["fisiere"].get(f) != h)
+                    atinse = [f for f in schimbate if f in inainte["fisiere"]]
+                    if atinse and not cu_tot:
+                        return esuat(top, "unele fișiere schimbate de sarcină erau deja modificate înainte "
+                                          "de ea.", atinse)
+                    if acum["ramura"] != inainte["ramura"] and schimbate and not cu_tot:
+                        return esuat(top, f"depozitul e pe {acum['ramura']}, nu pe {inainte['ramura']}, "
+                                          "ca la pornirea sarcinii.")
+                if not schimbate:
+                    print(f"Commit: nimic schimbat de sarcină în {top}.", flush=True)
+                    gata[top] = None
+                    self.salveaza(s.nr, stare)
+                    continue
+                git_depozit(top, "add", "-A", "--", *schimbate)
+                git_depozit(top, "commit", "-q", "--only", "-m", mesaj, "--", *schimbate)
+                gata[top] = {"commit": git_depozit(top, "rev-parse", "HEAD").strip(), "fisiere": len(schimbate),
+                             "ramura": acum["ramura"]}
+            except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+                return esuat(top, f"git a refuzat ({' '.join(str(e).split())}).")
+            self.salveaza(s.nr, stare)
+            print(f"Commit în {top} ({acum['ramura']}): {len(schimbate)} fișiere, „{mesaj}”.", flush=True)
+        c.pop("esuat", None)
+        self.salveaza(s.nr, stare)
+        return None
+
+    def electron(self, top):
+        """Electron-ul cu care rulează proba: din variabilă, din depozit sau din folderele de construcție."""
+        if os.environ.get(VAR_ELECTRON):
+            return Path(os.environ[VAR_ELECTRON])
+        for dosar in (Path(top), Path.home() / ".tyto-nou-build/app", Path.home() / ".tyto-build/app"):
+            cale = dosar / "node_modules/.bin/electron"
+            if cale.exists():
+                return cale
+        return None
+
+    def capturi(self, s, stare):
+        """Proba Electron a aplicației, pe o copie a datelor, cu capturile în Echipa/Imagini/sarcinaN/.
+        Nu atinge datele și nici aplicația instalată; dacă pică, se notează, iar sarcina merge mai departe."""
+        if "capturi" in stare:
+            return
+        probe = [top for top in self.depozite_aplicatii(s) if (Path(top) / PROBA_ELECTRON).is_file()]
+        rezultate = []
+        for top in probe:
+            tinta = self.echipa / "Imagini" / f"sarcina{s.nr}"
+            if len(probe) > 1:
+                tinta = tinta / Path(top).name
+            log = self.marcaj(s.nr).parent / f"capturi-{Path(top).name}.log"
+            rezultat = {"depozit": top, "dosar": str(tinta), "log": str(log)}
+            copie = Path(tempfile.mkdtemp(prefix=f"cognito-capturi-{s.nr}-"))
+            try:
+                electron = self.electron(top)
+                if electron is None:
+                    raise RuntimeError("Electron nu e instalat (nici în depozit, nici în folderul de construcție)")
+                (copie / "Cognito/Sistem").mkdir(parents=True)
+                for nume in DATE_PROBA:
+                    if (self.radacina / "Sistem" / nume).is_file():
+                        shutil.copy2(self.radacina / "Sistem" / nume, copie / "Cognito/Sistem" / nume)
+                tinta.mkdir(parents=True, exist_ok=True)
+                print(f"Proba Electron: {top}/{PROBA_ELECTRON} → {tinta}", flush=True)
+                with log.open("w") as iesire:
+                    r = subprocess.run([str(electron), PROBA_ELECTRON, str(copie / "Cognito"), str(tinta)],
+                                       cwd=top, stdout=iesire, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                                       env=mediu_lucrator(), timeout=TIMP_PROBA)
+                imagini = sorted(p.name for p in tinta.glob("*.png"))
+                rezultat.update(ok=r.returncode == 0 and bool(imagini), cod=r.returncode, imagini=len(imagini))
+                if not rezultat["ok"]:
+                    picate = [x.strip() for x in log.read_text(encoding="utf-8", errors="replace").splitlines()
+                              if x.strip().startswith("FAIL")]
+                    rezultat["motiv"] = (f"proba a ieșit cu codul {r.returncode}" if r.returncode else
+                                         "proba n-a făcut nicio captură") + (": " + " | ".join(picate[:3])
+                                                                              if picate else "")
+            except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+                rezultat.update(ok=False, motiv=f"proba nu a pornit: {e}")
+            finally:
+                shutil.rmtree(copie, ignore_errors=True)
+            print(f"Proba Electron: {'reușită' if rezultat['ok'] else rezultat['motiv']}.", flush=True)
+            rezultate.append(rezultat)
+        stare["capturi"] = rezultate
+        self.salveaza(s.nr, stare)
+
     def asteapta_construirea(self, st):
         """Sarcina e gata de lucru, dar instalarea aplicațiilor așteaptă Tyto închis."""
         return st.get("faza") == "produs" and bool(st.get("construire", {}).get("asteapta"))
@@ -2754,6 +2963,11 @@ class Dirijor:
         if gata:
             rand = (rand + " " if rand else "") + " și ".join(gata) + (" s-a" if len(gata) == 1 else " s-au") \
                 + " instalat din nou."
+        capturi = st.get("capturi") or []
+        if capturi:
+            rand = (rand + " " if rand else "") + (
+                "Capturile de ecran ale aplicației sunt în Echipa/Imagini." if all(c.get("ok") for c in capturi)
+                else "Proba cu capturi de ecran n-a mers de data asta, deci imaginile lipsesc; aplicația e instalată.")
         return rand or "(fără rând pentru Andrei)"
 
     def rand_comparatie(self, cmp):
@@ -2778,6 +2992,10 @@ class Dirijor:
             cod = self.construieste(s, stare)
             if cod is not None:
                 return cod
+            cod = self.comite(s, stare)
+            if cod is not None:
+                return cod
+            self.capturi(s, stare)
         if s.tip == "verificare":
             if "promovare" not in stare:
                 if stare.get("promovare_pornita"):
@@ -3051,6 +3269,9 @@ class Dirijor:
                     argv = s.cli(prompt, stare.get("sesiune"), self.scrieri_interzise(s))
                 stare.pop("amanare", None)
                 urma = None if verificare or productie else amprenta(s.dosar)
+                if s.construieste and "depozite_inainte" not in stare:
+                    # Ce era deja modificat în depozitele aplicațiilor nu intră în commitul sarcinii (sarcina 58).
+                    stare["depozite_inainte"] = self.instantaneu_depozite(s)
                 # Împărțit: apelurile agenților merg în paralel (fiecare ține lacătul lui, mai sus), dar nu
                 # odată cu o rulare a predărilor, care ia modele.lock exclusiv (predare.py).
                 with lacat(self.echipa / "modele.lock", impartit=True):
@@ -3371,7 +3592,16 @@ class Dirijor:
                 continue
             motiv = " ".join(str(st.get("motiv", "")).split()).rstrip(".")
             motiv = motiv if len(motiv) <= 160 else motiv[:160].rsplit(" ", 1)[0] + "…"
-            if st.get("construire", {}).get("esuata"):
+            if st.get("commit", {}).get("esuat"):
+                e = st["commit"]["esuat"]
+                fisiere = e.get("fisiere") or []
+                punct("commit", nr, f"- `{self.eticheta(nr)}` e gata și construită, dar commitul în `{e['depozit']}` "
+                      f"nu s-a făcut: {e['motiv']}"
+                      + (" Fișiere în joc: " + ", ".join(f"`{f}`" for f in fisiere[:8])
+                         + ("…" if len(fisiere) > 8 else "") + "." if fisiere else "")
+                      + f" Din panou: „Reia commitul” (după ce ai rezolvat; `reia {nr}`), „Commit cu tot” "
+                      f"(`reia {nr} --forteaza`) sau „Fără commit” (`reia {nr} --fara-commit`).")
+            elif st.get("construire", {}).get("esuata"):
                 # Motivul are ultimele rânduri ale scriptului: nu se scurtează la 160 de caractere.
                 motiv = " ".join(str(st.get("motiv", "")).split()).rstrip(".")[:900]
                 punct("construire", nr, f"- `{self.eticheta(nr)}`: {motiv}. Se reia doar construirea cu "
@@ -3678,8 +3908,9 @@ ACTIUNI_PANOU = {
     "porneste": {"fel": None},
     "opreste": {"fel": None},
     "ciorna": {"fel": None},
-    "reia": {"fel": ("reia", "construire")},
-    "reia_forteaza": {"fel": ("oprita",)},
+    "reia": {"fel": ("reia", "construire", "commit")},
+    "reia_forteaza": {"fel": ("oprita", "commit")},
+    "fara_commit": {"fel": ("commit",)},
     "inchide": {"fel": ("reia", "construire", "oprita")},
 }
 LIMITA_MOTIV = 300
@@ -3759,6 +3990,8 @@ class Panou:
             return ["reia", nr]
         if actiune == "reia_forteaza":
             return ["reia", nr, "--forteaza"]
+        if actiune == "fara_commit":
+            return ["reia", nr, "--fara-commit"]
         motiv = " ".join(str(cerere.get("motiv") or "").split())
         if not motiv:
             raise ValueError("Închiderea cere motivul.")
@@ -3889,6 +4122,8 @@ def main():
     parser.add_argument("numere", nargs="*")
     parser.add_argument("--forteaza", action="store_true",
                         help="reia: după controlul tău, și o sarcină care poate avea scrieri")
+    parser.add_argument("--fara-commit", action="store_true",
+                        help="reia: sarcina al cărei commit în aplicație n-a mers merge mai departe fără el")
     parser.add_argument("--motiv", default="", help="inchide: de ce se închide fără rezultat din coadă")
     parser.add_argument("--banda", choices=tuple(NUME_BANDA), help=argparse.SUPPRESS)   # pus de adauga
     a = parser.parse_args()
@@ -3900,7 +4135,7 @@ def main():
         elif a.comanda == "porneste" and not a.numere:
             d.porneste()
         elif a.comanda == "reia" and len(a.numere) == 1:
-            d.reia(a.numere[0], a.forteaza)
+            d.reia(a.numere[0], a.forteaza, a.fara_commit)
         elif a.comanda == "inchide" and len(a.numere) == 1:
             d.inchide(a.numere[0], a.motiv)
         elif a.comanda == "_ruleaza" and len(a.numere) == 1 and NUMAR.fullmatch(a.numere[0]):
