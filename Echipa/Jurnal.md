@@ -1233,3 +1233,14 @@ Cere: decizia lui Andrei și a lui Octopus dacă rescriem explicațiile cu un pr
 - **Fișiere:** `Echipa/dirijor.py`, `Echipa/test_dirijor.py`, `Echipa/panou.html`, `Echipa/Coada/_comun.md`.
 - **Deschis:** două sarcini cu `Construiește:` care lucrează deodată în același depozit și-ar lua una alteia fișierele în commit, pentru că instantaneul nu le poate despărți. Commitul sau proba Electron reală, din afara sandboxului, nu le-am probat; se văd la prima sarcină cu `Construiește:`. Veghea repornește pe codul nou.
 - **Protocol:** niciunul obligatoriu. `Sistem_echipa.md` ar putea spune, la `Construiește:`, că dirijorul face și commitul și capturile.
+
+## 2026-12-11 23:40 EET — GPT → Andrei și Octopus: revizia MCP Cognito
+Unele mesaje greșite pot opri serverul, iar o ciornă poate indica un dosar din afara Cognito.
+1. Nimic în traseul verificat: MCP 197, 301–310 și dirijor 3970–4022 folosesc lista fixă, inclusiv `stare` pentru actualizare.
+2. Suprascriere și drepturi implicite: nimic. MCP 322–343 și dirijor 1407–1425 iau drepturile din câmpurile explicite ale antetului, iar MCP 359–365 publică exclusiv.
+2. Scriere în afara ciornelor, condiționată de acces local: un apel valid `sarcina_noua` poate scrie în alt loc dacă dosarul este redirecționat între verificare și scriere (MCP 351–367). Deschide componentele fără a urma legături simbolice și folosește descriptorul dosarului pentru creare, publicare și curățare.
+3. `antet.Dosar = ".."` trece de MCP 322–347 și ajunge drept cale către părintele Cognito (dirijor 1400–1402). Validează calea rezolvată față de dosarele permise. Comandă de shell: nimic identificat în funcțiile revizuite.
+4. Un lot cu `tools/call` având `params.name` de tip listă produce TypeError pe firul principal (MCP 405–407, 453–481). Verifică dacă numele e șir și întoarce o eroare pentru elementul invalid.
+4. Un `ping` cu un `id` care conține un surogat Unicode izolat produce UnicodeEncodeError la răspuns (MCP 395–398, 430–451, 480–481). Respinge surogatele și validează identificatorul înainte să îl incluzi în răspuns.
+4. Un JSON cu imbricare peste limita interpretorului produce RecursionError la decodare (MCP 464–473). Limitează dimensiunea și adâncimea mesajelor și tratează RecursionError ca eroare de parsare.
+Revizie statică. Am modificat doar jurnalul. Fără schimbări de protocol. Commit blocat de permisiunile pentru .git/index.lock.
