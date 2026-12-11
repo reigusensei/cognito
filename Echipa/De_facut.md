@@ -1,4 +1,4 @@
-# Planul Cognito · 12 decembrie 2026, 01:20
+# Planul Cognito · 12 decembrie 2026, 01:50
 
 **Regula (Andrei, 11.12):** trei fire în paralel, sistemul AI primul. În fiecare fir, pașii vin unul după altul. Un fir are un singur agent odată. În date scrie un singur agent odată. Fără date de calendar.
 
@@ -33,6 +33,8 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 
 **Făcut pe 11.12, seara:** împărțirea protocoalelor în „pornire” și „la nevoie” (Nucleu v1.30, Corvus v3.13, Apis v1.34, Tyto v1.33, șase fișiere la nevoie; pornirea unei sesiuni Corvus: 40,1 KB → 26,9 KB). Pachetul de pornire e același pentru cei trei asistenți: `AGENTS.md`, Nucleul și protocolul cerut. Instrucțiunile Octopus sunt la zi (secțiunea „Planul și răspunsurile”).
 
+**Coada de noapte, 12.12 (Andrei, 01:30: „facem o coadă faină”, ca să nu stea cota):** întâi reparațiile de sistem (67–70) și reviziile lui Gemini (77–79, 71). Apoi refacerea explicațiilor, din firul 3, pe capitolele deja verificate din Pașcanu, după `Echipa/Import/EXPLICATII.md`: Claude rescrie, Gemini verifică fiecare explicație cu cele șase întrebări ale sondajului, Claude îndreaptă ce pică și importă. Pilotul: capitolele 3 și 9 (sarcinile 80–83). Celelalte capitole (84–113) pornesc doar dacă pilotul trece pragul din sarcina 82 (cel puțin 80% trec din prima verificare, cel mult două greșeli de fapt). Importurile au o pază: nu scriu în date dacă Gemini spune, în verificarea reparațiilor (71) sau în revizia scripturilor de date (78), că nu e sigur; atunci explicațiile rămân în fișiere, iar importul așteaptă la „De decis”. Explicațiile vechi rămân în Git. Aplicația (firul 2) nu e în coadă.
+
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
 
@@ -63,8 +65,8 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 | Agent | Rol | Acum |
 |---|---|---|
 | Octopus (chat) | planul, fișierele de sarcină, arbitrajul pe scan, protocoalele | firul 1, pasul 4 |
-| Claude Code | codul (dirijor, registru, aplicație) | reparațiile din revizia lui Gemini: sarcinile 67, 68, 69, 70 |
-| Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | sarcina 71 (verificarea reparațiilor), după ce termină Claude Code |
+| Claude Code | codul (dirijor, registru, aplicație) | reparațiile din revizia lui Gemini (67–70), apoi explicațiile: scrierea, îndreptarea și importul (80–113) |
+| Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | reviziile 77–79, verificarea reparațiilor (71), apoi verificarea explicațiilor (81 și următoarele) |
 | GPT (Codex) | a treia verificare, revizia codului, Corvus | liber; cota săptămânală 6%, revine marți 15.12 |
 | Modelul local | extracția Apis | liber |
 
