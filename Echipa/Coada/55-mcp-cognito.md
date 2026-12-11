@@ -20,3 +20,10 @@ Citești: din `Echipa/dirijor.py`, acțiunile panoului (lista fixă de comenzi, 
 **Ce nu intră:** alt orchestrator, unelte care ating `Sistem/`, schimbări în panou.
 
 Teste: o probă care pornește serverul ca proces, face `initialize`, `tools/list` și `tools/call` pentru `stare` și pentru o acțiune pe o copie (`--dosar`), și verifică refuzul unei ciorne care nu se poate citi. Testele vechi trec. Lucrezi într-un worktree și aduci schimbările pe `main` după `_comun.md`. Raportul în jurnal.
+
+## Observațiile celui de-al doilea cititor
+- **Riscuri pentru date/Mac:** `sarcina_noua` trebuie să refuze suprascrierea fișierelor existente și orice cale cu `..` sau în afara `Echipa/Coada/ciorne/`; pentru confirmarea acțiunilor în client nu ajunge textul din descriere — setează și `annotations` MCP (`readOnlyHint: false` pe acțiuni, `true` pe citiri).
+- **Neprobabil în sandbox:** citirea versiunii din Claude Desktop (aflat în afara workspace-ului) și conectarea reală din Claude Desktop/Code nu se pot proba din sandbox; serverul ar trebui să negocieze versiunea cerută de client la `initialize` (ex. `2025-03-26` / `2024-11-05`).
+- **Neprobabil (RTK):** `rtk gain` poate fi blocat de sandbox și raportează global pe Mac, nu izolat pe această sarcină — notează explicit în raport dacă comanda a eșuat sau include alte sesiuni.
+- **Lipsește ca să nu se revină la Terminal:** Claude Desktop pornește serverele MCP fără `PATH`-ul de shell; `mcp_cognito.py` (și blocul de configurare din raport) trebuie să includă `/opt/homebrew/bin` și `~/.local/bin` pentru `pueue`/`dirijor.py`, `stare` să reîmprospăteze sau să arate vechimea lui `tablou.json`, iar raportul să precizeze că MCP stdio merge din Claude Desktop/Code, nu din browser (`claude.ai`).
+- **În plus:** punctul 6 (`rtk gain`) nu ține de serverul MCP și amestecă două verificări; păstrează-l doar ca raportare opțională, fără să întârzie sau să blocheze sarcina.

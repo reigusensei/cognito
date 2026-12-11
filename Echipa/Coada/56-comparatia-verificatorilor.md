@@ -17,3 +17,10 @@ Citești: din `Echipa/dirijor.py`, fluxul `Tip: verificare` (etapa „chei fixat
 **Ce nu intră:** schimbarea regulilor de verificare, instalarea Promptfoo. Tu nu rulezi comparația reală (n-ai rețea): o pornește coada, cu o sarcină de comparație pe care o lași ca ciornă, pentru capitolul XIII, cu trei configurații.
 
 Teste cu lucrători simulați: comparația nu scrie în date, tabelul iese, agentul la limită e sărit. Testele vechi trec. Lucrezi într-un worktree și aduci schimbările pe `main` după `_comun.md`. Raportul în jurnal.
+
+## Observațiile celui de-al doilea cititor
+- **Riscuri pentru date/Mac:** cheile verificate și pachetul trebuie citite dintr-o copie temporară a `Sistem/cognito.db` (nu direct pe baza live, pentru a evita blocajele WAL cu Tyto), iar fiecare configurație rulată într-un director temporar separat, fără acces la bază și fără să vadă rezultatele celorlalte.
+- **Risc de concurență:** o comparație folosește mai mulți agenți (`agy`, `claude`, `codex`), dar intră într-o singură bandă Pueue; dirijorul trebuie să ia `agent-<agent>.lock` pentru fiecare configurație (sau să o sară/amâne dacă agentul lucrează deja), ca să nu ruleze două sesiuni pe același agent.
+- **Neprobabil în sandbox:** rularea reală cu rețea, parsarea tokenilor reali pe categorii și combinarea `Model:` + `Efort:` pe etapa de verificare (în sarcina 46b `Model:` era permis doar la text liber) rămân neprobate până la rularea ciornei reale.
+- **Lipsește ca să nu se revină la Terminal:** antetul pentru `Tip: comparatie` (inclusiv câmpul `Lucrător:` și generarea automată a liniei `PENTRU ANDREI:` din rezultate) trebuie acceptat de panou/`ciorna N`, iar ciorna lăsată pentru capitolul XIII validată cu parserul dirijorului ca să pornească dintr-un clic.
+- **În plus:** `Depinde de: 55` nu are dependență tehnică (comparația nu folosește MCP); dacă 55 ajunge la „De decis”, blochează inutil 56.
