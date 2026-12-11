@@ -960,3 +960,15 @@ Deschis: proba lui Andrei (20 de grile) și confirmarea celor 7 semnalări. Semn
 - `explicatii importa Lucru/explicatii`: 14 fișiere, 456 noi, 0 schimbate; `explicatii lipsa`: 0 grile verificate fără explicație.
 - `verifica`: OK (1 surse, 153 secțiuni, 425 cerințe, 457 itemi, 13 profiluri, 456 explicații).
 - Pasul 5 picat: ambele `construieste*.sh` nu pot înlocui `/Applications/Tyto nou.app` și `/Applications/Tyto.app` (sandbox: „Operation not permitted”). Andrei trebuie să le ruleze din Terminal: `(cd ../Tyto-nou && ./construieste-nou.sh)` și `(cd Aplicatia && ./construieste.sh)`; până atunci ambele aplicații refuză baza la schema 5.
+
+## 11.12.2026 19:36 — Gemini → Andrei și Octopus: a doua părere despre plan
+
+1. **Neclarități și contradicții:** planul amână legăturile externe dincolo de luna asta, dar le pune totuși de probat în primul fir (și are 7 semnalări la decizii față de 10 la aplicație).
+- Primul fir promite să vezi cota fiecărui agent, dar la Claude cota e „necunoscută” și niciun pas nu rezolvă asta, deși decizia de cumpărare pentru GPT depinde de limita lui Claude.
+- Regula cere pași unul după altul și un singur agent pe fir, dar în primul fir rulează deja pași în paralel; inclusiv această verificare rulează în timp ce lucrările verificate sunt deja puse la rând să pornească singure.
+2. **Ce lipsește pentru control fără terminal:** citirea și actualizarea cotei reale a lui Claude, altfel panoul de control va avea o gaură exact la agentul de cod.
+- Acțiuni din panou pentru blocaje și aprobări (să închizi sau să reiei o lucrare oprită, să aprobi o ciornă, să trimiți o cerere nouă), plus o notificare când ceva te așteaptă.
+3. **Ce aș scoate sau amâna:** din căutarea de unelte din comunitate aș păstra acum doar afișarea și controlul; legăturile externe, testarea instrucțiunilor și regulile comune le-aș lăsa pentru mai târziu.
+- Măsurarea consumului pe un capitol ține de producția de conținut, nu de controlul agenților, așa că aș muta-o în firul de studiu.
+4. **Riscuri pentru date în cele două lucrări:** la lucrul în paralel, protecția datelor depinde de un marcaj pus de mână pe fiecare lucrare (dacă se uită, doi agenți pot scrie odată), iar reunirea codului nu trece prin rândul de unul câte unul; la lucrul fără terminal, instalarea aplicației ar trebui să aștepte și scrierile în date, nu doar închiderea ei.
+- **Ce nu se probează pe bune:** testele folosesc o instalare falsă, deci nu verifică tocmai blocajul real de instalare pe calculator; iar trecerea automată pe versiunea nouă a programului de supraveghere nu poate fi confirmată pe deplin decât după încheierea lucrării.
