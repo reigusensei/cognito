@@ -9,7 +9,7 @@ Vin din cele patru registre GPT și Gemini și din opinia Octopus. Registrele su
 
 - **O singură aplicație.** Tyto nou devine cea principală după paritate și proba lui Andrei. Nu se rescrie în alt cadru.
 - **Cele 7 semnalări** din `Sistem/semnalari.jsonl` trec înaintea oricărei funcții noi în aplicație. Proba: 20 de grile făcute de Andrei.
-- **Verificarea grilelor:** un producător, un verificator orb de la alt furnizor și scriptul. Cheile coincid și nu există semnale: verificat automat. Altfel: al treilea model sau Andrei. Trei verificări doar la protocol și la schemă. De aplicat în Nucleu §3 și în `dirijor.py`.
+- **Verificarea grilelor:** un producător, un verificator orb de la alt furnizor și scriptul. Cheile coincid și nu există semnale de format sau de pagină: verificat automat. Altfel: al treilea model sau Andrei. Trei verificări doar la protocol și la schemă. Regula e în Nucleu §3 (v1.27).
 - **Un apel pe pachet** la producție și la verificare, în locul unei sesiuni cu zeci de comenzi.
 - **Studiul merge offline, fără tokeni.** Fiecare materie în formatul ei (grile, planșe, stații, liste).
 - **Modelul local** doar pentru prefiltre verificabile. Fără LoRA acum.
@@ -21,8 +21,9 @@ Vin din cele patru registre GPT și Gemini și din opinia Octopus. Registrele su
 - [x] Arhiva completă (`Cognito_copii/`) și Git local (11.12).
 - [x] Curățenia: `_arhiva/`, `Echipa/Noapte/`, pachetele terminate din `Lucru/`, copiile vechi din `Sistem/.copii/`; `Lucru/` în `.ignore` (11.12).
 - [x] Un singur drum de comunicare: `Stare.md`, `De_facut.md`, `Jurnal.md`; `AGENTS.md` pe feluri de muncă; instrucțiunile Octopus la zi (11.12).
-- [ ] `registru.py`: o copie a bazei pe comandă, 10 păstrate.
-- [ ] Un apel pe pachet și regula de verificare, în `dirijor.py` și Nucleu §3. Prima măsurătoare: verificarea capitolului VI (41 de grile) cu Gemini.
+- [x] `registru.py`: 10 copii păstrate; un lot face o singură copie (11.12).
+- [x] Un apel pe etapă și promovarea automată în `dirijor.py` (sarcina 13); regula în Nucleu v1.27 (11.12).
+- [ ] Proba reală: verificarea capitolului VI cu Gemini (sarcina 15), apoi sondajul Octopus pe lista „de sondat pe scan”.
 - [ ] Ecranul de verdict și tipografia în Tyto nou.
 - [ ] „Anulează citirea” și anularea celor 59 de citiri de la capitolul I.
 - [ ] Cele 88 de enunțuri reformulate de Gemini: le verifică Claude (alt furnizor).
@@ -59,6 +60,7 @@ Vin din cele patru registre GPT și Gemini și din opinia Octopus. Registrele su
 - [ ] Butonul „Anulează” după „Am citit”, plus `registru.py citiri anuleaza`. Anularea celor 59 de citiri puse din greșeală la capitolul I.
 - [ ] Tyto nou: revizia GPT și proba lui Andrei pe etapele 1–2; etapa 3 (Atlasul), 4 (Dicționarul), 5 (Biblioteca, Semnalările).
 - [ ] Ghidul: secțiunea de instalare (încă descrie artefactul) și regulile „tellhim” și „readit”.
+- [ ] Ghidul PDF: de regenerat din `.md` pe Mac (Chrome), după Nucleu v1.27; `.md` e la zi.
 
 ## Apis și protocoalele
 - [ ] „Vecini de sens” în Apis (zigo-, junct-, apt-; atenție, apt- din haptein ≠ aptus).

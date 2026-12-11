@@ -435,10 +435,15 @@ else:
                 self.assertEqual([r["apeluri"] for r in randuri], ["1", "1"])
                 self.assertEqual(randuri[0]["tokeni_pe_apel"], randuri[0]["tokeni"])
 
+    def test_semnalul_ocr_nu_opreste_promovarea_dar_intra_la_sondat(self):
+        self.pachet_verificare(mod="succes", semnale=["p, p. 69 · OCR · semnalare OCR"])
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertIn("1 promovate automat, 0 de arbitrat", self.rezultat())
+        self.assertIn("## De sondat pe scan (promovate cu semnal OCR)\n\n- `id`", self.rezultat())
+
     def test_cheie_diferita_semnal_sau_corectura_raman_de_arbitrat(self):
         cazuri = ((dict(mod="succes", cheie="AB"), "cheia oarbă AC ≠ cheia propunerii AB"),
                   (dict(mod="succes", semnale=["id · format · lipsește pas_decisiv"]), "semnale: id · format"),
-                  (dict(mod="succes", semnale=["p, p. 69 · OCR · semnalare OCR"]), "semnale: p, p. 69 · OCR"),
                   (dict(mod="corectura"), "verdict corectura: Probă"),
                   (dict(mod="succes", semnale=["id, B, p. 69 · justificare · potrivire slabă", "fără categorie"]),
                    "semnale: fără categorie"),

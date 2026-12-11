@@ -64,9 +64,10 @@ IMAGINI_AGY = ("Scanurile citate în pachet sunt fișiere în directorul curent:
 SETARI_AGY = json.dumps({"permissions": {"deny": ["command(*)", "write_file(**)", "read_url(*)"]}})
 VERIFICATORI = {"agy": "Gemini Neon", "claude": "Claude Opus", "codex": "GPT (Codex)"}
 LITERE = ["A", "B", "C", "D", "E"]
-# Semnalele de format, OCR, pagină (și orice categorie necunoscută) opresc promovarea;
-# cele de justificare sunt indicii pe care verificatorul le cântărește.
-SEMNALE_INDICII = ("justificare",)
+# Semnalele de format, pagină (și orice categorie necunoscută) opresc promovarea; cele de justificare
+# sunt indicii pe care verificatorul le cântărește. Semnalul OCR apare doar când scanul paginii e în
+# pachet (verificatorul rezolvă din scan): nu oprește promovarea, dar grila intră la „de sondat pe scan”.
+SEMNALE_INDICII = ("justificare", "OCR")
 
 
 def comanda(*args, **kw):
@@ -971,7 +972,9 @@ class Dirijor:
                 else:
                     arbitraj[i] = [f"aplicarea a refuzat: {refuz[1]}" if refuz else
                                    f"aplicarea nu a confirmat grila ({eroare or 'fără mesaj'})"]
-        return {"promovate": promovate, "arbitraj": arbitraj}
+        de_sondat = [i for i in promovate
+                     if any((x.split(" · ") + [""])[1] == "OCR" for x in propuse[i].get("semnale") or ())]
+        return {"promovate": promovate, "arbitraj": arbitraj, "de_sondat": de_sondat}
 
     def text_verificare(self, s, stare):
         pachet = Path(stare["pachet"])
@@ -981,8 +984,10 @@ class Dirijor:
                    f"{total} grile: {len(p['promovate'])} promovate automat, {len(p['arbitraj'])} de arbitrat.", ""]
         if p.get("neconfirmata"):
             randuri += [f"**Atenție:** {p['neconfirmata']}", ""]
-        randuri += ["## Promovate automat", "", *([f"- `{i}`" for i in p["promovate"]] or ["- niciuna"]),
-                    "", "## De arbitrat", "",
+        randuri += ["## Promovate automat", "", *([f"- `{i}`" for i in p["promovate"]] or ["- niciuna"])]
+        if p.get("de_sondat"):
+            randuri += ["", "## De sondat pe scan (promovate cu semnal OCR)", "", *[f"- `{i}`" for i in p["de_sondat"]]]
+        randuri += ["", "## De arbitrat", "",
                     *([f"- `{i}` — " + "; ".join(m) for i, m in p["arbitraj"].items()] or ["- niciuna"])]
         randuri += ["", f"Verdictele: `{pachet / VERDICTE}`. Propunerea: `{pachet / 'propunere.json'}`."]
         return "\n".join(randuri)
