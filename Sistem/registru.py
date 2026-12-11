@@ -26,7 +26,8 @@ FIȘIER.json conține un obiect sau o listă de obiecte („-” = intrarea stan
 Pentru o grilă dintr-un pachet de verificare, item verifica și item corecteaza acceptă --amprenta.
 Amprenta se compară cu forma editorială curentă în tranzacția de scriere. Corectarea cere un singur obiect.
 Orice eroare de verificare oprește comanda înainte de scriere: se afișează „EROARE: …” și baza rămâne neschimbată.
-Înainte de fiecare scriere, baza se copiază în Sistem/.copii/ (se păstrează ultimele 50 de copii ale bazei).
+Înainte de fiecare scriere, baza se copiază în Sistem/.copii/ (se păstrează ultimele 10 copii ale bazei).
+Un lot (pachet_verificare.py aplica) face o singură copie și pornește comenzile cu COGNITO_COPIE_FACUTA=1.
 
 Verificările unui item de tip grilă: 5 variante (A–E); 1–4 corecte; la fiecare variantă verdictul, justificarea
 și pagina; pagina în interiorul secțiunii cerinței; un singur rang (D, C, B, A, S, cu „!” opțional);
@@ -43,6 +44,7 @@ import argparse
 import atexit
 import datetime as _dt
 import json
+import os
 import re
 import hashlib
 import sqlite3
@@ -50,7 +52,7 @@ import sys
 from pathlib import Path
 
 NUME_BAZA = "cognito.db"
-COPII_PASTRATE = 50
+COPII_PASTRATE = 10
 ASTEPTARE_MS = 10000          # cât așteaptă o scriere după alta (aplicația scrie scurt, la fiecare răspuns)
 LITERE = ("A", "B", "C", "D", "E")
 RANGURI = ("D", "C", "B", "A", "S")
@@ -477,14 +479,14 @@ def imparte_sql(sql):
 
 
 class Scriere:
-    """O scriere: copia bazei, apoi o tranzacție BEGIN IMMEDIATE; orice eroare anulează tot."""
+    """O scriere: copia bazei (o singură dată pe lot), apoi o tranzacție BEGIN IMMEDIATE; orice eroare anulează tot."""
 
     def __init__(self, dosar):
         self.dosar = dosar
 
     def __enter__(self):
         self.con = deschide(self.dosar)
-        self.copie = copie_de_siguranta(self.dosar)
+        self.copie = None if os.environ.get("COGNITO_COPIE_FACUTA") == "1" else copie_de_siguranta(self.dosar)
         self.con.execute("BEGIN IMMEDIATE")
         return self.con
 

@@ -6,6 +6,7 @@ from contextlib import closing
 import csv
 from datetime import date
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -455,11 +456,15 @@ def aplica(dosar, a):
     if not isinstance(verdicte, dict):
         raise registru.Eroare("verdicte.json trebuie să fie un obiect indexat după ID-ul grilei.")
     refuzate, scrieri = 0, 0
+    mediu = None                  # un lot face o singură copie a bazei, înaintea primei scrieri
     for i, v in verdicte.items():
         try:
             comanda, intrare, mesaj = actiune_verdict(dosar, i, v, model)
             if comanda and not a.proba:
-                rezultat = subprocess.run(comanda, input=intrare, capture_output=True, text=True)
+                if mediu is None:
+                    registru.copie_de_siguranta(Path(dosar))
+                    mediu = dict(os.environ, COGNITO_COPIE_FACUTA="1")
+                rezultat = subprocess.run(comanda, input=intrare, capture_output=True, text=True, env=mediu)
                 if rezultat.returncode != 0:
                     raise registru.Eroare(rezultat.stderr.strip() or rezultat.stdout.strip() or "registrul a refuzat scrierea")
             if comanda:

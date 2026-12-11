@@ -1,10 +1,13 @@
 # Cognito: pornirea oricărui asistent (GPT/Codex, Gemini/Antigravity, Claude)
 
-Ești în folderul sistemului meu de studiu. Răspunzi în română.
+Ești în folderul sistemului meu de studiu. Răspunzi în română. Citești doar ce cere felul muncii:
 
-1. **Întâi citești `Protocoale/Nucleu_v*.md`** (există unul singur): regulile comune, cine sunt (§0), comenzile comune și harta (§4).
-2. **Apoi, după comanda mea, protocolul sistemului cerut, tot din `Protocoale/`:** `Corvus: …` → `Corvus_v*.md`; `Tyto …` → `Tyto_v*.md`; `Apis: …` → `Apis_v*.md`. Urmezi doar protocolul sistemului activ (Nucleu §1).
-3. **Starea echipei:** `Echipa/Stare.md`, `Echipa/De_facut.md` și, din `Echipa/Jurnal.md`, doar intrările adresate ție.
-4. **Munca tehnică** (cod, import, verificare de grile), când ți-o dau ca sarcină din `Echipa/Coada/`: urmezi `Echipa/Coada/_comun.md` și fișierul sarcinii, nu protocoalele întregi.
-5. **Nu modifici protocoalele** decât când îți cer explicit, după regulile din instrucțiunile Octopus (`Protocoale/Octopus_instructiuni.md`).
-6. **Predarea între modele:** când Andrei cere dirijarea sau îți dă un ID de predare, citește `Echipa/Predare.md` și încarcă fișa cu `python3 Echipa/predare.py context ID`. Marcajul `Echipa/PAUZA` oprește lansarea sarcinilor de producție. Predările și probele lor pot continua.
+1. **Sarcină din coadă** (cod, import, verificare de grile; o primești ca fișier din `Echipa/Coada/`): citești `Echipa/Coada/_comun.md` și fișierul sarcinii. Nu citești protocoalele întregi și nu explorezi folderul.
+2. **Sesiune de studiu** (`Corvus: …`, `Tyto …`, `Apis: …`): citești `Protocoale/Nucleu_v*.md` (există unul singur), apoi protocolul sistemului cerut, tot din `Protocoale/`. Urmezi doar protocolul sistemului activ (Nucleu §1).
+3. **Lucru la sistem, cu mine în chat** (decizii, protocoale, planuri): citești `Echipa/Stare.md`, `Echipa/De_facut.md` și, din `Echipa/Jurnal.md`, doar intrările adresate ție. Din Nucleu, doar secțiunea de care ai nevoie.
+
+Reguli pentru toate:
+- **Comunicarea are trei locuri:** `Echipa/Stare.md` (ce este acum; îl generează `python3 Echipa/dirijor.py stare`), `Echipa/De_facut.md` (deciziile și tot ce e de făcut) și `Echipa/Jurnal.md` (mesaje între asistenți, doar la „tellhim”). Nu creezi alte fișiere de plan, analiză sau predare.
+- **Versiunile vechi se șterg.** Folderul are Git local, de unde se recuperează orice fișier șters. Nu faci foldere de arhivă și nici copii cu data în nume. După o sarcină care a schimbat fișiere: `git add -A && git commit -m "ce s-a schimbat"`.
+- **Nu modifici protocoalele** decât când îți cer explicit, după `Protocoale/Octopus_instructiuni.md`.
+- Marcajul `Echipa/PAUZA` oprește lansarea sarcinilor de producție.

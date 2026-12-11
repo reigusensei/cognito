@@ -1,5 +1,0 @@
-Am importat capitolul II Pașcanu, pp. 21–29 (PDF 24–32), în [copia pentru Tyto](/Users/andrei/Desktop/Medicina/Cognito/Echipa/Noapte/Import-c2). Regula din `Aplicatia/AGENTS.md` interzice scrierile în `Sistem/` real.
-
-Profilul include 48 de cerințe, 71 de date noi și 48 de grile, toate nesigure pentru verificarea lui Claude. `registru.py verifica` și `apis.py verifica` au trecut. Tyto afișează și 18 fișe vechi fără sursă, prin legăturile cu dicționarul.
-
-Distribuția grilelor, inventarul importului și corecturile OCR sunt în [Echipa/Jurnal.md](/Users/andrei/Desktop/Medicina/Cognito/Echipa/Jurnal.md:721).

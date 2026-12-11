@@ -1,55 +1,37 @@
-# Harta de lucru Cognito · 10 decembrie 2026
+# Harta de lucru Cognito · 11 decembrie 2026
 
-**Suntem la integrarea cozii cu predarea între agenți.** Producția de materiale este în pauză. Putem lucra local la integrare și putem testa pe copii. Când coordonarea e verificată, Andrei decide reluarea producției.
+**Ordinea aprobată de Andrei (11.12):** întâi ordinea sistemului și consumul, apoi ecranul de studiu, apoi conținutul. Lucrăm continuu. GPT revine marți (cota săptămânală); până atunci lucrează Claude, Gemini și scripturile.
 
-## Unde suntem
+**Gravity** este Antigravity, unealta Google, iar **Gemini** modelul care răspunde prin ea; `gemini` și `agy` sunt numele din scripturi. Ollama/Qwen rulează local pentru extracția Apis.
 
-| Fir | Ce avem | Ce lipsește |
-|---|---|---|
-| Coordonare | Dirijorul lansează prin Pueue. Predarea se leagă de sarcină și de revizia materialului. Verificarea 3/3 funcționează local, cu pachete individuale și progres în `Stare.md`. Proba fictivă de transport prin Gravity a ajuns la Andrei. | Proba comună cu cele trei modele reale. Aplicarea în producție rămâne la decizia lui Andrei. |
-| Genetică | Capitolele I–IV au 239 din 242 de grile verificate. Capitolul V a trecut 32/32. | Capitolul VI are verificări eșuate la 11b și 11c. Au rămas și cele trei grile din I–IV, plus revizia independentă a 88 de enunțuri din II–IV. |
-| Tyto | Registrul are profiluri de bibliografie și progres pe cerințe. Tyto nou are etapele 1–2 pregătite pentru revizie. | Proba pe Mac a fluxului „grilă → sursă sau Dicționar → aceeași grilă”, apoi Atlas, Dicționar și Bibliotecă. |
-| Apis local | Ollama propune termeni și citate. Prima evaluare pe pagini rezervate a găsit 23 din 27 de repere. | Exemple din alt manual, evaluarea omisiunilor și decizia despre LoRA pe baza unui test separat. |
+## Deciziile din 11.12
+Vin din cele patru registre GPT și Gemini și din opinia Octopus. Registrele sunt în Git, în commitul `56ba370`.
 
-Sursele de stare sunt [Stare.md](Stare.md), [Jurnal.md](Jurnal.md), [etapele Tyto nou](../../Tyto-nou/INTERFATA.md) și [evaluarea Apis local](../Lucru/apis-local-etalon/evaluare-initiala.json).
+- **O singură aplicație.** Tyto nou devine cea principală după paritate și proba lui Andrei. Nu se rescrie în alt cadru.
+- **Cele 7 semnalări** din `Sistem/semnalari.jsonl` trec înaintea oricărei funcții noi în aplicație. Proba: 20 de grile făcute de Andrei.
+- **Verificarea grilelor:** un producător, un verificator orb de la alt furnizor și scriptul. Cheile coincid și nu există semnale: verificat automat. Altfel: al treilea model sau Andrei. Trei verificări doar la protocol și la schemă. De aplicat în Nucleu §3 și în `dirijor.py`.
+- **Un apel pe pachet** la producție și la verificare, în locul unei sesiuni cu zeci de comenzi.
+- **Studiul merge offline, fără tokeni.** Fiecare materie în formatul ei (grile, planșe, stații, liste).
+- **Modelul local** doar pentru prefiltre verificabile. Fără LoRA acum.
+- **Git local în `Cognito/`.** Versiunile vechi se șterg; fără foldere de arhivă.
+- **În afara lunii:** Tauri/Vite, FSRS, MCP, sqlite-vec, Whisper, Tailscale, estimarea notei, Atlasul animat, proba reală 3/3, mutarea folderelor.
+- **GPT Pro** se cumpără când o sarcină are nevoie de Codex și cota o oprește.
 
-## Harta sistemului
+## Runda 1
+- [x] Arhiva completă (`Cognito_copii/`) și Git local (11.12).
+- [x] Curățenia: `_arhiva/`, `Echipa/Noapte/`, pachetele terminate din `Lucru/`, copiile vechi din `Sistem/.copii/`; `Lucru/` în `.ignore` (11.12).
+- [x] Un singur drum de comunicare: `Stare.md`, `De_facut.md`, `Jurnal.md`; `AGENTS.md` pe feluri de muncă; instrucțiunile Octopus la zi (11.12).
+- [ ] `registru.py`: o copie a bazei pe comandă, 10 păstrate.
+- [ ] Un apel pe pachet și regula de verificare, în `dirijor.py` și Nucleu §3. Prima măsurătoare: verificarea capitolului VI (41 de grile) cu Gemini.
+- [ ] Ecranul de verdict și tipografia în Tyto nou.
+- [ ] „Anulează citirea” și anularea celor 59 de citiri de la capitolul I.
+- [ ] Cele 88 de enunțuri reformulate de Gemini: le verifică Claude (alt furnizor).
 
-```mermaid
-flowchart TD
-    S["Bibliotecă · ediție și pagini"] --> P["Capitol · surse și cerințe"]
-    P --> A["Apis · termeni"]
-    P --> C["Corvus · explicații"]
-    P --> T["Tyto · testare"]
-    A --> D["Dicționar"]
-    D --> T
-    C --> L["Harta lecțiilor"]
-    T --> H["Acoperirea bibliografiei și reveniri"]
-    T -->|"Din verdict, vezi sursa"| S
-```
-
-În fundal, **Dirijorul** pornește sarcina, **predarea** păstrează discuția și dovezile, iar **registrul** consemnează ce s-a aplicat. `Stare.md` le citește pe toate. Tyto poate porni din bibliografia disponibilă în orice moment al lecțiilor Corvus.
-
-**Gravity** este Antigravity, unealta Google. **Gemini** este modelul care răspunde prin ea. În fișele de lucru folosim „Gravity” pentru acest participant. `gemini` și `agy` sunt numele deja folosite în scripturi pentru model, respectiv pentru comanda care îl pornește. Ollama/Qwen rulează local pentru extracția Apis.
-
-## Ordinea de lucru
-
-| Prioritate | Lucrare și criteriu de închidere | Când intră Claude |
-|---|---|---|
-| **1 · Acum** | Legătura **ID de sarcină și revizie** și colectarea **3/3** au trecut probele pe copii. La 2/3 fișa păstrează contribuțiile și așteaptă participantul rămas. La 3/3 Andrei primește verdictele. Urmează proba cu modelele reale. [Comenzile de predare](Predare.md) | Claude intră la proba reală 3/3. |
-| **2 · Recuperarea lucrărilor blocate** | Probă pe copie pentru VI, cu o cale relativă scurtă și p. 69. Verificarea independentă Codex pentru cele 88 de enunțuri și completarea celor trei grile rămase din I–IV. Actualizăm starea fiecărei revizii înainte de aplicare. | Controlul final al verdictelor VI este la Octopus în fluxul actual. Pregătirea, reproducerea erorii și verificarea independentă pot avansa cât timp Claude e la limită. |
-| **3 · Studiu cu mai puține întreruperi** | În Tyto prioritizăm „Continuă”, reluarea exactă, sursa accesibilă din verdict, un Dicționar lizibil și revenirea fără pierderea răspunsului. Urmează „Anulează” după „Am citit” și verificarea pe Mac a etapelor 1–2. | Codex face implementarea și probele tehnice. Andrei confirmă că traseul se simte bine la studiu. Feedbackul de direcție al lui Claude există deja în fișierul de interfață. |
-| **4 · Un capitol, un singur pachet** | Materialul intră o dată, cu ediție și pagini. Pachetul inventariază ce există deja și ce lipsește. Apis, Corvus și Tyto pot folosi secțiunile necesare. Profilul de examen alege cartea, paginile, prezentările sau cartea întreagă. Harta arată citit, testat și confirmat la revenire pe cerințele profilului. | Claude poate participa la deciziile de protocol și la validarea regulilor comune. Catalogarea, OCR-ul, deduplicarea și extinderea setului Apis pot avansa local. |
-| **5 · Interfață vizuală și extindere** | Atlas și Listă pentru aceeași ierarhie, Dicționar detaliat la cerere, Bibliotecă, semnalări și scurtătura de idei. O singură planșă interactivă pilot, cu sursă verificabilă. La histologie păstrăm colorația reală și numele ei, iar la radiologie imaginea-sursă. | Implicăm Claude pentru revizia direcției sau ca verificator pe sarcină. Calitatea vizuală la studiu se confirmă cu Andrei. |
-| **6 · Evaluare avansată** | Calibrăm baremele D/C/B/A/S/SS, păstrăm D–B pentru materialele obișnuite conform protocolului, introducem cazuri care leagă materii și urmărim greșeli, reveniri și timpul până la studiu. Estimarea notei se încearcă după ce avem examene UMFST de referință și suficiente încercări comparabile. | Claude e util la calibrarea baremelor și la cazurile disputate. Analiza datelor și prototipul statistic pot începe independent. |
-
-## Ce păstrăm pentru cota lui Claude
-
-1. Diferențele dintre ciorne și protocoalele aplicate `Tyto v1.32` și `Nucleu v1.26`, inclusiv clarificarea secțiunii 5 dacă există o ciornă separată.
-2. Verdictul lui pe aceeași revizie în proba cu trei modele și controlul de aplicare al capitolului VI, după ce proba pe copie trece.
-3. Deciziile de protocol și cazurile de fond în care verificatorii rămân în dezacord. Andrei decide conflictul și reluarea producției.
-
-Când Claude este la limită, Codex poate lucra local la integrare, verificări pe copii și Tyto. În fluxul 3/3, o revizie cu două contribuții rămâne în așteptare. Dacă autorul e unul dintre cei trei, contribuția lui e autocontrol, iar ceilalți doi verifică independent.
+## După runda 1
+- Fabrica măsurată pe trei formate (pagini scanate, LP cu imagini, prezentare), în procente de cotă și minute ale lui Andrei.
+- Materiile în ordinea examenelor. Andrei spune care examen e primul.
+- O planșă reală și o stație OSPE pilot, după ce grilele trec proba.
+- Ultima săptămână: fără funcții noi; probă offline, restaurare în alt dosar, un capitol adăugat fără abonamentul mare, Ghidul la zi.
 
 ## Restanțe precise din Genetică
 
@@ -66,7 +48,7 @@ Când Claude este la limită, Codex poate lucra local la integrare, verificări 
 - [ ] Promptfoo: compararea verificatorilor pe același pachet.
 - [ ] MCP PubMed pentru diferențele dintre curs și literatură.
 - [ ] Datele din JSON mutate în SQLite (`Aplicatia/REGISTRU.md`, etapa a doua).
-- [ ] Instrucțiunile proiectului Octopus actualizate la structura de acum.
+- [x] Instrucțiunile Octopus actualizate la structura de acum (11.12).
 - [ ] PC-ul de acasă (RTX 3080) pentru un model local mai mare; Mac Studio decis pe cifrele din `Consum.tsv`.
 
 ## Textul cărților (OCR)

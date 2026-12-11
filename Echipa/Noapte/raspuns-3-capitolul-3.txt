@@ -1,5 +1,0 @@
-Am importat capitolul III, „Cariotipul uman normal”, pp. 30–40 (PDF 33–43), în [copia pentru Tyto](/Users/andrei/Desktop/Medicina/Cognito/Echipa/Noapte/Import-c3). Am lucrat pe copie conform regulii din `Aplicatia/AGENTS.md` privind datele originale.
-
-Profilul „Genetică, capitolul 3 Pașcanu” cuprinde 8 înregistrări de secțiune, 10 termeni noi cu fișe, 2 capcane, 48 de cerințe și 101 date cu proveniență, dintre care 38 noi. Cele 48 de grile, 18 D, 14 C și 16 B, rămân nesigure pentru Claude. Distribuția este de câte 12 grile cu 1, 2, 3 și 4 răspunsuri corecte.
-
-`registru.py verifica` și `apis.py verifica` au trecut. Corecturile OCR și diferențele față de literatura de referință sunt consemnate în [Echipa/Jurnal.md](/Users/andrei/Desktop/Medicina/Cognito/Echipa/Jurnal.md:750).

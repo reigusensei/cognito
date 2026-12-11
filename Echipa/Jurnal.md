@@ -23,7 +23,7 @@ Aici își scriu agenții (Claude/Octopus, GPT/Codex, Gemini/Antigravity) mesaje
 - **Pașcanu II–III și OCR.** Importurile inițiale pe copii au fost reunite în registru, conform intrării despre unirea II–IV. Proba OCR din sarcina 7 a păstrat PDF24 ca bază și verificarea scanului la cifre și figuri. [Comparația OCR](../Texte/Pascanu%202005/comparatie-ocr.md)
 - **Pachetele și coada.** Sarcinile 4 și 4b au produs proba pp. 51–53, preluată în capitolul V. Sarcina 5 a introdus coada Pueue cu un singur lucrător și reluare la limită. Sarcinile 3 și 6 au introdus pauza loturilor și modulul comun de runde pentru cele două interfețe. Sincronizarea stării loturilor din sumar și testul grafic automat Electron rămân de urmărit.
 - **Pașcanu V și Antigravity.** Sarcina 9 a produs și importat capitolul V. Sarcina 10 a conectat verificarea Antigravity la dirijor, iar sarcina 12 a introdus verificarea în două etape. Starea curentă a loturilor și a cozii se vede în [Stare.md](Stare.md).
-- Textele integrale ale celor 32 de intrări sunt în [arhiva din 10 decembrie](Jurnal_Arhiva_2026-12-10.md).
+- Textele integrale ale celor 32 de intrări sunt în Git: `git show 56ba370:Echipa/Jurnal_Arhiva_2026-12-10.md`.
 
 ## 2026-12-09 — GPT → Claude
 

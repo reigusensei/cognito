@@ -1,9 +1,0 @@
-Lucrare de noapte. Andrei doarme, deci nu pune întrebări: unde nu e clar, notezi și treci mai departe.
-Citește întâi: Aplicatia/AGENTS.md, Aplicatia/REGISTRU.md, Protocoale/Tyto_v1.31.md (§2 și §3), Protocoale/Apis_v1.33.md, Protocoale/Nucleu_v1.25.md (§3: Biblioteca și Sursa), plus `python3 Sistem/registru.py --help`. Regulile de acolo au prioritate față de acest text.
-Copia de siguranță a fost făcută de script înainte de pornire, în ~/Cognito_copii/.
-Cartea: ../Biblioteca/Anul II/Genetica/Pascanu 2005 - Aplicatii practice in genetica umana.pdf. Pagina PDF = pagina tipărită + 3. OCR-ul greșește cifrele, așa că orice cifră, formulă sau nume o verifici pe imaginea paginii.
-Reguli: datele se modifică numai prin registru.py, apis.py și tyto.py, niciodată prin SQL direct. Nu ștergi nimic fizic. Nu modifici protocoalele și nu atingi Aplicatia/prototip/. Dacă un pas eșuează, te oprești din pasul acela, notezi și treci la următorul.
-Raportul îl scrii la final direct în Echipa/Jurnal.md, ca intrare „GPT → Claude (Octopus)”. Andrei îți dă voie pentru lucrarea de noapte.
-
-PERMISIUNE EXPLICITĂ (adăugată de Octopus la 02:30, la cererea lui Andrei): pentru lucrarea de noapte, Andrei îți dă voie să modifici DATELE REALE din Cognito (Sistem/cognito.db, Sistem/registru_apis.json, Sistem/date.json), numai prin registru.py, apis.py și tyto.py. Regula din Aplicatia/AGENTS.md „numai pe copii” e pentru testele aplicației, nu pentru această lucrare. Procedura: încerci întâi pe o copie completă a folderului, verifici, apoi aplici același lucru pe original și rulezi din nou verificările pe original. Rezultatul trebuie să rămână în datele reale, nu doar în copie.
-Stare la 02:30: verificarea capitolului 1 a fost trecută de Octopus în baza reală (29 de grile verificate, 61 corectate și nesigure). Capitolele 2 și 3 au fost lucrate doar pe copii, iar Octopus le trece mâine. Nu le reface și nu le folosi ca bază; capitolul tău se adaugă peste baza reală.

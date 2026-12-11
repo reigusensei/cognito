@@ -1,5 +1,0 @@
-Am auditat toate cele 90 de grile. Pe copia de lucru am marcat **29 verificate** și am corectat **61**, inclusiv `g069`. Cele 61 rămân nesigure pentru verificarea lui Claude. Distribuția pentru 1–4 variante corecte este acum **23 / 28 / 25 / 14**.
-
-Am lucrat pe copie deoarece `Aplicatia/AGENTS.md` interzice modificarea datelor reale. În registrul Tyto, toate cele 90 de grile rămân nesigure. Am confirmat că `t:heterogametic` există, dar schema acceptă un singur termen Apis per cerință, iar `r04` are deja legătura la `t:homogametic`.
-
-`registru.py verifica` și `PRAGMA quick_check` au trecut pe ambele baze. [Raportul cu motivele fiecărei corecturi](/Users/andrei/Desktop/Medicina/Cognito/Echipa/Jurnal.md:632) · [Copia auditată](/Users/andrei/Desktop/Medicina/Cognito/Echipa/Noapte/Verificare-c1/Sistem/cognito.db)
