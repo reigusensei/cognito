@@ -132,16 +132,17 @@ elif worker == "codex":
         reason = "Usage limit; try again at 23:59" if mode == "ora" else "Usage limit"
         emit(type="turn.failed", error={"message": reason}, usage={"input_tokens": 2, "output_tokens": 0})
         sys.exit(1)
-    emit(type="item.completed", item={"type": "agent_message", "text": "Rezultat Codex"})
+    emit(type="item.completed", item={"type": "agent_message", "text": "Rezultat Codex\nREZULTAT: făcut"})
     emit(type="turn.completed", usage={"input_tokens": 10, "cached_input_tokens": 3,
                                       "output_tokens": 5, "reasoning_output_tokens": 2})
 elif worker == "claude":
     emit(type="result", subtype="success", is_error=False, session_id="sesiune-claude",
-         result="Rezultat Claude", usage={"input_tokens": 10, "output_tokens": 5,
+         result={"nefacut": "Nu am lucrat.\n\n**REZULTAT: nefăcut — fără Bash**", "fara_linie": "Am terminat."}.get(
+             mode, "Rezultat Claude\nREZULTAT: făcut"), usage={"input_tokens": 10, "output_tokens": 5,
                                          "cache_read_input_tokens": 2})
 else:
     emit(event="result", result={"conversation_id": "sesiune-agy", "status": "SUCCESS",
-                                 "response": "Rezultat agy", "usage": {"total_tokens": 13}})
+                                 "response": "Rezultat agy\nREZULTAT: făcut", "usage": {"total_tokens": 13}})
 if mode == "oprire":
     Path("rezultat-produs").touch()
     time.sleep(60)
@@ -174,9 +175,9 @@ print(json.dumps({"sessions": sessions}))
         cale.write_text(f"#!{sys.executable}\n" + sursa)
         cale.chmod(0o700)
 
-    def sarcina(self, nr="1", worker="codex", dupa=""):
+    def sarcina(self, nr="1", worker="codex", dupa="", extra=""):
         (self.d.coada / f"{nr}-proba.md").write_text(
-            f"Lucrător: {worker}\nEfort: high\nDosar: {self.dosar}\nDepinde de: {dupa}\n\n# Probă\n"
+            f"Lucrător: {worker}\nEfort: high\nDosar: {self.dosar}\nDepinde de: {dupa}\n{extra}\n# Probă\n"
         )
 
     def apeluri(self):
@@ -301,11 +302,11 @@ print(json.dumps(dict(model='apis-local-v2:latest', pagini=[{'pagina': 51}],
         self.assertEqual(len(self.apeluri()), 1)
         self.assertEqual(len(self.consum()), 2)
         f = self.d.marcaj("1").parent / "rezultat.md"
-        self.assertEqual(f.read_text(), "Rezultat Codex\n")
+        self.assertEqual(f.read_text(), "Rezultat Codex\nREZULTAT: făcut\n")
 
         # Și o întrerupere între scrierea TSV și marcajul final poate fi reluată.
         stare = self.d.citeste_stare("1")
-        stare.update(faza="produs", rezultat="Rezultat Codex")
+        stare.update(faza="produs", rezultat="Rezultat Codex\nREZULTAT: făcut")
         self.d.salveaza("1", stare)
         inainte = f.stat().st_mtime_ns
         self.assertEqual(self.d.ruleaza("1"), 0)
@@ -316,7 +317,7 @@ print(json.dumps(dict(model='apis-local-v2:latest', pagini=[{'pagina': 51}],
     def test_dependente_pueue_si_tyto(self):
         self.sarcina("1", dupa="2, 3")
         self.sarcina("2", dupa="3")
-        self.sarcina("3")
+        self.sarcina("3", extra="Scrie în Sistem: da\n")
         comenzi = []
 
         def pueue(*args):
@@ -338,6 +339,121 @@ print(json.dumps(dict(model='apis-local-v2:latest', pagini=[{'pagina': 51}],
         with patch("dirijor.shutil.which", return_value=None):
             self.assertEqual(self.d.ruleaza("3"), 127)
         self.assertEqual(self.d.citeste_stare("3")["faza"], "cli_lipsa")
+
+    def test_claude_cu_text_liber_are_unelte_fara_intrebari(self):
+        self.sarcina("1", "claude")
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        argv = self.apeluri()[0]
+        self.assertEqual(argv[argv.index("--permission-mode") + 1], "dontAsk")
+        self.assertEqual(argv[argv.index("--allowedTools") + 1], "Bash,Read,Edit,Write,Glob,Grep")
+        self.assertEqual(argv[argv.index("--add-dir") + 1:argv.index("--add-dir") + 3], [str(self.dosar.parent), "/tmp"])
+        setari = json.loads(argv[argv.index("--settings") + 1])["sandbox"]
+        self.assertEqual((setari["enabled"], setari["allowUnsandboxedCommands"]), (True, False))
+        scrieri = setari["filesystem"]["allowWrite"]
+        self.assertEqual(scrieri[:3], [str(self.dosar.parent), "/tmp", "/private/tmp"])
+        for x in ("~/.tyto-build", "~/.tyto-nou-build"):
+            self.assertIn(str(Path(x).expanduser()), scrieri)
+
+    def test_mediul_lucratorului_are_node_si_arhiva_electron(self):
+        from dirijor import mediu_lucrator
+        acasa = self.dosar / "acasa"
+        for nume, timp in (("vechi", 1), ("nou", 2)):
+            arhiva = acasa / f"Library/Caches/electron/{nume}/electron-v45.6.2-darwin-arm64.zip"
+            arhiva.parent.mkdir(parents=True)
+            arhiva.write_bytes(b"zip")
+            os.utime(arhiva, (timp, timp))
+        with patch.dict(os.environ, {"HOME": str(acasa)}):
+            os.environ.pop("TYTO_ELECTRON_ZIP_DIR", None)
+            mediu = mediu_lucrator()
+        self.assertTrue(mediu["PATH"].startswith(str(Path("~/.local/node/bin").expanduser())))
+        self.assertEqual(mediu["TYTO_ELECTRON_ZIP_DIR"], str(acasa / "Library/Caches/electron/nou"))
+
+    def test_nefacut_sau_fara_linie_nu_se_publica_si_opreste_dependentele(self):
+        for mod, motiv in (("nefacut", "Lucrătorul raportează: nefăcut — fără Bash."),
+                           ("fara_linie", "nu se încheie cu „REZULTAT: făcut”")):
+            with self.subTest(mod=mod):
+                self.setUp()
+                os.environ["COGNITO_PROBA"] = mod
+                self.sarcina("1", "claude")
+                self.sarcina("2", "claude", dupa="1")
+                self.assertEqual(self.d.ruleaza("1"), 1)
+                stare = self.d.citeste_stare("1")
+                self.assertEqual(stare["faza"], "neconfirmat")
+                self.assertIn(motiv, stare["motiv"])
+                self.assertTrue(stare["fara_scrieri"])
+                self.assertFalse((self.d.marcaj("1").parent / "rezultat.md").exists())
+                self.assertEqual(len(list(self.d.marcaj("1").parent.glob("raspuns-*.md"))), 1)
+                self.assertIn("`1-proba` a eșuat fără scrieri", "\n".join(self.d.de_decis()))
+                self.assertEqual(self.d.ruleaza("2"), 1)
+                self.assertEqual(self.d.planifica(automat=False), [])
+                self.assertEqual(len(self.apeluri()), 1)
+
+    def test_reia_forteaza_redeschide_o_publicare_fara_rezultat_facut(self):
+        self.sarcina("1", "claude")
+        dosar = self.d.marcaj("1").parent
+        self.d.salveaza("1", {"faza": "publicat", "lucrator": "claude", "efort": "high", "log": "vechi.log",
+                              "terminat": 1, "incercari": [{"id": "vechi", "sesiune": "s"}]})
+        (dosar / "rezultat.md").write_text("I didn't do task 39.\n")
+        with self.assertRaisesRegex(ValueError, "publicat"):
+            self.d.reia("1")
+        with patch.object(self.d, "adauga") as adauga:
+            self.d.reia("1", forteaza=True)
+        adauga.assert_called_once_with(["1"])
+        stare = self.d.citeste_stare("1")
+        self.assertNotIn("faza", stare)
+        self.assertNotIn("sesiune", stare)
+        self.assertEqual(stare["incercari_anterioare"], [{"id": "vechi", "sesiune": "s"}])
+        self.assertEqual((dosar / "rezultat-vechi.md").read_text(), "I didn't do task 39.\n")
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
+        # O publicare cu „REZULTAT: făcut” nu se redeschide.
+        with self.assertRaisesRegex(ValueError, "publicat"):
+            self.d.reia("1", forteaza=True)
+
+    def test_tyto_deschis_nu_se_gaseste_pe_sine(self):
+        from dirijor import tyto_deschis
+        import dirijor
+        # Rezultatul din 11.12 (sarcina 40): un pgrep paralel, nu aplicația.
+        self.executabil(self.dosar / "bin/pgrep", """import sys
+with open(%r, "a") as f:
+    f.write(" ".join(sys.argv[1:]) + "\\n")
+print("71233 pgrep -l -f Tyto nou")
+""" % str(self.dosar / "pgrep.txt"))
+        self.assertFalse(tyto_deschis())
+        self.assertEqual((self.dosar / "pgrep.txt").read_text().splitlines(), ["-l -x Tyto", "-l -x Tyto nou"])
+        # Cu pgrep-ul real: un proces numit exact „Tyto nou” e găsit, cât timp rulează.
+        aplicatie = self.dosar / "Tyto nou"
+        aplicatie.symlink_to("/bin/sleep")        # o copie a binarului de sistem nu pornește
+        with patch.dict(os.environ, {"PATH": os.environ["PATH"].split(":", 1)[1]}):
+            proc = subprocess.Popen([str(aplicatie), "30"])
+            time.sleep(0.3)
+            try:
+                self.assertTrue(tyto_deschis())
+                self.assertIn("pgrep -x Tyto nou: cod 0", dirijor.TYTO_DETALIU)
+            finally:
+                proc.kill()
+                proc.wait()
+            self.assertFalse(tyto_deschis())
+
+    def test_tyto_deschis_opreste_doar_scrierile_in_sistem(self):
+        self.sarcina("1", "claude")
+        self.sarcina("2", "claude", extra="Scrie în Sistem: da\n")
+        with patch("dirijor.tyto_deschis", return_value=True):
+            self.assertEqual(self.d.ruleaza("1"), 0)
+            self.assertEqual(self.d.ruleaza("2"), 75)
+            self.assertEqual(self.d.citeste_stare("2")["faza"], "tyto_deschis")
+            (self.d.stari / "automat").touch()
+            with patch.object(self.d, "adauga") as adauga:
+                self.assertEqual(self.d.planifica(), [])
+                adauga.assert_not_called()
+            self.sarcina("3", "claude")
+            with patch.object(self.d, "adauga") as adauga:
+                self.assertEqual(self.d.planifica(), ["3"])
+            with self.assertRaisesRegex(RuntimeError, "sarcinile 2 scriu"):
+                self.d.adauga(["2"])
+        (self.d.coada / "4-proba.md").write_text("Scrie în Sistem: poate\n\n# Probă\n")
+        with self.assertRaises(ValueError):
+            self.d.sarcina("4")
 
     def test_stare(self):
         sistem = self.dosar / "Sistem"
@@ -477,6 +593,16 @@ else:
                 self.assertIn("0 promovate automat, 1 de arbitrat", self.rezultat())
                 self.assertIn(f"- `id` — {motiv}", self.rezultat())
                 self.assertEqual(len(self.aplicari(pachet)), 1 if "aplica" in opt else 0)
+
+    def test_promovarea_asteapta_tyto_inchis(self):
+        pachet = self.pachet_verificare("succes")
+        with patch("dirijor.tyto_deschis", return_value=True):
+            self.assertEqual(self.d.ruleaza("1"), 75)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "produs")
+        self.assertEqual(self.aplicari(pachet), [])
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(len(self.aplicari(pachet)), 1)
+        self.assertEqual(len((pachet / "apeluri").read_text().splitlines()), 2)
 
     def test_promovarea_pornita_nu_se_repeta(self):
         pachet = self.pachet_verificare("succes")
@@ -955,7 +1081,7 @@ class ProbeProductie(unittest.TestCase):
     def test_tyto_deschis_amana_aplicarea_fara_apel_nou(self):
         pachet = self.productie()
         with patch.object(self.d, "aplica_productia", wraps=self.d.aplica_productia) as aplica, \
-                patch("dirijor.tyto_deschis", side_effect=[False, True]):
+                patch("dirijor.tyto_deschis", side_effect=[True]):
             self.assertEqual(self.d.ruleaza("1"), 75)
             aplica.assert_not_called()
         self.assertEqual(self.d.citeste_stare("1")["faza"], "produs")

@@ -2,6 +2,7 @@ Lucrător: claude
 Efort: low
 Dosar: ~/Desktop/Medicina/Cognito
 Depinde de: 39
+Scrie în Sistem: da
 
 # Sarcina 40: date — două corecturi în capitolul XI și importul explicațiilor
 

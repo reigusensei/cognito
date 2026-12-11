@@ -70,6 +70,40 @@ LITERE = ["A", "B", "C", "D", "E"]
 SEMNALE_INDICII = ("justificare", "OCR")
 # API-urile (Claude, OpenAI) cer chei de schemă de forma ^[a-zA-Z0-9_.-]{1,64}$; ID-urile vechi au „:”.
 CHEIE_SIGURA = re.compile(r"[A-Za-z0-9_.-]{1,64}")
+UNELTE_CLAUDE = ("Bash", "Read", "Edit", "Write", "Glob", "Grep")
+
+# Unde scrie o sarcină de cod, pe lângă folderul de deasupra lui Cognito (Tyto-nou, worktree-urile):
+# copiile de test din /tmp, pachetele Node și construcțiile Tyto, cache-ul npm, $TMPDIR (electron-packager).
+SCRIERI_COD = tuple(dict.fromkeys(str(Path(x).expanduser()) for x in (
+    "/tmp", "/private/tmp", "~/.tyto-build", "~/.tyto-nou-build", "~/.npm",
+    os.environ.get("TMPDIR") or "/tmp")))
+NODE_LOCAL = Path("~/.local/node/bin").expanduser()
+
+
+def mediu_lucrator():
+    """Node-ul local în PATH și arhiva Electron din cache (construie-nou.sh o ia din TYTO_ELECTRON_ZIP_DIR):
+    sandboxul n-are rețea, iar electron-packager ar descărca altfel Electron de pe github.com (proba din 11.12)."""
+    mediu = {**os.environ, "PATH": f"{NODE_LOCAL}:{os.environ.get('PATH', '')}"}
+    if "TYTO_ELECTRON_ZIP_DIR" not in mediu:
+        arhive = sorted(Path("~/Library/Caches/electron").expanduser().glob("*/electron-v*-darwin-arm64.zip"),
+                        key=lambda f: f.stat().st_mtime)
+        if arhive:
+            mediu["TYTO_ELECTRON_ZIP_DIR"] = str(arhive[-1].parent)
+    return mediu
+
+
+def setari_claude(*scrieri):
+    """Sandboxul lui Bash: fără comenzi în afara lui; scrie doar în directoarele de lucru și în `scrieri`
+    (--add-dir nu ajunge: proba din 11.12 a refuzat `mkdir /tmp/…` până la filesystem.allowWrite)."""
+    return json.dumps({"sandbox": {"enabled": True, "autoAllowBashIfSandboxed": True,
+                                   "allowUnsandboxedCommands": False,
+                                   "filesystem": {"allowWrite": list(scrieri)}}})
+
+
+# Sarcinile cu text liber încheie răspunsul cu această linie (Echipa/Coada/_comun.md).
+LINIE_REZULTAT = re.compile(r"REZULTAT:\s*(făcut|nefăcut)\b\s*(?:[—–-]\s*)?(.*)", re.I)
+# Câmpul din antet prin care o sarcină cu text liber își declară scrierile în Sistem/ (cere Tyto închis).
+CAMP_SCRIERI = "Scrie în Sistem"
 FURNIZORI = {"codex": "openai", "claude": "anthropic", "agy": "google", "ollama": "local"}
 AGENTI = (("claude", "Claude"), ("codex", "GPT/Codex"), ("agy", "Gemini/agy"), ("ollama", "Model local"))
 FAZE_OPRITE = ("neconfirmat",)
@@ -248,21 +282,40 @@ def lacat(cale):
 TYTO_DETALIU = ""            # ce a găsit ultima verificare pozitivă (pentru motivul din stare)
 
 
+TYTO_PROCESE = ("Tyto", "Tyto nou")     # numele executabilelor din Tyto.app și Tyto nou.app
+
+
 def tyto_deschis():
-    """True dacă pgrep găsește Tyto sau Tyto nou. O eroare trecătoare a lui pgrep (cod ≥ 2) se reîncearcă;
-    ce s-a găsit rămâne în TYTO_DETALIU (11.12: două opriri „Tyto este deschis” cu ambele aplicații închise)."""
+    """True dacă rulează Tyto sau Tyto nou, căutate după numele exact al procesului (pgrep -x).
+    O eroare trecătoare a lui pgrep (cod ≥ 2) se reîncearcă, apoi contează ca „deschis” (prudent).
+    Liniile cu pgrep nu contează: 11.12, sarcina 40 s-a oprit pe „71233 pgrep -l -f Tyto nou”, un pgrep
+    identic pornit în paralel de alt proces al dirijorului. Ce s-a găsit rămâne în TYTO_DETALIU."""
     global TYTO_DETALIU
-    for argumente in (("-x", "Tyto"), ("-f", "Tyto nou")):
+    for nume in TYTO_PROCESE:
         for _ in range(5):
-            r = subprocess.run(["pgrep", "-l", *argumente], text=True, capture_output=True)
+            r = subprocess.run(["pgrep", "-l", "-x", nume], text=True, capture_output=True)
             if r.returncode < 2:
                 break
             time.sleep(0.5)
-        if r.returncode != 1:
-            gasit = " | ".join(x.strip() for x in (r.stdout + r.stderr).splitlines()[:3] if x.strip())
-            TYTO_DETALIU = f"pgrep {' '.join(argumente)}: cod {r.returncode}" + (f"; {gasit[:300]}" if gasit else "")
+        gasite = [x.strip() for x in r.stdout.splitlines()
+                  if x.strip() and not re.fullmatch(r"\d+\s+pgrep(?:\s.*)?", x.strip())]
+        if r.returncode >= 2 or gasite:
+            detalii = gasite or [x.strip() for x in r.stderr.splitlines() if x.strip()]
+            TYTO_DETALIU = (f"pgrep -x {nume}: cod {r.returncode}"
+                            + (f"; {' | '.join(detalii[:3])[:300]}" if detalii else ""))
             return True
     return False
+
+
+def verdict_lucrator(text):
+    """(True, "") la „REZULTAT: făcut” pe ultima linie nevidă; altfel (False, motivul)."""
+    linii = [x.strip().strip("*`_ ") for x in (text or "").splitlines() if x.strip()]
+    m = LINIE_REZULTAT.fullmatch(linii[-1]) if linii else None
+    if not m:
+        return False, "Răspunsul nu se încheie cu „REZULTAT: făcut” sau „REZULTAT: nefăcut — motivul”."
+    if m[1].casefold() == "făcut":
+        return True, ""
+    return False, "Lucrătorul raportează: nefăcut" + (f" — {m[2].strip()}" if m[2].strip() else "") + "."
 
 
 def reluare_la(text, acum):
@@ -296,6 +349,11 @@ class Sarcina:
     producator: str = ""
     sursa: str = ""
     impartire: str = ""
+    scrie_sistem: bool = False
+
+    @property
+    def text_liber(self):
+        return self.tip not in ("verificare", "productie", "apis-local")
 
     def cli(self, prompt, sesiune):
         if self.lucrator == "ollama":
@@ -310,9 +368,13 @@ class Sarcina:
                         "resume", *opt, sesiune, RELUA]
             return ["codex", "exec", "--sandbox", "workspace-write", "-C", str(self.dosar), *opt, prompt]
         if self.lucrator == "claude":
+            # 11.12 (sarcina 39): în dontAsk, fără unelte permise, sesiunea n-a avut Bash și Edit. Acum are
+            # uneltele de lucru, fără întrebări; Bash rulează în sandbox și scrie doar în directoarele de lucru.
+            # --add-dir: folderul de deasupra (Tyto-nou, worktree-urile Cognito-sNN) și /tmp (testele, pe copii).
             opt = ["claude", "-p", "--output-format", "stream-json", "--verbose",
-                   "--permission-mode", "dontAsk", "--effort", self.efort, "--settings",
-                   '{"sandbox":{"enabled":true,"allowUnsandboxedCommands":false}}']
+                   "--permission-mode", "dontAsk", "--allowedTools", ",".join(UNELTE_CLAUDE),
+                   "--add-dir", str(self.dosar.parent), "/tmp", "--effort", self.efort,
+                   "--settings", setari_claude(str(self.dosar.parent), *SCRIERI_COD)]
             return opt + (["--resume", sesiune, RELUA] if sesiune else [prompt])
         verificare = self.tip == "verificare"
         mod = "accept-edits" if verificare else "auto"
@@ -850,7 +912,7 @@ class Dirijor:
                     break
                 camp, _, valoare = linie.partition(":")
                 if camp in ("Lucrător", "Efort", "Dosar", "Depinde de", "Tip", "Profil", "Număr",
-                            "Text OCR", "Pagini", "Producător", "Sursa", "Părți"):
+                            "Text OCR", "Pagini", "Producător", "Sursa", "Părți", CAMP_SCRIERI):
                     antet[camp] = valoare.strip()
         tip = antet.get("Tip", "")
         profil = antet.get("Profil", "")
@@ -890,8 +952,11 @@ class Dirijor:
         producator = antet.get("Producător", "")
         if producator and producator not in FURNIZORI:
             raise ValueError(f"Producător trebuie să fie codex, claude, agy sau ollama în {f.name}.")
+        scrieri = antet.get(CAMP_SCRIERI, "nu").casefold()
+        if scrieri not in ("da", "nu"):
+            raise ValueError(f"{CAMP_SCRIERI} trebuie să fie da sau nu în {f.name}.")
         return Sarcina(nr, f, lucrator, efort, dosar, list(dict.fromkeys(filter(None, depinde))),
-                       tip, profil, numar, text_ocr, pagini, producator, sursa, impartire)
+                       tip, profil, numar, text_ocr, pagini, producator, sursa, impartire, scrieri == "da")
 
     def pregateste_verificare(self, s):
         rezultat = comanda(sys.executable, str(s.dosar / "Sistem/pachet_verificare.py"),
@@ -1171,8 +1236,6 @@ class Dirijor:
 
     def adauga(self, numere, porneste=True):
         self.verifica_pauza()
-        if tyto_deschis():
-            raise RuntimeError("Închide Tyto și Tyto nou înainte de adăugare.")
         plan = {}
 
         def include(nr, cale):
@@ -1195,6 +1258,10 @@ class Dirijor:
             if not plan:
                 print("Sarcinile au deja rezultat publicat.")
                 return
+            scriu = [nr for nr, s in plan.items() if s.scrie_sistem]
+            if scriu and tyto_deschis():
+                raise RuntimeError("Închide Tyto și Tyto nou: sarcinile " + ", ".join(scriu)
+                                   + " scriu în Sistem/.")
             status = self.porneste_daemon()
             if "default" not in status["groups"]:
                 self.pueue("group", "add", "default")
@@ -1360,11 +1427,13 @@ class Dirijor:
             return gata[nr]
 
         plan = [nr for nr in self.numere_coada() if poate(nr) is True]
+        # Doar sarcinile care își declară scrierile în Sistem/ așteaptă Tyto închis; restul pornesc.
+        scriu = [nr for nr in plan if self.sarcina(nr).scrie_sistem]
+        if scriu and tyto_deschis():
+            plan = [nr for nr in plan if nr not in scriu]
+            if not automat:
+                print("Așteaptă Tyto închis (scriu în Sistem/): " + ", ".join(scriu) + ".")
         if plan:
-            if tyto_deschis():
-                if automat:
-                    return []
-                raise RuntimeError("Închide Tyto și Tyto nou înainte de pornire.")
             self.adauga(plan, porneste=not automat)
         return plan
 
@@ -1420,7 +1489,17 @@ class Dirijor:
             stare = self.citeste_stare(nr)
             faza = stare.get("faza")
             if faza == "publicat":
-                raise ValueError(f"Sarcina {nr} are deja rezultat publicat.")
+                rezultat = self.marcaj(nr).parent / "rezultat.md"
+                text = rezultat.read_text(encoding="utf-8") if rezultat.is_file() else ""
+                s = self.sarcina(nr)
+                if not (forteaza and s.text_liber and not stare.get("inchisa") and not verdict_lucrator(text)[0]):
+                    raise ValueError(f"Sarcina {nr} are deja rezultat publicat.")
+                # Publicată înainte de regula „REZULTAT:” (11.12, sarcina 39): rezultatul vechi rămâne alături.
+                rezultat.rename(rezultat.with_name(f"rezultat-{stare.get('log', 'vechi').removesuffix('.log')}.md"))
+                stare.update(faza="neconfirmat", fara_scrieri=True,
+                             motiv="Publicată fără „REZULTAT: făcut”; redeschisă cu reia --forteaza.")
+                stare.pop("terminat", None)
+                faza = "neconfirmat"
             if faza == "neconfirmat":
                 fara_scrieri = stare.get("fara_scrieri")
                 if not fara_scrieri and not forteaza:
@@ -1515,6 +1594,9 @@ class Dirijor:
                         "aplicarea automată a pornit și nu s-a confirmat; controlează grilele în registru "
                         f"și `{Path(stare['pachet']) / 'promovare.json'}` înainte de o nouă aplicare.")}
                 else:
+                    if tyto_deschis():
+                        print("Tyto este deschis; promovarea grilelor așteaptă.", flush=True)
+                        return 75
                     stare["promovare_pornita"] = True
                     self.salveaza(s.nr, stare)
                     stare["promovare"] = self.promoveaza(s, stare)
@@ -1685,7 +1767,7 @@ class Dirijor:
                                                      f"{ora_scurta(stare['reluare'])}")
                     time.sleep(min(60, ramas))
                 self.verifica_pauza()
-                if tyto_deschis():
+                if s.scrie_sistem and tyto_deschis():
                     stare.update(faza="tyto_deschis", motiv=f"Tyto este deschis ({TYTO_DETALIU}).")
                     self.salveaza(nr, stare)
                     print(stare["motiv"])
@@ -1722,6 +1804,7 @@ class Dirijor:
                     with (dosar / stare["log"]).open("x") as log:
                         try:
                             flux = {"stdin": subprocess.DEVNULL} if intrare is None else {"input": intrare}
+                            flux["env"] = mediu_lucrator()
                             r = subprocess.run(argv, cwd=dosar_cli, stdout=log, stderr=subprocess.STDOUT,
                                                text=True, **flux)
                             cod = r.returncode
@@ -1739,6 +1822,12 @@ class Dirijor:
                 rezultat, motiv = self.rezultat_productie(s, stare, citit, cod, motiv)
             else:
                 rezultat = "produs" if citit["rezultat"] else "limita" if citit["limita"] else "neconfirmat"
+                if rezultat == "produs" and s.text_liber:
+                    facut, motiv = verdict_lucrator(citit["rezultat"])
+                    if not facut:
+                        # Răspunsul rămâne lângă log; sarcina nu se publică și cele dependente nu pornesc.
+                        scrie(dosar / f"raspuns-{log.stem}.md", citit["rezultat"].rstrip() + "\n")
+                        rezultat = "neconfirmat"
             incercare = {"id": log.stem, "inceput": stare["inceput"], "sesiune": sesiune,
                          "durata": max(0, sfarsit - stare["inceput"]), "rezultat": rezultat,
                          **{k: citit[k] for k in ("tokeni", *CAMPI_CONSUM, "apeluri")}}
