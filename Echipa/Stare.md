@@ -1,19 +1,18 @@
 # Stare Cognito
 
-Actualizată la 10.12.2026 22:58.
+Actualizată la 11.12.2026 13:05.
 
-**Producția Cognito este în pauză.** Vezi `Echipa/PAUZA`.
-
-- Grile (SQLite, 22:58:08 +0200) — 271 verificate, 44 nesigure.
+- Grile (SQLite, 13:05:10 +0200) — 271 verificate, 44 nesigure.
 - Cerințe — 240/284 cu itemi verificați, 6 testate, 0 confirmate.
-- Loturi Apis (Tyto, 22:58:08 +0200)
+- Loturi Apis (Tyto, 13:05:10 +0200)
   - în pauză (1) Farmacologie #1.
   - deschis (2) Genetică medicală #1, Genetică medicală #2.
   - în așteptare (5) Genetică medicală #3, Genetică medicală #4, Genetică medicală #5, Genetică medicală #6 și altele.
-- Predări (22:58:08 +0200) — nicio fișă.
+- Predări (13:05:10 +0200) — nicio fișă.
 
-## Coada Pueue (Running, stare salvată la 10.12.2026 21:01:12 +0200)
+## Coada Pueue (Running, 13:05:10 +0200)
 
+- #7 15-verificare-c6 — Running
 - #5 11c-verificare-c6 — Verdictele Gemini nu pot fi confirmate: [Errno 2] No such file or directory: '/Users/andrei/Desktop/Medicina/Cognito/Lucru/verificare-2026-12-10-10/verdicte-gemini.json'
 - #4 11b-verificare-c6 — Verdictele Gemini nu pot fi confirmate: [Errno 2] No such file or directory: '/Users/andrei/Desktop/Medicina/Cognito/Lucru/verificare-2026-12-10-9/verdicte-gemini.json'
 - #6 12-verificare-robusta — Success
