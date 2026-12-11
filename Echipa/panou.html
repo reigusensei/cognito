@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cognito · agenții</title>
+<style>
+@font-face { font-family: "Manrope"; font-weight: 400; src: url(/fonturi/manrope-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Manrope"; font-weight: 400; src: url(/fonturi/manrope-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0218-021B, U+1E00-1EFF; }
+@font-face { font-family: "Manrope"; font-weight: 600; src: url(/fonturi/manrope-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Manrope"; font-weight: 600; src: url(/fonturi/manrope-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0218-021B, U+1E00-1EFF; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; src: url(/fonturi/cormorant-garamond-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; src: url(/fonturi/cormorant-garamond-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0218-021B, U+1E00-1EFF; }
+
+:root {
+  --fundal: #ECE7DB; --harta: #F3EFE5; --panou: #FAF8F2; --panou2: #F6F2E9;
+  --cerneala: #1E2228; --secundar: #6B6862; --linie: rgba(30,34,40,.11); --linie2: rgba(30,34,40,.2);
+  --sanguina: #A3472B; --alama: #9C7A43;
+  --raza: 10px; --miscare: 180ms;
+}
+* { box-sizing: border-box; }
+html { font-size: 19px; }
+body { margin: 0; background: var(--fundal); color: var(--cerneala); font: 400 1rem/1.5 "Manrope", -apple-system, "Helvetica Neue", sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 28px 28px 64px; }
+h1, h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; margin: 0; letter-spacing: .01em; }
+h1 { font-size: 2.1rem; line-height: 1.1; }
+h2 { font-size: 1.6rem; margin: 40px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--linie2); }
+p { margin: 0; }
+.sec { color: var(--secundar); }
+.mic { font-size: .84rem; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; justify-content: space-between; }
+.coada-stare { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.punct { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--secundar); margin-right: 8px; vertical-align: 1px; }
+.punct.viu { background: var(--sanguina); }
+
+button { font: 600 .95rem/1 "Manrope", -apple-system, sans-serif; min-height: 40px; padding: 10px 18px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--linie2); background: var(--panou); color: var(--cerneala); transition: background var(--miscare), border-color var(--miscare); }
+button:hover { border-color: var(--cerneala); }
+button.principal { background: var(--sanguina); border-color: var(--sanguina); color: #fff; }
+button.principal:hover { background: #8d3c24; }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--sanguina); outline-offset: 2px; }
+
+.banda { margin-top: 18px; padding: 14px 18px; border-radius: var(--raza); background: var(--panou2); border: 1px solid var(--linie2); }
+.banda.eroare { border-color: var(--sanguina); }
+.banda pre { margin: 8px 0 0; white-space: pre-wrap; font: .8rem/1.45 ui-monospace, Menlo, monospace; color: var(--secundar); max-height: 9em; overflow: auto; }
+
+.lista { display: grid; gap: 12px; }
+.fisa { background: var(--panou); border: 1px solid var(--linie); border-radius: var(--raza); padding: 16px 20px; }
+.fisa.de-facut { border-left: 4px solid var(--sanguina); }
+.fisa .rand { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.fisa .butoane { display: flex; gap: 10px; flex-wrap: wrap; }
+.fisa details { margin-top: 8px; }
+.fisa summary { cursor: pointer; color: var(--secundar); font-size: .84rem; }
+.fisa details p { margin-top: 6px; font-size: .84rem; color: var(--secundar); }
+.gol { color: var(--secundar); padding: 4px 2px; }
+
+.agenti { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.agent h3 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 600; }
+.agent .acum { font-size: 1.05rem; margin-bottom: 4px; }
+.cote { margin-top: 14px; display: grid; gap: 10px; }
+.cota .eticheta { display: flex; justify-content: space-between; gap: 10px; font-size: .9rem; }
+.cota .eticheta b { font-weight: 600; font-size: 1.05rem; }
+.bara { height: 8px; border-radius: 4px; background: var(--panou2); border: 1px solid var(--linie); overflow: hidden; margin-top: 4px; }
+.bara i { display: block; height: 100%; background: var(--alama); transition: width var(--miscare); }
+.bara i.jos { background: var(--sanguina); }
+.lipsa { margin-top: 12px; font-size: .9rem; color: var(--secundar); }
+
+.coloane { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.coloane h3 { margin: 0 0 8px; font-size: .84rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--secundar); }
+.coloane ul, .lucrari { list-style: none; margin: 0; padding: 0; }
+.coloane li { padding: 8px 0; border-top: 1px solid var(--linie); display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.coloane li:first-child { border-top: 0; }
+.lucrari li { padding: 12px 0; border-top: 1px solid var(--linie); }
+.lucrari li:first-child { border-top: 0; }
+.lucrari .cine { font-size: .84rem; color: var(--secundar); }
+
+dialog { border: 1px solid var(--linie2); border-radius: 12px; background: var(--panou); color: var(--cerneala); padding: 24px 26px; max-width: 520px; width: calc(100% - 40px); }
+dialog::backdrop { background: rgba(30,34,40,.35); }
+dialog h3 { margin: 0 0 10px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; }
+dialog textarea { width: 100%; min-height: 84px; margin-top: 12px; font: 1rem/1.4 "Manrope", sans-serif; padding: 10px; border-radius: 8px; border: 1px solid var(--linie2); background: #fff; color: var(--cerneala); }
+dialog .butoane { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Cognito · agenții</h1>
+      <p class="sec mic" id="actualizat">Se încarcă…</p>
+    </div>
+    <div class="coada-stare">
+      <span id="stare-coada"></span>
+      <button id="buton-coada" class="principal" type="button" disabled>…</button>
+    </div>
+  </header>
+  <div id="mesaj" hidden></div>
+
+  <h2>De făcut de tine</h2>
+  <div id="de-facut" class="lista"></div>
+
+  <h2>Agenții</h2>
+  <div id="agenti" class="agenti"></div>
+
+  <h2>Coada</h2>
+  <div id="coada" class="coloane"></div>
+
+  <h2>Ultimele lucrări, pe scurt</h2>
+  <ul id="lucrari" class="lucrari fisa"></ul>
+</main>
+
+<dialog id="confirma">
+  <form method="dialog">
+    <h3 id="confirma-titlu"></h3>
+    <p id="confirma-text" class="sec"></p>
+    <textarea id="confirma-motiv" maxlength="300" placeholder="De ce o închizi (de exemplu: am făcut-o în chat)" hidden></textarea>
+    <div class="butoane">
+      <button value="nu" type="submit">Renunță</button>
+      <button value="da" type="submit" class="principal" id="confirma-da">Da</button>
+    </div>
+  </form>
+</dialog>
+
+<script nonce="__NONCE__">
+"use strict";
+const COD = "__COD_PANOU__";
+let date = null, ocupat = false;
+
+function el(tag, atribute, ...copii) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(atribute || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of copii.flat()) if (c !== null && c !== undefined && c !== false) e.append(c instanceof Node ? c : String(c));
+  return e;
+}
+function ora(ts) {
+  if (!ts) return "?";
+  const d = new Date(ts * 1000), azi = new Date();
+  const hm = d.toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" });
+  if (d.toDateString() === azi.toDateString()) return hm;
+  const maine = new Date(azi); maine.setDate(azi.getDate() + 1);
+  if (d.toDateString() === maine.toDateString()) return "mâine " + hm;
+  return d.toLocaleDateString("ro-RO", { weekday: "short", day: "numeric", month: "numeric" }) + " " + hm;
+}
+function simplu(text) { return String(text || "").replace(/\*\*/g, "").replace(/`/g, ""); }
+function titlu(x) { return x.titlu || x.eticheta || x.sarcina || "?"; }
+
+// --- De făcut de tine ---------------------------------------------------------------------------
+const DECIZII = {
+  inchide_tyto: d => ({ text: "Închide Tyto și Tyto nou, ca să se instaleze versiunea nouă după „" + titlu(d) + "”. Restul cozii merge mai departe." }),
+  reia: d => ({ text: "„" + titlu(d) + "” s-a oprit fără să schimbe nimic. O poți relua.",
+    butoane: [["Reia", "reia", true], ["Închide…", "inchide"]] }),
+  construire: d => ({ text: "„" + titlu(d) + "” e gata, dar instalarea aplicației n-a mers. Se poate relua doar instalarea.",
+    butoane: [["Reia instalarea", "reia", true], ["Închide…", "inchide"]] }),
+  oprita: d => ({ text: "„" + titlu(d) + "” s-a oprit la jumătate și poate fi schimbat deja ceva. Uită-te întâi în jurnal, apoi decide.",
+    butoane: [["Reia după control", "reia_forteaza", true], ["Închide…", "inchide"]] }),
+  copie_de_lucru: d => ({ text: "Copia de lucru a lui „" + titlu(d) + "” n-a fost ștearsă singură. Spune în chat dacă o păstrăm sau o aruncăm." }),
+  date: d => ({ text: "Datele au picat verificarea și coada s-a oprit singură. Restaurarea o decizi tu, în chat." }),
+};
+function deFacut() {
+  const lista = date.de_decis || [];
+  if (!lista.length) return [el("p", { class: "gol" }, "Nimic. Coada merge singură.")];
+  return lista.map(d => {
+    const fel = (DECIZII[d.fel] || (() => ({ text: simplu(d.text) })))(d);
+    const butoane = (fel.butoane || []).map(([eticheta, actiune, principal]) =>
+      el("button", { type: "button", class: principal ? "principal" : null, onclick: () => cere(actiune, d) }, eticheta));
+    return el("div", { class: "fisa de-facut" },
+      el("div", { class: "rand" }, el("p", {}, fel.text), butoane.length ? el("div", { class: "butoane" }, butoane) : null),
+      el("details", {}, el("summary", {}, "Detalii"), el("p", {}, simplu(d.text))));
+  });
+}
+
+// --- Agenții ------------------------------------------------------------------------------------
+const FAZE = { publicat: "terminată", neconfirmat: "oprită", limita: "la limită", in_lucru: "în lucru", produs: "gata, se scrie" };
+function acumAgent(a) {
+  const x = a.acum || {};
+  if (x.stare === "lucreaza") {
+    const model = x.model && x.model !== "implicit" ? ", model " + x.model : "";
+    return [el("p", { class: "acum" }, "Lucrează la „" + titlu(x) + "”"),
+            el("p", { class: "sec mic" }, "de la " + ora(x.de_la) + (x.banda === "date" ? ", scrie în date" : "") + model)];
+  }
+  if (x.stare === "limita") return [el("p", { class: "acum" }, "A atins limita; reia la " + ora(x.pana_la))];
+  const u = a.ultima;
+  return [el("p", { class: "acum" }, "Liber"),
+          u ? el("p", { class: "sec mic" }, "Ultima: " + String(u.eticheta || u.sarcina).replace(/^[0-9]+[a-z]?-/, "").replace(/-/g, " ")
+                 + " · " + (FAZE[u.faza] || u.faza) + " la " + ora(u.la)) : null];
+}
+function cota(eticheta, f) {
+  if (!f) return null;
+  const trecut = f.reset && f.reset * 1000 <= Date.now();
+  const ramas = trecut ? 100 : Math.round(f.ramas);
+  const reset = trecut ? "plină din nou" : (f.reset ? "reset " + ora(f.reset) : "");
+  return el("div", { class: "cota" },
+    el("div", { class: "eticheta" }, el("span", {}, eticheta + " ", el("b", {}, ramas + "%"), " rămas"), el("span", { class: "sec" }, reset)),
+    el("div", { class: "bara", role: "img", "aria-label": eticheta + ": " + ramas + "% rămas" },
+       el("i", { class: ramas < 20 ? "jos" : null, style: "width:" + ramas + "%" })));
+}
+function agenti() {
+  return (date.agenti || []).map(a => {
+    const c = a.cote || {};
+    const ferestre = [cota("Sesiune", c.sesiune), cota("Săptămână", c.saptamana)].filter(Boolean);
+    let jos;
+    if (a.agent === "ollama") jos = el("p", { class: "lipsa" }, "Model local, fără cotă.");
+    else if (ferestre.length) jos = [el("div", { class: "cote" }, ferestre),
+      el("p", { class: "sec mic", style: "margin-top:8px" }, "din " + (c.sursa || "?") + (c.citita ? ", citită " + ora(c.citita) : ""))];
+    else jos = el("p", { class: "lipsa" }, "Cota nu se vede. " + (c.lipsa ? simplu(c.lipsa) + "." : "Sursa nu a răspuns."));
+    return el("div", { class: "fisa agent" }, el("h3", {}, a.nume), acumAgent(a), jos);
+  });
+}
+
+// --- Coada --------------------------------------------------------------------------------------
+const STARI_JOB = { Queued: "la rând", Paused: "așteaptă (coada e oprită)", Stashed: "pusă deoparte", Locked: "așteaptă" };
+function coada() {
+  const joburi = (date.coada && date.coada.joburi) || [];
+  const ruleaza = joburi.filter(j => j.stare === "Running");
+  const urmeaza = joburi.filter(j => j.stare !== "Running" && !["Failed", "Killed", "Success", "DependencyFailed"].includes(j.stare)
+                                     && !String(j.stare).startsWith("oprită") && !String(j.stare).startsWith("Failed"));
+  const rand = (j, dreapta) => el("li", {}, el("span", {}, titlu(j)), dreapta);
+  const coloana = (nume, elemente, gol) => el("div", { class: "fisa" }, el("h3", {}, nume),
+    elemente.length ? el("ul", {}, elemente) : el("p", { class: "gol" }, gol));
+  return [
+    coloana("Rulează acum", ruleaza.map(j => rand(j, null)), "Nimic."),
+    coloana("Urmează", urmeaza.map(j => rand(j, el("span", { class: "sec mic" }, STARI_JOB[j.stare] || j.stare))), "Nimic la rând."),
+    coloana("Ciorne", (date.ciorne || []).map(c => rand(c, el("button", { type: "button", onclick: () => cere("ciorna", c) }, "Pornește"))),
+            "Nicio ciornă."),
+  ];
+}
+
+function lucrari() {
+  const l = date.ultimele_lucrari || [];
+  if (!l.length) return [el("li", { class: "gol" }, "Nimic publicat încă.")];
+  return l.map(x => el("li", {},
+    el("p", { class: "cine" }, ora(x.la) + " · " + (x.nume_agent || x.agent) + " · " + titlu(x)),
+    el("p", {}, simplu(x.pentru_andrei))));
+}
+
+function antet() {
+  const c = date.coada || {};
+  const pornita = !!c.automat;
+  const stare = date.pauza ? "În pauză (marcajul PAUZA)" : pornita ? "Coada e pornită" : "Coada e oprită";
+  document.getElementById("stare-coada").replaceChildren(el("span", { class: "punct" + (pornita && !date.pauza ? " viu" : "") }), stare);
+  const b = document.getElementById("buton-coada");
+  b.textContent = pornita ? "Oprește coada" : "Pornește coada";
+  b.className = pornita ? "" : "principal";
+  b.disabled = ocupat;
+  b.onclick = () => cere(pornita ? "opreste" : "porneste", {});
+  const act = date.actualizat ? new Date(date.actualizat) : null;
+  const vechi = act && Date.now() - act.getTime() > 180000;
+  document.getElementById("actualizat").textContent = act
+    ? "Actualizat la " + act.toLocaleTimeString("ro-RO") + (vechi ? " — datele sunt mai vechi de 3 minute" : "")
+    : "Starea nu a fost scrisă încă.";
+}
+
+function deseneaza() {
+  antet();
+  document.getElementById("de-facut").replaceChildren(...deFacut());
+  document.getElementById("agenti").replaceChildren(...agenti());
+  document.getElementById("coada").replaceChildren(...coada());
+  document.getElementById("lucrari").replaceChildren(...lucrari());
+  document.querySelectorAll("main button").forEach(b => { b.disabled = ocupat; });
+}
+
+function mesaj(text, detaliu, eroare) {
+  const m = document.getElementById("mesaj");
+  m.hidden = false;
+  m.className = "banda" + (eroare ? " eroare" : "");
+  m.replaceChildren(el("p", {}, text), detaliu ? el("pre", {}, detaliu) : null);
+}
+
+async function incarca() {
+  try {
+    const r = await fetch("/date", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    date = await r.json();
+    deseneaza();
+  } catch (e) {
+    document.getElementById("actualizat").textContent = "Panoul nu răspunde: dirijorul e oprit sau se repornește.";
+  }
+}
+
+// --- Acțiunile: fiecare cere o confirmare ---------------------------------------------------------
+const INTREBARI = {
+  porneste: () => ["Pornești coada?", "Agenții iau sarcinile pregătite, una câte una pentru fiecare."],
+  opreste: () => ["Oprești coada?", "Nu mai pornește nimic nou; ce rulează acum se oprește în loc."],
+  ciorna: c => ["Pornești „" + titlu(c) + "”?", "Ciorna trece în coadă și pornește când îi vine rândul."],
+  reia: d => ["Reiei „" + titlu(d) + "”?", "Sarcina intră din nou la rând."],
+  reia_forteaza: d => ["Reiei „" + titlu(d) + "” după control?", "Fă asta doar după ce ai văzut în jurnal că ce a apucat să schimbe nu strică nimic."],
+  inchide: d => ["Închizi „" + titlu(d) + "”?", "Nu se mai lucrează la ea. Scrie pe scurt de ce:"],
+};
+function cere(actiune, obiect) {
+  if (ocupat) return;
+  const [intrebare, detaliu] = INTREBARI[actiune](obiect);
+  const dlg = document.getElementById("confirma");
+  const motiv = document.getElementById("confirma-motiv");
+  document.getElementById("confirma-titlu").textContent = intrebare;
+  document.getElementById("confirma-text").textContent = detaliu;
+  motiv.hidden = actiune !== "inchide";
+  motiv.value = "";
+  dlg.returnValue = "";
+  dlg.onclose = () => {
+    if (dlg.returnValue !== "da") return;
+    if (actiune === "inchide" && !motiv.value.trim()) { mesaj("Închiderea cere motivul; n-am făcut nimic.", null, true); return; }
+    trimite({ actiune, sarcina: obiect.sarcina || null, motiv: actiune === "inchide" ? motiv.value : null }, intrebare);
+  };
+  dlg.showModal();
+  (actiune === "inchide" ? motiv : document.getElementById("confirma-da")).focus();
+}
+async function trimite(cerere, descriere) {
+  ocupat = true;
+  if (date) deseneaza();
+  mesaj("Se rulează… " + descriere.replace(/\?$/, ""), null, false);
+  try {
+    const r = await fetch("/actiune", { method: "POST", cache: "no-store",
+      headers: { "Content-Type": "application/json", "X-Cod-Panou": COD }, body: JSON.stringify(cerere) });
+    const x = await r.json().catch(() => ({}));
+    if (r.ok) mesaj(x.ok ? "Gata." : "Dirijorul a refuzat sau a eșuat:", x.text, !x.ok);
+    else mesaj("Nu s-a făcut: " + (x.eroare || r.status), null, true);
+  } catch (e) {
+    mesaj("Panoul nu răspunde; acțiunea poate să nu fi plecat.", null, true);
+  }
+  ocupat = false;
+  await incarca();
+}
+
+incarca();
+setInterval(() => { if (!ocupat) incarca(); }, 10000);
+</script>
+</body>
+</html>

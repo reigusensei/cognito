@@ -8,14 +8,18 @@ import csv
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import fcntl
+import hmac
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
 import re
+import secrets
 import shlex
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from uuid import uuid4
 
@@ -149,6 +153,13 @@ PAS_VEGHE = float(os.environ.get("COGNITO_VEGHE_PAS", "10"))
 # Un eșec al CLI-ului fără fișiere schimbate, în acest interval, se poate relua fără control.
 PRAG_FARA_SCRIERI = 120
 VEGHE = int(os.environ.get("COGNITO_VEGHE", "300"))
+# Panoul de control (sarcina 47): o pagină locală, doar pe 127.0.0.1, la o adresă fixă.
+GAZDA_PANOU = "127.0.0.1"
+PORT_PANOU = int(os.environ.get("COGNITO_PANOU_PORT", "8747"))
+ADRESA_PANOU = f"http://{GAZDA_PANOU}:{PORT_PANOU}/"
+PAGINA_PANOU = Path(__file__).resolve().with_name("panou.html")
+# Panoul se oprește singur după atâtea verificări la rând (una pe minut) în care daemonul Pueue nu răspunde.
+PANOU_FARA_COADA = 3
 COPII_PASTRATE = 10
 FISIERE_DATE = ("Sistem/cognito.db", "Sistem/cognito.db-wal", "Sistem/registru_apis.json",
                 "Sistem/date.json", "Sistem/lexic.json")
@@ -880,6 +891,115 @@ def fereastra(nume, ramas, reset, acum):
     return f"{nume}: {ramas:.0f}%" + (f" (reset {ora_scurta(reset, acum)})" if reset else "")
 
 
+# Cotele (sarcina 47): {"sesiune": {"ramas": %, "reset": ts}|None, "saptamana": …, "sursa", "citita", "lipsa"}.
+# „lipsa” spune, pe înțeles, de ce lipsește cota și ce o rezolvă; Stare.md primește textul din cota_text().
+FERESTRE = (("sesiune", "5 h"), ("saptamana", "săpt."))
+CODEXBAR_APP = Path("/Applications/CodexBar.app/Contents/Helpers/CodexBarCLI")
+# Agentul → furnizorii CodexBar (`codexbar usage --format json`), în ordinea preferinței.
+PROVIDERI_CODEXBAR = {"claude": ("claude",), "codex": ("codex",), "agy": ("antigravity", "gemini")}
+
+
+def cota(sursa, sesiune=None, saptamana=None, citita=None, lipsa=None):
+    return {"sesiune": sesiune, "saptamana": saptamana, "sursa": sursa, "citita": citita or time.time(),
+            "lipsa": lipsa}
+
+
+def cota_text(c, acum=None):
+    """Textul de o linie din Stare.md: „5 h: 97% (reset 21:10) · săpt.: 6% (reset 15.12 16:37)”."""
+    if not isinstance(c, dict):
+        return None
+    acum = acum or time.time()
+    parti = [fereastra(nume, c[cheie]["ramas"], c[cheie].get("reset"), acum)
+             for cheie, nume in FERESTRE if isinstance(c.get(cheie), dict)]
+    if not parti:
+        return None
+    text = " · ".join(parti)
+    if c.get("sursa") == "jurnalele Codex" and c.get("citita"):
+        text += f"; citită {ora_scurta(c['citita'], acum)}"
+    return text
+
+
+def moment(valoare):
+    """Ora unui reset: secunde (sau milisecunde) epoch ori text ISO 8601; altfel None."""
+    if isinstance(valoare, (int, float)) and not isinstance(valoare, bool):
+        return valoare / 1000 if valoare > 1e11 else float(valoare)
+    if isinstance(valoare, str) and valoare:
+        try:
+            return datetime.fromisoformat(valoare.replace("Z", "+00:00")).timestamp()
+        except ValueError:
+            return None
+    return None
+
+
+def cale_codexbar():
+    """Comanda CodexBar: COGNITO_CODEXBAR (gol = fără), `codexbar` din PATH, apoi binarul din aplicație."""
+    ales = os.environ.get("COGNITO_CODEXBAR")
+    if ales is not None:
+        return ales or None
+    return shutil.which("codexbar") or (str(CODEXBAR_APP) if os.access(CODEXBAR_APP, os.X_OK) else None)
+
+
+def ferestre_codexbar(usage):
+    """Fereastra de sesiune (≤ o zi) și cea săptămânală din `usage` (primary, secondary, tertiary)."""
+    gasite = {}
+    for pozitie, cheie in enumerate(("primary", "secondary", "tertiary")):
+        w = usage.get(cheie)
+        if isinstance(w, dict) and isinstance(w.get("window"), dict):
+            w = w["window"]
+        if not isinstance(w, dict):
+            continue
+        if isinstance(w.get("remainingPercent"), (int, float)):
+            ramas = float(w["remainingPercent"])
+        elif isinstance(w.get("usedPercent"), (int, float)):
+            ramas = 100.0 - w["usedPercent"]
+        else:
+            continue
+        minute = w.get("windowMinutes")
+        if isinstance(minute, (int, float)) and minute > 0:
+            fel = "sesiune" if minute <= 24 * 60 else "saptamana" if minute >= 6 * 24 * 60 else None
+        else:
+            fel = ("sesiune", "saptamana", None)[pozitie]
+        if fel and fel not in gasite:
+            gasite[fel] = {"ramas": max(0.0, min(100.0, ramas)), "reset": moment(w.get("resetsAt"))}
+    return gasite
+
+
+def cote_codexbar():
+    """Cotele din `codexbar usage --format json`: {agent: cota}. Agentul fără cotă primește „lipsa”.
+    None dacă CodexBar nu e instalat."""
+    cli = cale_codexbar()
+    if not cli:
+        return None
+    try:
+        r = comanda(cli, "usage", "--format", "json", timeout=90)
+        intrari = json.loads(r.stdout)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        intrari = None
+    if not isinstance(intrari, list):
+        motiv = "CodexBar nu a răspuns; deschide aplicația CodexBar din bara de meniu"
+        return {agent: cota("CodexBar", lipsa=motiv) for agent in PROVIDERI_CODEXBAR}
+    pe_furnizor = {x.get("provider"): x for x in intrari if isinstance(x, dict)}
+    rezultat = {}
+    for agent, furnizori in PROVIDERI_CODEXBAR.items():
+        erori = []
+        for furnizor in furnizori:
+            x = pe_furnizor.get(furnizor)
+            if not x:
+                continue
+            usage = x.get("usage") if isinstance(x.get("usage"), dict) else {}
+            ferestre = ferestre_codexbar(usage)
+            if ferestre:
+                rezultat[agent] = cota("CodexBar", citita=moment(usage.get("updatedAt")), **ferestre)
+                break
+            eroare = x.get("error", {}).get("message") if isinstance(x.get("error"), dict) else None
+            erori.append(" ".join(str(eroare or x.get("diagnostic") or "fără date de cotă").split())[:160].rstrip("."))
+        else:
+            motiv = (f"CodexBar: {erori[0]}. Deschide CodexBar și verifică autentificarea"
+                     if erori else "CodexBar nu urmărește acest agent; activează-l în setările CodexBar")
+            rezultat[agent] = cota("CodexBar", lipsa=motiv)
+    return rezultat
+
+
 def cota_codex():
     """Ultimul `rate_limits` pe care Codex l-a scris în jurnalele lui (~/.codex/sessions)."""
     sesiuni = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "sessions"
@@ -905,14 +1025,13 @@ def cota_codex():
                     stiva.extend(x.values())
             if not limite or not isinstance(limite.get("primary"), dict):
                 continue
-            acum = time.time()
-            parti = []
-            for cheie, nume in (("primary", "5 h"), ("secondary", "săpt.")):
+            ferestre = {}
+            for cheie, fel in (("primary", "sesiune"), ("secondary", "saptamana")):
                 fer = limite.get(cheie)
                 if isinstance(fer, dict) and isinstance(fer.get("used_percent"), (int, float)):
-                    parti.append(fereastra(nume, 100 - fer["used_percent"], fer.get("resets_at"), acum))
-            if parti:
-                return " · ".join(parti) + f"; citită {ora_scurta(f.stat().st_mtime, acum)}"
+                    ferestre[fel] = {"ramas": 100 - fer["used_percent"], "reset": moment(fer.get("resets_at"))}
+            if ferestre:
+                return cota("jurnalele Codex", citita=f.stat().st_mtime, **ferestre)
     return None
 
 
@@ -928,25 +1047,67 @@ def cota_agy(dosar):
     grupuri = date.get("data", {}).get("groups") if isinstance(date, dict) and isinstance(date.get("data"), dict) else None
     if r.returncode or not isinstance(grupuri, list):
         return None
-    acum = time.time()
     for grup in grupuri:
         if not isinstance(grup, dict) or not str(grup.get("name", "")).startswith("Gemini"):
             continue
-        parti = []
-        for fereastra_id, nume in (("5h", "5 h"), ("weekly", "săpt.")):
+        ferestre = {}
+        for fereastra_id, fel in (("5h", "sesiune"), ("weekly", "saptamana")):
             for b in grup.get("buckets", []):
                 if isinstance(b, dict) and b.get("window") == fereastra_id \
                         and isinstance(b.get("remaining_fraction"), (int, float)):
-                    reset = None
-                    if b.get("reset_time"):
-                        try:
-                            reset = datetime.fromisoformat(b["reset_time"].replace("Z", "+00:00")).timestamp()
-                        except ValueError:
-                            pass
-                    parti.append(fereastra(nume, 100 * b["remaining_fraction"], reset, acum))
-        if parti:
-            return " · ".join(parti)
+                    ferestre[fel] = {"ramas": 100 * b["remaining_fraction"], "reset": moment(b.get("reset_time"))}
+        if ferestre:
+            return cota("agy usage", **ferestre)
     return None
+
+
+LIPSA_COTA = {
+    "claude": "Claude nu-și scrie cota pe disc; o dă doar CodexBar. Instalează CodexBar sau verifică-l în bara de meniu",
+    "codex": "Nicio sesiune Codex recentă în ~/.codex/sessions; cota apare după prima sarcină Codex sau din CodexBar",
+    "agy": "`agy usage` n-a răspuns; verifică autentificarea în Antigravity sau folosește CodexBar",
+}
+
+
+def cote_agenti(dosar):
+    """Cota fiecărui agent: întâi CodexBar, apoi sursele vechi (jurnalele Codex, agy usage)."""
+    din_codexbar = cote_codexbar()
+    rezultat = {}
+    for agent, _ in AGENTI:
+        if agent == "ollama":
+            rezultat[agent] = cota("local", lipsa="model local, fără cotă")
+            continue
+        c = (din_codexbar or {}).get(agent)
+        if c and not c.get("lipsa"):
+            rezultat[agent] = c
+            continue
+        rezerva = cota_codex() if agent == "codex" else cota_agy(dosar) if agent == "agy" else None
+        if rezerva:
+            rezultat[agent] = rezerva
+        elif c:
+            rezultat[agent] = c
+        else:
+            rezultat[agent] = cota("—", lipsa=LIPSA_COTA[agent] + (
+                "" if din_codexbar is not None else " (CodexBar nu e instalat)"))
+    return rezultat
+
+
+def text_simplu(text, limita=220):
+    """Textul unui punct din „De decis”, fără marcajele Markdown, pentru notificare."""
+    text = " ".join(re.sub(r"\*\*|`", "", text).split())
+    return text if len(text) <= limita else text[:limita].rsplit(" ", 1)[0] + "…"
+
+
+def anunta(titlu, text):
+    """Notificarea macOS (osascript; textul merge ca argument, nu în script). True dacă a plecat."""
+    if os.environ.get("COGNITO_FARA_ANUNT"):
+        return False
+    try:
+        r = comanda("osascript", "-e", "on run argv", "-e",
+                    "display notification (item 2 of argv) with title (item 1 of argv)", "-e", "end run",
+                    titlu, text, timeout=15)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return r.returncode == 0
 
 
 class Dirijor:
@@ -1646,6 +1807,8 @@ class Dirijor:
         plan = self.planifica(automat=False)
         print("Puse în coadă: " + (", ".join(plan) if plan else "nimic nou") + ".")
         self.asigura_veghe()
+        if self.asigura_panou():
+            print(f"Panoul de control: {ADRESA_PANOU}")
         self.curata_copii_sigur()
         if not plan:
             self.stare()
@@ -1730,6 +1893,7 @@ class Dirijor:
             try:
                 with lacat(self.stari / "veghe.lock"):
                     self.planifica()
+                self.asigura_panou()
             except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as e:
                 print(f"Veghe: {e}", flush=True)
             termen = time.time() + VEGHE
@@ -1945,6 +2109,111 @@ class Dirijor:
         print(f"Sarcina {nr} închisă.")
         self.curata_copii_sigur()
         self.stare()
+
+    def ciorne(self):
+        """Ciornele din Coada/ciorne/: [{sarcina, nume, titlu}], în ordinea numerelor."""
+        rezultat = []
+        for f in (self.coada / "ciorne").glob("*.md"):
+            m = re.fullmatch(r"([0-9]+[a-z]?)-.+\.md", f.name)
+            if not m:
+                continue
+            try:
+                titlu = next((x[2:].strip() for x in f.read_text(encoding="utf-8").splitlines()
+                              if x.startswith("# ")), f.stem)
+            except OSError:
+                titlu = f.stem
+            rezultat.append({"sarcina": m[1], "nume": f.stem, "titlu": re.sub(r"^Sarcina [0-9]+[a-z]?: ", "", titlu)})
+        return sorted(rezultat, key=lambda x: cheie_nr(x["sarcina"]))
+
+    def ciorna(self, nr):
+        """Trece ciorna `nr` din Coada/ciorne/ în Coada/ (sarcina 47); cu pornirea automată, intră și la rând."""
+        if not NUMAR.fullmatch(nr):
+            raise ValueError(f"Număr de sarcină nevalid: {nr}")
+        gasite = list((self.coada / "ciorne").glob(f"{nr}-*.md"))
+        if len(gasite) != 1:
+            raise ValueError(f"Nu găsesc ciorna {nr} în Coada/ciorne/.")
+        if list(self.coada.glob(f"{nr}-*.md")):
+            raise ValueError(f"Sarcina {nr} există deja în coadă; ciorna rămâne pe loc.")
+        tinta = self.coada / gasite[0].name
+        gasite[0].rename(tinta)
+        try:
+            self.sarcina(nr)
+        except ValueError as e:
+            tinta.rename(gasite[0])
+            raise ValueError(f"Ciorna {nr} nu se poate citi ca sarcină ({e}); a rămas în ciorne.") from None
+        print(f"Ciorna {nr} a intrat în coadă.")
+        plan = self.planifica()
+        if plan:
+            print("Puse în coadă: " + ", ".join(plan) + ".")
+        elif not (self.stari / "automat").exists():
+            print("Coada e oprită: sarcina pornește când pornești coada.")
+        self.stare()
+
+    # --- Panoul de control (sarcina 47) --------------------------------------------------------
+    def asigura_panou(self):
+        """Pornește panoul (`_panou`, proces separat) dacă nu rulează deja. Rulează la `porneste`, `panou`,
+        la sfârșitul fiecărei sarcini și din veghe. Panoul ține lacătul panou.lock cât trăiește."""
+        if os.environ.get("COGNITO_FARA_PANOU") or not self.stari.is_dir():
+            return False
+        with lacat_liber(self.stari / "panou.lock") as liber:
+            if not liber:
+                return False
+        with (self.stari / "panou.log").open("a") as log:
+            subprocess.Popen([*self.cli, "_panou"], cwd=self.radacina, stdin=subprocess.DEVNULL, stdout=log,
+                             stderr=subprocess.STDOUT, start_new_session=True)
+        return True
+
+    def panou(self):
+        """Serverul panoului: pagina și acțiunile, doar pe 127.0.0.1. Trăiește cât trăiește daemonul Pueue
+        (deci și după `opreste`, ca să se poată porni coada din pagină); când dirijor.py se schimbă pe disc,
+        se repornește pe codul nou cu același cod de acces."""
+        self.stari.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with (self.stari / "panou.lock").open("a") as lacat_panou:
+            try:
+                fcntl.flock(lacat_panou, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                print("Panoul rulează deja.", flush=True)
+                return 0
+            cod = os.environ.pop("COGNITO_PANOU_COD", "") or secrets.token_urlsafe(24)
+            try:
+                server = ServerPanou((GAZDA_PANOU, PORT_PANOU), Panou(self, cod, PORT_PANOU))
+            except OSError as e:
+                print(f"Panoul nu poate asculta pe {GAZDA_PANOU}:{PORT_PANOU}: {e}", flush=True)
+                return 1
+            semnatura = SCRIPT.stat().st_mtime_ns
+            scrie(self.stari / "panou.json", json.dumps({"pid": os.getpid(), "adresa": ADRESA_PANOU,
+                                                          "pornit": time.time()}) + "\n")
+            print(f"Panoul ascultă la {ADRESA_PANOU}", flush=True)
+            fir = threading.Thread(target=server.serve_forever, daemon=True)
+            fir.start()
+            esecuri, verificat, respins = 0, 0.0, None
+            try:
+                while True:
+                    time.sleep(PAS_VEGHE)
+                    pe_disc = SCRIPT.stat().st_mtime_ns if SCRIPT.exists() else None
+                    if pe_disc not in (semnatura, respins) and self.cod_nou_pe_disc(semnatura) is None:
+                        if time.time() - SCRIPT.stat().st_mtime >= 2:
+                            respins = pe_disc            # nu se compilează: rămân pe codul meu
+                    elif pe_disc not in (semnatura, respins):
+                        print("Panou: dirijor.py s-a schimbat; repornesc pe codul nou.", flush=True)
+                        server.shutdown()
+                        server.server_close()
+                        os.execve(sys.executable, [sys.executable, str(SCRIPT), "--dosar", str(self.radacina),
+                                                   "_panou"], {**os.environ, "COGNITO_PANOU_COD": cod})
+                    if time.time() - verificat >= 60:
+                        verificat = time.time()
+                        try:
+                            self.pueue("status", "--json")
+                            esecuri = 0
+                        except (OSError, RuntimeError, subprocess.SubprocessError):
+                            esecuri += 1
+                        if esecuri >= PANOU_FARA_COADA:
+                            print("Panou: daemonul Pueue nu mai răspunde; mă opresc.", flush=True)
+                            return 0
+            finally:
+                server.shutdown()
+                server.server_close()
+                (self.stari / "panou.json").unlink(missing_ok=True)
 
     def inregistreaza_consum(self, s, incercari, consum_vechi=None):
         randuri = []
@@ -2745,7 +3014,26 @@ class Dirijor:
                       f"{'' if motiv.endswith('…') else '.'} "
                       f"După control: `reia {nr} --forteaza` sau `inchide {nr} --motiv \"…\"`.")
         self.tablou("de_decis", decizii)
+        self.anunta_decizii(decizii)
         return ["**De decis de Andrei:** nimic."] if not puncte else ["**De decis de Andrei:**", "", *puncte]
+
+    def anunta_decizii(self, decizii):
+        """Notificarea macOS pentru fiecare lucru nou de la „De făcut de tine”, o singură dată (sarcina 47).
+        Cheia unui lucru e felul și sarcina; un lucru ieșit din listă și apărut din nou se anunță din nou."""
+        if not self.stari.is_dir():
+            return
+        cale = self.stari / "anuntate.json"
+        try:
+            vechi = set(json.loads(cale.read_text(encoding="utf-8")))
+        except (OSError, ValueError, TypeError):
+            vechi = set()
+        curente = {f"{d['fel']}:{d['sarcina'] or ''}": d for d in decizii}
+        pastrate = set(curente) & vechi
+        for cheie, d in curente.items():
+            if cheie not in vechi and anunta("Cognito: de făcut de tine", text_simplu(d["text"])):
+                pastrate.add(cheie)
+        if pastrate != vechi:
+            scrie(cale, json.dumps(sorted(pastrate), ensure_ascii=False) + "\n")
 
     def campuri_construire(self, nr):
         try:
@@ -2755,11 +3043,12 @@ class Dirijor:
         return next((k for k, v in CONSTRUIRI.items() if v == s.construieste), "")
 
     def date_agenti(self):
-        """Tokenii (ccusage) și cotele (agy usage, jurnalele Codex), păstrate 10 minute."""
+        """Tokenii (ccusage) și cotele (CodexBar, apoi agy usage și jurnalele Codex), păstrate 10 minute."""
         cale = self.stari / "agenti.json"
         try:
             vechi = json.loads(cale.read_text(encoding="utf-8"))
-            if time.time() - vechi["ora"] < 600:
+            # Cotele vechi (text, dinainte de sarcina 47) se citesc din nou.
+            if time.time() - vechi["ora"] < 600 and all(isinstance(c, dict) for c in vechi["cote"].values()):
                 return vechi
         except (OSError, ValueError, KeyError, TypeError):
             pass
@@ -2779,8 +3068,7 @@ class Dirijor:
                             zile[str(rand.get("date"))] += rand["totalTokens"]
             if zile:
                 date["tokeni"][agent] = [zile.get(azi.isoformat(), 0), sum(zile.values())]
-        date["cote"]["codex"] = cota_codex()
-        date["cote"]["agy"] = cota_agy(self.stari)
+        date["cote"] = cote_agenti(self.stari)
         if self.stari.is_dir():
             scrie(cale, json.dumps(date, ensure_ascii=False) + "\n")
         return date
@@ -2840,13 +3128,15 @@ class Dirijor:
                 azi_t, sapt = coada[(agent, True)], coada[(agent, True)] + coada[(agent, False)]
                 tokeni = f"{tokeni_scurt(azi_t)} · {tokeni_scurt(sapt)} (doar coada)"
                 sursa_t = "coada"
-            cota = date["cote"].get(agent) or ("locală, fără cotă" if agent == "ollama" else "necunoscută")
+            cote = date["cote"].get(agent) if isinstance(date["cote"].get(agent), dict) else None
+            cota = cota_text(cote, acum) or ("locală, fără cotă" if agent == "ollama" else "necunoscută")
             randuri.append(f"| {nume} | {acum_face} | {ultima} | {tokeni} | {cota} |")
             agenti.append({"agent": agent, "nume": nume, "acum": stare_agent,
                            "ultima": {"sarcina": nr, "eticheta": self.eticheta(nr), "faza": faza, "la": sfarsit,
                                       "model": model_folosit(stari[nr])}
                            if terminate else None,
-                           "tokeni": {"azi": azi_t, "sapte_zile": sapt, "sursa": sursa_t}, "cota": cota})
+                           "tokeni": {"azi": azi_t, "sapte_zile": sapt, "sursa": sursa_t}, "cota": cota,
+                           "cote": cote})
         self.tablou("agenti", agenti)
         ocupant = self.ocupant_date()
         self.tablou("banda_date", ocupant)
@@ -3011,12 +3301,221 @@ class Dirijor:
         return "\n".join([*randuri, f"- **Consum coadă, ultimele 7 zile** — {suma}.", ""])
 
 
+# --- Panoul de control (sarcina 47) ------------------------------------------------------------
+# Fiecare acțiune a paginii e o comandă fixă a dirijorului; pagina nu poate rula nimic altceva.
+# `fel` = felurile de la „De făcut de tine” pe care se poate face acțiunea (None: oricând).
+ACTIUNI_PANOU = {
+    "porneste": {"fel": None},
+    "opreste": {"fel": None},
+    "ciorna": {"fel": None},
+    "reia": {"fel": ("reia", "construire")},
+    "reia_forteaza": {"fel": ("oprita",)},
+    "inchide": {"fel": ("reia", "construire", "oprita")},
+}
+LIMITA_MOTIV = 300
+FONTURI_PANOU = re.compile(r"(?:manrope|cormorant-garamond)-latin(?:-ext)?-[0-9]{3}-normal\.woff2")
+
+
+class Panou:
+    """Datele și acțiunile panoului, fără HTTP (ca să se poată proba direct)."""
+
+    def __init__(self, dirijor, cod, port):
+        self.d = dirijor
+        self.cod = cod
+        self.port = port
+        self.actiune = threading.Lock()
+        self.reimprospatare = threading.Lock()
+        self.ultima = None                       # {ora, actiune, ok, text}
+
+    def origini(self):
+        return {f"http://{g}:{self.port}" for g in (GAZDA_PANOU, "localhost")}
+
+    def tablou(self):
+        cale = self.d.stari / "tablou.json"
+        try:
+            return obiect(cale.read_text(encoding="utf-8"))
+        except OSError:
+            return {}
+
+    def date(self):
+        """tablou.json, plus ciornele și ultima acțiune a paginii."""
+        date = self.tablou()
+        date["ciorne"] = self.d.ciorne()
+        date["panou"] = {"ultima_actiune": self.ultima, "acum": time.time()}
+        self.reimprospateaza()
+        return date
+
+    def reimprospateaza(self, forteaza=False):
+        """Rescrie tablou.json (prin `stare`) dacă e mai vechi de 30 s, într-un fir separat, câte unul odată."""
+        cale = self.d.stari / "tablou.json"
+        try:
+            vechime = time.time() - cale.stat().st_mtime
+        except OSError:
+            vechime = float("inf")
+        if not forteaza and vechime < 30:
+            return
+        if not self.reimprospatare.acquire(blocking=False):
+            return
+
+        def ruleaza():
+            try:
+                Dirijor(self.d.radacina).stare()
+            except Exception as e:                          # panoul rămâne pornit
+                print(f"Panou: stare indisponibilă: {e}", flush=True)
+            finally:
+                self.reimprospatare.release()
+        threading.Thread(target=ruleaza, daemon=True).start()
+
+    def argumente(self, cerere):
+        """Comanda dirijorului pentru o cerere {actiune, sarcina?, motiv?}; ValueError dacă nu e permisă."""
+        if not isinstance(cerere, dict):
+            raise ValueError("Cerere nevalidă.")
+        actiune = cerere.get("actiune")
+        if actiune not in ACTIUNI_PANOU:
+            raise ValueError("Acțiune necunoscută.")
+        if actiune in ("porneste", "opreste"):
+            return [actiune]
+        nr = cerere.get("sarcina")
+        if not isinstance(nr, str) or not NUMAR.fullmatch(nr):
+            raise ValueError("Număr de sarcină nevalid.")
+        if actiune == "ciorna":
+            if nr not in {c["sarcina"] for c in self.d.ciorne()}:
+                raise ValueError(f"Nu există ciorna {nr}.")
+            return ["ciorna", nr]
+        feluri = {d.get("fel") for d in self.tablou().get("de_decis") or [] if d.get("sarcina") == nr}
+        if not feluri & set(ACTIUNI_PANOU[actiune]["fel"]):
+            raise ValueError(f"Sarcina {nr} nu așteaptă această decizie.")
+        if actiune == "reia":
+            return ["reia", nr]
+        if actiune == "reia_forteaza":
+            return ["reia", nr, "--forteaza"]
+        motiv = " ".join(str(cerere.get("motiv") or "").split())
+        if not motiv:
+            raise ValueError("Închiderea cere motivul.")
+        if len(motiv) > LIMITA_MOTIV:
+            raise ValueError(f"Motivul are peste {LIMITA_MOTIV} de caractere.")
+        return ["inchide", nr, "--motiv", motiv]
+
+    def executa(self, argumente):
+        """Rulează comanda dirijorului; întoarce (reușit, textul afișat)."""
+        try:
+            r = comanda(*self.d.cli, *argumente, timeout=900, stdin=subprocess.DEVNULL)
+        except (OSError, subprocess.SubprocessError) as e:
+            return False, f"Comanda nu a rulat: {e}"
+        text = "\n".join(x for x in (r.stdout.strip(), r.stderr.strip()) if x)
+        return r.returncode == 0, text[-2000:] or ("Gata." if r.returncode == 0 else "Eșuată, fără mesaj.")
+
+    def actioneaza(self, cerere):
+        argumente = self.argumente(cerere)
+        if not self.actiune.acquire(blocking=False):
+            raise BlockingIOError("Altă acțiune rulează încă; încearcă după ea.")
+        try:
+            ok, text = self.executa(argumente)
+        finally:
+            self.actiune.release()
+        self.ultima = {"ora": time.time(), "actiune": cerere["actiune"], "sarcina": cerere.get("sarcina"),
+                       "ok": ok, "text": text}
+        self.reimprospateaza(forteaza=True)
+        return ok, text
+
+
+class ServerPanou(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def __init__(self, adresa, panou, leaga=True):
+        self.panou = panou
+        super().__init__(adresa, CererePanou, bind_and_activate=leaga)
+        if not panou.port:                       # portul 0, în probe: cel ales de sistem
+            panou.port = self.server_address[1]
+
+
+class CererePanou(BaseHTTPRequestHandler):
+    server_version = "Cognito"
+    sys_version = ""
+
+    def log_message(self, format, *args):
+        if self.command == "POST":
+            print(f"Panou {datetime.now():%d.%m %H:%M:%S}: {format % args}", flush=True)
+
+    def raspunde(self, cod, corp, tip="application/json; charset=utf-8", nonce=None):
+        if not isinstance(corp, bytes):
+            corp = json.dumps(corp, ensure_ascii=False).encode("utf-8")
+        self.send_response(cod)
+        self.send_header("Content-Type", tip)
+        self.send_header("Content-Length", str(len(corp)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Content-Security-Policy", "default-src 'none'; connect-src 'self'; font-src 'self'; "
+                         f"style-src 'unsafe-inline'; script-src 'nonce-{nonce or 'x'}'; img-src 'self' data:; "
+                         "frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+        self.end_headers()
+        self.wfile.write(corp)
+
+    def gazda_buna(self):
+        """Doar Host 127.0.0.1/localhost cu portul panoului (pază contra DNS rebinding)."""
+        panou = self.server.panou
+        return f"http://{self.headers.get('Host', '')}" in panou.origini()
+
+    def do_GET(self):
+        if not self.gazda_buna():
+            return self.raspunde(403, {"eroare": "Gazdă nepermisă."})
+        panou = self.server.panou
+        cale = self.path.split("?", 1)[0]
+        if cale == "/":
+            nonce = secrets.token_urlsafe(16)
+            try:
+                pagina = PAGINA_PANOU.read_text(encoding="utf-8")
+            except OSError:
+                return self.raspunde(500, {"eroare": "Lipsește panou.html."})
+            pagina = pagina.replace("__COD_PANOU__", panou.cod).replace("__NONCE__", nonce)
+            return self.raspunde(200, pagina.encode("utf-8"), "text/html; charset=utf-8", nonce)
+        if cale == "/date":
+            return self.raspunde(200, panou.date())
+        if cale.startswith("/fonturi/") and FONTURI_PANOU.fullmatch(cale[9:]):
+            f = panou.d.radacina.parent / "Tyto-nou" / "fonturi" / cale[9:]
+            if f.is_file():
+                return self.raspunde(200, f.read_bytes(), "font/woff2")
+        return self.raspunde(404, {"eroare": "Nu există."})
+
+    def do_POST(self):
+        panou = self.server.panou
+        if not self.gazda_buna():
+            return self.raspunde(403, {"eroare": "Gazdă nepermisă."})
+        origine = self.headers.get("Origin")
+        if origine is not None and origine not in panou.origini():
+            return self.raspunde(403, {"eroare": "Cerere din altă pagină."})
+        if self.headers.get("Sec-Fetch-Site") not in (None, "same-origin"):
+            return self.raspunde(403, {"eroare": "Cerere din altă pagină."})
+        if not hmac.compare_digest(self.headers.get("X-Cod-Panou", "").encode(), panou.cod.encode()):
+            return self.raspunde(403, {"eroare": "Cod lipsă sau greșit; reîncarcă pagina."})
+        if self.path != "/actiune":
+            return self.raspunde(404, {"eroare": "Nu există."})
+        if not self.headers.get("Content-Type", "").startswith("application/json"):
+            return self.raspunde(415, {"eroare": "Se așteaptă JSON."})
+        try:
+            lungime = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            lungime = -1
+        if not 0 < lungime <= 4096:
+            return self.raspunde(413, {"eroare": "Cerere prea mare sau goală."})
+        cerere = obiect(self.rfile.read(lungime).decode("utf-8", errors="replace"))
+        try:
+            ok, text = panou.actioneaza(cerere)
+        except ValueError as e:
+            return self.raspunde(400, {"eroare": str(e)})
+        except BlockingIOError as e:
+            return self.raspunde(409, {"eroare": str(e)})
+        return self.raspunde(200, {"ok": ok, "text": text})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dosar", type=Path, default=COGNITO)
     parser.add_argument("comanda", choices=("adauga", "porneste", "reia", "inchide", "stare", "opreste",
-                                            "_ruleaza", "_stare", "_veghe"),
-                        metavar="{porneste,adauga,reia,inchide,stare,opreste}")
+                                            "ciorna", "panou", "_ruleaza", "_stare", "_veghe", "_panou"),
+                        metavar="{porneste,adauga,reia,inchide,stare,opreste,ciorna,panou}")
     parser.add_argument("numere", nargs="*")
     parser.add_argument("--forteaza", action="store_true",
                         help="reia: după controlul tău, și o sarcină care poate avea scrieri")
@@ -3038,6 +3537,15 @@ def main():
             return d.ruleaza(a.numere[0], amana=True)
         elif a.comanda == "_veghe" and not a.numere:
             d.veghe()
+        elif a.comanda == "ciorna" and len(a.numere) == 1:
+            d.ciorna(a.numere[0])
+        elif a.comanda == "panou" and not a.numere:
+            d.stari.mkdir(mode=0o700, parents=True, exist_ok=True)
+            d.porneste_daemon()
+            d.asigura_panou()
+            print(f"Panoul de control: {ADRESA_PANOU}")
+        elif a.comanda == "_panou" and not a.numere:
+            return d.panou()
         elif a.comanda in ("stare", "_stare", "opreste") and not a.numere:
             d.stari.mkdir(mode=0o700, parents=True, exist_ok=True)
             if a.comanda == "opreste":
@@ -3047,7 +3555,7 @@ def main():
             elif a.comanda == "_stare":
                 # Apelul de la sfârșitul fiecărei sarcini (rulează cu codul de pe disc): ia sarcinile noi, dacă
                 # pornirea e automată, ține veghea pe codul de pe disc și curăță copiile de lucru publicate.
-                for pas in (d.planifica, d.asigura_veghe, d.curata_copii):
+                for pas in (d.planifica, d.asigura_veghe, d.asigura_panou, d.curata_copii):
                     try:
                         pas()
                     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, KeyError) as e:
@@ -3056,7 +3564,7 @@ def main():
             if a.comanda == "stare":
                 print(cale.read_text(encoding="utf-8"), end="")
         else:
-            parser.error("adauga cere numere de sarcini; reia și inchide, unul singur.")
+            parser.error("adauga cere numere de sarcini; reia, inchide și ciorna, unul singur.")
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as e:
         print(f"Dirijor: {e}", file=sys.stderr)
         return 1

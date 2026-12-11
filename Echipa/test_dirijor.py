@@ -18,6 +18,9 @@ from unittest.mock import patch
 
 from dirijor import COLOANE_VECHI, Dirijor, SCRIPT, VERDICTE, aplica_corectie, reluare_la
 
+# Probele nu trimit notificări, nu pornesc panoul pe portul real și nu întreabă CodexBar-ul real.
+os.environ.update({"COGNITO_FARA_ANUNT": "1", "COGNITO_FARA_PANOU": "1", "COGNITO_CODEXBAR": ""})
+
 LUCRATOR = r"""
 import json, os, sys, time
 from pathlib import Path
@@ -1799,6 +1802,209 @@ class ProbeProductie(unittest.TestCase):
         self.assertEqual(rez["date"]["itemi"], [{"id": "d1"}])
         self.assertEqual(rez["sectiuni"], [{"id": "s"}])
         self.assertNotIn("surse", rez)
+
+
+CLI_FALS = """import json, sys
+with open(sys.argv[1], "a") as f:
+    f.write(json.dumps(sys.argv[2:]) + "\\n")
+print("făcut: " + " ".join(sys.argv[2:]))
+"""
+
+
+class ProbePanou(unittest.TestCase):
+    """Sarcina 47: panoul de control (datele din tablou.json, acțiunile fixe, codul de acces), cotele, anunțul."""
+
+    def setUp(self):
+        import dirijor
+        self.m = dirijor
+        self.dosar = Path(tempfile.mkdtemp(prefix="cognito-panou-", dir="/tmp"))
+        self.addCleanup(shutil.rmtree, self.dosar, True)
+        self.d = Dirijor(self.dosar)
+        (self.d.coada / "ciorne").mkdir(parents=True)
+        self.d.stari.mkdir()
+        cli = self.dosar / "cli_fals.py"
+        cli.write_text(CLI_FALS, encoding="utf-8")
+        self.comenzi = self.dosar / "comenzi"
+        self.d.cli = [sys.executable, str(cli), str(self.comenzi)]
+        self.tablou = {
+            "actualizat": "2026-12-11T21:00:00+02:00", "pauza": False,
+            "de_decis": [{"fel": "oprita", "sarcina": "7", "titlu": "Oprită", "text": "`7-x` e oprită"},
+                         {"fel": "reia", "sarcina": "8", "titlu": "Fără scrieri", "text": "`8-x` a eșuat"},
+                         {"fel": "inchide_tyto", "sarcina": "9", "titlu": "Instalare", "text": "Închide Tyto"}],
+            "agenti": [{"agent": "claude", "nume": "Claude", "acum": {"stare": "liber"},
+                        "cote": {"sesiune": {"ramas": 63.0, "reset": 1797016800}, "saptamana": None,
+                                 "sursa": "CodexBar", "citita": 1797016000, "lipsa": None}}],
+            "coada": {"stare": "Running", "automat": True, "joburi": []},
+            "ultimele_lucrari": [{"sarcina": "6", "pentru_andrei": "Gata, nimic de făcut."}],
+        }
+        (self.d.stari / "tablou.json").write_text(json.dumps(self.tablou, ensure_ascii=False), encoding="utf-8")
+        (self.d.coada / "ciorne/12-o-ciorna.md").write_text(
+            f"Lucrător: codex\nEfort: high\nDosar: {self.dosar}\n\n# Sarcina 12: O ciornă\n", encoding="utf-8")
+        self.panou = self.m.Panou(self.d, "cod-secret", 0)
+        reimprospatare = patch.object(self.m.Panou, "reimprospateaza")
+        reimprospatare.start()
+        self.addCleanup(reimprospatare.stop)
+        # Fără port (sandboxul poate refuza ascultarea): cererile trec prin aceeași clasă de server, pe socketpair.
+        self.panou.port = 8747
+        self.server = self.m.ServerPanou(("127.0.0.1", 8747), self.panou, leaga=False)
+        self.addCleanup(self.server.server_close)
+
+    def cere(self, metoda, cale, corp=None, antete=None):
+        import http.client
+        import socket
+        import threading
+        client, server = socket.socketpair()
+        fir = threading.Thread(target=self.server.finish_request, args=(server, ("127.0.0.1", 50000)))
+        fir.start()
+        corp = b"" if corp is None else json.dumps(corp).encode()
+        antete = {"Host": f"127.0.0.1:{self.panou.port}", "Content-Type": "application/json",
+                  "Content-Length": str(len(corp)), **(antete or {})}
+        client.sendall(f"{metoda} {cale} HTTP/1.1\r\n".encode() + "".join(
+            f"{k}: {v}\r\n" for k, v in antete.items()).encode() + b"\r\n" + corp)
+        r = http.client.HTTPResponse(client)
+        r.begin()
+        text = r.read().decode("utf-8")
+        fir.join(10)
+        server.close()
+        client.close()
+        return r.status, text
+
+    def actiune(self, corp, cod="cod-secret", **antete):
+        if cod is not None:
+            antete["X-Cod-Panou"] = cod
+        status, text = self.cere("POST", "/actiune", corp, antete)
+        return status, json.loads(text)
+
+    def rulate(self):
+        if not self.comenzi.exists():
+            return []
+        return [json.loads(x) for x in self.comenzi.read_text(encoding="utf-8").splitlines()]
+
+    def test_datele_vin_din_tablou(self):
+        status, text = self.cere("GET", "/date")
+        self.assertEqual(200, status)
+        date = json.loads(text)
+        for cheie, valoare in self.tablou.items():
+            self.assertEqual(valoare, date[cheie])
+        self.assertEqual([{"sarcina": "12", "nume": "12-o-ciorna", "titlu": "O ciornă"}], date["ciorne"])
+        status, pagina = self.cere("GET", "/")
+        self.assertEqual(200, status)
+        self.assertIn('const COD = "cod-secret"', pagina)
+        self.assertNotIn("__NONCE__", pagina)
+        # Altă gazdă (DNS rebinding) nu primește nici pagina, nici datele.
+        self.assertEqual(403, self.cere("GET", "/date", antete={"Host": "rau.example:80"})[0])
+        self.assertEqual(404, self.cere("GET", "/fonturi/../../dirijor.py")[0])
+
+    def test_fiecare_buton_porneste_doar_comanda_lui(self):
+        asteptate = [
+            ({"actiune": "porneste"}, ["porneste"]),
+            ({"actiune": "opreste"}, ["opreste"]),
+            ({"actiune": "ciorna", "sarcina": "12"}, ["ciorna", "12"]),
+            ({"actiune": "reia", "sarcina": "8"}, ["reia", "8"]),
+            ({"actiune": "reia_forteaza", "sarcina": "7"}, ["reia", "7", "--forteaza"]),
+            ({"actiune": "inchide", "sarcina": "7", "motiv": "  am făcut-o\nîn chat; rm -rf /  "},
+             ["inchide", "7", "--motiv", "am făcut-o în chat; rm -rf /"]),
+        ]
+        for i, (corp, argumente) in enumerate(asteptate, 1):
+            with self.subTest(corp=corp):
+                status, raspuns = self.actiune(corp)
+                self.assertEqual((200, True), (status, raspuns["ok"]), raspuns)
+                self.assertEqual(i, len(self.rulate()))
+                self.assertEqual(argumente, self.rulate()[-1])
+        refuzate = [
+            {"actiune": "sterge"},                                     # acțiune necunoscută
+            {"actiune": "porneste; rm -rf /"},
+            {"actiune": "reia", "sarcina": "9"},                       # 9 așteaptă Tyto închis, nu o reluare
+            {"actiune": "reia", "sarcina": "7"},                       # 7 are scrieri: doar „reia --forteaza”
+            {"actiune": "reia_forteaza", "sarcina": "8"},
+            {"actiune": "reia", "sarcina": "8 --forteaza"},
+            {"actiune": "inchide", "sarcina": "7"},                    # fără motiv
+            {"actiune": "inchide", "sarcina": "7", "motiv": "x" * 301},
+            {"actiune": "inchide", "sarcina": "5", "motiv": "nu e la decizie"},
+            {"actiune": "ciorna", "sarcina": "13"},                    # nu există
+            {"actiune": "ciorna", "sarcina": "../12"},
+            ["porneste"],
+        ]
+        for corp in refuzate:
+            with self.subTest(corp=corp):
+                self.assertEqual(400, self.actiune(corp)[0])
+        self.assertEqual(len(asteptate), len(self.rulate()))
+
+    def test_cererea_fara_cod_e_refuzata(self):
+        cazuri = [
+            dict(cod=None),
+            dict(cod=""),
+            dict(cod="cod-gresit"),
+            dict(Origin="http://rau.example"),                          # altă pagină, chiar cu codul
+            {"Sec-Fetch-Site": "cross-site"},
+            {"Host": "rau.example:8747"},
+        ]
+        for caz in cazuri:
+            with self.subTest(caz=caz):
+                status, raspuns = self.actiune({"actiune": "porneste"}, **caz)
+                self.assertEqual(403, status)
+                self.assertIn("eroare", raspuns)
+        # Fără JSON (formularele simple ale altei pagini) nu trece nici cu codul.
+        self.assertEqual(415, self.cere("POST", "/actiune", {"actiune": "porneste"},
+                                        {"X-Cod-Panou": "cod-secret", "Content-Type": "text/plain"})[0])
+        self.assertEqual([], self.rulate())
+        self.assertEqual(200, self.actiune({"actiune": "porneste"}, Origin=f"http://127.0.0.1:{self.panou.port}")[0])
+
+    def test_ciorna_trece_in_coada(self):
+        with patch.object(self.d, "stare"):
+            self.d.ciorna("12")
+            self.assertTrue((self.d.coada / "12-o-ciorna.md").is_file())
+            self.assertFalse((self.d.coada / "ciorne/12-o-ciorna.md").exists())
+            with self.assertRaisesRegex(ValueError, "Nu găsesc ciorna"):
+                self.d.ciorna("12")
+            (self.d.coada / "ciorne/14-stricata.md").write_text("Lucrător: nimeni\n\n# Stricată\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "a rămas în ciorne"):
+                self.d.ciorna("14")
+            self.assertTrue((self.d.coada / "ciorne/14-stricata.md").is_file())
+
+    def test_anuntul_pleaca_o_singura_data(self):
+        trimise = []
+        with patch.object(self.m, "anunta", side_effect=lambda titlu, text: trimise.append(text) or True):
+            a = {"fel": "oprita", "sarcina": "7", "text": "**7** e oprită"}
+            b = {"fel": "inchide_tyto", "sarcina": "9", "text": "Închide `Tyto`"}
+            self.d.anunta_decizii([a])
+            self.d.anunta_decizii([a, b])
+            self.d.anunta_decizii([a, b])
+            self.assertEqual(["7 e oprită", "Închide Tyto"], trimise)
+            self.d.anunta_decizii([b])
+            self.d.anunta_decizii([a, b])                               # a ieșit și a revenit: se anunță din nou
+            self.assertEqual(["7 e oprită", "Închide Tyto", "7 e oprită"], trimise)
+
+    def test_cotele_din_codexbar_si_rezerva(self):
+        cb = self.dosar / "codexbar"
+        cb.write_text(f"#!{sys.executable}\n" + r"""import json, sys
+assert sys.argv[1:] == ["usage", "--format", "json"], sys.argv
+print(json.dumps([
+  {"provider": "claude", "usage": {"primary": {"usedPercent": 37, "windowMinutes": 300,
+      "resetsAt": "2099-12-11T19:20:00Z"}, "secondary": {"usedPercent": 80.5, "windowMinutes": 10080,
+      "resetsAt": "2099-12-15T10:00:00Z"}, "tertiary": None, "updatedAt": "2026-12-11T19:00:00Z"}},
+  {"provider": "codex", "error": {"message": "Network error", "kind": "provider"}},
+  {"provider": "antigravity", "usage": {"primary": None, "secondary": None}, "diagnostic": "offline"}]))
+sys.exit(1)
+""", encoding="utf-8")
+        cb.chmod(0o700)
+        rezerva_codex = self.m.cota("jurnalele Codex", sesiune={"ramas": 50.0, "reset": None})
+        with patch.dict(os.environ, {"COGNITO_CODEXBAR": str(cb)}), \
+                patch.object(self.m, "cota_codex", return_value=rezerva_codex), \
+                patch.object(self.m, "cota_agy", return_value=None):
+            cote = self.m.cote_agenti(self.d.stari)
+        claude = cote["claude"]
+        self.assertEqual(("CodexBar", 63.0, 19.5), (claude["sursa"], claude["sesiune"]["ramas"],
+                                                    claude["saptamana"]["ramas"]))
+        self.assertEqual(datetime.fromisoformat("2099-12-11T19:20:00+00:00").timestamp(), claude["sesiune"]["reset"])
+        self.assertRegex(self.m.cota_text(claude), r"^5 h: 63% \(reset .+\) · săpt\.: 20% \(reset .+\)$")
+        self.assertIs(rezerva_codex, cote["codex"])                    # CodexBar fără date: sursa veche
+        self.assertIn("offline", cote["agy"]["lipsa"])                 # nicio sursă: motivul, pe înțeles
+        self.assertIsNone(self.m.cota_text(cote["agy"]))
+        self.assertEqual("local", cote["ollama"]["sursa"])
+        with patch.dict(os.environ, {"COGNITO_CODEXBAR": ""}), patch.object(self.m, "cota_agy", return_value=None):
+            fara = self.m.cote_agenti(self.d.stari)
+        self.assertIn("CodexBar nu e instalat", fara["claude"]["lipsa"])
 
 
 if __name__ == "__main__":
