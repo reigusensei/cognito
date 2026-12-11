@@ -33,6 +33,12 @@ intrare = sys.stdin.read() if verificare and args[-1] != "Răspunsul" else ""
 with calls.open("a") as f:
     f.write(json.dumps(args) + "\n")
 limited = mode in ("ora", "fara_ora") and len(calls.read_text().splitlines()) == 1
+if mode == "lent":
+    # Fereastra de lucru a fiecărui apel, ca probele benzilor să vadă ce a rulat deodată.
+    inceput = time.time()
+    time.sleep(1.5)
+    with open("ferestre", "a") as f:
+        f.write(json.dumps([worker, inceput, time.time()]) + "\n")
 if not verificare and mode == "esec":
     sys.exit(1)
 if not verificare and mode == "esec_scrie":
@@ -327,11 +333,17 @@ print(json.dumps(dict(model='apis-local-v2:latest', pagini=[{'pagina': 51}],
         with patch.object(self.d, "porneste_daemon", return_value={"groups": {"default": {}}, "tasks": {}}), \
                 patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "stare"):
             self.d.adauga(["1"])
-        self.assertEqual(comenzi[0], ("parallel", "1"))
-        self.assertNotIn("--after", comenzi[1])
-        self.assertEqual(comenzi[2][comenzi[2].index("--after") + 1:-2], ("2",))
-        self.assertEqual(comenzi[3][comenzi[3].index("--after") + 1:-2], ("3", "2"))
-        self.assertEqual(comenzi[4], ("start",))
+        # Fiecare bandă (și grupul vechi) are câte o sarcină odată; banda de lucru, un grup pe agent.
+        for grup in ("default", "date", "lucru-claude", "lucru-codex", "lucru-agy", "lucru-ollama"):
+            self.assertIn(("parallel", "1", "--group", grup), comenzi)
+        id3, id2, _ = (str(comenzi.index(c) + 1) for c in comenzi if c[0] == "add" and "--label" in c)
+        trei, doi, unu = (c for c in comenzi if c[0] == "add" and "--label" in c)
+        self.assertNotIn("--after", trei)
+        self.assertEqual(trei[trei.index("--group") + 1], "date")                  # 3 scrie în Sistem/
+        self.assertEqual(doi[doi.index("--group") + 1], "lucru-codex")
+        self.assertEqual(doi[doi.index("--after") + 1:-2], (id3,))
+        self.assertEqual(unu[unu.index("--after") + 1:-2], (id2, id3))
+        self.assertEqual(comenzi[-1], ("start", "--all"))
         with patch("dirijor.tyto_deschis", return_value=True):
             with self.assertRaisesRegex(RuntimeError, "Tyto"):
                 self.d.adauga(["3"])
@@ -741,8 +753,9 @@ else:
         adaugate = [c[c.index("--label") + 1] for c in comenzi if c[0] == "add" and "--label" in c]
         self.assertEqual(adaugate, ["2b-proba", "3-proba", "12-proba", "10-proba", "veghe"])
         dupa12 = next(c for c in comenzi if c[0] == "add" and "10-proba" in c)
-        self.assertEqual(dupa12[dupa12.index("--after") + 1], "104")   # ID-ul lui 12
-        self.assertIn(("start",), comenzi)
+        id12 = str(100 + 1 + comenzi.index(next(c for c in comenzi if c[0] == "add" and "12-proba" in c)))
+        self.assertEqual(dupa12[dupa12.index("--after") + 1], id12)
+        self.assertIn(("start", "--all"), comenzi)
         self.assertTrue((self.d.stari / "automat").exists())
 
         # O sarcină nouă e luată la sfârșitul celei curente (callback) doar în modul automat, fără „start”.
@@ -755,7 +768,7 @@ else:
             self.assertEqual(self.d.planifica(), ["2b", "3", "10", "12", "13"])
         adaugate = [c[c.index("--label") + 1] for c in comenzi if c[0] == "add"]
         self.assertEqual(adaugate, ["13-proba"])
-        self.assertNotIn(("start",), comenzi)
+        self.assertFalse([c for c in comenzi if c[0] == "start"])
         (self.d.stari / "automat").unlink()
         self.assertEqual(self.d.planifica(), [])
 
@@ -846,7 +859,7 @@ else:
         comenzi, pueue = self.pueue_simulat()
         with patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "stare"):
             self.assertEqual(self.d.ruleaza("2", amana=True), 0)
-        self.assertIn(("pause",), comenzi)
+        self.assertIn(("pause", "--all"), comenzi)                 # toate benzile
         pauza = (self.d.echipa / "PAUZA").read_text()
         self.assertIn("cognito-2026-01-01T00-00-00-000000.db", pauza)
         self.assertIn("itemul x e stricat", pauza)
@@ -867,6 +880,174 @@ else:
         self.assertIn("| Gemini/agy | lucrează la `2-lunga`", tablou)
         self.assertIn("| Model local | liber | — | 0 · 0 (doar coada) | locală, fără cotă |", tablou)
         self.assertIn("17 · 17 (doar coada)", tablou)
+
+    # --- Două benzi (sarcina 44) -----------------------------------------------------------------
+    def jobul(self, nr, banda):
+        """Un job ca din Pueue, într-un proces separat: `_ruleaza N --banda …`."""
+        return subprocess.Popen([sys.executable, str(SCRIPT), "--dosar", str(self.dosar), "_ruleaza", nr,
+                                 "--banda", banda], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def ferestre(self):
+        return [json.loads(x) for x in (self.dosar / "ferestre").read_text().splitlines()]
+
+    def tine_lacat(self, cale, secunde=60):
+        """Alt proces ține lacătul (o sarcină care lucrează), până la sfârșitul probei."""
+        proc = subprocess.Popen([sys.executable, "-c", "import fcntl, sys, time\nf = open(sys.argv[1], 'a')\n"
+                                 "fcntl.flock(f, fcntl.LOCK_EX)\nprint('ținut', flush=True)\n"
+                                 "time.sleep(float(sys.argv[2]))", str(cale), str(secunde)],
+                                stdout=subprocess.PIPE, text=True)
+        self.addCleanup(lambda: (proc.kill(), proc.wait(), proc.stdout.close()))
+        self.assertEqual(proc.stdout.readline().strip(), "ținut")
+        return proc
+
+    @staticmethod
+    def se_suprapun(a, b):
+        return a[1] < b[2] and b[1] < a[2]
+
+    def test_doua_sarcini_de_lucru_in_paralel_pe_agenti_diferiti(self):
+        os.environ["COGNITO_PROBA"] = "lent"
+        self.sarcina("1", "codex")
+        self.sarcina("2", "claude")
+        self.sarcina("3", "codex")                      # același agent ca 1: așteaptă după el
+        joburi = [self.jobul(nr, "lucru") for nr in ("1", "2", "3")]
+        self.assertEqual([j.wait(timeout=60) for j in joburi], [0, 0, 0])
+        for nr in ("1", "2", "3"):
+            self.assertEqual(self.d.citeste_stare(nr)["faza"], "publicat")
+        f = self.ferestre()
+        codex = [x for x in f if x[0] == "codex"]
+        claude, = [x for x in f if x[0] == "claude"]
+        self.assertEqual(len(codex), 2)
+        self.assertTrue(any(self.se_suprapun(claude, x) for x in codex), f)     # agenți diferiți: deodată
+        self.assertFalse(self.se_suprapun(*codex), f)                           # același agent: pe rând
+        self.assertEqual(self.d.citeste_stare("2")["banda"], "lucru")
+
+    def test_doua_scrieri_puse_la_rand(self):
+        os.environ["COGNITO_PROBA"] = "lent"
+        self.sarcina("1", "codex", extra="Scrie în Sistem: da\n")
+        self.sarcina("2", "claude", extra="Scrie în Sistem: da\n")
+        joburi = [self.jobul(nr, "date") for nr in ("1", "2")]
+        self.assertEqual([j.wait(timeout=60) for j in joburi], [0, 0])
+        a, b = self.ferestre()
+        self.assertNotEqual(a[0], b[0])
+        self.assertFalse(self.se_suprapun(a, b), (a, b))   # agenți diferiți, dar banda de date are una odată
+        self.assertEqual({self.d.citeste_stare(nr)["banda"] for nr in ("1", "2")}, {"date"})
+        self.assertFalse((self.d.stari / "banda_date.json").exists())
+
+    def test_pasul_de_scriere_al_verificarii_trece_prin_banda_de_date(self):
+        pachet = self.pachet_verificare("succes")
+        self.d.banda_curenta = "date"                      # jobul de scriere înaintea lucrului: nimic de scris
+        self.assertEqual(self.d.ruleaza("1", amana=True), 0)
+        self.assertFalse((pachet / "apeluri").exists())
+        self.d.banda_curenta = "lucru"
+        self.assertEqual(self.d.ruleaza("1", amana=True), 0)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "produs")          # lucrul gata, fără promovare
+        self.assertEqual(self.aplicari(pachet), [])
+        # Cât ține altă sarcină banda de date, promovarea așteaptă la rând.
+        tinut = self.tine_lacat(self.d.stari / "date.lock", 1.5)
+        inceput = time.monotonic()
+        self.d.banda_curenta = "date"
+        self.assertEqual(self.d.ruleaza("1", amana=True), 0)
+        self.assertGreater(time.monotonic() - inceput, 1)
+        self.assertEqual(tinut.wait(timeout=5), 0)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
+        self.assertEqual(len(self.aplicari(pachet)), 1)
+        self.assertEqual(len((pachet / "apeluri").read_text().splitlines()), 2)
+
+    def test_adauga_pune_lucrul_in_grupul_agentului_si_scrierea_in_banda_de_date(self):
+        self.sarcina("1", "agy", extra="Tip: verificare\nProfil: proba\n")
+        self.sarcina("2", "claude", dupa="1")
+        self.d.salveaza("3", {"faza": "produs"})
+        self.sarcina("3", "claude", extra="Tip: verificare\nProfil: proba\n")
+        comenzi, pueue = self.pueue_simulat()
+        with patch.object(self.d, "porneste_daemon", return_value={"groups": {}, "tasks": {}}), \
+                patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "stare"):
+            self.d.adauga(["2", "3"])
+        joburi = {c[c.index("--label") + 1]: c for c in comenzi if c[0] == "add"}
+        self.assertEqual(list(joburi), ["1-proba", "1-proba · scriere", "2-proba", "3-proba · scriere"])
+        grup = {e: c[c.index("--group") + 1] for e, c in joburi.items()}
+        self.assertEqual(grup, {"1-proba": "lucru-agy", "1-proba · scriere": "date",
+                                "2-proba": "lucru-claude", "3-proba · scriere": "date"})
+        id_ = {e: str(101 + comenzi.index(c)) for e, c in joburi.items()}
+        self.assertEqual(joburi["1-proba · scriere"][-1].split()[-3:], ["1", "--banda", "date"])
+        self.assertEqual(joburi["1-proba · scriere"][joburi["1-proba · scriere"].index("--after") + 1],
+                         id_["1-proba"])
+        # Sarcina 2 așteaptă publicarea lui 1, adică pasul ei de scriere, nu doar lucrul.
+        self.assertEqual(joburi["2-proba"][joburi["2-proba"].index("--after") + 1], id_["1-proba · scriere"])
+        self.assertNotIn("--after", joburi["3-proba · scriere"])           # 3 e „produs”: doar scrierea
+
+    def test_prioritatea_sistem_porneste_inainte_in_banda_ei(self):
+        self.sarcina("1", "codex")
+        self.sarcina("2", "codex")
+        self.sarcina("5", "claude", dupa="2", extra="Prioritate: sistem\n")
+        self.sarcina("7", "codex", extra="Prioritate: sistem\nScrie în Sistem: da\n")
+        (self.d.stari / "automat").touch()
+        comenzi, pueue = self.pueue_simulat()
+        with patch.object(self.d, "porneste_daemon", return_value={"groups": {}, "tasks": {}}), \
+                patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "stare"):
+            self.assertEqual(self.d.planifica(), ["5", "7", "1", "2"])
+        joburi = {c[c.index("--label") + 1]: c for c in comenzi if c[0] == "add"}
+        self.assertEqual(list(joburi), ["2-proba", "5-proba", "7-proba", "1-proba"])
+        prioritare = [e for e, c in joburi.items() if "--priority" in c]
+        self.assertEqual(prioritare, ["2-proba", "5-proba", "7-proba"])         # și 2, de care depinde 5
+        self.assertEqual(joburi["7-proba"][joburi["7-proba"].index("--group") + 1], "date")
+        self.assertEqual(joburi["5-proba"][joburi["5-proba"].index("--priority") + 1], "1")
+        (self.d.coada / "9-proba.md").write_text("Prioritate: urgentă\n\n# Probă\n")
+        with self.assertRaisesRegex(ValueError, "Prioritate"):
+            self.d.sarcina("9")
+
+    def test_sarcina_de_date_asteapta_tyto_fara_sa_opreasca_banda_de_lucru(self):
+        self.sarcina("1", "claude", extra="Scrie în Sistem: da\n")
+        self.sarcina("2", "codex", dupa="1")                    # depinde de cea care așteaptă
+        self.sarcina("3", "codex")
+        self.sarcina("4", "agy", extra="Tip: verificare\nProfil: proba\n")
+        self.d.salveaza("4", {"faza": "produs"})                # gata de promovat: așteaptă și ea
+        (self.d.stari / "automat").touch()
+        with patch("dirijor.tyto_deschis", return_value=True):
+            with patch.object(self.d, "adauga") as adauga:
+                self.assertEqual(self.d.planifica(), ["3"])
+            adauga.assert_called_once_with(["3"], porneste=False)
+            self.assertEqual(self.d.ruleaza("1", amana=True), 75)
+            self.assertEqual(self.d.citeste_stare("1")["faza"], "tyto_deschis")
+            # Cât o sarcină ține banda de date, banda de lucru merge mai departe.
+            self.tine_lacat(self.d.stari / "date.lock")
+            self.d.banda_curenta = "lucru"
+            inceput = time.monotonic()
+            self.assertEqual(self.d.ruleaza("3", amana=True), 0)
+            self.assertLess(time.monotonic() - inceput, 10)
+        self.assertEqual(self.d.citeste_stare("3")["faza"], "publicat")
+        self.assertEqual(len(self.apeluri()), 1)                # doar 3 a chemat un agent
+        with patch("dirijor.tyto_deschis", return_value=False), patch.object(self.d, "adauga") as adauga:
+            self.assertEqual(self.d.planifica(), ["1", "2", "4"])
+
+    def test_sarcina_de_date_nu_tine_banda_cat_agentul_ei_lucreaza(self):
+        self.sarcina("1", "claude", extra="Scrie în Sistem: da\n")
+        self.tine_lacat(self.d.stari / "agent-claude.lock")     # Claude lucrează la altă sarcină
+        self.d.banda_curenta = "date"
+        inceput = time.monotonic()
+        self.assertEqual(self.d.ruleaza("1", amana=True), 0)
+        self.assertLess(time.monotonic() - inceput, 10)
+        self.assertIn("claude lucrează la altă sarcină", self.d.citeste_stare("1")["amanare"])
+        self.assertFalse((self.dosar / "apeluri").exists())
+        self.assertIsNone(self.d.ocupant_date())                # banda de date eliberată
+        (self.d.stari / "automat").touch()
+        with patch.object(self.d, "adauga") as adauga:
+            self.assertEqual(self.d.planifica(), [])
+        adauga.assert_not_called()
+
+    def test_tabloul_arata_banda(self):
+        self.d.salveaza("2", {"faza": "in_lucru", "lucrator": "claude", "inceput": time.time(), "banda": "date"})
+        self.d.salveaza("3", {"faza": "in_lucru", "lucrator": "codex", "inceput": time.time(), "banda": "lucru"})
+        (self.d.coada / "2-cod.md").write_text("Lucrător: claude\n\n# Probă\n")
+        (self.d.coada / "3-alta.md").write_text("Lucrător: codex\n\n# Probă\n")
+        tablou = "\n".join(self.d.tablou_agenti())
+        self.assertIn("| Claude | lucrează la `2-cod`, în banda de date", tablou)
+        self.assertIn("| GPT/Codex | lucrează la `3-alta`, în banda de lucru", tablou)
+        self.assertIn("Banda de date: liberă.", tablou)
+        (self.d.stari / "banda_date.json").write_text(json.dumps(
+            {"sarcina": "4-verificare", "pas": "promovare", "inceput": time.time()}))
+        self.assertIn("Banda de date: liberă.", "\n".join(self.d.tablou_agenti()))   # nimeni nu ține lacătul
+        self.tine_lacat(self.d.stari / "date.lock")
+        self.assertIn("Banda de date: `4-verificare` · promovare (de la", "\n".join(self.d.tablou_agenti()))
 
 
 PRODUCATOR = r"""

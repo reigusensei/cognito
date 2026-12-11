@@ -3,7 +3,7 @@
 import argparse
 import base64
 from collections import Counter
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager, nullcontext
 import csv
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -106,6 +106,15 @@ LINIE_REZULTAT = re.compile(r"REZULTAT:\s*(făcut|nefăcut)\b\s*(?:[—–-]\s*)
 CAMP_SCRIERI = "Scrie în Sistem"
 FURNIZORI = {"codex": "openai", "claude": "anthropic", "agy": "google", "ollama": "local"}
 AGENTI = (("claude", "Claude"), ("codex", "GPT/Codex"), ("agy", "Gemini/agy"), ("ollama", "Model local"))
+# Două benzi (sarcina 44, hotărârea din 11.12). Banda de date: tot ce scrie în Sistem/ (promovarea după verificare,
+# aplicarea producției, sarcinile cu „Scrie în Sistem: da”), o sarcină odată. Banda de lucru: un grup Pueue pe agent,
+# cu câte o sarcină, deci agenții lucrează în paralel; pasul de scriere al unei sarcini trece prin banda de date.
+BANDA_DATE = "date"
+GRUPURI_LUCRU = {agent: f"lucru-{agent}" for agent, _ in AGENTI}
+NUME_BANDA = {"date": "banda de date", "lucru": "banda de lucru"}
+CU_PAS_DE_SCRIERE = ("verificare", "productie")     # lucrul fără unelte de scriere, apoi o scriere a dirijorului
+SUFIX_SCRIERE = " · scriere"                         # eticheta Pueue a pasului de scriere
+CAMP_PRIORITATE = "Prioritate"                       # „Prioritate: sistem” pornește înaintea celorlalte
 FAZE_OPRITE = ("neconfirmat",)
 # Un eșec al CLI-ului fără fișiere schimbate, în acest interval, se poate relua fără control.
 PRAG_FARA_SCRIERI = 120
@@ -273,10 +282,22 @@ def scrie(cale, continut):
 
 
 @contextmanager
-def lacat(cale):
+def lacat(cale, impartit=False):
     with cale.open("a") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
+        fcntl.flock(f, fcntl.LOCK_SH if impartit else fcntl.LOCK_EX)
         yield
+
+
+@contextmanager
+def lacat_liber(cale):
+    """Lacătul exclusiv, fără așteptare: dă True dacă l-a luat, False dacă îl ține alt proces."""
+    with cale.open("a") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            yield False
+            return
+        yield True
 
 
 TYTO_DETALIU = ""            # ce a găsit ultima verificare pozitivă (pentru motivul din stare)
@@ -350,10 +371,16 @@ class Sarcina:
     sursa: str = ""
     impartire: str = ""
     scrie_sistem: bool = False
+    prioritate: bool = False
 
     @property
     def text_liber(self):
         return self.tip not in ("verificare", "productie", "apis-local")
+
+    @property
+    def pas_de_scriere(self):
+        """Verificarea și producția lucrează în banda de lucru; promovarea și aplicarea, în banda de date."""
+        return self.tip in CU_PAS_DE_SCRIERE
 
     def cli(self, prompt, sesiune):
         if self.lucrator == "ollama":
@@ -871,6 +898,57 @@ class Dirijor:
         self.stari = self.coada / "stare"
         self.config = self.stari / "pueue.yml"
         self.cli = [sys.executable, str(SCRIPT), "--dosar", str(radacina)]
+        # Banda jobului Pueue în care rulează procesul („lucru”, „date”) sau None (rulare directă, joburi vechi):
+        # fără bandă, sarcina face totul, iar scrierea ei în Sistem/ ia oricum lacătul benzii de date.
+        self.banda_curenta = None
+        self._date_tinut = False
+
+    # --- Benzile -------------------------------------------------------------------------------
+    @contextmanager
+    def banda_date(self, sarcina="", pas=""):
+        """Lacătul benzii de date: o singură scriere în Sistem/ odată, între toate procesele dirijorului.
+        Reintrant în același proces (sarcina cu scrieri își ține banda și la paza datelor)."""
+        if self._date_tinut:
+            yield
+            return
+        self.stari.mkdir(mode=0o700, parents=True, exist_ok=True)
+        ocupata = self.stari / "banda_date.json"
+        with lacat(self.stari / "date.lock"):
+            self._date_tinut = True
+            scrie(ocupata, json.dumps({"sarcina": sarcina, "pas": pas, "inceput": time.time()},
+                                      ensure_ascii=False) + "\n")
+            try:
+                yield
+            finally:
+                self._date_tinut = False
+                ocupata.unlink(missing_ok=True)
+
+    def ocupant_date(self):
+        """Ce ține acum banda de date ({sarcina, pas, inceput}) sau None."""
+        cale = self.stari / "banda_date.json"
+        if self._date_tinut:
+            return obiect(cale.read_text(encoding="utf-8")) if cale.is_file() else {}
+        if not cale.is_file() or not self.stari.is_dir():
+            return None
+        with lacat_liber(self.stari / "date.lock") as liber:
+            if liber:
+                return None                  # fișier rămas de la un proces oprit
+        try:
+            return obiect(cale.read_text(encoding="utf-8"))
+        except OSError:
+            return None
+
+    def grup_lucru(self, s):
+        stare = self.citeste_stare(s.nr)
+        return GRUPURI_LUCRU[stare["lucrator"] if stare.get("inlocuit") else s.lucrator]
+
+    def pregateste_grupuri(self, status):
+        """Grupurile Pueue ale benzilor, fiecare cu câte o sarcină odată (și grupul vechi, „default”)."""
+        for grup in ("default", BANDA_DATE, *GRUPURI_LUCRU.values()):
+            if grup not in status["groups"]:
+                self.pueue("group", "add", grup)
+            if status["groups"].get(grup, {}).get("parallel_tasks") != 1:
+                self.pueue("parallel", "1", "--group", grup)
 
     def pueue(self, *args):
         rezultat = comanda("pueue", "--color", "never", "-c", str(self.config), *args)
@@ -912,7 +990,8 @@ class Dirijor:
                     break
                 camp, _, valoare = linie.partition(":")
                 if camp in ("Lucrător", "Efort", "Dosar", "Depinde de", "Tip", "Profil", "Număr",
-                            "Text OCR", "Pagini", "Producător", "Sursa", "Părți", CAMP_SCRIERI):
+                            "Text OCR", "Pagini", "Producător", "Sursa", "Părți", CAMP_SCRIERI,
+                            CAMP_PRIORITATE):
                     antet[camp] = valoare.strip()
         tip = antet.get("Tip", "")
         profil = antet.get("Profil", "")
@@ -955,8 +1034,12 @@ class Dirijor:
         scrieri = antet.get(CAMP_SCRIERI, "nu").casefold()
         if scrieri not in ("da", "nu"):
             raise ValueError(f"{CAMP_SCRIERI} trebuie să fie da sau nu în {f.name}.")
+        prioritate = antet.get(CAMP_PRIORITATE, "").casefold()
+        if prioritate not in ("", "sistem", "normală", "normala"):
+            raise ValueError(f"{CAMP_PRIORITATE} trebuie să fie sistem sau normală în {f.name}.")
         return Sarcina(nr, f, lucrator, efort, dosar, list(dict.fromkeys(filter(None, depinde))),
-                       tip, profil, numar, text_ocr, pagini, producator, sursa, impartire, scrieri == "da")
+                       tip, profil, numar, text_ocr, pagini, producator, sursa, impartire, scrieri == "da",
+                       prioritate == "sistem")
 
     def pregateste_verificare(self, s):
         rezultat = comanda(sys.executable, str(s.dosar / "Sistem/pachet_verificare.py"),
@@ -1263,26 +1346,47 @@ class Dirijor:
                 raise RuntimeError("Închide Tyto și Tyto nou: sarcinile " + ", ".join(scriu)
                                    + " scriu în Sistem/.")
             status = self.porneste_daemon()
-            if "default" not in status["groups"]:
-                self.pueue("group", "add", "default")
-            self.pueue("parallel", "1")
+            self.pregateste_grupuri(status)
             active = {j["label"]: str(j["id"]) for j in status["tasks"].values()
                       if j.get("label") and "Done" not in j["status"]}
-            ids = {}
+            # „Prioritate: sistem” trece înainte în banda ei, împreună cu sarcinile de care depinde.
+            prioritare = set()
+
+            def marcheaza(nr):
+                if nr in plan and nr not in prioritare:
+                    prioritare.add(nr)
+                    for dep in plan[nr].depinde:
+                        marcheaza(dep)
             for nr, s in plan.items():
-                if s.fisier.stem in active:
-                    ids[nr] = active[s.fisier.stem]
-                    continue
+                if s.prioritate:
+                    marcheaza(nr)
+            ids = {}
+
+            def job(s, eticheta, grup, banda, dupa):
+                if eticheta in active:
+                    return active[eticheta]
+                opt = (["--after", *dupa] if dupa else []) + (["--priority", "1"] if s.nr in prioritare else [])
+                comanda_job = shlex.join(["exec", *self.cli, "_ruleaza", s.nr, "--banda", banda])
+                id_ = self.pueue("add", "--print-task-id", "--group", grup, "--label", eticheta,
+                                 "--working-directory", str(self.radacina), *opt, "--", comanda_job).strip()
+                if not id_.isdigit():
+                    raise RuntimeError(f"Pueue nu a întors un ID pentru {eticheta}: {id_}")
+                print(f"{eticheta} → Pueue #{id_} ({NUME_BANDA[banda]})")
+                return id_
+
+            for nr, s in plan.items():
                 dupa = [ids[dep] for dep in s.depinde if dep in ids]
-                opt = ["--after", *dupa] if dupa else []
-                job = shlex.join(["exec", *self.cli, "_ruleaza", nr])
-                ids[nr] = self.pueue("add", "--print-task-id", "--label", s.fisier.stem,
-                                     "--working-directory", str(self.radacina), *opt, "--", job).strip()
-                if not ids[nr].isdigit():
-                    raise RuntimeError(f"Pueue nu a întors un ID pentru {s.fisier.stem}: {ids[nr]}")
-                print(f"{s.fisier.stem} → Pueue #{ids[nr]}")
+                if s.pas_de_scriere:
+                    # Lucrul în grupul agentului; promovarea sau aplicarea, după el, în banda de date.
+                    if self.citeste_stare(nr).get("faza") != "produs":
+                        dupa = [job(s, s.fisier.stem, self.grup_lucru(s), "lucru", dupa)]
+                    ids[nr] = job(s, s.fisier.stem + SUFIX_SCRIERE, BANDA_DATE, "date", dupa)
+                elif s.scrie_sistem:
+                    ids[nr] = job(s, s.fisier.stem, BANDA_DATE, "date", dupa)
+                else:
+                    ids[nr] = job(s, s.fisier.stem, self.grup_lucru(s), "lucru", dupa)
             if porneste:
-                self.pueue("start")
+                self.pueue("start", "--all")         # toate benzile (și grupul vechi, „default”)
             self.stare()
 
     # --- Limitele agenților -------------------------------------------------------------------
@@ -1354,6 +1458,12 @@ class Dirijor:
         dupa = instantaneu_date(s.dosar)
         if not necunoscut and dupa == inainte:
             return
+        # Sub lacătul benzii de date: verificarea nu vede o scriere pe jumătate a altei sarcini. Cu benzile în
+        # paralel, schimbarea poate veni și de la o scriere din banda de date; verificarea o acoperă oricum.
+        with self.banda_date(s.fisier.stem, "verificarea datelor"):
+            self._pazeste_datele(s, inainte, instantaneu_date(s.dosar))
+
+    def _pazeste_datele(self, s, inainte, dupa):
         trecut, mesaj = self.verifica_datele(s.dosar)
         if trecut is None:
             return
@@ -1383,7 +1493,7 @@ class Dirijor:
             text += "\n---\n" + pauza.read_text(encoding="utf-8")
         scrie(pauza, text)
         try:
-            self.pueue("pause")
+            self.pueue("pause", "--all")        # toate benzile
         except (RuntimeError, OSError, subprocess.SubprocessError):
             pass
         print(f"Datele au picat verificarea. Coada oprită; vezi {pauza}.", flush=True)
@@ -1420,19 +1530,36 @@ class Dirijor:
             except ValueError:
                 return False
             agent = st.get("lucrator") if st.get("inlocuit") else s.lucrator
-            if self.la_limita(agent) and not (s.tip == "verificare" and not st.get("incercari")
-                                              and "pachet" not in st and self.verificator_liber(s)):
+            # Pasul de scriere (faza „produs”) nu mai cheamă agentul: limita lui nu-l oprește.
+            if self.la_limita(agent) and st.get("faza") != "produs" and not (
+                    s.tip == "verificare" and not st.get("incercari") and "pachet" not in st
+                    and self.verificator_liber(s)):
                 return False
             gata[nr] = all(poate(dep, (*cale, nr)) for dep in s.depinde)
             return gata[nr]
 
         plan = [nr for nr in self.numere_coada() if poate(nr) is True]
-        # Doar sarcinile care își declară scrierile în Sistem/ așteaptă Tyto închis; restul pornesc.
-        scriu = [nr for nr in plan if self.sarcina(nr).scrie_sistem]
+        plan.sort(key=lambda nr: not self.sarcina(nr).prioritate)      # stabil: apoi după număr
+        # Doar scrierile în Sistem/ așteaptă Tyto închis: sarcinile care și le declară și pasul de scriere
+        # al verificărilor și producțiilor gata de promovat sau de aplicat. Restul pornesc.
+        scriu = [nr for nr in plan if self.sarcina(nr).scrie_sistem
+                 or (self.sarcina(nr).pas_de_scriere and self.citeste_stare(nr).get("faza") == "produs")]
+        oprite = set()
         if scriu and tyto_deschis():
-            plan = [nr for nr in plan if nr not in scriu]
+            oprite.update(scriu)
             if not automat:
                 print("Așteaptă Tyto închis (scriu în Sistem/): " + ", ".join(scriu) + ".")
+        # O sarcină din banda de date al cărei agent lucrează la alta așteaptă, ca să nu țină banda degeaba.
+        ocupati = [nr for nr in plan if self.sarcina(nr).scrie_sistem and nr not in oprite
+                   and self.agent_ocupat(self.sarcina(nr).lucrator)]
+        oprite.update(ocupati)
+        if ocupati and not automat:
+            print("Așteaptă agentul liber (banda de date): " + ", ".join(ocupati) + ".")
+
+        def atinge(nr):
+            # Și sarcinile care depind de una oprită așteaptă: altfel adauga le-ar trage după ele.
+            return nr in oprite or any(gata.get(dep) is True and atinge(dep) for dep in self.sarcina(nr).depinde)
+        plan = [nr for nr in plan if not atinge(nr)]
         if plan:
             self.adauga(plan, porneste=not automat)
         return plan
@@ -1673,14 +1800,48 @@ class Dirijor:
         s = self.sarcina(nr)
         dosar = self.marcaj(nr).parent
         dosar.mkdir(mode=0o700, parents=True, exist_ok=True)
-        with lacat(dosar / "lucru.lock"):
+        # O sarcină care își declară scrierile în Sistem/ ține banda de date de la început până după paza datelor.
+        banda = self.banda_date(s.fisier.stem, "sarcina") if s.scrie_sistem else nullcontext()
+        with lacat(dosar / "lucru.lock"), banda:
             inainte = instantaneu_date(s.dosar)
             # O rulare întreruptă poate fi scris orice: verificarea datelor se face oricum.
             necunoscut = self.citeste_stare(nr).get("faza") == "in_lucru"
             try:
-                return self._ruleaza(s, dosar, amana)
+                # Lacătul agentului se eliberează înainte de paza datelor (care cere banda de date):
+                # ordinea e mereu banda de date → agent, deci fără blocaj între procese.
+                with ExitStack() as agent:
+                    return self._ruleaza(s, dosar, amana, agent)
             finally:
                 self.pazeste_datele(s, inainte, necunoscut)
+
+    def agent_ocupat(self, agent):
+        cale = self.stari / f"agent-{agent}.lock"
+        if not cale.is_file():
+            return False
+        with lacat_liber(cale) as liber:
+            return not liber
+
+    def ia_agentul(self, s, stiva):
+        """Cel mult o sarcină pe agent, în toate benzile. Cine ține banda de date nu așteaptă agentul:
+        False dacă agentul lucrează la altă sarcină (banda de date se eliberează)."""
+        cale = self.stari / f"agent-{s.lucrator}.lock"
+        if self._date_tinut:
+            if not stiva.enter_context(lacat_liber(cale)):
+                return False
+        else:
+            stiva.enter_context(lacat(cale))
+        return True
+
+    def pas_de_scriere(self, s, stare):
+        """Publicarea. Promovarea și aplicarea (scrieri în Sistem/) trec prin banda de date: jobul din banda de
+        lucru lasă sarcina „produs”, iar jobul ei de scriere (din banda de date, după el) o publică."""
+        if not s.pas_de_scriere:
+            return self.publica(s, stare)
+        if self.banda_curenta == "lucru":
+            print("Lucrul s-a terminat; promovarea sau aplicarea trece prin banda de date.", flush=True)
+            return 0
+        with self.banda_date(s.fisier.stem, "promovare" if s.tip == "verificare" else "aplicare"):
+            return self.publica(s, stare)
 
     def amana(self, nr, stare, motiv):
         stare["amanare"] = motiv
@@ -1688,7 +1849,7 @@ class Dirijor:
         print(f"Amânată: {motiv}", flush=True)
         return 0
 
-    def _ruleaza(self, s, dosar, amana):
+    def _ruleaza(self, s, dosar, amana, agent):
         nr = s.nr
         stare = self.citeste_stare(nr)
         self.inregistreaza_consum(s, stare.get("incercari", ()))
@@ -1696,7 +1857,11 @@ class Dirijor:
         if faza == "publicat":
             return 0
         if faza == "produs":
-            return self.publica(s, stare)
+            return self.pas_de_scriere(s, stare)
+        if self.banda_curenta == "date" and s.pas_de_scriere:
+            # Jobul de scriere a pornit fără ca lucrul să se fi terminat (limită, amânare): nimic de scris.
+            print(f"Nimic de scris: lucrul sarcinii nu s-a terminat (faza {faza or 'nepornită'}).", flush=True)
+            return 0
         if faza == "neconfirmat":
             print("Încercarea anterioară " + ("a eșuat fără scrieri: `dirijor.py reia " + nr + "`."
                   if stare.get("fara_scrieri") else
@@ -1743,10 +1908,16 @@ class Dirijor:
                 # Proba a trecut; a rămas doar aplicarea (de pildă după `reia --forteaza`).
                 stare.update(faza="produs", rezultat="productie")
                 self.salveaza(nr, stare)
-                return self.publica(s, stare)
+                return self.pas_de_scriere(s, stare)
         else:
             prompt = (self.coada / "_comun.md").read_text(encoding="utf-8") + "\n\n"
             prompt += s.fisier.read_text(encoding="utf-8")
+        if not self.ia_agentul(s, agent):
+            motiv = f"{s.lucrator} lucrează la altă sarcină"
+            if amana:
+                return self.amana(nr, stare, motiv)
+            print(f"{motiv}; reia mai târziu.", flush=True)
+            return 75
         while True:
             cod = urma = None
             if stare.get("faza") != "in_lucru":
@@ -1797,9 +1968,12 @@ class Dirijor:
                     argv = s.cli(prompt, stare.get("sesiune"))
                 stare.pop("amanare", None)
                 urma = None if verificare or productie else amprenta(s.dosar)
-                with lacat(self.echipa / "modele.lock"):
+                # Împărțit: apelurile agenților merg în paralel (fiecare ține lacătul lui, mai sus), dar nu
+                # odată cu o rulare a predărilor, care ia modele.lock exclusiv (predare.py).
+                with lacat(self.echipa / "modele.lock", impartit=True):
                     self.verifica_pauza()
-                    stare.update(faza="in_lucru", inceput=time.time(), log=f"{uuid4().hex}.log")
+                    stare.update(faza="in_lucru", inceput=time.time(), log=f"{uuid4().hex}.log",
+                                 banda="date" if self._date_tinut else "lucru")
                     self.salveaza(nr, stare)
                     with (dosar / stare["log"]).open("x") as log:
                         try:
@@ -1872,7 +2046,7 @@ class Dirijor:
             self.salveaza(nr, stare)
             self.inregistreaza_consum(s, [incercare])
             if rezultat == "produs":
-                return self.publica(s, stare)
+                return self.pas_de_scriere(s, stare)
             if rezultat == "limita":
                 print(f"Limită la {s.fisier.stem}. Reiau la {datetime.fromtimestamp(reluare):%d.%m %H:%M}.",
                       flush=True)
@@ -2141,7 +2315,8 @@ class Dirijor:
             limita = self.la_limita(agent)
             if lucru:
                 inceput = stari[lucru[0]].get("inceput")
-                acum_face = f"lucrează la `{self.eticheta(lucru[0])}`" + (
+                banda = NUME_BANDA[stari[lucru[0]].get("banda", "lucru")]
+                acum_face = f"lucrează la `{self.eticheta(lucru[0])}`, în {banda}" + (
                     f" (de la {ora_scurta(inceput, acum)})" if inceput else "")
             elif limita:
                 acum_face = f"la limită până la {ora_scurta(limita, acum)}"
@@ -2166,6 +2341,14 @@ class Dirijor:
                           f"{tokeni_scurt(coada[(agent, True)] + coada[(agent, False)])} (doar coada)")
             cota = date["cote"].get(agent) or ("locală, fără cotă" if agent == "ollama" else "necunoscută")
             randuri.append(f"| {nume} | {acum_face} | {ultima} | {tokeni} | {cota} |")
+        ocupant = self.ocupant_date()
+        if ocupant is None:
+            randuri += ["", "Banda de date: liberă."]
+        else:
+            inceput = ocupant.get("inceput")
+            randuri += ["", f"Banda de date: `{ocupant.get('sarcina') or '?'}` · {ocupant.get('pas') or 'scriere'}"
+                        + (f" (de la {ora_scurta(inceput, acum)})" if isinstance(inceput, (int, float)) else "")
+                        + "."]
         return randuri
 
     def rezumat(self):
@@ -2215,7 +2398,14 @@ class Dirijor:
                 date = json.loads(instantaneu.read_text(encoding="utf-8"))
                 moment = datetime.fromtimestamp(instantaneu.stat().st_mtime).astimezone()
                 ora_pueue = f"stare salvată la {moment:%d.%m.%Y %H:%M:%S %z}"
-            grup = date["groups"].get("default", {})
+            benzi = {g: v.get("status", "?") for g, v in date["groups"].items()
+                     if g == BANDA_DATE or g in GRUPURI_LUCRU.values()}
+            if not benzi:
+                stare_coada = date["groups"].get("default", {}).get("status", "indisponibilă")
+            elif len(set(benzi.values())) == 1:
+                stare_coada = next(iter(benzi.values())) + ", ambele benzi"
+            else:
+                stare_coada = ", ".join(f"{g} {st}" for g, st in benzi.items())
             joburi = sorted(date["tasks"].values(), key=lambda j: j["id"])
             coada = {}
             veghe = False
@@ -2246,7 +2436,7 @@ class Dirijor:
             if len(ordine) > 4:
                 parti.append(f"alte sarcini — {len(ordine) - 4}")
             automat = "pornire automată" if (self.stari / "automat").exists() else "pornire manuală"
-            antet = f"**Coada Pueue** ({grup.get('status', 'indisponibilă')}, {automat}" + \
+            antet = f"**Coada Pueue** ({stare_coada}, {automat}" + \
                 (", veghe activă" if veghe else "") + f", {ora_pueue}): "
             randuri += ["", "- " + antet + ("; ".join(parti) if parti else "coada este goală") + "."]
         except (RuntimeError, subprocess.SubprocessError, OSError, ValueError, KeyError) as e:
@@ -2290,8 +2480,10 @@ def main():
     parser.add_argument("--forteaza", action="store_true",
                         help="reia: după controlul tău, și o sarcină care poate avea scrieri")
     parser.add_argument("--motiv", default="", help="inchide: de ce se închide fără rezultat din coadă")
+    parser.add_argument("--banda", choices=tuple(NUME_BANDA), help=argparse.SUPPRESS)   # pus de adauga
     a = parser.parse_args()
     d = Dirijor(a.dosar.expanduser().resolve())
+    d.banda_curenta = a.banda if a.comanda == "_ruleaza" else None
     try:
         if a.comanda == "adauga" and a.numere:
             d.adauga(a.numere)
@@ -2310,7 +2502,7 @@ def main():
             if a.comanda == "opreste":
                 (d.stari / "automat").unlink(missing_ok=True)
                 with lacat(d.stari / "coada.lock"):
-                    print(d.pueue("pause").strip())
+                    print(d.pueue("pause", "--all").strip())
             elif a.comanda == "_stare":
                 # Apelul de la sfârșitul fiecărei sarcini: ia sarcinile noi, dacă pornirea e automată.
                 try:
