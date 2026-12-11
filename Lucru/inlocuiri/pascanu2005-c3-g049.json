@@ -1,0 +1,15 @@
+{
+ "id": "pascanu2005:c3:g049",
+ "rang": "D",
+ "enunt": "Ce afirmații despre situsul fragil Xq27.3 sunt corecte?",
+ "pas_decisiv": "Citește notația: X este cromozomul, q este brațul lung, 27.3 este poziția. Acest situs este excepția de la regula că un situs fragil nu se însoțește de manifestări fenotipice.",
+ "generat_de": "Claude",
+ "motiv": "Înlocuiește g011, respinsă la verificare: cerea perechea denumire–localizare, iar denumirea tipărită la p. 32 (FRAXE pentru Xq27.3) este o eroare a cărții. Grila nouă nu mai cere denumirea.",
+ "variante": [
+  {"litera": "A", "text": "Se află pe brațul lung al cromozomului X.", "corecta": true, "justificare": "În notația Xq27.3, q desemnează brațul lung.", "pagina": 32},
+  {"litera": "B", "text": "Este o constricție secundară de pe cromozomii acrocentrici.", "corecta": false, "justificare": "Constricțiile secundare sunt alt criteriu calitativ, descris separat de situsurile fragile (p. 31).", "pagina": 31},
+  {"litera": "C", "text": "Este asociat frecvent cu dizabilitate intelectuală.", "corecta": true, "justificare": "Cartea îl dă ca excepție, asociată frecvent cu debilitate mintală.", "pagina": 32},
+  {"litera": "D", "text": "Se află pe brațul scurt al cromozomului X.", "corecta": false, "justificare": "Brațul scurt se notează cu p; aici notația este q.", "pagina": 32},
+  {"litera": "E", "text": "Apare fără manifestări fenotipice, ca majoritatea situsurilor fragile.", "corecta": false, "justificare": "Majoritatea situsurilor fragile nu au manifestări, dar acesta este tocmai excepția.", "pagina": 32}
+ ]
+}
