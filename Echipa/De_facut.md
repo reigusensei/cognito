@@ -29,7 +29,7 @@ Vin din cele patru registre GPT și Gemini și din opinia Octopus. Registrele su
 - [x] Enunțurile reformulate de Gemini în II–IV: Octopus a citit toate cele 90 lângă forma veche (11.12). Toate păstrează sensul și cheia. La `c4:g010`, cheia urmează cartea (p. 42 trece trisomia 8 între excepțiile viabile), iar literatura actuală o consideră viabilă doar în mozaic; diferența e notată în justificare și rămâne așa, pentru că cheia urmează sursa profilului.
 - [x] Autonomia cozii, paza datelor și tabloul agenților (sarcina 30); Nucleu v1.28 (11.12).
 
-## Urmează (starea la 11.12, 18:15)
+## Urmează (starea la 11.12, 17:25)
 - **Explicațiile grilelor pentru student: scrise toate, 456 din 456** (capitolele VI–XIII adăugate de Octopus pe 11.12, din textul paginii). Stau în `Lucru/explicatii/`, câte un fișier pe capitol, în Git. Cele din VI–XIII sunt în medie mai lungi (411 caractere față de 303), pentru că grilele au mai multe fapte pe variantă. De făcut: un sondaj de alt furnizor pe 20 de explicații.
 - **În coadă, pornesc singure** (dirijorul le ține cât e Tyto deschis):
   - `39` (Claude Code): tabelul `explicatii` în registru și afișarea „De ce” și „Capcana” pe ecranul de verdict din Tyto nou. Răspunde semnalării lui Andrei de la `c1:g024`.
