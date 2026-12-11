@@ -19,6 +19,8 @@ Citești: `../Tyto-nou/AGENTS.md` („Cum lucrăm”, „Testele”), `../Tyto-n
 
 4. **Pornirea.** Cât se citesc datele, fereastra arată „Se încarcă…”, nu un ecran gol (11.12, 20:15: Andrei a văzut o fereastră goală la prima pornire după instalare; la a doua încercare s-a deschis).
 
+5. **„Discută grila”.** Pe ecranul de verdict, un buton care pune în clipboard grila, bifele lui Andrei, cheia și explicația, ca întrebare gata de lipit, și deschide aplicația de chat aleasă în setări. Ideea lui Andrei din 11.12, 20:23 (`Sistem/idei.jsonl`, la `c1:g046`): explicația nu i-a ajuns și a vrut să întrebe mai departe.
+
 **Ce nu intră:** logica rundelor (`runde.js`), datele, tema de culori.
 
 Testele vechi trec toate; adaugi teste pentru modul focus (pornire, oprire, păstrarea alegerii). Pui în raport imaginile „înainte” și „după” pentru punctele 1 și 2. Raportul în jurnal, după `_comun.md`.

@@ -16,7 +16,7 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 | 1 | Coada pornește și sarcinile de cod | Claude Code | făcut (sarcina 43); confirmat de sarcina 39, pornită și terminată din coadă |
 | 2 | Lucru în paralel: un agent lucrează la o singură sarcină odată, agenți diferiți lucrează deodată, scrierile în date una câte una | Claude Code | făcut (sarcina 44) |
 | 3 | Fără terminal: dirijorul instalează aplicația, veghea ia singură codul nou, copiile de lucru se curăță; două rânduri „Pentru Andrei” la fiecare lucrare | Claude Code | făcut (sarcina 46); proba reală a instalării și pazele cerute de al doilea cititor: sarcina 46b, în lucru. De adăugat: după instalare, dirijorul verifică și că aplicația pornește până la Start |
-| 4 | Tot ce ține de AI și e făcut de comunitate: afișare, control, consum, alegerea modelului, legături externe. Pentru fiecare, o citire, o probă mică și decizia „păstrăm / nu”. Candidați: CodexBar; Claude Token Optimizer („CTO”), Token Optimizer, RTK; better-model, claude-router, AutoMode; skill Cognito comun, MCP Cognito, Promptfoo, MCP PubMed | Gemini citește (sarcina 48), Andrei instalează ce alege, agenții probează | sarcina 48, în coadă; MCP Cognito se scrie după panoul de control |
+| 4 | Tot ce ține de AI și e făcut de comunitate: afișare, control, consum, alegerea modelului, legături externe. Pentru fiecare, o citire, o probă mică și decizia „păstrăm / nu”. Candidați: CodexBar; Claude Token Optimizer („CTO”), Token Optimizer, RTK; better-model, claude-router, AutoMode; skill Cognito comun, MCP Cognito, Promptfoo, MCP PubMed | Gemini citește (sarcina 48), Andrei instalează ce alege, agenții probează | citirea făcută (sarcina 48, raportul e în `Jurnal.md`). Verdictul lui Gemini: de probat CodexBar și RTK (`rtk-oss`); `ccusage` e deja folosit de dirijor; nu: Claude Token Optimizer, Token Optimizer, better-model, AutoMode; mai târziu: Promptfoo, PubMed MCP, claude-router, context-mode. Andrei alege ce instalează; RTK se probează după măsurătoarea de bază din sarcina 49. MCP Cognito se scrie după panoul de control |
 | 5 | Panoul de control: o pagină locală unde Andrei vede agenții (ce fac acum, cota în procente), coada și rezultatele pe scurt, și de unde pornește, oprește sau reia o sarcină; notificare când îl așteaptă ceva | Claude Code | sarcina 47, în coadă după 46b |
 | 6 | Al doilea cititor: alt furnizor citește planul și sarcinile scrise de Octopus; părerea ajunge la Andrei în cuvinte simple | Gemini acum, GPT de marți | prima citire făcută (sarcina 43b); se repetă la fiecare plan sau sarcină mare |
 | 7 | Consumul: modelul ales pe sarcină (câmpul `Model:`, sarcina 46b); ce se încarcă la pornirea unei sarcini și producția la `Efort: medium`, măsurate (sarcina 49) | Claude Code | 46b în lucru; 49 în coadă, după 47 și 48 |
@@ -26,8 +26,8 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 
 | Pas | Ce | Cine | Starea |
 |---|---|---|---|
-| 1 | Explicațiile („de ce” și „capcana”) pe ecranul de verdict | Claude Code | făcut (sarcina 39); aplicațiile reconstruite de Andrei |
-| 2 | Lizibilitatea: modul focus, caseta de dicționar într-o coloană, două variante de Start | Claude Code | ciorna 42; așteaptă acordul lui Andrei |
+| 1 | Explicațiile („de ce” și „capcana”) pe ecranul de verdict | Claude Code | făcut (sarcina 39); văzut de Andrei în aplicație pe 11.12, 20:21 |
+| 2 | Lizibilitatea: modul focus, caseta de dicționar într-o coloană, două variante de Start, „Se încarcă…” la pornire, butonul „Discută grila” | Claude Code | ciorna 42; așteaptă acordul lui Andrei |
 | 3 | Proba lui Andrei: 20 de grile; cele 10 semnalări din `Sistem/semnalari.jsonl` le închide el | Andrei | după pașii 1–2 |
 | 4 | Tyto nou ajunge la tot ce face Tyto vechi (revizia GPT, de marți); apoi Atlasul, Dicționarul, Biblioteca, Semnalările. Tyto vechi se retrage | Claude Code, GPT | după pasul 3 |
 | 5 | Direcția vizuală: interfață de program, minimalistă, cu influență de planșă tehnică și atlas de constelații; pe hărți, două degete și ciupire | Claude Code, cu variante din care alege Andrei | după pasul 4 |
@@ -42,7 +42,7 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 | 3 | Corvus pe Genetică: modulul 34 de reluat, apoi 36–50 | Andrei, cu GPT sau cu Claude (de decis) | oricând |
 | 4 | Fabrica pe alte formate, măsurată: un LP cu imagini și o prezentare. Aici se probează Docling, Marker și OCRmyPDF | Gemini produce, alt furnizor verifică | după pasul 2 |
 | 5 | Materiile, în ordinea examenelor, fiecare în formatul ei (grile, liste, planșe, stații) | coada | după pasul 4 |
-| 6 | Sondaj de alt furnizor pe 20 de explicații | GPT sau Gemini | de pornit |
+| 6 | Sondaj de alt furnizor pe 20 de explicații. Criteriu în plus (Andrei, 11.12, la `c1:g046`): explicația spune ce înseamnă termenul de care depinde răspunsul, nu doar îl repetă | GPT sau Gemini | de pornit |
 
 ## După cele trei fire
 Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stație OSPE, ca pilot; rangurile B–A și cazurile clinice; statisticile și harta de acoperire cu punct de control pe examen; literatura de referință (Robbins, Fausto); treapta în care Andrei scrie sensul rădăcinii; încrederea în răspuns („sigur / ghicesc”); măsurarea progresului în timp; Tyto pe tabletă; ediția nouă pentru testeri; Ghidul la zi.
@@ -52,7 +52,7 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 |---|---|---|
 | Octopus (chat) | planul, fișierele de sarcină, arbitrajul pe scan, protocoalele | firul 1, pasul 4 |
 | Claude Code | codul (dirijor, registru, aplicație) | sarcinile 46b, 47 și 49 |
-| Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | sarcina 48 |
+| Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | liber |
 | GPT (Codex) | a treia verificare, revizia codului, Corvus | liber; cota săptămânală 6%, revine marți 15.12 |
 | Modelul local | extracția Apis | liber |
 
