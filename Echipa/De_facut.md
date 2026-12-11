@@ -19,7 +19,7 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 | 4 | Tot ce ține de AI și e făcut de comunitate: afișare, control, consum, alegerea modelului, legături externe. Pentru fiecare, o citire, o probă mică și decizia „păstrăm / nu”. Candidați: CodexBar; Claude Token Optimizer („CTO”), Token Optimizer, RTK; better-model, claude-router, AutoMode; skill Cognito comun, MCP Cognito, Promptfoo, MCP PubMed | Gemini citește (sarcina 48), Andrei instalează ce alege, agenții probează | citirea făcută (sarcina 48, raportul e în `Jurnal.md`). Verdictul lui Gemini: de probat CodexBar și RTK (`rtk-oss`); `ccusage` e deja folosit de dirijor; nu: Claude Token Optimizer, Token Optimizer, better-model, AutoMode; mai târziu: Promptfoo, PubMed MCP, claude-router, context-mode. Andrei alege ce instalează; RTK se probează după măsurătoarea de bază din sarcina 49. MCP Cognito se scrie după panoul de control |
 | 5 | Panoul de control: o pagină locală unde Andrei vede agenții (ce fac acum, cota în procente), coada și rezultatele pe scurt, și de unde pornește, oprește sau reia o sarcină; notificare când îl așteaptă ceva | Claude Code | sarcina 47, în coadă după 46b |
 | 6 | Al doilea cititor: alt furnizor citește planul și sarcinile scrise de Octopus; părerea ajunge la Andrei în cuvinte simple | Gemini acum, GPT de marți | prima citire făcută (sarcina 43b); se repetă la fiecare plan sau sarcină mare |
-| 7 | Consumul: modelul ales pe sarcină (câmpul `Model:`, sarcina 46b); ce se încarcă la pornirea unei sarcini și producția la `Efort: medium`, măsurate (sarcina 49) | Claude Code | 46b în lucru; 49 în coadă, după 47 și 48 |
+| 7 | Consumul: modelul ales pe sarcină (câmpul `Model:`, sarcina 46b); ce se încarcă la pornirea unei sarcini și producția la `Efort: medium`, măsurate (sarcina 49); apoi consumul unei sesiuni Corvus în chat (ce se încarcă la pornire: Nucleu și Corvus, circa 37 KB de text) | Claude Code, Octopus | 46b în lucru; 49 în coadă, după 47 și 48 |
 
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
@@ -27,7 +27,7 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 | Pas | Ce | Cine | Starea |
 |---|---|---|---|
 | 1 | Explicațiile („de ce” și „capcana”) pe ecranul de verdict | Claude Code | făcut (sarcina 39); văzut de Andrei în aplicație pe 11.12, 20:21 |
-| 2 | Lizibilitatea: modul focus, caseta de dicționar într-o coloană, două variante de Start, „Se încarcă…” la pornire, butonul „Discută grila” | Claude Code | ciorna 42; așteaptă acordul lui Andrei |
+| 2 | Lizibilitatea: modul focus, caseta de dicționar într-o coloană, două variante de Start, „Se încarcă…” la pornire, butonul „Discută grila” | Claude Code | sarcina 42, în coadă după sarcinile firului 1 (acordul lui Andrei, 11.12) |
 | 3 | Proba lui Andrei: 20 de grile; cele 10 semnalări din `Sistem/semnalari.jsonl` le închide el | Andrei | după pașii 1–2 |
 | 4 | Tyto nou ajunge la tot ce face Tyto vechi (revizia GPT, de marți); apoi Atlasul, Dicționarul, Biblioteca, Semnalările. Tyto vechi se retrage | Claude Code, GPT | după pasul 3 |
 | 5 | Direcția vizuală: interfață de program, minimalistă, cu influență de planșă tehnică și atlas de constelații; pe hărți, două degete și ciupire | Claude Code, cu variante din care alege Andrei | după pasul 4 |
@@ -51,14 +51,13 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 | Agent | Rol | Acum |
 |---|---|---|
 | Octopus (chat) | planul, fișierele de sarcină, arbitrajul pe scan, protocoalele | firul 1, pasul 4 |
-| Claude Code | codul (dirijor, registru, aplicație) | sarcinile 46b, 47 și 49 |
+| Claude Code | codul (dirijor, registru, aplicație) | sarcinile 46b, 47, 49, apoi 42 |
 | Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | liber |
 | GPT (Codex) | a treia verificare, revizia codului, Corvus | liber; cota săptămânală 6%, revine marți 15.12 |
 | Modelul local | extracția Apis | liber |
 
 ## Ce așteaptă Andrei
 - Când pagina de stare cere „Închide Tyto și Tyto nou”: le închide, iar instalarea pornește singură (proba din sarcina 46b).
-- Acordul pentru ciorna 42 (modul focus, caseta de dicționar, variantele de Start).
 - Unde face Corvus: cu GPT (de marți) sau cu Claude.
 - Care examen e primul.
 - Textele propuse pentru Nucleu §3 de sarcinile 36 și 43: cererea unui capitol cu `Tip: productie`; câmpul `Scrie în Sistem: da` și linia `REZULTAT:`.

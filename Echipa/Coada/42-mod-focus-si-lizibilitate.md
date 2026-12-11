@@ -1,10 +1,12 @@
 Lucrător: claude
 Efort: high
 Dosar: ~/Desktop/Medicina/Cognito
+Depinde de: 49
+Construiește: tyto-nou
 
-# Sarcina 42 (ciornă, nepornită): modul focus și lizibilitatea în Tyto nou
+# Sarcina 42: modul focus și lizibilitatea în Tyto nou
 
-Stă în `Coada/ciorne/`, deci dirijorul n-o ia. Pornește după acordul lui Andrei, mutată în `Coada/`.
+Acordul lui Andrei: 11.12, 20:27. Pornește după sarcinile firului 1 (sistemul AI are prioritate). Instalarea o face dirijorul, după `REZULTAT: făcut`; tu construiești doar cu `--fara-instalare`.
 
 Citești: `../Tyto-nou/AGENTS.md` („Cum lucrăm”, „Testele”), `../Tyto-nou/INTERFATA.md` și, din `../Tyto-nou/nou.html`, ecranul de Start, ecranul de grile și caseta de dicționar deschisă dintr-un termen.
 
