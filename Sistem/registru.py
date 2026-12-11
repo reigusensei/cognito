@@ -20,6 +20,10 @@ Comenzi (rulate din folderul Cognito: python3 Sistem/registru.py …):
   text       adauga FIȘIER.json (pagini OCR: [{"sursa", "pagina", "text"}]) · cauta "CUVINTE" [--sursa ID]
   verifica                               toate verificările automate, pe toată baza
   acoperire [--profil ID]                pe secțiuni: cerințele citite, testate și confirmate, pe ranguri
+  citiri     lista [--sectiune ID]       cerințele marcate „Am citit” (cu secțiunea, și subsecțiunile ei), cu data
+             anuleaza ID [ID …] [--motiv "…"] · anuleaza --sectiune ID [--motiv "…"]
+                                         scoate marcajul „Am citit”: rândul din `citiri` trece în `modificari`
+                                         (tabel „citiri”, cu data veche); o cerință necitită oprește tot
   rezumat                               JSON: grile și acoperirea cerințelor în întregul registru
 
 FIȘIER.json conține un obiect sau o listă de obiecte („-” = intrarea standard); la importa, un obiect cu listele.
@@ -34,7 +38,8 @@ Verificările unui item de tip grilă: 5 variante (A–E); 1–4 corecte; la fie
 familia e una dintre cerințele itemului. Un item nou e „nesigur” și nu intră în scor până nu îl verifică
 celălalt model (`item verifica ID --de MODEL`, alt model decât cel care l-a generat).
 Nimic nu se șterge: corectarea păstrează id-ul și scrie forma veche în tabelul `modificari`;
-excluderea și înlocuirea doar marchează.
+excluderea și înlocuirea doar marchează. Singura excepție e marcajul „Am citit”: anularea lui scoate rândul
+din `citiri`, după ce îl scrie întreg în `modificari`.
 
 Opțiune comună: --dosar CALE   folderul Cognito (implicit: folderul de deasupra lui Sistem/, unde stă scriptul).
 Doar biblioteca standard; Python 3.8+.
@@ -1078,6 +1083,36 @@ def acoperire(con, profil=None):
     return out
 
 
+# ----------------------------------------------------------------------------------------------- citirile („Am citit”)
+def citiri_din(con, sectiune=None):
+    """Citirile (cerința, data), cu o secțiune doar cele din ea și din subsecțiunile ei, în ordinea cuprinsului."""
+    if sectiune and not exista(con, "sectiuni", sectiune):
+        raise Eroare(f"Secțiunea {sectiune} nu există.")
+    return [rand_dict(r) for r in con.execute(
+        "SELECT ci.cerinta, ci.data FROM citiri ci JOIN cerinte c ON c.id = ci.cerinta JOIN sectiuni s ON s.id = c.sectiune"
+        + (" WHERE c.sectiune IN (SELECT sectiune FROM sectiuni_stramosi WHERE stramos = ?)" if sectiune else "")
+        + " ORDER BY s.sursa, s.pagina_de, s.ordine, c.pagina, c.ordine, c.id", (sectiune,) if sectiune else ())]
+
+
+def anuleaza_citiri(con, cerinte, motiv=None):
+    """Scoate marcajul „Am citit” al cerințelor date; fiecare rând trece întâi în `modificari`. Tot sau nimic."""
+    cerinte = list(dict.fromkeys(cerinte))
+    if not cerinte:
+        raise Eroare("Nicio cerință de anulat.")
+    lipsa = [c for c in cerinte if not con.execute("SELECT 1 FROM citiri WHERE cerinta = ?", (c,)).fetchone()]
+    if lipsa:
+        raise Eroare(f"Nu sunt marcate citite: {', '.join(lipsa)}. Nu am anulat nimic.")
+    motiv = motiv or "citire anulată"
+    anulate = []
+    for c in cerinte:
+        r = rand_dict(con.execute("SELECT cerinta, data FROM citiri WHERE cerinta = ?", (c,)).fetchone())
+        con.execute("INSERT INTO modificari (moment, tabel, id, inainte, motiv) VALUES (?, 'citiri', ?, ?, ?)",
+                    (acum(), c, json.dumps(r, ensure_ascii=False), motiv))
+        con.execute("DELETE FROM citiri WHERE cerinta = ?", (c,))
+        anulate.append(r)
+    return anulate
+
+
 # ----------------------------------------------------------------------------------------------- linia de comandă
 def citeste_json(fisier):
     try:
@@ -1178,6 +1213,26 @@ def main(argv=None):
             rg = "; ".join(f"{g}: testate {x['testate']}, confirmate {x['confirmate']} din {x['cu_itemi']}" for g, x in r["ranguri"].items()) or "fără itemi în scor"
             print(f"{ind}{r['titlu']} (p. {r['pagini']}): {r['cerinte']} cerințe, citite {r['citite']}; {rg}")
         return
+    if cmd == "citiri":
+        if act == "lista":
+            rs = citiri_din(deschide(dosar), a.sectiune)
+            for r in rs:
+                print(f"{r['cerinta']} · {r['data']}")
+            print(f"{len(rs)} {'citire' if len(rs) == 1 else 'citiri'}.")
+            return
+        if act == "anuleaza":
+            if bool(rest) == bool(a.sectiune):
+                raise Eroare('citiri anuleaza ID [ID …] [--motiv "…"] sau citiri anuleaza --sectiune ID [--motiv "…"]')
+            with Scriere(dosar) as con:
+                ids = rest or [r["cerinta"] for r in citiri_din(con, a.sectiune)]
+                if not ids:
+                    raise Eroare(f"Nicio citire în secțiunea {a.sectiune}.")
+                anulate = anuleaza_citiri(con, ids, a.motiv)
+            for r in anulate:
+                print(f"anulat: {r['cerinta']} (citită la {r['data']})")
+            print(f"OK: {len(anulate)} {'citire anulată' if len(anulate) == 1 else 'citiri anulate'} (forma veche în modificari).")
+            return
+        raise Eroare("citiri lista|anuleaza")
     if cmd == "text":
         if act == "adauga":
             if not rest:
