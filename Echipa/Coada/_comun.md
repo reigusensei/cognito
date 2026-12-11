@@ -10,6 +10,6 @@ Lucrezi la o singură sarcină, cea de mai jos. Andrei poate lipsi, așa că nu 
 - **Rândul pentru Andrei.** Înaintea liniei `REZULTAT:`, răspunsul tău final are o linie `PENTRU ANDREI: …`: cel mult două propoziții, fără termeni de programare și fără numere de sarcini, cu ce s-a schimbat pentru el și dacă are ceva de făcut. Apare în `Stare.md`, la „Ultimele lucrări, pe scurt”.
 - **Aplicațiile Tyto și Tyto nou nu le instalezi tu.** Construiești doar cu `--fara-instalare`, pentru teste. Dacă sarcina are în antet `Construiește: tyto`, `tyto-nou` sau `ambele`, dirijorul construiește și instalează aplicația după ce te oprești cu `REZULTAT: făcut`, cu Tyto și Tyto nou închise.
 - **Ultima linie a răspunsului tău final** este `REZULTAT: făcut` sau `REZULTAT: nefăcut — motivul`. Fără ea, sau la „nefăcut”, dirijorul nu publică sarcina, ci o pune la „De decis de Andrei”, iar sarcinile care depind de ea nu pornesc.
-- **Scrierile în `Sistem/`** se declară în antetul sarcinii cu `Scrie în Sistem: da`. Doar aceste sarcini așteaptă ca Tyto și Tyto nou să fie închise; munca la cod pornește și cu Tyto deschis.
+- **Scrierile în `Sistem/`** se declară în antetul sarcinii cu `Scrie în Sistem: da`. Doar aceste sarcini așteaptă ca Tyto și Tyto nou să fie închise; munca la cod pornește și cu Tyto deschis. Fără câmp, sesiunea Claude nu poate scrie în `Sistem/` din Cognito (SQLite poate refuza și simpla deschidere a bazei de acolo): codul din `Sistem/` îl schimbi în worktree, iar datele le citești dintr-o copie în `/tmp`.
 
 ---

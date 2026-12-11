@@ -1454,8 +1454,9 @@ else:
             self.assertEqual(self.d.ruleaza("1"), 0)
         self.assertEqual(tinut.wait(timeout=5), 0)
         construit_la = float((tinta / "Contents/construit-la").read_text())
+        stare = self.d.citeste_stare("1")
         self.assertLess(construit_la - inceput, 1.5)                  # construirea nu a așteptat datele
-        self.assertGreater(time.time() - inceput, 1.9)                # înlocuirea a așteptat banda de date
+        self.assertGreater(stare["construire"]["la"] - inceput, 1.8)  # înlocuirea a așteptat banda de date
         self.assertFalse((tinta / "veche").exists())                  # aplicația veche, înlocuită
         self.assertEqual((self.dosar / "construiri-argumente").read_text().split(), ["tyto-nou", "--fara-instalare"])
         log = (self.d.marcaj("1").parent / "construire-tyto-nou.log").read_text()
