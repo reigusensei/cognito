@@ -1,4 +1,4 @@
-# Planul Cognito · 11 decembrie 2026, 23:15
+# Planul Cognito · 11 decembrie 2026, 23:25
 
 **Regula (Andrei, 11.12):** trei fire în paralel, sistemul AI primul. În fiecare fir, pașii vin unul după altul. Un fir are un singur agent odată. În date scrie un singur agent odată. Fără date de calendar.
 
@@ -55,14 +55,14 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 | Agent | Rol | Acum |
 |---|---|---|
 | Octopus (chat) | planul, fișierele de sarcină, arbitrajul pe scan, protocoalele | firul 1, pasul 4 |
-| Claude Code | codul (dirijor, registru, aplicație) | sarcina 58 |
-| Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | liber |
+| Claude Code | codul (dirijor, registru, aplicație) | sarcina 58, apoi 60 |
+| Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | sarcina 61 |
 | GPT (Codex) | a treia verificare, revizia codului, Corvus | liber; cota săptămânală 6%, revine marți 15.12 |
 | Modelul local | extracția Apis | liber |
 
 ## Ce așteaptă Andrei
 - Firul 1: pornește din panou ciorna comparației pe capitolul XIII (sarcina 56 e închisă; sarcina 58 a pornit singură după închidere).
-- Firul 1: MCP Cognito e legat la Claude Code (`claude mcp list`: conectat). În Claude Desktop nu pornește: macOS nu lasă Python pornit de Claude să citească din folderul Desktop („Operation not permitted”, jurnalul din 11.12, 22:49). Două căi: Andrei dă aplicației Claude acces la folderul Desktop (Ajustes del Sistema → Privacidad y seguridad → Archivos y carpetas); sau serverul pentru Claude Desktop devine o punte în afara Desktopului, care vorbește cu panoul (sarcină pentru Claude Code).
+- Firul 1: MCP Cognito e legat la Claude Code. În Claude Desktop îl oprește macOS: aplicația are deja acces la folderul Desktop (verificat de Andrei), dar procesele pe care le pornește nu-l moștenesc (jurnalul din 11.12; aceeași problemă e raportată public pentru folderele protejate). Soluția: puntea din afara Desktopului, care vorbește cu panoul (sarcina 60, după a doua citire a lui Gemini, sarcina 61). La sfârșit, Andrei rulează o singură comandă care mută intrarea `cognito` din configurarea lui Claude Desktop pe punte.
 - Firul 1: `rtk gain` în Terminal, pentru cifrele RTK.
 - Când pagina de stare cere „Închide Tyto și Tyto nou”: le închide, iar instalarea pornește singură (proba din sarcina 46b).
 - Unde face Corvus: cu GPT (de marți) sau cu Claude.

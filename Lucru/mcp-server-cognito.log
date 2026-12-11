@@ -1,0 +1,42 @@
+2026-12-11T20:49:26.344Z [cognito] [info] Initializing server... { metadata: undefined }
+2026-12-11T20:49:26.344Z [cognito] [info] Era probe verdict: legacy (exec lane pinned — no sibling probe) { metadata: undefined }
+2026-12-11T20:49:26.732Z [cognito] [info] Using MCP server command: /usr/bin/python3 with path: {
+  metadata: {
+    paths: [
+      '/Users/andrei/.local/bin',
+      '/usr/local/bin',
+      '/System/Cryptexes/App/usr/bin',
+      '/usr/bin',
+      '/bin',
+      '/usr/sbin',
+      '/sbin',
+      '/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin',
+      '/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin',
+      '/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin',
+      '/pkg/env/global/bin',
+      '/opt/homebrew/bin',
+      [length]: 12
+    ]
+  }
+} %o
+2026-12-11T20:49:26.734Z [cognito] [info] Server started and connected successfully { metadata: undefined }
+/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/andrei/Desktop/Medicina/Cognito/Echipa/mcp_cognito.py': [Errno 1] Operation not permitted
+2026-12-11T20:49:26.879Z [cognito] [info] Server transport closed { metadata: undefined }
+2026-12-11T20:49:26.879Z [cognito] [info] Server transport closed unexpectedly, this is likely due to the process exiting early. If you are developing this MCP server you can add output to stderr (i.e. `console.error('...')` in JavaScript, `print('...', file=sys.stderr)` in python) and it will appear in this log. { metadata: undefined }
+2026-12-11T20:49:26.879Z [cognito] [error] Server disconnected. For troubleshooting guidance, please visit our debugging documentation: https://modelcontextprotocol.io/docs/tools/debugging { metadata: { context: 'connection', stack: undefined } }
+2026-12-11T20:49:26.880Z [cognito] [info] Client transport closed { metadata: undefined }
+2026-12-11T20:49:26.880Z [cognito] [info] Client transport closed { metadata: undefined }
+/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/andrei/Desktop/Medicina/Cognito/Echipa/mcp_cognito.py': [Errno 1] Operation not permitted
+2026-12-11T20:49:27.008Z [cognito] [error] Couldn't start for Cowork and Code sessions. Error: Connection closed { metadata: { context: 'shared-pool', stack: undefined } }
+/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/andrei/Desktop/Medicina/Cognito/Echipa/mcp_cognito.py': [Errno 1] Operation not permitted
+2026-12-11T20:49:27.157Z [cognito] [error] Couldn't start for Cowork and Code sessions. Error: Connection closed { metadata: { context: 'shared-pool', stack: undefined } }
+/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/andrei/Desktop/Medicina/Cognito/Echipa/mcp_cognito.py': [Errno 1] Operation not permitted
+2026-12-11T20:49:27.302Z [cognito] [error] Couldn't start for Cowork and Code sessions. Error: Connection closed { metadata: { context: 'shared-pool', stack: undefined } }
+/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/andrei/Desktop/Medicina/Cognito/Echipa/mcp_cognito.py': [Errno 1] Operation not permitted
+2026-12-11T20:49:42.386Z [cognito] [error] Couldn't start for Cowork and Code sessions. Error: Connection closed { metadata: { context: 'shared-pool', stack: undefined } }
+/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/andrei/Desktop/Medicina/Cognito/Echipa/mcp_cognito.py': [Errno 1] Operation not permitted
+2026-12-11T20:50:57.409Z [cognito] [error] Couldn't start for Cowork and Code sessions. Error: Connection closed { metadata: { context: 'shared-pool', stack: undefined } }
+/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/andrei/Desktop/Medicina/Cognito/Echipa/mcp_cognito.py': [Errno 1] Operation not permitted
+2026-12-11T20:56:30.535Z [cognito] [error] Couldn't start for Cowork and Code sessions. Error: Connection closed { metadata: { context: 'shared-pool', stack: undefined } }
+/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/andrei/Desktop/Medicina/Cognito/Echipa/mcp_cognito.py': [Errno 1] Operation not permitted
+2026-12-11T21:01:45.609Z [cognito] [error] Couldn't start for Cowork and Code sessions. Error: Connection closed { metadata: { context: 'shared-pool', stack: undefined } }
