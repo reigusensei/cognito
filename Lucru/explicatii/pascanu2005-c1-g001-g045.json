@@ -1,47 +1,227 @@
 [
-{"id":"g001","de_ce":"Cromozomii sunt elemente permanente ale nucleului, formate din ADN complexat cu proteine. Devin vizibili ca structuri separate doar în diviziune, când cromatina se supraspiralizează și se condensează; așa pot fi împărțiți egal între celulele fiice.","capcana":"Despiralizarea e procesul invers, prin care cromozomii revin la starea de cromatină. Individualizarea cere condensare."},
-{"id":"g002","de_ce":"Numele vine din „chroma” (culoare) și „soma” (corpuscul), adică „corpuscul colorat”, pentru că se colorează intens cu coloranți nucleari bazici. Conțin ADN și proteine în cantități aproximativ egale.","capcana":"Sunt două inversări posibile: colorant acid în loc de bazic și sensurile celor două rădăcini schimbate între ele."},
-{"id":"g003","de_ce":"Cele 23 de perechi se împart în 22 de perechi de autozomi (1–22, cromozomii somatici) și o pereche de heterozomi, X și Y, numiți și gonozomi sau cromozomi sexuali.","capcana":"Perechea 23 nu e de autozomi. „Cromozomi sexuali” e alt nume pentru heterozomi, nu pentru autozomi."},
-{"id":"g004","de_ce":"Gametul e haploid: 23 de cromozomi, dintre care un singur heterozom. Bărbatul e heterogametic, deci produce două feluri de spermatozoizi: 23,X (ginospermatozoizi) și 23,Y (androspermatozoizi).","capcana":"46,XY e formula celulei somatice. O formulă cu X și Y împreună sau cu alt total decât 23 nu descrie un gamet normal."},
-{"id":"g005","de_ce":"În formula 23,X sau 23,Y, numărul dinaintea virgulei e totalul: 22 de autozomi plus un heterozom. Gametul normal are deci 23 de cromozomi.","capcana":"22 numără doar autozomii gametului, 44 doar autozomii celulei somatice, iar 46 e numărul diploid."},
-{"id":"g006","de_ce":"Numărul de cromozomi e caracteristic fiecărei specii: om 46, cimpanzeu 48, șoarece 40, cal 64.","capcana":"Numărul nu crește odată cu dezvoltarea filogenetică: calul și cimpanzeul au mai mulți cromozomi decât omul."},
-{"id":"g007","de_ce":"Cromozomii se studiază când sunt cel mai condensați, adică în metafază (se pot folosi și profaza sau prometafaza). Atunci sunt individualizați și au contur net.","capcana":"În interfază, inclusiv în G2, cromatina e despiralizată și cromozomii nu se văd separat. În anafază cromatidele s-au despărțit deja, iar în telofază cromozomii se decondensează."},
-{"id":"g008","de_ce":"Cromozomul metafazic are două cromatide, subunitățile lui longitudinale; fiecare conține o singură moleculă de ADN dublu catenar, neîntreruptă. Constricția primară e zona strangulată și slab colorată din jurul centromerului.","capcana":"Sateliții sunt legați de brațele scurte prin constricția secundară terminală, nu prin cea primară. O cromatidă nu are două molecule monocatenare, ci una singură, dublu catenară."},
-{"id":"g009","de_ce":"Centromerul ține unite cromatidele surori până în anafază și are doi kinetocori, prin care cromatidele se prind de filamentele fusului de diviziune. El împarte cromozomul în brațul scurt (p) și brațul lung (q).","capcana":"p e brațul scurt, q cel lung. Cromatidele se despart în anafază, nu în telofază."},
-{"id":"g010","de_ce":"Telomerele sunt capetele cromatidelor: repetări ale secvenței TTAGGG (n = 900–2000), cu o lungime de aproximativ 5–20 kb, după vârstă și țesut. Ele împiedică unirea capetelor cromozomilor.","capcana":"Telomerele sunt la extremități, nu în regiunea centromerului."},
-{"id":"g011","de_ce":"Replicarea telomerelor e incompletă, așa că ele se scurtează cu 25–200 bp la fiecare ciclu. Când ajung la lungimea critică de 1,5 kb, celula nu mai poate prolifera.","capcana":"Unitățile diferă: pierderea pe ciclu e în perechi de baze (bp), pragul critic în kilobaze (kb). „25–200 kb” și „15 kb” sunt aceleași cifre, cu unitatea sau virgula greșită. Telomerele se scurtează, nu se alungesc."},
-{"id":"g012","de_ce":"Telomeraza e activă în țesuturile embrio-fetale și se inactivează treptat după naștere. Se reactivează în celulele stem din măduva osoasă și în procesele neoplazice.","capcana":"Țesuturile somatice de după naștere, luate în ansamblu, nu au telomerază activă. O celulă ajunsă la pragul critic al telomerelor și-a pierdut capacitatea de proliferare; acesta nu e un context de reactivare."},
-{"id":"g013","de_ce":"Sateliții sunt elemente rotunde sau ovalare de la capătul brațelor scurte ale cromozomilor acrocentrici: 13, 14, 15, 21, 22.","capcana":"1, 9, 16 și Y formează cealaltă listă, a constricțiilor secundare interstițiale. Cele două liste nu au niciun cromozom comun."},
-{"id":"g014","de_ce":"Constricțiile secundare interstițiale sunt zone strangulate de pe brațele lungi, aproape de centromer, la cromozomii 1, 9, 16 și Y.","capcana":"Constricțiile secundare terminale sunt altceva: stau pe brațele scurte ale acrocentricilor 13, 14, 15, 21, 22 și leagă sateliții de restul brațului."},
-{"id":"g015","de_ce":"După poziția centromerului, cromozomii umani normali sunt metacentrici, submetacentrici sau acrocentrici.","capcana":"Telocentricii (centromer terminal) nu există în cariotipul uman normal. Cromozomul dicentric e o anomalie de structură, nu un tip morfologic normal."},
-{"id":"g016","de_ce":"R se obține împărțind brațul lung la cel scurt: R = q/p. Cu cât centromerul e mai departe de mijloc, cu atât R e mai mare: 1–1,7 la metacentrici, peste 3 la acrocentrici, iar submetacentricii sunt între ele.","capcana":"R nu e p/q. Valorile peste 3 aparțin acrocentricilor, nu metacentricilor și nici submetacentricilor."},
-{"id":"g017","de_ce":"Ciclul celular înseamnă toate evenimentele morfologice și biochimice din viața unei celule, de la formarea ei până la sfârșitul propriei diviziuni. Cuprinde interfaza și diviziunea.","capcana":"Nu se reduce la diviziune și nici la ce se vede morfologic. Începe la formarea celulei, nu la replicarea ADN-ului."},
-{"id":"g018","de_ce":"Duratele orientative sunt: G1 8–10 ore, S 6–8 ore, G2 3–5 ore, mitoza o oră. Fiecare fază e mai scurtă decât cea dinaintea ei.","capcana":"8–10 ore e durata lui G1; atribuită lui G2, e greșită."},
-{"id":"g019","de_ce":"Interfaza are trei stadii, în ordinea G1 (presintetic), S (sinteza ADN-ului) și G2 (postsintetic). Numele spun ordinea: înainte de sinteză, sinteza, după sinteză.","capcana":"G0 e un stadiu de repaus, nu primul stadiu al interfazei."},
-{"id":"g020","de_ce":"În G1 cromatina e despiralizată, iar celula sintetizează ARN (transcripție) și apoi proteine (translație).","capcana":"Replicarea ADN-ului ține de faza S, iar sinteza aparatului mitotic de G2."},
-{"id":"g021","de_ce":"În faza S se replică ADN-ul. Tot acum pot avea loc schimburi egale între cromatidele surori (SCE).","capcana":"Mutagenii cresc frecvența SCE, nu o scad. Aparatul mitotic se sintetizează în G2, iar condensarea maximă e în metafază."},
-{"id":"g022","de_ce":"Neuronii maturi sunt exemplul de celule care au părăsit definitiv ciclul celular: stadiul postmitotic, în care pot rămâne un timp nedefinit.","capcana":"G0 înseamnă ieșire temporară: celula poate reintra în ciclu sub acțiunea unor factori. Neuronul nu mai reintră."},
-{"id":"g023","de_ce":"Mitoza e diviziunea caracteristică celulelor somatice: o singură diviziune, din care rezultă două celule fiice cu material genetic identic cu al celulei mamă (2n).","capcana":"Două diviziuni succesive după o singură replicare și reducerea de la 2n la n descriu meioza."},
-{"id":"g024","de_ce":"Meioza are loc în formarea gameților: două diviziuni succesive, fără interfază și fără o nouă sinteză de ADN între ele, care reduc numărul de cromozomi de la 2n la n.","capcana":"Între cele două diviziuni ADN-ul nu se mai replică; de aceea numărul de cromozomi ajunge la jumătate."},
-{"id":"g025","de_ce":"În profază dispar nucleolii, membrana nucleară se dizolvă (nucleoplasma se amestecă cu citoplasma), iar cromozomii se condensează treptat. Ei sunt bicromatidici, dar cele două cromatide stau atât de aproape încât nu se disting la microscop.","capcana":"Separarea cromatidelor surori e evenimentul anafazei, nu al profazei."},
-{"id":"g026","de_ce":"În metafază cromozomii sunt maxim condensați și formează placa ecuatorială, prinși prin kinetocor de filamentele centriolo-centromerice ale fusului. Centromerii sunt orientați spre interiorul celulei, iar brațele spre exterior.","capcana":"Orientarea inversă, cu centromerii spre exterior, e greșită. Membrana nucleară se reface abia în telofază."},
-{"id":"g027","de_ce":"Cromatidele surori se despart când centromerul se scindează longitudinal; fiecare devine un cromozom monocromatidic.","capcana":"Clivarea transversală a centromerului e o eroare: desparte brațele între ele și dă izocromozomi. Filamentele centriolo-centromerice se scurtează în anafază, nu se alungesc."},
-{"id":"g028","de_ce":"Numele filamentului spune între ce se întinde. Filamentele centriolo-centromerice, de la centriol la cromozom, se scurtează. Filamentele centriolo-centriolare, de la un centriol la celălalt, se alungesc.","capcana":"Cele două categorii se modifică în sens opus; nu se scurtează amândouă."},
-{"id":"g029","de_ce":"În telofază cromozomii se decondensează, reapar nucleolii și se reface membrana nucleară. Citokineza strangulează citoplasma, iar citodiereza formează membrana celulară și desparte celulele fiice.","capcana":"Citokineza privește citoplasma, nu membrana nucleară. Membrana nucleară și limita celulei sunt lucruri diferite."},
-{"id":"g030","de_ce":"Tipurile de mitoză se deosebesc prin cât de diferențiate sunt fiicele față de mamă: homotipică (fiice nediferențiate, identice cu mama), heterotipică (ambele fiice mai diferențiate), homo-heterotipică (una identică, una diferențiată) și de dediferențiere (mamă diferențiată, fiice nediferențiate).","capcana":"Heterotipică și homo-heterotipică se încurcă ușor. „Homo-hetero” spune chiar asta: o fiică la fel, una diferită."},
-{"id":"g031","de_ce":"În nondisjuncția cromatidiană, centromerul unui cromozom nu se separă în anafază, așa că acel cromozom merge întreg, bicromatidic, la un singur pol. O celulă fiică primește un cromozom în plus (2n+1), cealaltă unul în minus (2n−1). În primele diviziuni ale zigotului, asta dă mozaicism.","capcana":"Nu pot rezulta două celule 2n−1: cromozomul care lipsește dintr-o celulă e cel în plus din cealaltă."},
-{"id":"g032","de_ce":"În întârzierea anafazică, un cromozom monocromatidic migrează prea lent și rămâne în citoplasmă, ca micronucleu, care se pierde la ciclul următor. Rezultă o celulă 2n−1.","capcana":"Aici cromozomul se pierde, nu ajunge în cealaltă celulă. Perechea 2n+1 și 2n−1 e rezultatul nondisjuncției."},
-{"id":"g033","de_ce":"Micronucleii apar când mitoza e perturbată. Testul îi urmărește ca să arate efectul nociv al unor mutageni, mai ales al radiațiilor ionizante, asupra materialului ereditar.","capcana":"Testul nu numără cromozomii din nucleu, nu arată momentul unei nondisjuncții și nu măsoară schimburile dintre cromatidele surori (SCE), care sunt alt indicator."},
-{"id":"g034","de_ce":"Dacă centromerul se rupe transversal, în loc de longitudinal, se despart brațele lungi de cele scurte. Rezultă izocromozomi: cromozomi cu două brațe de același fel, i(p) sau i(q), deci perfect metacentrici.","capcana":"Scindarea normală, care desparte cromatidele surori, e cea longitudinală. Un izocromozom nu are un braț scurt și unul lung."},
-{"id":"g035","de_ce":"Când centrozomul se divide de mai multe ori, fusul are mai mult de doi poli, iar cromozomii se distribuie inegal: mitoză multipolară.","capcana":"Endomitoza e altă eroare: diviziune fără citokineză. Întârzierea anafazică și nondisjuncția privesc un cromozom, nu numărul polilor."},
-{"id":"g036","de_ce":"În endomitoză interfaza decurge normal, dar citokineza lipsește. Rămâne o singură celulă, cu 4n cromozomi monocromatidici. Poate apărea și fiziologic, în regenerare.","capcana":"Fără citokineză nu pot rezulta două celule."},
-{"id":"g037","de_ce":"Ordinea urmează evenimentele: cromozomii apar ca filamente subțiri (leptoten), omologii se aliniază (zigoten), fac schimb de segmente (pahiten), încep să se despartă (diploten) și chiasmele se terminalizează (diakineză).","capcana":"Greșelile obișnuite inversează două etape vecine: zigoten cu pahiten sau pahiten cu diploten."},
-{"id":"g038","de_ce":"În leptoten cromozomii sunt filamente subțiri și lungi, atașate prin telomer de membrana nucleară.","capcana":"Complexul sinaptonemal apare abia în zigoten, iar crossing over-ul în pahiten. Condensarea maximă nu ține de leptoten."},
-{"id":"g039","de_ce":"În zigoten omologii se aliniază și se formează complexul sinaptonemal. La bărbat, X și Y se unesc doar cap la cap, prin regiunea pseudoautozomală, și formează vezicula sexuală.","capcana":"Crossing over-ul are loc în etapa următoare, pahitenul."},
-{"id":"g040","de_ce":"Crossing over-ul e schimbul de segmente dintre o cromatidă paternă și una maternă ale cromozomilor omologi.","capcana":"Schimbul dintre cromatidele surori ale aceluiași cromozom e SCE și are loc în faza S. X și Y nu fac schimb pe toată lungimea: se unesc doar prin regiunea pseudoautozomală."},
-{"id":"g041","de_ce":"În diploten omologii încep să se despartă, dar rămân atașați la chiasme. În diakineză chiasmele se terminalizează.","capcana":"Cromatidele surori se separă abia în anafaza II. Complexul sinaptonemal s-a format mai devreme, în zigoten."},
-{"id":"g042","de_ce":"În anafaza I se despart cromozomii omologi, fiecare încă bicromatidic. Omologul matern și cel patern din fiecare pereche merg la întâmplare spre un pol. Cu 23 de perechi și două posibilități pentru fiecare, rezultă 2²³ combinații.","capcana":"Cromatidele surori se separă în anafaza II, nu acum. 23² ar însemna 23 de posibilități pentru două perechi; aici sunt 2 posibilități pentru fiecare dintre cele 23 de perechi."},
-{"id":"g043","de_ce":"După telofaza I există două celule haploide (n), cu cromozomi încă bicromatidici, legate printr-o punte citoplasmatică: diada. Meioza II urmează direct.","capcana":"Patru celule apar abia după meioza II. Între cele două diviziuni nu există interfază cu sinteză de ADN."},
-{"id":"g044","de_ce":"În anafaza II se despart cromatidele surori, deci meioza se încheie cu patru celule haploide, cu cromozomi monocromatidici.","capcana":"Două celule n cu cromozomi bicromatidici sunt rezultatul meiozei I. Niciun produs final nu rămâne diploid."},
-{"id":"g045","de_ce":"Gametogeneza masculină începe la pubertate și continuă până la vârste înaintate. Dintr-o meioză rezultă patru spermatide, care devin doi spermatozoizi 23,X (ginospermatozoizi) și doi 23,Y (androspermatozoizi).","capcana":"Începutul în viața intrauterină ține de gametogeneza feminină, nu de cea masculină."}
+{
+"id": "pascanu2005:c1:g001",
+"de_ce": "Cromozomii sunt elemente permanente ale nucleului, formate din ADN complexat cu proteine. Devin vizibili ca structuri separate doar în diviziune, când cromatina se supraspiralizează și se condensează; așa pot fi împărțiți egal între celulele fiice.",
+"capcana": "Despiralizarea e procesul invers, prin care cromozomii revin la starea de cromatină. Individualizarea cere condensare."
+},
+{
+"id": "pascanu2005:c1:g002",
+"de_ce": "Numele vine din „chroma” (culoare) și „soma” (corpuscul), adică „corpuscul colorat”, pentru că se colorează intens cu coloranți nucleari bazici. Conțin ADN și proteine în cantități aproximativ egale.",
+"capcana": "Sunt două inversări posibile: colorant acid în loc de bazic și sensurile celor două rădăcini schimbate între ele."
+},
+{
+"id": "pascanu2005:c1:g003",
+"de_ce": "Cele 23 de perechi se împart în 22 de perechi de autozomi (1–22, cromozomii somatici) și o pereche de heterozomi, X și Y, numiți și gonozomi sau cromozomi sexuali.",
+"capcana": "Perechea 23 nu e de autozomi. „Cromozomi sexuali” e alt nume pentru heterozomi, nu pentru autozomi."
+},
+{
+"id": "pascanu2005:c1:g004",
+"de_ce": "Gametul e haploid: 23 de cromozomi, dintre care un singur heterozom. Bărbatul e heterogametic, deci produce două feluri de spermatozoizi: 23,X (ginospermatozoizi) și 23,Y (androspermatozoizi).",
+"capcana": "46,XY e formula celulei somatice. O formulă cu X și Y împreună sau cu alt total decât 23 nu descrie un gamet normal."
+},
+{
+"id": "pascanu2005:c1:g005",
+"de_ce": "În formula 23,X sau 23,Y, numărul dinaintea virgulei e totalul: 22 de autozomi plus un heterozom. Gametul normal are deci 23 de cromozomi.",
+"capcana": "22 numără doar autozomii gametului, 44 doar autozomii celulei somatice, iar 46 e numărul diploid."
+},
+{
+"id": "pascanu2005:c1:g006",
+"de_ce": "Numărul de cromozomi e caracteristic fiecărei specii: om 46, cimpanzeu 48, șoarece 40, cal 64.",
+"capcana": "Numărul nu crește odată cu dezvoltarea filogenetică: calul și cimpanzeul au mai mulți cromozomi decât omul."
+},
+{
+"id": "pascanu2005:c1:g007",
+"de_ce": "Cromozomii se studiază când sunt cel mai condensați, adică în metafază (se pot folosi și profaza sau prometafaza). Atunci sunt individualizați și au contur net.",
+"capcana": "În interfază, inclusiv în G2, cromatina e despiralizată și cromozomii nu se văd separat. În anafază cromatidele s-au despărțit deja, iar în telofază cromozomii se decondensează."
+},
+{
+"id": "pascanu2005:c1:g008",
+"de_ce": "Cromozomul metafazic are două cromatide, subunitățile lui longitudinale; fiecare conține o singură moleculă de ADN dublu catenar, neîntreruptă. Constricția primară e zona strangulată și slab colorată din jurul centromerului.",
+"capcana": "Sateliții sunt legați de brațele scurte prin constricția secundară terminală, nu prin cea primară. O cromatidă nu are două molecule monocatenare, ci una singură, dublu catenară."
+},
+{
+"id": "pascanu2005:c1:g009",
+"de_ce": "Centromerul ține unite cromatidele surori până în anafază și are doi kinetocori, prin care cromatidele se prind de filamentele fusului de diviziune. El împarte cromozomul în brațul scurt (p) și brațul lung (q).",
+"capcana": "p e brațul scurt, q cel lung. Cromatidele se despart în anafază, nu în telofază."
+},
+{
+"id": "pascanu2005:c1:g010",
+"de_ce": "Telomerele sunt capetele cromatidelor: repetări ale secvenței TTAGGG (n = 900–2000), cu o lungime de aproximativ 5–20 kb, după vârstă și țesut. Ele împiedică unirea capetelor cromozomilor.",
+"capcana": "Telomerele sunt la extremități, nu în regiunea centromerului."
+},
+{
+"id": "pascanu2005:c1:g011",
+"de_ce": "Replicarea telomerelor e incompletă, așa că ele se scurtează cu 25–200 bp la fiecare ciclu. Când ajung la lungimea critică de 1,5 kb, celula nu mai poate prolifera.",
+"capcana": "Unitățile diferă: pierderea pe ciclu e în perechi de baze (bp), pragul critic în kilobaze (kb). „25–200 kb” și „15 kb” sunt aceleași cifre, cu unitatea sau virgula greșită. Telomerele se scurtează, nu se alungesc."
+},
+{
+"id": "pascanu2005:c1:g012",
+"de_ce": "Telomeraza e activă în țesuturile embrio-fetale și se inactivează treptat după naștere. Se reactivează în celulele stem din măduva osoasă și în procesele neoplazice.",
+"capcana": "Țesuturile somatice de după naștere, luate în ansamblu, nu au telomerază activă. O celulă ajunsă la pragul critic al telomerelor și-a pierdut capacitatea de proliferare; acesta nu e un context de reactivare."
+},
+{
+"id": "pascanu2005:c1:g013",
+"de_ce": "Sateliții sunt elemente rotunde sau ovalare de la capătul brațelor scurte ale cromozomilor acrocentrici: 13, 14, 15, 21, 22.",
+"capcana": "1, 9, 16 și Y formează cealaltă listă, a constricțiilor secundare interstițiale. Cele două liste nu au niciun cromozom comun."
+},
+{
+"id": "pascanu2005:c1:g014",
+"de_ce": "Constricțiile secundare interstițiale sunt zone strangulate de pe brațele lungi, aproape de centromer, la cromozomii 1, 9, 16 și Y.",
+"capcana": "Constricțiile secundare terminale sunt altceva: stau pe brațele scurte ale acrocentricilor 13, 14, 15, 21, 22 și leagă sateliții de restul brațului."
+},
+{
+"id": "pascanu2005:c1:g015",
+"de_ce": "După poziția centromerului, cromozomii umani normali sunt metacentrici, submetacentrici sau acrocentrici.",
+"capcana": "Telocentricii (centromer terminal) nu există în cariotipul uman normal. Cromozomul dicentric e o anomalie de structură, nu un tip morfologic normal."
+},
+{
+"id": "pascanu2005:c1:g016",
+"de_ce": "R se obține împărțind brațul lung la cel scurt: R = q/p. Cu cât centromerul e mai departe de mijloc, cu atât R e mai mare: 1–1,7 la metacentrici, peste 3 la acrocentrici, iar submetacentricii sunt între ele.",
+"capcana": "R nu e p/q. Valorile peste 3 aparțin acrocentricilor, nu metacentricilor și nici submetacentricilor."
+},
+{
+"id": "pascanu2005:c1:g017",
+"de_ce": "Ciclul celular înseamnă toate evenimentele morfologice și biochimice din viața unei celule, de la formarea ei până la sfârșitul propriei diviziuni. Cuprinde interfaza și diviziunea.",
+"capcana": "Nu se reduce la diviziune și nici la ce se vede morfologic. Începe la formarea celulei, nu la replicarea ADN-ului."
+},
+{
+"id": "pascanu2005:c1:g018",
+"de_ce": "Duratele orientative sunt: G1 8–10 ore, S 6–8 ore, G2 3–5 ore, mitoza o oră. Fiecare fază e mai scurtă decât cea dinaintea ei.",
+"capcana": "8–10 ore e durata lui G1; atribuită lui G2, e greșită."
+},
+{
+"id": "pascanu2005:c1:g019",
+"de_ce": "Interfaza are trei stadii, în ordinea G1 (presintetic), S (sinteza ADN-ului) și G2 (postsintetic). Numele spun ordinea: înainte de sinteză, sinteza, după sinteză.",
+"capcana": "G0 e un stadiu de repaus, nu primul stadiu al interfazei."
+},
+{
+"id": "pascanu2005:c1:g020",
+"de_ce": "În G1 cromatina e despiralizată, iar celula sintetizează ARN (transcripție) și apoi proteine (translație).",
+"capcana": "Replicarea ADN-ului ține de faza S, iar sinteza aparatului mitotic de G2."
+},
+{
+"id": "pascanu2005:c1:g021",
+"de_ce": "În faza S se replică ADN-ul. Tot acum pot avea loc schimburi egale între cromatidele surori (SCE).",
+"capcana": "Mutagenii cresc frecvența SCE, nu o scad. Aparatul mitotic se sintetizează în G2, iar condensarea maximă e în metafază."
+},
+{
+"id": "pascanu2005:c1:g022",
+"de_ce": "Neuronii maturi sunt exemplul de celule care au părăsit definitiv ciclul celular: stadiul postmitotic, în care pot rămâne un timp nedefinit.",
+"capcana": "G0 înseamnă ieșire temporară: celula poate reintra în ciclu sub acțiunea unor factori. Neuronul nu mai reintră."
+},
+{
+"id": "pascanu2005:c1:g023",
+"de_ce": "Mitoza e diviziunea caracteristică celulelor somatice: o singură diviziune, din care rezultă două celule fiice cu material genetic identic cu al celulei mamă (2n).",
+"capcana": "Două diviziuni succesive după o singură replicare și reducerea de la 2n la n descriu meioza."
+},
+{
+"id": "pascanu2005:c1:g024",
+"de_ce": "Meioza are loc în formarea gameților: două diviziuni succesive, fără interfază și fără o nouă sinteză de ADN între ele, care reduc numărul de cromozomi de la 2n la n.",
+"capcana": "Între cele două diviziuni ADN-ul nu se mai replică; de aceea numărul de cromozomi ajunge la jumătate."
+},
+{
+"id": "pascanu2005:c1:g025",
+"de_ce": "În profază dispar nucleolii, membrana nucleară se dizolvă (nucleoplasma se amestecă cu citoplasma), iar cromozomii se condensează treptat. Ei sunt bicromatidici, dar cele două cromatide stau atât de aproape încât nu se disting la microscop.",
+"capcana": "Separarea cromatidelor surori e evenimentul anafazei, nu al profazei."
+},
+{
+"id": "pascanu2005:c1:g026",
+"de_ce": "În metafază cromozomii sunt maxim condensați și formează placa ecuatorială, prinși prin kinetocor de filamentele centriolo-centromerice ale fusului. Centromerii sunt orientați spre interiorul celulei, iar brațele spre exterior.",
+"capcana": "Orientarea inversă, cu centromerii spre exterior, e greșită. Membrana nucleară se reface abia în telofază."
+},
+{
+"id": "pascanu2005:c1:g027",
+"de_ce": "Cromatidele surori se despart când centromerul se scindează longitudinal; fiecare devine un cromozom monocromatidic.",
+"capcana": "Clivarea transversală a centromerului e o eroare: desparte brațele între ele și dă izocromozomi. Filamentele centriolo-centromerice se scurtează în anafază, nu se alungesc."
+},
+{
+"id": "pascanu2005:c1:g028",
+"de_ce": "Numele filamentului spune între ce se întinde. Filamentele centriolo-centromerice, de la centriol la cromozom, se scurtează. Filamentele centriolo-centriolare, de la un centriol la celălalt, se alungesc.",
+"capcana": "Cele două categorii se modifică în sens opus; nu se scurtează amândouă."
+},
+{
+"id": "pascanu2005:c1:g029",
+"de_ce": "În telofază cromozomii se decondensează, reapar nucleolii și se reface membrana nucleară. Citokineza strangulează citoplasma, iar citodiereza formează membrana celulară și desparte celulele fiice.",
+"capcana": "Citokineza privește citoplasma, nu membrana nucleară. Membrana nucleară și limita celulei sunt lucruri diferite."
+},
+{
+"id": "pascanu2005:c1:g030",
+"de_ce": "Tipurile de mitoză se deosebesc prin cât de diferențiate sunt fiicele față de mamă: homotipică (fiice nediferențiate, identice cu mama), heterotipică (ambele fiice mai diferențiate), homo-heterotipică (una identică, una diferențiată) și de dediferențiere (mamă diferențiată, fiice nediferențiate).",
+"capcana": "Heterotipică și homo-heterotipică se încurcă ușor. „Homo-hetero” spune chiar asta: o fiică la fel, una diferită."
+},
+{
+"id": "pascanu2005:c1:g031",
+"de_ce": "În nondisjuncția cromatidiană, centromerul unui cromozom nu se separă în anafază, așa că acel cromozom merge întreg, bicromatidic, la un singur pol. O celulă fiică primește un cromozom în plus (2n+1), cealaltă unul în minus (2n−1). În primele diviziuni ale zigotului, asta dă mozaicism.",
+"capcana": "Nu pot rezulta două celule 2n−1: cromozomul care lipsește dintr-o celulă e cel în plus din cealaltă."
+},
+{
+"id": "pascanu2005:c1:g032",
+"de_ce": "În întârzierea anafazică, un cromozom monocromatidic migrează prea lent și rămâne în citoplasmă, ca micronucleu, care se pierde la ciclul următor. Rezultă o celulă 2n−1.",
+"capcana": "Aici cromozomul se pierde, nu ajunge în cealaltă celulă. Perechea 2n+1 și 2n−1 e rezultatul nondisjuncției."
+},
+{
+"id": "pascanu2005:c1:g033",
+"de_ce": "Micronucleii apar când mitoza e perturbată. Testul îi urmărește ca să arate efectul nociv al unor mutageni, mai ales al radiațiilor ionizante, asupra materialului ereditar.",
+"capcana": "Testul nu numără cromozomii din nucleu, nu arată momentul unei nondisjuncții și nu măsoară schimburile dintre cromatidele surori (SCE), care sunt alt indicator."
+},
+{
+"id": "pascanu2005:c1:g034",
+"de_ce": "Dacă centromerul se rupe transversal, în loc de longitudinal, se despart brațele lungi de cele scurte. Rezultă izocromozomi: cromozomi cu două brațe de același fel, i(p) sau i(q), deci perfect metacentrici.",
+"capcana": "Scindarea normală, care desparte cromatidele surori, e cea longitudinală. Un izocromozom nu are un braț scurt și unul lung."
+},
+{
+"id": "pascanu2005:c1:g035",
+"de_ce": "Când centrozomul se divide de mai multe ori, fusul are mai mult de doi poli, iar cromozomii se distribuie inegal: mitoză multipolară.",
+"capcana": "Endomitoza e altă eroare: diviziune fără citokineză. Întârzierea anafazică și nondisjuncția privesc un cromozom, nu numărul polilor."
+},
+{
+"id": "pascanu2005:c1:g036",
+"de_ce": "În endomitoză interfaza decurge normal, dar citokineza lipsește. Rămâne o singură celulă, cu 4n cromozomi monocromatidici. Poate apărea și fiziologic, în regenerare.",
+"capcana": "Fără citokineză nu pot rezulta două celule."
+},
+{
+"id": "pascanu2005:c1:g037",
+"de_ce": "Ordinea urmează evenimentele: cromozomii apar ca filamente subțiri (leptoten), omologii se aliniază (zigoten), fac schimb de segmente (pahiten), încep să se despartă (diploten) și chiasmele se terminalizează (diakineză).",
+"capcana": "Greșelile obișnuite inversează două etape vecine: zigoten cu pahiten sau pahiten cu diploten."
+},
+{
+"id": "pascanu2005:c1:g038",
+"de_ce": "În leptoten cromozomii sunt filamente subțiri și lungi, atașate prin telomer de membrana nucleară.",
+"capcana": "Complexul sinaptonemal apare abia în zigoten, iar crossing over-ul în pahiten. Condensarea maximă nu ține de leptoten."
+},
+{
+"id": "pascanu2005:c1:g039",
+"de_ce": "În zigoten omologii se aliniază și se formează complexul sinaptonemal. La bărbat, X și Y se unesc doar cap la cap, prin regiunea pseudoautozomală, și formează vezicula sexuală.",
+"capcana": "Crossing over-ul are loc în etapa următoare, pahitenul."
+},
+{
+"id": "pascanu2005:c1:g040",
+"de_ce": "Crossing over-ul e schimbul de segmente dintre o cromatidă paternă și una maternă ale cromozomilor omologi.",
+"capcana": "Schimbul dintre cromatidele surori ale aceluiași cromozom e SCE și are loc în faza S. X și Y nu fac schimb pe toată lungimea: se unesc doar prin regiunea pseudoautozomală."
+},
+{
+"id": "pascanu2005:c1:g041",
+"de_ce": "În diploten omologii încep să se despartă, dar rămân atașați la chiasme. În diakineză chiasmele se terminalizează.",
+"capcana": "Cromatidele surori se separă abia în anafaza II. Complexul sinaptonemal s-a format mai devreme, în zigoten."
+},
+{
+"id": "pascanu2005:c1:g042",
+"de_ce": "În anafaza I se despart cromozomii omologi, fiecare încă bicromatidic. Omologul matern și cel patern din fiecare pereche merg la întâmplare spre un pol. Cu 23 de perechi și două posibilități pentru fiecare, rezultă 2²³ combinații.",
+"capcana": "Cromatidele surori se separă în anafaza II, nu acum. 23² ar însemna 23 de posibilități pentru două perechi; aici sunt 2 posibilități pentru fiecare dintre cele 23 de perechi."
+},
+{
+"id": "pascanu2005:c1:g043",
+"de_ce": "După telofaza I există două celule haploide (n), cu cromozomi încă bicromatidici, legate printr-o punte citoplasmatică: diada. Meioza II urmează direct.",
+"capcana": "Patru celule apar abia după meioza II. Între cele două diviziuni nu există interfază cu sinteză de ADN."
+},
+{
+"id": "pascanu2005:c1:g044",
+"de_ce": "În anafaza II se despart cromatidele surori, deci meioza se încheie cu patru celule haploide, cu cromozomi monocromatidici.",
+"capcana": "Două celule n cu cromozomi bicromatidici sunt rezultatul meiozei I. Niciun produs final nu rămâne diploid."
+},
+{
+"id": "pascanu2005:c1:g045",
+"de_ce": "Gametogeneza masculină începe la pubertate și continuă până la vârste înaintate. Dintr-o meioză rezultă patru spermatide, care devin doi spermatozoizi 23,X (ginospermatozoizi) și doi 23,Y (androspermatozoizi).",
+"capcana": "Începutul în viața intrauterină ține de gametogeneza feminină, nu de cea masculină."
+}
 ]

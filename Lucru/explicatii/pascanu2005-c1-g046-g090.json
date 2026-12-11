@@ -1,47 +1,227 @@
 [
-{"id":"g046","de_ce":"Gametogeneza feminină începe în viața intrauterină și e discontinuă, până la menopauză. O meioză dusă la capăt dă un singur ovul și trei globuli polari.","capcana":"Patru gameți funcționali rezultă doar la bărbat. Procesul feminin nu e continuu după pubertate."},
-{"id":"g047","de_ce":"La crossing over-ul inegal omologii se aliniază greșit, așa că schimbul nu e egal: un omolog pierde secvența (deleție), iar celălalt o primește în plus (duplicație).","capcana":"Efectul e pereche: ce pierde un omolog câștigă celălalt. Secvența nu se pierde și nu se dublează pe amândoi."},
-{"id":"g048","de_ce":"Nondisjuncția cromozomială are loc în meioza I: cei doi omologi ai unei perechi nu se despart. Rezultă gameți cu un cromozom în plus (n+1, diplosomie) și gameți cu unul în minus (n−1, nulisomie).","capcana":"În meioza II are loc nondisjuncția cromatidiană. Gameții se raportează la n, nu la 2n: 2n+1 descrie o celulă somatică."},
-{"id":"g049","de_ce":"„Cromatidiană” spune ce nu se desparte: cromatidele surori ale aceluiași cromozom, care în meioza II ar trebui să ajungă în celule diferite.","capcana":"Omologii se despart în meioza I; nesepararea lor e nondisjuncția cromozomială."},
-{"id":"g050","de_ce":"Un cromozom rămas în urmă se pierde, deci gametul afectat are n−1 cromozomi: e nulisomic pentru acel cromozom.","capcana":"n+1 apare la nondisjuncție, unde un gamet primește copia în plus. La întârziere, cromozomul nu ajunge la nimeni."},
-{"id":"g051","de_ce":"Fecundarea unește doi gameți haploizi, unul matern și unul patern, și reface numărul diploid: zigot 46,XX sau 46,XY. Reunirea celor două genomuri (recombinarea genomică) dă individualitatea genetică.","capcana":"Diploidia nu vine din dublarea unui singur set parental, ci din reunirea a două seturi diferite."},
-{"id":"g052","de_ce":"Sexul genetic se stabilește la fecundare și depinde de spermatozoid: 23,X sau 23,Y. La naștere sunt mai mulți băieți, iar la vârste înaintate raportul se inversează, prin pierderea mai accentuată a organismelor 46,XY.","capcana":"Raportul la naștere nu e 1:1, iar la vârste înaintate nu predomină bărbații."},
-{"id":"g053","de_ce":"ADN-ul mitocondrial se află în afara nucleului, în citoplasmă. Citoplasma zigotului provine din ovul, deci ADN-ul mitocondrial se moștenește doar de la mamă (ereditate uniparentală maternă).","capcana":"Motivul nu e haploidia ovulului și nici cromozomul X: acelea țin de nucleu. Contează de unde vine citoplasma."},
-{"id":"g054","de_ce":"Fecundarea dublă înseamnă două ovule, fecundate fiecare separat: doi zigoți. Dacă se dezvoltă separat, rezultă gemeni dizigoți; dacă zigoții se unesc, rezultă o himeră.","capcana":"Doi spermatozoizi în același ovul înseamnă dispermie și dau un zigot triploid; e altă situație."},
-{"id":"g055","de_ce":"Se numără seturile reunite: unul din ovul și câte unul din fiecare spermatozoid, n + n + n = 3n. Dispermia dă un zigot triploid.","capcana":"Un set întreg în plus (3n) nu e totuna cu un cromozom în plus (2n+1)."},
-{"id":"g056","de_ce":"În diandrie, setul haploid în plus e patern: placenta e mare și polichistică, embrionul e slab dezvoltat, adică molă hidatiformă parțială.","capcana":"Placenta mică și fibrotică ține de diginie, unde setul în plus e matern. Mola completă, fără embrion, ține de izodisomia globală paternă."},
-{"id":"g057","de_ce":"Izodisomia globală maternă produce un teratom ovarian, fără țesut placentar.","capcana":"Mola completă vine din situația opusă, izodisomia globală paternă. Mola parțială vine din diandrie, iar himera din fecundarea dublă."},
-{"id":"g058","de_ce":"Centromerul subterminal definește cromozomul acrocentric. Sateliții apar doar pe acrocentricii 13, 14, 15, 21 și 22, deci cromozomul poate fi 21.","capcana":"Trebuie îndeplinite ambele criterii. Y nu e în lista cu sateliți, iar 9 are constricție secundară interstițială."},
-{"id":"g059","de_ce":"Celula diploidă are 46 de cromozomi. Până în anafază fiecare are două cromatide, deci 2 × 46 = 92 de cromatide.","capcana":"Replicarea dublează cromatidele, nu cromozomii: numărul de cromozomi rămâne 46. 23 e numărul haploid."},
-{"id":"g060","de_ce":"Între G1 și G2 se află faza S: ADN-ul se replică, deci fiecare cromozom ajunge să aibă două cromatide. Tot în S pot avea loc schimburi între cromatidele surori.","capcana":"Numărul de cromozomi rămâne 46: se dublează cromatidele, nu cromozomii. Trecerea prin S nu înseamnă ieșire din ciclu (G0)."},
-{"id":"g061","de_ce":"Omologii se despart o singură dată, în anafaza I, și rămân bicromatidici. Cromatidele surori se despart în anafaza mitozei și în anafaza II.","capcana":"Anafaza I nu seamănă cu cea a mitozei: în ea nu se despart cromatidele surori."},
-{"id":"g062","de_ce":"Rezultatul se raportează la numărul normal al celulei. În mitoză: celule 2n+1 și 2n−1. În meioză, I sau II: gameți n+1 și n−1. În primele diviziuni ale zigotului, eroarea dă mozaicism, adică mai multe linii celulare.","capcana":"Mitoza nu produce gameți. O eroare apărută după fecundare nu face trisomice toate celulele organismului."},
-{"id":"g063","de_ce":"Micronucleul e un semn vizibil al unei mitoze perturbate: un cromozom monocromatidic care a migrat prea lent rămâne în citoplasmă. De aceea micronucleii pot arăta efectul mutagenilor.","capcana":"Micronucleii nu sunt nucleoli și nu conțin cromozomi bicromatidici. Testul privește mitoza, nu prima diviziune meiotică."},
-{"id":"g064","de_ce":"Izocromozomul i(q) are două brațe q și niciun braț p. Împreună cu cromozomul normal din celălalt gamet, zigotul are trei brațe q (trisomie parțială q) și un singur braț p (monosomie parțială p).","capcana":"Numărul de cromozomi e 46, dar conținutul nu e echilibrat: se numără brațele, nu cromozomii."},
-{"id":"g065","de_ce":"Endomitoza diferă de mitoza normală prin lipsa citokinezei. Rămâne o singură celulă, cu 4n cromozomi monocromatidici.","capcana":"Interfaza nu lipsește. Cromozomii sunt monocromatidici, nu bicromatidici, iar două fiice 2n sunt rezultatul mitozei normale."},
-{"id":"g066","de_ce":"X și Y au în comun o regiune omoloagă scurtă, regiunea pseudoautozomală. Prin ea se unesc cap la cap, altfel decât omologii autozomali.","capcana":"Regiunea omoloagă nu e la centromer, iar alinierea nu e laterală, ca la autozomi."},
-{"id":"g067","de_ce":"În anafaza I, omologul matern și cel patern din fiecare pereche merg la întâmplare spre un pol (recombinarea cromozomială). Cu două posibilități pentru fiecare dintre cele 23 de perechi, rezultă 2²³ combinații.","capcana":"Crossing over-ul e alt mecanism și are loc în pahiten. 2 × 23 adună posibilitățile, dar ele se înmulțesc."},
-{"id":"g068","de_ce":"Diferă trei lucruri: începutul (intrauterin la femeie, la pubertate la bărbat), ritmul (discontinuu până la menopauză la femeie, continuu la bărbat) și produșii unei meioze (un ovul și trei globuli polari, față de patru spermatide).","capcana":"Patru produși ai meiozei nu înseamnă patru gameți funcționali: la femeie e unul singur."},
-{"id":"g069","de_ce":"Ovulul normal aduce X în ambele cazuri. Spermatozoidul aduce fie X, fie Y, deci el hotărăște dacă zigotul e XX sau XY.","capcana":"Un spermatozoid normal are un singur heterozom, nu amândoi. Y nu poate veni din ovul."},
-{"id":"g070","de_ce":"Contează dacă există aport matern. Un set matern plus două paterne (diandrie) dau molă parțială, cu embrion slab dezvoltat. Două seturi, ambele paterne (izodisomie globală paternă), dau molă completă, fără embrion.","capcana":"Placenta mică și fibrotică apare când setul în plus e matern. Teratomul ovarian apare la izodisomia globală maternă."},
-{"id":"g071","de_ce":"R = 1,2 intră în intervalul metacentricilor (1–1,7). O constricție secundară pe brațul lung, lângă centromer, e interstițială.","capcana":"Constricția terminală stă pe brațul scurt al acrocentricilor și leagă un satelit; aici nu e cazul."},
-{"id":"g072","de_ce":"Meioza I a redus numărul la n = 23, dar cromozomii sunt încă bicromatidici, pentru că surorile se despart abia în anafaza II. În metafaza II sunt deci 23 de cromozomi și 2 × 23 = 46 de cromatide.","capcana":"46 de cromozomi ar însemna că reducerea n-a avut loc. 23 de cromatide ar însemna că surorile s-au despărțit deja. 22 lasă pe dinafară heterozomul."},
-{"id":"g073","de_ce":"Proba e răspunsul la stimulare. Celulele care reintră în diviziune erau în G0, ieșire temporară din ciclu. Neuronii maturi sunt postmitotici: ieșire definitivă.","capcana":"Faptul că la un moment dat ambele populații nu se divid nu le face la fel. G2 e un stadiu al ciclului activ, nu o stare de repaus."},
-{"id":"g074","de_ce":"Crossing over-ul are loc în pahiten, între cromatide nesurori. Locurile lui sunt marcate de chiasme în diploten, când omologii rămân atașați acolo, iar în diakineză chiasmele se terminalizează.","capcana":"Crossing over-ul nu are loc între cromatidele surori."},
-{"id":"g075","de_ce":"Se aplică două criterii: sunt fiicele la fel între ele? sunt mai diferențiate decât mama? În cultura I fiicele diferă (una ca mama, una diferențiată): homo-heterotipică. În cultura II sunt identice și mai diferențiate: heterotipică.","capcana":"Homotipică ar însemna ambele fiice nediferențiate. Dediferențierea pornește de la o mamă diferențiată."},
-{"id":"g076","de_ce":"Nucleolii și membrana nucleară merg în pereche: nucleolii dispar și membrana se dizolvă în profază; nucleolii reapar și membrana se reface în telofază.","capcana":"Nucleolii nu dispar în metafază; atunci sunt deja dispăruți."},
-{"id":"g077","de_ce":"Lipsa liniei cu 47 hotărăște. Nondisjuncția ar da două linii anormale, 45 și 47. Întârzierea anafazică pierde un cromozom fără să-l dea altei celule, deci apare doar linia 45 lângă cea normală.","capcana":"Și nondisjuncția dă mozaic, dar cu ambele linii, 2n+1 și 2n−1."},
-{"id":"g078","de_ce":"Diferența e ce se întâmplă cu cele două cromatide. În nondisjuncție rămân împreună și merg la același pol: o fiică 2n+1, cealaltă 2n−1. În întârzierea anafazică un cromozom deja monocromatidic rămâne în citoplasmă, ca micronucleu: o fiică 2n−1, cealaltă poate fi 2n.","capcana":"Micronucleul ține de întârziere, nu de nondisjuncție. Cromozomul întârziat e monocromatidic, nu bicromatidic."},
-{"id":"g079","de_ce":"Două copii întregi înseamnă nondisjuncție. Faptul că provin de la omologi diferiți arată că nu s-au despărțit omologii, adică eroarea e în meioza I.","capcana":"La nondisjuncția din meioza II, cele două copii ar fi cromatidele surori ale aceluiași omolog. Întârzierea anafazică dă un cromozom în minus, iar crossing over-ul inegal schimbă doar segmente."},
-{"id":"g080","de_ce":"Un produs n+1 alături de unul n−1 apare la nondisjuncție, iar ambele ei forme îl pot produce: cea cromozomială (meioza I) și cea cromatidiană (meioza II).","capcana":"Întârzierea anafazică explică numai produsul n−1. Crossing over-ul inegal schimbă segmente, nu cromozomi întregi."},
-{"id":"g081","de_ce":"Cele două cromatide s-au format la replicarea dinaintea meiozei I. Meioza I a despărțit omologii și a lăsat surorile împreună, iar între cele două diviziuni nu există altă replicare.","capcana":"Reducerea la n scade numărul de cromozomi, nu numărul de cromatide al fiecăruia."},
-{"id":"g082","de_ce":"Separarea surorilor e aceeași, punctul de plecare diferă. Meioza II pornește de la celule haploide, fără sinteză de ADN înainte, și se termină cu celule n, care pot purta cromozomi recombinați în meioza I. Mitoza unei celule diploide dă fiice 2n.","capcana":"Omologii s-au despărțit deja în meioza I. Meioza II nu e precedată de replicare."},
-{"id":"g083","de_ce":"Telomeraza contribuie la sinteza secvențelor telomerice și e reactivată în celulele stem din măduvă (cultura A). Fără ea (cultura B) rămâne efectul replicării incomplete: telomerele se scurtează de la un ciclu la altul.","capcana":"1,5 kb e pragul la care proliferarea se oprește, nu la care repornește. Reactivarea telomerazei nu arată că pragul a fost atins."},
-{"id":"g084","de_ce":"Întâi se clasifică fiecare constricție. A are satelit, deci constricție terminală: poate fi 13, 14, 15, 21 sau 22. B are constricție pe brațul lung, lângă centromer, deci interstițială: poate fi 1, 9, 16 sau Y.","capcana":"Perechea e corectă doar dacă ambii membri se potrivesc. Cad perechile cu ambii cromozomi din aceeași listă și cele cu listele inversate."},
-{"id":"g085","de_ce":"Zigotul triploid are un set în plus, oricine l-ar aduce: un spermatozoid diploid, un ovul diploid sau doi spermatozoizi în același ovul (dispermie).","capcana":"Fecundarea dublă privește două ovule și dă doi zigoți, nu un zigot 3n. În izodisomia globală sunt tot două seturi (2n), ambele de la același părinte."},
-{"id":"g086","de_ce":"Lipsa embrionului arată mola completă, care apare la izodisomia globală paternă.","capcana":"Diandria, adică un set patern în plus lângă cel matern, dă molă parțială, cu embrion slab dezvoltat."},
-{"id":"g087","de_ce":"La bărbat, din patru spermatide două poartă X, și rămân două și după maturare. La femeie toți cei patru produși poartă X (ovulul și cei trei globuli polari), dar doar unul e gamet funcțional.","capcana":"La femeie numărătoarea nu dă doi în niciun fel: un gamet funcțional, trei globuli polari, patru produși în total."},
-{"id":"g088","de_ce":"Clasificarea depinde de originea cromatidelor. Între surorile aceluiași cromozom, în faza S: SCE. Între o cromatidă maternă și una paternă ale omologilor, în pahiten: crossing over.","capcana":"Faptul că ambele sunt schimburi de segmente nu le face echivalente."},
-{"id":"g089","de_ce":"Nucleul zigotului reunește un set matern și unul patern: fiecare pereche de autozomi are un omolog de la fiecare părinte, iar în perechea XY, X vine din ovul și Y din spermatozoid. Citoplasma, cu ADN-ul mitocondrial, vine doar din ovul.","capcana":"Originea de la ambii părinți nu se extinde la tot materialul genetic: ADN-ul mitocondrial e doar matern."},
-{"id":"g090","de_ce":"În anafază, centromerul fiecărui cromozom se scindează, iar cele două cromatide surori devin doi cromozomi monocromatidici. Celula pornește cu 46 de cromozomi bicromatidici, deci după separare are 2 × 46 = 92, toți încă în aceeași celulă.","capcana":"„46 bicromatidici” descrie metafaza, dinaintea separării. „46 monocromatidici” descrie un singur pol, nu toată celula."}
+{
+"id": "pascanu2005:c1:g046",
+"de_ce": "Gametogeneza feminină începe în viața intrauterină și e discontinuă, până la menopauză. O meioză dusă la capăt dă un singur ovul și trei globuli polari.",
+"capcana": "Patru gameți funcționali rezultă doar la bărbat. Procesul feminin nu e continuu după pubertate."
+},
+{
+"id": "pascanu2005:c1:g047",
+"de_ce": "La crossing over-ul inegal omologii se aliniază greșit, așa că schimbul nu e egal: un omolog pierde secvența (deleție), iar celălalt o primește în plus (duplicație).",
+"capcana": "Efectul e pereche: ce pierde un omolog câștigă celălalt. Secvența nu se pierde și nu se dublează pe amândoi."
+},
+{
+"id": "pascanu2005:c1:g048",
+"de_ce": "Nondisjuncția cromozomială are loc în meioza I: cei doi omologi ai unei perechi nu se despart. Rezultă gameți cu un cromozom în plus (n+1, diplosomie) și gameți cu unul în minus (n−1, nulisomie).",
+"capcana": "În meioza II are loc nondisjuncția cromatidiană. Gameții se raportează la n, nu la 2n: 2n+1 descrie o celulă somatică."
+},
+{
+"id": "pascanu2005:c1:g049",
+"de_ce": "„Cromatidiană” spune ce nu se desparte: cromatidele surori ale aceluiași cromozom, care în meioza II ar trebui să ajungă în celule diferite.",
+"capcana": "Omologii se despart în meioza I; nesepararea lor e nondisjuncția cromozomială."
+},
+{
+"id": "pascanu2005:c1:g050",
+"de_ce": "Un cromozom rămas în urmă se pierde, deci gametul afectat are n−1 cromozomi: e nulisomic pentru acel cromozom.",
+"capcana": "n+1 apare la nondisjuncție, unde un gamet primește copia în plus. La întârziere, cromozomul nu ajunge la nimeni."
+},
+{
+"id": "pascanu2005:c1:g051",
+"de_ce": "Fecundarea unește doi gameți haploizi, unul matern și unul patern, și reface numărul diploid: zigot 46,XX sau 46,XY. Reunirea celor două genomuri (recombinarea genomică) dă individualitatea genetică.",
+"capcana": "Diploidia nu vine din dublarea unui singur set parental, ci din reunirea a două seturi diferite."
+},
+{
+"id": "pascanu2005:c1:g052",
+"de_ce": "Sexul genetic se stabilește la fecundare și depinde de spermatozoid: 23,X sau 23,Y. La naștere sunt mai mulți băieți, iar la vârste înaintate raportul se inversează, prin pierderea mai accentuată a organismelor 46,XY.",
+"capcana": "Raportul la naștere nu e 1:1, iar la vârste înaintate nu predomină bărbații."
+},
+{
+"id": "pascanu2005:c1:g053",
+"de_ce": "ADN-ul mitocondrial se află în afara nucleului, în citoplasmă. Citoplasma zigotului provine din ovul, deci ADN-ul mitocondrial se moștenește doar de la mamă (ereditate uniparentală maternă).",
+"capcana": "Motivul nu e haploidia ovulului și nici cromozomul X: acelea țin de nucleu. Contează de unde vine citoplasma."
+},
+{
+"id": "pascanu2005:c1:g054",
+"de_ce": "Fecundarea dublă înseamnă două ovule, fecundate fiecare separat: doi zigoți. Dacă se dezvoltă separat, rezultă gemeni dizigoți; dacă zigoții se unesc, rezultă o himeră.",
+"capcana": "Doi spermatozoizi în același ovul înseamnă dispermie și dau un zigot triploid; e altă situație."
+},
+{
+"id": "pascanu2005:c1:g055",
+"de_ce": "Se numără seturile reunite: unul din ovul și câte unul din fiecare spermatozoid, n + n + n = 3n. Dispermia dă un zigot triploid.",
+"capcana": "Un set întreg în plus (3n) nu e totuna cu un cromozom în plus (2n+1)."
+},
+{
+"id": "pascanu2005:c1:g056",
+"de_ce": "În diandrie, setul haploid în plus e patern: placenta e mare și polichistică, embrionul e slab dezvoltat, adică molă hidatiformă parțială.",
+"capcana": "Placenta mică și fibrotică ține de diginie, unde setul în plus e matern. Mola completă, fără embrion, ține de izodisomia globală paternă."
+},
+{
+"id": "pascanu2005:c1:g057",
+"de_ce": "Izodisomia globală maternă produce un teratom ovarian, fără țesut placentar.",
+"capcana": "Mola completă vine din situația opusă, izodisomia globală paternă. Mola parțială vine din diandrie, iar himera din fecundarea dublă."
+},
+{
+"id": "pascanu2005:c1:g058",
+"de_ce": "Centromerul subterminal definește cromozomul acrocentric. Sateliții apar doar pe acrocentricii 13, 14, 15, 21 și 22, deci cromozomul poate fi 21.",
+"capcana": "Trebuie îndeplinite ambele criterii. Y nu e în lista cu sateliți, iar 9 are constricție secundară interstițială."
+},
+{
+"id": "pascanu2005:c1:g059",
+"de_ce": "Celula diploidă are 46 de cromozomi. Până în anafază fiecare are două cromatide, deci 2 × 46 = 92 de cromatide.",
+"capcana": "Replicarea dublează cromatidele, nu cromozomii: numărul de cromozomi rămâne 46. 23 e numărul haploid."
+},
+{
+"id": "pascanu2005:c1:g060",
+"de_ce": "Între G1 și G2 se află faza S: ADN-ul se replică, deci fiecare cromozom ajunge să aibă două cromatide. Tot în S pot avea loc schimburi între cromatidele surori.",
+"capcana": "Numărul de cromozomi rămâne 46: se dublează cromatidele, nu cromozomii. Trecerea prin S nu înseamnă ieșire din ciclu (G0)."
+},
+{
+"id": "pascanu2005:c1:g061",
+"de_ce": "Omologii se despart o singură dată, în anafaza I, și rămân bicromatidici. Cromatidele surori se despart în anafaza mitozei și în anafaza II.",
+"capcana": "Anafaza I nu seamănă cu cea a mitozei: în ea nu se despart cromatidele surori."
+},
+{
+"id": "pascanu2005:c1:g062",
+"de_ce": "Rezultatul se raportează la numărul normal al celulei. În mitoză: celule 2n+1 și 2n−1. În meioză, I sau II: gameți n+1 și n−1. În primele diviziuni ale zigotului, eroarea dă mozaicism, adică mai multe linii celulare.",
+"capcana": "Mitoza nu produce gameți. O eroare apărută după fecundare nu face trisomice toate celulele organismului."
+},
+{
+"id": "pascanu2005:c1:g063",
+"de_ce": "Micronucleul e un semn vizibil al unei mitoze perturbate: un cromozom monocromatidic care a migrat prea lent rămâne în citoplasmă. De aceea micronucleii pot arăta efectul mutagenilor.",
+"capcana": "Micronucleii nu sunt nucleoli și nu conțin cromozomi bicromatidici. Testul privește mitoza, nu prima diviziune meiotică."
+},
+{
+"id": "pascanu2005:c1:g064",
+"de_ce": "Izocromozomul i(q) are două brațe q și niciun braț p. Împreună cu cromozomul normal din celălalt gamet, zigotul are trei brațe q (trisomie parțială q) și un singur braț p (monosomie parțială p).",
+"capcana": "Numărul de cromozomi e 46, dar conținutul nu e echilibrat: se numără brațele, nu cromozomii."
+},
+{
+"id": "pascanu2005:c1:g065",
+"de_ce": "Endomitoza diferă de mitoza normală prin lipsa citokinezei. Rămâne o singură celulă, cu 4n cromozomi monocromatidici.",
+"capcana": "Interfaza nu lipsește. Cromozomii sunt monocromatidici, nu bicromatidici, iar două fiice 2n sunt rezultatul mitozei normale."
+},
+{
+"id": "pascanu2005:c1:g066",
+"de_ce": "X și Y au în comun o regiune omoloagă scurtă, regiunea pseudoautozomală. Prin ea se unesc cap la cap, altfel decât omologii autozomali.",
+"capcana": "Regiunea omoloagă nu e la centromer, iar alinierea nu e laterală, ca la autozomi."
+},
+{
+"id": "pascanu2005:c1:g067",
+"de_ce": "În anafaza I, omologul matern și cel patern din fiecare pereche merg la întâmplare spre un pol (recombinarea cromozomială). Cu două posibilități pentru fiecare dintre cele 23 de perechi, rezultă 2²³ combinații.",
+"capcana": "Crossing over-ul e alt mecanism și are loc în pahiten. 2 × 23 adună posibilitățile, dar ele se înmulțesc."
+},
+{
+"id": "pascanu2005:c1:g068",
+"de_ce": "Diferă trei lucruri: începutul (intrauterin la femeie, la pubertate la bărbat), ritmul (discontinuu până la menopauză la femeie, continuu la bărbat) și produșii unei meioze (un ovul și trei globuli polari, față de patru spermatide).",
+"capcana": "Patru produși ai meiozei nu înseamnă patru gameți funcționali: la femeie e unul singur."
+},
+{
+"id": "pascanu2005:c1:g069",
+"de_ce": "Ovulul normal aduce X în ambele cazuri. Spermatozoidul aduce fie X, fie Y, deci el hotărăște dacă zigotul e XX sau XY.",
+"capcana": "Un spermatozoid normal are un singur heterozom, nu amândoi. Y nu poate veni din ovul."
+},
+{
+"id": "pascanu2005:c1:g070",
+"de_ce": "Contează dacă există aport matern. Un set matern plus două paterne (diandrie) dau molă parțială, cu embrion slab dezvoltat. Două seturi, ambele paterne (izodisomie globală paternă), dau molă completă, fără embrion.",
+"capcana": "Placenta mică și fibrotică apare când setul în plus e matern. Teratomul ovarian apare la izodisomia globală maternă."
+},
+{
+"id": "pascanu2005:c1:g071",
+"de_ce": "R = 1,2 intră în intervalul metacentricilor (1–1,7). O constricție secundară pe brațul lung, lângă centromer, e interstițială.",
+"capcana": "Constricția terminală stă pe brațul scurt al acrocentricilor și leagă un satelit; aici nu e cazul."
+},
+{
+"id": "pascanu2005:c1:g072",
+"de_ce": "Meioza I a redus numărul la n = 23, dar cromozomii sunt încă bicromatidici, pentru că surorile se despart abia în anafaza II. În metafaza II sunt deci 23 de cromozomi și 2 × 23 = 46 de cromatide.",
+"capcana": "46 de cromozomi ar însemna că reducerea n-a avut loc. 23 de cromatide ar însemna că surorile s-au despărțit deja. 22 lasă pe dinafară heterozomul."
+},
+{
+"id": "pascanu2005:c1:g073",
+"de_ce": "Proba e răspunsul la stimulare. Celulele care reintră în diviziune erau în G0, ieșire temporară din ciclu. Neuronii maturi sunt postmitotici: ieșire definitivă.",
+"capcana": "Faptul că la un moment dat ambele populații nu se divid nu le face la fel. G2 e un stadiu al ciclului activ, nu o stare de repaus."
+},
+{
+"id": "pascanu2005:c1:g074",
+"de_ce": "Crossing over-ul are loc în pahiten, între cromatide nesurori. Locurile lui sunt marcate de chiasme în diploten, când omologii rămân atașați acolo, iar în diakineză chiasmele se terminalizează.",
+"capcana": "Crossing over-ul nu are loc între cromatidele surori."
+},
+{
+"id": "pascanu2005:c1:g075",
+"de_ce": "Se aplică două criterii: sunt fiicele la fel între ele? sunt mai diferențiate decât mama? În cultura I fiicele diferă (una ca mama, una diferențiată): homo-heterotipică. În cultura II sunt identice și mai diferențiate: heterotipică.",
+"capcana": "Homotipică ar însemna ambele fiice nediferențiate. Dediferențierea pornește de la o mamă diferențiată."
+},
+{
+"id": "pascanu2005:c1:g076",
+"de_ce": "Nucleolii și membrana nucleară merg în pereche: nucleolii dispar și membrana se dizolvă în profază; nucleolii reapar și membrana se reface în telofază.",
+"capcana": "Nucleolii nu dispar în metafază; atunci sunt deja dispăruți."
+},
+{
+"id": "pascanu2005:c1:g077",
+"de_ce": "Lipsa liniei cu 47 hotărăște. Nondisjuncția ar da două linii anormale, 45 și 47. Întârzierea anafazică pierde un cromozom fără să-l dea altei celule, deci apare doar linia 45 lângă cea normală.",
+"capcana": "Și nondisjuncția dă mozaic, dar cu ambele linii, 2n+1 și 2n−1."
+},
+{
+"id": "pascanu2005:c1:g078",
+"de_ce": "Diferența e ce se întâmplă cu cele două cromatide. În nondisjuncție rămân împreună și merg la același pol: o fiică 2n+1, cealaltă 2n−1. În întârzierea anafazică un cromozom deja monocromatidic rămâne în citoplasmă, ca micronucleu: o fiică 2n−1, cealaltă poate fi 2n.",
+"capcana": "Micronucleul ține de întârziere, nu de nondisjuncție. Cromozomul întârziat e monocromatidic, nu bicromatidic."
+},
+{
+"id": "pascanu2005:c1:g079",
+"de_ce": "Două copii întregi înseamnă nondisjuncție. Faptul că provin de la omologi diferiți arată că nu s-au despărțit omologii, adică eroarea e în meioza I.",
+"capcana": "La nondisjuncția din meioza II, cele două copii ar fi cromatidele surori ale aceluiași omolog. Întârzierea anafazică dă un cromozom în minus, iar crossing over-ul inegal schimbă doar segmente."
+},
+{
+"id": "pascanu2005:c1:g080",
+"de_ce": "Un produs n+1 alături de unul n−1 apare la nondisjuncție, iar ambele ei forme îl pot produce: cea cromozomială (meioza I) și cea cromatidiană (meioza II).",
+"capcana": "Întârzierea anafazică explică numai produsul n−1. Crossing over-ul inegal schimbă segmente, nu cromozomi întregi."
+},
+{
+"id": "pascanu2005:c1:g081",
+"de_ce": "Cele două cromatide s-au format la replicarea dinaintea meiozei I. Meioza I a despărțit omologii și a lăsat surorile împreună, iar între cele două diviziuni nu există altă replicare.",
+"capcana": "Reducerea la n scade numărul de cromozomi, nu numărul de cromatide al fiecăruia."
+},
+{
+"id": "pascanu2005:c1:g082",
+"de_ce": "Separarea surorilor e aceeași, punctul de plecare diferă. Meioza II pornește de la celule haploide, fără sinteză de ADN înainte, și se termină cu celule n, care pot purta cromozomi recombinați în meioza I. Mitoza unei celule diploide dă fiice 2n.",
+"capcana": "Omologii s-au despărțit deja în meioza I. Meioza II nu e precedată de replicare."
+},
+{
+"id": "pascanu2005:c1:g083",
+"de_ce": "Telomeraza contribuie la sinteza secvențelor telomerice și e reactivată în celulele stem din măduvă (cultura A). Fără ea (cultura B) rămâne efectul replicării incomplete: telomerele se scurtează de la un ciclu la altul.",
+"capcana": "1,5 kb e pragul la care proliferarea se oprește, nu la care repornește. Reactivarea telomerazei nu arată că pragul a fost atins."
+},
+{
+"id": "pascanu2005:c1:g084",
+"de_ce": "Întâi se clasifică fiecare constricție. A are satelit, deci constricție terminală: poate fi 13, 14, 15, 21 sau 22. B are constricție pe brațul lung, lângă centromer, deci interstițială: poate fi 1, 9, 16 sau Y.",
+"capcana": "Perechea e corectă doar dacă ambii membri se potrivesc. Cad perechile cu ambii cromozomi din aceeași listă și cele cu listele inversate."
+},
+{
+"id": "pascanu2005:c1:g085",
+"de_ce": "Zigotul triploid are un set în plus, oricine l-ar aduce: un spermatozoid diploid, un ovul diploid sau doi spermatozoizi în același ovul (dispermie).",
+"capcana": "Fecundarea dublă privește două ovule și dă doi zigoți, nu un zigot 3n. În izodisomia globală sunt tot două seturi (2n), ambele de la același părinte."
+},
+{
+"id": "pascanu2005:c1:g086",
+"de_ce": "Lipsa embrionului arată mola completă, care apare la izodisomia globală paternă.",
+"capcana": "Diandria, adică un set patern în plus lângă cel matern, dă molă parțială, cu embrion slab dezvoltat."
+},
+{
+"id": "pascanu2005:c1:g087",
+"de_ce": "La bărbat, din patru spermatide două poartă X, și rămân două și după maturare. La femeie toți cei patru produși poartă X (ovulul și cei trei globuli polari), dar doar unul e gamet funcțional.",
+"capcana": "La femeie numărătoarea nu dă doi în niciun fel: un gamet funcțional, trei globuli polari, patru produși în total."
+},
+{
+"id": "pascanu2005:c1:g088",
+"de_ce": "Clasificarea depinde de originea cromatidelor. Între surorile aceluiași cromozom, în faza S: SCE. Între o cromatidă maternă și una paternă ale omologilor, în pahiten: crossing over.",
+"capcana": "Faptul că ambele sunt schimburi de segmente nu le face echivalente."
+},
+{
+"id": "pascanu2005:c1:g089",
+"de_ce": "Nucleul zigotului reunește un set matern și unul patern: fiecare pereche de autozomi are un omolog de la fiecare părinte, iar în perechea XY, X vine din ovul și Y din spermatozoid. Citoplasma, cu ADN-ul mitocondrial, vine doar din ovul.",
+"capcana": "Originea de la ambii părinți nu se extinde la tot materialul genetic: ADN-ul mitocondrial e doar matern."
+},
+{
+"id": "pascanu2005:c1:g090",
+"de_ce": "În anafază, centromerul fiecărui cromozom se scindează, iar cele două cromatide surori devin doi cromozomi monocromatidici. Celula pornește cu 46 de cromozomi bicromatidici, deci după separare are 2 × 46 = 92, toți încă în aceeași celulă.",
+"capcana": "„46 bicromatidici” descrie metafaza, dinaintea separării. „46 monocromatidici” descrie un singur pol, nu toată celula."
+}
 ]
