@@ -1,4 +1,4 @@
-# Planul Cognito · 11 decembrie 2026, 20:20
+# Planul Cognito · 11 decembrie 2026, 21:35
 
 **Regula (Andrei, 11.12):** trei fire în paralel, sistemul AI primul. În fiecare fir, pașii vin unul după altul. Un fir are un singur agent odată. În date scrie un singur agent odată. Fără date de calendar.
 
@@ -60,9 +60,11 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 - Când pagina de stare cere „Închide Tyto și Tyto nou”: le închide, iar instalarea pornește singură (proba din sarcina 46b).
 - Unde face Corvus: cu GPT (de marți) sau cu Claude.
 - Care examen e primul.
-- Textele propuse pentru Nucleu §3 de sarcinile 36 și 43: cererea unui capitol cu `Tip: productie`; câmpul `Scrie în Sistem: da` și linia `REZULTAT:`.
 - Două grile care urmează cartea, deși literatura spune altceva: `c10-g8` varianta B și `c12-g3`.
 - GPT Pro: se cumpără când apare una dintre condițiile de mai jos.
+
+## Protocoale, la zi
+- 11.12: Nucleu v1.29 (§3: punctul „Coada”, rolurile de acum, al doilea cititor), cu acordul lui Andrei. Ghidul `.md` e la zi; PDF-ul Ghidului rămâne cel din 10.12 până la refacerea Ghidului („După cele trei fire”).
 
 ## Schimbări de ordine
 - 11.12: sistemul AI trece primul, înaintea aplicației și a conținutului (Andrei).
