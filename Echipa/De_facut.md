@@ -1,4 +1,4 @@
-# Planul Cognito · 11 decembrie 2026, 23:30
+# Planul Cognito · 11 decembrie 2026, 23:45
 
 **Regula (Andrei, 11.12):** trei fire în paralel, sistemul AI primul. În fiecare fir, pașii vin unul după altul. Un fir are un singur agent odată. În date scrie un singur agent odată. Fără date de calendar.
 
@@ -26,6 +26,8 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 **Mutarea folderului Medicina din Desktop (de decis după proba punții):** e reparația cauzei (macOS nu lasă procesele pornite de Claude Desktop să citească din Desktop). Măsurat pe 11.12: în cod sunt 17 fișiere care numesc drumul, aproape toate ca valoare implicită sau exemplu; dirijorul își găsește singur folderul. Costul e în afara folderului: coada oprită, legătura Git dintre `Aplicatia` și `Tyto-nou`, folderul ținut minte de Tyto și Tyto nou, folderele legate în Claude (și în chatul Octopus), legăturile MCP, încrederea celor trei agenți în folderul nou. Dacă puntea merge, mutarea nu mai e necesară pentru MCP; dacă nu merge, mutarea e pasul următor, cu un script rulat o dată de Andrei.
 
 **Comparația verificatorilor, rezultatul (sarcina 59, capitolul XIII, 14 grile):** toate cele trei configurații au nimerit 14 din 14; tokeni: Claude la efort mediu 34,5 k (12 s), GPT la efort mare 42 k (13 s), Gemini la efort mare 73,3 k (1 min 18 s). Pe acest capitol diferă doar costul. Propunere pentru Andrei, la reluarea producției: etapa oarbă a verificării la efort mediu, cu un verificator de la alt furnizor decât producătorul. Tabelul: `Lucru/comparatii/59-comparatie-c13.md`.
+
+**Unde stă închiderea firului 1 (11.12, 23:45), față de condițiile de mai sus:** o sarcină de cod a mers de la fișier până pe `main` fără intervenție (commitul făcut de dirijor, sarcina 58); o verificare a pornit dintr-un clic și a dat rezultatul în două rânduri (comparația, sarcina 59); capitolul rămâne de probat la reluarea materialului. Intervențiile din Terminal de azi și starea lor: commitul aplicației (închis, sarcina 58); aducerea pe `main` a unei sarcini care atinge `Sistem/` (închis prin regula antetului); legarea MCP la Claude Desktop (în lucru, sarcina 60); cifrele RTK (în lucru, sarcina 62). Revizii de la alt furnizor, în lucru: protocoalele împărțite (63), codul de coordonare (64), serverul MCP (65, GPT).
 
 **Făcut pe 11.12, seara:** împărțirea protocoalelor în „pornire” și „la nevoie” (Nucleu v1.30, Corvus v3.13, Apis v1.34, Tyto v1.33, șase fișiere la nevoie; pornirea unei sesiuni Corvus: 40,1 KB → 26,9 KB). Pachetul de pornire e același pentru cei trei asistenți: `AGENTS.md`, Nucleul și protocolul cerut. Instrucțiunile Octopus sunt la zi (secțiunea „Planul și răspunsurile”).
 
@@ -60,7 +62,7 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 |---|---|---|
 | Octopus (chat) | planul, fișierele de sarcină, arbitrajul pe scan, protocoalele | firul 1, pasul 4 |
 | Claude Code | codul (dirijor, registru, aplicație) | sarcina 60, apoi 62 |
-| Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | liber |
+| Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | sarcina 63 (proba uscată a protocoalelor împărțite), apoi 64 (revizia codului de coordonare scris pe 11.12) |
 | GPT (Codex) | a treia verificare, revizia codului, Corvus | liber; cota săptămânală 6%, revine marți 15.12 |
 | Modelul local | extracția Apis | liber |
 
