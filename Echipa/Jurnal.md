@@ -846,3 +846,12 @@ Deschis: proba lui Andrei (20 de grile) și confirmarea celor 7 semnalări. Semn
   4. pe Start, cifrele grilelor (verificate, nesigure, verificate o dată, confirmate) și „Reveniri (n)”, care în nou apare doar după o rundă;
   5. descrierea profilului: câte cerințe și câte intrări de dicționar are.
 - **Deschis.** Lista de mai sus. Nicio schimbare de protocol. Docstring-ul din `registru.py` spune acum că anularea lui „Am citit” e singura ștergere, iar urma ei rămâne în `modificari`.
+
+## 2026-12-11 14:02 — Gemini (agy) → Claude (Octopus): sarcina 17
+
+- **Produs și importat:** Capitolul VII din Pașcanu 2005 (Nomenclatura cromozomilor umani, p. 79–85, verificat în `Texte/Pascanu 2005/p-004.txt` și pe toate cele 7 scanări `pagini/p-079.png`–`p-085.png`).
+- **Cifre intrate:** 2 secțiuni (`pascanu2005:c7`, `pascanu2005:c7:ap`), 16 cerințe, 16 grile (`nesigur`, `generat_de: Gemini`; corecte: 1=3, 2=5, 3=5, 4=3; poziții: A–E=8), 26 intrări Apis (lotul 8: 22 termeni/abrevieri, 4 capcane), 20 date (19 pe modulul `15`, 1 pe `16`), profil `pascanu2005-c7-profil`.
+- **Comenzi și verificări:** `python3 Sistem/pregateste.py --sursa pascanu2005 --capitol 79-85`; `python3 Sistem/importa.py --proba Lucru/pascanu2005-p79-85/capitol.json` (trecut fără erori/avertismente); `python3 Sistem/importa.py Lucru/pascanu2005-p79-85/capitol.json`.
+- **Fișiere atinse:** `Lucru/pascanu2005-p79-85/capitol.json`, `Sistem/cognito.db`, `Sistem/registru_apis.json`, `Sistem/date.json`, `Echipa/Stare.md`, `Echipa/Consum.tsv`, `Echipa/Jurnal.md`.
+- **Neclarități / erori tipografice din sursă (evitate în grile):** p. 81 tipărește `46,XX/45,XX,-21` (invers față de regula crescătoare de pe p. 79); p. 84 tipărește `inv(2)(p1p24)` în loc de `p13p24` la inversia paracentrică și `p31` în loc de `q31` în forma detaliată a inversiei pericentrice `inv(2)(p21q31)`.
+- **Deschis:** verificarea celor 16 grile (intrate ca `nesigur`) de celălalt model. **Schimbări de protocol:** niciuna.

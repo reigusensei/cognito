@@ -8275,6 +8275,306 @@
      "leg": "t:translocatie",
      "context": "O translocație 3;5 este enumerată alături de o deleție 3p în exemplele de carcinom renal.",
      "sursa": "Pașcanu, Csép și Mureșan (2005), p. 78 (PDF 81)"
+    },
+    {
+     "id": "pascanu2005-c7-d1",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "În ce an a avut loc Conferința de la Denver, prima conferință internațională de nomenclatură a cromozomilor umani?",
+     "raspuns": "1960",
+     "variante": [
+      "1963",
+      "1966",
+      "1971"
+     ],
+     "leg": "t:iscn",
+     "context": "Conferințele de nomenclatură: Denver (1960), Londra (1963), Chicago (1966), Paris (1971), Lake Placid (1974), Mitelman (1995).",
+     "sursa": "Pașcanu 2005, p. 79"
+    },
+    {
+     "id": "pascanu2005-c7-d2",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "Pe ce conferință internațională se bazează sistemul ISCN (1995)?",
+     "raspuns": "Conferința de la Paris (1971)",
+     "variante": [
+      "Conferința de la Denver (1960)",
+      "Conferința de la Londra (1963)",
+      "Conferința de la Chicago (1966)"
+     ],
+     "leg": "t:iscn",
+     "context": "ISCN (1995) a stabilit sistemul de simboluri și abrevieri având la bază Conferința de la Paris (1971).",
+     "sursa": "Pașcanu 2005, p. 79"
+    },
+    {
+     "id": "pascanu2005-c7-d3",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "În ce an a fost suplimentată Conferința de la Paris la Lake Placid?",
+     "raspuns": "1974",
+     "variante": [
+      "1966",
+      "1971",
+      "1995"
+     ],
+     "leg": "t:iscn",
+     "context": "Conferința de la Paris (1971) a fost suplimentată la Lake Placid (1974) și de Mitelman (1995).",
+     "sursa": "Pașcanu 2005, p. 79"
+    },
+    {
+     "id": "pascanu2005-c7-d4",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "Ce indică simbolul : (două puncte) în nomenclatura citogenetică ISCN?",
+     "raspuns": "ruptură cromozomică",
+     "variante": [
+      "ruptură urmată de reunirea segmentelor",
+      "porțiune nemodificată între două repere",
+      "separarea cromozomilor implicați"
+     ],
+     "leg": "c:simbol : ↔ simbol ::",
+     "context": "În nomenclatura ISCN, : notează o ruptură cromozomică (de ex. deleție terminală).",
+     "sursa": "Pașcanu 2005, p. 80"
+    },
+    {
+     "id": "pascanu2005-c7-d5",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "Ce indică simbolul :: în nomenclatura citogenetică ISCN?",
+     "raspuns": "ruptură urmată de reunirea segmentelor",
+     "variante": [
+      "ruptură cromozomică simplă",
+      "mozaicism cromozomic",
+      "separarea cromozomilor implicați"
+     ],
+     "leg": "c:simbol : ↔ simbol ::",
+     "context": "Simbolul :: marchează o ruptură cromozomică urmată de reunirea segmentelor.",
+     "sursa": "Pașcanu 2005, p. 80"
+    },
+    {
+     "id": "pascanu2005-c7-d6",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "Ce semnifică simbolul → în descrierea detaliată ISCN a unui cromozom?",
+     "raspuns": "porțiune nemodificată între două repere",
+     "variante": [
+      "ruptură urmată de reunire",
+      "translocație reciprocă",
+      "separarea liniilor celulare"
+     ],
+     "leg": "t:iscn",
+     "context": "Săgeata → indică o porțiune nemodificată între două repere cromozomiale.",
+     "sursa": "Pașcanu 2005, p. 80"
+    },
+    {
+     "id": "pascanu2005-c7-d7",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "Ce rol are simbolul ; (punct și virgulă) în formulele citogenetice ISCN?",
+     "raspuns": "separă cromozomii implicați",
+     "variante": [
+      "separă liniile celulare din mozaic",
+      "indică o ruptură cromozomică",
+      "separă numărul total de cromozomi de heterozomi"
+     ],
+     "leg": "t:iscn",
+     "context": "Punctul și virgula separă cromozomii implicați (de ex. t(3p-;12q+) sau rcp(2;5)).",
+     "sursa": "Pașcanu 2005, p. 80, 83–84"
+    },
+    {
+     "id": "pascanu2005-c7-d8",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "Ce semnifică simbolul / (diagonală) în descrierea unui cariotip?",
+     "raspuns": "mozaicism (separă liniile de cariotip diferit)",
+     "variante": [
+      "separă cromozomii implicați într-o translocație",
+      "indică o ruptură cromozomică",
+      "marchează o deleție terminală"
+     ],
+     "leg": "t:mozaicism",
+     "context": "Mozaicul cromozomic se notează cu diagonală (/) sau mos, separând cariotipurile liniilor componente.",
+     "sursa": "Pașcanu 2005, p. 79–80"
+    },
+    {
+     "id": "pascanu2005-c7-d9",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "Ce desemnează simbolul citogenetic ISCN der?",
+     "raspuns": "rearanjament cromozomic (cromozom derivat)",
+     "variante": [
+      "deleție cromozomială",
+      "cromozom dicentric",
+      "duplicație cromozomială"
+     ],
+     "leg": "t:der",
+     "context": "der = rearanjament cromozomic (cromozom derivat).",
+     "sursa": "Pașcanu 2005, p. 80"
+    },
+    {
+     "id": "pascanu2005-c7-d10",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "Ce desemnează simbolul citogenetic ISCN fra?",
+     "raspuns": "situs fragil",
+     "variante": [
+      "cromozom marker",
+      "inserție",
+      "disomie uniparentală"
+     ],
+     "leg": "t:fra",
+     "context": "fra = situs fragil în nomenclatura ISCN.",
+     "sursa": "Pașcanu 2005, p. 80"
+    },
+    {
+     "id": "pascanu2005-c7-d11",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "Ce simbol ISCN desemnează disomia uniparentală?",
+     "raspuns": "upd",
+     "variante": [
+      "dup",
+      "rcp",
+      "rob"
+     ],
+     "leg": "t:upd",
+     "context": "upd = disomie uniparentală.",
+     "sursa": "Pașcanu 2005, p. 80"
+    },
+    {
+     "id": "pascanu2005-c7-d12",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "Ce desemnează simbolul citogenetic ISCN rob?",
+     "raspuns": "translocație robertsoniană (fuziune centrică)",
+     "variante": [
+      "translocație reciprocă",
+      "cromozom derivat",
+      "inserție cromozomială"
+     ],
+     "leg": "t:rob",
+     "context": "rob = translocație robertsoniană (fuziune centrică).",
+     "sursa": "Pașcanu 2005, p. 80"
+    },
+    {
+     "id": "pascanu2005-c7-d13",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "Ce simbol ISCN desemnează translocația reciprocă?",
+     "raspuns": "rcp",
+     "variante": [
+      "rob",
+      "dup",
+      "der"
+     ],
+     "leg": "t:rcp",
+     "context": "rcp = translocație reciprocă.",
+     "sursa": "Pașcanu 2005, p. 80"
+    },
+    {
+     "id": "pascanu2005-c7-d14",
+     "modul": "16",
+     "tip": "valoare",
+     "intrebare": "Ce semnifică litera h în descrierea unui cariotip (de ex. 46,XY,9qh+)?",
+     "raspuns": "heteromorfism sau constricție secundară",
+     "variante": [
+      "haploidie",
+      "heterozom suplimentar",
+      "situs fragil"
+     ],
+     "leg": "t:heteromorfism",
+     "context": "Constricția secundară / heteromorfismul se notează cu h după simbolul brațului; 46,XY,9qh+ este cariotip normal.",
+     "sursa": "Pașcanu 2005, p. 80, 82"
+    },
+    {
+     "id": "pascanu2005-c7-d15",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "De la ce cuvinte franceze provin simbolurile p și q ale brațelor cromozomiale?",
+     "raspuns": "petit (braț scurt) și queue (braț lung)",
+     "variante": [
+      "proximal și distal",
+      "primar și secundar",
+      "paracentric și pericentric"
+     ],
+     "leg": "t:cromozom",
+     "context": "p = braț scurt (petit), q = braț lung (queue).",
+     "sursa": "Pașcanu 2005, p. 80"
+    },
+    {
+     "id": "pascanu2005-c7-d16",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "În ce sens sunt numerotate regiunile și benzile pe fiecare braț cromozomial?",
+     "raspuns": "de la centromer spre telomere, începând cu 1",
+     "variante": [
+      "de la telomer spre centromer, începând cu 1",
+      "continuu de la pter la qter",
+      "de la centromer spre telomere, începând cu 0"
+     ],
+     "leg": "t:regiune cromozomiala",
+     "context": "Atât la benzi cât și la regiuni, numărătoarea începe cu reperul proximal situat spre centromer, începând cu 1.",
+     "sursa": "Pașcanu 2005, p. 82"
+    },
+    {
+     "id": "pascanu2005-c7-d17",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "Cum se citește notația benzii cromozomiale p11?",
+     "raspuns": "unu-unu (regiunea 1, banda 1)",
+     "variante": [
+      "unsprezece (banda 11)",
+      "regiunea 11, banda 1",
+      "subbanda 1 a regiunii 1"
+     ],
+     "leg": "t:banda cromozomiala",
+     "context": "Regiunile sunt divizate în benzi: p11 (unu-unu, nu unsprezece), p12, p13.",
+     "sursa": "Pașcanu 2005, p. 82"
+    },
+    {
+     "id": "pascanu2005-c7-d18",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "În ce stadii ale mitozei pot fi evidențiate sub-benzile, respectiv sub-sub-benzile?",
+     "raspuns": "prometafază (sub-benzi) și profază (sub-sub-benzi)",
+     "variante": [
+      "metafază (sub-benzi) și prometafază (sub-sub-benzi)",
+      "anafază (sub-benzi) și telofază (sub-sub-benzi)",
+      "interfază (sub-benzi) și metafază (sub-sub-benzi)"
+     ],
+     "leg": "t:sub-sub-banda",
+     "context": "Sub-benzile (ex. 18q22.1) se evidențiază în prometafază, iar sub-sub-benzile (ex. 18q22.11) la cromozomii profazici.",
+     "sursa": "Pașcanu 2005, p. 82"
+    },
+    {
+     "id": "pascanu2005-c7-d19",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "De unde începe descrierea detaliată a unui cromozom modificat dacă lipsește punctul terminal al brațului scurt (pter)?",
+     "raspuns": "de la qter (în sens invers)",
+     "variante": [
+      "de la centromer (cen)",
+      "de la primul punct de ruptură",
+      "de la banda p11"
+     ],
+     "leg": "c:sistem detaliat ↔ sistem prescurtat",
+     "context": "Descrierea detaliată începe cu pter și termină cu qter; dacă lipsește pter, se face în sens invers, începând cu qter.",
+     "sursa": "Pașcanu 2005, p. 84"
+    },
+    {
+     "id": "pascanu2005-c7-d20",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "Care dintre cele două sisteme de descriere a anomaliilor structurale (prescurtat sau detaliat) se folosește mai ales în practica medicală?",
+     "raspuns": "sistemul prescurtat",
+     "variante": [
+      "sistemul detaliat",
+      "ambele obligatoriu simultan",
+      "sistemul fără paranteze"
+     ],
+     "leg": "c:sistem detaliat ↔ sistem prescurtat",
+     "context": "În practica medicală se folosește mai ales sistemul prescurtat.",
+     "sursa": "Pașcanu 2005, p. 84"
     }
    ],
    "casete": {
