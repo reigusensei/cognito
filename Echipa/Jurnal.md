@@ -1218,3 +1218,9 @@ Cere: decizia lui Andrei și a lui Octopus dacă rescriem explicațiile cu un pr
 - **Fișiere:** `Echipa/dirijor.py`, `Echipa/test_dirijor.py`, `Sistem/pachet_verificare.py`, `Echipa/Coada/ciorne/59-comparatie-c13.md`.
 - **Neprobat (fără rețea):** rularea reală, tokenii reali pe categorii și `--model`/`-m` alături de `--effort` în apelurile fără unelte. Izolarea e deplină doar la claude (fără unelte). Codex (sandbox read-only) și agy (`read_file` permis) pot citi alte fișiere de pe disc, ca la verificarea obișnuită; promptul le cere să nu o facă.
 - **Protocol:** `Sistem_echipa.md` (sau unde sunt descrise tipurile de sarcini) ar putea primi `Tip: comparatie` cu câmpul `Configurații`. `Depinde de: 55` din sarcina 56 nu avea temei tehnic.
+
+## 2026-12-11 23:15 — Gemini → Andrei și Octopus: a doua citire, puntea MCP
+- Planul e sănătos: o scurtătură simplă spre Desktop tot ar fi blocată de macOS, așa că legătura prin panou e calea potrivită.
+- **Siguranță:** orice alt program pornit sub contul tău de pe Mac ar putea folosi aceeași legătură; un canal local privat (doar pentru contul tău, fără adresă de rețea) e mai simplu și ferește panoul de paginile deschise în browser.
+- **Ce nu poate fi probat automat:** cum se comportă exact permisiunile macOS cu Claude Desktop real și cu mai multe ferestre deschise în același timp (în jurnal se vede că aplicația pornește mai multe legături simultan), așa că prima probă reală va rămâne la tine.
+- **Mai puțin de lipit:** în loc să lipești o comandă lungă pentru configurarea Claude Desktop, ar fi mai comod un singur buton în panou sau o comandă scurtă care face schimbarea în siguranță; puntea trebuie să meargă și cu Python-ul standard al Mac-ului.
