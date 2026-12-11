@@ -199,10 +199,22 @@ def lacat(cale):
         yield
 
 
+TYTO_DETALIU = ""            # ce a găsit ultima verificare pozitivă (pentru motivul din stare)
+
+
 def tyto_deschis():
+    """True dacă pgrep găsește Tyto sau Tyto nou. O eroare trecătoare a lui pgrep (cod ≥ 2) se reîncearcă;
+    ce s-a găsit rămâne în TYTO_DETALIU (11.12: două opriri „Tyto este deschis” cu ambele aplicații închise)."""
+    global TYTO_DETALIU
     for argumente in (("-x", "Tyto"), ("-f", "Tyto nou")):
-        cod = subprocess.run(["pgrep", "-q", *argumente]).returncode
-        if cod != 1:
+        for _ in range(5):
+            r = subprocess.run(["pgrep", "-l", *argumente], text=True, capture_output=True)
+            if r.returncode < 2:
+                break
+            time.sleep(0.5)
+        if r.returncode != 1:
+            gasit = " | ".join(x.strip() for x in (r.stdout + r.stderr).splitlines()[:3] if x.strip())
+            TYTO_DETALIU = f"pgrep {' '.join(argumente)}: cod {r.returncode}" + (f"; {gasit[:300]}" if gasit else "")
             return True
     return False
 
@@ -1263,7 +1275,7 @@ class Dirijor:
                     time.sleep(min(60, ramas))
                 self.verifica_pauza()
                 if tyto_deschis():
-                    stare.update(faza="tyto_deschis", motiv="Tyto este deschis.")
+                    stare.update(faza="tyto_deschis", motiv=f"Tyto este deschis ({TYTO_DETALIU}).")
                     self.salveaza(nr, stare)
                     print(stare["motiv"])
                     return 75
