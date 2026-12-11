@@ -5,6 +5,7 @@ from datetime import datetime
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import signal
 import subprocess
@@ -143,7 +144,9 @@ elif worker == "codex":
                                       "output_tokens": 5, "reasoning_output_tokens": 2})
 elif worker == "claude":
     emit(type="result", subtype="success", is_error=False, session_id="sesiune-claude",
-         result={"nefacut": "Nu am lucrat.\n\n**REZULTAT: nefăcut — fără Bash**", "fara_linie": "Am terminat."}.get(
+         result={"nefacut": "Nu am lucrat.\n\n**REZULTAT: nefăcut — fără Bash**", "fara_linie": "Am terminat.",
+                 "andrei": "Detalii tehnice.\n\n**PENTRU ANDREI:** Tyto nou arată explicațiile. Nu ai nimic de "
+                           "făcut.\nREZULTAT: făcut"}.get(
              mode, "Rezultat Claude\nREZULTAT: făcut"), usage={"input_tokens": 10, "output_tokens": 5,
                                          "cache_read_input_tokens": 2})
 else:
@@ -497,7 +500,9 @@ print("71233 pgrep -l -f Tyto nou")
             self.assertIn(fragment.lower(), pagina.lower())
         for sursa in ("SQLite", "Tyto", "Coada Pueue"):
             self.assertRegex(pagina, rf"{sursa}[^\n]*\d{{2}}:\d{{2}}:\d{{2}}")
-        self.assertLessEqual(len(pagina.splitlines()), 25)
+        # 25 de rânduri înainte de sarcina 46, plus „Ultimele lucrări, pe scurt” (titlu și cel mult 5 rânduri).
+        self.assertLessEqual(len(pagina.splitlines()), 33)
+        self.assertIn("**Ultimele lucrări, pe scurt**", pagina)
 
     def test_stare_afiseaza_predarile_din_propriile_fise(self):
         dosar = self.d.echipa / "Predari"
@@ -877,7 +882,7 @@ else:
         (self.d.coada / "2-lunga.md").write_text("Lucrător: agy\n\n# Probă\n")
         tablou = "\n".join(self.d.tablou_agenti())
         self.assertIn("| Claude | liber | `1-proba` · publicat", tablou)
-        self.assertIn("| Gemini/agy | lucrează la `2-lunga`", tablou)
+        self.assertIn("| Gemini/agy | lucrează la „Probă” (`2-lunga`)", tablou)
         self.assertIn("| Model local | liber | — | 0 · 0 (doar coada) | locală, fără cotă |", tablou)
         self.assertIn("17 · 17 (doar coada)", tablou)
 
@@ -1040,14 +1045,337 @@ else:
         (self.d.coada / "2-cod.md").write_text("Lucrător: claude\n\n# Probă\n")
         (self.d.coada / "3-alta.md").write_text("Lucrător: codex\n\n# Probă\n")
         tablou = "\n".join(self.d.tablou_agenti())
-        self.assertIn("| Claude | lucrează la `2-cod`, în banda de date", tablou)
-        self.assertIn("| GPT/Codex | lucrează la `3-alta`, în banda de lucru", tablou)
+        self.assertIn("| Claude | lucrează la „Probă” (`2-cod`), în banda de date", tablou)
+        self.assertIn("| GPT/Codex | lucrează la „Probă” (`3-alta`), în banda de lucru", tablou)
         self.assertIn("Banda de date: liberă.", tablou)
         (self.d.stari / "banda_date.json").write_text(json.dumps(
             {"sarcina": "4-verificare", "pas": "promovare", "inceput": time.time()}))
         self.assertIn("Banda de date: liberă.", "\n".join(self.d.tablou_agenti()))   # nimeni nu ține lacătul
         self.tine_lacat(self.d.stari / "date.lock")
         self.assertIn("Banda de date: `4-verificare` · promovare (de la", "\n".join(self.d.tablou_agenti()))
+
+    # --- Fără terminal (sarcina 46) --------------------------------------------------------------
+    def scripturi_construire(self, cod_tyto_nou=0):
+        """Scripturi false în locul lui construieste.sh și construieste-nou.sh: notează apelul, nu instalează."""
+        jurnal = self.dosar / "construiri"
+        for aplicatie, variabila in (("tyto", "COGNITO_CONSTRUIESTE_TYTO"),
+                                     ("tyto-nou", "COGNITO_CONSTRUIESTE_TYTO_NOU")):
+            cale = self.dosar / f"fals-{aplicatie}.sh"
+            cod = cod_tyto_nou if aplicatie == "tyto-nou" else 0
+            cale.write_text("#!/bin/sh\n"
+                            f"echo {aplicatie} >> {shlex.quote(str(jurnal))}\n"
+                            "for i in $(seq 1 20); do echo \"linia $i\"; done\n"
+                            f"exit {cod}\n")
+            cale.chmod(0o700)
+            os.environ[variabila] = str(cale)
+            self.addCleanup(os.environ.pop, variabila, None)
+        return jurnal
+
+    def construiri(self):
+        jurnal = self.dosar / "construiri"
+        return jurnal.read_text().split() if jurnal.exists() else []
+
+    def test_construiește_dupa_facut_cu_scriptul_dirijorului(self):
+        self.scripturi_construire()
+        os.environ["COGNITO_PROBA"] = "andrei"
+        self.sarcina("1", "claude", extra="Construiește: ambele\n")
+        self.assertEqual(self.d.sarcina("1").construieste, ("tyto", "tyto-nou"))
+        with patch("dirijor.tyto_deschis", return_value=False):
+            self.assertEqual(self.d.ruleaza("1"), 0)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual(stare["faza"], "publicat")
+        self.assertEqual(self.construiri(), ["tyto", "tyto-nou"])
+        self.assertEqual(stare["construire"]["gata"], ["tyto", "tyto-nou"])
+        self.assertEqual(stare["pentru_andrei"], "Tyto nou arată explicațiile. Nu ai nimic de făcut. "
+                                                 "Tyto și Tyto nou s-au instalat din nou.")
+        self.assertIn("linia 20", (self.d.marcaj("1").parent / "construire-tyto-nou.log").read_text())
+        # Fără câmp, nimic de construit; câmpul greșit sau pe o verificare e refuzat.
+        self.sarcina("2", "claude")
+        self.assertEqual(self.d.sarcina("2").construieste, ())
+        for extra in ("Construiește: toate\n", "Construiește: tyto\nTip: verificare\nProfil: p\n"):
+            self.sarcina("3", "claude", extra=extra)
+            with self.assertRaisesRegex(ValueError, "Construiește"):
+                self.d.sarcina("3")
+        # Scripturile reale, când nu sunt înlocuite: Aplicatia/ și ../Tyto-nou/ față de Cognito.
+        os.environ.pop("COGNITO_CONSTRUIESTE_TYTO")
+        os.environ.pop("COGNITO_CONSTRUIESTE_TYTO_NOU")
+        self.assertEqual(self.d.script_construire("tyto"), (self.dosar / "Aplicatia/construieste.sh").resolve())
+        self.assertEqual(self.d.script_construire("tyto-nou"),
+                         (self.dosar.parent / "Tyto-nou/construieste-nou.sh").resolve())
+
+    def test_instalarea_asteapta_tyto_inchis_fara_sa_opreasca_restul_cozii(self):
+        self.scripturi_construire()
+        self.sarcina("1", "claude", extra="Construiește: tyto-nou\n")
+        self.sarcina("2", "codex", dupa="1")                    # depinde de instalare
+        self.sarcina("3", "codex")
+        with patch("dirijor.tyto_deschis", return_value=True):
+            self.assertEqual(self.d.ruleaza("1", amana=True), 75)
+            stare = self.d.citeste_stare("1")
+            self.assertEqual(stare["faza"], "produs")
+            self.assertIn("asteapta", stare["construire"])
+            self.assertEqual(self.construiri(), [])
+            decis = "\n".join(self.d.de_decis())
+            self.assertIn("**Închide Tyto și Tyto nou**", decis)
+            self.assertIn("se instalează Tyto nou din nou", decis)
+            (self.d.stari / "automat").touch()
+            with patch.object(self.d, "adauga") as adauga:
+                self.assertEqual(self.d.planifica(), ["3"])     # restul cozii merge
+            self.assertEqual(self.d.ruleaza("3", amana=True), 0)
+        with patch("dirijor.tyto_deschis", return_value=False):
+            with patch.object(self.d, "adauga"):
+                self.assertEqual(self.d.planifica(), ["1", "2"])
+            self.assertEqual(self.d.ruleaza("1", amana=True), 0)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
+        self.assertEqual(self.construiri(), ["tyto-nou"])
+        self.assertEqual([a[0] for a in self.apeluri()].count("-p"), 1)    # agentul nu a fost chemat din nou
+        self.assertNotIn("Închide Tyto", "\n".join(self.d.de_decis()))
+
+    def test_construirea_picata_ajunge_la_de_decis_si_se_reia_doar_ea(self):
+        self.scripturi_construire(cod_tyto_nou=3)
+        self.sarcina("1", "claude", extra="Construiește: ambele\n")
+        self.sarcina("2", "claude", dupa="1")
+        with patch("dirijor.tyto_deschis", return_value=False):
+            self.assertEqual(self.d.ruleaza("1"), 1)
+            stare = self.d.citeste_stare("1")
+            self.assertEqual((stare["faza"], stare["construire"]["esuata"]), ("neconfirmat", "tyto-nou"))
+            self.assertIn("linia 20", stare["motiv"])
+            self.assertNotIn("linia 8 ", stare["motiv"] + " ")      # doar ultimele rânduri
+            self.assertFalse((self.d.marcaj("1").parent / "rezultat.md").exists())
+            decis = "\n".join(self.d.de_decis())
+            self.assertIn("Construirea lui Tyto nou a picat (cod 3)", decis)
+            self.assertIn("Se reia doar construirea cu `python3 Echipa/dirijor.py reia 1`", decis)
+            (self.d.stari / "automat").touch()
+            with patch.object(self.d, "adauga") as adauga:
+                self.assertEqual(self.d.planifica(), [])           # nici 2, care depinde de ea
+            self.scripturi_construire(cod_tyto_nou=0)
+            with patch.object(self.d, "adauga") as adauga:
+                self.d.reia("1")
+            adauga.assert_called_once_with(["1"])
+            self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
+        self.assertEqual(self.construiri(), ["tyto", "tyto-nou", "tyto-nou"])   # Tyto, gata, nu se reface
+        self.assertEqual(len(self.apeluri()), 1)
+
+    def test_veghea_se_reporneste_singura_pe_codul_nou(self):
+        cod = self.dosar / "cod/Echipa/dirijor.py"
+        cod.parent.mkdir(parents=True)
+        shutil.copy(SCRIPT, cod)
+        os.utime(cod, (time.time() - 10, time.time() - 10))
+        (self.d.stari / "automat").touch()
+        iesire = (self.dosar / "veghe.txt").open("w")
+        self.addCleanup(iesire.close)
+        proc = subprocess.Popen([sys.executable, str(cod), "--dosar", str(self.dosar), "_veghe"], stdout=iesire,
+                                stderr=subprocess.STDOUT, env={**os.environ, "COGNITO_VEGHE": "1",
+                                                               "COGNITO_VEGHE_PAS": "0.2"})
+        self.addCleanup(lambda: (proc.poll() is None and proc.kill(), proc.wait()))
+        info = self.d.stari / "veghe.json"
+
+        def asteapta(conditie, secunde=20):
+            termen = time.monotonic() + secunde
+            while not conditie():
+                self.assertIsNone(proc.poll(), (self.dosar / "veghe.txt").read_text())
+                self.assertLess(time.monotonic(), termen, (self.dosar / "veghe.txt").read_text())
+                time.sleep(0.1)
+            return json.loads(info.read_text())
+
+        prima = asteapta(lambda: info.exists())
+        self.assertEqual((prima["pid"], prima["cod"]), (proc.pid, cod.stat().st_mtime_ns))
+        cod.write_text(cod.read_text() + "\n# schimbare\n")
+        a_doua = asteapta(lambda: json.loads(info.read_text())["cod"] != prima["cod"])
+        self.assertEqual((a_doua["pid"], a_doua["cod"]), (proc.pid, cod.stat().st_mtime_ns))   # același job
+        # O versiune care nu se compilează nu oprește veghea: rămâne pe codul bun.
+        bun = cod.read_text()
+        cod.write_text(bun + "\ndef (:\n")
+        time.sleep(4)
+        self.assertEqual(json.loads(info.read_text())["cod"], a_doua["cod"])
+        self.assertIsNone(proc.poll())
+        self.assertIn("nu se compilează", (self.dosar / "veghe.txt").read_text())
+        cod.write_text(bun + "\n# reparat\n")
+        asteapta(lambda: json.loads(info.read_text())["cod"] == cod.stat().st_mtime_ns)
+        (self.d.stari / "automat").unlink()
+        self.assertEqual(proc.wait(timeout=10), 0)
+        self.assertEqual((self.dosar / "veghe.txt").read_text().count("repornesc pe codul nou"), 2)
+
+    def pueue_veghe(self, start):
+        """Pueue simulat cu o veghe care rulează de la `start` (sau fără veghe)."""
+        tasks = {} if start is None else {"55": {"id": 55, "label": "veghe", "status": {
+            "Running": {"enqueued_at": start, "start": start}}}}
+        comenzi = []
+
+        def pueue(*args):
+            comenzi.append(args)
+            if args[0] == "kill":
+                for i in args[1:]:
+                    tasks[i]["status"] = {"Done": {"result": "Killed"}}
+            if args[:2] == ("status", "--json"):
+                return json.dumps({"groups": {"veghe": {"status": "Running"}}, "tasks": tasks})
+            return "56" if args[0] == "add" else ""
+        return comenzi, pueue
+
+    def test_callbackul_inlocuieste_veghea_pornita_pe_codul_vechi(self):
+        (self.d.stari / "automat").touch()
+        vechi = "2026-12-11T16:05:07.353060123+02:00"           # înaintea ultimei schimbări a lui dirijor.py
+        nou = datetime.now().astimezone().isoformat()
+        for start, asteptat in ((vechi, [("kill", "55"), "add"]), (nou, []), (None, ["add"])):
+            with self.subTest(start=start):
+                comenzi, pueue = self.pueue_veghe(start)
+                with patch.object(self.d, "pueue", side_effect=pueue), \
+                        patch.object(self.d, "porneste_daemon", side_effect=lambda: json.loads(pueue("status", "--json"))):
+                    self.d.asigura_veghe()
+                facute = [c if c[0] == "kill" else c[0] for c in comenzi if c[0] in ("kill", "add")]
+                self.assertEqual(facute, asteptat)
+                if "add" in asteptat:
+                    add = next(c for c in comenzi if c[0] == "add")
+                    self.assertEqual((add[add.index("--label") + 1], add[-1].split()[-1]), ("veghe", "_veghe"))
+        # O veghe veche care s-a repornit singură pe codul de pe disc (veghe.json) rămâne.
+        (self.d.stari / "veghe.json").write_text(json.dumps({"pid": os.getpid(), "cod": SCRIPT.stat().st_mtime_ns}))
+        comenzi, pueue = self.pueue_veghe(vechi)
+        with patch.object(self.d, "pueue", side_effect=pueue), \
+                patch.object(self.d, "porneste_daemon", side_effect=lambda: json.loads(pueue("status", "--json"))):
+            self.d.asigura_veghe()
+        self.assertFalse([c for c in comenzi if c[0] in ("kill", "add")])
+        # Fără pornire automată, nimic.
+        (self.d.stari / "automat").unlink()
+        comenzi, pueue = self.pueue_veghe(None)
+        with patch.object(self.d, "pueue", side_effect=pueue):
+            self.d.asigura_veghe()
+        self.assertEqual(comenzi, [])
+
+    def test_callbackul_planifica_tine_veghea_la_zi_si_curata_copiile(self):
+        import dirijor
+        chemate = []
+        with patch.object(sys, "argv", ["dirijor.py", "--dosar", str(self.dosar), "_stare"]), \
+                patch.object(dirijor.Dirijor, "stare", return_value=self.dosar), \
+                patch.object(dirijor.Dirijor, "planifica", lambda d: chemate.append("planifica")), \
+                patch.object(dirijor.Dirijor, "asigura_veghe", lambda d: chemate.append("veghe") or 1 / 0), \
+                patch.object(dirijor.Dirijor, "curata_copii", lambda d: chemate.append("copii")):
+            with self.assertRaises(ZeroDivisionError):
+                dirijor.main()                                  # doar erorile neașteptate trec mai departe
+        self.assertEqual(chemate, ["planifica", "veghe"])
+        chemate.clear()
+        with patch.object(sys, "argv", ["dirijor.py", "--dosar", str(self.dosar), "_stare"]), \
+                patch.object(dirijor.Dirijor, "stare", return_value=self.dosar), \
+                patch.object(dirijor.Dirijor, "planifica", lambda d: chemate.append("planifica")), \
+                patch.object(dirijor.Dirijor, "asigura_veghe",
+                             lambda d: chemate.append("veghe") or (_ for _ in ()).throw(RuntimeError("Pueue"))), \
+                patch.object(dirijor.Dirijor, "curata_copii", lambda d: chemate.append("copii")):
+            self.assertEqual(dirijor.main(), 0)
+        self.assertEqual(chemate, ["planifica", "veghe", "copii"])     # o eroare nu oprește pasul următor
+
+    def git(self, *args, cwd=None):
+        r = subprocess.run(["git", "-C", str(cwd or self.dosar), "-c", "commit.gpgsign=false", *args],
+                           text=True, capture_output=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return r.stdout.strip()
+
+    def copie(self, nr, *, adusa=True):
+        cale = self.dosar / f".claude/worktrees/sarcina-{nr}"
+        self.git("worktree", "add", "-q", "-b", f"worktree-sarcina-{nr}", str(cale))
+        (cale / f"cod-{nr}.txt").write_text(nr)
+        self.git("add", "-A", cwd=cale)
+        self.git("commit", "-qm", f"sarcina {nr}", cwd=cale)
+        if adusa:
+            self.git("merge", "-q", "--ff-only", f"worktree-sarcina-{nr}")
+        return cale
+
+    def ramuri(self):
+        return self.git("branch", "--format=%(refname:short)").split()
+
+    def test_copiile_de_lucru_publicate_se_curata_singure(self):
+        with patch.dict(os.environ, {"GIT_AUTHOR_NAME": "p", "GIT_AUTHOR_EMAIL": "p@p", "GIT_COMMITTER_NAME": "p",
+                                     "GIT_COMMITTER_EMAIL": "p@p"}):
+            (self.dosar / ".gitignore").write_text("Echipa/Coada/stare/\nbin/\napeluri\n.claude/\n")
+            self.git("init", "-q", "-b", "main")
+            (self.dosar / "README").write_text("x")
+            self.git("add", "-A")
+            self.git("commit", "-qm", "început")
+            mort = subprocess.Popen(["true"])
+            mort.wait()
+            copii = {nr: self.copie(nr, adusa=nr != "2") for nr in ("1", "2", "3", "4", "5", "6", "7")}
+            (copii["1"] / "README").unlink()                    # doar fișiere șterse: se recuperează din Git
+            (copii["3"] / "neadus.txt").write_text("lucru")      # lucru care nu e în Git
+            self.git("worktree", "lock", "--reason", f"claude session sarcina-4 (pid {mort.pid} start x)",
+                     str(copii["4"]))
+            self.git("worktree", "lock", "--reason", f"claude session sarcina-5 (pid {os.getpid()} start x)",
+                     str(copii["5"]))
+            for nr in ("1", "2", "3", "4", "5", "6", "7"):
+                self.sarcina(nr, "claude")
+                if nr != "6":                                    # 6 nu e publicată
+                    self.d.salveaza(nr, {"faza": "publicat"} if nr != "7" else {})
+            ramase = self.d.curata_copii()
+            self.assertEqual(sorted(ramase), ["2", "3"])
+            for nr, exista in (("1", False), ("2", True), ("3", True), ("4", False), ("5", True), ("6", True)):
+                self.assertEqual(copii[nr].exists(), exista, nr)
+                self.assertEqual(f"worktree-sarcina-{nr}" in self.ramuri(), exista, nr)
+            self.assertIn("nu e în `main`", ramase["2"]["motiv"])
+            self.assertIn("neadus.txt", ramase["3"]["motiv"])
+            decis = "\n".join(self.d.de_decis())
+            self.assertIn("Copia de lucru a lui `2-proba` (`.claude/worktrees/sarcina-2`) n-a fost ștearsă", decis)
+            self.assertIn("`3-proba`", decis)
+            # O sarcină de cod publicată din coadă își curăță singură copia.
+            self.assertTrue(copii["7"].exists())
+            self.assertEqual(self.d.ruleaza("7"), 0)
+            self.assertFalse(copii["7"].exists())
+            self.assertNotIn("worktree-sarcina-7", self.ramuri())
+            # După ce lucrul copiei 3 e dus, la următoarea trecere dispare și ea, și din „De decis”.
+            (copii["3"] / "neadus.txt").unlink()
+            self.assertEqual(sorted(self.d.curata_copii()), ["2"])
+            self.assertFalse(copii["3"].exists())
+            self.assertNotIn("`3-proba`", "\n".join(self.d.de_decis()))
+
+    def test_randul_pentru_andrei_si_ultimele_lucrari(self):
+        comun = (SCRIPT.parent / "Coada/_comun.md").read_text(encoding="utf-8")
+        self.assertIn("PENTRU ANDREI:", comun)
+        self.assertLess(comun.index("PENTRU ANDREI:"), comun.index("**Ultima linie"))
+        os.environ["COGNITO_PROBA"] = "andrei"
+        for nr in ("1", "2", "3", "4", "5", "6"):
+            (self.d.coada / f"{nr}-proba.md").write_text(
+                f"Lucrător: claude\nDosar: {self.dosar}\n\n# Sarcina {nr}: lucrarea `{nr}` pentru Andrei\n")
+            self.assertEqual(self.d.ruleaza(nr), 0)
+            time.sleep(0.01)
+        os.environ["COGNITO_PROBA"] = "succes"
+        (self.d.coada / "7-proba.md").write_text("Lucrător: claude\n\n# Fără rând\n")
+        self.assertEqual(self.d.ruleaza("7"), 0)
+        self.assertEqual(self.d.citeste_stare("7")["pentru_andrei"], "(fără rând pentru Andrei)")
+        self.d.salveaza("8", {"faza": "in_lucru", "lucrator": "codex", "inceput": time.time(), "banda": "lucru"})
+        (self.d.coada / "8-proba.md").write_text("Lucrător: codex\n\n# Sarcina 8: panoul `nou` de control\n")
+        comenzi, pueue = self.pueue_simulat(tasks={"3": {"id": 3, "label": "8-proba", "status": {"Running": {}}}})
+        with patch.object(self.d, "pueue", side_effect=pueue):
+            pagina = self.d.stare().read_text()
+        sectiune = pagina.split("**Ultimele lucrări, pe scurt**")[1].strip().split("\n\n")[0].splitlines()
+        self.assertEqual(len(sectiune), 5)
+        self.assertRegex(sectiune[0], r"^- \d\d:\d\d · Claude · Fără rând: \(fără rând pentru Andrei\)$")
+        self.assertIn("· Claude · Lucrarea 6 pentru Andrei: Tyto nou arată explicațiile. Nu ai nimic de făcut.",
+                      sectiune[1])
+        self.assertIn("| GPT/Codex | lucrează la „Panoul nou de control” (`8-proba`)", pagina)
+        tablou = json.loads((self.d.stari / "tablou.json").read_text())
+        self.assertEqual({"actualizat", "pauza", "de_decis", "agenti", "banda_date", "ultimele_lucrari", "coada"},
+                         set(tablou))
+        codex = next(a for a in tablou["agenti"] if a["agent"] == "codex")
+        self.assertEqual((codex["acum"]["stare"], codex["acum"]["sarcina"], codex["acum"]["titlu"]),
+                         ("lucreaza", "8", "Panoul nou de control"))
+        self.assertIn("cota", codex)
+        self.assertEqual([x["sarcina"] for x in tablou["ultimele_lucrari"]], ["7", "6", "5", "4", "3"])
+        self.assertEqual(tablou["ultimele_lucrari"][1]["pentru_andrei"],
+                         "Tyto nou arată explicațiile. Nu ai nimic de făcut.")
+        self.assertEqual([j["eticheta"] for j in tablou["coada"]["joburi"]], ["8-proba"])
+        self.assertEqual(tablou["de_decis"], [])
+        # Ce așteaptă decizia lui Andrei ajunge și în tablou.
+        self.d.salveaza("9", {"faza": "neconfirmat", "motiv": "x", "fara_scrieri": True})
+        with patch.object(self.d, "pueue", side_effect=pueue):
+            self.d.stare()
+        tablou = json.loads((self.d.stari / "tablou.json").read_text())
+        self.assertEqual([(x["fel"], x["sarcina"]) for x in tablou["de_decis"]], [("reia", "9")])
+
+    def test_randul_pentru_andrei_la_verificare_e_compus_din_cifre(self):
+        self.pachet_verificare("succes")
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(self.d.citeste_stare("1")["pentru_andrei"],
+                         "Din 1 grilă verificată, 1 a intrat singură în banca ta de întrebări. Nu ai nimic de arbitrat.")
+        st = {"promovare": {"promovate": ["a"] * 7, "arbitraj": {"b": [], "c": []}}, "sablon_verdicte": {
+            str(i): 0 for i in range(9)}}
+        self.assertEqual(self.d.rand_pentru_andrei("x", st), "Din 9 grile verificate, 7 au intrat singure în banca "
+                                                            "ta de întrebări. 2 te așteaptă să le arbitrezi.")
 
 
 PRODUCATOR = r"""
@@ -1212,6 +1540,9 @@ class ProbeProductie(unittest.TestCase):
         self.assertEqual([r["rezultat"] for r in self.randuri_consum()], ["produs"])
         self.assertEqual(self.d.ruleaza("1"), 0)
         self.assertEqual(self.probe.read_text(), "proba\naplicat\n")
+        # Rândul pentru Andrei, compus de dirijor din cifre (sarcina 46).
+        self.assertEqual(self.d.citeste_stare("1")["pentru_andrei"],
+                         "A intrat în bancă o grilă nouă, încă neverificată; urmează verificarea ei. Nu ai nimic de făcut.")
 
     def test_trei_parti_cu_claude_si_scanuri_atasate(self):
         pachet = self.productie("claude", "Părți: feluri\n")
