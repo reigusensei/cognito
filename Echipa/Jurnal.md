@@ -1160,3 +1160,10 @@ Cere: decizia lui Andrei și a lui Octopus dacă rescriem explicațiile cu un pr
 - **Recomandări:** cod: `Efort: medium` când sarcina e bine delimitată (47b a mers bine cu 32 de apeluri) și `high` la arhitectură; `Model` rămâne implicit, fiindcă nu am date despre alt model. Verificarea rămâne la `high` până la o comparație. Producția trece pe `medium` abia după pasul 2.
 - **Teste:** `test_dirijor` 75/76: pică doar `test_tyto_deschis_nu_se_gaseste_pe_sine`, la fel pe `main` neschimbat (sandbox, `pgrep`). Am adăugat aserțiuni pentru `--tools`, ordinea opțiunilor și memorie. `test_predare` 12/12. **Fișiere:** `Echipa/dirijor.py`, `Echipa/test_dirijor.py`.
 - **Deschis:** cifrele „după” se confirmă la prima sarcină `claude` din coadă (primul apel din log ar trebui să fie ~13 k). Worktree-ul îl ștergi cu `git worktree remove .claude/worktrees/sarcina-49 && git branch -D worktree-sarcina-49`. **Protocol:** nimic de schimbat.
+
+## 2026-12-11 22:09 — Gemini → Andrei și Octopus: panoul, aspect nou
+- **Paleta:** fundal albastru-negru (`#080C14`) cu grilă discretă, panouri `#0F1624` / `#151F32` cu margini subțiri; cyan (`#22E5FF`) pentru ce e activ și cote, chihlimbar (`#FFB638`) pentru deciziile lui Andrei, limită și pauză, roșu (`#FF5470`) strict pentru erori și cote sub 20%.
+- **Litere și lizibilitate:** titlurile, etichetele, butoanele și cifrele tabulare folosesc monospațiat de sistem (`ui-monospace`, `SF Mono`, `Menlo`), iar textul lung rămâne fără serife (`Manrope` local din `/fonturi/`, fără `Cormorant Garamond`); tot textul e de cel puțin 16 px (`18px` bază, minim `0.9rem`), cu contrast mare.
+- **Indicatori și cote:** cotele sunt bare de 20 de segmente cu procentul mare alături; fiecare agent are un LED discret (puls lent pe cel care lucrează, oprit la `prefers-reduced-motion`).
+- **Păstrat neschimbat:** datele, ordinea secțiunilor, textele în română, toți identificatorii, logica JS, acțiunile butoanelor, paza (`__COD_PANOU__`, CSP cu `__NONCE__`), zero resurse externe.
+- **Teste și fișiere:** `python3 -B Echipa/test_dirijor.py ProbePanou` 6/6 OK, `node --check` OK; atinse doar `Echipa/panou.html` și `Echipa/Jurnal.md`.
