@@ -47,6 +47,7 @@ Etapele se fac una după alta, fără date și fără pauze; ce nu depinde de et
 ## Restanțe precise din Genetică
 
 - VI: 40 din 41 de grile promovate automat (sarcina 15, 11.12: 391.772 de tokeni în 4 apeluri; capitolul V costase 811.110 pentru 32 de grile). Octopus a confruntat două grile promovate cu scanul (pp. 67, 72): corecte. A 41-a (`lmc`) are corectura aplicată și așteaptă verificarea formei noi (sarcina 19).
+- VII–XII: produse de Gemini și verificate de Claude (sarcinile 17–29, 11.12); 126 de grile promovate, una de arbitrat (`c9-g17`, corectată, o verifică GPT: sarcina 33). Sondaj Octopus pe scan, trei grile cu cifre (pp. 92, 139, 152): corecte. Capitolul XIII (pp. 159–165) urmează: sarcinile 34–35.
 - I–IV: `c3:g011` (FRAXE) de refăcut, `c4:g020` și `c4:g034` corectate și rămase de confirmat.
 - II–IV: audit independent pentru 88 de enunțuri reformulate, în forma finală.
 
