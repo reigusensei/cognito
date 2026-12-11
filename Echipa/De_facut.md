@@ -31,7 +31,8 @@ Vin din cele patru registre GPT și Gemini și din opinia Octopus. Registrele su
 
 ## Urmează (starea la 11.12, 17:25)
 - **Explicațiile grilelor pentru student: scrise toate, 456 din 456** (capitolele VI–XIII adăugate de Octopus pe 11.12, din textul paginii). Stau în `Lucru/explicatii/`, câte un fișier pe capitol, în Git. Cele din VI–XIII sunt în medie mai lungi (411 caractere față de 303), pentru că grilele au mai multe fapte pe variantă. De făcut: un sondaj de alt furnizor pe 20 de explicații.
-- **În coadă, pornesc singure** (dirijorul le ține cât e Tyto deschis):
+- **Proba cozii cu o sarcină de cod (11.12, 17:25) a picat, fără pagube:** sarcina 39, pornită de coadă, a rulat Claude Code fără Bash și Edit (`--permission-mode dontAsk` fără unelte permise), n-a lucrat nimic și a consumat 224 k tokeni; dirijorul a notat-o totuși „publicat”. Sarcina 40 s-a oprit cu „Tyto este deschis”, deși `pgrep` se găsise pe sine. Octopus a mutat 40 și 41 în `Coada/ciorne/`, ca să nu pornească greșit.
+- **Pasul lui Andrei, în terminalul Claude Code:** „Citește `Echipa/Coada/_comun.md` și execută `Echipa/Coada/ciorne/43-coada-porneste-claude-code.md`.” Sarcina 43 repară cele trei defecte, apoi repune singură în coadă 39, 40 și 41:
   - `39` (Claude Code): tabelul `explicatii` în registru și afișarea „De ce” și „Capcana” pe ecranul de verdict din Tyto nou. Răspunde semnalării lui Andrei de la `c1:g024`.
   - `40` (Claude Code, după 39): două corecturi în capitolul XI și importul explicațiilor în bază.
   - `41` (GPT, după 40): verificarea celor două grile corectate.
@@ -39,7 +40,6 @@ Vin din cele patru registre GPT și Gemini și din opinia Octopus. Registrele su
 - **De citit de Andrei, fără grabă** (cartea spune altceva decât literatura; grilele urmează cartea și cheia rămâne): `c10-g8`, varianta B, profilaxia secundară cu „hematii cu antigen D”; `c12-g3`, „supraestimarea vârstei gestaționale” crește AFP. Explicațiile nu repetă aceste formulări ca fapte.
 - **Ciornă, pornește cu acordul lui Andrei:** `Coada/ciorne/42-mod-focus-si-lizibilitate.md`, din semnalările și ideea lui de la proba din 11.12 (modul focus, caseta de dicționar, ecranul de Start).
 - **Sarcina 36, încheiată (11.12, 17:09):** `Tip: productie` în dirijor (trei apeluri fără unelte pe capitol) și linterul din `importa.py`. Proba pe capitolul XIII: 886 k tokeni față de 1,38 M (−36%), 15 din 15 grile promovate. De încercat: `Efort: medium` la producție. Propunere pentru Nucleu §3, în așteptarea lui Andrei: „Un capitol nou se cere cu `Tip: productie`, `Sursa`, `Pagini`, `Profil`; dirijorul produce, probează și aplică; fișierul sarcinii dă doar notele capitolului.”
-- **De verificat în dirijor:** verificarea „Tyto deschis” oprește orice sarcină înainte de pornire (`dirijor.py`, `tyto_deschis`, cod 75), nu doar pașii care scriu date. Cât studiază Andrei, nu lucrează niciun agent, nici la cod. De restrâns la pașii cu scrieri în date.
 - **Cota Claude în tabloul agenților** (acum „necunoscută”): un statusline Claude Code care o salvează.
 - **Sondajul grilelor (0 tokeni, 11.12, 442 de grile):** niciun enunț cu trimitere la carte sau cu negație; cuvintele absolute apar în 89 de variante greșite față de 20 corecte; la 38 de grile variantele corecte sunt de peste 1,5 ori mai lungi. Linterul le prinde de acum la import.
 - **Atenție:** cu modul automat pornit, orice fișier `.md` pus direct în `Echipa/Coada/` pornește singur. Ciornele stau în `Coada/ciorne/`.
