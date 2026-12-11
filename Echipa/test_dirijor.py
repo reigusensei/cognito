@@ -143,6 +143,10 @@ elif worker == "codex":
     emit(type="turn.completed", usage={"input_tokens": 10, "cached_input_tokens": 3,
                                       "output_tokens": 5, "reasoning_output_tokens": 2})
 elif worker == "claude":
+    # Ca CLI-ul real: evenimentul init spune modelul (aliasul din --model, rezolvat), apoi rezultatul.
+    model = args[args.index("--model") + 1] if "--model" in args else "opus"
+    emit(type="system", subtype="init", session_id="sesiune-claude",
+         model={"opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5"}.get(model, model))
     emit(type="result", subtype="success", is_error=False, session_id="sesiune-claude",
          result={"nefacut": "Nu am lucrat.\n\n**REZULTAT: nefăcut — fără Bash**", "fara_linie": "Am terminat.",
                  "andrei": "Detalii tehnice.\n\n**PENTRU ANDREI:** Tyto nou arată explicațiile. Nu ai nimic de "
@@ -245,7 +249,7 @@ print(json.dumps(dict(model='apis-local-v2:latest', pagini=[{'pagina': 51}],
                 self.assertEqual(self.d.citeste_stare(nr)["faza"], "publicat")
                 self.assertEqual(self.randuri_consum()[-1]["tokeni"], asteptat)
                 self.assertEqual(self.randuri_consum()[-1]["rezultat"], "produs")
-        self.assertEqual(self.consum()[1], vechi + "\t" * 8)
+        self.assertEqual(self.consum()[1], vechi + "\t" * 9)       # + coloana model (46b)
         codex = self.randuri_consum()[1]
         self.assertEqual([codex[k] for k in ("intrare_fara_cache", "cache", "iesire", "rationament")],
                          ["7", "3", "3", "2"])
@@ -1056,19 +1060,30 @@ else:
 
     # --- Fără terminal (sarcina 46) --------------------------------------------------------------
     def scripturi_construire(self, cod_tyto_nou=0):
-        """Scripturi false în locul lui construieste.sh și construieste-nou.sh: notează apelul, nu instalează."""
+        """Scripturi false în locul lui construieste.sh și construieste-nou.sh: notează apelul și ora, fac un
+        pachet .app în out/ și spun unde, ca scripturile reale cu --fara-instalare. „/Applications” e
+        Applications/ din dosarul probei (COGNITO_APLICATII)."""
         jurnal = self.dosar / "construiri"
-        for aplicatie, variabila in (("tyto", "COGNITO_CONSTRUIESTE_TYTO"),
-                                     ("tyto-nou", "COGNITO_CONSTRUIESTE_TYTO_NOU")):
+        for aplicatie, nume, variabila in (("tyto", "Tyto", "COGNITO_CONSTRUIESTE_TYTO"),
+                                           ("tyto-nou", "Tyto nou", "COGNITO_CONSTRUIESTE_TYTO_NOU")):
             cale = self.dosar / f"fals-{aplicatie}.sh"
             cod = cod_tyto_nou if aplicatie == "tyto-nou" else 0
+            app = shlex.quote(str(self.dosar / "out" / f"{nume}.app"))
             cale.write_text("#!/bin/sh\n"
                             f"echo {aplicatie} >> {shlex.quote(str(jurnal))}\n"
+                            f"echo \"{aplicatie} $*\" >> {shlex.quote(str(jurnal))}-argumente\n"
                             "for i in $(seq 1 20); do echo \"linia $i\"; done\n"
-                            f"exit {cod}\n")
+                            f"[ {cod} = 0 ] || exit {cod}\n"
+                            f"mkdir -p {app}/Contents\n"
+                            f"{shlex.quote(sys.executable)} -c 'import time; print(time.time())' "
+                            f"> {app}/Contents/construit-la\n"
+                            f"echo construit: {app}\n")
             cale.chmod(0o700)
             os.environ[variabila] = str(cale)
             self.addCleanup(os.environ.pop, variabila, None)
+        os.environ["COGNITO_APLICATII"] = str(self.dosar / "Applications")
+        (self.dosar / "Applications").mkdir(exist_ok=True)
+        self.addCleanup(os.environ.pop, "COGNITO_APLICATII", None)
         return jurnal
 
     def construiri(self):
@@ -1376,6 +1391,153 @@ else:
             str(i): 0 for i in range(9)}}
         self.assertEqual(self.d.rand_pentru_andrei("x", st), "Din 9 grile verificate, 7 au intrat singure în banca "
                                                             "ta de întrebări. 2 te așteaptă să le arbitrezi.")
+
+    # --- Paze și modelul pe sarcină (sarcina 46b) -------------------------------------------------
+    def setari_sesiunii(self, argv):
+        return json.loads(argv[argv.index("--settings") + 1])
+
+    def test_claude_fara_scrieri_declarate_nu_poate_scrie_in_sistem(self):
+        (self.dosar / "Sistem").mkdir()
+        sistem = str((self.dosar / "Sistem").resolve())
+        self.sarcina("1", "claude")
+        self.sarcina("2", "claude", extra="Scrie în Sistem: da\n")
+        self.sarcina("3", "codex")
+        for nr in ("1", "2", "3"):
+            self.assertEqual(self.d.ruleaza(nr), 0)
+        fara, cu, codex = self.apeluri()
+        setari = self.setari_sesiunii(fara)
+        # Bash: sandboxul refuză scrierea în Sistem/ (denyWrite bate allowWrite, care are folderul de deasupra).
+        self.assertEqual(setari["sandbox"]["filesystem"]["denyWrite"], [sistem])
+        self.assertIn(str(self.dosar.parent), setari["sandbox"]["filesystem"]["allowWrite"])
+        # Edit și Write: regula de refuz, cu cale absolută (//…), bate --allowedTools.
+        self.assertEqual(setari["permissions"]["deny"], [f"Edit(/{sistem}/**)"])
+        self.assertTrue(setari["permissions"]["deny"][0].startswith("Edit(//"))
+        # Citirea rămâne: nimic nu interzice Read și nici citirea din sandbox.
+        self.assertNotIn("denyRead", setari["sandbox"]["filesystem"])
+        self.assertIn("Read", fara[fara.index("--allowedTools") + 1].split(","))
+        # Cu „Scrie în Sistem: da”, sesiunea poate scrie (și ține banda de date, ca până acum).
+        setari = self.setari_sesiunii(cu)
+        self.assertNotIn("denyWrite", setari["sandbox"]["filesystem"])
+        self.assertNotIn("permissions", setari)
+        # Codex nu poate exclude un subfolder din workspace-write: rămâne paza de după sarcină.
+        self.assertNotIn("--settings", codex)
+        # Dosarul sarcinii are alt Sistem/ decât Cognito: le interzice pe amândouă.
+        alt = self.dosar / "alt"
+        (alt / "Sistem").mkdir(parents=True)
+        (self.d.coada / "4-proba.md").write_text(f"Lucrător: claude\nDosar: {alt}\n\n# Probă\n")
+        self.assertEqual(self.d.scrieri_interzise(self.d.sarcina("4")), (sistem, str((alt / "Sistem").resolve())))
+
+    def test_paza_de_dupa_ramane_pentru_ce_scapa_de_sandbox(self):
+        # Un lucrător simulat care scrie totuși în date (codex, sau un sandbox ocolit): paza de după îl prinde.
+        sistem = self.dosar / "Sistem"
+        (sistem / ".copii").mkdir(parents=True)
+        (sistem / "cognito.db").write_text("bună")
+        (sistem / "registru.py").write_text("import sys\nsys.exit('EROARE: 1 probleme:\\n  baza schimbată')\n")
+        os.environ["COGNITO_PROBA"] = "scrie_date"
+        self.sarcina("1", "claude")
+        comenzi, pueue = self.pueue_simulat()
+        with patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "stare"):
+            self.assertEqual(self.d.ruleaza("1", amana=True), 0)
+        self.assertIn("denyWrite", self.setari_sesiunii(self.apeluri()[0])["sandbox"]["filesystem"])
+        self.assertTrue((self.d.echipa / "PAUZA").exists())
+        self.assertIn(("pause", "--all"), comenzi)
+
+    def test_instalarea_tine_banda_de_date_doar_cat_inlocuieste_aplicatia(self):
+        self.scripturi_construire()
+        self.sarcina("1", "claude", extra="Construiește: tyto-nou\n")
+        tinta = self.dosar / "Applications/Tyto nou.app"
+        tinta.mkdir(parents=True)
+        (tinta / "veche").write_text("versiunea veche")
+        tinut = self.tine_lacat(self.d.stari / "date.lock", 2)      # altă sarcină scrie în date
+        inceput = time.time()
+        with patch("dirijor.tyto_deschis", return_value=False):
+            self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(tinut.wait(timeout=5), 0)
+        construit_la = float((tinta / "Contents/construit-la").read_text())
+        self.assertLess(construit_la - inceput, 1.5)                  # construirea nu a așteptat datele
+        self.assertGreater(time.time() - inceput, 1.9)                # înlocuirea a așteptat banda de date
+        self.assertFalse((tinta / "veche").exists())                  # aplicația veche, înlocuită
+        self.assertEqual((self.dosar / "construiri-argumente").read_text().split(), ["tyto-nou", "--fara-instalare"])
+        log = (self.d.marcaj("1").parent / "construire-tyto-nou.log").read_text()
+        self.assertIn(f"instalat: {tinta}", log)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual((stare["faza"], stare["construire"]["gata"]), ("publicat", ["tyto-nou"]))
+        self.assertIsNone(self.d.ocupant_date())                      # banda de date eliberată
+
+    def test_tyto_deschis_intre_construire_si_inlocuire_amana_instalarea(self):
+        self.scripturi_construire()
+        self.sarcina("1", "claude", extra="Construiește: tyto-nou\n")
+        tinta = self.dosar / "Applications/Tyto nou.app"
+        # Liber la pornire, deschis când vine rândul înlocuirii (Andrei l-a deschis cât se construia).
+        with patch("dirijor.tyto_deschis", side_effect=[False, True]):
+            self.assertEqual(self.d.ruleaza("1", amana=True), 75)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual(stare["faza"], "produs")
+        self.assertIn("asteapta", stare["construire"])
+        self.assertFalse(tinta.exists())
+        self.assertIsNone(self.d.ocupant_date())
+        with patch("dirijor.tyto_deschis", return_value=False):
+            self.assertEqual(self.d.ruleaza("1", amana=True), 0)
+        self.assertTrue((tinta / "Contents/construit-la").is_file())
+        self.assertEqual(self.construiri(), ["tyto-nou", "tyto-nou"])
+        self.assertEqual(len(self.apeluri()), 1)                      # agentul nu a fost chemat din nou
+
+    def test_scriptul_care_nu_spune_ce_a_construit_nu_instaleaza(self):
+        self.scripturi_construire()
+        fals = self.dosar / "fara-rand.sh"
+        fals.write_text("#!/bin/sh\necho gata\n")
+        fals.chmod(0o700)
+        os.environ["COGNITO_CONSTRUIESTE_TYTO"] = str(fals)
+        self.sarcina("1", "claude", extra="Construiește: tyto\n")
+        with patch("dirijor.tyto_deschis", return_value=False):
+            self.assertEqual(self.d.ruleaza("1"), 1)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual((stare["faza"], stare["construire"]["esuata"]), ("neconfirmat", "tyto"))
+        self.assertIn("nu a spus ce a construit", stare["motiv"])
+        self.assertEqual(list((self.dosar / "Applications").iterdir()), [])
+
+    def test_modelul_ales_pe_sarcina(self):
+        self.sarcina("1", "claude", extra="Model: sonnet\n")
+        self.sarcina("2", "claude")
+        self.sarcina("3", "codex", extra="Model: gpt-5.5\n")
+        self.sarcina("4", "codex")
+        for nr in ("1", "2", "3", "4"):
+            self.assertEqual(self.d.ruleaza(nr), 0)
+        sonnet, implicit, codex_m, codex = self.apeluri()
+        self.assertEqual(sonnet[sonnet.index("--model") + 1], "sonnet")
+        self.assertNotIn("--model", implicit)                         # fără câmp: modelul implicit al CLI-ului
+        self.assertEqual(codex_m[codex_m.index("-m") + 1], "gpt-5.5")
+        self.assertNotIn("-m", codex)
+        # Consum.tsv: modelul raportat de CLI (claude), altfel cel cerut, altfel „implicit”.
+        self.assertEqual([r["model"] for r in self.randuri_consum()],
+                         ["claude-sonnet-5-5", "claude-opus-5-5", "gpt-5.5", "implicit"])
+        self.assertEqual(self.consum()[0].split("\t")[-1], "model")
+        # tablou.json: modelul ultimei sarcini a fiecărui agent și al ultimelor lucrări.
+        comenzi, pueue = self.pueue_simulat()
+        with patch.object(self.d, "pueue", side_effect=pueue):
+            self.d.stare()
+        tablou = json.loads((self.d.stari / "tablou.json").read_text())
+        modele = {x["sarcina"]: x["model"] for x in tablou["ultimele_lucrari"]}
+        self.assertEqual(modele, {"1": "claude-sonnet-5-5", "2": "claude-opus-5-5", "3": "gpt-5.5", "4": "implicit"})
+        agenti = {a["agent"]: a for a in tablou["agenti"]}
+        self.assertEqual(agenti["codex"]["ultima"]["model"], "implicit")
+        # O sarcină în lucru arată modelul cerut, până răspunde CLI-ul.
+        self.d.salveaza("5", {"faza": "in_lucru", "lucrator": "claude", "inceput": time.time(), "model": "sonnet"})
+        (self.d.coada / "5-proba.md").write_text("Lucrător: claude\n\n# Probă\n")
+        with patch.object(self.d, "pueue", side_effect=pueue):
+            self.d.stare()
+        agenti = {a["agent"]: a for a in json.loads((self.d.stari / "tablou.json").read_text())["agenti"]}
+        self.assertEqual(agenti["claude"]["acum"]["model"], "sonnet")
+        # La reluarea după limită, modelul merge și el.
+        argv = self.d.sarcina("1").cli("", "sesiune-claude")
+        self.assertEqual(argv[argv.index("--model") + 1], "sonnet")
+        self.assertIn("--resume", argv)
+        # Refuzat: alt agent, verificare sau producție (nu intră aici), nume cu spații.
+        for extra in ("Model: sonnet\nLucrător: agy\n", "Model: sonnet\nTip: verificare\nProfil: p\n",
+                      "Model: claude sonnet\n"):
+            (self.d.coada / "6-proba.md").write_text(extra + "\n# Probă\n")
+            with self.assertRaisesRegex(ValueError, "Model"):
+                self.d.sarcina("6")
 
 
 PRODUCATOR = r"""
