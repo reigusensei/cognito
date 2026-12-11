@@ -1982,10 +1982,13 @@ class Dirijor:
                 return None                          # sesiunea care a făcut-o încă rulează
         if not tinta:
             return "ramura principală nu se poate afla"
-        r = self.git("merge-base", "--is-ancestor", ramura or w.get("head", ""), tinta)
+        ref = ramura or w.get("head", "")
+        r = self.git("merge-base", "--is-ancestor", ref, tinta)
         if r.returncode == 1:
-            return f"ramura `{ramura or w.get('head', '')[:10]}` are lucru care nu e în `{tinta}`"
-        if r.returncode:
+            motiv = self.continut_neadus(ref, tinta)
+            if motiv:
+                return motiv
+        elif r.returncode:
             return f"git nu poate compara ramura cu `{tinta}` ({(r.stderr or r.stdout).strip()[:120]})"
         if not cale.exists():
             return ""
@@ -2011,9 +2014,37 @@ class Dirijor:
                     f"(de exemplu `{neduse[0]}`)")
         return ""
 
+    def continut_neadus(self, ref, tinta):
+        """Pentru o ramură care nu e în ținta principală: "" dacă munca ei e totuși acolo (adusă prin
+        cherry-pick sau prin copiere), altfel motivul pentru care copia rămâne."""
+        eticheta = f"ramura `{ref if not re.fullmatch(r'[0-9a-f]{40}', ref) else ref[:10]}`"
+        r = self.git("cherry", tinta, ref)
+        if not r.returncode and not any(x.startswith("+") for x in r.stdout.splitlines()):
+            return ""                                # fiecare commit are un echivalent în țintă
+        r = self.git("merge-base", tinta, ref)
+        baza = r.stdout.strip()
+        if r.returncode or not baza:
+            return f"{eticheta} are lucru care nu e în `{tinta}` (baza comună nu se poate afla)"
+        r = self.git("diff", "--no-renames", "--name-only", "-z", baza, ref)
+        if r.returncode:
+            return f"git nu poate compara ramura cu `{tinta}` ({(r.stderr or r.stdout).strip()[:120]})"
+        schimbate = [x for x in r.stdout.split("\0") if x]
+        if not schimbate:
+            return ""
+        r = self.git("--literal-pathspecs", "diff", "--no-renames", "--name-only", "-z", tinta, ref, "--",
+                     *schimbate)
+        if r.returncode:
+            return f"git nu poate compara ramura cu `{tinta}` ({(r.stderr or r.stdout).strip()[:120]})"
+        diferite = [x for x in r.stdout.split("\0") if x]
+        if not diferite:
+            return ""                                # fiecare fișier schimbat e identic în țintă
+        return (f"{eticheta} are lucru care nu e în `{tinta}`: {len(diferite)} "
+                f"{'fișier diferă' if len(diferite) == 1 else 'fișiere diferă'} (de exemplu `{diferite[0]}`)")
+
     def curata_copii(self):
-        """După o sarcină de cod publicată: șterge copia ei de lucru și ramura, dacă ramura e deja în ramura
-        principală și copia nu are lucru neadus. Altfel nu șterge nimic și scrie motivul în copii.json,
+        """După o sarcină de cod publicată: șterge copia ei de lucru și ramura, dacă munca ramurii e deja în
+        ramura principală (ramura e în ea, fiecare commit are un echivalent acolo sau fiecare fișier schimbat e
+        identic acolo) și copia nu are lucru neadus. Altfel nu șterge nimic și scrie motivul în copii.json,
         care ajunge la „De decis”."""
         copii, tinta = self.copii_de_lucru()
         ramase = {}
@@ -2033,7 +2064,9 @@ class Dirijor:
                 if r.returncode:
                     motiv = f"git n-a putut-o șterge ({(r.stderr or r.stdout).strip()[:160]})"
                 elif ramura:
-                    r = self.git("branch", "-d", ramura)
+                    # -D: motiv_copie a verificat că munca ramurii e în țintă, chiar adusă prin cherry-pick
+                    # sau copiere, când `branch -d` ar refuza-o.
+                    r = self.git("branch", "-D", ramura)
                     if r.returncode:
                         motiv = f"copia e ștearsă, dar ramura `{ramura}` nu ({r.stderr.strip()[:160]})"
             if motiv:

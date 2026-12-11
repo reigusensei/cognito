@@ -1406,6 +1406,45 @@ else:
             self.assertFalse(copii["3"].exists())
             self.assertNotIn("`3-proba`", "\n".join(self.d.de_decis()))
 
+    def test_copiile_aduse_prin_cherry_pick_sau_copiere_se_curata(self):
+        with patch.dict(os.environ, {"GIT_AUTHOR_NAME": "p", "GIT_AUTHOR_EMAIL": "p@p", "GIT_COMMITTER_NAME": "p",
+                                     "GIT_COMMITTER_EMAIL": "p@p"}):
+            (self.dosar / ".gitignore").write_text("Echipa/Coada/stare/\nbin/\napeluri\n.claude/\n")
+            self.git("init", "-q", "-b", "main")
+            (self.dosar / "README").write_text("x")
+            (self.dosar / "vechi.txt").write_text("de șters")
+            self.git("add", "-A")
+            self.git("commit", "-qm", "început")
+            copii = {nr: self.copie(nr, adusa=False) for nr in ("1", "2", "3")}
+            for nr in ("2", "3"):                               # 2 și 3 mai schimbă și șterg câte un fișier
+                (copii[nr] / "README").write_text(f"README {nr}")
+                (copii[nr] / "vechi.txt").unlink()
+                self.git("add", "-A", cwd=copii[nr])
+                self.git("commit", "-qm", f"sarcina {nr}, partea a doua", cwd=copii[nr])
+            # main se mișcă între timp, așa că nicio ramură nu mai poate intra prin fast-forward.
+            (self.dosar / "altceva.txt").write_text("între timp")
+            self.git("add", "-A")
+            self.git("commit", "-qm", "între timp")
+            # 1: cherry-pick. 2: fișierele copiate pe main într-un singur commit. 3: copiate, dar README diferă.
+            self.git("cherry-pick", "worktree-sarcina-1")
+            for nr in ("3", "2"):
+                (self.dosar / f"cod-{nr}.txt").write_text(nr)
+                (self.dosar / "README").write_text("README 2" if nr == "2" else "README altul")
+                (self.dosar / "vechi.txt").unlink(missing_ok=True)
+                self.git("add", "-A")
+                self.git("commit", "-qm", f"sarcina {nr}, copiată")
+            for nr in ("1", "2", "3"):
+                self.sarcina(nr, "claude")
+                self.d.salveaza(nr, {"faza": "publicat"})
+            ramase = self.d.curata_copii()
+            self.assertEqual(sorted(ramase), ["3"])
+            for nr, exista in (("1", False), ("2", False), ("3", True)):
+                self.assertEqual(copii[nr].exists(), exista, nr)
+                self.assertEqual(f"worktree-sarcina-{nr}" in self.ramuri(), exista, nr)
+            self.assertIn("nu e în `main`: 1 fișier diferă (de exemplu `README`)", ramase["3"]["motiv"])
+            self.assertNotIn("`1-proba`", "\n".join(self.d.de_decis()))
+            self.assertIn("`3-proba`", "\n".join(self.d.de_decis()))
+
     def test_randul_pentru_andrei_si_ultimele_lucrari(self):
         comun = (SCRIPT.parent / "Coada/_comun.md").read_text(encoding="utf-8")
         self.assertIn("PENTRU ANDREI:", comun)
