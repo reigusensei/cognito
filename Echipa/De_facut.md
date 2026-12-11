@@ -28,11 +28,19 @@ Vin din cele patru registre GPT și Gemini și din opinia Octopus. Registrele su
 - [ ] „Anulează citirea” și anularea celor 59 de citiri de la capitolul I.
 - [ ] Cele 88 de enunțuri reformulate de Gemini: le verifică Claude (alt furnizor).
 
-## După runda 1
-- Fabrica măsurată pe trei formate (pagini scanate, LP cu imagini, prezentare), în procente de cotă și minute ale lui Andrei.
-- Materiile în ordinea examenelor. Andrei spune care examen e primul.
-- O planșă reală și o stație OSPE pilot, după ce grilele trec proba.
-- Ultima săptămână: fără funcții noi; probă offline, restaurare în alt dosar, un capitol adăugat fără abonamentul mare, Ghidul la zi.
+## Planul lunii, pe etape
+Intervalele sunt estimări; se recalculează după măsurătoarea din etapa 4.
+
+| Etapa | Ce conține | Cine lucrează | Când |
+|---|---|---|---|
+| **1. Ordine și consum** | Runda 1 de mai sus. Rămâne proba reală pe capitolul VI (sarcina 15) și sondajul pe scan. | Octopus, Claude Code, Gemini | 11.12 |
+| **2. Aplicația de studiu** | Proba lui Andrei pe ecranul de verdict (20 de grile). „Anulează citirea” și cele 59 de citiri. Explicațiile grilelor rescrise pentru student. Tyto nou devine singura aplicație (reluarea lecturii și a Dicționarului). | Claude Code scrie, Andrei probează, GPT revizuiește de marți | 11–14.12 |
+| **3. Genetica închisă** | Capitolul VI verificat; `c3:g011`, `c4:g020`, `c4:g034`; cele 88 de enunțuri (Claude); restul cărții Pașcanu (pp. 79–166). Corvus cu Andrei: modulul 34 de reluat, 36 de continuat. | Gemini produce, Claude verifică; GPT de marți (Corvus, producție) | 12–16.12 |
+| **4. Fabrica pentru orice material** | Inventarul Bibliotecii. O singură intrare pentru PDF, PPTX și DOCX. Măsurătoarea pe trei formate (procente de cotă, minute ale lui Andrei). Apis local pe alt manual. Datele din JSON mutate în SQLite. | Claude Code și Codex (cod), Gemini (documente cu imagini), modelul local (termeni) | 14–20.12 |
+| **5. Celelalte materii** | În ordinea examenelor (o spune Andrei), fiecare în formatul ei. O planșă reală și o stație OSPE pilot, apoi extinderea lor. | toți trei, pe loturi: unul produce, altul verifică | 21.12–3.01 |
+| **6. Închiderea** | Fără funcții noi. Probă offline, restaurare în alt dosar, un capitol adăugat fără abonamentul mare, Ghidul și ediția testerilor la zi. | Octopus, Claude Code | 4–10.01 |
+
+**În paralel, tot timpul:** Andrei studiază pe ce e deja verificat și semnalează din aplicație (⌘⇧N); semnalările intră în etapa în curs.
 
 ## Restanțe precise din Genetică
 
