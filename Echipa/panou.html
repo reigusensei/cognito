@@ -489,6 +489,14 @@ const DECIZII = {
     butoane: [["Reia după control", "reia_forteaza", true], ["Închide…", "inchide"]] }),
   copie_de_lucru: d => ({ text: "Copia de lucru a lui „" + titlu(d) + "” n-a fost ștearsă singură. Spune în chat dacă o păstrăm sau o aruncăm." }),
   date: d => ({ text: "Datele au picat verificarea și coada s-a oprit singură. Restaurarea o decizi tu, în chat." }),
+  // Sarcina 68: coada blocată fără semn, erorile de configurare, fișierele care nu pornesc, scrierile ținute de Tyto.
+  coada_blocata: d => ({ text: "Coada pare pornită, dar stă pe loc: nu mai ia sarcini noi. De obicei o repornire ajunge.",
+    butoane: [["Repornește coada", "porneste", true]] }),
+  eroare: d => ({ text: "„" + titlu(d) + "” s-a oprit dintr-o problemă de configurare (de pildă lipsește programul unui agent), nu din lucrul agentului. Vezi la Detalii ce anume; după ce e rezolvată, o reiei.",
+    butoane: [["Reia", "reia_forteaza", true], ["Închide…", "inchide"]] }),
+  antet: d => ({ text: "„" + titlu(d) + "” nu poate porni: fișierul ei are o greșeală (vezi la Detalii). Nu pornesc nici sarcinile care depind de ea. Spune în chat să fie corectată, sau închide-o.",
+    butoane: [["Închide…", "inchide"]] }),
+  tyto_scrie: d => ({ text: "Închide Tyto și Tyto nou: „" + titlu(d) + "” scrie în date și așteaptă să le închizi. Restul cozii merge mai departe." }),
 };
 function deFacut() {
   const lista = date.de_decis || [];
@@ -587,8 +595,11 @@ function lucrari() {
 function antet() {
   const c = date.coada || {};
   const pornita = !!c.automat;
-  const stare = date.pauza ? "În pauză (marcajul PAUZA)" : pornita ? "Coada e pornită" : "Coada e oprită";
-  document.getElementById("stare-coada").replaceChildren(el("span", { class: "punct" + (date.pauza ? " pauza" : pornita ? " viu" : "") }), stare);
+  // Sarcina 68: „pornită” doar dacă benzile și veghea chiar merg (altfel „De făcut de tine” spune de ce).
+  const blocata = pornita && !date.pauza && (c.blocata || []).length > 0;
+  const stare = date.pauza ? "În pauză (marcajul PAUZA)" : blocata ? "Coada e pornită, dar stă pe loc"
+    : pornita ? "Coada e pornită" : "Coada e oprită";
+  document.getElementById("stare-coada").replaceChildren(el("span", { class: "punct" + (date.pauza || blocata ? " pauza" : pornita ? " viu" : "") }), stare);
   const b = document.getElementById("buton-coada");
   b.textContent = pornita ? "Oprește coada" : "Pornește coada";
   b.className = pornita ? "" : "principal";

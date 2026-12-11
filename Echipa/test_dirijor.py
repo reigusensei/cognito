@@ -374,7 +374,9 @@ print(json.dumps(dict(model='apis-local-v2:latest', pagini=[{'pagina': 51}],
             self.assertEqual(self.d.ruleaza("3"), 75)
         with patch("dirijor.shutil.which", return_value=None):
             self.assertEqual(self.d.ruleaza("3"), 127)
-        self.assertEqual(self.d.citeste_stare("3")["faza"], "cli_lipsa")
+        # Sarcina 68 (defectul 5): oprită la „De decis”, nu „cli_lipsa”, pe care planifica o repornea mereu.
+        self.assertEqual(self.d.citeste_stare("3")["faza"], "neconfirmat")
+        self.assertIn("CLI lipsă: codex", self.d.citeste_stare("3")["motiv"])
 
     def test_claude_cu_text_liber_are_unelte_fara_intrebari(self):
         self.sarcina("1", "claude")
@@ -932,7 +934,8 @@ else:
                 patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "stare"):
             self.d.porneste()
         adaugate = [c[c.index("--label") + 1] for c in comenzi if c[0] == "add" and "--label" in c]
-        self.assertEqual(adaugate, ["2b-proba", "3-proba", "12-proba", "10-proba", "veghe"])
+        # Sarcina 68: veghea pornește înaintea planificării (Stare.md, scris la adăugare, o vede deja vie).
+        self.assertEqual(adaugate, ["veghe", "2b-proba", "3-proba", "12-proba", "10-proba"])
         dupa12 = next(c for c in comenzi if c[0] == "add" and "10-proba" in c)
         id12 = str(100 + 1 + comenzi.index(next(c for c in comenzi if c[0] == "add" and "12-proba" in c)))
         self.assertEqual(dupa12[dupa12.index("--after") + 1], id12)
@@ -2048,6 +2051,270 @@ Path(tinta, "1-start.png").write_bytes(b"png")
             with self.assertRaisesRegex(ValueError, "Model"):
                 self.d.sarcina("6")
 
+    # --- Sarcina 68: revizia lui Gemini, defectele 4, 5, 7, 8 și 9 ---------------------------------------------
+    def pueue_oprit(self):
+        """Pueue simulat după `opreste`: toate grupurile și veghea pe pauză; `start --all` le pornește."""
+        grupuri = {g: {"status": "Paused", "parallel_tasks": 1}
+                   for g in ("default", "veghe", dirijor.BANDA_DATE, *dirijor.GRUPURI_BANDA_LUCRU)}
+        acum = datetime.now().astimezone().isoformat()           # pornită pe codul de acum
+        tasks = {"55": {"id": 55, "label": "veghe", "status": {"Paused": {"enqueued_at": acum, "start": acum}}}}
+        comenzi = []
+
+        def pueue(*args):
+            comenzi.append(args)
+            if args[:2] == ("start", "--all"):
+                for g in grupuri.values():
+                    g["status"] = "Running"
+                for j in tasks.values():
+                    if "Paused" in j["status"]:
+                        j["status"] = {"Running": j["status"]["Paused"]}
+            if args[:3] == ("start", "--group", "veghe"):
+                grupuri["veghe"]["status"] = "Running"
+                tasks["55"]["status"] = {"Running": {"start": acum}}
+            if args[:2] == ("status", "--json"):
+                return json.dumps({"groups": grupuri, "tasks": tasks})
+            return "56" if args[0] == "add" else ""
+        return comenzi, pueue, grupuri, tasks
+
+    def test_68_porneste_dupa_opreste_fara_sarcini_porneste_benzile_si_veghea(self):
+        """Defectul 4: `opreste`, apoi `porneste` fără nicio sarcină gata lăsa benzile și veghea pe pauză."""
+        comenzi, pueue, grupuri, tasks = self.pueue_oprit()
+        status = lambda: json.loads(pueue("status", "--json"))
+        with patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "porneste_daemon", side_effect=status), \
+                patch.object(self.d, "verifica_datele", return_value=(None, "")), patch.object(self.d, "stare"):
+            self.d.porneste()
+        self.assertIn(("start", "--all"), comenzi)
+        self.assertTrue(all(g["status"] == "Running" for g in grupuri.values()))
+        self.assertIn("Running", tasks["55"]["status"])
+        self.assertEqual(self.decizii(status()), [])
+        # Coada oprită arată ca oprită (nimic de decis); pornită, dar cu benzile pe pauză, ajunge la „De decis”.
+        for g in grupuri.values():
+            g["status"] = "Paused"
+        tasks["55"]["status"] = {"Paused": {}}
+        decizii = self.decizii(status())
+        self.assertEqual([x["fel"] for x in decizii], ["coada_blocata"])
+        self.assertIn("stă pe loc", decizii[0]["text"])
+        (self.d.stari / "automat").unlink()
+        self.assertEqual(self.decizii(status()), [])
+        (self.d.stari / "automat").touch()
+        # Veghea pusă singură pe pauză (grupul ei) e pornită de asigura_veghe, nu lăsată așa.
+        grupuri["veghe"]["status"] = "Paused"
+        tasks["55"]["status"] = {"Paused": {}}
+        comenzi.clear()
+        with patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "porneste_daemon", side_effect=status):
+            self.d.asigura_veghe()
+        self.assertIn(("start", "--group", "veghe"), comenzi)
+
+    def decizii(self, status):
+        """„De decis” calculat cu starea Pueue dată (cum o citește `stare`)."""
+        self.d._tablou = {}
+        self.d.de_decis(pueue=status)
+        return self.d._tablou["de_decis"]
+
+    def test_68_veghea_lipsa_apare_la_de_decis_si_in_tablou(self):
+        """Defectul 7: veghea moartă nu apărea nicăieri."""
+        (self.d.stari / "automat").touch()
+        grupuri = {g: {"status": "Running"} for g in ("veghe", dirijor.BANDA_DATE, *dirijor.GRUPURI_BANDA_LUCRU)}
+        mort = {"55": {"id": 55, "label": "veghe", "status": {"Done": {"result": {"Failed": 1}}}}}
+        viu = {"55": {"id": 55, "label": "veghe", "status": {"Running": {"start": "x"}}}}
+        decizii = self.decizii({"groups": grupuri, "tasks": mort})
+        self.assertEqual([(x["fel"], x["sarcina"]) for x in decizii], [("coada_blocata", None)])
+        self.assertIn("veghea", decizii[0]["text"])
+        self.assertIn("Repornește coada", decizii[0]["text"])
+        self.assertEqual(self.decizii({"groups": grupuri, "tasks": viu}), [])
+        # Starea Pueue citită (tablou.json) spune panoului de ce stă coada.
+        with patch.object(self.d, "pueue", return_value=json.dumps({"groups": grupuri, "tasks": mort})):
+            self.d.stare()
+        tablou = json.loads((self.d.stari / "tablou.json").read_text())
+        self.assertTrue(tablou["coada"]["blocata"])
+        self.assertEqual([x["fel"] for x in tablou["de_decis"]], ["coada_blocata"])
+        self.assertIn("Coada e pornită, dar stă pe loc", (self.d.echipa / "Stare.md").read_text())
+        # Fără Pueue (sandbox, daemon oprit) nu se dă alarma: starea nu se știe.
+        self.assertEqual(self.decizii(None), [])
+
+    def test_68_veghea_nu_moare_cand_dirijor_lipseste_sau_la_o_eroare(self):
+        """Defectul 7: dirijor.py lipsă o clipă (checkout, rebase) sau o eroare neprevăzută omorau veghea."""
+        cod = self.dosar / "dirijor_copie.py"
+        cod.write_text("X = 1\n")
+        os.utime(cod, (time.time() - 60, time.time() - 60))
+        (self.d.stari / "automat").touch()
+        treceri = []
+
+        def planifica():
+            treceri.append(1)
+            if len(treceri) == 1:
+                cod.write_text("def (:\n")                       # o versiune care nu se compilează: refuzată
+                os.utime(cod, (time.time() - 30, time.time() - 30))
+            elif len(treceri) == 2:
+                cod.unlink()                                    # apoi dirijor.py dispare cât doarme veghea
+            elif len(treceri) == 3:
+                raise KeyError("stare stricată")                 # o eroare pe care veghea nu o aștepta
+            else:
+                (self.d.stari / "automat").unlink()
+            return []
+        with patch.object(dirijor, "SCRIPT", cod), patch.object(dirijor, "VEGHE", 0.3), \
+                patch.object(dirijor, "PAS_VEGHE", 0.05), patch.object(self.d, "planifica", side_effect=planifica):
+            self.d.veghe()                                      # se întoarce când `automat` dispare
+        self.assertEqual(len(treceri), 4)
+        # semnatura_panou nu cade nici ea când un fișier dispare între exists() și stat().
+        with patch.object(dirijor, "FISIERE_PANOU", (cod,)):
+            self.assertEqual(Dirijor.semnatura_panou(), (None,))
+
+    def test_68_veghea_nu_trece_pe_cod_care_nu_se_importa(self):
+        """Defectul 7: codul nou se compila, dar pica la import după os.execv, iar veghea murea."""
+        cod = self.dosar / "dirijor_nou.py"
+        for sursa, bun in (("import modul_care_nu_exista_68\n", False), ("X = 1\n", True)):
+            with self.subTest(bun=bun):
+                cod.write_text(sursa)
+                os.utime(cod, (time.time() - 60, time.time() - 60))
+                with patch.object(dirijor, "SCRIPT", cod), patch.object(dirijor, "FISIERE_PANOU", (cod,)):
+                    self.assertEqual(self.d.cod_nou_pe_disc(0) is not None, bun)
+                    self.assertEqual(Dirijor.cod_panou_bun(), bun)        # panoul, la fel
+
+    def test_68_programul_lipsa_opreste_sarcina_la_de_decis(self):
+        """Defectul 5: lipsa programului unui agent repornea sarcina la nesfârșit, fără „De decis”."""
+        self.sarcina("1", "agy")
+        self.sarcina("2", "agy", dupa="1")
+        (self.d.stari / "automat").touch()
+        with patch("dirijor.shutil.which", return_value=None):
+            self.assertEqual(self.d.ruleaza("1", amana=True), 127)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual((stare["faza"], stare["fara_scrieri"]), ("neconfirmat", True))
+        with patch.object(self.d, "adauga") as adauga:
+            self.assertEqual(self.d.planifica(), [])           # nu se mai repune în coadă
+            adauga.assert_not_called()
+        self.d._tablou = {}
+        decis = "\n".join(self.d.de_decis())
+        self.assertIn("Programul agentului agy", decis)
+        self.assertEqual([(x["fel"], x["sarcina"]) for x in self.d._tablou["de_decis"]], [("eroare", "1")])
+        # După instalare, „Reia” o pornește din nou.
+        with patch.object(self.d, "adauga") as adauga:
+            self.d.reia("1", forteaza=True)
+        adauga.assert_called_once_with(["1"])
+        self.assertEqual(self.d.ruleaza("1"), 0)
+
+    def test_68_eroarea_permanenta_din_coada_opreste_sarcina(self):
+        """Defectul 5: o eroare de configurare (lucrătorul schimbat după pornire, rezultatul diferit de marcaj)
+        ieșea din job fără fază oprită, iar callbackul o repunea la rând la nesfârșit."""
+        self.sarcina("2", "codex")
+        self.d.salveaza("2", {"faza": "limita", "reluare": 0, "lucrator": "claude", "efort": "high",
+                              "incercari": [{"rezultat": "limita"}]})
+        (self.d.stari / "automat").touch()
+        with self.assertRaisesRegex(ValueError, "Lucrătorul și efortul s-au schimbat"):
+            self.d.ruleaza("2", amana=True)
+        stare = self.d.citeste_stare("2")
+        self.assertEqual((stare["faza"], stare["fara_scrieri"]), ("neconfirmat", False))
+        self.assertIn("Lucrătorul și efortul s-au schimbat", stare["motiv"])
+        with patch.object(self.d, "adauga") as adauga:
+            self.assertEqual(self.d.planifica(), [])
+        # Pauza nu e o eroare a sarcinii: o lasă cum era.
+        self.sarcina("4", "claude")
+        (self.d.echipa / "PAUZA").write_text("pauză\n")
+        with self.assertRaisesRegex(RuntimeError, "pauză"):
+            self.d.ruleaza("4", amana=True)
+        (self.d.echipa / "PAUZA").unlink()
+        self.assertEqual(self.d.citeste_stare("4"), {})
+        # O publicare care pică (rezultat diferit de marcaj) se oprește; după control, se publică din „produs”.
+        self.sarcina("3", "claude")
+        self.d.salveaza("3", {"faza": "produs", "rezultat": "Gata\nREZULTAT: făcut", "incercari": [],
+                              "lucrator": "claude", "efort": "high", "terminat": time.time()})
+        strain = self.d.marcaj("3").parent / "rezultat.md"
+        strain.write_text("altceva\n")
+        with self.assertRaisesRegex(RuntimeError, "diferă de marcaj"):
+            self.d.ruleaza("3", amana=True)
+        self.assertEqual(self.d.citeste_stare("3")["faza"], "neconfirmat")
+        with patch.object(self.d, "adauga") as adauga:
+            self.assertEqual(self.d.planifica(), ["4"])          # doar 4 (neatinsă de pauză), nu 2 sau 3
+        self.d._tablou = {}
+        self.d.de_decis()
+        self.assertEqual({(x["fel"], x["sarcina"]) for x in self.d._tablou["de_decis"]}, {("eroare", "2"), ("eroare", "3")})
+        strain.unlink()
+        with patch.object(self.d, "adauga"):
+            self.d.reia("3", forteaza=True)
+        self.assertEqual(self.d.citeste_stare("3")["faza"], "produs")
+        self.assertEqual(self.d.ruleaza("3"), 0)
+        self.assertEqual(self.d.citeste_stare("3")["faza"], "publicat")
+        self.assertNotIn("eroare", self.d.citeste_stare("3"))
+
+    def depozit_cu_copie(self, nr="2"):
+        os.environ.update({"GIT_AUTHOR_NAME": "p", "GIT_AUTHOR_EMAIL": "p@p", "GIT_COMMITTER_NAME": "p",
+                           "GIT_COMMITTER_EMAIL": "p@p"})
+        (self.dosar / ".gitignore").write_text("Echipa/Coada/stare/\nbin/\napeluri\n.claude/\n")
+        self.git("init", "-q", "-b", "main")
+        (self.dosar / "README").write_text("x")
+        self.git("add", "-A")
+        self.git("commit", "-qm", "început")
+        copie = self.copie(nr, adusa=False)
+        self.sarcina(nr, "claude")
+        self.d.salveaza(nr, {"faza": "publicat"})
+        return copie
+
+    def test_68_curatarea_copiilor_pastreaza_lista_la_eroare_git(self):
+        """Defectul 8: o eroare Git (sau o copie sărită) ștergea din „De decis” copiile neaduse."""
+        with patch.dict(os.environ):
+            copie = self.depozit_cu_copie("2")
+            self.assertEqual(sorted(self.d.curata_copii()), ["2"])
+            lista = self.d.stari / "copii.json"
+            inainte = json.loads(lista.read_text())
+            esec = subprocess.CompletedProcess([], 128, "", "fatal: not a git repository")
+            real = self.d.git
+            with patch.object(self.d, "git", side_effect=lambda *a, **k: esec if a[0] == "worktree" else real(*a, **k)):
+                self.d.curata_copii()
+            self.assertEqual(json.loads(lista.read_text()), inainte)
+            # O copie sărită (sesiunea ei încă rulează sau .git nu se poate scrie) își păstrează motivul vechi.
+            with patch.object(self.d, "motiv_copie", return_value=None):
+                self.d.curata_copii()
+            self.assertEqual(json.loads(lista.read_text()), inainte)
+            self.assertTrue(copie.exists())
+            self.assertIn("`2-proba`", "\n".join(self.d.de_decis()))
+
+    def test_68_curatarea_copiilor_compara_cu_main(self):
+        """Defectul 8: folderul principal pe altă ramură (care are munca copiei) ștergea copia nedusă pe main."""
+        with patch.dict(os.environ):
+            copie = self.depozit_cu_copie("2")
+            self.git("checkout", "-q", "-b", "alta")
+            self.git("merge", "-q", "--ff-only", "worktree-sarcina-2")
+            ramase = self.d.curata_copii()
+            self.assertEqual(sorted(ramase), ["2"])
+            self.assertIn("nu e în `main`", ramase["2"]["motiv"])
+            self.assertTrue(copie.exists())
+            self.assertIn("worktree-sarcina-2", self.ramuri())
+            # Adusă pe main: se curăță, chiar dacă folderul principal stă pe altă ramură.
+            self.git("checkout", "-q", "main")
+            self.git("merge", "-q", "--ff-only", "worktree-sarcina-2")
+            self.git("checkout", "-q", "alta")
+            self.assertEqual(self.d.curata_copii(), {})
+            self.assertFalse(copie.exists())
+
+    def test_68_tyto_deschis_si_antetul_gresit_apar_la_de_decis(self):
+        """Defectul 9: sarcinile oprite de Tyto deschis și fișierele din Coada/ cu antet greșit nu apăreau."""
+        self.sarcina("1", "claude", extra="Scrie în Sistem: da\n")
+        (self.d.coada / "2-verificare.md").write_text("Tip: verificare\nLucrător: claude\nEfort: high\nProfil: p\n\n# Probă\n")
+        self.d.salveaza("2", {"faza": "produs", "pachet": str(self.dosar), "lucrator": "claude", "efort": "high"})
+        self.sarcina("3", "claude")                              # pornește și cu Tyto deschis
+        self.sarcina("10", "claude", dupa="3", extra="Scrie în Sistem: da\n")   # o ține întâi 3, nu Tyto
+        (self.d.coada / "5-rau.md").write_text("Scrie în Sistem: poate\n\n# Sarcina 5: antet greșit\n")
+        self.sarcina("6", "claude", dupa="5")                    # blocată de 5: nu apare separat
+        self.sarcina("7", "claude", dupa="99")                   # 99 nu există
+        self.sarcina("8", "claude", dupa="9")
+        self.sarcina("9", "claude", dupa="8")                    # dependență circulară
+        (self.d.stari / "automat").touch()
+        with patch("dirijor.tyto_deschis", return_value=True):
+            self.d._tablou = {}
+            decis = "\n".join(self.d.de_decis())
+        perechi = [(x["fel"], x["sarcina"]) for x in self.d._tablou["de_decis"]]
+        self.assertEqual(perechi, [("antet", "5"), ("antet", "7"), ("antet", "8"), ("antet", "9"),
+                                   ("tyto_scrie", "1"), ("tyto_scrie", "2")])
+        self.assertIn("Închide Tyto și Tyto nou", decis)
+        self.assertIn("Scrie în Sistem trebuie să fie da sau nu", decis)
+        self.assertIn("sarcina 99, care nu există", decis)
+        self.assertIn("circulară", decis)
+        # Cu Tyto închis, scrierile pornesc: nu mai e nimic de închis.
+        with patch("dirijor.tyto_deschis", return_value=False):
+            self.d._tablou = {}
+            self.d.de_decis()
+        self.assertEqual([x["fel"] for x in self.d._tablou["de_decis"]], ["antet"] * 4)
+
 
 PRODUCATOR = r"""
 import json, os, sys
@@ -2546,6 +2813,29 @@ class ProbePanou(unittest.TestCase):
             with self.subTest(corp=corp):
                 self.assertEqual(400, self.actiune(corp)[0])
         self.assertEqual(len(asteptate), len(self.rulate()))
+
+    def test_68_butoanele_punctelor_noi(self):
+        """Sarcina 68: „Reia”/„Închide” la o eroare de configurare, „Închide” la un fișier care nu pornește;
+        nimic altceva. Pagina are textul fiecărui fel nou și arată coada blocată în antet."""
+        self.tablou["de_decis"] = [{"fel": "eroare", "sarcina": "3", "text": "x"},
+                                   {"fel": "antet", "sarcina": "4", "text": "x"},
+                                   {"fel": "tyto_scrie", "sarcina": "5", "text": "x"},
+                                   {"fel": "coada_blocata", "sarcina": None, "text": "x"}]
+        (self.d.stari / "tablou.json").write_text(json.dumps(self.tablou, ensure_ascii=False), encoding="utf-8")
+        p = self.panou
+        self.assertEqual(p.argumente({"actiune": "reia_forteaza", "sarcina": "3"}), ["reia", "3", "--forteaza"])
+        self.assertEqual(p.argumente({"actiune": "inchide", "sarcina": "3", "motiv": "m"}), ["inchide", "3", "--motiv", "m"])
+        self.assertEqual(p.argumente({"actiune": "inchide", "sarcina": "4", "motiv": "m"}), ["inchide", "4", "--motiv", "m"])
+        self.assertEqual(p.argumente({"actiune": "porneste"}), ["porneste"])
+        for corp in ({"actiune": "reia", "sarcina": "3"}, {"actiune": "reia_forteaza", "sarcina": "4"},
+                     {"actiune": "inchide", "sarcina": "5", "motiv": "m"}, {"actiune": "reia", "sarcina": "5"}):
+            with self.subTest(corp=corp), self.assertRaises(ValueError):
+                p.argumente(corp)
+        pagina = self.m.PAGINA_PANOU.read_text(encoding="utf-8")
+        for fel in ("coada_blocata", "eroare", "antet", "tyto_scrie"):
+            self.assertRegex(pagina, rf"\n  {fel}: d => \(\{{ text: ")
+        self.assertIn('["Repornește coada", "porneste", true]', pagina)
+        self.assertIn("c.blocata", pagina)
 
     def test_cererea_fara_cod_e_refuzata(self):
         cazuri = [
