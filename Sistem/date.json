@@ -9906,6 +9906,381 @@
      "leg": "t:deletie",
      "context": "Fibroza chistică este cauzată în peste 70% din cazuri de o deleție în exonul 10 al genei CFTR care determină apariția ΔF508.",
      "sursa": "Pașcanu 2005, p. 146"
+    },
+    {
+     "id": "pascanu2005-c12-d1",
+     "modul": "14",
+     "tip": "valoare",
+     "intrebare": "Între ce săptămâni de sarcină se efectuează triplul test și care este săptămâna preferabilă?",
+     "raspuns": "15–18 săptămâni (optim 16)",
+     "variante": [
+      "9–12 săptămâni (optim 10)",
+      "12–14 săptămâni (optim 13)",
+      "18–21 săptămâni (optim 20)"
+     ],
+     "leg": "t:triplu test",
+     "context": "Triplul test dozează AFP, beta-hCG și E3 între săptămânile 15–18, preferabil în săptămâna 16.",
+     "sursa": "Pașcanu 2005, p. 149"
+    },
+    {
+     "id": "pascanu2005-c12-d2",
+     "modul": "14",
+     "tip": "lista",
+     "intrebare": "Care este profilul triplului test în sindromul Down și în sindromul Turner cu higromă chistică?",
+     "raspuns": "AFP↓, E3↓, hCG↑",
+     "variante": [
+      "AFP↓, E3↓, hCG↓",
+      "AFP↑, E3↓, hCG↑",
+      "AFP↓, E3↑, hCG↓"
+     ],
+     "leg": "t:triplu test",
+     "context": "În sindromul Down și sindromul Turner cu higromă chistică, AFP și E3 scad, iar hCG crește (triplu test pozitiv).",
+     "sursa": "Pașcanu 2005, p. 149"
+    },
+    {
+     "id": "pascanu2005-c12-d3",
+     "modul": "14",
+     "tip": "lista",
+     "intrebare": "Cum se modifică parametrii triplului test în trisomia 18?",
+     "raspuns": "AFP↓, E3↓, hCG↓",
+     "variante": [
+      "AFP↓, E3↓, hCG↑",
+      "AFP↑, E3↑, hCG↑",
+      "AFP↑, E3↓, hCG↓"
+     ],
+     "leg": "t:sindromul edwards",
+     "context": "Spre deosebire de trisomia 21, în trisomia 18 (sindromul Edwards) toți parametrii triplului test sunt scăzuți.",
+     "sursa": "Pașcanu 2005, p. 149"
+    },
+    {
+     "id": "pascanu2005-c12-d4",
+     "modul": "14",
+     "tip": "valoare",
+     "intrebare": "Ce rată de detecție pentru trisomia 21 și ce rată fals pozitivă oferă adăugarea inhibinei A la triplul test?",
+     "raspuns": "~79% detecție, 5% fals pozitive",
+     "variante": [
+      "~95% detecție, 1% fals pozitive",
+      "~60% detecție, 10% fals pozitive",
+      "~85% detecție, 2,5% fals pozitive"
+     ],
+     "leg": "t:inhibina a",
+     "context": "Creșterea inhibinei A în prezența unui triplu test pozitiv identifică ~79% din feții cu trisomie 21, cu 5% fals pozitive.",
+     "sursa": "Pașcanu 2005, p. 149"
+    },
+    {
+     "id": "pascanu2005-c12-d5",
+     "modul": "14",
+     "tip": "valoare",
+     "intrebare": "La ce vârste gestaționale se efectuează ecografia fetală de rutină?",
+     "raspuns": "12 și 24 săptămâni",
+     "variante": [
+      "16 și 32 săptămâni",
+      "9 și 15 săptămâni",
+      "18 și 36 săptămâni"
+     ],
+     "leg": "t:ecografie fetala",
+     "context": "Ecografia fetală de rutină (nivel I) este neinvazivă și se efectuează în jurul a 12 săptămâni și apoi la 24 de săptămâni.",
+     "sursa": "Pașcanu 2005, p. 150"
+    },
+    {
+     "id": "pascanu2005-c12-d6",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Care sunt pragurile de vârstă reproductivă avansată pentru diagnosticul prenatal și sfatul genetic premarital?",
+     "raspuns": "Femei >35 ani, bărbați >55 ani",
+     "variante": [
+      "Femei >30 ani, bărbați >45 ani",
+      "Femei >38 ani, bărbați >50 ani",
+      "Femei >40 ani, bărbați >60 ani"
+     ],
+     "leg": "t:diagnostic prenatal",
+     "context": "Vârsta reproductivă avansată (femei >35 ani, bărbați >55 ani) este indicație majoră de diagnostic prenatal și sfat genetic premarital.",
+     "sursa": "Pașcanu 2005, pp. 150, 156"
+    },
+    {
+     "id": "pascanu2005-c12-d7",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Câte afecțiuni genetice pot fi diagnosticate prenatal (ordin de mărime)?",
+     "raspuns": "Peste 200",
+     "variante": [
+      "Peste 50",
+      "Peste 100",
+      "Peste 1000"
+     ],
+     "leg": "t:diagnostic prenatal",
+     "context": "Diagnosticul prenatal permite depistarea a peste 200 de afecțiuni genetice prin colaborare multidisciplinară.",
+     "sursa": "Pașcanu 2005, p. 150"
+    },
+    {
+     "id": "pascanu2005-c12-d8",
+     "modul": "14",
+     "tip": "valoare",
+     "intrebare": "Care este perioada optimă pentru efectuarea ecografiei fetale detaliate (de nivel II)?",
+     "raspuns": "16–18 săptămâni",
+     "variante": [
+      "9–12 săptămâni",
+      "12–14 săptămâni",
+      "22–24 săptămâni"
+     ],
+     "leg": "t:ecografie fetala",
+     "context": "Ecografia fetală de nivel II are perioada optimă între săptămânile 16 și 18 de sarcină.",
+     "sursa": "Pașcanu 2005, p. 151"
+    },
+    {
+     "id": "pascanu2005-c12-d9",
+     "modul": "14",
+     "tip": "valoare",
+     "intrebare": "Când se evidențiază îngroșarea pliului nucal sugestivă pentru sindromul Down?",
+     "raspuns": "Trimestrul I",
+     "variante": [
+      "Trimestrul II",
+      "După săptămâna 24",
+      "Trimestrul III"
+     ],
+     "leg": "t:pliu nucal",
+     "context": "Îngroșarea pliului nucal este sugestivă pentru sindromul Down și se evidențiază în trimestrul I de sarcină.",
+     "sursa": "Pașcanu 2005, p. 151"
+    },
+    {
+     "id": "pascanu2005-c12-d10",
+     "modul": "14",
+     "tip": "nume",
+     "intrebare": "Ce anomalie cromozomială este sugerată ecografic de călcâiul proeminent (în piolet) și degetele permanent flectate?",
+     "raspuns": "Trisomia 18 (sindromul Edwards)",
+     "variante": [
+      "Trisomia 21 (sindromul Down)",
+      "Trisomia 13 (sindromul Patau)",
+      "Monosomia X (sindromul Turner)"
+     ],
+     "leg": "t:sindromul edwards",
+     "context": "Călcâiul proeminent (în piolet) și degetele permanent flectate sunt semne ecografice asociate cu trisomia 18.",
+     "sursa": "Pașcanu 2005, p. 152"
+    },
+    {
+     "id": "pascanu2005-c12-d11",
+     "modul": "14",
+     "tip": "nume",
+     "intrebare": "Cu ce aneuploidie se asociază ecografic atrezia duodenală fetală?",
+     "raspuns": "Sindromul Down (trisomia 21)",
+     "variante": [
+      "Sindromul Edwards (trisomia 18)",
+      "Sindromul Patau (trisomia 13)",
+      "Sindromul Turner"
+     ],
+     "leg": "t:sindromul down",
+     "context": "Atrezia duodenală este un marker ecografic fetal care apare în sindromul Down.",
+     "sursa": "Pașcanu 2005, p. 152"
+    },
+    {
+     "id": "pascanu2005-c12-d12",
+     "modul": "14",
+     "tip": "valoare",
+     "intrebare": "Ce volum de lichid amniotic se aspiră și între ce săptămâni se practică amniocenteza standard?",
+     "raspuns": "5–10 ml, 15–17 săptămâni",
+     "variante": [
+      "2–3 ml, 18–21 săptămâni",
+      "20–30 ml, 9–12 săptămâni",
+      "5–10 ml, 12–14 săptămâni"
+     ],
+     "leg": "t:amniocenteza",
+     "context": "Amniocenteza standard aspiră 5–10 ml lichid amniotic transabdominal, ghidat ecografic, între săptămânile 15–17.",
+     "sursa": "Pașcanu 2005, p. 152"
+    },
+    {
+     "id": "pascanu2005-c12-d13",
+     "modul": "14",
+     "tip": "valoare",
+     "intrebare": "Care este riscul de avort al amniocentezei standard comparativ cu cel al amniocentezei precoce (12–14 săptămâni)?",
+     "raspuns": "0,5–1% față de 2,5%",
+     "variante": [
+      "1–2% față de 5%",
+      "2–3% față de 0,5–1%",
+      "0,1% față de 1%"
+     ],
+     "leg": "t:amniocenteza",
+     "context": "Amniocenteza standard are un risc de avort de 0,5–1%, pe când amniocenteza precoce (12–14 săpt.) are un risc de 2,5%.",
+     "sursa": "Pașcanu 2005, p. 152"
+    },
+    {
+     "id": "pascanu2005-c12-d14",
+     "modul": "14",
+     "tip": "valoare",
+     "intrebare": "Cât depășește frecvent durata de prelucrare și obținere a rezultatelor citogenetice după amniocenteză?",
+     "raspuns": "2–4 săptămâni",
+     "variante": [
+      "24–36 de ore",
+      "3–5 zile",
+      "6–8 săptămâni"
+     ],
+     "leg": "t:amniocenteza",
+     "context": "Principalul dezavantaj al amniocentezei este durata de obținere a rezultatelor (>2–4 săptămâni) din cauza ratei reduse de multiplicare celulară.",
+     "sursa": "Pașcanu 2005, p. 152"
+    },
+    {
+     "id": "pascanu2005-c12-d15",
+     "modul": "14",
+     "tip": "lista",
+     "intrebare": "Ce markeri se dozează cel mai frecvent din supernatantul lichidului amniotic pentru defectele de tub neural?",
+     "raspuns": "AFP și acetilcolinesteraza",
+     "variante": [
+      "Beta-hCG și estriolul neconjugat",
+      "Fosfataza alcalină intestinală și inhibina A",
+      "AFP și fosfataza alcalină intestinală"
+     ],
+     "leg": "t:amniocenteza",
+     "context": "Din supernatantul lichidului amniotic centrifugat se dozează cel mai frecvent AFP și acetilcolinesteraza pentru defectele de tub neural.",
+     "sursa": "Pașcanu 2005, p. 152"
+    },
+    {
+     "id": "pascanu2005-c12-d16",
+     "modul": "14",
+     "tip": "valoare",
+     "intrebare": "Între ce săptămâni se efectuează biopsia vilozităților coriale și în cât timp oferă analiza directă un diagnostic provizoriu?",
+     "raspuns": "9–12 săptămâni; 24–36 ore",
+     "variante": [
+      "15–17 săptămâni; 2–4 săptămâni",
+      "18–21 săptămâni; 48–72 ore",
+      "6–8 săptămâni; 7 zile"
+     ],
+     "leg": "t:biopsie de vilozitati coriale",
+     "context": "Biopsia vilozităților coriale se efectuează în primul trimestru (9–12 săpt.), iar analiza directă oferă un diagnostic provizoriu în 24–36 de ore.",
+     "sursa": "Pașcanu 2005, p. 153"
+    },
+    {
+     "id": "pascanu2005-c12-d17",
+     "modul": "14",
+     "tip": "valoare",
+     "intrebare": "Care sunt ratele de sângerare și avort la biopsia vilozităților coriale?",
+     "raspuns": "Sângerări 40%, avort 1–2%",
+     "variante": [
+      "Sângerări 10%, avort 0,5–1%",
+      "Sângerări 25%, avort 2–3%",
+      "Sângerări 5%, avort 2,5%"
+     ],
+     "leg": "t:biopsie de vilozitati coriale",
+     "context": "Complicațiile biopsiei vilozităților coriale includ sângerări (40%) și avort (1–2%).",
+     "sursa": "Pașcanu 2005, p. 153"
+    },
+    {
+     "id": "pascanu2005-c12-d18",
+     "modul": "14",
+     "tip": "valoare",
+     "intrebare": "Ce volum de sânge fetal, în ce săptămâni și cu ce risc de avort se practică cordocenteza?",
+     "raspuns": "2–3 ml, 18–21 săpt., avort 2–3%",
+     "variante": [
+      "5–10 ml, 15–17 săpt., avort 0,5–1%",
+      "1–2 ml, 9–12 săpt., avort 1–2%",
+      "10–15 ml, >24 săpt., avort 5%"
+     ],
+     "leg": "t:cordocenteza",
+     "context": "Cordocenteza prelevează 2–3 ml de sânge fetal de la rădăcina cordonului ombilical, de obicei în săptămânile 18–21, cu un risc de avort de 2–3%.",
+     "sursa": "Pașcanu 2005, p. 154"
+    },
+    {
+     "id": "pascanu2005-c12-d19",
+     "modul": "14",
+     "tip": "valoare",
+     "intrebare": "În ce perioadă a sarcinii se utilizează fetoscopia?",
+     "raspuns": "Trimestrul II, după săptămâna 20",
+     "variante": [
+      "Trimestrul I, săptămânile 9–12",
+      "Trimestrul II, săptămânile 12–14",
+      "Trimestrul III, după săptămâna 32"
+     ],
+     "leg": "t:fetoscopie",
+     "context": "Fetoscopia se practică numai în trimestrul II, de obicei după săptămâna 20, în centre specializate.",
+     "sursa": "Pașcanu 2005, p. 155"
+    },
+    {
+     "id": "pascanu2005-c12-d20",
+     "modul": "14",
+     "tip": "valoare",
+     "intrebare": "În ce stadiu al embrionului (și zi) și câte blastomere se prelevează în diagnosticul genetic preimplantatoriu?",
+     "raspuns": "8 celule (ziua 3), 1–2 blastomere",
+     "variante": [
+      "2 celule (ziua 1), 1 blastomer",
+      "16 celule (ziua 5), 4 blastomere",
+      "Blastocist (ziua 10), trofoblast"
+     ],
+     "leg": "t:diagnostic genetic preimplantatoriu",
+     "context": "În diagnosticul genetic preimplantatoriu se biopsiază 1–2 blastomere la stadiul de 8 celule, la 3 zile de la fecundarea in vitro.",
+     "sursa": "Pașcanu 2005, p. 155"
+    },
+    {
+     "id": "pascanu2005-c12-d21",
+     "modul": "14",
+     "tip": "lista",
+     "intrebare": "Care sunt cele trei tipuri de celule fetale care circulă în sângele matern?",
+     "raspuns": "Eritroblaști, limfocite, celule ale sincițiotrofoblastului",
+     "variante": [
+      "Eritrocite mature, trombocite, celule deciduale",
+      "Blastomere, hepatocite fetale, fibroblaști",
+      "Neutrofile, celule amniotice, ovocite"
+     ],
+     "leg": "t:eritroblast",
+     "context": "În sângele matern circulă eritroblaști (cel mai ușor de depistat), limfocite și celule ale sincițiotrofoblastului.",
+     "sursa": "Pașcanu 2005, p. 155"
+    },
+    {
+     "id": "pascanu2005-c12-d22",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Pe câte generații se întocmește minimum arborele genealogic în prima etapă a sfatului genetic?",
+     "raspuns": "Cel puțin 3 generații",
+     "variante": [
+      "Cel puțin 2 generații",
+      "Cel puțin 5 generații",
+      "O singură generație"
+     ],
+     "leg": "t:ancheta familiala",
+     "context": "Prima etapă a sfatului genetic se încheie cu arborele genealogic pe cel puțin 3 generații, notând toate rudele de gradul I și II în generația probandului.",
+     "sursa": "Pașcanu 2005, p. 157"
+    },
+    {
+     "id": "pascanu2005-c12-d23",
+     "modul": "48",
+     "tip": "lista",
+     "intrebare": "Care sunt cele cinci categorii calitative ale riscului de recurență în sfatul genetic?",
+     "raspuns": "Total, foarte mare, mare, moderat, mic",
+     "variante": [
+      "Absolut, sever, intermediar, redus, neglijabil",
+      "Major, mediu, minor, nul",
+      "Dominant, recesiv, intermediar, scăzut, absent"
+     ],
+     "leg": "t:risc de recurenta",
+     "context": "Riscul de recurență calculat în sfatul genetic poate fi total, foarte mare, mare, moderat sau mic.",
+     "sursa": "Pașcanu 2005, p. 158"
+    },
+    {
+     "id": "pascanu2005-c12-d24",
+     "modul": "14",
+     "tip": "nume",
+     "intrebare": "Ce enzimă se dozează cel mai frecvent din supernatantul lichidului amniotic pentru fibroza chistică?",
+     "raspuns": "Fosfataza alcalină intestinală",
+     "variante": [
+      "Acetilcolinesteraza",
+      "Alfa-fetoproteina",
+      "Inhibina A"
+     ],
+     "leg": "t:amniocenteza",
+     "context": "Din supernatantul lichidului amniotic se dozează fosfataza alcalină intestinală pentru fibroza chistică.",
+     "sursa": "Pașcanu 2005, p. 152"
+    },
+    {
+     "id": "pascanu2005-c12-d25",
+     "modul": "14",
+     "tip": "valoare",
+     "intrebare": "Înainte de ce vârstă gestațională crește riscul de malformații transverse ale membrelor și feței la biopsia vilozităților coriale?",
+     "raspuns": "Înainte de 10 săptămâni",
+     "variante": [
+      "Înainte de 12 săptămâni",
+      "Înainte de 14 săptămâni",
+      "Înainte de 8 săptămâni"
+     ],
+     "leg": "t:biopsie de vilozitati coriale",
+     "context": "Biopsia vilozităților coriale poate produce anomalii transverse ale membrelor și feței mai ales când se practică înainte de 10 săptămâni.",
+     "sursa": "Pașcanu 2005, p. 153"
     }
    ],
    "casete": {
