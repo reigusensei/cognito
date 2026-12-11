@@ -18,7 +18,12 @@ Comenzi (rulate din folderul Cognito: python3 Sistem/registru.py …):
              arata ID · verifica ID --de MODEL · exclude ID --motiv "…" · inlocuieste ID FIȘIER.json
   profil     adauga|corecteaza FIȘIER.json · lista · arata ID
   text       adauga FIȘIER.json (pagini OCR: [{"sursa", "pagina", "text"}]) · cauta "CUVINTE" [--sursa ID]
-  verifica                               toate verificările automate, pe toată baza
+  verifica                               toate verificările automate, pe toată baza; „ATENȚIE” la explicațiile scrise
+                                         pe o revizie mai veche a grilei (explicația trebuie recitită)
+  explicatii importa FIȘIER.json|DOSAR   explicațiile pentru student ([{"id", "de_ce", "capcana"}]; un dosar: toate
+                                         fișierele *.json din el); a doua rulare nu schimbă nimic; raportează câte sunt
+                                         noi, schimbate, neschimbate. Grila nu se atinge (starea, revizia, amprenta).
+  explicatii lipsa                       grilele verificate fără explicație
   acoperire [--profil ID]                pe secțiuni: cerințele citite, testate și confirmate, pe ranguri
   citiri     lista [--sectiune ID]       cerințele marcate „Am citit” (cu secțiunea, și subsecțiunile ei), cu data
              anuleaza ID [ID …] [--motiv "…"] · anuleaza --sectiune ID [--motiv "…"]
@@ -334,6 +339,19 @@ CREATE TABLE runde (
   tip TEXT PRIMARY KEY CHECK (tip IN ('grile')),
   continut TEXT NOT NULL,                     -- JSON
   modificat TEXT NOT NULL
+);
+"""),
+    (5, """
+-- explicațiile pentru student, câte una pe grilă (sursa lor rămâne Lucru/explicatii/*.json, în Git; aici e copia citită
+-- de aplicație). Stau în afara grilei: scrierea lor nu schimbă starea, revizia, amprenta sau `modificat` ale grilei.
+-- revizie_item: revizia grilei pe care a fost scrisă explicația; dacă grila e corectată după, explicația trebuie recitită.
+CREATE TABLE explicatii (
+  item TEXT PRIMARY KEY REFERENCES itemi(id),
+  de_ce TEXT NOT NULL,
+  capcana TEXT NOT NULL,
+  revizie_item INTEGER NOT NULL CHECK (revizie_item >= 1),
+  creat TEXT NOT NULL,
+  modificat TEXT
 );
 """),
 ]
@@ -1026,6 +1044,8 @@ def verifica_tot(con):
             e.append(f"itemul {r['id']}: cheia s-a schimbat fără o revizie nouă (corectează itemul cu registru.py)")
     for r in con.execute("SELECT x.id, x.revizie, i.revizie AS curenta FROM incercari x JOIN itemi i ON i.id = x.item WHERE x.revizie > i.revizie"):
         e.append(f"încercarea {r['id']}: revizia {r['revizie']} e după revizia curentă a itemului ({r['curenta']})")
+    for r in con.execute("SELECT e.item, e.revizie_item, i.revizie FROM explicatii e JOIN itemi i ON i.id = e.item WHERE e.revizie_item > i.revizie"):
+        e.append(f"explicația grilei {r['item']}: revizia {r['revizie_item']} e după revizia curentă a grilei ({r['revizie']})")
     for p in con.execute("SELECT pc.profil, pc.sursa, pc.sectiune, s.sursa AS ssursa FROM profil_continut pc LEFT JOIN sectiuni s ON s.id = pc.sectiune"):
         if p["sectiune"] and p["ssursa"] != p["sursa"]:
             e.append(f"profilul {p['profil']}: secțiunea {p['sectiune']} nu e din sursa {p['sursa']}")
@@ -1113,6 +1133,85 @@ def anuleaza_citiri(con, cerinte, motiv=None):
     return anulate
 
 
+# ----------------------------------------------------------------------------------------------- explicațiile pentru student
+CAMPURI_EXPLICATIE = ("id", "de_ce", "capcana")
+
+
+def fisiere_explicatii(sursa):
+    """Un fișier JSON sau toate fișierele *.json dintr-un dosar, în ordinea numelor."""
+    p = Path(sursa).expanduser()
+    if p.is_dir():
+        f = sorted(p.glob("*.json"))
+        if not f:
+            raise Eroare(f"Niciun fișier .json în {p}.")
+        return f
+    if not p.is_file():
+        raise Eroare(f"Nu găsesc {sursa} (un fișier .json sau un dosar cu fișiere .json).")
+    return [p]
+
+
+def valideaza_explicatii(con, fisiere):
+    """Explicațiile din fișiere, verificate toate înainte de orice scriere: (item, de_ce, capcana)."""
+    vazute, out = {}, []
+    for f in fisiere:
+        for k, o in enumerate(lista_de(citeste_json(str(f)))):
+            unde = f"{f.name}, explicația {k + 1}"
+            if not isinstance(o, dict):
+                raise Eroare(f"{unde}: nu e un obiect {{\"id\", \"de_ce\", \"capcana\"}}.")
+            i = id_valid(o, unde)
+            unde = f"{f.name}, {i}"
+            extra = sorted(set(o) - set(CAMPURI_EXPLICATIE))
+            if extra:
+                raise Eroare(f"{unde}: câmpuri necunoscute: {', '.join(extra)} (o explicație are doar id, de_ce, capcana).")
+            de_ce, capcana = text_cerut(o, "de_ce", unde), text_cerut(o, "capcana", unde)
+            if i in vazute:
+                raise Eroare(f"{unde}: grila are două explicații (și în {vazute[i]}).")
+            it = con.execute("SELECT tip FROM itemi WHERE id = ?", (i,)).fetchone()
+            if not it:
+                raise Eroare(f"{unde}: grila nu există în registru.")
+            if it["tip"] != "grila":
+                raise Eroare(f"{unde}: itemul e de tip {it['tip']}; explicațiile sunt pentru grile.")
+            vazute[i] = f.name
+            out.append((i, de_ce, capcana))
+    return out
+
+
+def importa_explicatii(con, explicatii, scrie=True):
+    """Câte explicații sunt noi, schimbate și neschimbate; cu scrie=True le și scrie (forma veche trece în `modificari`).
+    Explicația ține revizia grilei de acum. Grila nu se atinge: nici starea, nici revizia, nici `modificat`."""
+    n = {"noi": 0, "schimbate": 0, "neschimbate": 0}
+    for i, de_ce, capcana in explicatii:
+        rev = con.execute("SELECT revizie FROM itemi WHERE id = ?", (i,)).fetchone()[0]
+        v = con.execute("SELECT * FROM explicatii WHERE item = ?", (i,)).fetchone()
+        if v is None:
+            n["noi"] += 1
+            if scrie:
+                con.execute("INSERT INTO explicatii (item, de_ce, capcana, revizie_item, creat) VALUES (?, ?, ?, ?, ?)", (i, de_ce, capcana, rev, acum()))
+        elif (v["de_ce"], v["capcana"]) == (de_ce, capcana):
+            n["neschimbate"] += 1
+        else:
+            n["schimbate"] += 1
+            if scrie:
+                con.execute("INSERT INTO modificari (moment, tabel, id, inainte, motiv) VALUES (?, 'explicatii', ?, ?, 'explicație schimbată la import')",
+                            (acum(), i, json.dumps(rand_dict(v), ensure_ascii=False)))
+                con.execute("UPDATE explicatii SET de_ce = ?, capcana = ?, revizie_item = ?, modificat = ? WHERE item = ?", (de_ce, capcana, rev, acum(), i))
+    return n
+
+
+def explicatii_lipsa(con):
+    """Grilele verificate (în scor) fără explicație, în ordinea familiilor."""
+    return [r[0] for r in con.execute(
+        "SELECT i.id FROM itemi i WHERE i.tip = 'grila' AND i.stare = 'verificat' AND i.inlocuit_de IS NULL "
+        "AND NOT EXISTS (SELECT 1 FROM explicatii e WHERE e.item = i.id) ORDER BY i.familie, i.nr_familie")]
+
+
+def avertismente(con):
+    """Ce nu e o eroare, dar cere un om: explicațiile scrise pe o revizie mai veche a grilei."""
+    return [f"explicația grilei {r['item']} e scrisă pe revizia {r['revizie_item']}, grila e acum la revizia {r['revizie']}: recitește explicația"
+            for r in con.execute("SELECT e.item, e.revizie_item, i.revizie FROM explicatii e JOIN itemi i ON i.id = e.item "
+                                 "WHERE e.revizie_item < i.revizie ORDER BY e.item")]
+
+
 # ----------------------------------------------------------------------------------------------- linia de comandă
 def citeste_json(fisier):
     try:
@@ -1196,12 +1295,35 @@ def main(argv=None):
         return
     if cmd == "verifica":
         con = deschide(dosar)
+        for x in avertismente(con):
+            print(f"ATENȚIE: {x}")
         e = verifica_tot(con)
         if e:
             raise Eroare(f"{len(e)} probleme:\n  " + "\n  ".join(e))
-        n = {t: con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in ("surse", "sectiuni", "cerinte", "itemi", "profiluri")}
+        n = {t: con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in ("surse", "sectiuni", "cerinte", "itemi", "profiluri", "explicatii")}
         print("OK: baza trece toate verificările (" + ", ".join(f"{v} {k}" for k, v in n.items()) + ").")
         return
+    if cmd == "explicatii":
+        if act == "importa":
+            if len(rest) != 1:
+                raise Eroare("explicatii importa FIȘIER.json|DOSAR")
+            fisiere = fisiere_explicatii(rest[0])
+            con = deschide(dosar)
+            n = importa_explicatii(con, valideaza_explicatii(con, fisiere), scrie=False)
+            con.close()
+            if n["noi"] or n["schimbate"]:   # o rulare fără nimic nou nu scrie și nu face copie
+                with Scriere(dosar) as con:
+                    n = importa_explicatii(con, valideaza_explicatii(con, fisiere))
+            print(f"OK: explicații din {len(fisiere)} {'fișier' if len(fisiere) == 1 else 'fișiere'}: "
+                  f"{n['noi']} noi, {n['schimbate']} schimbate, {n['neschimbate']} neschimbate.")
+            return
+        if act == "lipsa":
+            ids = explicatii_lipsa(deschide(dosar))
+            for i in ids:
+                print(i)
+            print(f"{len(ids)} {'grilă verificată' if len(ids) == 1 else 'grile verificate'} fără explicație.")
+            return
+        raise Eroare("explicatii importa FIȘIER.json|DOSAR · explicatii lipsa")
     if cmd == "rezumat":
         # Conexiunea obișnuită poate deschide și o bază WAL fără fișiere laterale.
         print(json.dumps(rezumat(deschide(dosar)), ensure_ascii=False))
@@ -1307,6 +1429,8 @@ def main(argv=None):
                 st = con.execute("SELECT * FROM stari WHERE item = ? AND revizie = ?", (rest[0], d["revizie"])).fetchone()
                 d["stare_andrei"] = rand_dict(st) if st else None
                 d["revizii"] = [rand_dict(x) for x in con.execute("SELECT revizie, creat, motiv FROM item_revizii WHERE item = ? ORDER BY revizie", (rest[0],))]
+                ex = con.execute("SELECT de_ce, capcana, revizie_item, creat, modificat FROM explicatii WHERE item = ?", (rest[0],)).fetchone()
+                d["explicatie"] = rand_dict(ex) if ex else None
             else:
                 d["punctaj"] = json.loads(d["punctaj"])
                 d["continut"] = [rand_dict(x) for x in con.execute("SELECT sursa, sectiune, pagina_de, pagina_la FROM profil_continut WHERE profil = ? ORDER BY ordine", (rest[0],))]
