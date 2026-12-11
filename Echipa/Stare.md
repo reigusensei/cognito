@@ -1,25 +1,23 @@
 # Stare Cognito
 
-Actualizată la 11.12.2026 14:50.
+**De decis de Andrei:** nimic.
 
-- Grile (SQLite, 14:50:40 +0200) — 415 verificate, 4 nesigure.
-- Cerințe — 384/388 cu itemi verificați, 7 testate, 0 confirmate.
-- Loturi Apis (Tyto, 14:50:40 +0200)
+Actualizată la 11.12.2026 16:20.
+
+- Grile (SQLite, 16:20:11 +0200) — 441 verificate, 1 nesigure.
+- Cerințe — 410/411 cu itemi verificați, 7 testate, 0 confirmate.
+- Loturi Apis (Tyto, 16:20:11 +0200)
   - în pauză (1) Farmacologie #1.
   - deschis (2) Genetică medicală #1, Genetică medicală #2.
-  - în așteptare (10) Genetică medicală #3, Genetică medicală #4, Genetică medicală #5, Genetică medicală #6 și altele.
-- Predări (14:50:40 +0200) — nicio fișă.
+  - în așteptare (11) Genetică medicală #3, Genetică medicală #4, Genetică medicală #5, Genetică medicală #6 și altele.
+- Predări (16:20:11 +0200) — nicio fișă.
 
-## Coada Pueue (Running, 14:50:40 +0200)
+| Agent | Acum | Ultima sarcină terminată | Tokeni azi · 7 zile | Cotă rămasă |
+|---|---|---|---|---|
+| Claude | liber | `32-verificare-rest-c4` · publicat (15:44) | 43.9 M · 150.2 M | necunoscută |
+| GPT/Codex | liber | `33-verificare-rest-c9` · publicat (16:10) | 46 k · 54.9 M | 5 h: 99% (reset 21:10) · săpt.: 7% (reset 15.12 16:37); citită 16:10 |
+| Gemini/agy | lucrează la `34-capitolul-13` (de la 16:15) | `28-capitolul-12` · publicat (15:02) | 21.4 M · 62.2 M | 5 h: 46% (reset 17:45) · săpt.: 67% (reset 17.12 14:26) |
+| Model local | liber | — | 0 · 0 (doar coada) | locală, fără cotă |
 
-- #46 29-verificare-c12 — Queued
-- #45 28-capitolul-12 — Running
-- #5 11c-verificare-c6 — Verdictele Gemini nu pot fi confirmate: [Errno 2] No such file or directory: '/Users/andrei/Desktop/Medicina/Cognito/Lucru/verificare-2026-12-10-10/verdicte-gemini.json'
-- #4 11b-verificare-c6 — Verdictele Gemini nu pot fi confirmate: [Errno 2] No such file or directory: '/Users/andrei/Desktop/Medicina/Cognito/Lucru/verificare-2026-12-10-9/verdicte-gemini.json'
-- #44 27-verificare-c11 — Success
-- #43 26-capitolul-11 — Success
-- #42 25-verificare-c10 — Success
-- #41 24-capitolul-10 — Success
-- Alte sarcini afișate în Pueue — 13.
-
-**Consum coadă, ultimele 7 zile** — 23441023 tokeni în 39 rulări (agy 13958449, claude 689169, codex 8793405), 6 fără număr de tokeni.
+- **Coada Pueue** (Running, pornire automată, veghe activă, 16:20:14 +0200): #60 35-verificare-c13 — Queued; #59 34-capitolul-13 — Running; #5 11c-verificare-c6 — Failed; #4 11b-verificare-c6 — Failed; alte sarcini — 22.
+- **Consum coadă, ultimele 7 zile** — 26737483 tokeni în 50 rulări (agy 17024389, claude 874026, codex 8839068), 6 fără număr de tokeni.

@@ -10281,6 +10281,276 @@
      "leg": "t:biopsie de vilozitati coriale",
      "context": "Biopsia vilozităților coriale poate produce anomalii transverse ale membrelor și feței mai ales când se practică înainte de 10 săptămâni.",
      "sursa": "Pașcanu 2005, p. 153"
+    },
+    {
+     "id": "pascanu2005-c13-d1",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Câte boli monogenice cauzate de mutații ale genelor pentru enzime lizozomale se cunosc?",
+     "raspuns": "peste 40",
+     "variante": [
+      "peste 10",
+      "aproximativ 20",
+      "peste 170"
+     ],
+     "leg": "t:boala lizozomala",
+     "context": "Se cunosc peste 40 de boli monogenice cauzate de mutația genelor care codifică enzime lizozomale.",
+     "sursa": "Pașcanu 2005, p. 160"
+    },
+    {
+     "id": "pascanu2005-c13-d2",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Care este prevalența cumulată a bolilor lizozomale la nou-născuții vii?",
+     "raspuns": "1:7 700",
+     "variante": [
+      "1:40 000",
+      "1:100 000",
+      "1:1 500"
+     ],
+     "leg": "t:boala lizozomala",
+     "context": "Deși sunt rare, bolile lizozomale determină împreună o prevalență de 1:7700 de nou-născuți vii.",
+     "sursa": "Pașcanu 2005, p. 160"
+    },
+    {
+     "id": "pascanu2005-c13-d3",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Ce pondere deține boala Gaucher din totalul bolilor lizozomale?",
+     "raspuns": "14%",
+     "variante": [
+      "7%",
+      "6%",
+      "5%"
+     ],
+     "leg": "t:boala gaucher",
+     "context": "Între sfingolipidoze, boala Gaucher reprezintă 14%, fiind cea mai frecventă boală lizozomală.",
+     "sursa": "Pașcanu 2005, pp. 160–161"
+    },
+    {
+     "id": "pascanu2005-c13-d4",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Ce pondere are boala Pompe între bolile lizozomale?",
+     "raspuns": "5%",
+     "variante": [
+      "14%",
+      "7%",
+      "6%"
+     ],
+     "leg": "t:boala pompe",
+     "context": "Distribuția principalelor boli lizozomale: Gaucher 14%, MPZ I 7%, Fabry 7%, MPZ II 6%, Pompe 5%.",
+     "sursa": "Pașcanu 2005, p. 160"
+    },
+    {
+     "id": "pascanu2005-c13-d5",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Care este mutația responsabilă de 70% din cazurile de boală Gaucher?",
+     "raspuns": "N370S",
+     "variante": [
+      "GL-3",
+      "ΔF508",
+      "L444P"
+     ],
+     "leg": "t:boala gaucher",
+     "context": "Boala Gaucher se transmite autozomal recesiv, în 70% din cazuri fiind determinată de mutația N370S.",
+     "sursa": "Pașcanu 2005, p. 161"
+    },
+    {
+     "id": "pascanu2005-c13-d6",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Care este prevalența bolii Gaucher tip 1 la evreii Ashkenazi (față de 1:40 000 în populația generală)?",
+     "raspuns": "1:450–1 500",
+     "variante": [
+      "1:7 700",
+      "1:40 000",
+      "1:100 000"
+     ],
+     "leg": "t:boala gaucher",
+     "context": "Tipul 1 al bolii Gaucher are prevalența de 1:40 000 în populația generală și 1:450–1 500 la evreii Ashkenazi.",
+     "sursa": "Pașcanu 2005, p. 161"
+    },
+    {
+     "id": "pascanu2005-c13-d7",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Sub ce prag al activității enzimatice (în leucocite sau fibroblaști) se stabilește diagnosticul definitiv al bolii Gaucher?",
+     "raspuns": "≤ 30% față de normal",
+     "variante": [
+      "< 1–10% față de normal",
+      "≤ 50% față de normal",
+      "< 5% față de normal"
+     ],
+     "leg": "t:glucocerebrozidaza",
+     "context": "Diagnosticul definitiv al bolii Gaucher se stabilește pe baza activității enzimatice reduse (≤ 30% față de valoarea normală).",
+     "sursa": "Pașcanu 2005, p. 161"
+    },
+    {
+     "id": "pascanu2005-c13-d8",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Care este doza optimă și ritmul de administrare al preparatului Cerezyme în boala Gaucher?",
+     "raspuns": "60 U/kg corp i.v. la 2 săptămâni (individualizată)",
+     "variante": [
+      "100 U/kg corp i.v. săptămânal",
+      "1 mg/kg corp i.v. la 2 săptămâni",
+      "30 U/kg corp i.v. lunar"
+     ],
+     "leg": "t:boala gaucher",
+     "context": "Cerezyme se administrează în perfuzii intravenoase la 2 săptămâni, doza optimă de 60 U/kg corp fiind obligatoriu individualizată.",
+     "sursa": "Pașcanu 2005, pp. 161–162"
+    },
+    {
+     "id": "pascanu2005-c13-d9",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Care este prevalența bolii Fabry la bărbați?",
+     "raspuns": "1:40 000",
+     "variante": [
+      "1:7 700",
+      "1:100 000",
+      "1:500 000"
+     ],
+     "leg": "t:boala fabry",
+     "context": "Boala Fabry este o boală genetică rară cu prevalența de 1:40 000 la bărbați, transmisă heterozomal recesiv legat de X.",
+     "sursa": "Pașcanu 2005, p. 162"
+    },
+    {
+     "id": "pascanu2005-c13-d10",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Câte mutații diferite ale genei responsabile de boala Fabry sunt cunoscute?",
+     "raspuns": "peste 170",
+     "variante": [
+      "peste 40",
+      "aproximativ 70",
+      "doar una (N370S)"
+     ],
+     "leg": "t:boala fabry",
+     "context": "Analiza mutațiilor în boala Fabry este îngreunată de heterogenitatea genetică — se cunosc peste 170 de mutații diferite.",
+     "sursa": "Pașcanu 2005, p. 163"
+    },
+    {
+     "id": "pascanu2005-c13-d11",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Care este doza și ritmul de administrare al enzimei recombinate Fabrazyme în boala Fabry?",
+     "raspuns": "1 mg/kg în perfuzii bisăptămânale",
+     "variante": [
+      "60 U/kg în perfuzii bisăptămânale",
+      "100 U/kg în perfuzii săptămânale",
+      "10 mg/kg în perfuzii lunare"
+     ],
+     "leg": "t:boala fabry",
+     "context": "Administrarea enzimei umane recombinate Fabrazyme se face în doze de 1 mg/kg în perfuzii bisăptămânale.",
+     "sursa": "Pașcanu 2005, p. 163"
+    },
+    {
+     "id": "pascanu2005-c13-d12",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "În ce proporții se produce clearance-ul GL-3 din endoteliul renal, cutanat și cardiac după 1 an de tratament cu Fabrazyme?",
+     "raspuns": "98% renal, 96% cutanat, 75% cardiac",
+     "variante": [
+      "75% renal, 96% cutanat, 98% cardiac",
+      "96% renal, 98% cutanat, 75% cardiac",
+      "98% renal, 75% cutanat, 96% cardiac"
+     ],
+     "leg": "t:boala fabry",
+     "context": "Fabrazyme determină clearance-ul de GL-3 din endoteliul renal, cutanat și cardiac în proporții de 98%, 96%, respectiv 75% după 1 an.",
+     "sursa": "Pașcanu 2005, p. 163"
+    },
+    {
+     "id": "pascanu2005-c13-d13",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Care este prevalența formei severe a mucopolizaharidozei tip I (boala Hurler)?",
+     "raspuns": "1:100 000",
+     "variante": [
+      "1:500 000",
+      "1:40 000",
+      "1:7 700"
+     ],
+     "leg": "t:boala hurler",
+     "context": "Boala Hurler (forma severă de MPZ I, cu afectare neurologică gravă) are prevalența 1:100 000.",
+     "sursa": "Pașcanu 2005, p. 164"
+    },
+    {
+     "id": "pascanu2005-c13-d14",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Ce valoare a activității enzimatice confirmă diagnosticul de mucopolizaharidoză tip I?",
+     "raspuns": "< 1–10% față de nivelul normal",
+     "variante": [
+      "≤ 30% față de nivelul normal",
+      "< 50% față de nivelul normal",
+      "15–25% față de nivelul normal"
+     ],
+     "leg": "t:mucopolizaharidoza",
+     "context": "Diagnosticul de MPZ I, sprijinit de eliminarea urinară crescută de dermatan- și heparansulfat, se confirmă prin activitate enzimatică < 1–10% față de normal.",
+     "sursa": "Pașcanu 2005, p. 164"
+    },
+    {
+     "id": "pascanu2005-c13-d15",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Care este doza și ritmul de administrare al preparatului Aldurazyme în MPZ I?",
+     "raspuns": "100 U/kg în perfuzii săptămânale",
+     "variante": [
+      "60 U/kg în perfuzii la 2 săptămâni",
+      "1 mg/kg în perfuzii bisăptămânale",
+      "100 U/kg în perfuzii lunare"
+     ],
+     "leg": "t:mucopolizaharidoza",
+     "context": "Manifestările non-neurologice ale MPZ I se tratează cu Aldurazyme în perfuzii săptămânale de 100 U/kg.",
+     "sursa": "Pașcanu 2005, p. 164"
+    },
+    {
+     "id": "pascanu2005-c13-d16",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Care este prevalența panetnică a bolii Pompe?",
+     "raspuns": "1:40 000",
+     "variante": [
+      "1:7 700",
+      "1:100 000",
+      "1:500 000"
+     ],
+     "leg": "t:boala pompe",
+     "context": "Boala Pompe se transmite autozomal recesiv și se întâlnește panetnic cu o prevalență de 1:40 000.",
+     "sursa": "Pașcanu 2005, p. 165"
+    },
+    {
+     "id": "pascanu2005-c13-d17",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Ce pondere dețin fiecare dintre MPZ I și boala Fabry din totalul bolilor lizozomale?",
+     "raspuns": "7%",
+     "variante": [
+      "14%",
+      "6%",
+      "5%"
+     ],
+     "leg": "t:boala lizozomala",
+     "context": "MPZ I reprezintă 7%, boala Fabry 7%, MPZ II 6%, boala Gaucher 14%, iar boala Pompe 5% dintre bolile lizozomale.",
+     "sursa": "Pașcanu 2005, p. 160"
+    },
+    {
+     "id": "pascanu2005-c13-d18",
+     "modul": "48",
+     "tip": "valoare",
+     "intrebare": "Care este prevalența formei mai puțin severe de MPZ I, fără afectare SNC (boala Scheie)?",
+     "raspuns": "1:500 000",
+     "variante": [
+      "1:100 000",
+      "1:40 000",
+      "1:7 700"
+     ],
+     "leg": "t:boala scheie",
+     "context": "Boala Scheie, forma mai puțin severă a MPZ I fără afectare a sistemului nervos central, are prevalența de 1:500 000.",
+     "sursa": "Pașcanu 2005, p. 164"
     }
    ],
    "casete": {
