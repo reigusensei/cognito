@@ -1,0 +1,38 @@
+Homozigotul se referă la un individ caracterizat prin prezenţa la un
+locus dat a două alele identice. Heterozigot este denumit genotipul
+format din două gene alele diferite. Hemizigot este un genotip ce
+prezintă o singură alelă pentru un anumit locus, cu referinţă în special
+la genele de pe heterozomii sexului masculin.
+Orice caracter sau alelă care se poate exprima atât în formă
+homozigotă cât şi heterozigotă este dominant(ă) iar caracterul sau
+alela care se exprimă numai în forma homozigotă este recesiv(ă). Cu
+toate că dominanţa sau recesivitatea sunt noțiuni relative şi reprezintă
+proprietăţi ale caracterelor, termenii se folosesc în continuare şi pentru
+alele. Genele dominante se notează cu litere mari (A) iar cele recesive
+cu litere mici (a).
+În situaţia în care heterozigotul are un fenotip itzi între cei
+doi homozigoți dominant şi respectiv recesiv, se consideră că între
+genele alele există o relaţie de semidominanță sau dominanță
+incompletă.
+Codominanţa este termenul utilizat pentru exprimarea simultană a
+celor două alele la un heterozigot (de exemplu ereditatea grupelor
+sanguine, sistemul HLA).
+Fenomenul în care o genă interferă sau suprimă expresia
+fenotipică a unei alte gene nealele poartă denumirea de epistazie.
+Mecanismele eredității monogenice (mendeliene) se clasifică în
+funcţie de poziţia genei pe un cromozom somatic (autozomal) sau
+sexual (legat de X sau Y), respectiv tipul de exprimare fenotipică a
+genei (dominant sau recesiv). Astfel există 5 tipuri de transmitere:
+1. ereditatea autozomal dominantă
+2. ereditatea autozomal! recesivă
+3. ereditatea heterozomal dominantă legată de X
+4. ereditatea heterozomal recesivă legată de X
+5. ereditatea legată de Y sau holandrică
+Se apreciază că dintre trăsăturile şi bolile cu determinare
+monogenică 50 % se transmit autozomal dominant, 30 % autozomal
+recesiv şi aproximativ 10 % legat de X.
+4.1. Transmiterea autozomal dominantă
+Notarea alelelor:
+A — alela dominantă (patologică)
+a — alela recesivă (normală)
+101

@@ -1,0 +1,35 @@
+Avantaje: metoda Southern blotting stă la baza analizei indirecte
+prin RFLP, şi permite identificarea unor mutații genice în cadrul
+realizării diagnosticului direct de ADN.
+Dezavantaje: metoda este laborioasă şi utilizează marcarea
+radioactivă.
+4. Tehnica ASO (ASO = Allele Specific Oligonucleotide —
+Analiza cu sonde oligonucleotidice specifice alelelor)
+Scopul utilizării metodei ASO este identificarea existenţei alelor
+normale sau patologice în stare de homozigot sau heterozigot la
+persoana investigată.
+Etapele tehnicii ASO:
+1. Aşezarea unei soluții apoase din ADN-ul țintă, nefracțional,
+direct pe o membrană de nitroceluloză sub formă de pete
+(dot-blot) sau indirect printr-o fantă (slot-doţ).
+2. Imobilizarea ADN-ului, denaturarea sa şi expunerea la o
+soluţie ce conţine sonde monocatenare marcate, adică probe
+oligonucleotidice (15-20 baze) sintetice, complementare cu
+alela normală şi cu alela/alelele mutante.
+3. Hibridizarea sondelor marcate cu proba de ADN provenit de
+la pacient.
+4. Vizualizarea hibridizării prin autoradiografie.
+Avantaje: metoda este rapidă, precisă, permițând totodată şi
+identificarea stării de purtător sănătos heterozigot în cazul mutaţiilor
+recesive.
+Dezavantaje: presupune cunoaşterea secvenței nucleotidice a
+alelelor normale şi patologice, tehnica ASO fiind utilă mai ales în
+bolile genetice cauzate de un număr mic de mutații, precis definite.
+5. Tehnologia MICROARRAY. Chip-ul ADN
+Metoda tehnologiei „microarray” sau a chipurilor ADN este o
+metodă de scanare cu analiza simultană a mii de gene, ce permite
+identificarea polimorfismelor şi studiul expresiei genice.
+Există mai multe metode diferite de analiză a expresiei genice,
+care diferă prin tehnologia de fabricare a chip-urilor. Acestea pot fi
+obţinute în două moduri:
+135

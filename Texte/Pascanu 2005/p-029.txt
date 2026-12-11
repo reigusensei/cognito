@@ -1,0 +1,30 @@
+v Cariotiparea spectrală (SKY- Spectral Karyotyping)
+utilizează combinaţii variate a cinci sonde fluorescente diferite,
+o cameră video pentru preluarea imaginilor şi un soft de
+prelucrare a imaginilor, ce permite ca în final fiecare cromozom
+să aibă o coloraţie particulară, unică, permițând detectarea
+rapidă a oricărui rearanjări cromozomiale.
+v. Hibridizarea genomică comparativă (CGH- Comparate
+Genomic Hybridization), este o metodă larg folosită în studiile
+citogenetice în cancer. CGH foloseşte pentru marcarea ADN-
+ului cromosomului pacientului o sondă (fluorocrom) ce dă o
+anumită culoare(verde), iar pentru ADN-ul din celule normale
+(martor) o sondă ce dă altă culoare (roşu). Cele două probe
+amestecte, sunt hibridizate cu cromozomi metafazici normali.
+Dacă o anumită regiune cromozomială este duplicată atunci ea
+va hibrida în exces, iar ADN va fi marcat verde (exces de
+verde). Dacă o regiune cromozomială este absentă (deleţie)
+atunci regiunea respectivă va hibrida în exces, iar ADN-ul va fi
+marcat roşu (exces de roşu).
+Aceste tehnici noi de citogenetică moleculară, precum SKY şi CHG
+permii identificarea unor rearanjări cromozomiale complexe sau a
+microdelețiilor sau microduplicaţiilor fără a fi necesară etalarea
+cromozomilor.
+APLICAŢII PRACTICE
+1) Proiecţii cu etapele de obţinere ale cromozomilor la om.
+2) Iniţierea unor culturi de limfocite (demonstraţie).
+3) Examinarea unor preparate cromozomiale din culturi de
+limfocite umane.
+4) Aprecierea numărului de metafaze, dispersia şi claritate
+cromozomilor pe diferite preparate cromozomiale.
+29

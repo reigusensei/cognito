@@ -1,0 +1,17 @@
+Figura nr. 34. Arbore genealogic caracteristic eredității de tip
+heterozomal dominant legat de X
+E] rabitionun, în rezistent
+|
+4.3.2. Transmiterea heterozomal recesivă legată de X
+Notarea alelelor:
+X* — alela recesivă (patologică)
+X" — alela dominantă (normală)
+Tabel nr. 14. Genotipuri posibile şi fenotipurile corespunzătoare
+GENOTIP FENOTIP
+XX" — homozigot recesiv femeie bolnavă
+X"X* — heterozigot dominant femeie sănătoasă
+(purtătoare de mutație — carrier)
+X"X" — homozigot dominant X*Y — hemizigot recesiv XPY — hemizigot dominant femeie sănătoasă
+bărbat bolnav
+bărbat sănătos
+109

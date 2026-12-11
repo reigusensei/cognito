@@ -1,0 +1,31 @@
+Numărul corpusculilor Barr este mai mic decât numărul
+cromozomilor X. Relaţia dintre numărul corpusculilor Barr şi numărul
+cromozomilor X poate fi exprimată prin formula:
+Numărul de corpusculi Barr = numărul de cromozomi X — 1
+Reiese că în anomaliile cromozomiale gonozomale, toţi cromozomii
+X suplimentari se inactivează, rămânând în stare de funcţionare
+genetică un singur cromozom X,
+Tabel nr. 7. Relaţia dintre numărul cromozomilor X şi numărul
+corpusculilor Barr
+Genotip Fenotip Numărul Numărul
+cromozomilor corpusculilor :
+X Barr :
+46,XX feminin 2 1
+46,XY masculin 4, 4,
+45,X feminin 1 &
+47,XXX feminin 3 o” 9
+47,XXY masculin 2 1
+47,XYY masculin 1 Qi.
+48,XXXX feminin 4 3
+48,XXX1 masculin 3 2
+48,XXYY masculin 2 1
+49,XXXXX feminin 5 ME
+49,XXXXY masculin 4 3
+=
+2.4. Cromatina X pe frotiu de sânge periferic în
+polimorfonucleare neutrofile
+Pe frotiul de sânge periferic, colorat cu soluție May-Griinwald-
+Giemsa, cromatina X poate fi evidenţiată în leucocitele
+polimorfonucleare, unde apare sub forma unor apendici nucleari
+(formaţiuni specifice de cromatină, ataşate de nucleu). Acestea sunt
+de mai multe tipuri: 90

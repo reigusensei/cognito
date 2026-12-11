@@ -1,0 +1,30 @@
+2. Anomalii structurale ce implică un singur cromozom
+2.1. Deleţiile
+Deleţiile, (del) sunt anomalii cromozomiale structurale
+neechilibrate, caracterizate prin pierderea unui fragment cromozomial.
+Rezultatul acestei pierderi este apariția unei monosomii parțiale.
+Deleţiile ce depăşesc 2% din cantitatea de material genetic al unui set
+haploid de cromozomi sunt letale. Deoarece deleţiile care permit
+supraviețuirea sunt reduse ca dimensiuni, ele sunt greu de identificat
+prin analiza clasică, fără marcaj, a cromozomilor. Pentru evidenţierea
+deleţiilor este necesară fie marcajul cromozomic (cel de înaltă
+rezoluție), fie folosirea unor sonde FISH pentru regiunea presupusă a
+fi absentă din cariotipul individului.
+În funcție de localizarea segmentului pierdut, delețiile pot fi
+terminale şi interstiţiale ( figura 15 ),
+Figura nr. 15. Deleţie terminală la nivelul braţului
+scurt al cromozomuli 5
+BI IE
+= Deleţiile terminale rezultă prin ruperea unui cromozom
+într-un punct urmată de pierderea fragmentului terminal acentric
+şi formarea unui nou telomer la capătul rupt.
+= Deleţiile interstițiale sunt produse prin ruperea unui
+cromozom în două puncte situate pe acelaşi brat, urmată de
+pierderea fragmentului interstiţial şi reunirea fragmentelor
+restante.
+În prezent se consideră că marea majoritate a delețţiilor sunt
+interstițiale, deoarece ele nu implica formarea de noi telomere,
+necesare pentru a împiedeca apariția altor modificări.
+Mecanismul cel mai frecvent de producere al delețiilor îl reprezintă
+recombinarea omologă nealelică intracromozomială la nivelul unei
+60

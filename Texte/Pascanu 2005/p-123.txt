@@ -1,0 +1,41 @@
+Moleculele HLA sunt proteine de legare a peptidelor, aflate
+pe suprafața celulelor prezentatoare de antigeni (APC -antigen
+presenting cells); complexul alcătuit din molecula HLA şi
+peptidul antigenic legat reprezintă ţinta recunoaşterii
+limfocitelor T.
+Genele care determină sinteza proteinelor HLA sunt
+localizate pe cromozomul 6p21.31 şi acoperă o regiune de
+aproximativ 3.6 Mpb (perechi de baze), depinzînd de haplotip.
+Complexul HLA este divizat în 3 mari regiuni: regiunea
+clasei i, Il şi iii. Regiunea teiomerică a clasicului complex HLA
+se numeşte acum regiunea clasei lb şi s-a propus de
+asemenea o regiune a clasei IV localizată în porţiunea
+telomerică a regiunii clasei III.
+Antigenii HLA clasici codificaţi în fiecare regiune sunt
+reprezentați de HLA-A, -B şi -C pentru regiunea clasei | şi
+respectiv HLA-DR, -DQ, şi -DP pentru regiunea clasei II. În
+1998 comitetul care se ocupă cu nomenclatura HLA
+recunoaşte şi alte gene HLA aflate toate în regiunea clasei | şi
+lb; HLA-E, -F, -G, -H, =J, -K, -L, dintre acestea se exprimă
+numai HLA-E, -F, -G. Proiectul de secvențţiere a haplotipului
+uman pentru sistemul HLA a fost finalizat şi harta fizică este
+cunoscută.
+Genele afiliate în regiunea clasei | codifică lanțul alfa
+polipeptidic al moleculei antigenice de clasă |, lanţul beta al
+acesteia fiind codificat de o genă aflată pe cromozomul 15,
+gena microglobulinei beta 2. Genele clasei | se exprimă pe
+toate celulele somatice, dar nivelul exprimării depinde de țesut.
+Genele clasei Il codifică atâi lanţul alfa cât şi beta al
+moleculei antigenice de clasă Il. Desemnarea locilor pe
+comozomul 6 implică 3 litere: prima (D) indică clasa, a doua
+(M, O, P, Q sau R) familia iar cea de-a treia, lanțul (alfa sau
+beta). HLA-DRB, de exemplu se referă la genele clasei II,
+familia R ce codifică lanţul beta. În mod normal, genele de
+clasă || se exprimă la nivelul unui subgrup de celule imune ce
+includ: limfocitele B, celulele T activate, macrofagele, celulele
+dendritice şi celulele epiteliale timice. În prezența
+interferonului-y şi alte tipuri de celule devin capabile să
+exprime moleculele HLA de clasă ||.
+Regiunea clasei III HLA are densitatea genică cea mai
+mare, dar numeroase gene nu sunt implicate în sistemul imun.
+123

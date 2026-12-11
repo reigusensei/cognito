@@ -1,0 +1,30 @@
+sensibilitate crescută şi permite localizarea şi identificarea naturii mutaţiei,
+fiind utilă şi în analiza fragmentelor mai lungi (10%bp).
+7. Metoda RFLP (RFLP = Restriction Fragment Length
+Polymorphism - Polimorfismul lungimii fragmentelor
+de restricție)
+Polimortismul ADN.
+În genomul uman la fiecare 100-500 de bp există diferențe
+nucleotidice interindividuale. Majoritatea lor sunt situate extragenic şi
+astfel nu se însoțesc de consecințe fenotipice, realizând polimorfismul
+ADN.
+Utilizarea metodei RFLP.
+Variaţiile secvenței de nucleotide modifică situsurile de restricție,
+abolindu-le sau creând situsuri noi. Modificarea mutațională a unui
+singur nucleotid din alcătuirea situsurilor de restricție (mutație
+punctiformă) este suficientă pentru inducerea unei variaţii în
+lungimea fragmentelor de restricție. Studiul acestora permite
+identificarea indivizilor şi a proveninenței materialelor biologice în
+medicina legală. Polimoriismul caracteristic permite utilizarea acestora
+şi ca markeri ai regiunii în care se află, determinând în acest fel
+utilizarea lor în analizele de linkage folosite pentru catrografiere,
+respectiv diagnostic ADN indirect. Evidenţierea polimorfismului se
+realizează prin metoda Southern blotting.
+Polirnorfismul locilor VNTR şi DNA-fingerprinting.
+Hipervariabilitatea microsateliților (secvențe scurte de ADN
+repetate în tandem) şi minisateliților (VNTR) determină variaţii ale
+lungimii îragmentelor de restricție care poate fi evidenţiată prin metoda
+Southern blotting. Modelul de benzi obţinut la fiecare individ este o
+trasătură moştenită, unică şi caracteristică individului, care a primit
+denumirea de fingerprint (amprentă) ADN.
+139

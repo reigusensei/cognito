@@ -1,0 +1,28 @@
+> Sinteza in situ a unui număr mare de oligonucleotide
+(10 000 — 260 000) şi aşezarea lor pe o suprafață
+solidă de silicon de dimensiuni reduse prin
+fotolitografie (metoda oligonucleotidelor).
+> Amplificarea, purificarea şi denaturarea unui număr
+restrâns de oligo- sau polinucleotide specifice unor
+gene, care sunt apoi fixate pe o membrană de nylon
+sau lamă de microscop cu ajutorul unui robot (chip
+ADNc -complementar)
+Etapele tehnologiei ADNc microarray sunt:
+1. Extragerea ARNm celular de testat care împreună cu cel
+de control sunt supuse revers-transcripției şi marcajului
+cu doi fluorocromi diferiți, devenind ADN „intă”,
+2. Cohibridizarea în condiții deosebit de restrictive a țintelor
+ADN marcate cu oligonucleotidele cu poziţie cunoscută
+de pe chip.
+3. Excitaţia lasera „ţintelor” încorporate ce va determina o
+emisie cu un spectru caracteristic, analizată prin
+intermediul unui microscop de scanare confocal.
+4. Compararea datelor obţinute cu cele din diferite baze de
+date şi detectarea modificărilor cantitative ale expresiei
+genice prin analiză computerizată.
+Avantaje: analiză rapidă, precisă şi simultană a miilor de gene,
+inclusiv a expresiei lor, într-un anumit țesut.
+Dezavantaje: existența în prezent a unui număr limitat de chip-uri,
+dificultatea interpretării în cazul celor existente, cantitatea relativ
+crescută de ARNm celular necesar hibridizării şi costul ridicat.
+136

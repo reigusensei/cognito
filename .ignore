@@ -1,0 +1,12 @@
+# Fișiere pe care agenții nu le caută (respectat de rg). Adăugat de Octopus, 10.12.2026.
+Aplicatia/prototip/
+node_modules/
+Echipa/Imagini/
+Echipa/Coada/log/
+Echipa/Coada/stare/
+Echipa/Predari/
+Sistem/.copii/
+__pycache__/
+*.log
+*.db-shm
+*.db-wal

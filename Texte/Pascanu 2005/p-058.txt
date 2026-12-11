@@ -1,0 +1,37 @@
+CAPITOLUL VI
+ANOMALIILE CROMOZOMIALE STRUCTURALE
+1. Generalităţi
+Anomalile cromozomiale structurale se caracterizează prin
+modificarea morfologiei şi a conținutului genic normal al unuia sau mai
+multor cromozomi.
+Anomaliile cromozomiale de structură (numite şi „mutații
+cromozomiale”) se produc, în mod clasic, prin ruperea cromozomilor
+urmată de reunirea anormală a capetelor cromozomilor rupți , care
+generează o rearanjare cromozomială, sau de pierderea unuia sau a
+mai multor fragmente cromozomiale. Ruperea cromozomilor se poate
+produce spontan (în anumite „situsuri fragile” ale cromozomilor) sau
+poate rezulta sub acțiunea unor agenți mutageni din mediu (radiații
+ionizante, unele substanțe chimice, virusuri) nurniţi şi clastrogeni. Un
+alt mecanism este crossing-over-ul inegal determinat de împerecherea
+greşită a cromozomilor omologi.
+Rupturile cromozomiale devin evidente în metafază, când pot fi
+deosebite două tipuri de rupturi: cromozomice şi cromatidice.
+> Rupturile cromozomice sunt consecința acțiunii agenților
+mutageni (clastrogeni) asupra unor celule aflate în faza Go
+sau Gu, deci înaintea replicării ADN (leziuni pre-
+reduplicative). După replicarea ADN, leziunile sunt
+reproduse „în oglindă” pe ambele cromatide. Leziuni similare
+pot să apară şi în cazul în care cele două cromatide devin,
+din întâmplare, ținta a două rupturi localizate la acelaşi nivel
+( rupturi izocromatidica).
+> Rupturile cromatidice interesează o singură cromatidă şi
+apar atunci când celulele sunt expuse actiunii agenţilor
+mutageni în decursul fazei S sau G2 a ciclului celular, deci
+după ce cromozomii s-au dedublat în două cromatide surori
+ca urmare a replicării ADN (leziuni post-reduplicative).
+In funcție de numărul de cromozomi implicați şi de numărul de
+rupturi, se produc (prin reparare greşită sau recombinare între
+cromozomi neomologi) mai multe tipuri de anomalii structurale stabile,
+sistematizate în tabelul cu numărul 3, la acestea se adaugă un tip
+special reprezentat de izocromozom. O anomalie structurală este
+38

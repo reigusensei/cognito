@@ -1,0 +1,23 @@
+Figura nr. 26. Numerotarea regiunilor, benzilor şi sub-benzilor
+Regiunea 1 de
+pe brațul lung
+S—— Reper
+) Banda 3 a
+regiunii
+2 depeq
+16
+Conform unor standarde internaţionale, fiecare bandă este definită
+numeric prin numărul cromozomului, braţul, regiunea, banda,
+subbanda. De exemplu, Xp21.2 înseamnă banda 1, subbanda 2 a
+regiunii 2 de pe braţul scurt al cromozomului X.
+Pentru desemnarea anomaliilor structurale (rearanjare) se poate
+folosi sistemul de numerotatre a benzilor şi precizarea punctelor de
+ruptură.
+Există două sisteme de descriere a anomaliilor structurale:
+> Prescurtat - în care se precizează cromozomii implicaţi şi
+punctele de ruptură. Acest sistem cuprinde: numărul total de
+cromozomi, cromozomii sexuali, simbolul anomaliei şi două
+paranteze. În prima paranteză se trece numărul cromozomului
+modifica. Dacă într-o anomalie de structură sunt implicați mai
+mulți cromozomi, ei vor fi înscrişi în ordinea mărimii separați
+83

@@ -1,0 +1,29 @@
+Tehnica determinării pragului gustativ la PTC are drept principiu
+aplicarea pe limbă, în poțiunea posterioară, în mod seriat, a unor
+soluții cu concentraţie diferite de PTC.
+Se folosesc şapte soluții de PTC de concentraţii progresiv
+crescînde, pornindu-se de la soluția de bază, soluția 1, avind 1,3 9%
+PTC, soluțiile următoare fiind obținute prin diluarea succesivă la Y a
+soluțiilor anterioare, după modelul tabelului alăturat.
+Tabel nr, 21. Obţinerea soluţiilor de PTC pentru determinarea
+pragului gustativ
+NR. SOLUȚIE 1 2 3 4 5 6 ?
+Concentraţie | 1300 | 325 |81,25 | 20,32 | 5,08 | 1,27 [0,32
+PTC mg%
+Modul de lucru constă din aplicarea, pe limbă, cu ajutorul unei
+pipete, a 1-2 picături din soluţia cea mai diluată de PTC (soluţia 7). În
+cazul în care persoana nu percepe gustul amar se trece progresiv la o
+concentraţie superioară, notându-se soluția cea mai diluată, percepută
+amară, aceasta reprezentând soluția prag probabilă. Se consideră
+gustător individul care a simţit gustul amar al PTC la soluția cu
+numărul 7, 6 sau 5.
+APLICAȚII PRACTICE
+Determinaţi gupele sanguine posibile la copiii unor părinți de grup
+AT şi respectiv B.
+Rezolvare
+Genotipuri parentale posibile :
+» Ptr. A A, A, A+0
+e Ptr, B: BB, BO
+Încrucişarea gameţilor posibili (purtători ai unei singure gene) va
+determina apariția următoarelor genotipuri şi fenotipuri posibile la copil:
+127

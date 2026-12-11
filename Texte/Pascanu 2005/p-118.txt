@@ -1,0 +1,34 @@
+o Doi părinţi de grup 0 vor avea numai copii de grup 0.
+Ultimele două reguli nu se aplică în cazul în care unul din părinți
+are fenotipul Bombay.
+2.2. Sistemul de grup sanguin Rh
+Se caracterizează prin prezenţa pe suprafața eritrocitelor a trei
+tipuri de antigene polipeptidice transmembranare denumite C, D, E.
+Cel mai imunogen dintre acestea este antigenul D, fenotipul Rh fiind
+definit în raport cu reacția hematiilor la acțiunea anticorpilor anti D.
+În determinismul genetic al sistemului Rh sunt implicați 3 loci
+genetici înlănţuiţi situați pe cromozomul 1p34, pentru fiecare locus
+exisiînd 2 alele: C, c; D, d; E, e. Fiecare locus poate fi ocupat
+alternativ de mai multe alele astfel se pot constitui haplotipuri distincte
+ce vor produce diferite antigene: Cde, CdE, CDE, Cde, cDe, cDE,
+cdE, cde. Fiecare individ posedă două haplotipuri pe autozomii
+omologi, cele mai frecvente fiind Cde/cde şi Cde/Cde. Fenotipul unui
+individ, cu alte cuvinte antigenele prezente la nivelul hematiilor, este
+determinat de ambele haplotipuri, fiind expresia interelației alelice de
+la nivelul fiecărui locus.
+Pentru simplificare şi ținând cont de puterea antigenică redusă a
+antigenelor C şi E se consideră Rh pozitive, persoanele cu antigen D
+pe hematii, care sunt fie homozigoți DD fie heterozigoți Dad,
+reprezentând 85% din populaţie iar persoanele Rh negative sunt
+obligatoriu homozigoţi dd şi reprezintă 15% din populație. Procentele
+date se referă la populația europeană, în Orientul apropiat
+aproape100% din populaţie este Rh+ iar în anumite comunități avînd
+caracter de izolat, cum este populaţia bască, 30% din populaţie este
+Rh-.
+Persoanele Rh- nu au în mod natural anticorpii anti D, dar pot să-i
+formeze în urma imunizării cu hematii avînd antigenul D, în una din
+următoarele situații:
+o Transfuzie de sînge de la un individ Rh+
+o Transplant de organ de la un individ Rh+
+o Prima sarcină cu făt Rh+ la o femeie Rh-
+118

@@ -1,0 +1,33 @@
+Tabel nr. 17. Relaţiile genotip-fenotip pentru
+haplotipurile MNSs
+Genotip,
+_homozigot
+MSMS
+heterozigot MSMs
+MsMs
+NSNS NsNs
+NsNsS
+MNS MSNS MSNs, MsNS
+MNs MsNs
+2.4. Sistemul de grup sanguin Xg
+Este determinat de existența a două alele la nivelul unui
+locul situat pe Xp22, una dintre ele, Xgf, este dominantă şi
+implică sinteza antigenului Xg la nivelul hematiilor. Prezenta
+celeilalte alele, notate Xg, recesivă în raport cu Xg“ se
+însoţeşte de absenţa acestui antigen.
+Genele . menţionate pot determina deci două fenotipuri
+notate: Xg(a+) şi respectiv Xg(a-), relația acestora cu
+genotipurile posibile trebuie să ţină seama de situarea acestei
+gene pe heterozomul X, bărbaţii fiind hemizigoţi pentru toate
+genele situate pe acest cromozom, în timp ce femeile pot fi
+homozigote sau heterozigote.
+Tabel nr. 18. Relaţia genotip-fenotip în sistemul Xg.
+genotip fenotip
+bărbaţi Xg9*Y Xg(a+)
+X9Y Xg(a-)
+femei Xg" Xg” Xg"Xg Xg(a+)
+XgXg Xg(a-)
+Locusul Xg nu este supus inactivării la persoanele de sex
+feminin datorită situării sale în regiunea pseudoautozomală a
+acestui cromozom.
+121

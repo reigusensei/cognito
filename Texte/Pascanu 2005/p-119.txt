@@ -1,0 +1,43 @@
+Importanța practică a determinării antigenelor de grup Rh rezidă
+din posibilitatea prevenirii accidentelor transfuzionale şi a bolii
+hemolitice a nou-născutului ca urmare a incompatibilităţii feto-
+materne în acest sistem.
+. Mecanismul patogenic ce determină apariţia bolii hemolitice a nou-
+născutului este următorul: mama cu Rh-, este obligatoriu homozigot
+dd, fătul are 50% şanse să fie Rh+ dacă tatăl este heterozigot Dd şi
+100% dacă tatăl este homozigot DD. Prima sarcină la o femeie Rh- cu
+făt Rh+ se va solda cu trecerea unei cantități reduse de antigen D o
+dată cu hematiile fetale în circulația maternă. Această primă expunere
+este insuficientă pentru declanşarea unei reacții imune din partea
+mamei astfel încît în timpul acestei sarcini fătul nu este afectat.
+La naştere sau la momentul întreruperii sarcinii (avort), în circulația
+maternă pătrund un număr crescut de hematii fetale, având antigenul
+D, de data aceasta cantitatea este suficientă pentru declanşarea
+sintezei de anticorpi anti D materni, care vor distruge hematiile fetale
+fără a afecta fătul deja expulzat.
+Limfocitele B cu memorie vor stoca informaţia legată de existența
+antigenelor D iar la următoarea sarcină chiar şi un număr redus de
+hematii fetale ajunse în circulaţia maternă în perioada sarcinii va
+declanşa răspunsul imun din partea organismului matern. Anticorpii
+anti D sintetizaţi de mamă sunt de tip IgG, cu dimensiuni reduse, asifel
+încât pot traversa bariera placentară; ajungând la făt ele declanşează
+o hemoliză ca urmare a reacției antigen-anticorp. Anemia hemolitică
+va antrena eliberarea unei cantități crescute de Li i metabolizată
+pe perioada sarcinii de ficatul matern.
+Postnatal ca urmare a insuficenţei sistemelor fetale de conjugare
+cu glicocol şi taurină, bilirubina neconjugată se acumulează şi devine
+toxică pentru făt. Clinic apare icterul (colorația galbenă a pielii şi
+mucoaselor) şi fenomene neurologice ca urmare a depunerii bilirubinei
+la nivelul nucleilor bazali encefalici. Icterul nuclear este denumirea
+asocierii dintre icter şi apariția fenomenelor neurologice.
+Distrugerea hematiilor fetale va determina şi apariţia
+hepatosplenomegaliei ca urmare a stimulării eritropoezei fetale.
+Tabloul clinic al bolii hemolitice a nou-născutului este astfel
+reprezentat de triada: anemie, icter nuclear, hepatosplenomegalie,
+constiuind o urgenţă neonatologică.
+Profilaxia bolii hemolitice a nou-născutului poate fi:
+o primară, se face la femeile Rh- neimunizate, prin
+administrarea de imunoglobuline anti-D cu 2-3 zile
+înaintea naşterii, blocîndu-se astfel declanşarea reacției
+imune materne,
+119

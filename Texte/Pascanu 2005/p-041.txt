@@ -1,0 +1,38 @@
+CAPITOLUL IV
+MUTAȚII GENETICE
+1,Generalități
+Orice modificare permanentă în secvenţa sau aranjarea moleculei
+de ADN, având un caracter întâmplător şi ereditar se numeşie
+mutație. Clasificarea mutaţilor se poate face după mai multe criterii:
+> În raport cu materialul genetic interesat se pot
+identifica mutații nucleare şi respectiv mitocondriale,
+> În funcţie de mărimea materialului genetic nuclear
+interesat distingem următoarele trei categorii:
+Mutaţii genice: interesează secvența nucleotidică a unei gene. Pot
+afecta întreaga gena, o parte a ei sau numai o pereche de nucleotide
+(mutații punctiforme). Sunt generate astfel, variante alelice ale unei
+gene normale, „de tip sălbatic”.
+Mutaţiile cromozomiale, se numesc şi anomalii structurale
+deoarece apar ca urmare a unor remanieri ce implică pierdere, cişiig
+sau rearanjarea unor segmente din structura cromozomilor.
+Mutaţiile genomiale (de :ploidie) apar ca urmare a modificării
+numărului diploid de cromozomi, ce poate interesa toți cromozomii sub
+forma unor seturi haploide suplimentare (poliploidie) sau numai unul
+sau doi cromozomi (aneuploidie).
+Mutaţiile genomiale şi cele cromozomiale au fost reunite sub
+denumirea de anomalii cromozomiale.
+Cele mai frecvente mutații sunt cele genomiale, 1072 /diviziune,
+urmate de cele cromozomiale, 10 /diviziune, frecvența mutațiilor
+genice fiind estimată la 10“ /locus/ generaţie.
+O altă clasificare a mutaţiilor se face în raport cu numărul de celule
+afectate:
++ Mutaţii omogene, prezente în toate celulele organismului.
+e Mutaţii în mozaic, evidenţiate numai în câteva linii
+celulare.
+Poliploidia se caracterizează prin prezenţa în plus a unuia sau mai
+multor seturi haploide (n= 23) de cromozomi, faţă de numărul diploid
+normal (2n=46). Singurele poliploidii identificate la om sunt triploidia
+(3n=69) şi tetraploidia (4n= 92). Cauza cea mai frecventă de triploidie
+este determinată de eroarea de fecundare denumită dispermie,
+apărută prin fecundarea dublă a unui ovul. Apariţia triploidiei poate fi
+4l

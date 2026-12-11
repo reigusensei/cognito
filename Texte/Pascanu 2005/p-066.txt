@@ -1,0 +1,32 @@
+Există 3 tipuri majore: translocații reciproce, translocații prin fuziune
+centrică (Robertsoniene) şi inserții.
+3.1.1.Translocațiile reciproce
+Translocația reciprocă (rcp) sau interschimbul se produce prin
+ruperea în cursul interfazei a doi cromozomi neomologi, fiecare în câte
+un punct, urmată de schimbul reciproc al fragmentelor acentrice şi
+realipirea fragmentelor rupte, cu formarea a doi cromozomi derivativi
+(der). În urma translocaţiei reciproce sau a interschimbului rezultă un
+complement cromozomial echilibrat. În funcție de lungimea
+segmentelor cromozomiale schimbate, translocaţiile reciproce sunt
+egale sau inegale.
+EI
+EESE:A
+Y
+der(h)
+CIC BO CIED
+cromozomii M şi N
+Figura nr. 21. Translocaţie reciprocă între
+CO IN UD
+der(M)
+N
+În cazul în care fragmentele schimbate au dimensiuni aproximativ
+egale, anomalia este imposibil de depistat prin colorarea uniformă a
+cromozomilor. Folosind marcajul cromozomial de înaltă rezoluție,
+cariotiparea spectrală sau tehnica FISH pentru translocaţii minime se
+pot identifica aceste anomalii structurale.
+Incidența translocaţiilor reciproce în populația generală este de
+1:400 de indivizi. Frecvența acestor anomalii structurale este mai mare
+la bărbaţii cu sterilitate primară şi la cuplurile cu avorturi spontane
+recurente. De regulă, translocaţiilor reciproce sunt specifice unei
+familii. O translocaţie reciprocă relativ frecventă este aceea dintre
+brațele lungi ale cromozomilor 11 şi 22. 66

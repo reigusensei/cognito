@@ -1,0 +1,39 @@
+2. Transmiterea informaţiei ereditare de la o celulă
+mamă la celulele fiice
+2.1. Ciclul celular
+Definiţie. Ciclul celular reprezintă totalitatea evenimentelor
+morfologice şi biochimice care au loc la nivelul unei celule din
+momentul formării sale şi pînă la terminarea diviziunii proprii. Ciclul
+celular cuprinde etapa premergătoare diviziunii, denumită interfază şi
+diviziunea celulară.
+Durata ciclului celular prezintă variaţii mari în funcţie de tipul de
+tesut, mai ales din cauza variabilității stadiului G1 (de ex.: G1 — 8-10
+ore, S — 6-8 ore, G2 — 3-5 ore, Mitoză — 1 oră).
+Etapele ciclului celular:
+l. INTERFAZA este perioada dintre cele două diviziuni, când
+au loc procese metabolice intense de sinteză de ADN, ARN
+şi proteine, interfaza este subîmpărțită î în trei stadii (G — gap,
+interval):
+1) G1 -— stadiul presintetic: materialul genetic este
+despiralizat (cromatină), permițând sinteza de ARN
+(transcripție, urmată de sinteza de proteine - translație)
+2) S — stadiul de sinteză de ADN (replicare), în care are
+ioc dublarea materialului genetic. În această etapă poate
+avea loc schimbul egal de material genetic între cele
+două cromatide surori (SCE -— sister chromatide
+exchange). Substanțele mutagene cresc frecvența
+evenimentelor SCE, ceea ce permite studierea efectului
+diferiților factori externi asupra materialului genetic.
+3) G2 — stadiul postsintetic: celula se pregăteşte pentru
+diviziune, are loc sinteza aparatului mitotic, acumulare de
+energie necesară mişcărilor din diviziune.
+4) GO — stadiu de repaus, etapă în care se află celulele
+care temporar şi-au sistat activitatea proliferativă.
+Il, DIVIZIUNEA CELULARĂ este perioada când are loc
+distribuţia între cele două celule fiice a. materialului genetic
+duplicat in interfază. Diviziunea celulară poate fi de două
+feluri:
+a. mitoză, în urma căreia apar două celule fiice în care
+materialul genetic (2n) este identic cu cel prezent în
+celula mamă (2n); este caracteristică celulelor somatice
+II

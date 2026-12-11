@@ -1,0 +1,40 @@
+obiectivele mici (10, 20) mitozele bine etalate, apoi se examinează cu
+obiective puternice (90, 100), cu imersie.
+Etapa prelucrării microscopice constă în alegerea sistematică a
+metațazelor ce urmează sa fie analizate. Sunt importante două criterii:
+e să nu existe suprapuneri de cromozomi, sau dacă sunt,
+numărul lor să fie cât mai mic şi să nu intereseze mai muli
+de 2 cromozomi,
+e cromozomii să nu fie împrăştiaţi pe o suprafață prea mare,
+situaţie în care ei ar putea proveni de la două sau mai multe
+celule.
+4. Tehnici de citogenetică moleculară
+Tehnicile de citogenetică moleculară permit evidenţiere unor
+„deleţii submicroscopice”.
+Tehnicile de citogenetică moleculară se bazează pe hibridizarea
+fluorescentă in situ (FISH- Fluorescence In Situ Hibridization) a două
+secvențe nucleotidice complementare: ADN cromozomial
+monocatenaer (,jintă”) obținut prin denaturare termică şi o sondă
+specifică (ADN monocatenar de circa 40 kb). Sonda ADN este
+marcată:
+- direct prin încorporarea unui nucleotid fluorescent
+- indirect, prin încorporarea unui nucleotid modificat ce
+conţine o moleculă „reporter” (biotină sau digoxigenină)
+care este recunoscută de un ligant specific (streptavidina -
+pentru biotină şi anticorpi specifici pentru digoxigeninâ)
+conjugat cu un fluorocrom,
+În funcție de aplicația practică, sondele moleculare se clasifică în:
+e sonde specifice unui cromozom sau un braț
+cromozomial, care permite colorarea distinctă a unuia
+sau mai multor cromozomi- „chromosome painting”,
+e sonde specifice unui locus din structura unui cromozom,
+folosite pentru detectarea deleţiilor sau duplicaţiilor
+submicroscopice; absența semnalului (sonda nu se
+fixează pe zona cromozomială căreia îi corespunde)
+indică deleţia locusului, iar apariția a două semnale
+indică o microduplicaţie; sau sonde multi-locus care
+evidențează mai mulți loci din structura unui cromozom,
+» sonde centromerice (alfoide) pentru identificarea
+centromerului unui anumit cromozom, ele pot semnala
+prezența cromozomului respectiv chiar în nucleii
+26

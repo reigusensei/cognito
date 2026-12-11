@@ -1,0 +1,30 @@
+prin punct şi virgulă, exceptând cromozomii sexuali, sau cel
+receptor (în cazul unor translocații) care se vor scrie primii. În a
+doua paranteză sunt precizate punctele rupturilor în
+succesiunea menţionată în prima paranteză.
+> Detaliat - care identifică punctele de ruptură şi segmentele
+cromozomiale de la un telomer la altul. Acest sistem este
+identic cu cel prescurtat inclusiv prima paranteză. In a doua
+paranteză se face descrierea detaliată a cromozomilor
+modificaţi cu ajutorul simbolurilor stabilite, în succesiunea
+menţionată în prima paranteză. Descrierea unui cromozom se
+face începând cu brațul scurt (pter) şi terminând cu cel lung
+(qter). Dacă lipseşte punctul terminal al brațului scurt,
+descrierea se face în sens invers (începând cu gter).
+În practica medicală se foloseşte mai ales sistemul prescurtat.
+Cele mai frecvente anomalii de structură sunt notate prin sistemul
+prescurtat, respectiv detailat astfel:
+> deleție terminală:
+46,XX,del(1)(q21)
+46,XX,del(1)(pter—q21:)
+> izocromozomi:
+46,X,i(Xq)
+46,X,iI09(qter—cen—gter)
+> inversie paracentrică:
+46,XY inv(2)(p1p24)
+46,XY inv(2)(pter—p24::p13—p24::p13——ater)
+> inversie pericentrică:
+46,XY ,inv(2)(p21q31)
+46,XY inv(2)(pter-—p21::p31—p21::p31-—qter)
+> cromozam inelar:
+46,XX,r(2)(p21931) 46,XX,r(2)(p21—q31) 84

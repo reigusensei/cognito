@@ -1,0 +1,32 @@
+al cromozomului 3 (care este scurtat) şi brațul lung al
+cromozomului 12 (care este alungit).
+47,XX,+mar - 47 cromozomi, la o persoană de sex genetic
+feminin şi un cromozom marker (extra-cromozom
+neidentificat).
+Constricţia secundară se notează cu litera „h”, plasată după
+simbolul braţului pe care se găseşte, creşterea ei în lungime se
+notează cu +. De exemplu:
+46,XY,9qh+ - cariotip normal al unei persoane de sex
+masculin cu 46 cromozomi şi alungirea constricţiei
+secundare de pe braţul iung al cromozomului 9.
+Identificarea precisă a cromozomilor nu este posibilă fără ajutorul
+marcajului în benzi. Prin bandă cromozomială se înțelege o parte a
+unui cromozom care se deosebeşte de segmentele adiacente printr-o
+coloraţie mai intensă sau mai palidă.
+La cromozomii cu marcaj, la nivelul cromatidelor există diferite
+repere specifice cromozomiale, definite ca trăsături morfologice
+constante şi distinctive, importante pentru identificarea cromozomilor,
+reprezentate de: centromer, unele benzi mai importante, telomere.
+Reperele cromozomiale împart fiecare braț în regiuni cromozomice.
+Regiunile şi benzile sunt numerotate pentru fiecare braț, de la
+centromer spre telomere începând cu numărul 1, (pi, p2, p3..... şi q1,
+q2, q3...). Atât la benzi cât şi la regiuni, numărătoarea începe cu
+reperul proximal situat spre centromer. Regiunile sunt divizate în mai
+multe benzi: p11 (unu-unu, nu unsprezece), p12, p13.
+Dacă prin tehnici mai fine (în prometafază), banda este divizată în
+sub-benzi, ele sunt numerotate ca subseturi ale benzii originare, de
+exemplu, banda 18 q22 poate fi divizată în 18q22.1, 18 q22.2 şi 18
+q22.3.
+La cromozomii protazici pot apărea şi sub-sub-benzi (de exemplu
+18 q22.11).
+82

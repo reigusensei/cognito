@@ -1,0 +1,23 @@
+Electroforeza paralelă -— separarea fragmentelor de
+diferite dimensiuni,
+Autoradiografie,
+Citire.
+Figura 40. Metoda chimică de secvenţiere ADN
+AG G CT Secvența
+HOPOANOPA
+E]
+10. Cartografierea
+Există două tipuri de hărți care vizează localizarea markerilor
+genetici, a genelor în genom şi pe cromozomi:
+a. hărţi genetice — analizele de înlănţuire permit stabilirea
+ordinii markerilor, respectiv a genelor pe cromozomi şi
+stabilirea distanţei relative dintre ei exprimată în cM (1 cM
+corespunde în medie la 1 000 000 bp),
+hărţi fizice - realizate cu ajutorul unor tehnici diferite (FISH,
+etc.) permit stabilirea distanţei reale exprimată în baze (Kb —
+kilobaze = 1 000 baze sau Mb — megabaze = 1 000 000
+baze) între markerii genetici şi gene.
+Prezența secvențelor CpG sau cunoaşterea EST (Expressed
+Sequence Tags) poate fi utilizată în identificarea rapidă a secventelor
+codante într-o anumită regiune.
+143

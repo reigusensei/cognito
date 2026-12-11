@@ -1,0 +1,32 @@
+3. Grupele din secreţii
+Genele acestui sistem acționează independent de genele
+sistemului ABO, dar pot condiționa exprimarea acestor gene în secreții,
+aflîndu-se în relație de epistazie cu acestea. Din punct de vedere al
+capacităţii de secreție al antigenelor sistemului sanguin ABO în umori,
+populatia umană se împarte în două categorii: secretori (80%) ş
+nesecretori (20%).
+Genolipurile care determină aceste două fenotipuri se formează
+prin împerecherea alelelor Se (dominantă) şi se (recesivă). Astfel,
+homozigoţii SeSe sau heterozigoții Sese sunt secretori deoarece
+prezența genei Se chiar şi în doză simplă modifică solubilitatea
+antigenelor ABO, transformându-le din lipo- în hidrosolubile, făcînd
+posibilă trecerea lor în secreții (salivă, urină, spermă, sudoare etc).
+Persoanele nesecretoare, . homozigaţii sese, sintetizează
+antigenele ABO numai în formă liposolubilă, acestea fiind astfel
+absente din secreții.
+Tabel nr.19. Relaţia genotip-fenotip în sistemul secretor
+Atg.ABO în "secreţii
+'secretor ] Sese, Sese |- “(grup 0) | =
+SeSe, Sese | A,B sau AB A,B sau AB
+nesecretor sese “| oricare -
+4. Grupele tisulare
+Sunt reprezentate de proteine membranare, cu rol structural
+şi antigenitate specifică. Cel mai important este Complexul
+major de histocompatiblitate (Major Histocompatibility Complex
+MHC), denumit la om sistemul HLA (Human Leukocyte
+Antigens).
+Funcţia acestui complex poate fi descrisă ca fiind pleiotropă.
+Principalul rol şi cel mai cunoscut îl reprezintă implicarea sa în
+histocompatibilitate şi în reglarea imună dar deţine numeroase
+alte funcţii, prea puţin apreciate deocamdată. .
+122

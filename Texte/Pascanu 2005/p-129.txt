@@ -1,0 +1,25 @@
+Ei au patru copii al căror fenotip este:
+-A2B, MN, secretor
+-A+B, MN, nesecreior
+-B, N, secretor
+-A», M, nesecretor.
+Care din următorii copii ai acestei familii sunt suspectați a fi
+nelegitimi? Argumentaţi răspunsul prin analiza genotipurilor
+parentale posibile.
+7) Dacă tatăl unei familii este de grup sanguin A+ şi mama
+B, care din următorii lor copii sunt legitimi: An, Az, B, O, A-B, A2B?
+Consideraţi primul copil sigur legitim şi stabiliți genotipul probabil al
+părinţilor.
+8) Un cuplu are patru copii al căroror fenotip este:
+> AB, Rh-, MN, nesecretor
+> B, Rh+, N, secretor
+> B, Rh+, M, nesecretor
+> 0, Rh-, MN, secretor
+Părinţii copiilor au următorul fenotip:
+-mama: A, Rh+, N, secretoare
+tata: B, Rh-, MN, nesecretor.
+Bunica lor maternă a fost de grup sanguin 0, nesecretoare iar
+bunicii paterni sunt de grup AB respectiv A2B. Care este genotipul
+părinţilor şi care dintre copii sunt consideraţi legitimi ? Argumentaţi
+răspunsul.
+129

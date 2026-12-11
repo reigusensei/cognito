@@ -1,0 +1,39 @@
+Tabel nr. 22. Fenotipurile posibile la copii în funcţie de genotipurile
+parentale
+GENOTIPURI
+GAMEȚI
+GENOTIPURI | FENOTIPURI
+PARENTALE
+COPII COPII
+AA x BB A++B AB AB
+AA x BO A++B sau 0 A0 sau BO A sau B
+AA x BB A. sau A» +B AB sau AzB A.B sau A2B
+AA> x BO A sau A2+B A+0, A20, A, A2, AB
+sau 0 A.B sau A2B sau A»B
+A+0 X BB A sau 0 +B AB sau BO AB sau B
+A10 x BO A. sau 0+B sau A+0, AB, BO A, MB, B
+(8) sau 00 sau 0
+Fenotipic copii pot avea oricare din cele 6 grupe, unele
+genotipuri ca de ex AA. sau BB fiind imposibile. Trebuie ținut cont de
+aspectul teoretic al acestei afirmaţii, în realitate un individ nu poate
+avea în acelaşi timp mai multe genotipuri.
+1) fenotipul A+ iar copilul B.
+Stabiliţi grupele posibile ale mamei cînd tatăl are
+2) Dacă mama are grupa sanguină B şi tatăl grupa
+sanguină Aj, identificaţi şi explicaţi pe baza genotipurilor parentale
+care din copii lor de grup A+, A2 şi B este bănuit a fi nelegitim.
+3) Doi părinţi, tatăl de grup B şi mama de grup A+, au 6
+copii născuţi în ordinea următoare: A+, Az2, B, 0, AB, şi AB.
+Considerînd primul copil sigur legitim, care dintre ceilalți copii sunt
+legitimi?
+4) Determinaţi paternitatea unui copil de grup sanguin 0 a
+cărui mamă are grupa sanguină B, unul dintre taţii probabili avînd
+grupa A iar celălalt AB.
+5) Dacă mama şi copilul sunt Rh negativ, care este
+genotipul probabil al tatălui?
+6) Cei doi părinţi ai unei familii au următorul fenotip:
+-mama: grup sanguin Az, M, nesecreioare
+-tata: grup sanguin B, MN, secretor
+(mama sa fiind
+nesecretoare).
+128

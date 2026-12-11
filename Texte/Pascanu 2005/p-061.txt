@@ -1,0 +1,35 @@
+inversii (crossing-over în bucla de inversie) sau intercromozomială,
+mediată de împerechere greşită a cromozomilor, datorită unor
+secvențe repelilive identice sau foarte asemănătoare, dar nealele
+(crossing-over ilegitim). Deleţiile se mai pot produce prin segregarea
+meiotică a cromozomilor cu translocaţii echilibrate sau inserții în cazul
+meiozei |.
+Din punct de vedere al dimensiunilor, delețiile se împart in deleții
+microscopice şi deleții submicroscopice.
+o Deleţiile microscopice (>5Mb) pot fi observate prin
+tehnici de citogenetică cu marcaj cromozomial. În practică, cele
+mai frecvente deleții sunt cele localizate pe brațele scurte ale
+cromozomilor 4 (sindromul Wolf Hirschhorn), cromozomilor 5
+(sindromul Cri du chat) şi cele de pe brațele lungi ale
+cromozomilor 18, pot fi implicaţi în deleții şi cromozomii X şi Y.
+o Deleţiile submicroscopice sau microdelețiile,
+evidențiate prin folosirea tehnicilor de citogenetică moleculară
+(FISH), cu sonde pentru regiunea din cariotipul individului
+presupusă a fi absentă. Deleţiile submicroscopice sau
+microdelețiile produc sindroame ale genelor contigue, în care
+manifestările fenotipice sunt produse de pierderea mai multor
+gene învecinate, Principalele sindroame cu microdeleţii sunt
+prezentate în tabelul nr. 4.
+Tabelul nr. 4. Principalele sindroame produse prin microdeleții
+Sindrom Deleţie Manifestări clinice
+Sindromul Hipotonie, retard mental,
+Prader-Willi del(15q11-q13) obezitate, dismorfie facială
+Sindromul Retard mental, hipostatură,
+del(15411-q13)
+Angelman ataxie, crize de râs
+Sindromul Retard mental, hipostatură,
+Rubinstein-Taybi dei(1îp13-3) police şi haluce late
+Sindromul Retard mental, malformații
+DiGeorge- del(22q11.2) cardiace, dismorfie facială,
+velocardiofacial despicătură palatină
+61

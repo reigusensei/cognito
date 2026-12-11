@@ -1,0 +1,40 @@
+6. Analiza mutaţiilor în gene necunoscute
+6.1. Analiza polimorfismului conformaţiei monocatenelor de
+ADN
+Analiza polimorfismului conformaţiei monocatenelor de ADN (SSC
+— single stranded conformational analysis) este o metodă simplă şi
+relativ sensibilă, ea poate detecta 70-90% din mutaţiile prezen-
+te în produşii PCR cu lungimi de până la 200 pb şi numai 50%
+din cele prezente în fragmentele de peste 400 pb.
+Etapele metodei sunt:
+1) fragmentarea moleculelor de ADN provenite de la pacienţi şi
+martori cu o enzimă de restricție,
+2) amplificare prin PCR,
+3) denaturare termică,
+4) electroforeză în gel de poliacrilamidă.
+În gelul de poliacrilamidă lanţurile monocatenare realizează o
+conformaţie tridimensională dependentă de secvența nucleotidică,
+astfel orice diferență minimă între secvența probelor provenite de la
+martori sau pacienți determină un profil electroforetic diferit. În cazul
+descoperirii prezenţei mutației se va realiza secvenţarea moleculei.
+6.2. Clivarea chimică a împerecherilor greşite
+Clivarea chimică a împerecherilor greşite permite sceening-ul unor
+fragmerite lungi (până la 1,7 kb) şi are capacitatea de a localiza
+mutaţiile şi de a le stabili natura, iar sensibilitatea ei poate atinge
+100%.
+Prezintă următoarele etape:
+1) clivarea chimică a împerecherilor greşite,
+2) marcarea radioizotopică a moleculelor de ADN normale şi
+mutante,
+3) denaturare termică,
+4) hibridizarea moleculelor normale şi mutante monocatenare,
+5) modificarea chimică a împerecherilor greşite - ale timinei cu
+tetraoxid de osmium şi ale citozinei cu hidroxialanină,
+6) clivarea împerecherilor greşite cu piperidină,
+7) separarea fragmentelor prin electroforeză,
+8) autoradiografie.
+Avantaje şi dezavantaje:
+în timp ce prima metodă este rapidă şi relativ sensibilă, dar nu
+poate determina locul şi tipul mutației, utilizarea ei fiind limitată şi de
+dimensiunea fragmentelor (102 bp), a doua metodă prezintă o
+138

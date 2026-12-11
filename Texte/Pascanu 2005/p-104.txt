@@ -1,0 +1,47 @@
+Vârsta paternă avansată constituie un factor de risc pentru apariția
+mutațiilor de novo.
+4.2.Transmiterea autozomal recesivă
+Notarea alelelor:
+a — alela recesivă (patologică)
+A — alela dominantă (normală)
+Tabel nr. 10. Genotipuri posibile şi fenotipurile corespunzătoare.
+GENOITIP FENOTIP
+aa — homozigot recesiv bolnav
+Aa — heterozigot recesiv sănătos
+AA — homozigot dominant sănătos
+Tabel nr.11. Tipurile de căsătorie şi calcularea riscului de recurenţă
+la descendenți
+GENOTIPURILE
+PARENTALE
+GENOTIPURILE
+DESCENDENȚILOR
+aaxaa —4aa
+4 homozigoți recesivi
+Aax aa—?Aa+2aa
+2 heterozigoți recesivi
++2 homozigoți recesivi
+AA x Aa — 2 AA + 2 Aa
+2 homozigoți dominanți
++2 heterozigoți recesivi
+AA xaa —4 Aa
+4 heterozigoți recesivi
+Aax Aaa
+1 homozigot dominant
+1 AA+2 Aa+ laa
++2 heterozigoți recesivi
++1 homozigot recesiv
+AAXAA=4AA
+4 homozigoți dominanți
+RAPORTUL DE
+SEGREGARE
+FENOTIPICĂ LA
+DESCENDENŢI
+100% bolnavi
+50% sănătoşi
+50% bolnavi
+100% sănătoşi
+100% sănătoşi
+75% sănătoşi
+25% bolnavi
+100% sănătoşi
+104

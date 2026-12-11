@@ -1,0 +1,36 @@
+CAPITOLUL IX
+PRINCIPIILE ŞI METODELE ANALIZEI
+MOLECULARE A MATERIALULUI GENETIC
+1. Generalităţi
+Scopul analizei directe a moleculelor de ADN şi ARN constă în:
+> identificarea patologiei la nivel molecular în cazul bolilor
+genetice,
+> stabilirea diagnosticului în bolile ereditare,
+> stabilirea diagnosticului în boli infectioase,
+> cunoşterea structurii şi funcţiei genomului.
+Mecanismele de bază care permit analiza directă a materialului
+ereditar sunt:
+a. Denaturarea
+Moleculele de ADN dublu catenare sunt transformate sub acțiunea
+diferiților factori chimici (mediu alcalin) sau fizici (creşterea
+temperaturii) în molecule monocatenare prin ruperea legăturilor de
+hidrogen.
+b. Hibridizarea |
+Denaturarea este un proces reversibil: moleculele de ADN
+monocatenare se pot reasocia în molecule de ADN dublu catenare
+prin refacerea legăturilor de hidrogen între nucleotidele
+complementare. Renaturarea se produce indiferent de originea
+lanțurilor monocatenare, cu condiția ca secvenţa lor nucleotidică să fie
+complementară. Astfel se produce hibridizarea cu formare de
+heteroduplexuri ADN-ADN, ADN-ARN sau ARN-ARN din lanţurile
+monocatenare provenite din surse dițerite. Monocatenele de ADN sau
+ARN marcate cu izotopi sau fluorocromi având structură nucleotidică
+complementară cu secvența moleculei investigate şi care suni utilizate
+pentru identificarea prezenţei sau absenței acestora, sunt denumite
+sonde sau probe.
+G, Recombinarea
+Enzimele de restricție recunosc specific secvențe scurte de
+nucleotide denumite situsuri de restricţie (4-8 bp) şi secţionează
+moleculele de ADN în aceste locuri producând fragmente de restricție
+de diferite lungimi.
+130

@@ -1,0 +1,38 @@
+obținute în urma analizelor familiale să fie în conformitate cu ipoteza
+unei înlănțuiri. Prin înțelegere, se consideră că un scor egal sau mai
+mare decât 3 dovedeşte o înlânțuire semnificativă, iar o valoare mai
+mică decât —2 indică o segregare independentă.
+Asocierea preferențială a doi loci, a unui marker genetic şi a
+regiunii implicate în determinarea unei boli (linkage disequilibrium),
+prezintă semnificaţie clinică deosebită, permiţând aprecierea
+predispoziției la o boală prin analiza acestor markeri (de ex. prezența
+HLA-B27 reprezintă un risc relativ de 90% pentru dezvoltarea
+spondilitei anchilozante).
+9. Stabilirea secvenței de nucleotide
+Metodele de secvențiere se aplică după izolarea şi amplificarea
+fragmentelor ADN şi permit identificarea secvenţei nucleotidelor
+acestor fragmente.
+Scopul secvențţierii este cunoaşterea structurii genelor şi a alelelor
+mutante cauzatoare de boli. Totodată permite realizarea metodelor
+ASO şi PCR prin sinteza de sonde şi amorse.
+Clasificare:
+a. Metoda enzimatică/de sinteză ADN (Sanger)
+b. Metoda chimică (Maxam-Gilbert)
+9.1. Metoda enzimatică
+Pentru realizarea metodei sunt necesare următoarele elemente:
+> ADN polimerază,
+> amorse marcate radioactiv fixate la capătul 5' sau vectori
+monocatenari,
+> cele patru didezoxiribonucleotide diferite (ddATP,
+ddGTP, ddCTP, ddTTP).
+Prin încorporarea celor patru tipuri de didezoxiribonucleotide
+(didezixiribonucleotid - analog nucleotidic fără grupare — OH în poziţia
+3) sinteza lanțului complementar cu lanţul investigat se opreşte la
+nivele diferite prin împiedicarea realizării legăturii ester cu următorul
+nucleotid.
+Etapele secvențierii enzimatice:
+1. Denaturarea fragmentului de ADN dublu catenar investigat.
+2. Sinteză de ADN în patru eprubete separate în care vectorul
+monocatenar cu fragmentul investigat inserat este matrita pe
+care se sintetizează un lanț complementar cu ajutorul ADN-
+141

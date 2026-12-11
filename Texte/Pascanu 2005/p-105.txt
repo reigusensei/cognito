@@ -1,0 +1,32 @@
+Trăsăturile mecanismului de transmitere autozomal recesiv:
+e Transmitere orizontală şi discontinuă: cazurile prezintă
+agregare în fratrie şi boala nu este prezentă în
+toate
+generaţiile;
++ În general, cei doi părinți sunt sănătoşi (dar purtători de
+mutație);
+e Doi părinţi bolnavi nu pot avea copii sănătoşi (persoanele
+bolnave fiind homozigote pentru aceiaşi genă recesivă);
+e Copiii unui părinte afectat vor îi sănătoşi (cu condiţia ca
+celălalt părinte să nu fie purtător de mutație);
+e Ambele sexe sunt egal afectate;
+e Riscul de recurenţă este de 25% (dacă părinții sunt
+sănătoşi);
+e Pseudo-dominanţă: în cazul în care un părinte este bolnav
+iar celălalt purtător de mutație, două generaţii succesive vor
+fi afectate, iar riscul de recurenţă va fi de 50%;
++ Boala apare frecvent după căsătoria unor persoane înrudite
+(căsătorii consangvine) şi în izolate genetice (izolate
+geografice, etnice, religioase, etc.).
+Legea Hardy-Weinberg permite aprecierea frecvenței
+heterozigoţilor (2pq) în populaţie dacă se cunoaşte prevalența bolii,
+ştiind că:
+p+q=1,unde
+p — frecvenţa alelei dominante în populație,
+q — frecvenţa alelei recesive în populație,
+ținînd cont de faptul că:
+p2 + 2pq+q2=1, unde
+p* — frecvența homozigoţilor dominanți
+2pq — frecvenţa purtătorilor sănătoşi
+q? — frecvenţa homozigoților recesivi bolnavi în populatie.
+105

@@ -1,0 +1,26 @@
+interfazici (de exemplu în trisomia 21 vor fi evidențiate
+trei semnale fluorescente, folosind sonde pentru
+centromerul cromozomului 21),
+e sonde telomerice.
+Țintele sunt multiple: ADN-ul dintr-un cromozom metafazic, fibre
+de cromatină decondensată, întreg cromozomul, ADN din nucleii
+intertazici ai celulelor fetale (hibridizarea unor sonde ADN specifice
+anumitor cromozomi cu nuclei interfazici permite diagnosticul prenatal
+rapid al unor anomalii de număr ale cromozomilor respectivi, fără a fi
+nevoie de efectuarea cariotipului, de exemplu: la trei spoturi
+fluorescente obținute cu sonda pentru cromozomul 21 se pune
+diagnosticul de trisomie 21).
+Se pot utiliza celule fetale, somatice adulte, tumorale, gameți
+Tehnica FISH (hibridizare in situ fluorescentă) permite identificarea
+precisă a tuturor cromozomilor sau a unor zone cromozomice, folosind
+sonde de ADN specifice, are avantajul că poate fi folosită atât pentru
+celule în diviziune, cât şi pentru celule interfazice.
+Tehnicile de citogenetică moleculară au o largă aplicaţie practică,
+în diagnostic şi cercetare.
+Alte tehnici de citogenetică moleculară sunt:
+Multiplex FISH (M-FISH): foloseşte sonde cu secvenţe din fiecare
+cromozom, o combinaţie de mai mulţi fluorocromi şi analiza digitală
+autornată a imaginilor (cu o cameră CCD- charge coupled device),
+astfel e posibilă colorarea diferită a fiecărui cromozom.
+Figura nr. 6. Imagine obţinută prin M-FISH
+27

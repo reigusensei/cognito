@@ -1,0 +1,39 @@
+Etapele unui ciclu sunt:
+1. denaturarea termică (95%C) a moleculelor de ADN din
+proba biologică.
+2. hibridizarea amorselor aflate în exces cu capetele 3' ale
+lanțurilor monocatenare (50-60%C).
+3. polimerizarea nucleotidelor prin adăugarea monomerilor
+la capătul 5' al amorselor, complementar cu monocatenele
+provenite din proba biologică (72%C)
+După terminarea primelor reacţii se reia ciclul, dar la fiecare nouă
+tură se dublează numărul lanțurilor care servesc ca matriță pentru
+sinteza lanțurilor noi, realizând astfel o amplificare exponențială.
+Avantaje: metoda prezintă o sensibilitate şi o specificitate crescută
+şi permite o amplificare rapidă.
+Dezavantaje: secvenţa fragmentului amplificat trebuie cel puţin
+parțial cunoscut pentru a utiliza amorsele corespunzătoare.
+Sensibilitatea extremă poate duce la rezultate fals pozitive.
+3. Metoda SOUTHERN BLOTTING (Southern blotting —
+Amprentarea Southern)
+Obiectivul utilizării metodei Southern blotting este evidențierea
+prezenţei sau absenței unor secvențe „țintă” de ADN din proba
+biologică investigată.
+Etapele metodei Southern blotting:
+1. Obţinerea ADN-ului geriomic din proba biologică (sânge,
+culturi celulare, material bioptic, eic.).
+2. Fragmentarea ADN-ului genomic cu enzime de restricţie.
+3. Separarea fragmentelor de lungimi diferite prin
+electroforeză în gel de agaroză — moleculele de ADN
+încărcate electronegativ migrează spre anod, viteza de
+migrare fiind invers proporțională cu mărimea fragmentelor
+4. Denaturare alcalină.
+5. Transferul moleculelor de ADN monocatenare din gel pe un
+suport solid (membrană nailon sau nitroceluloză) prin
+capilaritate (“blotting”) şi imobilizarea lor în poziţia în care
+au migrat.
+6. Hibridizare cu sonde marcate radioactiv, complementare cu
+secvențele căutate în proba biologică.
+7. Vizualizarea hibridizării prin autoradiogafiere sub forma
+unor benzi negre.
+133

@@ -1,0 +1,38 @@
+8. Diagnostic ADN indirect — analiza de înlănțuire
+(Linkage)
+În absența cunoaşterii genei cauzatoare de boală, se utilizează
+analiza indirectă a moleculelor de ADN, prin urmărirea cosegregării
+bolii în familia afectată cu un anumit marker genetic polimorf.
+Prin analize de linkage se pot elabora şi hărțile genetice cu
+determinarea ordinii genelor şi a distanței genetice dintre markeri şi
+gene
+Metoda se bazează pe următoarele considerente:
+genele înlănțuite se transmit împreună - nu are loc
+separarea lor prin recombinare intracromozomială în meioză
+genele aflate pe cromozomi separați se transmit
+independent
+probabilitatea ca genele aflate pe acelaşi cromozom să se
+transmită împreună este cu atât mai mare cu cât distanța
+între gene este mai mică
+Distanța genetică dintre doi loci de pe un cromozom poate fi
+apreciată prin măsurarea fracției (frecvenței) de recombinare (9), egală
+cu raportul dintre numărul descendenților recombinanți şi numărul total
+al descendenților. |
+Unitatea de măsură a distanţei genetice este M (Morgan, 1M = 100
+CM). 1 cM exprimă o distanță care permite separarea celor doi loci prin
+Crossing over în 1% din meioze.
+În situaţia în care doi loci sunt situați foarte aproape unul de altul,
+fiind complet înlănţuiţi, valoarea fracției de recombinare este 0, iar
+distanța genetică nulă, cu alte cuvinte nu există nici o recombinare
+între aceşti doi loci
+Când doi loci sunt neînlănţuiți, în meioză are loc segregarea lor
+independentă, fracţia de recombinare este maximă 0,5 iar distanța
+genetică depăşeşte 50 cM.
+entru studiile de înlănţuire sunt utile familiile mari, cu cel puţin trei
+generații şi „informative” pentru locii cercetaţi. Locii aşa zişi
+„informativi” sunt cei caracterizați printr-un polimorfism ridicat (de ex.
+minisateliții, microsateliții), care se găsesc în stare de heterozigot .
+Aprecierea gradului de înlănțuire a genelor cauzatoare de boli cu
+markerii genetici se realizează prin metoda /od score (lod — logarythm
+of the odds), şi constă în calcularea probabilității ca rezultatele
+140

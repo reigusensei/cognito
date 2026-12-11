@@ -1,0 +1,19 @@
+> translocaţie reciprocă;
+46,XY,rcp(2;5)(q21:931)
+46,XY,rcp(2;5)(2pter—2q21::5q31-—5ater;
+Spter->5q931::2q21-—>2gter)
+> translocaţie Robertsoniană:
+45,XX,rob(13;14)(p11 ;411)
+45,XX,rob(13;14)(13ater-—13p11::14q11—14qter)
+> inserție:
+46,XX,ins(6;12)(p21;q413q23)
+46,XX,ins(6;12)(6pter—>6p21::12q1 3—12q23::6p21—6ater:
+12pter-—12q13::12q23-—>12gqter)
+APLICAȚII PRACTICE
+1. Proiecţia unor tipuri de anomalii cromozomiale şi a
+fenotipurilor determinate de acestea.
+2. Observarea la microscop a unor anomalii cromozomiale.
+3. Stabilirea diagnosticului genetic după diferite cariotipuri
+anormale oferite studenților.
+4. Descrierea anomaliile cromozomiale prin nomenclatura
+utilizată în citogenetică.

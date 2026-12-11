@@ -1,0 +1,43 @@
+Printre genele de interes se numără: HSP70, TNF, C4A, C4B,
+C2, BF şi CYP 21.
+O trăsătură deosebit de importantă a antigenelor MHC este
+exprimarea lor codominantă. Foarte importantă este şi
+mențiunea că haplotipul MHC se transmite în bloc, cu excepția
+unor evenirnente recombinaţionale deosebit de rare. Expresia
+codominantă şi transmisia în bloc a haplotipurilor au o
+consecință deosebit de importantă: fiecare individ are două
+haplotipuri HLA moştenite de la genitori, fiind semiidentic cu
+fiecare dintre aceştia. Confam legilor mendeliene în fratrie un
+individ are o probabilitate de 25% de a fi identic cu unul din
+fraţi, 50% de a fi semiidentic cu aceştia şi 25% de a fi diferit de
+fraţii săi.
+Una din trăsăturile cele mai importante ale MHC este
+polimoriismul său extrem. Locii exprimaţi ai MHC prezintă cel
+mai înalt grad de polimoriism din întreg genomul uman. În
+aprilie 2002 erau identificate şi denumite următorul număr de
+secvenţe alelice pentru clasa | MHC:
+245 HLA-A
+480 HLA-B
+117 HLA-C
+6 HLA-E
+1 HLA-F
+15 HLA-G
+lar pentru clasa Il MHC:
+3 HLA-DRA
+380 HLA-DRB
+22 HLA-DQA1
+52 HLA-DQB1
+20 HLA-DPA1
+97 HLA-DPB1
+4 HLA-DMA
+6 HLA-DMB
+8 HLA-DOA
+8 HLA-DOB
+Numărul de alele pentru fiecare locus este în continuă
+creştere. Acest polimorfism extrem face posibil, teoretic,
+existenţa pentru fiecare individ în parte a unui set de alele
+MHC diferit. Numărul mare de variante al genelor are un
+corespondent în numărul de antigene de histocompatibilitate.
+Ca urmare fiecare individ posedă un tip propriu, care permite
+diferențierea sa faţă de toţi ceilalţi indivizi ai speciei respective.
+124

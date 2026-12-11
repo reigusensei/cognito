@@ -1,0 +1,31 @@
+Tabel nr. 12. Genotipuri posibile şi fenotipurile corespunzătoare:
+GENOTIP FENOTIP
+XX" — homozigot dominant femeie bolnavă
+X"XE — heterozigot dominant femeie boinavă
+XX" — homozigot recesiv femeie sănătoasă
+X"Y — hemizigot dominant bărbat bolnav
+X*Y — hemizigot recesiv bărbat sănătos
+Trăsăturile mecanismului de transmitere heterozomal
+dominant:
+* Transmitere verticală şi continuă; trăsătura urmărită se
+transmite de la o generaţie la alta, toate generațiile
+reprezentate sunt afectate;
+e În general un părinte afectat transmite boala;
+e O femeie afectată poate avea copii sănătoşi, de ambele
+sexe, în cazul în care este heterozigotă;
++ Bărbaţii afectaţi transmit boala la toate fiicele lor, dar
+transmiterea directă a bolii la băieţi este imposibilă;
+e Femeile afectate pot transmite boala la copiii lor de
+ambele sexe;
+e Doi părinți bolnavi pot avea copii sănătoşi dar numai
+băieţi (cu condiția ca mama să fie heterozigotă);
+e Rudele sănătoase ale unor indivizi afectați nu transmit
+boala;
+e Riscul de recurenţă variază între 50-100%,;
+e Sexele sunt inegal afectate, mutaţiile dominante fiind
+frecvent letale la hemizigoţii purtători de mutație, astfel
+frecvența femeilor bolnave (în general heterozigote) este
+mai mare.
+Exemple de boli: rahitism familial hipofosfatemic rezistent la
+vitamină D, incontinentia pigmenti, etc.
+107

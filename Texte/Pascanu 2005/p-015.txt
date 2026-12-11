@@ -1,0 +1,37 @@
+Clasificarea diferitelor tipuri de mitoză:
+a. Mitoza homotipică: celula mamă dă naştere la două
+celule fiice nediferențiate, identice cu celula mamă,
+b. Mitoza heterotipică: celula mamă dă naştere la două
+celule fiice identice, mai diferențiate decât celula mamă,
+c. Mitoza homo-heterotipică: celula mamă dă naşiere la
+două celule fiice diferite, una nediferențiată, identică cu
+celula mamă şi alta diferențiată,
+d. Mitoza de dediferențiere: celula mamă diferențiată dă
+naştere la celule fiice nediferenţiate.
+2.3. Erorile de distribuţie a materialului genetic în mitoză
+_ 1. Nondisjuncţia cromatidiană
+In anafază nu are loc separarea unuia sau mai multor cromozomi
+la nivelul centromerului, astfel cromozomii rămân bicromatidici şi
+migrează sub această formă spre un pol al celulei determinând
+trisomie în această viitoare celulă fiică (2n + 1) şi monosomie în
+cealaltă (2n — 1). Dacă afectează primele diviziuni după formarea
+zigotului, viitorul organism va fi alcătuit din linii celulare diferite din
+punct de vedere genetic (celule diploide + celule cu trisomie + celule
+cu monosomie = mozaicism).
+2. Întârzierea anafazică
+Apare în situația în care cromozomii monocromatidici nu migrează
+cu aceeaşi viteză spre cei doi poli opuşi ai celulei. Unul sau mai mulți
+cromozomi care migrează mai lent, nu vor fi incluşi în viitorul nucleu,
+rămân în citoplasmă sub formă de micronuclei şi vor dispărea în
+următorul ciclu celular, determinând apariţia unor monosomii (2n — 1).
+Vor rezulta două linii celulare diferite din punct de vedere genetic în
+acelaşi organism, o linie monosomică şi una normală (mozaicism).
+Prezenţa micronucleilor indică perturbarea mitozei, studiul acestora,
+prin aşa numitul test a! micronucleilor poate fi utilizat pentru
+evidenţierea efectului nociv al diferiților factori mutageni (în special al
+radiaților ionizante) asupra materialului ereditar.
+3. Clivarea transversală a centromerului — formarea
+, izocromozomilor
+in cazul în care centromerul se scindează în sens transversal, se
+separă brațele lungi şi scurte ale cromozomilor şi apar cromozomi
+15

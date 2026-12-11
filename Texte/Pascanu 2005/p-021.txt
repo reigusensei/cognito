@@ -1,0 +1,39 @@
+CAPITOLUL II
+TEHNICI DE EVIDENȚIERE A CROMOZOMILOR
+UMANI
+1. Aspecte generale
+Analiza cromozomială are la bază studiul cariotipului uman.
+Studiul cromozomilor prin metode citogenetice are o deosebită
+importanță practică, Acestea permit determinarea numărului, formei şi
+mărimii cromozomilor în mitoză şi alcătuirea cariotipului, studiul
+aberațiilor cromozomiale numerice şi structurale.
+Studiul cromozomilor umani are la bază trei etape principale:
+obținerea de celule în diviziune (mitoză), blocarea mitozei în metafază,
+obținerea preparatelor cromozomice şi analiza lor la microscop.
+Pentru studiul cromozomilor pot fi utilizate două tipuri de metode:
+> Metode directe (fără culturi): se aplică țesuturilor cu
+activitate mitotică intensă (măduva osoasă în leucemii, tumori
+solide, noduli limfatici, trofoblast, vârfurile de creştere la
+plante/meristeme). Aceste metode dau rezultate rapide (3-12
+ore), dar numărul metafazelor analizabile este variabil şi
+calitatea cromozomilor mai slabă. Metodele directe se pot folosi
+şi pentru studiul cromozomilor meiotici, mai ales în
+spermatocite, la bărbat.
+> Metode indirecte: folosesc culturi de țesuturi
+e de scurtă durată: limfocite din sânge periferic, măduvă
+osoasă hematogenă
+e de lungă durată: fibroblaşti din ţesut conjunctiv
+(obținuți prin biopsie de piele, fascii, embrioni), celule
+epiteliale fetale din lichidul amniotic, vilozități coriale)
+Pentru studiul de rutină al cromozomilor umani, cel mai frecvent se
+utilizează culturile de limfocite din sângele periferic (limfocite T),
+deoarece sângele este uşor de prelevat, culturile durează numai 3 zile,
+pot fi stimulate pentru a se obţine un indice mitotic crescut şi nu
+necesită dotări speciale.
+Toate metodele de obiinere a cromozomilor au la bază următoarele
+etape principale: colchicinizarea, hipotonizarea, fixarea, etalarea
+cromozomilor pe lamă şi colorarea.
+1) Colchicinizarea sau pretratamnetul cu inhibitor mitotic
+realizează acumularea în țesut a unui număr mare de mitoze blocate
+în metafază. Se realizează cu substanțe statmokinetice, care inhibă
+21

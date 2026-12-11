@@ -1,0 +1,40 @@
+2. Criterii morfologice de identificare cromozomială
+Criteriile cantitative, în număr de cinci, permit identificarea
+perechilor de cromozomi omologi.
+1) Lungimea absolută (L)- se exprimă în microni şi variază în
+funcţie de stadiul diviziunii;
+2) Lungimea relațivă (Lr) - exprimă lungimea cromozomului
+raporiată la lungimea unui set haploid de cromozomi
+(suma lungimii celor 22 de autozomi şi a heterozomului
+X). Lr=p+q/ (22 autozomi+ X) x1000
+3) Raportul braţelor (R) — se obţine raportînd brațul lung la
+brațul scurt al aceluiaşi cromozom. R=q/p. Acest raport
+indică totodată şi tipul comozomilor: la cei metacentrici
+fiind de 1-1,7; la cei submetacentrici 1,8-3 iar cromzomii
+acrocentrici au un raport mai mare de 3.
+4) Indicele centromeric (Ic) - raportul procentual dintre
+lungimea braţului scurt şi lungimea totală a cromozomului
+Ic= (p/p+q) X 100.
+5) Indicele morfologic (Im) - raportul dintre lungimea totală a
+cromozomului şi raportul brațelor. Im = p+q/ q/p |
+Determinarea parametrilor cantitativi prin măsurători este
+susceptibilă de erori, iar valorile obținute sunt înfluenţate de gradul de
+condensare al cromozomilor omologi.
+Criteriile calitative de identificare cromozomială sunt:
+a. Sateliții — elemente morfologice facultative, prezente la
+nivelul acrocentricilor din grupele D şi G cu excepţia
+cromzomului Y.
+b. Constricţiile secundare — pot fi tipice, la nivelul porțiunii
+terminale a brațelor scurte ale cromozomilor acrocentrici
+din grupele D şi G. În regiunea juxtacentromerică a
+brațului lung al cromozomilor 1, 9, 16 rar şi pe Y pot fi
+întâlnite de asemenea regiuni slab colorate dar
+inconstante, putînd fi de lungimi diferite pe cromozomi
+omologi.
+c. Situsurile fragile — sunt regiuni la nivelul cărora se produc
+mult mai frecvent rupturi cromozomiale. Aceste situsuri
+pot fi evidențiate prin culturi speciale, în medii restrictive
+sau prin adausul unor agenți cromozomoclazici (substanţe
+antifolice de exemplu) ce induc rupturi la nivel
+cromozomial. În majoritatea cazurilor apariția unui astfel
+31

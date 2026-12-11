@@ -1,0 +1,41 @@
+determinată şi de generarea, ca urmare a unei erori meiotice, a unor
+gameti diploizi, fie spermatozoidul (diandrie) fie ovulul (diginie).
+Tetraploidia este de obicei consecinţa unei erori mitotice, denumită
+endoreduplicare, apărută în prima diviziuna a zigotului.
+Ca urmare a modificărilor importante a materialului genetic din
+poliploidii se produc anomalii fenotipice deosebit de grave, letale, ce
+determină pierderea foarte precoce, în primele săptămâni de sarcină,
+a produsului de concepție.
+Aneuploidia apare ca urmare a pierderii unui cromozom
+(monosomie, 2n-1) sau prezenţei în exces a 1 [trisomie, 2n+1), 2
+(tetrasomie, 2n+2) sau chiar 3 cromozomi (pentasomie, 2n+3). Pot fi
+interesaţi atât cromozomii autozomali cât şi cei sexuali.
+La specia umană majoritatea trisomiilor complete (interesează un
+cromozom întreg) sunt letale, ducând la apariţia avorturilor spontane
+precoce, excepție făcând trisomiile autozomale ce interesează
+cromozomii 21, 18, 13, 8 sau trisomiile gonozomiale (XXX, XXY,
+XYY).
+Efectele fenotipice ale monosomiilor sunt şi mai grave decit ale
+trisomiilor, la om singura monosomie viabilă este cea a cromozomului
+X. Tetrasomii şi pentasomii la om se descriu numai în cazul
+cromozomilor sexuali. |
+Aneuploidiile omogene sunt determinate de erori apărute în
+meioză:
+o nondisjuncţie cromozomială, în meioza |
+o nondisjuncție cromatidiană, în meioza ||
+o întârziere anafazică, atât în meioza | cât şi în meioza
+II.
+Aceste erori generează gameți anormali cu nulosomie (n-1) sau
+diplosomie (n+1) care prin fecundarea cu un gamet normal (n)
+determină apariţia unui zigot monosomic respectiv trisomic. Cel mai
+frecvent afectată este meioza | (aproape 75% din cazurile de trisomie
+21), de origine maternă (90-95% din cazurile de trisomii viabile),
+excepție făcând monosomia X (peste 50% de origine paternă) şi
+trisomia XY'Y (100% paternă).
+Aneuploidiile în mozaic sunt de obicei consecința unor erori ale
+mitozei: nondisjuncţii cromatidiene şi întârzieri anafazice. O
+aneuploidie omogenă se poate transforma în mozaic, organismul
+încercând să corecteze o anomalie gravă prin pierderea cromozomului
+suplimentar. Dacă acest mecanism nu acţionează în toate celulele, va
+rezulta un mozaicism de tipul 2n+1/2n.
+42

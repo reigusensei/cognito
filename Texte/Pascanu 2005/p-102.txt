@@ -1,0 +1,50 @@
+Tabel nr. 8. Genotipurile posibile şi fenotipurile corespunzătoare în
+ereditatea de tip autozoma! dominant
+GENOTIP FENOTIP
+AA — homozigot dominant bolnav
+Aa — heterozigot dominant bolnav
+aa — homozigot recesiv sănătos
+Tabel nr. 9. Tipurile de căsătorie şi calcularea riscului de recurenţă
+la descendenți în ereditatea de tip autozomal dominant
+GENOTIPURILE
+PARENTALE
+GENOTIPUL
+DESCENDENȚILOR
+AAXAA—A4AA
+RAPORTUL DE
+SEGREGARE
+FENOTIPICĂ LA
+DESCENDENŢI
+100% bolnavi
+AAxAa—24AA+2 Aa
+4 homozigoți dominanţi
+2 homozigoţi dominanţi
++2 heterozigoți dominanți
+100% boinavi
+AA xaa —4 Aa
+4 heterozigoți dominanţi
+Aax Aa > |
+1 homozigot dominant +
+1AA+ 2 Aa + 1aa
+2 heterozigoți dominanți
++1 homozigot recesiv
+Aax aa—2Aat2aa
+2 heterozigoţi dominanţi
++2 homozigoţi recesivi
+100% bolnavi
+75% bolnavi
+25% sănătoşi
+| 50% bolnavi
+50% sănătoşi
+aaxaa-—4 aa
+A homozigoţi recesivi
+100% sănătoşi
+Trăsăturile mecanismului de transmitere autozomal dominant:
+* Transmitere verticală şi continuă: trăsătura urmărită
+transmite de la o generaţie la alta, fiind prezentă în toate darie
+reprezentate; » În general un părinte este afectat:
+* Un părinte afectat poate avea şi copii sănătoşi (fiind de
+regulă heterozigot);
+e Doi părinți sănătoşi nu au copii bolnavi (cu excepția mutatiei
+de nova),
+102

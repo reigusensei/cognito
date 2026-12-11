@@ -1,0 +1,39 @@
+sparg, mărind gradul de dificultate în stabilirea numărului de
+cromozomi, iar cromozomii se pot dispune în mai multe planuri
+determinând probleme de microfotografiere.
+« Tehnica de _ uscare la aer (air-drying) stă la baza
+metodelor de evidenţiere a cromozomilor prin care se
+prelucrează materialul biologic până la stadiul de suspensie
+celulară în fixator. Pe lame degresate, păstrate într-un recipient
+cu apă distilată şi cuburi de gheaţă, se picură cu o pipetă
+Pasteur o cantitate mică de suspensie celulară. Lamele se lasă
+să se usuce la temperatura camerei timp de 10-20 minute.
+Unele laboratoare optează pentru încălzirea uşoară cu o flacără
+sau un curent de aer cald.
+5) Colorarea se efectuează în scopul obținerii contrastului necesar
+examinării microscopice a cromozomilor. De obicei colorarea se face
+înaintea efectuării preparatelor de tip squash sau după efectuarea
+preparatelor prin uscare la aer. Pentru obţinerea de cromozomi
+uniform colorați se folosesc coloranți bazici (soluție Giemsa). Se pot
+aplica şi coloraţii speciale (tehnica de bandare).
+Preparatele sunt examinate la microscop. Metoda analizei directe
+la microscop este procedeul obişnuit pentru aprecierea cantitativă
+(numerică) şi calitativă (morfologică) a cromozomilor, permițând
+depistarea unor anomalii de număr şi de structură a cromozomilor. Se
+numără cromozomii (obişnuit 16-20 metafaze, dacă nu există anomalii
+şi minimum 30 metafaze în cazul suspiciunii unui mozaic) şi se
+analizează morfologia lor, metafazele selecţionate fiind fotografiate.
+Cromozomii din fotografii sunt decupaţi şi apoi aranjați în cariotip.
+Există şi sisteme de analiză computerizată a metafazelor.
+Pentru cazurile normale se cariotipează 2-3 metafaze. În cazul
+prezenței unei anomalii de număr sau de structură se analizează mai
+multe metafaze anormale. De asemenea, dacă există mai multe clone,
+se recomandă cel puţin două cariotipuri pentru fiecare linie celulară.
+2. Metode directe
+2.1. Evidenţierea cromozomilor umani din măduva osoasă
+hematogenă
+Scopul acestei medode este de a identifica anomaliile
+cromozomiale în celulele hematopoietice. De obicei este folosită
+pentru studiul cromozomilor în afecţiuni hematologice, ca de exemplu
+în leucemii.
+23

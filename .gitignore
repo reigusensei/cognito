@@ -1,0 +1,20 @@
+# Git local pentru Cognito (Octopus, 11.12.2026). Versiunile vechi se șterg și se recuperează de aici.
+# Aplicatia/ are propriul Git (cu Tyto-nou ca worktree).
+Aplicatia/
+# Regenerabile sau efemere
+Lucru/
+Sistem/.copii/
+Echipa/Coada/stare/
+Echipa/Coada/log/
+Echipa/Predari/
+Echipa/Imagini/
+__pycache__/
+node_modules/
+*.log
+.DS_Store
+# Baza are copiile ei rotite în Sistem/.copii/; în Git intră datele text (JSON, JSONL, hărțile)
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.lock

@@ -1,0 +1,32 @@
+Figura nr. 17. Duplicaţie în tandem şi tandem inversat
+dm ro 0
+A A A
+B IB B
+& :C E
+D ID D
+az | i [=
+ori IE] isi
+E
+A i i Ei
+Cele mai frecvente duplicaţii sunt: dup12q, care produce sindromul
+Pallister şi dup17q, care determină boala Charcot-Marie-Tooth.
+2.4. inversiile
+Inversiile (inv) sunt rearanjări care afectează un singur cromozom
+şi se caracterizează prin modificarea poziției normale a unui segment
+cromozomial (figura nr .18).
+Figura nr. 18. Inversie
+1 2 3-4 5 6
+normal TIE ET AERIENI ces ora : 7 ae rate Metz
+inversie | LU , & | S i : 2 £
+Poze Ep EIN 4 METER
+Inversiile rezultă prin ruperea cromozomului în două puncte,
+urmată de rotirea fragmentului intermediar cu 180" şi reunirea
+fragmentelor. În funcţie de localizarea punctelor de ruptură, inversiile
+se clasifică în:
++ Inversii paracentrice: cele două puncte de ruptură sunt
+situate pe acelaşi braţ, iar fragmentul rotit nu conţine
+centromerul (figura nr. 19), morfologia cromozomului rămâne
+nemodificată.
++ |Inversii pericentrice: cele două puncte de ruptură sunt
+situate pe braţe diferite, de o parte şi de alta a centromerului,
+63

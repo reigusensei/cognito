@@ -1,0 +1,400 @@
+#!/usr/bin/env python3
+"""Probe izolate pentru dirijor. Toate scrierile merg în /tmp."""
+import csv
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+from dirijor import COLOANE_VECHI, Dirijor, SCRIPT, VERDICTE, reluare_la
+
+LUCRATOR = r"""
+import json, os, sys, time
+from pathlib import Path
+
+def emit(**event):
+    print(json.dumps(event), flush=True)
+
+mode = os.environ["COGNITO_PROBA"]
+calls = Path("apeluri")
+with calls.open("a") as f:
+    f.write(json.dumps(sys.argv[1:]) + "\n")
+worker = Path(sys.argv[0]).name
+limited = mode in ("ora", "fara_ora") and len(calls.read_text().splitlines()) == 1
+if worker == "codex":
+    emit(type="thread.started", thread_id="sesiune-codex")
+    if limited:
+        reason = "Usage limit; try again at 23:59" if mode == "ora" else "Usage limit"
+        emit(type="turn.failed", error={"message": reason}, usage={"input_tokens": 2, "output_tokens": 0})
+        sys.exit(1)
+    emit(type="item.completed", item={"type": "agent_message", "text": "Rezultat Codex"})
+    emit(type="turn.completed", usage={"input_tokens": 10, "cached_input_tokens": 3,
+                                      "output_tokens": 5, "reasoning_output_tokens": 2})
+elif worker == "claude":
+    emit(type="result", subtype="success", is_error=False, session_id="sesiune-claude",
+         result="Rezultat Claude", usage={"input_tokens": 10, "output_tokens": 5,
+                                         "cache_read_input_tokens": 2})
+else:
+    uz = {"total_tokens": 13}
+    raspuns, refuz = "Rezultat agy", []
+    if "Etapa" in sys.argv[2]:
+        prompt = sys.argv[2]
+        assert "- p069.png\n" in prompt
+        assert Path("p069.png").is_file()
+        assert str(Path.cwd().resolve()) not in prompt
+        assert "verdicte.json" in prompt
+        assert "verdicte-gemini.json" not in prompt
+        faza_chei = "Etapa 1" in prompt
+        assert Path("propunere.json").exists() != faza_chei
+        cale = Path("verdicte.json")
+        doc = json.loads(cale.read_text())
+        v = doc["id"]
+        if faza_chei:
+            assert v["cheia_din_sursa"] is None
+            v["cheia_din_sursa"] = "AC"
+        else:
+            assert v["cheia_din_sursa"] == "AC"
+            v.update(verdict="ok", motiv="Probă", pagina=69)
+            if mode == "schimba_cheia":
+                v["cheia_din_sursa"] = "AB"
+        cale.write_text(json.dumps(doc))
+        apel = len(calls.read_text().splitlines())
+        uz = {"input_tokens": 30, "cache_read_tokens": 20, "output_tokens": 10,
+              "thinking_tokens": 3, "total_tokens": 40}
+        if (mode == "refuz" and apel == 1) or (mode == "refuz_comparatie" and apel == 2):
+            refuz = [{"action": "read_file"}]
+        if mode == "gol" or (mode == "gol_comparatie" and not faza_chei):
+            raspuns = "  "
+        if mode == "partial":
+            emit(event="step_update", step_update={"step_index": 1, "state": "DONE", "usage": uz})
+            sys.exit(1)
+    emit(event="result", result={"conversation_id": "sesiune-agy", "status": "SUCCESS",
+                                 "response": raspuns, "usage": uz, "denied_actions": refuz})
+if mode == "oprire":
+    Path("rezultat-produs").touch()
+    time.sleep(60)
+"""
+
+
+class ProbeDirijor(unittest.TestCase):
+    def setUp(self):
+        self.dosar = Path(tempfile.mkdtemp(prefix="cognito-dirijor-", dir="/tmp"))
+        self.d = Dirijor(self.dosar)
+        self.d.coada.mkdir(parents=True)
+        self.d.stari.mkdir()
+        (self.d.coada / "_comun.md").write_text("Reguli de probă.\n")
+        binare = self.dosar / "bin"
+        binare.mkdir()
+        for worker in ("codex", "claude", "agy"):
+            self.executabil(binare / worker, LUCRATOR)
+        self.executabil(binare / "pgrep", "raise SystemExit(1)\n")
+        self.executabil(binare / "ccusage", """import json, sys
+assert '--json' in sys.argv and 'session' in sys.argv
+sessions = [{"sessionId": "sesiune-codex", "totalTokens": 42},
+            {"sessionId": "alta-sesiune", "totalTokens": 9000}] if sys.argv[1] == "codex" else []
+print(json.dumps({"sessions": sessions}))
+""")
+        env = patch.dict(os.environ, {"PATH": f"{binare}:{os.environ['PATH']}", "COGNITO_PROBA": "succes"})
+        env.start()
+        self.addCleanup(env.stop)
+
+    def executabil(self, cale, sursa):
+        cale.write_text(f"#!{sys.executable}\n" + sursa)
+        cale.chmod(0o700)
+
+    def sarcina(self, nr="1", worker="codex", dupa=""):
+        (self.d.coada / f"{nr}-proba.md").write_text(
+            f"Lucrător: {worker}\nEfort: high\nDosar: {self.dosar}\nDepinde de: {dupa}\n\n# Probă\n"
+        )
+
+    def apeluri(self):
+        return [json.loads(x) for x in (self.dosar / "apeluri").read_text().splitlines()]
+
+    def consum(self):
+        return (self.d.echipa / "Consum.tsv").read_text().splitlines()
+
+    def randuri_consum(self):
+        return list(csv.DictReader(self.consum(), delimiter="\t"))
+
+    def test_apis_local_publica_candidati_o_singura_data_si_respecta_pauza(self):
+        dosar = self.dosar / "Sistem/local"
+        dosar.mkdir(parents=True)
+        self.executabil(self.dosar / "bin/ollama", "raise SystemExit(99)\n")
+        (dosar / "apis_local.py").write_text("""
+import json, sys
+from pathlib import Path
+assert sys.argv[1:5] == ['--text-ocr', 'Texte cu spații', '--pagini', '51-57']
+assert Path(sys.argv[-1]).read_text() == 'copie'
+with Path('apeluri').open('a') as f:
+    f.write(json.dumps(sys.argv[1:]) + '\\n')
+print(json.dumps(dict(model='apis-local-v2:latest', pagini=[{'pagina': 51}],
+                      secunde=0.25, tokeni_intrare=7, tokeni_iesire=5,
+                      candidati=[{'potriviri_registru': []}], respinse=[])))
+""", encoding="utf-8")
+        registru = dosar.parent / "registru_apis.json"
+        registru.write_text("copie", encoding="utf-8")
+        (self.d.coada / "8-apis-local.md").write_text(
+            "Tip: apis-local\nText OCR: Texte cu spații\nPagini: 51-57\n\n# Probă\n",
+            encoding="utf-8",
+        )
+        pauza = self.d.echipa / "PAUZA"
+        pauza.touch()
+        with self.assertRaisesRegex(RuntimeError, "pauză"):
+            self.d.ruleaza("8")
+        pauza.unlink()
+        self.assertEqual(self.d.ruleaza("8"), 0)
+        self.assertEqual(self.d.ruleaza("8"), 0)
+        self.assertEqual("publicat", self.d.citeste_stare("8")["faza"])
+        self.assertEqual("12", self.randuri_consum()[0]["tokeni"])
+        self.assertEqual(1, len(self.apeluri()))
+        self.assertEqual("copie", registru.read_text(encoding="utf-8"))
+        rezultat = self.d.marcaj("8").parent / "candidati.json"
+        self.assertEqual("apis-local-v2:latest", json.loads(rezultat.read_text())["model"])
+
+    def test_succes_si_consum_pe_incercare(self):
+        tsv = self.d.echipa / "Consum.tsv"
+        vechi = "2026-01-01 17:00\t0-vechi\tcodex\thigh\t900\t6"
+        tsv.write_text(COLOANE_VECHI + "\n" + vechi + "\n")
+        for nr, cli, asteptat in (("1", "codex", "15"), ("2", "claude", "17"), ("3", "agy", "13")):
+            with self.subTest(cli=cli):
+                self.sarcina(nr, cli)
+                self.assertEqual(self.d.ruleaza(nr), 0)
+                self.assertEqual(self.d.ruleaza(nr), 0)
+                self.assertEqual(self.d.citeste_stare(nr)["faza"], "publicat")
+                self.assertEqual(self.randuri_consum()[-1]["tokeni"], asteptat)
+                self.assertEqual(self.randuri_consum()[-1]["rezultat"], "produs")
+        self.assertEqual(self.consum()[1], vechi + "\t" * 6)
+        codex = self.randuri_consum()[1]
+        self.assertEqual([codex[k] for k in ("intrare_fara_cache", "cache", "iesire", "rationament")],
+                         ["7", "3", "3", "2"])
+        self.assertEqual(len(self.apeluri()), 3)
+        self.assertIn("workspace-write", self.apeluri()[0])
+        self.assertIn('approval_policy="never"', self.apeluri()[0])
+        self.assertIn("dontAsk", self.apeluri()[1])
+        self.assertIn("--sandbox", self.apeluri()[2])
+
+    def proba_limita(self, mod, text_limita):
+        self.sarcina()
+        os.environ["COGNITO_PROBA"] = mod
+        ceas = time.time()
+        asteptat = None
+
+        def somn(secunde):
+            nonlocal ceas, asteptat
+            stare = self.d.citeste_stare("1")
+            if asteptat is None:
+                prima = self.d.marcaj("1").parent / stare["log"]
+                asteptat = reluare_la(text_limita, prima.stat().st_mtime)
+                self.assertEqual(stare["reluare"], asteptat)
+                self.assertEqual(len(self.apeluri()), 1)
+            ceas = min(asteptat, ceas + secunde)
+            self.assertLessEqual(secunde, 60)
+
+        with patch("dirijor.time", SimpleNamespace(time=lambda: ceas, sleep=somn)), \
+                patch.object(self.d, "stare"):
+            self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertIsNotNone(asteptat)
+        self.assertEqual(len(self.apeluri()), 2)
+        self.assertIn("resume", self.apeluri()[1])
+        self.assertIn("sesiune-codex", self.apeluri()[1])
+        self.assertEqual([r["rezultat"] for r in self.randuri_consum()], ["limita", "produs"])
+        self.assertEqual([r["tokeni"] for r in self.randuri_consum()], ["2", "15"])
+
+    def test_limita_cu_ora(self):
+        self.proba_limita("ora", "Try again at 23:59")
+        acum = datetime(2026, 12, 10, 23, 50).timestamp()
+        self.assertEqual(datetime.fromtimestamp(reluare_la("Try again at 00:17", acum)),
+                         datetime(2026, 12, 11, 0, 17))
+
+    def test_limita_fara_ora(self):
+        self.proba_limita("fara_ora", "Usage limit")
+        self.assertEqual(reluare_la("Usage limit", 100), 1900)
+
+    def test_oprire_dupa_evenimentul_final(self):
+        self.sarcina()
+        comanda = [sys.executable, str(SCRIPT), "--dosar", str(self.dosar), "_ruleaza", "1"]
+        env = {**os.environ, "COGNITO_PROBA": "oprire"}
+        proc = subprocess.Popen(comanda, env=env, start_new_session=True)
+        try:
+            termen = time.monotonic() + 10
+            while not (self.dosar / "rezultat-produs").exists():
+                self.assertIsNone(proc.poll())
+                self.assertLess(time.monotonic(), termen)
+                time.sleep(0.01)
+            self.assertEqual(self.d.citeste_stare("1")["faza"], "in_lucru")
+        finally:
+            os.killpg(proc.pid, signal.SIGKILL)
+            proc.wait(timeout=5)
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(len(self.apeluri()), 1)
+        self.assertEqual(len(self.consum()), 2)
+        f = self.d.marcaj("1").parent / "rezultat.md"
+        self.assertEqual(f.read_text(), "Rezultat Codex\n")
+
+        # Și o întrerupere între scrierea TSV și marcajul final poate fi reluată.
+        stare = self.d.citeste_stare("1")
+        stare.update(faza="produs", rezultat="Rezultat Codex")
+        self.d.salveaza("1", stare)
+        inainte = f.stat().st_mtime_ns
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(len(self.apeluri()), 1)
+        self.assertEqual(len(self.consum()), 2)
+        self.assertEqual(f.stat().st_mtime_ns, inainte)
+
+    def test_dependente_pueue_si_tyto(self):
+        self.sarcina("1", dupa="2, 3")
+        self.sarcina("2", dupa="3")
+        self.sarcina("3")
+        comenzi = []
+
+        def pueue(*args):
+            comenzi.append(args)
+            return str(len(comenzi)) if args[0] == "add" else ""
+
+        with patch.object(self.d, "porneste_daemon", return_value={"groups": {"default": {}}, "tasks": {}}), \
+                patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "stare"):
+            self.d.adauga(["1"])
+        self.assertEqual(comenzi[0], ("parallel", "1"))
+        self.assertNotIn("--after", comenzi[1])
+        self.assertEqual(comenzi[2][comenzi[2].index("--after") + 1:-2], ("2",))
+        self.assertEqual(comenzi[3][comenzi[3].index("--after") + 1:-2], ("3", "2"))
+        self.assertEqual(comenzi[4], ("start",))
+        with patch("dirijor.tyto_deschis", return_value=True):
+            with self.assertRaisesRegex(RuntimeError, "Tyto"):
+                self.d.adauga(["3"])
+            self.assertEqual(self.d.ruleaza("3"), 75)
+        with patch("dirijor.shutil.which", return_value=None):
+            self.assertEqual(self.d.ruleaza("3"), 127)
+        self.assertEqual(self.d.citeste_stare("3")["faza"], "cli_lipsa")
+
+    def test_stare(self):
+        sistem = self.dosar / "Sistem"
+        sistem.mkdir()
+        registru = json.dumps({"grile": {"verificat": 3, "nesigur": 5},
+                               "cerinte": {"acoperite": 2, "total": 4, "testate": 1, "confirmate": 0}})
+        (sistem / "registru.py").write_text(f"print({registru!r})\n")
+        shutil.copy(SCRIPT.parent.parent / "Sistem/apis.py", sistem)
+        (self.dosar / "Harta").mkdir()
+        (self.dosar / "Harta/Harta_cunoasterii.md").touch()
+        loturi = {f"Genetică#{nr}": {"nr": nr, "materie": "Genetică", "data": "2026-12-10"} for nr in range(1, 5)}
+        (sistem / "registru_apis.json").write_text(json.dumps(
+            {"loturi": loturi, "elemente": [{"lot": i} for i in loturi]}))
+        (sistem / "lexic.json").write_text(json.dumps({
+            "tyto_app": {"stari_loturi": {"Genetică#1": "activ", "Genetică#2": "pauza", "Genetică#4": "activ"}}
+        }))
+        self.sarcina()
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        date = {"groups": {"default": {"status": "Running"}}, "tasks": {
+            "1": {"id": 1, "label": "1-proba", "status": {"Done": {"result": "Success"}}},
+            **{str(i): {"id": i, "label": f"{i}-proba", "status": {"Queued": {}}} for i in range(2, 20)},
+        }}
+        with patch.object(self.d, "pueue", return_value=json.dumps(date)):
+            pagina = self.d.stare().read_text()
+        for fragment in ("3 verificate, 5 nesigure", "2/4 cu itemi verificați",
+                         "în pauză (1) Genetică #2", "deschis (2) Genetică #1, Genetică #4",
+                         "în așteptare (1) Genetică #3", "19-proba — Queued",
+                         "alte sarcini", "15 tokeni în 1 rulare"):
+            self.assertIn(fragment.lower(), pagina.lower())
+        for sursa in ("SQLite", "Tyto", "Coada Pueue"):
+            self.assertRegex(pagina, rf"{sursa}[^\n]*\d{{2}}:\d{{2}}:\d{{2}}")
+        self.assertLessEqual(len(pagina.splitlines()), 25)
+
+    def test_stare_afiseaza_predarile_din_propriile_fise(self):
+        dosar = self.d.echipa / "Predari"
+        dosar.mkdir()
+        fisa = {"id": "123456abcdef", "subiect": "Revizia pilot",
+                "traseu": ["gemini", "andrei"], "evenimente": [{"stare": "blocat"}]}
+        cale = dosar / "123456abcdef.json"
+        initial = json.dumps(fisa)
+        cale.write_text(initial, encoding="utf-8")
+        (self.d.echipa / "PAUZA").touch()
+        with patch.object(self.d, "pueue", return_value='{"groups": {}, "tasks": {}}'):
+            pagina = self.d.stare().read_text(encoding="utf-8")
+        self.assertIn("Producția Cognito este în pauză", pagina)
+        self.assertIn("`123456abcdef` Revizia pilot · blocată · la gemini.", pagina)
+        self.assertIn("Coada Pueue", pagina)
+        self.assertEqual(initial, cale.read_text(encoding="utf-8"))
+
+    def pachet_verificare(self, mod, *, imagine=True):
+        os.environ["COGNITO_PROBA"] = mod
+        self.sarcina(worker="agy")
+        sarcina = self.d.coada / "1-proba.md"
+        sarcina.write_text("Tip: verificare\nProfil: proba\n" + sarcina.read_text())
+        pachet = self.dosar / "Lucru/pachet"
+        pachet.mkdir(parents=True)
+        (pachet / "pachet.md").write_text("![Scanul paginii 69](p069.png)\n")
+        if imagine:
+            (pachet / "p069.png").touch()
+        (pachet / VERDICTE).write_text(json.dumps({"id": {"amprenta": "123", "cheia_din_sursa": None}}))
+        sistem = self.dosar / "Sistem"
+        sistem.mkdir()
+        (sistem / "pachet_verificare.py").write_text(f"""import json, sys
+from pathlib import Path
+pachet = Path({str(pachet)!r})
+if sys.argv[1] == "pregateste":
+    assert "--fara-propunere" in sys.argv
+    print(pachet)
+else:
+    verdicte = json.loads((pachet / {VERDICTE!r}).read_text())
+    assert verdicte["id"]["cheia_din_sursa"] == "AC"
+    stare = json.loads(Path("Echipa/Coada/stare/1/stare.json").read_text())
+    assert stare["chei_fixate"] == {{"id": "AC"}}
+    print(json.dumps({{"grile": {{"id": {{"cheie": "AB"}}}}}}))
+""")
+        return pachet
+
+    def proba_refuz(self, mod, rezultate):
+        pachet = self.pachet_verificare(mod)
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
+        self.assertEqual(len((pachet / "apeluri").read_text().splitlines()), 3)
+        self.assertEqual([r["rezultat"] for r in self.randuri_consum()], rezultate)
+        self.assertEqual(self.randuri_consum()[0]["iesire"], "7")
+        self.assertEqual(self.randuri_consum()[0]["tokeni"], "60")
+
+    def test_reia_refuzul_in_etapa_cheilor(self):
+        self.proba_refuz("refuz", ["reluare_verificare", "chei_fixate", "produs"])
+
+    def test_reia_refuzul_in_etapa_comparatiei(self):
+        self.proba_refuz("refuz_comparatie", ["chei_fixate", "reluare_verificare", "produs"])
+
+    def test_raspuns_gol_de_doua_ori(self):
+        pachet = self.pachet_verificare("gol")
+        self.assertEqual(self.d.ruleaza("1"), 1)
+        self.assertEqual(self.d.ruleaza("1"), 1)
+        self.assertEqual(len((pachet / "apeluri").read_text().splitlines()), 2)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "neconfirmat")
+        self.assertEqual([r["rezultat"] for r in self.randuri_consum()], ["reluare_verificare", "neconfirmat"])
+        self.assertFalse((pachet / "propunere.json").exists())
+
+    def test_cmp_nu_poate_schimba_cheia(self):
+        self.pachet_verificare("schimba_cheia")
+        self.assertEqual(self.d.ruleaza("1"), 1)
+        stare = self.d.citeste_stare("1")
+        self.assertIn("chei modificate", stare["motiv"])
+        self.assertEqual(stare["chei_fixate"], {"id": "AC"})
+
+    def test_imagine_lipsa_opreste_inainte_de_cli(self):
+        pachet = self.pachet_verificare("succes", imagine=False)
+        self.assertEqual(self.d.ruleaza("1"), 1)
+        self.assertIn("p069.png", self.d.citeste_stare("1")["motiv"])
+        self.assertFalse((pachet / "apeluri").exists())
+
+    def test_consum_partial_fara_eveniment_terminal(self):
+        self.pachet_verificare("partial")
+        self.assertEqual(self.d.ruleaza("1"), 1)
+        rand, = self.randuri_consum()
+        self.assertEqual((rand["rezultat"], rand["cache"], rand["rationament"]), ("neconfirmat", "20", "3"))
+
+
+if __name__ == "__main__":
+    unittest.main()

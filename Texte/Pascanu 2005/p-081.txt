@@ -1,0 +1,38 @@
+Semnul + sau — are semnificaţie diferită: când este situat înaintea
+numărului unui cromozom arată că un cromozom dat este în plus sau
+în minus; situat după semnul p sau q indică prezența în exces sau în
+minus a materialului genetic.
+Autozomii sunt specificaţi numai atunci când sunt implicaţi într-o
+anomalie. Absența unui autozom sau existența unuia suplimentar, se
+notează cu semnele - sau +, plasate înaintea numărului ce
+desemnează cromozomul respectiv şi după cromozomii sexuali. De
+exemplu:
+47,XX,+21 - cariotip anormal prin prezenţa unui cromozom 21
+suplimentar, la o persoană de sex feminin sau 47
+cromozomi, la o persoană cu sex genetic feminin şi un
+cromozom 21 suplimentar (trisomie 21).
+46,XX/45,XX,-21 - mozaic cromozomial cu două linii celulare
+una normală (46,XX) şi o linie cu monosomie 21 (45,XX,-21)
+la o presoană de sex feminin.
+46,XY,10q+ - cariotip anormal al unei persoane de sex genetic
+masculin cu 46 cromozomi şi cu crştere a lungimii braţului
+lung a cromozomului 10.
+46,XX,21q- - cariotip anormal al unei persoane, de sex
+genetic feminin cu 46 cromozomi şi cu o deleţie a brațului
+lung a cromozomului 21.
+46,X,dic(Y) - cariotip anormal, sex genetic masculin incluzând
+un cromozom X şi un cromozom Y dicentric sau 46
+cromozomi, la o persoană de sex genetic masculin, cu un
+cromozom Y dicentric.
+46,X,i(Xq) - 46 cromozomi, la o persoană de sex genetic
+feminin cu un cromozom X normal şi un izocromozom pentru
+braţul lung al unui cromozom X.
+46,XY,r(21) - 46 cromozomi, la o persoană de sex genetic
+masculin, cu un cromozom 21 în formă de inel.
+46,XY,inv(5pta-) - 46 cromozomi, la o persoană de sex
+genetic masculin, cu o inversie pericentrică a cromozomului
+5, a cărei consecință este o creştere a dimensiunii braţului
+scurt şi o reducere a brațului lung.
+46,XX,t(3p-;12q+) - 46 cromozomi, la o persoană de sex
+genetic feminin care prezintă o translocaţie între brațul scurt
+8l

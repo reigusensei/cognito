@@ -1,0 +1,26 @@
+polimerazei şi al celor patru tipuri de dezoxiribonucleotide,
+cu condiţia ca în fiecare eprubetă un alt tip de
+dezoxiribonucleotid să fie înlocuit cu un
+didezoxiribonucleotid corespunzător.
+3. Electroforeză în gel care permite separarea fragmentelor de
+lungimi diferite — oprirea creşterii lanțului prin incorporare de
+dideoxiribonucleotid indică prezenţa bazei corespunzătoare.
+4. Citirea directă a secvenței nucleotidice pornind de la
+fragmentul cel mai scurt migrat cel mai distal,
+Figura nr. 39. Metoda enzimatică de secvențiere ADN
+GA CT Secvența
+QMRDNOP»A
+Automatizarea metodei respectiv înlocuirea marcării radioactive cu
+fluorocromi permite o analiză rapidă şi sigură.
+9.2. Metoda chimică
+Etapele secvențierii prin metoda chimică sunt:
+1. Îndepărtarea grupării fosfat la capătul 5' cu fosfatază
+alcalină la nivelul ambelor capete ale lanţului bicatenar şi
+marcarea acestora cu fosfat radioactiv.
+2. Denaturarea moleculei ADN dublu catenare şi separarea
+celor două lanţuri monocatenare prin electroforeză.
+3. Tratarea, în patru eprubete, cu patru tipuri de agenți
+chimici (piperidină, acid fumaric, hidrazină +/- NaCI) care
+îndepărtează specific bazele G sau C respectiv purinele
+sau pirimidinele:G; G şi A; C; C şi T.
+142

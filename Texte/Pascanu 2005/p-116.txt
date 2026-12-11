@@ -1,0 +1,39 @@
+corepunzătoare unui anumit aglutinogen sunt descrise patru grupe
+sanguine: 0, A, B, AB.
+Antigenele din sistemul ABO sunt complexe membranare
+glicosfingolipidice, antigenitatea fiind determinată de restul glucidic.
+Există două gene, aflate în relaţie de epistazie, care codifică sisteme
+enzimatice ce acţionează asupra unui precursor comun sfingolipidic,
+denumit şi paraglobozid.
+Gena H, localizată la nivelul cromozomului 19913, codifică o fucozil
+transferază, care asigură ataşarea unei molecule de fucoză la
+galacoza terminală a paraglobozidului, luînd naştere astfel antigenul
+H,
+Asupra acestui antigen acţionează enzimele codificate de una din
+alele genei | situată pe cromozomul 9q34. Din punct de vedere
+practic, la nivelul acestui locus, contează alele A1, A2, B, denumite
+alele majore.
+Genele A şi B se găsesc în populația umană în serii polialelice:
+> A1, A2, A3, M4, Ab etc
+> B,B3, ete
+Alelele minore, de la A3 şi respectiv B3, guvernează sinteza unor
+antigene slabe, care nu se determină în mod obişnuit, indivizii fiind
+considerați de grup 0.
+Alelele A1 şi A2 dau naştere antigenelor corespunzătoare prin
+intermediul unei glicozil transferaze ce ataşează un rest de N-
+acetilglucozamină la antigenul H. Prin fixarea unei molecule de D-
+galactoză la acelaşi antigen H se obține antigenul B, enzima
+catalizatoare fiind codificată de alela B. Alea 0 nu produce nici o
+enzimă activă, astfel antigenul H va rămâne nemodificat.
+Între alele existente pe locusul 9q34 există următoarele relaţii de
+dominanţă/recesivitate sau codominanță:
+o Gena A1 este dominantă față de gena A2,
+o AT şi A2 sunt codominante în raport cu B,
+o Alele A1, A2, B sunt dominante față de 0.
+Indivizii homozigoți recesivi, cu genotip hh, provenit din mutații
+inactivatoare ale genei H, nu pot transforma precursorul sfingolipidic în
+antigen H, astfel ei nu au pe hematii nici un fel de antigene. Aceste
+persoane au fenoiip 0 indiferent de ce alelă au pe locusul | şi sunt
+considerate a avea fenotip Bombay. Ei au în ser aglutinine alfa şi beta,
+putînd masca prin lipsa antigenului H prezența unor alele dominante
+116

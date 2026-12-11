@@ -1,0 +1,37 @@
+11. Identificarea genelor
+Stabilirea celor peste 25 000 de gene umane existente,
+reprezentînd aproximativ 5 % din genom, poate fi realizată prin mai
+multe strategii.
+În cazul cunoaşterii secveniei de nucleotide, anumite particularități
+generale ale structurii genelor ajută la recunoaşterea secvențelor
+exprimate (codonii START şi STOP, secvențele promotor, secvențele
+consens care delimitează intronii).
+Identificarea genelor implicate în patologia umană prezintă un
+interes deosebit, şi se poate realiza prin următoarele metode:
+a Clonarea funcţională. În cazurile în care se cunoaşte cauza
+biochimică a bolii, se poate sintetiza cu ajutorul codului genetic
+o sondă de ADN corespunzătoare, marcată fluorescent sau
+radioactiv. Această sondă hibridizează ulterior cu ADN-ul
+provenit de la pacient, şi apariția semnalului fluorescent sau
+radioactiv va permite identificarea genei şi localizarea ei
+cromozomială. Marele dezavantaj constă în lipsa cunoaşterii
+exacte a defectului proteic în majoritatea bolilor.
+a Clonarea poziţională. Studierea famililor afectate de o
+anumită boală permite identificarea unor markeri genetici care
+cosegregă cu boala la membrii familiei. Cauza cosegregării
+fiind înlănțuirea markerului şi a genei implicate în realizarea
+bolii, devine posibilă aprecierea localizării acesteia în genom,
+pe cromozomi.
+a Clonarea pozițională-funcţională. Asocierea bolii cu markeri
+genetici polimorfi în familiile afectate permite clonarea şi
+secvențierea acestor regiuni, iar din secvența polinucleotidică
+pe baza codului genetic se poate deduce secvenţa de
+aminoacizi implicată în realizarea tulburărilor biochimice
+apărute.
+12. Studiul moleculelor de ARN
+Analog cu metodele de analiză ADN, s-au elaborat tehnici pentru
+studiul direct al moleculelor de ARN mesager (RT-PCR, Northern
+blotting), ceea ce permite analiza expresiei genice. Trebuie menţionat
+însă, că analiza moleculelor de ARN este mult mai dificilă, ARN-ul fiind
+foarte sensibil la acţiunea ARN-azelor.
+144

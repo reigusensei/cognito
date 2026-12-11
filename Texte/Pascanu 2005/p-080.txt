@@ -1,0 +1,37 @@
+Tabelul nr. 6. Simboluri utilizate în descrierea cariotipului
+(Conferința ISCN 1995)
+SIMBOL DEFINIȚIE
+A-G grupele cromozomiale
+1-22 numărul perechilor autozomale
+X.Y cromozomii sexuali
+1 sau mozaicism (separă liniile de cariotip diferit la
+mos descrierea mozaicismului)
++ sau - Trisomii respectiv monosomii totale sau parţiale
+p braţ scurt (peiit)
+q braț lung (queue)
+ter terminal
+p ter telomer braţ scuri
+q ter telomer braţ lung
+cen centromer
+h heteromorfism sau constricţie secundară
+del deleţie
+dic cromozom dicentric
+dup duplicaţie
+der rearanjament cromozomic (cromozom derivat)
+i izocromozom
+ins inserție
+inv inversie
+fra situs fragil
+mat matern
+pat patern
+mar cromozom marker
+r cromozom inelar
+t translocaţie
+rob translocație Robertsoniană (fuziune centrică)
+rep translocţie reciprocă
+upd disomie uniparentală
+— porțiune nemodificată între două repere
+ruptură cromozomică
+ruptură urmată de reunirea segmentelor
+; separă cromozomii implicaţi
+80

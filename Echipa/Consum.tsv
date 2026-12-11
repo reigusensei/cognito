@@ -1,0 +1,15 @@
+data	sarcina	lucrator	efort	tokeni	minute	intrare_fara_cache	cache	iesire	rationament	rezultat	incercare
+2026-12-10 12:43	2-pachet-verificare	codex	high	108270	11						
+2026-12-10 12:52	3-loturi	codex	high	111543	9						
+2026-12-10 13:03	4-pregateste	codex	high	111033	11						
+2026-12-10 13:08	4b-productie-sectiune	codex	medium	69310	5						
+2026-12-10 13:13	7-text-pdf	codex	medium	66001	4						
+2026-12-10 13:17	6-tyto-logica-comuna	codex	high	103027	4						
+2026-12-10 14:51	6-tyto-logica-comuna	codex	high	155846	10						
+2026-12-10 15:00	5-dirijor	codex	high	128550	9						
+2026-12-10 19:02	10-dirijor-agy	codex	high	1484111	6						
+2026-12-10 19:08	9-capitolul-5	codex	medium	703215	5						
+2026-12-10 19:19	9b-capitolul-6	codex	medium	2601484	11						
+2026-12-10 19:49	11-verificare-c5	agy	xhigh	811110	5						
+2026-12-10 19:49	11b-verificare-c6	agy	xhigh	182285	0.508	70756	108925	1003	1601	neconfirmat	f4749604d2644b6288fa1729a13b8726
+2026-12-10 21:01	12-verificare-robusta	codex	high	3151015	10

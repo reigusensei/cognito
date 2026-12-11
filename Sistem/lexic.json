@@ -1,0 +1,2585 @@
+{
+ "elemente": {
+  "t:satelit (sat)": {
+   "element": "satelit (sat)",
+   "exclus": "2026-12-01T15:11:53"
+  },
+  "date:gen-lp12-5a-05": {
+   "element": "egală",
+   "exclus": "2026-12-02T15:47:27"
+  },
+  "date:gen-lp12-3-05": {
+   "element": "(p + q)/(q/p)",
+   "glosa_neclara": "2026-12-02T16:43:38",
+   "motiv_neclar": "Cand spuneam ancora ma referam la ce se foloseste, sa ii dau un sens. nu stiu daca ma intelegi",
+   "neclar_rezolvat": "2026-12-09",
+   "neclar_nota": "corectat 2026-12-08: nota spune la ce folosește formula; reprodus în aplicație 2026-12-09"
+  },
+  "date:gen-lp12-3-06": {
+   "element": "(p + q)/(22 autozomi + X) × 1000",
+   "glosa_neclara": "2026-12-02T16:46:12",
+   "motiv_neclar": "Eu zic ca era buna si asta.",
+   "neclar_rezolvat": "2026-12-09",
+   "neclar_nota": "„23 cromozomi” era corect: varianta greșită a devenit „46 cromozomi” (2026-12-08), iar „(p + q)/(23 cromozomi) × 1000” e acceptat (2026-12-09); reprodus în aplicație"
+  },
+  "date:gen-lp12-3-09": {
+   "element": "substanțele antifolice",
+   "glosa_neclara": "2026-12-02T17:18:58",
+   "motiv_neclar": "ce inseamna anti folic",
+   "neclar_rezolvat": "2026-12-09",
+   "neclar_nota": "corectat 2026-12-08: nota spune ce înseamnă antifolic; reprodus în aplicație 2026-12-09",
+   "treapta": 1,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:13:07"
+  },
+  "date:gen-lp12-1-03": {
+   "element": "1, 3, 16, 19, 20",
+   "glosa_neclara": "2026-12-02T16:46:43",
+   "motiv_neclar": "din nou nu apare ce sunt alesii la 4",
+   "neclar_rezolvat": "2026-12-09",
+   "neclar_nota": "corectat 2026-12-08: nota spune ce sunt celelalte liste; reprodus în aplicație 2026-12-09"
+  },
+  "date:gen-lp12-0-08": {
+   "element": "celulele stem din măduva osoasă, tumorile",
+   "glosa_neclara": "2026-12-02T17:23:43",
+   "motiv_neclar": "mergea cred",
+   "neclar_rezolvat": "2026-12-09",
+   "neclar_nota": "corectat 2026-12-08: varianta „gameții, celulele stem” (apărabilă) înlocuită; reprodus în aplicație 2026-12-09"
+  },
+  "date:gen-lp12-0-04": {
+   "element": "25–200 pb",
+   "glosa_neclara": "2026-12-02T17:25:04",
+   "motiv_neclar": "mergea",
+   "neclar_nota": "deschis: răspunsul scris pe 2026-12-02 nu s-a păstrat, deci cazul nu se poate reproduce; la o nouă semnalare, aplicația salvează acum răspunsul",
+   "treapta": 3,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:12:33"
+  },
+  "date:gen-lp12-16-10": {
+   "element": "mici, metacentrici",
+   "glosa_neclara": "2026-12-02T17:22:38",
+   "motiv_neclar": "era buna",
+   "neclar_rezolvat": "2026-12-09",
+   "neclar_nota": "corectat 2026-12-08: acceptă și „mici metacentrici”, „metacentrici, mici”; reprodus în aplicație 2026-12-09"
+  },
+  "p:juxta-": {
+   "element": "juxta-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:50:59",
+   "greseli_t3": 1,
+   "ultima": "2026-12-09T03:50:59"
+  },
+  "p:limf-": {
+   "element": "limf-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T02:52:39",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T02:52:39"
+  },
+  "p:-ie": {
+   "element": "-ie",
+   "treapta": 3,
+   "stapanit": "2026-12-09T02:53:46",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T02:53:46"
+  },
+  "fl:t:g1": {
+   "element": "G1",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:23:53",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:23:53"
+  },
+  "p:hepat-": {
+   "element": "hepat-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:02:08",
+   "greseli_t3": 1,
+   "ultima": "2026-12-09T19:02:08"
+  },
+  "p:-nem-": {
+   "element": "-nem-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:42:30",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:42:30"
+  },
+  "p:mal-": {
+   "element": "mal-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:51:19",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:51:19"
+  },
+  "p:tri-": {
+   "element": "tri-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T02:54:17",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T02:54:17"
+  },
+  "p:macro-": {
+   "element": "macro-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T02:53:38",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T02:53:38"
+  },
+  "p:uni-": {
+   "element": "uni-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:42:49",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:42:49"
+  },
+  "p:mix-": {
+   "element": "mix-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:51:16",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:51:16"
+  },
+  "p:lepto-": {
+   "element": "lepto-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T02:54:40",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T02:54:40"
+  },
+  "fl:t:bp (pereche de baze)": {
+   "element": "bp",
+   "treapta": 3,
+   "stapanit": "2026-12-09T02:54:06",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T02:54:06"
+  },
+  "p:fito-": {
+   "element": "fito-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:49:26",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:49:26"
+  },
+  "p:diplo-": {
+   "element": "diplo-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:49:00",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:49:00"
+  },
+  "p:fibr-": {
+   "element": "fibr-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:52:44",
+   "greseli_t3": 2,
+   "ultima": "2026-12-09T03:52:44"
+  },
+  "fl:t:kb (kilobaza)": {
+   "element": "kb",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:53:07",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:53:07"
+  },
+  "p:-ada": {
+   "element": "-adă",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:52:07",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:52:07"
+  },
+  "p:a- (an-)": {
+   "element": "a- (an-)",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:42:25",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:42:25"
+  },
+  "fl:t:g2": {
+   "element": "G2",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:51:21",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:51:21"
+  },
+  "p:log-": {
+   "element": "log-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:41:37",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:41:37"
+  },
+  "p:crom-": {
+   "element": "crom-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:52:48",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:52:48"
+  },
+  "p:pro-": {
+   "element": "pro-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:17:05",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:17:05"
+  },
+  "p:-oza": {
+   "element": "-oză",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:02:18",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:02:18"
+  },
+  "p:hetero-": {
+   "element": "hetero-",
+   "treapta": 2,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T02:54:15"
+  },
+  "p:leuc-": {
+   "element": "leuc-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:07:17",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:07:17"
+  },
+  "p:loc-": {
+   "element": "loc-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:52:09",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:52:09"
+  },
+  "p:inter-": {
+   "element": "inter-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:14:27",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:14:27"
+  },
+  "p:hidat-": {
+   "element": "hidat-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:04:11",
+   "greseli_t3": 1,
+   "ultima": "2026-12-09T19:04:11"
+  },
+  "p:andr-": {
+   "element": "andr-",
+   "treapta": 2,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:56:58"
+  },
+  "p:di-": {
+   "element": "di-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:54:24",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:54:24"
+  },
+  "p:re-": {
+   "element": "re-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:54:22",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:54:22"
+  },
+  "p:terat-": {
+   "element": "terat-",
+   "treapta": 3,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:48:23"
+  },
+  "p:dis-": {
+   "element": "dis-",
+   "treapta": 3,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T13:32:51"
+  },
+  "p:domin-": {
+   "element": "domin-",
+   "treapta": 2,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:05:42"
+  },
+  "p:strict-": {
+   "element": "strict-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:04:08",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:04:08"
+  },
+  "p:scop-": {
+   "element": "scop-",
+   "treapta": 3,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-10T16:10:11"
+  },
+  "p:mono-": {
+   "element": "mono-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:54:27",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:54:27"
+  },
+  "p:hexa-": {
+   "element": "hexa-",
+   "treapta": 3,
+   "stapanit": "2026-12-10T16:10:33",
+   "greseli_t3": 0,
+   "ultima": "2026-12-10T16:10:33"
+  },
+  "p:tip-": {
+   "element": "tip-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:21:34",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:21:34"
+  },
+  "p:eu-": {
+   "element": "eu-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:54:21",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:54:21"
+  },
+  "p:mit-": {
+   "element": "mit-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:18:05",
+   "greseli_t3": 1,
+   "ultima": "2026-12-09T19:18:05",
+   "glosa_neclara": "2026-12-09T19:15:56",
+   "raspuns_neclar": "ten",
+   "verdict_neclar": "greșit",
+   "treapta_neclar": 3,
+   "motiv_neclar": "Poate fi si ten, dar nu stiu cum sa facem aici.",
+   "neclar_rezolvat": null
+  },
+  "p:meta-": {
+   "element": "meta-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T13:33:40",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T13:33:40"
+  },
+  "p:ton-": {
+   "element": "ton-",
+   "treapta": 2,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:51:27"
+  },
+  "p:meio-": {
+   "element": "meio-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:20:42",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:20:42"
+  },
+  "p:-plasma": {
+   "element": "-plasmă",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:06:32",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:06:32"
+  },
+  "p:dia-": {
+   "element": "dia-",
+   "treapta": 2,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:51:58"
+  },
+  "p:-iol": {
+   "element": "-iol",
+   "treapta": 2,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:52:16"
+  },
+  "p:-clazic": {
+   "element": "-clazic",
+   "treapta": 2,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:02:42"
+  },
+  "p:post-": {
+   "element": "post-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:13:49",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:13:49"
+  },
+  "fl:t:m-fish": {
+   "element": "M-FISH",
+   "treapta": 3,
+   "stapanit": "2026-12-10T16:10:22",
+   "greseli_t3": 0,
+   "ultima": "2026-12-10T16:10:22"
+  },
+  "p:centr-": {
+   "element": "centr-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T03:55:54",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:55:54"
+  },
+  "p:pachi-": {
+   "element": "pachi-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:02:07",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:02:07"
+  },
+  "p:-gram": {
+   "element": "-gram",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:16:38",
+   "greseli_t3": 1,
+   "ultima": "2026-12-09T19:16:38"
+  },
+  "p:form-": {
+   "element": "form-",
+   "treapta": 3,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:56:08"
+  },
+  "p:-ant": {
+   "element": "-ant",
+   "treapta": 2,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:54:01"
+  },
+  "fl:t:g0": {
+   "element": "G0",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:05:27",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:05:27"
+  },
+  "p:auto-": {
+   "element": "auto-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:16:47",
+   "greseli_t3": 1,
+   "ultima": "2026-12-09T19:16:47"
+  },
+  "fl:t:fish": {
+   "element": "FISH",
+   "treapta": 2,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:54:58"
+  },
+  "p:hem- (hemat-)": {
+   "element": "hem- (hemat-)",
+   "treapta": 3,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:56:13"
+  },
+  "p:caten-": {
+   "element": "caten-",
+   "treapta": 3,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-10T16:10:15"
+  },
+  "t:g0": {
+   "element": "G0",
+   "glosa_neclara": "2026-12-09T03:55:18",
+   "raspuns_neclar": "g0",
+   "verdict_neclar": "corect",
+   "treapta_neclar": 2,
+   "motiv_neclar": "Apare raspunsul.",
+   "neclar_rezolvat": null,
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:35:03"
+  },
+  "p:junct-": {
+   "element": "junct-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:24:08",
+   "greseli_t3": 2,
+   "ultima": "2026-12-09T19:24:08"
+  },
+  "p:-faza": {
+   "element": "-fază",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:14:53",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:14:53"
+  },
+  "p:gon-": {
+   "element": "gon-",
+   "treapta": 2,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:02:55"
+  },
+  "fl:t:fraxe": {
+   "element": "FRAXE",
+   "treapta": 2,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T03:56:31"
+  },
+  "p:-ic": {
+   "element": "-ic",
+   "treapta": 2,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:13:58",
+   "exclus": "2026-12-09T19:14:19"
+  },
+  "p:cit-": {
+   "element": "cit-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:05:24",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:05:24"
+  },
+  "p:zigo-": {
+   "element": "zigo-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:17:47",
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:17:47"
+  },
+  "p:dupl-": {
+   "element": "dupl-",
+   "treapta": 2,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:07:59"
+  },
+  "p:-oid": {
+   "element": "-oid",
+   "treapta": 2,
+   "stapanit": null,
+   "greseli_t3": 0,
+   "ultima": "2026-12-09T19:06:59"
+  },
+  "p:sperm-": {
+   "element": "sperm-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:18:24",
+   "ultima": "2026-12-09T19:18:24"
+  },
+  "p:-om": {
+   "element": "-om",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T16:23:43"
+  },
+  "p:cario-": {
+   "element": "cario-",
+   "treapta": 3,
+   "stapanit": "2026-12-10T16:09:05",
+   "ultima": "2026-12-10T16:09:05"
+  },
+  "p:apt-": {
+   "element": "apt-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:08:32",
+   "ultima": "2026-12-09T19:08:32",
+   "greseli_t3": 1
+  },
+  "p:statmo-": {
+   "element": "statmo-",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:09:58",
+   "greseli_t3": 1
+  },
+  "p:-poie-": {
+   "element": "-poie-",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:02:38"
+  },
+  "p:-ploid": {
+   "element": "-ploid",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:21:17",
+   "ultima": "2026-12-09T19:21:17"
+  },
+  "p:de-": {
+   "element": "de-",
+   "treapta": 3,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:06:43"
+  },
+  "p:multi-": {
+   "element": "multi-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:24:02",
+   "ultima": "2026-12-09T19:24:02"
+  },
+  "p:trans-": {
+   "element": "trans-",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:05:46"
+  },
+  "p:non-": {
+   "element": "non-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:18:18",
+   "ultima": "2026-12-09T19:18:18"
+  },
+  "p:-ina": {
+   "element": "-ină",
+   "treapta": 3,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:07:55"
+  },
+  "p:idio-": {
+   "element": "idio-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:17:35",
+   "ultima": "2026-12-09T19:17:35"
+  },
+  "p:chist-": {
+   "element": "chist-",
+   "treapta": 1,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:09:52"
+  },
+  "p:gin-": {
+   "element": "gin-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:16:16",
+   "ultima": "2026-12-09T19:16:16"
+  },
+  "p:pre-": {
+   "element": "pre-",
+   "treapta": 3,
+   "stapanit": "2026-12-10T15:30:12",
+   "ultima": "2026-12-10T15:30:12"
+  },
+  "fl:t:cgh": {
+   "element": "CGH",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:06:40"
+  },
+  "p:homo- (om-)": {
+   "element": "homo- (om-)",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:21:38",
+   "ultima": "2026-12-09T19:21:38"
+  },
+  "p:zo-": {
+   "element": "zo-",
+   "treapta": 3,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:07:45"
+  },
+  "p:-aza": {
+   "element": "-ază",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:20:59",
+   "ultima": "2026-12-09T19:20:59"
+  },
+  "p:aglutin-": {
+   "element": "aglutin-",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:07:32"
+  },
+  "p:dis- (dys-)": {
+   "element": "dis- (dys-)",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:15:29",
+   "ultima": "2026-12-09T19:15:29"
+  },
+  "p:-ree": {
+   "element": "-ree",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:07:50"
+  },
+  "p:endo-": {
+   "element": "endo-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:20:48",
+   "ultima": "2026-12-09T19:20:48"
+  },
+  "p:-gen": {
+   "element": "-gen",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:23:59",
+   "ultima": "2026-12-09T19:23:59"
+  },
+  "fl:t:nor": {
+   "element": "NOR",
+   "treapta": 3,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:10:09"
+  },
+  "p:-emie": {
+   "element": "-emie",
+   "treapta": 1,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:13:38"
+  },
+  "p:-ida": {
+   "element": "-idă",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:23:55",
+   "ultima": "2026-12-09T19:23:55",
+   "greseli_t3": 1
+  },
+  "fl:t:sce": {
+   "element": "SCE",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:17:58",
+   "ultima": "2026-12-09T19:17:58"
+  },
+  "p:izo-": {
+   "element": "izo-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:15:32",
+   "ultima": "2026-12-09T19:15:32"
+  },
+  "p:gamet-": {
+   "element": "gamet-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:20:57",
+   "ultima": "2026-12-09T19:20:57"
+  },
+  "p:-ten": {
+   "element": "-ten",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:17:51",
+   "ultima": "2026-12-09T19:17:51"
+  },
+  "p:-mer": {
+   "element": "-mer",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:21:21",
+   "ultima": "2026-12-09T19:21:21"
+  },
+  "p:telo-": {
+   "element": "telo-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:21:03",
+   "ultima": "2026-12-09T19:21:03"
+  },
+  "p:ana-": {
+   "element": "ana-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:21:23",
+   "ultima": "2026-12-09T19:21:23"
+  },
+  "p:-som-": {
+   "element": "-som-",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:21:51",
+   "ultima": "2026-12-09T19:21:51"
+  },
+  "t:interfaza": {
+   "element": "interfază",
+   "treapta": 3,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:32:20"
+  },
+  "t:idiograma": {
+   "element": "idiogramă",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:25:12"
+  },
+  "t:homogametic": {
+   "element": "homogametic",
+   "treapta": 3,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:27:36"
+  },
+  "t:diploid": {
+   "element": "diploid",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:30:44",
+   "ultima": "2026-12-09T19:30:44"
+  },
+  "t:nondisjunctie (cromatidiana)": {
+   "element": "nondisjuncție (cromatidiană)",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:32:43",
+   "ultima": "2026-12-09T19:32:43"
+  },
+  "t:diginie": {
+   "element": "diginie",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:28:59",
+   "glosa_neclara": "2026-12-09T19:26:05",
+   "raspuns_neclar": "set de cromozomi în plus de la tată",
+   "verdict_neclar": "greșit",
+   "treapta_neclar": 1,
+   "motiv_neclar": "Folosesc asta deoarece altcumva nu pot semnala, dar -ie, nu l am dominat in piese",
+   "neclar_rezolvat": null
+  },
+  "t:mitoza": {
+   "element": "mitoză",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:11:14",
+   "greseli_t3": 2,
+   "glosa_neclara": "2026-12-10T16:11:23",
+   "raspuns_neclar": "mitoza homotipica",
+   "verdict_neclar": "greșit",
+   "treapta_neclar": 3,
+   "motiv_neclar": "Care ar fi diferenta?",
+   "neclar_rezolvat": null
+  },
+  "t:recombinare cromozomiala („dansul cromozomilor”)": {
+   "element": "recombinare cromozomială („dansul cromozomilor”)",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:28:54"
+  },
+  "t:mitoza homotipica": {
+   "element": "mitoză homotipică",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:30:15",
+   "ultima": "2026-12-09T19:30:15"
+  },
+  "t:telofaza": {
+   "element": "telofază",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:32:31",
+   "ultima": "2026-12-09T19:32:31"
+  },
+  "t:leptoten": {
+   "element": "leptoten",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:32:26",
+   "ultima": "2026-12-09T19:32:26"
+  },
+  "t:diploten": {
+   "element": "diploten",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:27:49"
+  },
+  "t:metacentric": {
+   "element": "metacentric",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:32:57",
+   "ultima": "2026-12-09T19:32:57"
+  },
+  "t:telomeraza": {
+   "element": "telomerază",
+   "treapta": 3,
+   "stapanit": "2026-12-09T19:34:42",
+   "ultima": "2026-12-09T19:34:42",
+   "greseli_t3": 1
+  },
+  "t:mitoza multipolara": {
+   "element": "mitoză multipolară",
+   "treapta": 3,
+   "stapanit": null,
+   "ultima": "2026-12-10T09:29:37"
+  },
+  "t:sce": {
+   "element": "SCE",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:30:18"
+  },
+  "t:endomitoza": {
+   "element": "endomitoză",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:30:59"
+  },
+  "t:autozom": {
+   "element": "autozom",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:31:10"
+  },
+  "t:profaza": {
+   "element": "profază",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:31:41"
+  },
+  "t:uniparental": {
+   "element": "uniparental",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:32:45"
+  },
+  "t:intarziere anafazica": {
+   "element": "întârziere anafazică",
+   "treapta": 3,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:34:49"
+  },
+  "t:cromozom": {
+   "element": "cromozom",
+   "treapta": 3,
+   "stapanit": null,
+   "ultima": "2026-12-10T14:05:24"
+  },
+  "t:telomer": {
+   "element": "telomer",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:32:53"
+  },
+  "t:fecundare": {
+   "element": "fecundare",
+   "treapta": 1,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:33:16"
+  },
+  "t:globuli polari": {
+   "element": "globuli polari",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:33:40"
+  },
+  "t:cromatida": {
+   "element": "cromatidă",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:34:57"
+  },
+  "t:metafaza": {
+   "element": "metafază",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T19:35:16"
+  },
+  "t:gametogeneza": {
+   "element": "gametogeneză",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T22:57:08"
+  },
+  "t:meioza": {
+   "element": "meioză",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-09T22:57:19"
+  },
+  "p:tahi-": {
+   "element": "tahi-",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-10T09:28:33"
+  },
+  "fl:t:vmat2": {
+   "element": "VMAT2",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-10T09:28:44"
+  },
+  "date:gen-lp12-13a-06": {
+   "element": "Tehnica generației a IV-a",
+   "treapta": 3,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:13:16"
+  },
+  "date:gen-pas1-35-03": {
+   "element": "Numărul diploid de cromozomi la cimpanzeu",
+   "treapta": 1,
+   "stapanit": null,
+   "ultima": "2026-12-10T09:29:21",
+   "exclus": "2026-12-10T09:29:26"
+  },
+  "t:pentapeptida": {
+   "element": "pentapeptidă",
+   "treapta": 1,
+   "stapanit": null,
+   "ultima": "2026-12-10T14:05:31"
+  },
+  "p:nucle-": {
+   "element": "nucle-",
+   "treapta": 3,
+   "stapanit": "2026-12-10T15:30:14",
+   "ultima": "2026-12-10T15:30:14"
+  },
+  "p:-diereza": {
+   "element": "-diereză",
+   "treapta": 1,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:08:55"
+  },
+  "p:-blast": {
+   "element": "-blast",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:09:11"
+  },
+  "p:sin-": {
+   "element": "sin-",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:10:04"
+  },
+  "p:cinet-": {
+   "element": "cinet-",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:10:13"
+  },
+  "p:-izare": {
+   "element": "-izare",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:10:27"
+  },
+  "t:diada": {
+   "element": "diadă celulară",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:10:44"
+  },
+  "t:pahiten": {
+   "element": "pahiten",
+   "treapta": 1,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:10:51"
+  },
+  "date:gen-pascanu-c2-020": {
+   "element": "Concentrația soluției de colchicină adăugate în protocolul medular din carte",
+   "treapta": 1,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:11:38"
+  },
+  "date:gen-pascanu-c4-010": {
+   "element": "Câți cromozomi are complementul tetraploid uman?",
+   "treapta": 3,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:11:49"
+  },
+  "date:gen-lp12-1-08": {
+   "element": "Raportul brațelor (R = q/p) la acrocentrici",
+   "treapta": 3,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:11:56"
+  },
+  "date:gen-pascanu-c4-078": {
+   "element": "Câți cromozomi cuprinde setul haploid la om, la p. 41?",
+   "treapta": 3,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:12:09",
+   "glosa_neclara": "2026-12-10T16:12:12",
+   "raspuns_neclar": "23 cromozomi",
+   "verdict_neclar": "corect",
+   "treapta_neclar": 1,
+   "motiv_neclar": "De ce p.41?",
+   "neclar_rezolvat": null
+  },
+  "date:gen-lp12-13a-04": {
+   "element": "Anul generației a III-a (înaltă rezoluție)",
+   "treapta": 3,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:12:23",
+   "exclus": "2026-12-10T16:12:25"
+  },
+  "date:gen-pascanu-c2-040": {
+   "element": "Volumul de heparină menționat pentru recoltarea la macrocultură",
+   "treapta": 1,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:12:41"
+  },
+  "date:gen-pascanu-c4-041": {
+   "element": "Care este pragul vârstei materne citat de ediția 2005 la indicația de diagnostic prenatal pentru Down?",
+   "treapta": 1,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:12:48",
+   "glosa_neclara": "2026-12-10T16:12:50",
+   "raspuns_neclar": "peste 30 de ani",
+   "verdict_neclar": "greșit",
+   "treapta_neclar": 1,
+   "motiv_neclar": "Se citeaza sursa",
+   "neclar_rezolvat": null
+  },
+  "date:gen-lp12-11b-04": {
+   "element": "La vârste înaintate, ce sex predomină",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:13:20"
+  },
+  "date:gen-lp12-16-08": {
+   "element": "Grupa cromozomului X",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:13:23"
+  },
+  "date:gen-lp12-18a-02": {
+   "element": "Ce detectează CGH",
+   "treapta": 1,
+   "stapanit": null,
+   "ultima": "2026-12-10T16:13:37"
+  }
+ },
+ "istoric": [
+  {
+   "moment": "2026-12-09T02:51:35",
+   "cheie": "aplicatie-2026-12-09T02:48:59-r1",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 0,
+   "t3_corecte": 0,
+   "t3_gresiti": [],
+   "greseli": [
+    {
+     "element": "-nem-",
+     "treapta": 1,
+     "tip": "alegere",
+     "raspuns": "miez; bazele azotate ale acizilor"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T02:52:27",
+   "cheie": "aplicatie-2026-12-09T02:48:59-r2",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 0,
+   "t3_corecte": 0,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T02:53:19",
+   "cheie": "aplicatie-2026-12-09T02:48:59-r3",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 1,
+   "t3_corecte": 1,
+   "t3_gresiti": [],
+   "greseli": [
+    {
+     "element": "-adă",
+     "treapta": 1,
+     "tip": "alegere",
+     "raspuns": "acțiunea sau rezultatul ei"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T02:54:07",
+   "cheie": "aplicatie-2026-12-09T02:48:59-r4",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 3,
+   "t3_corecte": 3,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T02:54:42",
+   "cheie": "aplicatie-2026-12-09T02:48:59-r5",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 2,
+   "t3_corecte": 2,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T03:42:46",
+   "cheie": "aplicatie-2026-12-09T03:06:02-r1",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 4,
+   "t3_corecte": 4,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T03:48:02",
+   "cheie": "aplicatie-2026-12-09T03:06:02-r2",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 3,
+   "t3_corecte": 1,
+   "t3_gresiti": [
+    "fibr-",
+    "juxta-"
+   ],
+   "greseli": [
+    {
+     "element": "fibr-",
+     "treapta": 3,
+     "tip": "scriere",
+     "raspuns": "nem"
+    },
+    {
+     "element": "juxta-",
+     "treapta": 3,
+     "tip": "scriere",
+     "raspuns": "apt"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T03:49:21",
+   "cheie": "aplicatie-2026-12-09T03:06:02-r3",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 1,
+   "t3_corecte": 1,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T03:51:17",
+   "cheie": "aplicatie-2026-12-09T03:06:02-r4",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 4,
+   "t3_corecte": 3,
+   "t3_gresiti": [
+    "fibr-"
+   ],
+   "greseli": [
+    {
+     "element": "fibr-",
+     "treapta": 3,
+     "tip": "scriere",
+     "raspuns": "(nu știu)"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T03:51:53",
+   "cheie": "aplicatie-2026-12-09T03:06:02-r5",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 2,
+   "t3_corecte": 2,
+   "t3_gresiti": [],
+   "greseli": [
+    {
+     "element": "andr-",
+     "treapta": 2,
+     "tip": "completare",
+     "raspuns": "andro"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T03:52:51",
+   "cheie": "aplicatie-2026-12-09T03:06:02-r6",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 4,
+   "t3_corecte": 4,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T03:53:48",
+   "cheie": "aplicatie-2026-12-09T03:06:02-r7",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 1,
+   "t3_corecte": 1,
+   "t3_gresiti": [],
+   "greseli": [
+    {
+     "element": "tip-",
+     "treapta": 2,
+     "tip": "completare",
+     "raspuns": "ti["
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T03:54:49",
+   "cheie": "aplicatie-2026-12-09T03:06:02-r8",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 4,
+   "t3_corecte": 4,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T03:55:49",
+   "cheie": "aplicatie-2026-12-09T03:06:02-r9",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 0,
+   "t3_corecte": 0,
+   "t3_gresiti": [],
+   "greseli": [
+    {
+     "element": "andr-",
+     "treapta": 2,
+     "tip": "completare",
+     "raspuns": "andro"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T03:57:20",
+   "cheie": "aplicatie-2026-12-09T03:06:02-r10",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 2,
+   "t3_corecte": 1,
+   "t3_gresiti": [
+    "hepat-"
+   ],
+   "greseli": [
+    {
+     "element": "hepat-",
+     "treapta": 3,
+     "tip": "scriere",
+     "raspuns": "hep"
+    },
+    {
+     "element": "-ic",
+     "treapta": 1,
+     "tip": "alegere",
+     "raspuns": "mic (diminutiv)"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T13:33:41",
+   "cheie": "aplicatie-2026-12-09T12:38:42-r1",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 1,
+   "t3_corecte": 1,
+   "t3_gresiti": [],
+   "greseli": [
+    {
+     "element": "-clazic",
+     "treapta": 2,
+     "tip": "completare",
+     "raspuns": "(nu știu)"
+    },
+    {
+     "element": "gon-",
+     "treapta": 2,
+     "tip": "completare",
+     "raspuns": "gen"
+    },
+    {
+     "element": "-oid",
+     "treapta": 1,
+     "tip": "alegere",
+     "raspuns": "care ține de"
+    },
+    {
+     "element": "caten-",
+     "treapta": 2,
+     "tip": "completare",
+     "raspuns": "(nu știu)"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:02:23",
+   "cheie": "aplicatie-d4606c45-2639-4aab-b1ca-808735b74797",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 4,
+   "t3_corecte": 3,
+   "t3_gresiti": [
+    "hidat-"
+   ],
+   "greseli": [
+    {
+     "element": "hidat-",
+     "treapta": 3,
+     "tip": "scriere",
+     "raspuns": "hiat"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:04:02",
+   "cheie": "aplicatie-8ae90ab1-7f47-4c92-ad5c-97faa9f876ef",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 0,
+   "t3_corecte": 0,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:05:11",
+   "cheie": "aplicatie-98fc7d35-87d5-4a0e-8698-460b81e8d133",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 2,
+   "t3_corecte": 2,
+   "t3_gresiti": [],
+   "greseli": [
+    {
+     "element": "trans-",
+     "treapta": 1,
+     "tip": "alegere",
+     "raspuns": "după (lat.)"
+    },
+    {
+     "element": "domin-",
+     "treapta": 2,
+     "tip": "completare",
+     "raspuns": "(nu știu)"
+    },
+    {
+     "element": "auto-",
+     "treapta": 2,
+     "tip": "completare",
+     "raspuns": "(nu știu)"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": [
+    {
+     "element": "-plasmă",
+     "treapta": 2,
+     "raspuns": "plasm"
+    }
+   ]
+  },
+  {
+   "moment": "2026-12-09T19:06:33",
+   "cheie": "aplicatie-c9e59252-0d70-4438-8c15-f599d4fbbe68",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 3,
+   "t3_corecte": 3,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:07:26",
+   "cheie": "aplicatie-36627987-7f7e-4a4d-afc0-16fc7b9ac11a",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 2,
+   "t3_corecte": 1,
+   "t3_gresiti": [
+    "apt-"
+   ],
+   "greseli": [
+    {
+     "element": "apt-",
+     "treapta": 3,
+     "tip": "scriere",
+     "raspuns": "sinapt"
+    },
+    {
+     "element": "dupl-",
+     "treapta": 2,
+     "tip": "completare",
+     "raspuns": "diplo"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:08:21",
+   "cheie": "aplicatie-d6a8f848-d5ea-42f1-af99-6c5a05751332",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 0,
+   "t3_corecte": 0,
+   "t3_gresiti": [],
+   "greseli": [
+    {
+     "element": "auto-",
+     "treapta": 2,
+     "tip": "completare",
+     "raspuns": "apt"
+    },
+    {
+     "element": "dis- (dys-)",
+     "treapta": 1,
+     "tip": "alegere",
+     "raspuns": "în afară"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:14:20",
+   "cheie": "aplicatie-ea57ab20-68d8-4257-ae91-14e5cbb1edb7",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1 · Genetică, capitolul 1 Pașcanu",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 2,
+   "t3_corecte": 2,
+   "t3_gresiti": [],
+   "greseli": [
+    {
+     "element": "-emie",
+     "treapta": 1,
+     "tip": "alegere",
+     "raspuns": "boală, suferință"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:14:53",
+   "cheie": "aplicatie-9ae58766-e4ae-414f-959f-81c599ca1fd4",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1 · Genetică, capitolul 1 Pașcanu",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 2,
+   "t3_corecte": 2,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:15:29",
+   "cheie": "aplicatie-ed1c815f-7b4a-4c53-bee3-30038d583e53",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1 · Genetică, capitolul 1 Pașcanu",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 3,
+   "t3_corecte": 1,
+   "t3_gresiti": [
+    "-gram",
+    "auto-"
+   ],
+   "greseli": [
+    {
+     "element": "-gram",
+     "treapta": 3,
+     "tip": "scriere",
+     "raspuns": "idiograma"
+    },
+    {
+     "element": "auto-",
+     "treapta": 3,
+     "tip": "scriere",
+     "raspuns": "ida"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:16:35",
+   "cheie": "aplicatie-7b032e90-37c0-4d98-9e44-2898e775856d",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1 · Genetică, capitolul 1 Pașcanu",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 3,
+   "t3_corecte": 2,
+   "t3_gresiti": [
+    "mit-"
+   ],
+   "greseli": [
+    {
+     "element": "mit-",
+     "treapta": 3,
+     "tip": "scriere",
+     "raspuns": "ten"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:17:38",
+   "cheie": "aplicatie-caa4c2e1-f8c9-4ca1-b280-fc812fa303d6",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1 · Genetică, capitolul 1 Pașcanu",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 4,
+   "t3_corecte": 4,
+   "t3_gresiti": [],
+   "greseli": [
+    {
+     "element": "-som-",
+     "treapta": 2,
+     "tip": "completare",
+     "raspuns": "sok"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:18:19",
+   "cheie": "aplicatie-c2835829-0b47-4f42-af78-77ad5796d386",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1 · Genetică, capitolul 1 Pașcanu",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 5,
+   "t3_corecte": 5,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:21:03",
+   "cheie": "aplicatie-7be1cb71-44d1-4fa2-af5e-75b9d1132c2d",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1 · Genetică, capitolul 1 Pașcanu",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 8,
+   "t3_corecte": 6,
+   "t3_gresiti": [
+    "junct-",
+    "-idă"
+   ],
+   "greseli": [
+    {
+     "element": "junct-",
+     "treapta": 3,
+     "tip": "scriere",
+     "raspuns": "zigo"
+    },
+    {
+     "element": "-idă",
+     "treapta": 3,
+     "tip": "scriere",
+     "raspuns": "idio"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:21:41",
+   "cheie": "aplicatie-3e5d43d5-879b-4cb1-a63c-4881b2dbae02",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1 · Genetică, capitolul 1 Pașcanu",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 5,
+   "t3_corecte": 5,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:24:02",
+   "cheie": "aplicatie-3d397527-42f5-48be-be32-91e6b92022b0",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1 · Genetică, capitolul 1 Pașcanu",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 6,
+   "t3_corecte": 5,
+   "t3_gresiti": [
+    "junct-"
+   ],
+   "greseli": [
+    {
+     "element": "junct-",
+     "treapta": 3,
+     "tip": "scriere",
+     "raspuns": "apt"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:24:05",
+   "cheie": "aplicatie-86333200-f2b8-4cb7-9c4e-a1137f475068",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1 · Genetică, capitolul 1 Pașcanu",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 0,
+   "t3_corecte": 0,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:24:08",
+   "cheie": "aplicatie-d2cca016-5ad0-4dba-ba46-184623309f52",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1 · Genetică, capitolul 1 Pașcanu",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 1,
+   "t3_corecte": 1,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:27:07",
+   "cheie": "aplicatie-cade6d30-8ef7-48dd-b5a0-2a017283edcb",
+   "mod_lexic": "definitii",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1 · Genetică, capitolul 1 Pașcanu",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 0,
+   "t3_corecte": 0,
+   "t3_gresiti": [],
+   "greseli": [
+    {
+     "element": "diginie",
+     "treapta": 1,
+     "tip": "alegere",
+     "raspuns": "set de cromozomi în plus de la tată"
+    },
+    {
+     "element": "recombinare cromozomială („dansul cromozomilor”)",
+     "treapta": 1,
+     "tip": "alegere",
+     "raspuns": "schimbul de segmente între omologi"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-09T19:29:23",
+   "cheie": "aplicatie-f9108664-038e-4e76-9825-2581cfce1f37",
+   "mod_lexic": "definitii",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1 · Genetică, capitolul 1 Pașcanu",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 0,
+   "t3_corecte": 0,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": [
+    {
+     "element": "nondisjuncție (cromatidiană)",
+     "treapta": 2,
+     "raspuns": "non disjunctie cromatidiana"
+    }
+   ]
+  },
+  {
+   "moment": "2026-12-09T19:31:13",
+   "cheie": "aplicatie-067955b7-a724-4a62-a8bf-22c103ccfa50",
+   "mod_lexic": "definitii",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1 · Genetică, capitolul 1 Pașcanu",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 2,
+   "t3_corecte": 2,
+   "t3_gresiti": [],
+   "greseli": [
+    {
+     "element": "mitoză multipolară",
+     "treapta": 1,
+     "tip": "alegere",
+     "raspuns": "cromozomii se dublează în nucleu, dar nucleul și celula nu se divid"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": [
+    {
+     "element": "leptoten",
+     "treapta": 2,
+     "raspuns": "keptoten"
+    }
+   ]
+  },
+  {
+   "moment": "2026-12-09T19:32:31",
+   "cheie": "aplicatie-434b30ed-425d-42b9-927a-68c178ffa03a",
+   "mod_lexic": "definitii",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1 · Genetică, capitolul 1 Pașcanu",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 3,
+   "t3_corecte": 2,
+   "t3_gresiti": [
+    "telomerază"
+   ],
+   "greseli": [
+    {
+     "element": "telomerază",
+     "treapta": 3,
+     "tip": "scriere",
+     "raspuns": "telomer"
+    },
+    {
+     "element": "uniparental",
+     "treapta": 1,
+     "tip": "alegere",
+     "raspuns": "se manifestă dintr-o singură variantă a genei"
+    },
+    {
+     "element": "cromozom",
+     "treapta": 1,
+     "tip": "alegere",
+     "raspuns": "ADN-ul din nucleu, cu proteinele lui"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": [
+    {
+     "element": "mitoză",
+     "treapta": 2,
+     "raspuns": "mitoz"
+    }
+   ]
+  },
+  {
+   "moment": "2026-12-09T19:33:40",
+   "cheie": "aplicatie-3260fe74-6408-4d6d-bed6-864e475bbc87",
+   "mod_lexic": "definitii",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1 · Genetică, capitolul 1 Pașcanu",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 3,
+   "t3_corecte": 2,
+   "t3_gresiti": [
+    "mitoză"
+   ],
+   "greseli": [
+    {
+     "element": "mitoză",
+     "treapta": 3,
+     "tip": "scriere",
+     "raspuns": "mitoza homotipica"
+    },
+    {
+     "element": "fecundare",
+     "treapta": 1,
+     "tip": "alegere",
+     "raspuns": "formarea celulelor sexuale"
+    },
+    {
+     "element": "G0",
+     "treapta": 1,
+     "tip": "alegere",
+     "raspuns": "nu se mai divide niciodată"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": [
+    {
+     "element": "nondisjuncție (cromatidiană)",
+     "treapta": 3,
+     "raspuns": "non disjunctie cromatidiana"
+    }
+   ]
+  },
+  {
+   "moment": "2026-12-10T15:30:07",
+   "cheie": "aplicatie-2edbb9f8-7cfd-46e4-b6f6-bb9c60f9f1ca",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 2",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 0,
+   "t3_corecte": 0,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-10T15:30:12",
+   "cheie": "aplicatie-d292a6a5-7da5-468b-9ea2-9d6f732cd816",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 2",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 1,
+   "t3_corecte": 1,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-10T15:30:15",
+   "cheie": "aplicatie-c246e817-ed70-44b9-8fca-f4ac2a479172",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 2",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 1,
+   "t3_corecte": 1,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-10T16:10:16",
+   "cheie": "aplicatie-795726c9-923c-476e-9166-05936d03207a",
+   "mod_lexic": "piese",
+   "materie": "Genetică medicală",
+   "intindere": "Genetică medicală · lotul 1",
+   "random": false,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 2,
+   "t3_corecte": 1,
+   "t3_gresiti": [
+    "statmo-"
+   ],
+   "greseli": [
+    {
+     "element": "-diereză",
+     "treapta": 1,
+     "tip": "alegere",
+     "raspuns": "grupare de atomi legată de o moleculă"
+    },
+    {
+     "element": "chist-",
+     "treapta": 2,
+     "tip": "completare",
+     "raspuns": "(nu știu)"
+    },
+    {
+     "element": "statmo-",
+     "treapta": 3,
+     "tip": "scriere",
+     "raspuns": "statm"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  }
+ ],
+ "loturi_inchise": {},
+ "tyto_app": {
+  "stari_loturi": {
+   "Genetică medicală#1": "activ",
+   "Farmacologie#1": "pauza",
+   "Genetică medicală#2": "activ"
+  },
+  "locuri_loturi": {
+   "Farmacologie#1": "p:-izare",
+   "Genetică medicală#2": "t:testul micronucleilor"
+  },
+  "runda": {
+   "id": "24240bd0-b2cc-463b-8fc8-f0256a179b75",
+   "test": {
+    "scope": {
+     "k": "tot"
+    },
+    "mod": "nume"
+   },
+   "numar": 4,
+   "i": 0,
+   "raspunsuri": {},
+   "itemi": [
+    {
+     "key": "date:gen-lp12-3-09",
+     "id": "gen-lp12-3-09",
+     "d": {
+      "id": "gen-lp12-3-09",
+      "modul": "3",
+      "titlu_modul": "Criteriile de identificare: cantitative și calitative",
+      "tip": "nume",
+      "intrebare": "Exemplu de agent cromozomoclazic folosit la evidențierea situsurilor fragile",
+      "raspuns": "substanțele antifolice",
+      "variante": [
+       "colchicina",
+       "heparina",
+       "tripsina"
+      ],
+      "accepta": [
+       "antifolice"
+      ],
+      "context": "Criteriile calitative: Situsurile fragile: regiuni cu rupturi mult mai frecvente; evidențiate prin culturi speciale, în medii restrictive sau cu agenți cromozomoclazici (ex.: substanțe antifolice); de obicei fără manifestări fenotipice; excepția: Xq27.3, asociat frecvent cu dizabilitatea intelectuală (cartea îl numește FRAXE; în literatură, Xq27.3 = FRAXA, iar FRAXE e în Xq28); posibil implicate în progresia tumorală, prin …",
+      "leg": "t:cromozomoclazic",
+      "nota": "Antifolic = care blochează folosirea acidului folic (vitamina B9), de care celula are nevoie ca să-și facă nucleotidele ADN-ului. În cultură, lipsa lui face să se rupă situsurile fragile sensibile la folat.",
+      "sursa": "Pascanu 2005, p. 31 (PDF 34)"
+     },
+     "leg": "t:cromozomoclazic",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "3",
+       "titlu": "Criteriile de identificare: cantitative și calitative"
+      }
+     ],
+     "kind": "data",
+     "t": 1,
+     "mod": "nume",
+     "opts": [
+      {
+       "txt": "tripsina"
+      },
+      {
+       "txt": "heparina"
+      },
+      {
+       "txt": "substanțele antifolice",
+       "right": true
+      },
+      {
+       "txt": "colchicina"
+      }
+     ]
+    },
+    {
+     "key": "date:gen-lp12-14-08",
+     "id": "gen-lp12-14-08",
+     "d": {
+      "id": "gen-lp12-14-08",
+      "modul": "14",
+      "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
+      "tip": "nume",
+      "intrebare": "Malformațiile unice de cauză multifactorială (cord, membre): indicație de cariotip",
+      "raspuns": "nu",
+      "variante": [
+       "da, mereu",
+       "doar prenatal",
+       "doar dacă sunt grave"
+      ],
+      "accepta": [
+       "nu au",
+       "nu au indicatie"
+      ],
+      "context": "Limitele (carte, p. 40): cariotipul e inutil în afecțiunile monogenice sau poligenice (gena sau genele anormale necesită tehnici de genetică moleculară); malformațiile unice, chiar grave, de cauză multifactorială (malformații de cord, anomalii ale membrelor) nu au indicație de examen citogenetic.",
+      "leg": "t:multifactorial",
+      "sursa": "Pascanu 2005, p. 40 (PDF 43)"
+     },
+     "leg": "t:multifactorial",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "14",
+       "titlu": "Analiza la microscop; indicațiile și limitele studiului cromozomial"
+      }
+     ],
+     "kind": "data",
+     "t": 1,
+     "mod": "nume",
+     "opts": [
+      {
+       "txt": "doar prenatal"
+      },
+      {
+       "txt": "nu",
+       "right": true
+      },
+      {
+       "txt": "doar dacă sunt grave"
+      },
+      {
+       "txt": "da, mereu"
+      }
+     ]
+    },
+    {
+     "key": "date:gen-pascanu-c2-069",
+     "id": "gen-pascanu-c2-069",
+     "d": {
+      "id": "gen-pascanu-c2-069",
+      "modul": "18a",
+      "titlu_modul": "CGH și array-CGH",
+      "tip": "nume",
+      "intrebare": "Culoarea în exces pentru pierderea de material la pacient, conform convenției din carte",
+      "raspuns": "roșu",
+      "variante": [
+       "verde",
+       "galben",
+       "albastru"
+      ],
+      "leg": "t:cgh",
+      "context": "Excesul de roșu corespunde deficitului de ADN al pacientului față de martor.",
+      "sursa": "Pascanu 2005, p. 29 (PDF 32)"
+     },
+     "leg": "t:cgh",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "18a",
+       "titlu": "CGH și array-CGH"
+      }
+     ],
+     "kind": "data",
+     "t": 1,
+     "mod": "nume",
+     "opts": [
+      {
+       "txt": "albastru"
+      },
+      {
+       "txt": "galben"
+      },
+      {
+       "txt": "roșu",
+       "right": true
+      },
+      {
+       "txt": "verde"
+      }
+     ]
+    },
+    {
+     "key": "date:gen-pascanu-c4-011",
+     "id": "gen-pascanu-c4-011",
+     "d": {
+      "id": "gen-pascanu-c4-011",
+      "modul": "50",
+      "tip": "nume",
+      "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+      "leg": "t:triploidie",
+      "intrebare": "Care este eroarea de fecundare dată de Pașcanu drept cauza cea mai frecventă a triploidiei?",
+      "raspuns": "dispermie",
+      "variante": [
+       "diginie",
+       "endoreduplicare",
+       "nondisjuncție mitotică"
+      ],
+      "context": "În schema cărții două contribuții spermatice și un complement ovular dau trei seturi."
+     },
+     "leg": "t:triploidie",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "50",
+       "titlu": "Mutațiile: definiție și clasificare"
+      }
+     ],
+     "kind": "data",
+     "t": 1,
+     "mod": "nume",
+     "opts": [
+      {
+       "txt": "diginie"
+      },
+      {
+       "txt": "dispermie",
+       "right": true
+      },
+      {
+       "txt": "nondisjuncție mitotică"
+      },
+      {
+       "txt": "endoreduplicare"
+      }
+     ]
+    },
+    {
+     "key": "date:gen-lp12-11b-04",
+     "id": "gen-lp12-11b-04",
+     "d": {
+      "id": "gen-lp12-11b-04",
+      "modul": "11b",
+      "titlu_modul": "Fecundarea",
+      "tip": "nume",
+      "intrebare": "La vârste înaintate, ce sex predomină",
+      "raspuns": "feminin",
+      "variante": [
+       "masculin",
+       "niciunul: raportul e 1:1",
+       "depinde de regiune"
+      ],
+      "accepta": [
+       "femei",
+       "mai multe femei",
+       "sex feminin"
+      ],
+      "nota": "Organismele 46,XY se pierd mai des, încă din viața intrauterină, așa că raportul de la naștere se inversează.",
+      "context": "Raportul sexelor la naștere nu este 1:1: rezultă mai mulți produși de concepție de sex masculin; pierderea progresivă mai accentuată a organismelor 46,XY, începând cu viața intrauterină, inversează raportul la vârste înaintate.",
+      "leg": "t:sex genetic"
+     },
+     "leg": "t:sex genetic",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "11b",
+       "titlu": "Fecundarea"
+      }
+     ],
+     "kind": "data",
+     "t": 2,
+     "mod": "nume",
+     "hint": "f _ m _ n _ n"
+    },
+    {
+     "key": "date:gen-lp12-16-08",
+     "id": "gen-lp12-16-08",
+     "d": {
+      "id": "gen-lp12-16-08",
+      "modul": "16",
+      "titlu_modul": "Grupele A–G și heteromorfismul",
+      "tip": "nume",
+      "intrebare": "Grupa cromozomului X",
+      "raspuns": "C",
+      "variante": [
+       "G",
+       "B",
+       "E"
+      ],
+      "accepta": [
+       "grupa c"
+      ],
+      "nota": "X e mijlociu și submetacentric, ca 6–12, deci intră în grupa lor (C).",
+      "context": "Grupa C: 6–12 și X (mijlocii, submetacentrici); 9: constricție secundară interstițială pe brațul lung.",
+      "leg": "t:grupele de cromozomi (a–g)",
+      "sursa": "Pascanu 2005, p. 30 (PDF 33)"
+     },
+     "leg": "t:grupele de cromozomi (a–g)",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "16",
+       "titlu": "Grupele A–G și heteromorfismul"
+      }
+     ],
+     "kind": "data",
+     "t": 2,
+     "mod": "nume",
+     "hint": "răspuns scurt: un singur caracter"
+    },
+    {
+     "key": "date:gen-lp12-13a-06",
+     "id": "gen-lp12-13a-06",
+     "d": {
+      "id": "gen-lp12-13a-06",
+      "modul": "13a",
+      "titlu_modul": "Colorarea Giemsa și generațiile tehnicilor de bandare",
+      "tip": "nume",
+      "intrebare": "Tehnica generației a IV-a",
+      "raspuns": "FISH",
+      "variante": [
+       "bandarea G",
+       "bandarea de înaltă rezoluție",
+       "colorarea uniformă"
+      ],
+      "accepta": [
+       "hibridizarea fluorescenta in situ"
+      ],
+      "context": "Generațiile tehnicilor de analiză cromozomială: Generația a IV-a (1991): tehnicile de citogenetică moleculară, FISH (fluorescent in situ hybridization).",
+      "leg": "t:generatiile tehnicilor de analiza cromozomiala",
+      "sursa": "Pascanu 2005, p. 33 (PDF 36)"
+     },
+     "leg": "t:generatiile tehnicilor de analiza cromozomiala",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "13a",
+       "titlu": "Colorarea Giemsa și generațiile tehnicilor de bandare"
+      }
+     ],
+     "kind": "data",
+     "t": 3,
+     "mod": "nume"
+    },
+    {
+     "key": "date:gen-lp12-18a-02",
+     "id": "gen-lp12-18a-02",
+     "d": {
+      "id": "gen-lp12-18a-02",
+      "modul": "18a",
+      "titlu_modul": "CGH și array-CGH",
+      "tip": "nume",
+      "intrebare": "Ce detectează CGH",
+      "raspuns": "anomalii cantitative (CNV)",
+      "variante": [
+       "translocații echilibrate",
+       "inversii",
+       "mutații punctiforme"
+      ],
+      "accepta": [
+       "anomalii cantitative",
+       "cnv",
+       "variatia numarului de copii",
+       "microdeletii si microduplicatii"
+      ],
+      "nota": "CGH nu vede rearanjările echilibrate: nu se pierde și nu se câștigă material.",
+      "context": "Hibridizarea genomică comparativă (CGH, comparative genome hybridization), „cariotipul molecular”: principiul metodei este hibridizarea a 2 probe, genomul control (normal) și genomul pacientului; permite o analiză a întregului genom; rezoluție și sensibilitate mai bune; detectează anomalii genomice cantitative, variația numărului de copii (CNV, copy number variants), microdeleții / microduplicații.",
+      "leg": "t:cgh",
+      "sursa": "Pascanu 2005, p. 29 (PDF 32)"
+     },
+     "leg": "t:cgh",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "18a",
+       "titlu": "CGH și array-CGH"
+      }
+     ],
+     "kind": "data",
+     "t": 1,
+     "mod": "nume",
+     "opts": [
+      {
+       "txt": "mutații punctiforme"
+      },
+      {
+       "txt": "anomalii cantitative (CNV)",
+       "right": true
+      },
+      {
+       "txt": "inversii"
+      },
+      {
+       "txt": "translocații echilibrate"
+      }
+     ]
+    },
+    {
+     "key": "date:gen-lp12-17-07",
+     "id": "gen-lp12-17-07",
+     "d": {
+      "id": "gen-lp12-17-07",
+      "modul": "17",
+      "titlu_modul": "FISH: principiul, sondele, indicațiile",
+      "tip": "nume",
+      "intrebare": "Tipul de analiză pe care îl permite FISH",
+      "raspuns": "țintită",
+      "variante": [
+       "a întregului genom",
+       "genotiparea",
+       "secvențierea"
+      ],
+      "accepta": [
+       "tintita",
+       "analiza tintita"
+      ],
+      "context": "FISH (hibridizarea fluorescentă in situ): principiul este hibridizarea unui fragment de ADN marcat cu substanțe fluorescente (sonda ADN) cu o secvență ADN țintă (de la pacient, din cromozomi metafazici sau nuclei interfazici), pentru a identifica regiunea de interes a genomului; permite analiza țintită; nu permite o analiză eficientă a întregului genom.",
+      "leg": "t:fish"
+     },
+     "leg": "t:fish",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "17",
+       "titlu": "FISH: principiul, sondele, indicațiile"
+      }
+     ],
+     "kind": "data",
+     "t": 1,
+     "mod": "nume",
+     "opts": [
+      {
+       "txt": "secvențierea"
+      },
+      {
+       "txt": "țintită",
+       "right": true
+      },
+      {
+       "txt": "a întregului genom"
+      },
+      {
+       "txt": "genotiparea"
+      }
+     ]
+    },
+    {
+     "key": "date:gen-lp12-1-09",
+     "id": "gen-lp12-1-09",
+     "d": {
+      "id": "gen-lp12-1-09",
+      "modul": "1",
+      "titlu_modul": "Elementele facultative și tipurile morfologice",
+      "tip": "nume",
+      "intrebare": "Cromozomii telocentrici, în cariotipul uman normal",
+      "raspuns": "nu există",
+      "variante": [
+       "doar Y",
+       "13, 14, 15",
+       "doar la femei"
+      ],
+      "accepta": [
+       "niciunul",
+       "nu exista"
+      ],
+      "context": "Telocentrici: centromer terminal; nu există în cariotipul uman normal.",
+      "leg": "t:telocentric"
+     },
+     "leg": "t:telocentric",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "1",
+       "titlu": "Elementele facultative și tipurile morfologice"
+      }
+     ],
+     "kind": "data",
+     "t": 1,
+     "mod": "nume",
+     "opts": [
+      {
+       "txt": "13, 14, 15"
+      },
+      {
+       "txt": "doar la femei"
+      },
+      {
+       "txt": "nu există",
+       "right": true
+      },
+      {
+       "txt": "doar Y"
+      }
+     ]
+    }
+   ],
+   "reluare": false
+  }
+ }
+}

@@ -1,0 +1,34 @@
+CAPITOLUL VII
+NOMENCLATURA CROMOZONMILOR UMANI
+Simbolurile folosite în notarea cromozomilor umani şi a diferitelor
+anomalii structurale au fost stabilite în cursul mai multor conferinţe
+internaţionale Denver (1960), Londra (1963), Chicago (1966), Paris
+(1971), suplimentată la Lake Placid (1974) şi de Mitelman (1995).
+Pentru a descrie un cariotip normal sau anormal, ISCN
+(International System for Human Cytogenetic Nomenclature) (1995) a
+stabilit un sistem de simboluri şi abrevieri, care are la bază Conferința
+de la Paris.
+Cariotipul se descrie notând numărul total de cromozomi urmat de
+o virgulă, după care se face specificarea cromozomilor sexuali, de
+exemplu:
+46,XX 46,XY 45,X 47,XXY cariotip normal, sex genetic feminin,
+cariotip normal, sex genetic masculin
+cariotip anormal cu 45 cromozomi, caroterizat prin
+lipsa unui cromozom X, la o persoană de sex
+feminin
+cariotip anormal cu 47 cromozomi, prin prezența
+unui cromozom X suplimentar la o persoană de
+sex masculin
+Prezența unui mozaic cromozomic este indicată printr-o diagonală
+(7) care separă cariotipurile liniilor componente, mai întâi se trece linia
+celulară cu număr minim de cromozomi, urmată de celelalte linii
+celulare în ordinea creşterii numărului de cromozomi.
+45,X/46,XX - cariotip anormal caracterizat prin existența unei linii
+celulare cu monosomie X (45,X), a unei linii celulare normale
+(46,XX) sau mozaic cromozomic cu două linii celulare, una cu
+45 cromozomi şi un singur X şi alta normală
+45,X/46,XX/47,XXX - cariotip anormal caracterizat prin existența unei
+linii celulare cu monosomie X (45,X), a unei linii celulare
+normale (46,XX) şi a unei linii celulare trisomice (47,XXX) la o
+persoană de sex feminin.
+79

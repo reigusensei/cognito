@@ -1,0 +1,33 @@
+4. Tehnici de generaţia a IV-a (1991). Sunt tehnicile de
+citogenetică moleculară, grupate sub denumirea de hibridizare
+fluorescentă in situ sau FISH (fluorescent in situ hybridization).
+Tehnicile de bandare se pot clasifica în două categorii:
+„cele care determină apariţia unui număr mare de
+benzi distribuite pe toată lungimea cromozomilor, cum
+sunt tehnicile de bandare „G", „Q" sau „R"”.
+„tehnicile care colorează numai anumite benzi sau
+regiuni cromozomiale distincte, cum este tehnica „C”
+specifică regiunilor centromerice sau tehnica de
+vizualizare a organizatorilor nucleolari de la nivelul
+cromozomilor acrocentrici (NOR- nucleolus organizer
+regions), prin tratarea cu nitrat de argint.
+Marcajul Q.
+Se obține în urma tratării cromozomilor, timp de 20-30 de minute,
+cu quinacrină muştar, dihidroclorid sau alt fluorocrom ce se fixează
+preferenţial pe regiunile ADN bogate în AT. Examinarea lamelor în
+lumină ultravioletă permite identificarea la nivelul cromozomilor a
+benzilor fluorescente şi întunecate, avînd dispoziție identică pe
+cromzomi omologi. Porțiunea distală a cromozomului Y prezintă o
+fluorescență deosebit de intensă (corpusculul F). Metoda are
+dezavantajul că preparatele nu sunt permanente Bi necesită un
+echipament special de microscopie.
+Marcajul G
+Aceste benzi se obţin prin colorare cu soluţie Giemsa după un
+tratament prealabil cu baze, soluții saline concentrate sau digestie
+controlată cu tripsină. Examinarea preparatelor se face la microscopul
+obişnuit, tehnica fiind relativ simplă şi larg folosită, cu dezavantajul
+legat de necolorarea telomerelor. Benzile Q şi G au aceiaşi dispoziţie:
+benzile intens colorate cu soluție Giemsa (pozitive) corespund benzilor
+fluorescente relevate de marcajul Q, ambele fiind corespunzătoare
+regiunilor heterocromatice bogate în perechile de baze AT.
+33

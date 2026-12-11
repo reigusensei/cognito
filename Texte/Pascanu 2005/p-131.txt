@@ -1,0 +1,31 @@
+De ex. Eco RI:
+5"-G|AATŢC - 3"
+zu CTTAA| G-5"
+Enzimele de restricție sunt endonucleaze bacteriene care
+protejează materialul ereditar al bacteriilor de inserţia unor secvențe
+nucleotidice străine.
+Enzimele pot secționa molecula de ADN dublu catenară pe ambele
+lanțuri complementare la acelaşi nivel sau decalat cu câteva
+nucleotide, creând în acest fel, secvențe scurie de ADN
+monocatenare la capetele fragmentelor de restrictie. Aceste secvențe
+monocatenare scurte se po! asocia pe baza complemeniarităţii cu alte
+molecule de ADN secționate cu aceeaşi enzimă de restricție, indiferent
+de originea lor, determinând astfel formarea unor molecule de ADN
+recombinate.
+d. Clonarea — amplificarea
+Obţinerea unui număr mare de molecule identice de acizi nucleici,
+pornind de la o singură moleculă, se numeşte amplificare. Amplificarea
+se poate realiza in vivo, în celule bacteriene prin clonare, sau în vitro
+prin metoda PCR (mai rar LCR — reacţia ligării în lanţ).
+2. Metoda PCR (PCR = Polymerase Chain Reaction —
+Reacția polimerizării în lanț)
+Scopul utilizării metodei PCR este amplificarea selectivă a unor
+secvenţe scurte de ADN sau ARN.
+Pentru realizarea sintezei de noi lanţuri prin PCR, sunt necesare
+următoarele elemente:
+- amorse (primer). oligonucleotide (15-25 pb) complementare
+cu cele două capete 3 ale secvenței care urmează a îi
+amplificată,
+- Taq polimerază: ADN-polimerază termorezistentă obținută
+din bacteria termofilă Thermus aquaticus,
+- cele patru dezoxiribonucleotide.

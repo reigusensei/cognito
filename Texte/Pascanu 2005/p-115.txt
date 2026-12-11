@@ -1,0 +1,32 @@
+CAPITOLUL X
+CARACTERE EREDITARE FIZIOLOGICE
+DETERMINATE MONOGENIC
+1. Generalităţi
+Caracterele ereditare monogenice sunt cele mai simple caractere
+genetice, determinate de alele situate la nivelul unui singur locus de pe
+autozomi sau heterozomi. Ele se moştenesc de obicei într-un mod
+simplu, identic sau similar cu cel descris de Mendel şi poartă
+denumirea de caractere mendeleiene. La ora actuală se cunosc peste
+10000 de caractere mendeleiene normale sau patologice listate şi
+disponibile prin Internet, sub denumirea OM/M, actualizate continuu.
+Caracterele monogenice au anumite particularități:
+a Expresia lor este foarte puţin influențată de mediu.
+a Distribuţia în populaţie este fie bimodală (un anumit
+caracter fenotipic este prezent la unele persoane şi
+lipseşte la altele) fie multimodală (există multiple variante
+fenotipice).
+a Majoritatea au o mare variabilitate în populație, termenul
+folosit este polimorfism şi se referă la faptul că frecvența
+celei mai rare alele depăşeşete în populaţie 1%.
+2. Ereditatea grupelor sanguine
+Grupele sanguine, prezente pe suprafața antigenelor, sunt
+caractere biochimice determinate 100% genetic. Sunt descrise mai
+multe sisteme de grup sanguin, dar numai sistemul ABO şi Rh au
+importanţă şi aplicabilitate practică în transfuzii de sânge, transplante
+de organe sau în profilaxia bolii hemolitice a nou născutului.
+2.1. Sistemul de grup sanguin ABO
+Grupele sanguine ABO, descoperite în 1900, de către Karl
+Landsteiner, se referă la relaţia de reciprocitate existentă între anumite
+aglutinogene (A şi B) de pe hematii şi respectiv aglutininele din ser :
+anti A (a) şi anti B (3). Ca urmare a excluderii automate a aglutininei
+115
