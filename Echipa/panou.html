@@ -427,6 +427,7 @@ dialog .butoane { display: flex; justify-content: flex-end; gap: 12px; margin-to
 
   <h2>Agenții</h2>
   <div id="agenti" class="agenti"></div>
+  <p id="rtk" class="sec mic" hidden></p>
 
   <h2>Coada</h2>
   <div id="coada" class="coloane"></div>
@@ -546,6 +547,17 @@ function agenti() {
   });
 }
 
+function rtk() {
+  // Sarcina 62: totalul RTK din sesiunile cozii; fără evidență, rândul nu apare.
+  const r = date.rtk, p = document.getElementById("rtk");
+  p.hidden = !(r && r.comenzi);
+  if (p.hidden) return;
+  const k = n => n >= 1e6 ? (n / 1e6).toFixed(1) + " M" : n >= 1000 ? Math.round(n / 1000) + " k" : String(n);
+  const procent = r.intrare ? Math.round(100 * r.scutiti / r.intrare) : 0;
+  p.textContent = "RTK în coadă: " + r.comenzi + " comenzi, " + k(r.intrare) + " tokeni la intrare, "
+    + k(r.scutiti) + " scutiți (" + procent + "%).";
+}
+
 // --- Coada --------------------------------------------------------------------------------------
 const STARI_JOB = { Queued: "la rând", Paused: "așteaptă (coada e oprită)", Stashed: "pusă deoparte", Locked: "așteaptă" };
 function coada() {
@@ -593,6 +605,7 @@ function deseneaza() {
   antet();
   document.getElementById("de-facut").replaceChildren(...deFacut());
   document.getElementById("agenti").replaceChildren(...agenti());
+  rtk();
   document.getElementById("coada").replaceChildren(...coada());
   document.getElementById("lucrari").replaceChildren(...lucrari());
   document.querySelectorAll("main button").forEach(b => { b.disabled = ocupat; });

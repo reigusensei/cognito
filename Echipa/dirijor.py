@@ -18,6 +18,7 @@ import re
 import secrets
 import shlex
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -40,7 +41,9 @@ COLOANE_VECHI = "data\tsarcina\tlucrator\tefort\ttokeni\tminute"
 CAMPI_CONSUM = ("intrare_fara_cache", "cache", "iesire", "rationament")
 COLOANE_V2 = "\t".join((COLOANE_VECHI, *CAMPI_CONSUM, "rezultat", "incercare"))
 COLOANE_V3 = COLOANE_V2 + "\tapeluri\ttokeni_pe_apel"
-COLOANE = COLOANE_V3 + "\tmodel"
+COLOANE_V4 = COLOANE_V3 + "\tmodel"
+# Sarcina 62: de câte ori a scris agentul claude `rtk bypass` / `rtk proxy` (RTK i-a ascuns ceva de care avea nevoie).
+COLOANE = COLOANE_V4 + "\tocoliri_rtk"
 COL_INCERCARE = COLOANE.split("\t").index("incercare")
 RELUA = ("Continuă sarcina din această sesiune după expirarea limitei. "
          "Verifică rezultatele și importurile deja făcute înainte de orice scriere. "
@@ -93,6 +96,10 @@ SCRIERI_COD = tuple(dict.fromkeys(str(Path(x).expanduser()) for x in (
     "/tmp", "/private/tmp", "~/.tyto-build", "~/.tyto-nou-build", "~/.npm",
     os.environ.get("TMPDIR") or "/tmp")))
 NODE_LOCAL = Path("~/.local/node/bin").expanduser()
+# Sarcina 62: evidența RTK a sesiunilor claude. Baza implicită (~/Library/Application Support/rtk) e în afara
+# sandboxului („unable to open database file”); RTK_DB_PATH o mută în Lucru/ (în Git nu intră).
+RTK_BAZA = "Lucru/rtk/evidenta.db"
+OCOLIRE_RTK = re.compile(r"\brtk\s+(?:bypass|proxy)\b")
 
 
 def mediu_lucrator():
@@ -105,6 +112,38 @@ def mediu_lucrator():
         if arhive:
             mediu["TYTO_ELECTRON_ZIP_DIR"] = str(arhive[-1].parent)
     return mediu
+
+
+def mediu_rtk(radacina):
+    """Mediul sesiunilor claude: RTK își scrie evidența în Lucru/rtk/ (sandboxul are voie acolo)."""
+    baza = Path(radacina).resolve() / RTK_BAZA
+    try:
+        baza.parent.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
+    return {**mediu_lucrator(), "RTK_DB_PATH": str(baza)}
+
+
+def total_rtk(radacina):
+    """Totalul din evidența RTK a cozii: {comenzi, intrare, scutiti}; None fără `rtk`, fără bază sau cu baza goală."""
+    baza = Path(radacina) / RTK_BAZA
+    if not shutil.which("rtk") or not baza.is_file():
+        return None
+    try:
+        # Nu mode=ro: baza e în WAL, iar fără -shm pe disc SQLite refuză deschiderea doar pentru citire.
+        con = sqlite3.connect(baza, timeout=2)
+        try:
+            con.execute("PRAGMA query_only = ON")
+            comenzi, intrare, scutiti = con.execute(
+                "SELECT COUNT(*), COALESCE(SUM(input_tokens), 0), COALESCE(SUM(saved_tokens), 0) "
+                "FROM commands").fetchone()
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return None
+    if not comenzi:
+        return None
+    return {"comenzi": comenzi, "intrare": intrare, "scutiti": scutiti}
 
 
 def setari_claude(*scrieri, interzise=()):
@@ -347,6 +386,9 @@ def amprenta(dosar):
     lucru = dosar / "Lucru"
     if lucru.is_dir():
         for cale in lucru.rglob("*"):
+            # Evidența RTK (sarcina 62) se scrie la orice comandă a sesiunii: nu e o scriere a sarcinii.
+            if cale.relative_to(dosar).as_posix().startswith(str(Path(RTK_BAZA).parent)):
+                continue
             rezultat[str(cale)] = stat_fisier(cale)
     return rezultat
 
@@ -508,7 +550,7 @@ class Sarcina:
         """Verificarea și producția lucrează în banda de lucru; promovarea și aplicarea, în banda de date."""
         return self.tip in CU_PAS_DE_SCRIERE
 
-    def cli(self, prompt, sesiune, interzise=()):
+    def cli(self, prompt, sesiune, interzise=(), rtk=None):
         """`interzise`: directoarele de date în care sesiunea nu are voie să scrie (doar claude le poate
         exclude din sandbox; la codex și agy rămâne paza de după sarcină)."""
         if self.lucrator == "ollama":
@@ -534,7 +576,8 @@ class Sarcina:
                    "--add-dir", str(self.dosar.parent), "/tmp",
                    "--tools", ",".join(UNELTE_SESIUNE), "--disable-slash-commands", "--strict-mcp-config",
                    "--effort", self.efort,
-                   "--settings", setari_claude(str(self.dosar.parent), *SCRIERI_COD, interzise=interzise)]
+                   "--settings", setari_claude(str(self.dosar.parent), *SCRIERI_COD,
+                                               *([str(Path(rtk).parent)] if rtk else []), interzise=interzise)]
             if self.model:
                 opt += ["--model", self.model]
             return opt + (["--resume", sesiune, RELUA] if sesiune else [prompt])
@@ -605,10 +648,23 @@ def model_folosit(st):
     return st.get("model")
 
 
+def ocoliri_rtk(mesaj):
+    """De câte ori scrie agentul `rtk bypass` / `rtk proxy` în comenzile Bash ale unui mesaj (sarcina 62)."""
+    continut = mesaj.get("content") if isinstance(mesaj, dict) else None
+    numar = 0
+    for parte in continut if isinstance(continut, list) else []:
+        if isinstance(parte, dict) and parte.get("type") == "tool_use" and isinstance(parte.get("input"), dict):
+            comanda_bash = parte["input"].get("command")
+            if isinstance(comanda_bash, str):
+                numar += len(OCOLIRE_RTK.findall(comanda_bash))
+    return numar
+
+
 def citeste_log(cale, lucrator):
     """Evenimentul terminal al CLI certifică rezultatul, inclusiv după întrerupere."""
     date = {"sesiune": None, "rezultat": None, "limita": "", "sfarsit": False, "structurat": None,
-            "citire_esuata": False, "apeluri": None, "model": None, **consum_tokeni({}, lucrator)}
+            "citire_esuata": False, "apeluri": None, "model": None, **consum_tokeni({}, lucrator),
+            "ocoliri_rtk": 0 if lucrator == "claude" else None}
     ture = 0
     mesaj = ""
     usage_final = {}
@@ -673,6 +729,7 @@ def citeste_log(cale, lucrator):
                     m = e.get("message")
                     if isinstance(m, dict) and m.get("id") and isinstance(m.get("usage"), dict):
                         usage_partial[m["id"]] = m["usage"]
+                    date["ocoliri_rtk"] += ocoliri_rtk(m)
             elif lucrator == "agy" and e.get("event"):
                 if e["event"] == "init":
                     date["sesiune"] = e.get("conversation_id")
@@ -1638,7 +1695,7 @@ class Dirijor:
                              "durata": max(0, sfarsit - stare["inceput"]), "rezultat": rezultat,
                              "lucrator": agent, "efort": efort, "model": citit["model"] or model or MODEL_IMPLICIT,
                              "configuratie": eticheta_configuratie(agent, efort, model),
-                             **{k: citit[k] for k in ("tokeni", *CAMPI_CONSUM, "apeluri")}}
+                             **{k: citit[k] for k in ("tokeni", *CAMPI_CONSUM, "apeluri", "ocoliri_rtk")}}
                 if motiv:
                     incercare["motiv"] = motiv
                 stare["incercari"].append(incercare)
@@ -2688,7 +2745,8 @@ class Dirijor:
                       tokeni,
                       round(incercare["durata"] / 60, 3),
                       *(incercare.get(camp) for camp in CAMPI_CONSUM),
-                      incercare["rezultat"], incercare["id"], apeluri, pe_apel, incercare.get("model"))
+                      incercare["rezultat"], incercare["id"], apeluri, pe_apel, incercare.get("model"),
+                      incercare.get("ocoliri_rtk"))
             randuri.append("\t".join("?" if v is None else str(v) for v in valori))
         if consum_vechi:
             randuri.append(consum_vechi)
@@ -2698,7 +2756,7 @@ class Dirijor:
             tsv = self.echipa / "Consum.tsv"
             continut = tsv.read_text(encoding="utf-8") if tsv.exists() else ""
             antet, *existente = continut.splitlines() or [COLOANE]
-            if antet not in (COLOANE, COLOANE_V3, COLOANE_V2, COLOANE_VECHI):
+            if antet not in (COLOANE, COLOANE_V4, COLOANE_V3, COLOANE_V2, COLOANE_VECHI):
                 raise ValueError(f"Antet necunoscut în {tsv}.")
             latime = len(COLOANE.split("\t"))
             existente = [r + "\t" * (latime - len(r.split("\t"))) for r in existente if r]
@@ -3312,7 +3370,8 @@ class Dirijor:
                         print(stare["motiv"])
                         return 1
                 else:
-                    argv = s.cli(prompt, stare.get("sesiune"), self.scrieri_interzise(s))
+                    argv = s.cli(prompt, stare.get("sesiune"), self.scrieri_interzise(s),
+                                 rtk=(self.radacina / RTK_BAZA).resolve() if s.lucrator == "claude" else None)
                 stare.pop("amanare", None)
                 urma = None if verificare or productie else amprenta(s.dosar)
                 if s.construieste and "depozite_inainte" not in stare:
@@ -3328,7 +3387,7 @@ class Dirijor:
                     with (dosar / stare["log"]).open("x") as log:
                         try:
                             flux = {"stdin": subprocess.DEVNULL} if intrare is None else {"input": intrare}
-                            flux["env"] = mediu_lucrator()
+                            flux["env"] = mediu_rtk(self.radacina) if s.lucrator == "claude" else mediu_lucrator()
                             r = subprocess.run(argv, cwd=dosar_cli, stdout=log, stderr=subprocess.STDOUT,
                                                text=True, **flux)
                             cod = r.returncode
@@ -3355,7 +3414,7 @@ class Dirijor:
             incercare = {"id": log.stem, "inceput": stare["inceput"], "sesiune": sesiune,
                          "durata": max(0, sfarsit - stare["inceput"]), "rezultat": rezultat,
                          "model": citit["model"] or s.model or MODEL_IMPLICIT,
-                         **{k: citit[k] for k in ("tokeni", *CAMPI_CONSUM, "apeluri")}}
+                         **{k: citit[k] for k in ("tokeni", *CAMPI_CONSUM, "apeluri", "ocoliri_rtk")}}
             if rezultat in ("reluare_verificare", "reluare_productie", "neconfirmat"):
                 incercare["motiv"] = motiv
             if productie:
@@ -3784,6 +3843,12 @@ class Dirijor:
                            "tokeni": {"azi": azi_t, "sapte_zile": sapt, "sursa": sursa_t}, "cota": cota,
                            "cote": cote})
         self.tablou("agenti", agenti)
+        rtk = total_rtk(self.radacina)
+        if rtk:
+            self.tablou("rtk", rtk)
+            procent = round(100 * rtk["scutiti"] / rtk["intrare"]) if rtk["intrare"] else 0
+            randuri += ["", f"RTK în coadă: {rtk['comenzi']} comenzi, {tokeni_scurt(rtk['intrare'])} tokeni la "
+                        f"intrare, {tokeni_scurt(rtk['scutiti'])} scutiți ({procent}%)."]
         ocupant = self.ocupant_date()
         self.tablou("banda_date", ocupant)
         if ocupant is None:

@@ -9,6 +9,7 @@ import shlex
 import shutil
 import signal
 import subprocess
+import sqlite3
 import sys
 import tempfile
 import time
@@ -16,6 +17,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+import dirijor
 from dirijor import COLOANE_VECHI, Dirijor, SCRIPT, VERDICTE, aplica_corectie, reluare_la
 from dirijor import PROBA_ELECTRON as PROBA_ELECTRON_NUME
 
@@ -264,7 +266,7 @@ print(json.dumps(dict(model='apis-local-v2:latest', pagini=[{'pagina': 51}],
                 self.assertEqual(self.d.citeste_stare(nr)["faza"], "publicat")
                 self.assertEqual(self.randuri_consum()[-1]["tokeni"], asteptat)
                 self.assertEqual(self.randuri_consum()[-1]["rezultat"], "produs")
-        self.assertEqual(self.consum()[1], vechi + "\t" * 9)       # + coloana model (46b)
+        self.assertEqual(self.consum()[1], vechi + "\t" * 10)      # + coloana model (46b) și ocoliri_rtk (62)
         codex = self.randuri_consum()[1]
         self.assertEqual([codex[k] for k in ("intrare_fara_cache", "cache", "iesire", "rationament")],
                          ["7", "3", "3", "2"])
@@ -1785,7 +1787,7 @@ Path(tinta, "1-start.png").write_bytes(b"png")
         # Consum.tsv: modelul raportat de CLI (claude), altfel cel cerut, altfel „implicit”.
         self.assertEqual([r["model"] for r in self.randuri_consum()],
                          ["claude-sonnet-5-5", "claude-opus-5-5", "gpt-5.5", "implicit"])
-        self.assertEqual(self.consum()[0].split("\t")[-1], "model")
+        self.assertEqual(self.consum()[0].split("\t")[-2:], ["model", "ocoliri_rtk"])
         # tablou.json: modelul ultimei sarcini a fiecărui agent și al ultimelor lucrări.
         comenzi, pueue = self.pueue_simulat()
         with patch.object(self.d, "pueue", side_effect=pueue):
@@ -1892,6 +1894,7 @@ else:
 """
 
 PREGATESTE = r"""
+import sqlite3
 import sys
 from pathlib import Path
 a = sys.argv[1:]
@@ -1931,6 +1934,97 @@ else:
         f.write("aplicat\n")
     print("Import aplicat. Grile 1.")
 """
+
+
+class ProbeRTK(unittest.TestCase):
+    """Sarcina 62: evidența RTK a sesiunilor claude, cu lucrătorii simulați din ProbeDirijor."""
+    setUp = ProbeDirijor.setUp
+    executabil = ProbeDirijor.executabil
+    sarcina = ProbeDirijor.sarcina
+    apeluri = ProbeDirijor.apeluri
+    consum = ProbeDirijor.consum
+    randuri_consum = ProbeDirijor.randuri_consum
+
+    def test_rtk_evidenta_in_lucru_si_ocolirile_in_consum(self):
+        """Sarcina 62: sesiunea claude primește RTK_DB_PATH în Lucru/rtk/ (și voie de scriere acolo);
+        ocolirile `rtk bypass` / `rtk proxy` din comenzile agentului ajung în Consum.tsv."""
+        lucru = self.dosar / "lucru_rtk.py"
+        lucru.write_text(
+            "Path('rtk_db').write_text(os.environ.get('RTK_DB_PATH', 'lipsa'))\n"
+            "if worker == 'claude':\n"
+            "    emit(type='assistant', session_id='s', message={'id': 'm0', 'content': [\n"
+            "        {'type': 'tool_use', 'name': 'Bash', 'input': {'command': 'rtk bypass grep -n x a && rtk proxy ls'}},\n"
+            "        {'type': 'tool_use', 'name': 'Bash', 'input': {'command': 'git status'}},\n"
+            "        {'type': 'text', 'text': 'rtk bypass nu se numără în text'}]})\n"
+            "    emit(type='assistant', session_id='s', message={'id': 'm1', 'content': [\n"
+            "        {'type': 'tool_use', 'name': 'Bash', 'input': {'command': 'rtk  bypass  cat f'}}]})\n")
+        with patch.dict(os.environ, {"COGNITO_PROBA_LUCRU": str(lucru)}):
+            self.sarcina("1", "claude")
+            self.assertEqual(self.d.ruleaza("1"), 0)
+            self.assertEqual(self.d.ruleaza("1"), 0)
+            baza = (self.dosar / dirijor.RTK_BAZA).resolve()
+            self.assertEqual((self.dosar / "rtk_db").read_text(), str(baza))
+            self.assertTrue(baza.parent.is_dir())
+            claude = self.apeluri()[0]
+            setari = json.loads(claude[claude.index("--settings") + 1])
+            self.assertIn(str(baza.parent), setari["sandbox"]["filesystem"]["allowWrite"])
+            # Evidența RTK nu face din sarcină una „cu scrieri”.
+            self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
+            self.assertEqual(self.randuri_consum()[-1]["ocoliri_rtk"], "3")
+            # codex nu primește baza RTK, iar coloana rămâne necunoscută.
+            self.sarcina("2", "codex")
+            self.assertEqual(self.d.ruleaza("2"), 0)
+            self.assertEqual((self.dosar / "rtk_db").read_text(), "lipsa")
+            self.assertEqual(self.randuri_consum()[-1]["ocoliri_rtk"], "?")
+
+    def test_ocolirile_rtk_numarate_din_log(self):
+        log = self.dosar / "proba.log"
+        evenimente = [
+            {"type": "system", "subtype": "init", "session_id": "s"},
+            {"type": "assistant", "session_id": "s", "message": {"id": "a", "content": [
+                {"type": "tool_use", "name": "Bash", "input": {"command": "rtk bypass grep x"}}]}},
+            {"type": "assistant", "session_id": "s", "message": {"id": "b", "content": [
+                {"type": "tool_use", "name": "Bash", "input": {"command": "rtk proxy git log; rtk bypass ls"}},
+                {"type": "tool_use", "name": "Read", "input": {"file_path": "rtk bypass"}}]}},
+            {"type": "user", "session_id": "s", "message": {"content": [
+                {"type": "tool_result", "content": "rtk bypass în ieșire nu contează"}]}},
+            {"type": "result", "subtype": "success", "result": "gata", "session_id": "s",
+             "usage": {"input_tokens": 1, "output_tokens": 1}}]
+        log.write_text("\n".join(json.dumps(e) for e in evenimente) + "\n")
+        self.assertEqual(dirijor.citeste_log(log, "claude")["ocoliri_rtk"], 3)
+        self.assertIsNone(dirijor.citeste_log(log, "codex")["ocoliri_rtk"])
+
+    def test_randul_rtk_in_tablou_si_stare(self):
+        baza = self.dosar / dirijor.RTK_BAZA
+        with patch.object(dirijor.shutil, "which", return_value="/usr/bin/rtk"):
+            # Fără bază: rândul lipsește.
+            randuri = "\n".join(self.d.tablou_agenti())
+            self.assertNotIn("RTK", randuri)
+            # Baza goală: tot lipsește.
+            baza.parent.mkdir(parents=True)
+            con = sqlite3.connect(baza)
+            con.execute("PRAGMA journal_mode=WAL")          # ca baza reală a lui RTK
+            con.execute("CREATE TABLE commands (id INTEGER PRIMARY KEY, timestamp TEXT, original_cmd TEXT, "
+                        "rtk_cmd TEXT, input_tokens INTEGER, output_tokens INTEGER, saved_tokens INTEGER, "
+                        "savings_pct REAL)")
+            con.commit()
+            self.d._tablou = {}
+            self.assertNotIn("RTK", "\n".join(self.d.tablou_agenti()))
+            self.assertNotIn("rtk", self.d._tablou)
+            con.executemany("INSERT INTO commands (timestamp, original_cmd, rtk_cmd, input_tokens, output_tokens, "
+                            "saved_tokens, savings_pct) VALUES ('t', 'git status', 'rtk git status', ?, ?, ?, 0)",
+                            [(30000, 6000, 24000), (10000, 6000, 4000)])
+            con.commit()
+            con.close()
+            self.d._tablou = {}
+            randuri = "\n".join(self.d.tablou_agenti())
+            self.assertIn("RTK în coadă: 2 comenzi, 40 k tokeni la intrare, 28 k scutiți (70%).", randuri)
+            self.assertEqual(self.d._tablou["rtk"], {"comenzi": 2, "intrare": 40000, "scutiti": 28000})
+        # Fără `rtk` instalat: rândul nu apare, chiar cu baza plină.
+        with patch.object(dirijor.shutil, "which", return_value=None):
+            self.d._tablou = {}
+            self.assertNotIn("RTK", "\n".join(self.d.tablou_agenti()))
+            self.assertNotIn("rtk", self.d._tablou)
 
 
 class ProbeProductie(unittest.TestCase):
@@ -2502,21 +2596,19 @@ class ProbeComparatie(unittest.TestCase):
             self.d.sarcina("1")
 
     def test_ciorna_capitolului_xiii_se_citeste(self):
-        ciorne = SCRIPT.parent / "Coada/ciorne"
-        gasite = [f for f in ciorne.glob("*.md") if "Tip: comparatie" in f.read_text(encoding="utf-8")]
-        self.assertTrue(gasite, "lipsește ciorna comparației")
-        for f in gasite:
-            (self.d.coada / "ciorne").mkdir(exist_ok=True)
-            shutil.copy(f, self.d.coada / "ciorne" / f.name)
-            nr = f.name.split("-", 1)[0]
-            with patch.object(self.d, "planifica", return_value=[]), patch.object(self.d, "stare"):
-                self.d.ciorna(nr)
-            s = self.d.sarcina(nr)
-            self.assertEqual(s.tip, "comparatie")
-            self.assertEqual(s.profil, "pascanu2005-c13-profil")
-            self.assertEqual(len(s.configuratii), 3)
-            self.assertEqual(s.depinde, [])
-
+        # Sarcina 62: ciorna de probă se scrie aici, nu se caută în coada reală (ciorna 59 a fost pornită).
+        (self.d.coada / "ciorne").mkdir(exist_ok=True)
+        (self.d.coada / "ciorne" / "59-comparatie-c13.md").write_text(
+            "Tip: comparatie\nProfil: pascanu2005-c13-profil\n"
+            "Configurații: agy/high, claude/medium, codex/high\nDosar: ~/Desktop/Medicina/Cognito\n\n"
+            "# Sarcina 59: comparația verificatorilor pe capitolul XIII (Pașcanu)\n", encoding="utf-8")
+        with patch.object(self.d, "planifica", return_value=[]), patch.object(self.d, "stare"):
+            self.d.ciorna("59")
+        s = self.d.sarcina("59")
+        self.assertEqual(s.tip, "comparatie")
+        self.assertEqual(s.profil, "pascanu2005-c13-profil")
+        self.assertEqual(len(s.configuratii), 3)
+        self.assertEqual(s.depinde, [])
 
 if __name__ == "__main__":
     unittest.main()
