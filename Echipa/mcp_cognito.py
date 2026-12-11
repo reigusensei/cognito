@@ -1,0 +1,505 @@
+#!/usr/bin/env python3
+"""MCP Cognito (sarcina 55): coada dirijorului, văzută și condusă ca unelte, din orice asistent cu MCP.
+
+Server MCP prin stdio (JSON-RPC 2.0, un mesaj JSON pe linie), doar cu biblioteca standard.
+- Unelte de citit: `stare`, `sarcina`, `jurnal`.
+- Unelte de acțiune: aceleași ca butoanele panoului, prin aceeași listă fixă (`Panou.argumente` din dirijor.py,
+  care rulează doar `dirijor.py porneste|opreste|ciorna N|reia N [--forteaza]|inchide N --motiv …`), plus
+  `sarcina_noua`, singura scriere proprie: o ciornă nouă în Echipa/Coada/ciorne/, numai dacă dirijorul o poate citi
+  ca sarcină, fără suprascriere; nu o pornește.
+Nicio unealtă nu rulează comenzi libere și nu atinge Sistem/.
+
+    python3 Echipa/mcp_cognito.py [--dosar CALE_COGNITO]
+
+Legarea (merge din Claude Desktop și Claude Code de pe Mac; din browser, claude.ai, nu: acolo nu există stdio).
+Claude Code, o dată, pentru toate proiectele:
+    claude mcp add -s user cognito -e PATH=/opt/homebrew/bin:/Users/andrei/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin \
+        -- /usr/bin/python3 /Users/andrei/Desktop/Medicina/Cognito/Echipa/mcp_cognito.py
+Claude Desktop, în ~/Library/Application Support/Claude/claude_desktop_config.json, apoi repornirea aplicației:
+    {"mcpServers": {"cognito": {"command": "/usr/bin/python3",
+        "args": ["/Users/andrei/Desktop/Medicina/Cognito/Echipa/mcp_cognito.py"],
+        "env": {"PATH": "/opt/homebrew/bin:/Users/andrei/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"}}}}
+Versiunea de protocol: se întoarce cea cerută de client dacă e una din VERSIUNI, altfel 2025-11-25. Claude Code
+2.1.345 sondează întâi cu `server/discover` (revizia 2026-07-28); la „metodă necunoscută” trece pe `initialize`.
+"""
+import argparse
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from uuid import uuid4
+
+# Claude Desktop pornește serverele fără PATH-ul shellului: pueue (Homebrew) și uneltele din ~/.local/bin
+# trebuie găsite și așa. Se adaugă la coadă, ca un PATH dat explicit (de pildă în probe) să aibă întâietate.
+CAI_PATH = ("/opt/homebrew/bin", "/usr/local/bin", str(Path("~/.local/bin").expanduser()),
+            "/usr/bin", "/bin", "/usr/sbin", "/sbin")
+
+
+def completeaza_path():
+    parti = [p for p in os.environ.get("PATH", "").split(os.pathsep) if p]
+    os.environ["PATH"] = os.pathsep.join(parti + [c for c in CAI_PATH if c not in parti])
+
+
+completeaza_path()
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dirijor  # noqa: E402
+
+VERSIUNI = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")   # prima: cea propusă când clientul cere alta
+VECHIME_MAXIMA = 30                       # secunde; ca panoul: tablou.json mai vechi se rescrie înainte de citire
+LIMITA_INTRARE = 30000                    # caractere dintr-o intrare de jurnal
+LIMITA_TEXT_CIORNA = 100000
+CAMPURI_ANTET = ("Lucrător", "Efort", "Dosar", "Depinde de", "Tip", "Profil", "Număr", "Text OCR", "Pagini",
+                 "Producător", "Sursa", "Părți", dirijor.CAMP_SCRIERI, dirijor.CAMP_PRIORITATE,
+                 dirijor.CAMP_CONSTRUIRE, dirijor.CAMP_MODEL)        # aceleași ca în Dirijor.sarcina
+NUME_CIORNA = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+CHEI_ORA = ("inceput", "terminat", "publicat_la", "reluare", "la", "de_la")
+ACTIUNE = "ACȚIUNE (schimbă starea cozii; cere acordul lui Andrei la fiecare apel). "
+
+
+class EroareUnealta(Exception):
+    """Refuz sau eșec al unei unelte: ajunge la client ca rezultat cu isError, nu ca eroare de protocol."""
+
+
+def ora(ts):
+    try:
+        return datetime.fromtimestamp(float(ts)).astimezone().isoformat(timespec="seconds")
+    except (TypeError, ValueError, OverflowError, OSError):
+        return ts
+
+
+def numar(valoare):
+    if not isinstance(valoare, str) or not dirijor.NUMAR.fullmatch(valoare):
+        raise EroareUnealta("Număr de sarcină nevalid (de pildă 58 sau 58b).")
+    return valoare
+
+
+SIR = {"type": "string"}
+NR = {"type": "string", "description": "Numărul sarcinii, de pildă 55 sau 46b.", "pattern": "^[0-9]+[a-z]?$"}
+
+
+def unealta(nume, titlu, descriere, proprietati=None, obligatorii=(), citire=True, distructiva=False,
+            idempotenta=False):
+    return {
+        "name": nume, "title": titlu,
+        "description": descriere if citire else ACTIUNE + descriere,
+        "inputSchema": {"type": "object", "properties": proprietati or {}, "required": list(obligatorii),
+                        "additionalProperties": False},
+        "annotations": {"title": titlu, "readOnlyHint": citire, "destructiveHint": distructiva,
+                        "idempotentHint": idempotenta, "openWorldHint": False},
+    }
+
+
+UNELTE = [
+    unealta("stare", "Starea cozii",
+            "Tabloul cozii Cognito (tablou.json): agenții și cotele lor, coada, ce așteaptă decizia lui Andrei, "
+            "ultimele lucrări, ciornele. Dacă tabloul e mai vechi de 30 s, îl rescrie întâi prin `dirijor.py stare` "
+            "(cum face și panoul); răspunsul spune vechimea datelor.",
+            {"reimprospateaza": {"type": "boolean", "description": "Implicit true; false citește tabloul așa cum e."}},
+            idempotenta=True),
+    unealta("sarcina", "O sarcină",
+            "Antetul, titlul, starea (faza, lucrătorul, orele, încercările) și rândul pentru Andrei ale unei sarcini "
+            "din Echipa/Coada/ sau din ciorne; spune și dacă dirijorul o poate citi.",
+            {"numar": NR}, ("numar",), idempotenta=True),
+    unealta("jurnal", "Jurnalul echipei",
+            "Titlurile ultimelor N intrări din Echipa/Jurnal.md, cu numărul fiecăreia; cu `intrare`, textul întreg "
+            "al intrării cu acel număr.",
+            {"n": {"type": "integer", "minimum": 1, "maximum": 50, "description": "Câte titluri (implicit 10)."},
+             "intrare": {"type": "integer", "minimum": 1, "description": "Numărul intrării de citit întreagă."}},
+            idempotenta=True),
+    unealta("porneste_coada", "Pornește coada",
+            "Pornește coada (`dirijor.py porneste`, butonul panoului): pornirea automată și sarcinile care pot porni.",
+            citire=False, idempotenta=True),
+    unealta("opreste_coada", "Oprește coada",
+            "Oprește coada (`dirijor.py opreste`, butonul panoului): nu mai pornește nimic; ce rulează se oprește.",
+            citire=False, idempotenta=True),
+    unealta("porneste_ciorna", "Pornește o ciornă",
+            "Trece ciorna N din Echipa/Coada/ciorne/ în coadă (`dirijor.py ciorna N`); cu coada pornită, intră la rând.",
+            {"sarcina": NR}, ("sarcina",), citire=False),
+    unealta("reia", "Reia",
+            "Reia o sarcină care așteaptă „reia” sau construirea (`dirijor.py reia N`).",
+            {"sarcina": NR}, ("sarcina",), citire=False),
+    unealta("reia_dupa_control", "Reia după control",
+            "Reia o sarcină oprită, care poate avea scrieri, după ce Andrei a controlat-o (`dirijor.py reia N "
+            "--forteaza`).", {"sarcina": NR}, ("sarcina",), citire=False, distructiva=True),
+    unealta("inchide", "Închide cu motiv",
+            "Închide fără rezultat din coadă o sarcină care așteaptă decizia (`dirijor.py inchide N --motiv …`).",
+            {"sarcina": NR, "motiv": {"type": "string", "maxLength": dirijor.LIMITA_MOTIV}},
+            ("sarcina", "motiv"), citire=False, distructiva=True),
+    unealta("sarcina_noua", "Ciornă nouă",
+            "Scrie o ciornă nouă, Echipa/Coada/ciorne/<numar>-<nume>.md, din antet și text, doar dacă dirijorul o "
+            "poate citi ca sarcină; nu suprascrie nimic și nu o pornește (pentru asta: porneste_ciorna). Antetul "
+            f"primește doar câmpurile: {', '.join(CAMPURI_ANTET)}; Lucrător e obligatoriu.",
+            {"numar": NR,
+             "nume": {"type": "string", "pattern": NUME_CIORNA.pattern, "maxLength": 60,
+                      "description": "Partea din numele fișierului, cu litere mici, cifre și cratime."},
+             "antet": {"type": "object", "additionalProperties": SIR,
+                       "description": "Câmpurile antetului, de pildă {\"Lucrător\": \"claude\", \"Efort\": \"high\"}."},
+             "titlu": {"type": "string", "maxLength": 200, "description": "Fără „Sarcina N:”, se pune singur."},
+             "text": {"type": "string", "maxLength": LIMITA_TEXT_CIORNA, "description": "Corpul sarcinii, Markdown."}},
+            ("numar", "nume", "antet", "titlu", "text"), citire=False),
+]
+DUPA_NUME = {u["name"]: u for u in UNELTE}
+ACTIUNI = {"porneste_coada": "porneste", "opreste_coada": "opreste", "porneste_ciorna": "ciorna",
+           "reia": "reia", "reia_dupa_control": "reia_forteaza", "inchide": "inchide"}
+TIPURI = {"string": str, "boolean": bool, "object": dict}
+
+
+def verifica_argumente(schema, argumente):
+    if not isinstance(argumente, dict):
+        raise EroareUnealta("Argumentele trebuie să fie un obiect.")
+    prop = schema["properties"]
+    for cheie in argumente:
+        if cheie not in prop:
+            raise EroareUnealta(f"Argument necunoscut: {cheie}.")
+    for cheie in schema["required"]:
+        if cheie not in argumente:
+            raise EroareUnealta(f"Lipsește argumentul {cheie}.")
+    for cheie, valoare in argumente.items():
+        tip = prop[cheie].get("type")
+        if tip == "integer":
+            if isinstance(valoare, bool) or not isinstance(valoare, int):
+                raise EroareUnealta(f"{cheie} trebuie să fie un număr întreg.")
+        elif tip in TIPURI and not isinstance(valoare, TIPURI[tip]):
+            raise EroareUnealta(f"{cheie} are tipul greșit.")
+
+
+class Cognito:
+    """Uneltele, fără protocol (ca să se poată proba direct)."""
+
+    def __init__(self, radacina):
+        self.d = dirijor.Dirijor(radacina)
+        self.panou = dirijor.Panou(self.d, "", 0)
+        self.reimprospatare = threading.Lock()
+
+    # --- citire ------------------------------------------------------------------------------
+    def vechime_tablou(self):
+        try:
+            return time.time() - (self.d.stari / "tablou.json").stat().st_mtime
+        except OSError:
+            return None
+
+    def reimprospateaza(self):
+        """Rescrie tablou.json prin `dirijor.py stare` dacă e mai vechi de 30 s. Întoarce o notă la eșec."""
+        vechime = self.vechime_tablou()
+        if vechime is not None and vechime < VECHIME_MAXIMA:
+            return None
+        with self.reimprospatare:
+            vechime = self.vechime_tablou()
+            if vechime is not None and vechime < VECHIME_MAXIMA:
+                return None
+            try:
+                r = dirijor.comanda(*self.d.cli, "stare", timeout=180, stdin=subprocess.DEVNULL)
+            except (OSError, subprocess.SubprocessError) as e:
+                return f"Tabloul nu s-a putut rescrie: {e}"
+            if r.returncode:
+                return "Tabloul nu s-a putut rescrie: " + ((r.stderr or r.stdout).strip()[-500:] or "fără mesaj")
+        return None
+
+    def stare(self, reimprospateaza=True):
+        nota = self.reimprospateaza() if reimprospateaza else None
+        date = self.panou.tablou()
+        if not date:
+            raise EroareUnealta("Nu există încă Echipa/Coada/stare/tablou.json (rulează o dată `dirijor.py stare`).")
+        date["ciorne"] = self.d.ciorne()
+        vechime = self.vechime_tablou()
+        date["vechime_secunde"] = None if vechime is None else round(vechime)
+        if nota:
+            date["nota"] = nota
+        return date
+
+    def fisier_sarcina(self, nr):
+        for loc, dosar in (("coada", self.d.coada), ("ciorne", self.d.coada / "ciorne")):
+            gasite = sorted(dosar.glob(f"{nr}-*.md"))
+            if gasite:
+                return loc, gasite
+        return None, []
+
+    def citibila(self, cale, nr):
+        """None dacă dirijorul poate citi fișierul ca sarcina `nr`, altfel motivul. Citirea se face pe o copie
+        într-un dosar temporar, cu aceeași rădăcină (căile relative din Dosar se socotesc la fel)."""
+        proba = dirijor.Dirijor(self.d.radacina)
+        with tempfile.TemporaryDirectory(prefix="cognito-mcp-") as tmp:
+            proba.coada = Path(tmp)
+            (proba.coada / cale.name).write_bytes(cale.read_bytes())
+            try:
+                proba.sarcina(nr)
+            except ValueError as e:
+                return str(e)
+        return None
+
+    def sarcina(self, numar_):
+        nr = numar(numar_)
+        loc, gasite = self.fisier_sarcina(nr)
+        if not gasite:
+            raise EroareUnealta(f"Nu există sarcina {nr} în Echipa/Coada/ sau în ciorne.")
+        if len(gasite) > 1:
+            raise EroareUnealta(f"Sarcina {nr} are mai multe fișiere: {', '.join(f.name for f in gasite)}.")
+        f = gasite[0]
+        antet, titlu = [], None
+        for linie in f.read_text(encoding="utf-8").splitlines():
+            if titlu is None and linie.lstrip().startswith("#"):
+                titlu = linie.lstrip("# ").strip()
+                break
+            if linie.strip():
+                antet.append(linie.rstrip())
+        st = self.d.citeste_stare(nr) if loc == "coada" else {}
+        stare = {}
+        for cheie, valoare in st.items():
+            if isinstance(valoare, (str, int, float, bool)) or valoare is None:
+                stare[cheie] = ora(valoare) if cheie in CHEI_ORA else (
+                    valoare[:500] if isinstance(valoare, str) else valoare)
+        incercari = st.get("incercari") or []
+        if incercari:
+            ultima = {k: (ora(v) if k in CHEI_ORA else v) for k, v in incercari[-1].items()
+                      if isinstance(v, (str, int, float, bool)) or v is None}
+            stare["incercari"] = {"numar": len(incercari), "ultima": ultima}
+        try:
+            rand = self.d.rand_pentru_andrei(nr, st) if st else None
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            rand = None
+        motiv = self.citibila(f, nr)
+        decizii = [x for x in self.panou.tablou().get("de_decis") or [] if x.get("sarcina") == nr]
+        return {"sarcina": nr, "fisier": str(f.relative_to(self.d.radacina)), "loc": loc, "titlu": titlu,
+                "antet": antet, "citibila": motiv is None, **({"de_ce_nu": motiv} if motiv else {}),
+                "stare": stare or None, "pentru_andrei": rand, "de_decis": decizii}
+
+    def intrari_jurnal(self):
+        try:
+            text = (self.d.echipa / "Jurnal.md").read_text(encoding="utf-8")
+        except OSError as e:
+            raise EroareUnealta(f"Jurnalul nu se poate citi: {e}") from None
+        intrari, curenta = [], None
+        for linie in text.splitlines():
+            if linie.startswith("## "):
+                curenta = [linie]
+                intrari.append(curenta)
+            elif curenta is not None:
+                curenta.append(linie)
+        return ["\n".join(x).strip() for x in intrari]
+
+    def jurnal(self, n=10, intrare=None):
+        intrari = self.intrari_jurnal()
+        if intrare is not None:
+            if not 1 <= intrare <= len(intrari):
+                raise EroareUnealta(f"Jurnalul are {len(intrari)} intrări; nu există intrarea {intrare}.")
+            text = intrari[intrare - 1]
+            return {"intrare": intrare, "din": len(intrari), "text": text[:LIMITA_INTRARE],
+                    **({"trunchiata": True} if len(text) > LIMITA_INTRARE else {})}
+        if isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= 50:
+            raise EroareUnealta("n trebuie să fie între 1 și 50.")
+        inceput = max(0, len(intrari) - n)
+        return {"din": len(intrari), "intrari": [{"intrare": i + 1, "titlu": intrari[i].splitlines()[0][3:].strip()}
+                                                 for i in range(inceput, len(intrari))]}
+
+    # --- acțiuni -----------------------------------------------------------------------------
+    def actiune(self, nume, argumente):
+        cerere = {"actiune": ACTIUNI[nume]}
+        if "sarcina" in argumente:
+            cerere["sarcina"] = numar(argumente["sarcina"])
+        if "motiv" in argumente:
+            cerere["motiv"] = argumente["motiv"]
+        if nume in ("reia", "reia_dupa_control", "inchide"):
+            self.reimprospateaza()           # decizia se caută în tablou.json, ca la panou: să fie la zi
+        try:
+            ok, text = self.panou.actioneaza(cerere)
+        except (ValueError, BlockingIOError) as e:
+            raise EroareUnealta(str(e)) from None
+        if not ok:
+            raise EroareUnealta(text)
+        return {"ok": True, "text": text}
+
+    def sarcina_noua(self, numar_, nume, antet, titlu, text):
+        nr = numar(numar_)
+        if not isinstance(nume, str) or len(nume) > 60 or not NUME_CIORNA.fullmatch(nume):
+            raise EroareUnealta("Numele are doar litere mici, cifre și cratime (cel mult 60), de pildă mcp-cognito.")
+        linii = []
+        for camp, valoare in antet.items():
+            if camp not in CAMPURI_ANTET:
+                raise EroareUnealta(f"Câmp de antet necunoscut: {camp}. Sunt permise: {', '.join(CAMPURI_ANTET)}.")
+            if not isinstance(valoare, str) or not valoare.strip() or len(valoare) > 300 \
+                    or any(ord(c) < 32 for c in valoare):
+                raise EroareUnealta(f"Valoarea câmpului {camp} trebuie să fie un singur rând, nevid.")
+            linii.append(f"{camp}: {valoare.strip()}")
+        if "Lucrător" not in antet:
+            raise EroareUnealta("Antetul cere câmpul Lucrător.")
+        for dep in re.split(r"[,\s]+", antet.get("Depinde de", "").strip()):
+            if dep and not dirijor.NUMAR.fullmatch(dep):
+                raise EroareUnealta(f"Depinde de: „{dep}” nu e un număr de sarcină.")
+        titlu = " ".join(titlu.split())
+        if not titlu or len(titlu) > 200:
+            raise EroareUnealta("Titlul e un singur rând, nevid, de cel mult 200 de caractere.")
+        if not text.strip() or len(text) > LIMITA_TEXT_CIORNA:
+            raise EroareUnealta(f"Textul e nevid și are cel mult {LIMITA_TEXT_CIORNA} de caractere.")
+
+        ciorne = self.d.coada / "ciorne"
+        if self.fisier_sarcina(nr)[1] or (self.d.stari / nr).exists():
+            raise EroareUnealta(f"Numărul {nr} e deja folosit (în coadă, în ciorne sau în stare/); alege altul.")
+        continut = "\n".join(linii) + f"\n\n# Sarcina {nr}: {titlu}\n\n{text.strip()}\n"
+        with tempfile.TemporaryDirectory(prefix="cognito-mcp-") as tmp:
+            proba = Path(tmp) / f"{nr}-{nume}.md"
+            proba.write_text(continut, encoding="utf-8")
+            motiv = self.citibila(proba, nr)
+        if motiv:
+            raise EroareUnealta(f"Dirijorul n-ar putea citi ciorna ca sarcină: {motiv} Nu am scris nimic.")
+
+        ciorne.mkdir(mode=0o700, exist_ok=True)
+        if ciorne.is_symlink() or ciorne.resolve() != self.d.coada.resolve() / "ciorne":
+            raise EroareUnealta("Echipa/Coada/ciorne/ nu e un dosar obișnuit; nu scriu.")
+        tinta = ciorne / f"{nr}-{nume}.md"
+        if tinta.resolve().parent != ciorne.resolve():
+            raise EroareUnealta("Calea ciornei iese din Echipa/Coada/ciorne/; nu scriu.")
+        temporar = ciorne / f".{nr}-{nume}.{uuid4().hex}.tmp"
+        try:
+            with temporar.open("x", encoding="utf-8") as f:
+                f.write(continut)
+                f.flush()
+                os.fsync(f.fileno())
+            os.link(temporar, tinta)          # eșuează dacă ținta există: nicio suprascriere, nici la cursă
+        except FileExistsError:
+            raise EroareUnealta(f"Există deja {tinta.name}; nu suprascriu.") from None
+        finally:
+            temporar.unlink(missing_ok=True)
+        return {"ok": True, "ciorna": str(tinta.relative_to(self.d.radacina)),
+                "text": f"Ciorna {nr} e scrisă și nepornită; o pornește porneste_ciorna sau butonul din panou."}
+
+    def apeleaza(self, nume, argumente):
+        if nume == "stare":
+            return self.stare(argumente.get("reimprospateaza", True))
+        if nume == "sarcina":
+            return self.sarcina(argumente["numar"])
+        if nume == "jurnal":
+            return self.jurnal(argumente.get("n", 10), argumente.get("intrare"))
+        if nume == "sarcina_noua":
+            return self.sarcina_noua(argumente["numar"], argumente["nume"], argumente["antet"],
+                                     argumente["titlu"], argumente["text"])
+        return self.actiune(nume, argumente)
+
+
+class Server:
+    """Protocolul MCP prin stdio: initialize, ping, tools/list, tools/call. Răspunsurile pleacă printr-o copie a
+    ieșirii standard; descriptorii 0 și 1 ai procesului se mută pe /dev/null și pe stderr, ca nimic din dirijor
+    (print-uri, procese copil) să nu citească mesajele clientului sau să strice ieșirea."""
+
+    def __init__(self, cognito, intrare, iesire):
+        self.c = cognito
+        self.intrare = intrare
+        self.iesire = iesire
+        self.scriere = threading.Lock()
+
+    def trimite(self, mesaj):
+        date = json.dumps(mesaj, ensure_ascii=False, separators=(",", ":")) + "\n"
+        with self.scriere:
+            self.iesire.write(date.encode("utf-8"))
+            self.iesire.flush()
+
+    @staticmethod
+    def eroare(id_, cod, mesaj):
+        return {"jsonrpc": "2.0", "id": id_, "error": {"code": cod, "message": mesaj}}
+
+    def apel_unealta(self, params):
+        nume = params.get("name")
+        unealta_ = DUPA_NUME.get(nume)
+        if unealta_ is None:
+            return None
+        argumente = params.get("arguments") or {}
+        try:
+            verifica_argumente(unealta_["inputSchema"], argumente)
+            rezultat = self.c.apeleaza(nume, argumente)
+        except EroareUnealta as e:
+            return {"content": [{"type": "text", "text": str(e)}], "isError": True}
+        except Exception as e:                      # serverul rămâne pornit; clientul vede eroarea
+            return {"content": [{"type": "text", "text": f"Eroare neașteptată: {type(e).__name__}: {e}"}],
+                    "isError": True}
+        text = rezultat if isinstance(rezultat, str) else json.dumps(rezultat, ensure_ascii=False, indent=1)
+        return {"content": [{"type": "text", "text": text}], "isError": False}
+
+    def raspuns(self, mesaj):
+        """Răspunsul la un mesaj (None pentru notificări)."""
+        if not isinstance(mesaj, dict) or mesaj.get("jsonrpc") != "2.0" or not isinstance(mesaj.get("method"), str):
+            if isinstance(mesaj, dict) and "method" not in mesaj and ("result" in mesaj or "error" in mesaj):
+                return None                         # răspuns al clientului la ceva ce n-am cerut: ignorat
+            return self.eroare(mesaj.get("id") if isinstance(mesaj, dict) else None, -32600, "Cerere nevalidă.")
+        if "id" not in mesaj:
+            return None                             # notificare (initialized, cancelled…)
+        id_, metoda, params = mesaj["id"], mesaj["method"], mesaj.get("params") or {}
+        if not isinstance(params, dict):
+            return self.eroare(id_, -32602, "params trebuie să fie un obiect.")
+        if metoda == "initialize":
+            cerut = params.get("protocolVersion")
+            rezultat = {"protocolVersion": cerut if cerut in VERSIUNI else VERSIUNI[0],
+                        "capabilities": {"tools": {"listChanged": False}},
+                        "serverInfo": {"name": "cognito", "title": "MCP Cognito", "version": "1.0"},
+                        "instructions": "Coada Cognito: citești cu stare, sarcina, jurnal; acțiunile (porneste_coada, "
+                                        "opreste_coada, porneste_ciorna, reia, reia_dupa_control, inchide, "
+                                        "sarcina_noua) schimbă starea și cer acordul lui Andrei."}
+        elif metoda == "ping":
+            rezultat = {}
+        elif metoda == "tools/list":
+            rezultat = {"tools": UNELTE}
+        elif metoda == "tools/call":
+            rezultat = self.apel_unealta(params)
+            if rezultat is None:
+                return self.eroare(id_, -32602, f"Unealtă necunoscută: {params.get('name')!r}.")
+        else:
+            return self.eroare(id_, -32601, f"Metodă necunoscută: {metoda}.")
+        return {"jsonrpc": "2.0", "id": id_, "result": rezultat}
+
+    def trateaza(self, mesaj):
+        if isinstance(mesaj, list):                 # lot JSON-RPC (2025-03-26)
+            raspunsuri = [r for r in map(self.raspuns, mesaj) if r is not None] if mesaj else \
+                [self.eroare(None, -32600, "Lot gol.")]
+            if raspunsuri:
+                self.trimite(raspunsuri)
+            return
+        r = self.raspuns(mesaj)
+        if r is not None:
+            self.trimite(r)
+
+    def ruleaza(self):
+        fire = []
+        for linie in self.intrare:
+            if not linie.strip():
+                continue
+            try:
+                mesaj = json.loads(linie)
+            except ValueError:
+                self.trimite(self.eroare(None, -32700, "JSON nevalid."))
+                continue
+            # Apelurile de unelte (o acțiune poate dura minute) rulează separat; restul, pe loc.
+            if isinstance(mesaj, dict) and mesaj.get("method") == "tools/call":
+                fir = threading.Thread(target=self.trateaza, args=(mesaj,))
+                fir.start()
+                fire.append(fir)
+                fire = [f for f in fire if f.is_alive()]
+            else:
+                self.trateaza(mesaj)
+        for fir in fire:                            # clientul a plecat: acțiunile începute se termină
+            fir.join()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--dosar", type=Path, default=dirijor.COGNITO)
+    a = parser.parse_args()
+    radacina = a.dosar.expanduser().resolve()
+    if not (radacina / "Echipa").is_dir():
+        parser.error(f"{radacina} nu are Echipa/.")
+    intrare = os.fdopen(os.dup(0), "rb")
+    iesire = os.fdopen(os.dup(1), "wb")
+    nul = os.open(os.devnull, os.O_RDONLY)
+    os.dup2(nul, 0)
+    os.close(nul)
+    os.dup2(2, 1)
+    sys.stdout = sys.stderr
+    Server(Cognito(radacina), intrare, iesire).ruleaza()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
