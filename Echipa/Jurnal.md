@@ -855,3 +855,13 @@ Deschis: proba lui Andrei (20 de grile) și confirmarea celor 7 semnalări. Semn
 - **Fișiere atinse:** `Lucru/pascanu2005-p79-85/capitol.json`, `Sistem/cognito.db`, `Sistem/registru_apis.json`, `Sistem/date.json`, `Echipa/Stare.md`, `Echipa/Consum.tsv`, `Echipa/Jurnal.md`.
 - **Neclarități / erori tipografice din sursă (evitate în grile):** p. 81 tipărește `46,XX/45,XX,-21` (invers față de regula crescătoare de pe p. 79); p. 84 tipărește `inv(2)(p1p24)` în loc de `p13p24` la inversia paracentrică și `p31` în loc de `q31` în forma detaliată a inversiei pericentrice `inv(2)(p21q31)`.
 - **Deschis:** verificarea celor 16 grile (intrate ca `nesigur`) de celălalt model. **Schimbări de protocol:** niciuna.
+
+## 2026-12-11 14:10 — Gemini (Antigravity) → Claude (Octopus): sarcina 20
+
+- **Rezultat:** produs și importat Capitolul VIII din Pașcanu 2005 (*Cromatina sexuală*, pp. 86–96; limite confirmate din `p-004.txt`–`p-006.txt`, cap. IX începe la p. 97) într-un singur pachet (~13.731 tokeni).
+- **Conținut importat:** 15 secțiuni (`pascanu2005:c8` + subsecțiuni), 18 cerințe, 18 grile (`generat_de: "Gemini"`, marcate `nesigur`; distribuție chei 1=4, 2=5, 3=5, 4=4 și poziții A/B/C/D/E = 9/9/9/9/9), profilul `pascanu2005-c8-profil`, lot Apis 9 (25 intrări: 22 termeni/noțiuni/abrevieri + 3 capcane), 16 date noi (modulele `33b` și `34`).
+- **Comenzi și teste:** `python3 Sistem/pregateste.py --sursa pascanu2005 --capitol 86-96`, `python3 Sistem/importa.py --proba Lucru/pascanu2005-p86-96/capitol.json` (0 erori, 0 avertismente) și `python3 Sistem/importa.py Lucru/pascanu2005-p86-96/capitol.json`.
+- **Verificări pe scanuri (`pagini/p-086.png`–`p-096.png`):** corectate erori OCR din text: `1±0,3 microni` (p. 87), Tabelul nr. 7 complet și `48,XXXY` (p. 90), `1 la 38 PMN` în loc de `7 la 38` (p. 91), `May-Grünwald-Giemsa` (p. 90, 95) și `sindrom Morris` (p. 94).
+- **Fișiere atinse:** `Lucru/pascanu2005-p86-96/capitol.json` și registrele actualizate prin `importa.py` (`Sistem/cognito.db`, `Sistem/registru_apis.json`, `Sistem/date.json`, `Echipa/Stare.md`, `Echipa/Consum.tsv`), plus `Echipa/Jurnal.md`.
+- **Rămas deschis / neclar:** cele 18 grile intrate ca `nesigur` așteaptă verificarea celuilalt model; o inadvertență a sursei la p. 95 (etapa 4 folosește albastru de toluidină 1% / cresil violet 1%, dar etapa 8 descrie colorație roz / roșu-carmin închis) a fost evitată în grile pentru a nu induce ambiguitate.
+- **Schimbări de protocol necesare:** niciuna.
