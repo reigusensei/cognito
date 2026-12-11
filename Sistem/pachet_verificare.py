@@ -379,6 +379,22 @@ def pregateste(dosar, a):
         except FileExistsError:
             continue
 
+    scrie_pachet(grile, pagini, destinatie)
+    fisiere = ["pachet.md", VERDICTE]
+    raport = f"{len(list(destinatie.glob('*.png')))} imagini"
+    if not a.fara_propunere:
+        doc = propunere(grile, pagini, semnale_item)
+        json_scrie(destinatie / "propunere.json", doc)
+        fisiere.append("propunere.json")
+        raport += f", {len(doc['semnale_mecanice'])} semnale mecanice"
+    print(f"{destinatie}\n{len(grile)} din {len(candidati)} grile, {len(pagini)} pagini, {raport}.")
+    for nume in fisiere:
+        caractere = len((destinatie / nume).read_text(encoding="utf-8"))
+        print(f"{nume}: {caractere} caractere, ~{caractere / 4:.0f} tokeni.")
+
+
+def scrie_pachet(grile, pagini, destinatie):
+    """pachet.md (grilele fără chei, paginile, scanurile) și șablonul verdictelor, în `destinatie`."""
     blocuri, verdicte = [INSTRUCTIUNI.rstrip(), "## Grile"], {}
     for grila in grile:
         i, amprenta = grila["id"], grila["amprenta"]
@@ -393,17 +409,61 @@ def pregateste(dosar, a):
     pachet = "\n\n".join(blocuri) + "\n"
     (destinatie / "pachet.md").write_text(pachet, encoding="utf-8")
     json_scrie(destinatie / VERDICTE, verdicte)
-    fisiere = ["pachet.md", VERDICTE]
-    raport = f"{len(list(destinatie.glob('*.png')))} imagini"
-    if not a.fara_propunere:
-        doc = propunere(grile, pagini, semnale_item)
-        json_scrie(destinatie / "propunere.json", doc)
-        fisiere.append("propunere.json")
-        raport += f", {len(doc['semnale_mecanice'])} semnale mecanice"
-    print(f"{destinatie}\n{len(grile)} din {len(candidati)} grile, {len(pagini)} pagini, {raport}.")
-    for nume in fisiere:
-        caractere = len((destinatie / nume).read_text(encoding="utf-8"))
-        print(f"{nume}: {caractere} caractere, ~{caractere / 4:.0f} tokeni.")
+
+
+def copie_baza(dosar, tinta):
+    """Copia consistentă a bazei (API-ul de backup SQLite, din o conexiune doar de citire) în tinta/Sistem/."""
+    sursa = registru.cale_baza(dosar)
+    if not sursa.is_file():
+        raise registru.Eroare(f"Baza {sursa} nu există.")
+    (tinta / "Sistem").mkdir(parents=True)
+    with closing(registru.conecteaza(sursa, doar_citire=True)) as con, \
+            closing(registru.sqlite3.connect(registru.cale_baza(tinta))) as copie:
+        con.backup(copie)
+        # Copia rămâne fără -wal/-shm: altfel deschiderea ei doar pentru citire nu reușește.
+        copie.execute("PRAGMA journal_mode = DELETE")
+    return tinta
+
+
+def grile_verificate(con, profil):
+    """Grilele verificate (și neînlocuite) ale profilului, în ordinea familiilor."""
+    if not registru.exista(con, "profiluri", profil):
+        raise registru.Eroare(f"Profilul {profil} nu există.")
+    return list(con.execute("""SELECT i.id, i.rang, c.sectiune FROM itemi i JOIN cerinte c ON c.id = i.familie
+                               WHERE i.tip = 'grila' AND i.stare = 'verificat' AND i.inlocuit_de IS NULL
+                                 AND i.id IN (SELECT item FROM profil_itemi WHERE profil = ?)
+                               ORDER BY i.familie, i.nr_familie""", (profil,)))
+
+
+def comparatie(dosar, a):
+    """Pachetul orb pentru comparația verificatorilor: grilele deja verificate ale profilului, citite dintr-o
+    copie temporară a bazei. Cheile verificate merg în `--referinta`, în afara pachetului. Nu scrie în date."""
+    destinatie, referinta = a.destinatie.resolve(), a.referinta.resolve()
+    if destinatie in referinta.parents:
+        raise registru.Eroare("Referința nu poate sta în pachet: verificatorii ar vedea cheile.")
+    if destinatie.exists() and (not destinatie.is_dir() or any(destinatie.iterdir())):
+        raise registru.Eroare(f"{destinatie} există și nu e un dosar gol.")
+    with tempfile.TemporaryDirectory(prefix="cognito-comparatie-") as tmp:
+        with closing(registru.deschide(copie_baza(dosar, Path(tmp)), doar_citire=True)) as con:
+            con.execute("BEGIN")
+            candidati = grile_verificate(con, a.profil)
+            if not candidati:
+                raise registru.Eroare(f"Profilul {a.profil} nu are grile verificate.")
+            grile = []
+            for i in alege(candidati, a.numar or len(candidati)):
+                grila = registru.versiune_grila(con, i)
+                grila["amprenta"] = registru.amprenta_grilei(grila)
+                grila["verificat_de"] = con.execute("SELECT verificat_de FROM itemi WHERE id = ?", (i,)).fetchone()[0]
+                grile.append(grila)
+    pagini = incarca_pagini(dosar, grile)
+    destinatie.mkdir(parents=True, exist_ok=True)
+    scrie_pachet(grile, pagini, destinatie)
+    referinta.parent.mkdir(parents=True, exist_ok=True)
+    json_scrie(referinta, {g["id"]: {"cheie": cheie_variante(g["variante"]), "amprenta": g["amprenta"],
+                                     "generat_de": g["generat_de"], "verificat_de": g.pop("verificat_de"),
+                                     "pagini": [f"{sursa}, p. {n}" for sursa, n in g["pagini"]]} for g in grile})
+    print(f"{destinatie}\n{len(grile)} din {len(candidati)} grile verificate, {len(pagini)} pagini, "
+          f"{len(list(destinatie.glob('*.png')))} imagini.")
 
 
 def corectura_grila(grila, modificari, cheie, motiv):
@@ -541,12 +601,20 @@ def main():
     apl.add_argument("verdicte", type=Path)
     apl.add_argument("--de", required=True, metavar="MODEL")
     apl.add_argument("--proba", action="store_true", help="arată scrierile propuse fără să modifice baza")
-    for comanda in (preg, dez, apl):
+    cmp = comenzi.add_parser("comparatie", help="pachetul orb al grilelor deja verificate, dintr-o copie a bazei")
+    cmp.add_argument("--profil", required=True)
+    cmp.add_argument("--numar", type=numar_pozitiv, metavar="N")
+    cmp.add_argument("--destinatie", type=Path, required=True, help="dosarul pachetului (nou sau gol)")
+    cmp.add_argument("--referinta", type=Path, required=True, help="JSON cu cheile verificate, în afara pachetului")
+    for comanda in (preg, dez, apl, cmp):
         comanda.add_argument("--dosar", default=argparse.SUPPRESS, help="folderul Cognito")
     a = parser.parse_args()
     dosar = registru.dosar_cognito(a.dosar)
     if a.comanda == "pregateste":
         pregateste(dosar, a)
+        return 0
+    if a.comanda == "comparatie":
+        comparatie(dosar, a)
         return 0
     if a.comanda == "dezvaluie":
         dezvaluie(dosar, a.pachet)

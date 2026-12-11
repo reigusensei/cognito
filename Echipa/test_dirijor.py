@@ -2111,5 +2111,246 @@ sys.exit(1)
         self.assertIn("CodexBar nu e instalat", fara["claude"]["lipsa"])
 
 
+LUCRATOR_COMPARATIE = r"""
+import fcntl, json, os, sys
+from pathlib import Path
+
+worker, args = Path(sys.argv[0]).name, sys.argv[1:]
+intrare = sys.stdin.read()
+if worker == "claude":
+    schema = json.loads(args[args.index("--json-schema") + 1])
+    prompt = json.loads(intrare)["message"]["content"][0]["text"]
+    sesiune = args[args.index("--resume") + 1] if "--resume" in args else None
+elif worker == "agy":
+    schema = json.loads(Path(args[args.index("--json-schema") + 1]).read_text())
+    prompt = json.loads(intrare)["message"]["content"]
+    sesiune = args[args.index("--conversation") + 1] if "--conversation" in args else None
+else:
+    schema = json.loads(Path(args[args.index("--output-schema") + 1]).read_text())
+    sesiune = args[-2] if "resume" in args else None
+    prompt = args[-1] if sesiune else intrare
+# Lacătul agentului îl ține dirijorul cât lucrez: altă încercare de a-l lua trebuie să eșueze.
+with open(Path(os.environ["COGNITO_LACATE"]) / f"agent-{worker}.lock", "a") as f:
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        ocupat = False
+    except BlockingIOError:
+        ocupat = True
+jurnal = Path(os.environ["COGNITO_JURNAL"])
+with jurnal.open("a") as f:
+    f.write(json.dumps({"worker": worker, "args": args, "cwd": os.getcwd(), "fisiere": sorted(os.listdir()),
+                        "prompt": prompt, "ocupat": ocupat, "sesiune": sesiune}) + "\n")
+apeluri = sum(1 for x in jurnal.read_text().splitlines() if json.loads(x)["worker"] == worker)
+mod = os.environ.get(f"MOD_{worker}", "")
+chei = json.loads(os.environ.get(f"CHEI_{worker}", "{}"))
+doc = {k: {"cheia_din_sursa": chei.get(k, "AC")} for k in schema["properties"]}
+text = json.dumps(doc)
+if mod == "json_rau" and apeluri == 1:
+    text, doc = "nu e JSON", None
+if mod == "limita":
+    print(json.dumps({"type": "thread.started", "thread_id": "s-codex"}))
+    print(json.dumps({"type": "turn.failed", "error": {"message": "Usage limit; try again at 23:59"}}))
+    sys.exit(1)
+if worker == "claude":
+    print(json.dumps({"type": "system", "subtype": "init", "session_id": "s-claude",
+                      "model": args[args.index("--model") + 1] if "--model" in args else "claude-opus-5-5"}))
+    print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "session_id": "s-claude",
+                      "result": text, "structured_output": doc,
+                      "usage": {"input_tokens": 100, "cache_read_input_tokens": 50, "output_tokens": 20}}))
+elif worker == "agy":
+    uz = {"input_tokens": 30, "cache_read_tokens": 20, "output_tokens": 10, "thinking_tokens": 3}
+    print(json.dumps({"event": "result", "result": {"conversation_id": "s-agy", "status": "SUCCESS",
+                      "response": text, "structured_output": doc, "usage": uz}}))
+else:
+    print(json.dumps({"type": "thread.started", "thread_id": "s-codex"}))
+    print(json.dumps({"type": "item.completed", "item": {"type": "agent_message", "text": text}}))
+    print(json.dumps({"type": "turn.completed", "usage": {"input_tokens": 70, "cached_input_tokens": 30,
+                      "output_tokens": 15, "reasoning_output_tokens": 5}}))
+"""
+
+PACHET_COMPARATIE = r"""import json, sys
+from pathlib import Path
+with open(sys.argv[0] + ".apeluri", "a") as f:
+    f.write(json.dumps(sys.argv[1:]) + "\n")
+assert sys.argv[1] == "comparatie", sys.argv
+a = sys.argv
+dest, ref = Path(a[a.index("--destinatie") + 1]), Path(a[a.index("--referinta") + 1])
+dest.mkdir(parents=True)
+(dest / "pachet.md").write_text("Grilele g1 și g2.\n\n![Scanul paginii 69](p069.png)\n")
+(dest / "p069.png").write_bytes(b"\x89PNG proba")
+(dest / "verdicte.json").write_text(json.dumps({i: {"amprenta": "a" + i, "cheia_din_sursa": None, "verdict": None,
+                                                    "motiv": None, "pagina": None} for i in ("g1", "g2")}))
+ref.write_text(json.dumps({"g1": {"cheie": "AC", "amprenta": "ag1", "generat_de": "Gemini", "verificat_de": "Claude Opus",
+                                  "pagini": ["s, p. 69"]},
+                           "g2": {"cheie": "AC", "amprenta": "ag2", "generat_de": "Gemini", "verificat_de": "GPT",
+                                  "pagini": ["s, p. 70"]}}))
+print(dest)
+"""
+
+
+class ProbeComparatie(unittest.TestCase):
+    """Sarcina 56: comparația verificatorilor, cu lucrători simulați."""
+
+    def setUp(self):
+        self.dosar = Path(tempfile.mkdtemp(prefix="cognito-comparatie-", dir="/tmp"))
+        self.addCleanup(shutil.rmtree, self.dosar, True)
+        self.d = Dirijor(self.dosar)
+        self.d.coada.mkdir(parents=True)
+        self.d.stari.mkdir()
+        binare = self.dosar / "bin"
+        binare.mkdir()
+        for worker in ("codex", "claude", "agy"):
+            (binare / worker).write_text(f"#!{sys.executable}\n" + LUCRATOR_COMPARATIE)
+            (binare / worker).chmod(0o700)
+        sistem = self.dosar / "Sistem"
+        sistem.mkdir()
+        (sistem / "pachet_verificare.py").write_text(PACHET_COMPARATIE)
+        # Datele: nu trebuie atinse (nici conținutul, nici ora).
+        for nume in ("cognito.db", "registru_apis.json", "date.json", "lexic.json"):
+            (sistem / nume).write_text(f"date {nume}")
+        self.date = {f: (f.read_bytes(), f.stat().st_mtime_ns) for f in sistem.iterdir()}
+        self.jurnal = self.dosar / "jurnal.jsonl"
+        env = patch.dict(os.environ, {"PATH": f"{binare}:{os.environ['PATH']}", "COGNITO_JURNAL": str(self.jurnal),
+                                      "COGNITO_LACATE": str(self.d.stari)})
+        env.start()
+        self.addCleanup(env.stop)
+
+    def sarcina(self, configuratii="agy/high, claude/medium/sonnet, codex/high", extra=""):
+        (self.d.coada / "1-comparatie.md").write_text(
+            f"Tip: comparatie\nProfil: proba-profil\nConfigurații: {configuratii}\nDosar: {self.dosar}\n{extra}"
+            "\n# Sarcina 1: comparația verificatorilor\n")
+
+    def apeluri(self):
+        return [json.loads(x) for x in self.jurnal.read_text().splitlines()] if self.jurnal.exists() else []
+
+    def tabel(self):
+        return (self.dosar / "Lucru/comparatii/1-comparatie.md").read_text()
+
+    def test_comparatia_nu_scrie_in_date_sare_agentul_la_limita_si_scoate_tabelul(self):
+        self.sarcina()
+        self.d.noteaza_limita("agy", time.time() + 3600, "alta")
+        with patch.dict(os.environ, {"CHEI_codex": json.dumps({"g2": "AB"})}):
+            self.assertEqual(self.d.ruleaza("1"), 0)
+        st = self.d.citeste_stare("1")
+        self.assertEqual(st["faza"], "publicat")
+        # Datele n-au fost atinse; pachetul s-a cerut doar cu `comparatie` (nicio dezvăluire, nicio aplicare).
+        self.assertEqual({f: (f.read_bytes(), f.stat().st_mtime_ns) for f in self.date}, self.date)
+        self.assertEqual(sorted(x.name for x in (self.dosar / "Sistem").iterdir()),
+                         sorted(["pachet_verificare.py", "pachet_verificare.py.apeluri", "cognito.db",
+                                 "registru_apis.json", "date.json", "lexic.json"]))
+        (cerere,) = [json.loads(x) for x in (self.dosar / "Sistem/pachet_verificare.py.apeluri").read_text().splitlines()]
+        self.assertEqual(cerere[0], "comparatie")
+        self.assertIn("--profil=proba-profil", cerere)
+        # agy era la limită: sărit, fără apel; claude și codex, câte un apel, fiecare în dosarul lui.
+        apeluri = self.apeluri()
+        self.assertEqual([a["worker"] for a in apeluri], ["claude", "codex"])
+        self.assertNotEqual(apeluri[0]["cwd"], apeluri[1]["cwd"])
+        for a in apeluri:
+            self.assertEqual(a["fisiere"], ["p069.png", "pachet.md"])     # fără verdicte, chei sau rezultate
+            self.assertIn("Etapa 1", a["prompt"])
+            self.assertNotIn("## Propunerea", a["prompt"])
+            self.assertTrue(a["ocupat"], "lacătul agentului trebuie ținut cât lucrează")
+            self.assertFalse(Path(a["cwd"]).exists())                     # dosarul temporar s-a șters
+        claude = apeluri[0]["args"]
+        self.assertEqual(claude[claude.index("--model") + 1], "sonnet")
+        self.assertEqual(claude[claude.index("--effort") + 1], "medium")
+        self.assertNotIn("-m", apeluri[1]["args"])
+        # Tabelul: în Lucru/comparatii/ și în rezultat.
+        tabel = self.tabel()
+        self.assertEqual(tabel.rstrip(), (self.d.marcaj("1").parent / "rezultat.md").read_text().rstrip())
+        self.assertIn("| claude/medium/sonnet | 2/2 | 100 | 50 | 20 | — | 170 | 1 |", tabel)
+        self.assertIn("| codex/high | 1/2 | 40 | 30 | 10 | 5 | 85 | 1 |", tabel)
+        self.assertIn("| agy/high | — |", tabel)
+        self.assertIn("sărită: la limită până la", tabel)
+        self.assertIn("## Grilele la care configurațiile diferă (1)", tabel)
+        self.assertIn("verificată de Claude Opus (1), GPT (1); grilele au fost produse de Gemini (2)", tabel)
+        self.assertIn("| `g2` | s, p. 70 | AC | AC | AB ✗ |", tabel)
+        self.assertNotIn("`g1`", tabel)
+        chei = json.loads((self.dosar / "Lucru/comparatii/1-comparatie.json").read_text())
+        self.assertEqual(chei["configuratii"]["codex/high"]["chei"], {"g1": "AC", "g2": "AB"})
+        # Referința stă în dosarul de stare, nu în pachet.
+        self.assertTrue((self.d.marcaj("1").parent / "referinta.json").is_file())
+        self.assertFalse(any(x.name == "referinta.json" for x in (self.dosar / "Lucru").rglob("*")))
+        # Consumul, cu agentul fiecărei încercări.
+        randuri = list(csv.DictReader((self.d.echipa / "Consum.tsv").read_text().splitlines(), delimiter="\t"))
+        self.assertEqual([(r["lucrator"], r["efort"], r["model"]) for r in randuri],
+                         [("claude", "medium", "sonnet"), ("codex", "high", "implicit")])
+        self.assertIn("Claude (sonnet), efort mediu, a nimerit 2 din 2", st["pentru_andrei"])
+        self.assertIn("Gemini, efort mare n-a putut lucra acum", st["pentru_andrei"])
+        self.assertNotIn("comparatie", st["pentru_andrei"])
+        self.d.stare()                                                    # Stare.md se scrie și cu comparația
+
+    def test_agentul_ajuns_la_limita_in_timpul_rularii_e_sarit_fara_asteptare(self):
+        self.sarcina("codex/high, claude/high")
+        with patch.dict(os.environ, {"MOD_codex": "limita"}):
+            self.assertEqual(self.d.ruleaza("1"), 0)
+        st = self.d.citeste_stare("1")
+        self.assertEqual(st["faza"], "publicat")
+        self.assertEqual([a["worker"] for a in self.apeluri()], ["codex", "claude"])
+        self.assertIsNotNone(self.d.la_limita("codex"))
+        self.assertEqual(st["comparatie"]["rezultate"]["codex/high"]["stare"], "sărită")
+        self.assertIn("| codex/high | — |", self.tabel())
+        self.assertIn("| claude/high | 2/2 |", self.tabel())
+
+    def test_json_nevalid_retrimis_o_data_pe_aceeasi_sesiune(self):
+        self.sarcina("claude/high, codex/medium")
+        with patch.dict(os.environ, {"MOD_claude": "json_rau"}):
+            self.assertEqual(self.d.ruleaza("1"), 0)
+        apeluri = self.apeluri()
+        self.assertEqual([a["worker"] for a in apeluri], ["claude", "claude", "codex"])
+        self.assertEqual(apeluri[1]["sesiune"], "s-claude")
+        self.assertTrue(apeluri[1]["prompt"].startswith("Răspunsul anterior"))
+        rand = self.d.citeste_stare("1")["comparatie"]["rezultate"]["claude/high"]
+        self.assertEqual((rand["stare"], rand["apeluri_cli"]), ("făcută", 2))
+
+    def test_reluarea_nu_repeta_configuratiile_terminate(self):
+        self.sarcina("claude/high, codex/high")
+        with patch.object(self.d, "publica", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                self.d.ruleaza("1")
+        self.assertEqual(len(self.apeluri()), 2)
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(len(self.apeluri()), 2)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
+
+    def test_antetul_si_banda(self):
+        import dirijor
+        self.sarcina()
+        s = self.d.sarcina("1")
+        self.assertEqual(s.configuratii, (("agy", "high", ""), ("claude", "medium", "sonnet"), ("codex", "high", "")))
+        self.assertEqual((s.lucrator, s.efort, s.text_liber, s.pas_de_scriere), ("agy", "high", False, False))
+        self.assertEqual(self.d.grup_lucru(s), dirijor.GRUP_COMPARATIE)
+        self.sarcina(extra="Lucrător: codex\nEfort: low")
+        self.assertEqual((self.d.sarcina("1").lucrator, self.d.sarcina("1").efort), ("codex", "high"))
+        for configuratii, extra in (("agy/high/gemini-x, claude/high", ""), ("claude/high", ""),
+                                    ("claude/enorm, codex/high", ""), ("claude/high, claude/high", ""),
+                                    ("claude/high, codex/high", "Lucrător: agy"),
+                                    ("claude/high, codex/high", "Construiește: tyto")):
+            with self.subTest(configuratii=configuratii, extra=extra):
+                self.sarcina(configuratii, extra)
+                with self.assertRaises(ValueError):
+                    self.d.sarcina("1")
+        (self.d.coada / "1-comparatie.md").write_text("Tip: verificare\nProfil: p\nConfigurații: claude/high, "
+                                                      "codex/high\n\n# Probă\n")
+        with self.assertRaises(ValueError):
+            self.d.sarcina("1")
+
+    def test_ciorna_capitolului_xiii_se_citeste(self):
+        ciorne = SCRIPT.parent / "Coada/ciorne"
+        gasite = [f for f in ciorne.glob("*.md") if "Tip: comparatie" in f.read_text(encoding="utf-8")]
+        self.assertTrue(gasite, "lipsește ciorna comparației")
+        for f in gasite:
+            (self.d.coada / "ciorne").mkdir(exist_ok=True)
+            shutil.copy(f, self.d.coada / "ciorne" / f.name)
+            nr = f.name.split("-", 1)[0]
+            with patch.object(self.d, "planifica", return_value=[]), patch.object(self.d, "stare"):
+                self.d.ciorna(nr)
+            s = self.d.sarcina(nr)
+            self.assertEqual(s.tip, "comparatie")
+            self.assertEqual(s.profil, "pascanu2005-c13-profil")
+            self.assertEqual(len(s.configuratii), 3)
+            self.assertEqual(s.depinde, [])
+
+
 if __name__ == "__main__":
     unittest.main()

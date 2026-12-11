@@ -5,7 +5,7 @@ import base64
 from collections import Counter
 from contextlib import ExitStack, contextmanager, nullcontext
 import csv
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 import fcntl
 import hmac
@@ -19,6 +19,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from uuid import uuid4
@@ -130,6 +131,10 @@ AGENTI = (("claude", "Claude"), ("codex", "GPT/Codex"), ("agy", "Gemini/agy"), (
 # cu câte o sarcină, deci agenții lucrează în paralel; pasul de scriere al unei sarcini trece prin banda de date.
 BANDA_DATE = "date"
 GRUPURI_LUCRU = {agent: f"lucru-{agent}" for agent, _ in AGENTI}
+# Comparația verificatorilor (sarcina 56) cheamă pe rând mai mulți agenți, fiecare sub lacătul lui: are grupul ei din
+# banda de lucru, ca să nu țină locul unui agent cât lucrează altul.
+GRUP_COMPARATIE = "lucru-comparatie"
+GRUPURI_BANDA_LUCRU = (*GRUPURI_LUCRU.values(), GRUP_COMPARATIE)
 NUME_BANDA = {"date": "banda de date", "lucru": "banda de lucru"}
 CU_PAS_DE_SCRIERE = ("verificare", "productie")     # lucrul fără unelte de scriere, apoi o scriere a dirijorului
 SUFIX_SCRIERE = " · scriere"                         # eticheta Pueue a pasului de scriere
@@ -151,6 +156,12 @@ CU_MODEL = ("claude", "codex")
 MODEL_VALID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:\[\]-]*")
 MODEL_IMPLICIT = "implicit"
 TIMP_CONSTRUIRE = 1800
+# „Tip: comparatie” (sarcina 56): același pachet orb, rezolvat de mai multe configurații, comparate cu cheia verificată.
+# „Configurații: agy/high, claude/medium/sonnet, codex/high”: agent/efort[/model]; modelul doar la claude și codex.
+CAMP_CONFIGURATII = "Configurații"
+EFORTURI = ("low", "medium", "high", "xhigh")
+EFORT_ROMANESC = {"low": "efort mic", "medium": "efort mediu", "high": "efort mare", "xhigh": "efort foarte mare"}
+COMPARATII = "Lucru/comparatii"
 RANDURI_EROARE = 12
 # Rândul pentru Andrei din răspunsul lucrătorului (Echipa/Coada/_comun.md), înaintea liniei REZULTAT.
 LINIE_ANDREI = re.compile(r"PENTRU ANDREI:\s*(.+)", re.I)
@@ -434,10 +445,11 @@ class Sarcina:
     prioritate: bool = False
     construieste: tuple = ()
     model: str = ""
+    configuratii: tuple = ()
 
     @property
     def text_liber(self):
-        return self.tip not in ("verificare", "productie", "apis-local")
+        return self.tip not in ("verificare", "productie", "apis-local", "comparatie")
 
     @property
     def pas_de_scriere(self):
@@ -497,11 +509,12 @@ class Sarcina:
             argv = ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json",
                     "--verbose", "--tools", "", "--strict-mcp-config", "--disable-slash-commands",
                     "--permission-mode", "dontAsk", "--effort", self.efort, "--settings", json.dumps(FARA_MEMORIE),
-                    "--json-schema", schema.read_text(encoding="utf-8")]
+                    "--json-schema", schema.read_text(encoding="utf-8")] + (["--model", self.model] if self.model else [])
             return argv + (["--resume", sesiune] if sesiune else []), intrare + "\n"
         if self.lucrator == "codex":
             opt = ["--json", "--skip-git-repo-check", "-c", 'approval_policy="never"',
                    "-c", f'model_reasoning_effort="{self.efort}"', "--output-schema", str(schema)]
+            opt += ["-m", self.model] if self.model else []
             if sesiune:
                 return ["codex", "exec", "resume", "-c", 'sandbox_mode="read-only"', *opt, sesiune, prompt], None
             atasate = [x for cale in imagini for x in ("-i", str(cale))]
@@ -735,6 +748,52 @@ def schema_etapa(ids, etapa):
             "required": ["verdict", "motiv", "pagina", "variante_corectate"], "additionalProperties": False}
     return {"type": "object", "properties": {i: rand for i in ids}, "required": list(ids),
             "additionalProperties": False}
+
+
+def configuratii_comparatie(text, nume):
+    """„agy/high, claude/medium/sonnet, codex/high” → ((agent, efort, model), …); modelul "" = implicit."""
+    rezultat = []
+    for bucata in filter(None, (x.strip() for x in re.split(r"[,;]", text))):
+        parti = [x.strip() for x in bucata.split("/")]
+        agent, efort, model = (parti + ["", ""])[:3] if len(parti) <= 3 else ("", "", "")
+        if agent not in VERIFICATORI or efort not in EFORTURI or (
+                model and not (agent in CU_MODEL and MODEL_VALID.fullmatch(model))):
+            raise ValueError(f"Configurație nevalidă „{bucata}” în {nume}: agent/efort[/model], cu agentul agy, "
+                             f"claude sau codex, efortul {', '.join(EFORTURI)} și modelul doar la claude sau codex.")
+        if (agent, efort, model) in rezultat:
+            raise ValueError(f"Configurația „{bucata}” apare de două ori în {nume}.")
+        rezultat.append((agent, efort, model))
+    if len(rezultat) < 2:
+        raise ValueError(f"Comparația cere cel puțin două configurații în câmpul {CAMP_CONFIGURATII}, în {nume}.")
+    return tuple(rezultat)
+
+
+def eticheta_configuratie(agent, efort, model):
+    return "/".join(filter(None, (agent, efort, model)))
+
+
+def nume_configuratie(agent, efort, model):
+    """Numele pentru Andrei: „Claude (sonnet), efort mediu”."""
+    return f"{VERIFICATORI[agent].split(' (')[0].split()[0]}{f' ({model})' if model else ''}, {EFORT_ROMANESC[efort]}"
+
+
+def nota_chei(harta):
+    """Lista cheilor de schemă care diferă de ID-urile grilelor (sau nimic)."""
+    if all(i == k for i, k in harta.items()):
+        return []
+    return ["## Cheile răspunsului\n\nÎn răspuns și mai jos, grila se numește după cheia din stânga; "
+            "ID-ul ei din pachet e în dreapta.\n" + "\n".join(f"- {k} = {i}" for i, k in harta.items() if i != k) + "\n"]
+
+
+def nota_imagini(imagini, lucrator):
+    if not imagini:
+        return []
+    return [(IMAGINI_AGY if lucrator == "agy" else IMAGINI_ATASATE).format(nume=", ".join(str(x) for x in imagini))]
+
+
+def durata_scurta(secunde):
+    secunde = round(secunde or 0)
+    return f"{secunde // 60} min {secunde % 60:02d} s" if secunde >= 60 else f"{secunde} s"
 
 
 def schema_productie(parte):
@@ -1184,12 +1243,14 @@ class Dirijor:
             return None
 
     def grup_lucru(self, s):
+        if s.tip == "comparatie":
+            return GRUP_COMPARATIE
         stare = self.citeste_stare(s.nr)
         return GRUPURI_LUCRU[stare["lucrator"] if stare.get("inlocuit") else s.lucrator]
 
     def pregateste_grupuri(self, status):
         """Grupurile Pueue ale benzilor, fiecare cu câte o sarcină odată (și grupul vechi, „default”)."""
-        for grup in ("default", BANDA_DATE, *GRUPURI_LUCRU.values()):
+        for grup in ("default", BANDA_DATE, *GRUPURI_BANDA_LUCRU):
             if grup not in status["groups"]:
                 self.pueue("group", "add", grup)
             if status["groups"].get(grup, {}).get("parallel_tasks") != 1:
@@ -1236,11 +1297,28 @@ class Dirijor:
                 camp, _, valoare = linie.partition(":")
                 if camp in ("Lucrător", "Efort", "Dosar", "Depinde de", "Tip", "Profil", "Număr",
                             "Text OCR", "Pagini", "Producător", "Sursa", "Părți", CAMP_SCRIERI,
-                            CAMP_PRIORITATE, CAMP_CONSTRUIRE, CAMP_MODEL):
+                            CAMP_PRIORITATE, CAMP_CONSTRUIRE, CAMP_MODEL, CAMP_CONFIGURATII):
                     antet[camp] = valoare.strip()
         tip = antet.get("Tip", "")
         profil = antet.get("Profil", "")
         numar = antet.get("Număr", "")
+        configuratii = ()
+        if tip == "comparatie":
+            configuratii = configuratii_comparatie(antet.get(CAMP_CONFIGURATII, ""), f.name)
+            agenti = [c[0] for c in configuratii]
+            if antet.get("Lucrător") and antet["Lucrător"] not in agenti:
+                raise ValueError(f"La comparație, Lucrător (dacă e dat) trebuie să fie unul dintre agenții din "
+                                 f"{CAMP_CONFIGURATII} în {f.name}.")
+            # Lucrătorul și efortul sarcinii (Consum.tsv, tabloul agenților până la pornire): ale primei configurații
+            # a agentului numit, altfel ale primei configurații.
+            prima = next(c for c in configuratii if c[0] == (antet.get("Lucrător") or agenti[0]))
+            antet["Lucrător"], antet["Efort"] = prima[:2]
+            if not profil:
+                raise ValueError(f"Comparația cere câmpul Profil în {f.name}.")
+            if numar and not re.fullmatch(r"[1-9][0-9]*", numar):
+                raise ValueError(f"Număr trebuie să fie un întreg pozitiv în {f.name}.")
+        elif CAMP_CONFIGURATII in antet:
+            raise ValueError(f"{CAMP_CONFIGURATII} se dă doar la Tip: comparatie, în {f.name}.")
         lucrator = antet.get("Lucrător") or {"verificare": "agy", "apis-local": "ollama"}.get(tip, "codex")
         efort = antet.get("Efort") or "medium"
         if lucrator not in ("codex", "claude", "agy", "ollama") or not re.fullmatch(r"[a-z]+", efort):
@@ -1283,17 +1361,18 @@ class Dirijor:
         if prioritate not in ("", "sistem", "normală", "normala"):
             raise ValueError(f"{CAMP_PRIORITATE} trebuie să fie sistem sau normală în {f.name}.")
         construire = antet.get(CAMP_CONSTRUIRE, "").casefold()
-        if construire and (construire not in CONSTRUIRI or tip in ("verificare", "productie", "apis-local")):
+        if construire and (construire not in CONSTRUIRI or tip in ("verificare", "productie", "apis-local",
+                                                                   "comparatie")):
             raise ValueError(f"{CAMP_CONSTRUIRE} trebuie să fie {', '.join(CONSTRUIRI)}, la o sarcină cu text "
                              f"liber, în {f.name}.")
         model = antet.get(CAMP_MODEL, "")
         if model and not (MODEL_VALID.fullmatch(model) and lucrator in CU_MODEL
-                          and tip not in ("verificare", "productie", "apis-local")):
+                          and tip not in ("verificare", "productie", "apis-local", "comparatie")):
             raise ValueError(f"{CAMP_MODEL} se dă doar la claude sau codex, la o sarcină cu text liber, ca nume "
                              f"de model fără spații (de pildă sonnet), în {f.name}.")
         return Sarcina(nr, f, lucrator, efort, dosar, list(dict.fromkeys(filter(None, depinde))),
                        tip, profil, numar, text_ocr, pagini, producator, sursa, impartire, scrieri == "da",
-                       prioritate == "sistem", CONSTRUIRI.get(construire, ()), model)
+                       prioritate == "sistem", CONSTRUIRI.get(construire, ()), model, configuratii)
 
     def pregateste_verificare(self, s):
         rezultat = comanda(sys.executable, str(s.dosar / "Sistem/pachet_verificare.py"),
@@ -1337,11 +1416,7 @@ class Dirijor:
             return pachet, argv, intrare
         verdicte = {i: {**v, "cheia_din_sursa": chei[i]} for i, v in sablon.items()} if chei else sablon
         scrie(pachet / VERDICTE, json.dumps(verdicte, ensure_ascii=False, indent=2) + "\n")
-        parti = [PROMPT_VERIFICARE, PROMPT_CHEI if etapa == 1 else PROMPT_COMPARA]
-        if any(i != k for i, k in harta.items()):
-            parti.append("## Cheile răspunsului\n\nÎn răspuns și mai jos, grila se numește după cheia din stânga; "
-                         "ID-ul ei din pachet e în dreapta.\n" +
-                         "\n".join(f"- {k} = {i}" for i, k in harta.items() if i != k) + "\n")
+        parti = [PROMPT_VERIFICARE, PROMPT_CHEI if etapa == 1 else PROMPT_COMPARA, *nota_chei(harta)]
         if etapa == 2:
             if not cale_propunere.is_file():
                 r = comanda(sys.executable, str(s.dosar / "Sistem/pachet_verificare.py"),
@@ -1360,14 +1435,227 @@ class Dirijor:
                       "## Propunerea producătorului\n\n" + json.dumps(
                           {harta.get(i, i): v for i, v in grile.items()}, ensure_ascii=False,
                           separators=(",", ":"))]
-        if imagini:
-            sablon_imagini = IMAGINI_AGY if s.lucrator == "agy" else IMAGINI_ATASATE
-            parti.append(sablon_imagini.format(nume=", ".join(str(x) for x in imagini)))
+        parti += nota_imagini(imagini, s.lucrator)
         if corectie:
             parti.append(PROMPT_CORECTIE.format(erori="\n".join(f"- {e}" for e in corectie["erori"])))
         parti.append("## Pachetul\n\n" + (pachet / "pachet.md").read_text(encoding="utf-8"))
         argv, intrare = s.cli_verificare(pachet, "\n".join(parti), imagini, schema, None)
         return pachet, argv, intrare
+
+    # --- Comparația verificatorilor (sarcina 56) ------------------------------------------------
+    def pregateste_comparatia(self, s, cmp):
+        """Pachetul orb al grilelor deja verificate, din copia bazei (pachet_verificare.py comparatie), în
+        Lucru/comparatii/<sarcina>/; cheile verificate, în dosarul de stare al sarcinii (nu le vede niciun agent)."""
+        radacina = s.dosar / COMPARATII / s.fisier.stem
+        for n in range(1, 1000):
+            pachet = radacina / ("pachet" if n == 1 else f"pachet-{n}")
+            if not pachet.exists():
+                break
+        referinta = self.marcaj(s.nr).parent / "referinta.json"
+        r = comanda(sys.executable, str(s.dosar / "Sistem/pachet_verificare.py"), "comparatie",
+                    "--dosar", str(s.dosar), f"--profil={s.profil}", "--destinatie", str(pachet),
+                    "--referinta", str(referinta), *(["--numar", s.numar] if s.numar else []),
+                    cwd=s.dosar, timeout=600)
+        if r.returncode:
+            raise RuntimeError(r.stderr.strip() or r.stdout.strip() or "Pregătirea comparației a eșuat.")
+        sablon = obiect((pachet / VERDICTE).read_text(encoding="utf-8"))
+        ref = obiect(referinta.read_text(encoding="utf-8"))
+        if not sablon or sablon.keys() != ref.keys() or (pachet / "propunere.json").exists():
+            raise RuntimeError(f"Pregătirea nu a întors un pachet de comparație valid: {pachet}")
+        cmp.update(pachet=str(pachet), sablon=sablon, referinta=ref)
+
+    def ruleaza_comparatia(self, s, stare, amana):
+        """Fiecare configurație rezolvă orb același pachet (doar etapa „cheile din sursă”), într-un dosar temporar
+        al ei, sub lacătul agentului ei. Nu promovează și nu scrie în Sistem/. Un agent la limită se sare."""
+        nr, dosar = s.nr, self.marcaj(s.nr).parent
+        setari = [s.profil, s.numar, str(s.dosar), [list(c) for c in s.configuratii]]
+        cmp = stare.setdefault("comparatie", {})
+        if stare.get("incercari") and cmp.get("setari") != setari:
+            raise ValueError("Profilul, dosarul sau configurațiile comparației s-au schimbat după pornire.")
+        cmp["setari"] = setari
+        stare.setdefault("incercari", [])
+        rezultate = cmp.setdefault("rezultate", {})
+        if "pachet" not in cmp or not Path(cmp["pachet"]).is_dir():
+            try:
+                self.pregateste_comparatia(s, cmp)
+            except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as e:
+                stare.update(faza="neconfirmat", motiv=f"Pregătirea comparației a eșuat: {e}", fara_scrieri=True)
+                self.salveaza(nr, stare)
+                print(stare["motiv"], flush=True)
+                return 1
+            self.salveaza(nr, stare)
+        pachet = Path(cmp["pachet"])
+        harta = chei_schema(list(cmp["sablon"]))
+        schema = dosar / "schema-comparatie.json"
+        scrie(schema, json.dumps(schema_etapa(list(harta.values()), 1), ensure_ascii=False, indent=2) + "\n")
+        for agent, efort, model in s.configuratii:
+            eticheta = eticheta_configuratie(agent, efort, model)
+            if eticheta in rezultate:
+                continue
+            self.verifica_pauza()
+            rand = {"agent": agent, "efort": efort, "model": model}
+            if not shutil.which(agent):
+                rand.update(stare="sărită", motiv=f"CLI lipsă: {agent}")
+            elif limita := self.la_limita(agent):
+                rand.update(stare="sărită", motiv=f"la limită până la {ora_scurta(limita)}")
+            else:
+                if self.agent_ocupat(agent):
+                    print(f"{agent} lucrează la altă sarcină; aștept să se elibereze.", flush=True)
+                with lacat(self.stari / f"agent-{agent}.lock"):
+                    rand.update(self.ruleaza_configuratia(s, stare, pachet, harta, schema, agent, efort, model))
+            rezultate[eticheta] = rand
+            stare.pop("faza", None)
+            self.salveaza(nr, stare)
+            print(f"{eticheta}: {rand['stare']}" + (f" ({rand['motiv']})" if rand.get("motiv") else ""), flush=True)
+        text = self.text_comparatie(s, stare)
+        iesire = s.dosar / COMPARATII
+        iesire.mkdir(parents=True, exist_ok=True)
+        scrie(iesire / f"{s.fisier.stem}.md", text + "\n")
+        scrie(iesire / f"{s.fisier.stem}.json", json.dumps(
+            {"profil": s.profil, "pachet": str(pachet), "referinta": cmp["referinta"],
+             "configuratii": rezultate}, ensure_ascii=False, indent=2) + "\n")
+        stare.update(faza="produs", rezultat=text, terminat=time.time())
+        self.salveaza(nr, stare)
+        return self.publica(s, stare)
+
+    def ruleaza_configuratia(self, s, stare, sursa, harta, schema, agent, efort, model):
+        """Cel mult două apeluri (al doilea doar la un răspuns nevalid). Întoarce starea, cheile și consumul."""
+        nr, dosar = s.nr, self.marcaj(s.nr).parent
+        config = replace(s, lucrator=agent, efort=efort, model=model, tip="verificare")
+        corectie, proprii = None, []
+        with tempfile.TemporaryDirectory(prefix=f"cognito-comparatie-{nr}-") as tmp:
+            # Dosarul configurației: doar pachet.md și scanurile, fără verdictele sau cheile celorlalte.
+            lucru = Path(tmp)
+            shutil.copy2(sursa / "pachet.md", lucru / "pachet.md")
+            imagini = imagini_pachet(sursa)
+            for cale in imagini:
+                (lucru / cale).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(sursa / cale, lucru / cale)
+            for apel in (1, 2):
+                if corectie and corectie.get("sesiune"):
+                    prompt = PROMPT_CORECTIE.format(erori="\n".join(f"- {e}" for e in corectie["erori"]))
+                    argv, intrare = config.cli_verificare(lucru, prompt, imagini, schema, corectie["sesiune"])
+                else:
+                    parti = [PROMPT_VERIFICARE, PROMPT_CHEI, *nota_chei(harta), *nota_imagini(imagini, agent)]
+                    if corectie:
+                        parti.append(PROMPT_CORECTIE.format(erori="\n".join(f"- {e}" for e in corectie["erori"])))
+                    parti.append("## Pachetul\n\n" + (lucru / "pachet.md").read_text(encoding="utf-8"))
+                    argv, intrare = config.cli_verificare(lucru, "\n".join(parti), imagini, schema, None)
+                with lacat(self.echipa / "modele.lock", impartit=True):
+                    self.verifica_pauza()
+                    stare.update(faza="in_lucru", inceput=time.time(), log=f"{uuid4().hex}.log",
+                                 lucrator=agent, efort=efort, model=model or MODEL_IMPLICIT, banda="lucru")
+                    self.salveaza(nr, stare)
+                    cod = None
+                    with (dosar / stare["log"]).open("x") as log:
+                        try:
+                            r = subprocess.run(argv, cwd=lucru, stdout=log, stderr=subprocess.STDOUT, text=True,
+                                               env=mediu_lucrator(), input=intrare)
+                            cod = r.returncode
+                        except OSError as e:
+                            print(f"Pornirea CLI a eșuat: {e}", file=log, flush=True)
+                        os.fsync(log.fileno())
+                log = dosar / stare["log"]
+                citit = citeste_log(log, agent)
+                sfarsit = log.stat().st_mtime if log.exists() else time.time()
+                chei, erori, rezultat, motiv = None, [], "neconfirmat", ""
+                if citit["limita"]:
+                    rezultat = "limita"
+                    reluare = reluare_la(citit["limita"], sfarsit)
+                    if sfarsit < citit.get("reluare", 0) <= sfarsit + 7 * 86400:
+                        reluare = citit["reluare"]
+                    self.noteaza_limita(agent, reluare, nr)
+                    motiv = f"a ajuns la limită în timpul rulării (până la {ora_scurta(reluare)})"
+                elif citit["citire_esuata"]:
+                    erori, motiv = None, "verificatorul a raportat o citire eșuată"
+                elif not (citit.get("succes") or citit["rezultat"] is not None or citit["structurat"] is not None
+                          or cod == 0):
+                    motiv = citit.get("diagnostic") or f"fără rezultat terminal (cod CLI: {cod})"
+                else:
+                    try:
+                        doc = raspuns_json(citit)
+                        erori = erori_raspuns(doc, list(harta.values()), 1)
+                    except ValueError as e:
+                        erori = [str(e)]
+                    if erori:
+                        motiv = "răspuns JSON nevalid: " + "; ".join(erori[:3])
+                    else:
+                        chei = {i: doc[k]["cheia_din_sursa"] for i, k in harta.items()}
+                        rezultat = "chei_fixate"
+                incercare = {"id": log.stem, "inceput": stare["inceput"], "sesiune": citit["sesiune"],
+                             "durata": max(0, sfarsit - stare["inceput"]), "rezultat": rezultat,
+                             "lucrator": agent, "efort": efort, "model": citit["model"] or model or MODEL_IMPLICIT,
+                             "configuratie": eticheta_configuratie(agent, efort, model),
+                             **{k: citit[k] for k in ("tokeni", *CAMPI_CONSUM, "apeluri")}}
+                if motiv:
+                    incercare["motiv"] = motiv
+                stare["incercari"].append(incercare)
+                proprii.append(incercare)
+                stare.pop("faza", None)
+                self.salveaza(nr, stare)
+                self.inregistreaza_consum(s, [incercare])
+                # O singură retrimitere: la JSON nevalid, doar erorile (pe aceeași sesiune, dacă există); după o
+                # citire eșuată, de la capăt. Fără rezultat terminal, configurația rămâne nevalidă.
+                if chei is not None or rezultat == "limita" or apel == 2 or erori == []:
+                    break
+                corectie = {"sesiune": citit["sesiune"], "erori": erori[:40]} if erori else None
+        if chei is not None:
+            self.sterge_limita(agent)
+
+        def suma(camp):
+            valori = [x.get(camp) for x in proprii if type(x.get(camp)) is int]
+            return sum(valori) if valori else None
+        rand = {"stare": "făcută" if chei is not None else "sărită" if rezultat == "limita" else "nevalidă",
+                "durata": sum(x["durata"] for x in proprii), "apeluri_cli": len(proprii),
+                "model_raportat": proprii[-1]["model"], **{k: suma(k) for k in ("tokeni", *CAMPI_CONSUM, "apeluri")}}
+        if chei is not None:
+            rand["chei"] = chei
+        else:
+            rand["motiv"] = motiv
+        return rand
+
+    def text_comparatie(self, s, stare):
+        cmp = stare["comparatie"]
+        ref, rezultate = cmp["referinta"], cmp["rezultate"]
+        total = len(ref)
+        facute = {e: r for e, r in rezultate.items() if r.get("chei") is not None}
+        n = lambda v: "—" if v is None else f"{v:,}".replace(",", ".")
+
+        def numarate(camp):
+            return ", ".join(f"{k or 'necunoscut'} ({v})" for k, v in Counter(x.get(camp) for x in ref.values())
+                             .most_common())
+        randuri = [f"# Comparația verificatorilor — {s.profil}", "",
+                   f"{total} {'grilă verificată' if total == 1 else 'grile verificate'} din bază; cheia lor verificată e "
+                   "referința. Fiecare configurație a făcut doar etapa oarbă („cheile din sursă”), pe același pachet: "
+                   f"`{cmp['pachet']}`. Nimic nu s-a promovat și nu s-a scris în date.", "",
+                   "Referința a fost verificată de " + numarate("verificat_de") + "; grilele au fost produse de "
+                   + numarate("generat_de") + ". O configurație de la același furnizor ca verificatorul referinței "
+                   "sau ca producătorul poate fi avantajată.", "",
+                   "| Configurație | Chei care coincid | Intrare nouă | Cache | Ieșire | Raționament | Total tokeni "
+                   "| Apeluri la model | Durata | Stare |",
+                   "|---|---|---|---|---|---|---|---|---|---|"]
+        for eticheta, r in rezultate.items():
+            coincid = (f"{sum(r['chei'][i] == ref[i]['cheie'] for i in ref)}/{total}"
+                       if eticheta in facute else "—")
+            stare_r = r["stare"] + (f": {r['motiv']}" if r.get("motiv") else "")
+            randuri.append(f"| {eticheta} | {coincid} | {n(r.get('intrare_fara_cache'))} | {n(r.get('cache'))} | "
+                           f"{n(r.get('iesire'))} | {n(r.get('rationament'))} | {n(r.get('tokeni'))} | "
+                           f"{n(r.get('apeluri'))} | {durata_scurta(r['durata']) if r.get('apeluri_cli') else '—'} | {stare_r.replace('|', '/')} |")
+        diferite = [i for i in ref if len({ref[i]["cheie"], *(r["chei"][i] for r in facute.values())}) > 1]
+        randuri += ["", f"## Grilele la care configurațiile diferă ({len(diferite)})", ""]
+        if diferite:
+            randuri += ["| Grila | Pagina | Cheia verificată | " + " | ".join(facute) + " |",
+                        "|---" * (3 + len(facute)) + "|"]
+            for i in diferite:
+                randuri.append(f"| `{i}` | {'; '.join(ref[i]['pagini']) or '—'} | {ref[i]['cheie'] or '—'} | "
+                               + " | ".join((r["chei"][i] or "—") + ("" if r["chei"][i] == ref[i]["cheie"] else " ✗")
+                                            for r in facute.values()) + " |")
+        else:
+            randuri.append("- niciuna" if facute else "- nicio configurație n-a dat chei")
+        randuri += ["", "Tokenii sunt cei raportați de CLI (intrare nouă, cache, ieșire fără raționament, raționament); "
+                    "„—” înseamnă că agentul nu i-a raportat. Cheile fiecărei configurații: "
+                    f"`{COMPARATII}/{s.fisier.stem}.json`."]
+        return "\n".join(randuri)
 
     # --- Producția unui capitol în apeluri fără unelte ------------------------------------------
     def pachet_productie(self, s):
@@ -1785,7 +2073,7 @@ class Dirijor:
                 return False
             agent = st.get("lucrator") if st.get("inlocuit") else s.lucrator
             # Pasul de scriere (faza „produs”) nu mai cheamă agentul: limita lui nu-l oprește.
-            if self.la_limita(agent) and st.get("faza") != "produs" and not (
+            if self.la_limita(agent) and st.get("faza") != "produs" and s.tip != "comparatie" and not (
                     s.tip == "verificare" and not st.get("incercari") and "pachet" not in st
                     and self.verificator_liber(s)):
                 return False
@@ -2281,7 +2569,8 @@ class Dirijor:
             data = datetime.fromtimestamp(incercare["inceput"]).strftime("%Y-%m-%d %H:%M")
             tokeni, apeluri = incercare["tokeni"], incercare.get("apeluri")
             pe_apel = round(tokeni / apeluri) if type(tokeni) is int and type(apeluri) is int and apeluri else None
-            valori = (data, s.fisier.stem, s.lucrator, s.efort, tokeni,
+            valori = (data, s.fisier.stem, incercare.get("lucrator", s.lucrator), incercare.get("efort", s.efort),
+                      tokeni,
                       round(incercare["durata"] / 60, 3),
                       *(incercare.get(camp) for camp in CAMPI_CONSUM),
                       incercare["rezultat"], incercare["id"], apeluri, pe_apel, incercare.get("model"))
@@ -2430,6 +2719,8 @@ class Dirijor:
             return st["pentru_andrei"]
         if st.get("inchisa"):
             return "Lucrarea a fost închisă fără rezultat nou; nu ai nimic de făcut."
+        if st.get("comparatie", {}).get("rezultate"):
+            return self.rand_comparatie(st["comparatie"])
         if "promovare" in st:
             p = st["promovare"]
             total = len(st.get("sablon_verdicte") or {}) or len(p.get("promovate", [])) + len(p.get("arbitraj", {}))
@@ -2464,6 +2755,22 @@ class Dirijor:
             rand = (rand + " " if rand else "") + " și ".join(gata) + (" s-a" if len(gata) == 1 else " s-au") \
                 + " instalat din nou."
         return rand or "(fără rând pentru Andrei)"
+
+    def rand_comparatie(self, cmp):
+        ref, total = cmp["referinta"], len(cmp["referinta"])
+        scoruri = sorted(((sum(r["chei"][i] == ref[i]["cheie"] for i in ref), -(r.get("tokeni") or 0),
+                           nume_configuratie(r["agent"], r["efort"], r["model"]))
+                          for r in cmp["rezultate"].values() if r.get("chei") is not None), reverse=True)
+        sarite = [nume_configuratie(r["agent"], r["efort"], r["model"])
+                  for r in cmp["rezultate"].values() if r.get("chei") is None]
+        if not scoruri:
+            rand = "Comparația verificatorilor n-a dat niciun rezultat"
+        else:
+            bun, _, nume = scoruri[0]
+            rand = (f"Am comparat {len(scoruri)} feluri de a verifica pe aceleași {total} grile deja verificate: "
+                    f"cel mai bun, {nume}, a nimerit {bun} din {total}")
+        rand += (f"; {' și '.join(sarite)} n-{'a' if len(sarite) == 1 else 'au'} putut lucra acum." if sarite else ".")
+        return rand + " Tabelul e în Lucru, la comparații; nu ai nimic de făcut."
 
     def publica(self, s, stare):
         dosar = self.marcaj(s.nr).parent
@@ -2647,6 +2954,8 @@ class Dirijor:
                 return self.amana(nr, stare, "așteaptă sarcina " + ", ".join(nepublicate))
             print("Dependență fără rezultat publicat.")
             return 1
+        if s.tip == "comparatie":
+            return self.ruleaza_comparatia(s, stare, amana)
         if stare.get("inlocuit"):
             s.lucrator = stare["lucrator"]
         elif (s.tip == "verificare" and not stare.get("incercari") and "pachet" not in stare
@@ -3283,7 +3592,7 @@ class Dirijor:
                 moment = datetime.fromtimestamp(instantaneu.stat().st_mtime).astimezone()
                 ora_pueue = f"stare salvată la {moment:%d.%m.%Y %H:%M:%S %z}"
             benzi = {g: v.get("status", "?") for g, v in date["groups"].items()
-                     if g == BANDA_DATE or g in GRUPURI_LUCRU.values()}
+                     if g == BANDA_DATE or g in GRUPURI_BANDA_LUCRU}
             if not benzi:
                 stare_coada = date["groups"].get("default", {}).get("status", "indisponibilă")
             elif len(set(benzi.values())) == 1:
