@@ -189,6 +189,8 @@ GAZDA_PANOU = "127.0.0.1"
 PORT_PANOU = int(os.environ.get("COGNITO_PANOU_PORT", "8747"))
 ADRESA_PANOU = f"http://{GAZDA_PANOU}:{PORT_PANOU}/"
 PAGINA_PANOU = Path(__file__).resolve().with_name("panou.html")
+# Panoul ține și puntea MCP pentru Claude Desktop (sarcina 60) și se repornește când se schimbă oricare din acestea.
+FISIERE_PANOU = (SCRIPT, SCRIPT.with_name("mcp_cognito.py"), SCRIPT.with_name("punte_mcp.py"))
 # Panoul se oprește singur după atâtea verificări la rând (una pe minut) în care daemonul Pueue nu răspunde.
 PANOU_FARA_COADA = 3
 COPII_PASTRATE = 10
@@ -2578,10 +2580,49 @@ class Dirijor:
                              stderr=subprocess.STDOUT, start_new_session=True)
         return True
 
+    def porneste_punte(self, panou):
+        """Puntea MCP pentru Claude Desktop (sarcina 60): copia din ~/.cognito/ și socketul ei, servit de panou cu
+        codul din mcp_cognito.py. Doar pentru Cognito-ul adevărat sau când COGNITO_PUNTE o cere (probele cu
+        --dosar nu ating ~/.cognito/). Întoarce funcția de oprire sau None; un eșec nu oprește panoul."""
+        if self.radacina != COGNITO and not os.environ.get("COGNITO_PUNTE"):
+            return None
+        try:
+            sys.modules.setdefault("dirijor", sys.modules[__name__])   # mcp_cognito folosește acest modul
+            sys.path.insert(0, str(SCRIPT.parent))
+            import mcp_cognito
+            opreste = mcp_cognito.porneste_punte(panou)
+        except (OSError, ImportError, SyntaxError) as e:
+            print(f"Panou: puntea MCP pentru Claude Desktop nu pornește: {e}", flush=True)
+            return None
+        print(f"Panou: puntea MCP ascultă în {Path(mcp_cognito.DOSAR_PUNTE).expanduser()}", flush=True)
+        return opreste
+
+    @staticmethod
+    def semnatura_panou():
+        return tuple(f.stat().st_mtime_ns if f.exists() else None for f in FISIERE_PANOU)
+
+    @staticmethod
+    def cod_panou_bun():
+        """True dacă fișierele panoului se compilează, False dacă unul nu se compilează, None dacă unul e încă în
+        scriere (sub 2 s) sau lipsește dirijor.py."""
+        try:
+            fisiere = [f for f in FISIERE_PANOU if f.exists()]
+            if SCRIPT not in fisiere or time.time() - max(f.stat().st_mtime for f in fisiere) < 2:
+                return None
+            for f in fisiere:
+                compile(f.read_bytes(), str(f), "exec")
+        except OSError:
+            return None
+        except (SyntaxError, ValueError) as e:
+            print(f"Panou: codul nou nu se compilează ({e}); rămân pe codul vechi.", flush=True)
+            return False
+        return True
+
     def panou(self):
-        """Serverul panoului: pagina și acțiunile, doar pe 127.0.0.1. Trăiește cât trăiește daemonul Pueue
-        (deci și după `opreste`, ca să se poată porni coada din pagină); când dirijor.py se schimbă pe disc,
-        se repornește pe codul nou cu același cod de acces."""
+        """Serverul panoului: pagina și acțiunile, doar pe 127.0.0.1, plus puntea MCP pentru Claude Desktop.
+        Trăiește cât trăiește daemonul Pueue (deci și după `opreste`, ca să se poată porni coada din pagină); când
+        dirijor.py, mcp_cognito.py sau punte_mcp.py se schimbă pe disc, se repornește pe codul nou cu același cod
+        de acces."""
         self.stari.mkdir(mode=0o700, parents=True, exist_ok=True)
         with (self.stari / "panou.lock").open("a") as lacat_panou:
             try:
@@ -2595,7 +2636,8 @@ class Dirijor:
             except OSError as e:
                 print(f"Panoul nu poate asculta pe {GAZDA_PANOU}:{PORT_PANOU}: {e}", flush=True)
                 return 1
-            semnatura = SCRIPT.stat().st_mtime_ns
+            semnatura = self.semnatura_panou()
+            opreste_punte = self.porneste_punte(server.panou)
             scrie(self.stari / "panou.json", json.dumps({"pid": os.getpid(), "adresa": ADRESA_PANOU,
                                                           "pornit": time.time()}) + "\n")
             print(f"Panoul ascultă la {ADRESA_PANOU}", flush=True)
@@ -2605,14 +2647,16 @@ class Dirijor:
             try:
                 while True:
                     time.sleep(PAS_VEGHE)
-                    pe_disc = SCRIPT.stat().st_mtime_ns if SCRIPT.exists() else None
-                    if pe_disc not in (semnatura, respins) and self.cod_nou_pe_disc(semnatura) is None:
-                        if time.time() - SCRIPT.stat().st_mtime >= 2:
-                            respins = pe_disc            # nu se compilează: rămân pe codul meu
-                    elif pe_disc not in (semnatura, respins):
+                    pe_disc = self.semnatura_panou()
+                    bun = self.cod_panou_bun() if pe_disc not in (semnatura, respins) else None
+                    if bun is False:
+                        respins = pe_disc                # nu se compilează: rămân pe codul meu
+                    elif bun:
                         print("Panou: dirijor.py s-a schimbat; repornesc pe codul nou.", flush=True)
                         server.shutdown()
                         server.server_close()
+                        if opreste_punte:
+                            opreste_punte()
                         os.execve(sys.executable, [sys.executable, str(SCRIPT), "--dosar", str(self.radacina),
                                                    "_panou"], {**os.environ, "COGNITO_PANOU_COD": cod})
                     if time.time() - verificat >= 60:
@@ -2628,6 +2672,8 @@ class Dirijor:
             finally:
                 server.shutdown()
                 server.server_close()
+                if opreste_punte:
+                    opreste_punte()
                 (self.stari / "panou.json").unlink(missing_ok=True)
 
     def inregistreaza_consum(self, s, incercari, consum_vechi=None):

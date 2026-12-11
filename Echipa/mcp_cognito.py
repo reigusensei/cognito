@@ -15,19 +15,24 @@ Legarea (merge din Claude Desktop și Claude Code de pe Mac; din browser, claude
 Claude Code, o dată, pentru toate proiectele:
     claude mcp add -s user cognito -e PATH=/opt/homebrew/bin:/Users/andrei/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin \
         -- /usr/bin/python3 /Users/andrei/Desktop/Medicina/Cognito/Echipa/mcp_cognito.py
-Claude Desktop, în ~/Library/Application Support/Claude/claude_desktop_config.json, apoi repornirea aplicației:
-    {"mcpServers": {"cognito": {"command": "/usr/bin/python3",
-        "args": ["/Users/andrei/Desktop/Medicina/Cognito/Echipa/mcp_cognito.py"],
-        "env": {"PATH": "/opt/homebrew/bin:/Users/andrei/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"}}}}
+Claude Desktop nu poate porni acest fișier (macOS îi refuză Desktopul): folosește puntea (sarcina 60),
+`~/.cognito/punte_mcp.py`, pusă și ținută la zi de panou, care trimite apelurile panoului printr-un socket Unix;
+panoul le execută cu acest cod (`porneste_punte`). Legarea, o dată, apoi repornirea aplicației:
+    /usr/bin/python3 ~/.cognito/punte_mcp.py --leaga
 Versiunea de protocol: se întoarce cea cerută de client dacă e una din VERSIUNI, altfel 2025-11-25. Claude Code
 2.1.345 sondează întâi cu `server/discover` (revizia 2026-07-28); la „metodă necunoscută” trece pe `initialize`.
 """
 import argparse
 from datetime import datetime
+import hmac
 import json
 import os
 from pathlib import Path
 import re
+import secrets
+import socket
+import socketserver
+import stat
 import subprocess
 import sys
 import tempfile
@@ -60,6 +65,15 @@ CAMPURI_ANTET = ("Lucrător", "Efort", "Dosar", "Depinde de", "Tip", "Profil", "
 NUME_CIORNA = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 CHEI_ORA = ("inceput", "terminat", "publicat_la", "reluare", "la", "de_la")
 ACTIUNE = "ACȚIUNE (schimbă starea cozii; cere acordul lui Andrei la fiecare apel). "
+SERVER_INFO = {"name": "cognito", "title": "MCP Cognito", "version": "1.0"}
+INSTRUCTIUNI = ("Coada Cognito: citești cu stare, sarcina, jurnal; acțiunile (porneste_coada, opreste_coada, "
+                "porneste_ciorna, reia, reia_dupa_control, inchide, sarcina_noua) schimbă starea și cer acordul lui "
+                "Andrei.")
+# Puntea pentru Claude Desktop (sarcina 60): folderul ei, în afara Desktopului, doar pentru utilizator.
+PUNTE = Path(__file__).resolve().with_name("punte_mcp.py")
+DOSAR_PUNTE = os.environ.get("COGNITO_PUNTE", "~/.cognito")
+LIMITA_CERERE_PUNTE = 1024 * 1024          # octeți; o ciornă are cel mult 100000 de caractere
+TIMP_CERERE_PUNTE = 30                      # secunde pentru citirea cererii
 
 
 class EroareUnealta(Exception):
@@ -172,9 +186,10 @@ def verifica_argumente(schema, argumente):
 class Cognito:
     """Uneltele, fără protocol (ca să se poată proba direct)."""
 
-    def __init__(self, radacina):
-        self.d = dirijor.Dirijor(radacina)
-        self.panou = dirijor.Panou(self.d, "", 0)
+    def __init__(self, radacina, panou=None):
+        """`panou`: în procesul panoului, chiar obiectul lui (același lacăt pentru acțiuni ca pagina)."""
+        self.d = panou.d if panou is not None else dirijor.Dirijor(radacina)
+        self.panou = panou if panou is not None else dirijor.Panou(self.d, "", 0)
         self.reimprospatare = threading.Lock()
 
     # --- citire ------------------------------------------------------------------------------
@@ -434,10 +449,7 @@ class Server:
             cerut = params.get("protocolVersion")
             rezultat = {"protocolVersion": cerut if cerut in VERSIUNI else VERSIUNI[0],
                         "capabilities": {"tools": {"listChanged": False}},
-                        "serverInfo": {"name": "cognito", "title": "MCP Cognito", "version": "1.0"},
-                        "instructions": "Coada Cognito: citești cu stare, sarcina, jurnal; acțiunile (porneste_coada, "
-                                        "opreste_coada, porneste_ciorna, reia, reia_dupa_control, inchide, "
-                                        "sarcina_noua) schimbă starea și cer acordul lui Andrei."}
+                        "serverInfo": SERVER_INFO, "instructions": INSTRUCTIUNI}
         elif metoda == "ping":
             rezultat = {}
         elif metoda == "tools/list":
@@ -481,6 +493,130 @@ class Server:
                 self.trateaza(mesaj)
         for fir in fire:                            # clientul a plecat: acțiunile începute se termină
             fir.join()
+
+
+# --- Puntea pentru Claude Desktop (sarcina 60), partea panoului -----------------------------------
+def scrie_privat(cale, continut):
+    """Scriere atomică, cu drepturi 0600 de la creare."""
+    temporar = cale.with_name(f".{cale.name}.{uuid4().hex}.tmp")
+    fd = os.open(temporar, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(continut)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temporar, cale)
+    except BaseException:
+        temporar.unlink(missing_ok=True)
+        raise
+
+
+def dosar_punte(dosar=None):
+    """Folderul punții, creat cu 0700; refuză un link simbolic sau un folder al altui utilizator."""
+    dosar = Path(dosar or DOSAR_PUNTE).expanduser()
+    dosar.mkdir(mode=0o700, parents=True, exist_ok=True)
+    st = os.lstat(dosar)
+    if not stat.S_ISDIR(st.st_mode) or st.st_uid != os.getuid():
+        raise OSError(f"{dosar} nu e un folder al tău; puntea nu se instalează.")
+    if stat.S_IMODE(st.st_mode) != 0o700:
+        os.chmod(dosar, 0o700)
+    return dosar
+
+
+def instaleaza_punte(dosar=None):
+    """Pune (sau aduce la zi) copia punții, lista uneltelor și codul de acces; întoarce folderul."""
+    dosar = dosar_punte(dosar)
+    for nume, continut in (
+            ("punte_mcp.py", PUNTE.read_bytes()),
+            ("unelte.json", json.dumps({"versiuni": list(VERSIUNI), "serverInfo": SERVER_INFO,
+                                        "instructions": INSTRUCTIUNI, "tools": UNELTE},
+                                       ensure_ascii=False, indent=1).encode("utf-8"))):
+        try:
+            la_zi = (dosar / nume).read_bytes() == continut
+        except OSError:
+            la_zi = False
+        if not la_zi:
+            scrie_privat(dosar / nume, continut)
+    try:
+        cod = (dosar / "cod").read_text(encoding="utf-8").strip()
+    except OSError:
+        cod = ""
+    if len(cod) < 32:
+        scrie_privat(dosar / "cod", (secrets.token_urlsafe(32) + "\n").encode())
+    return dosar
+
+
+class CererePunte(socketserver.StreamRequestHandler):
+    """O cerere pe conexiune: {"cod", "unealta", "argumente"} pe un rând; răspunsul {"rezultat"} sau {"eroare"}."""
+
+    def handle(self):
+        self.connection.settimeout(TIMP_CERERE_PUNTE)
+        try:
+            linie = self.rfile.readline(LIMITA_CERERE_PUNTE + 1)
+        except OSError:
+            return
+        self.connection.settimeout(None)
+        self.wfile.write((json.dumps(self.server.raspunde(linie), ensure_ascii=False) + "\n").encode("utf-8"))
+
+
+class ServerPunte(socketserver.ThreadingUnixStreamServer):
+    daemon_threads = True
+
+    def __init__(self, cale, cognito, cod_fisier, leaga=True):
+        self.mcp = Server(cognito, None, None)
+        self.cod_fisier = Path(cod_fisier)
+        super().__init__(str(cale), CererePunte, bind_and_activate=leaga)
+
+    def raspunde(self, linie):
+        if len(linie) > LIMITA_CERERE_PUNTE:
+            return {"eroare": "Cerere prea mare."}
+        cerere = dirijor.obiect(linie.decode("utf-8", errors="replace"))
+        try:
+            cod = self.cod_fisier.read_text(encoding="utf-8").strip()
+        except OSError:
+            cod = ""
+        trimis = cerere.get("cod")
+        if not cod or not isinstance(trimis, str) or not hmac.compare_digest(trimis.encode(), cod.encode()):
+            return {"eroare": "Cod lipsă sau greșit."}
+        nume, argumente = cerere.get("unealta"), cerere.get("argumente")
+        rezultat = self.mcp.apel_unealta({"name": nume, "arguments": {} if argumente is None else argumente})
+        if rezultat is None:
+            return {"eroare": f"Unealtă necunoscută: {nume!r}."}
+        return {"rezultat": rezultat}
+
+
+def porneste_punte(panou, dosar=None):
+    """În procesul panoului: instalează puntea și ascultă pe socketul ei, într-un fir separat. Întoarce o funcție
+    de oprire (închide serverul și șterge socketul, dacă e tot al lui). Un socket rămas de la un panou oprit se
+    șterge; unul la care răspunde alt proces se lasă în pace (OSError)."""
+    dosar = instaleaza_punte(dosar)
+    cale = dosar / "mcp.sock"
+    if cale.exists() or cale.is_symlink():
+        if not stat.S_ISSOCK(os.lstat(cale).st_mode):
+            raise OSError(f"{cale} există și nu e un socket; nu-l ating.")
+        proba = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        try:
+            proba.settimeout(2)
+            proba.connect(str(cale))
+            raise OSError(f"Pe {cale} ascultă deja alt panou.")
+        except (ConnectionRefusedError, FileNotFoundError):
+            cale.unlink(missing_ok=True)
+        finally:
+            proba.close()
+    server = ServerPunte(cale, Cognito(panou.d.radacina, panou), dosar / "cod")
+    os.chmod(cale, 0o600)
+    inod = os.lstat(cale).st_ino
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    def opreste():
+        server.shutdown()
+        server.server_close()
+        try:
+            if os.lstat(cale).st_ino == inod:
+                cale.unlink()
+        except OSError:
+            pass
+    return opreste
 
 
 def main():
