@@ -19,7 +19,7 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 | 4 | Tot ce ține de AI și e făcut de comunitate: afișare, control, consum, alegerea modelului, legături externe. Pentru fiecare, o citire, o probă mică și decizia „păstrăm / nu”. Candidați: CodexBar; Claude Token Optimizer („CTO”), Token Optimizer, RTK; better-model, claude-router, AutoMode; skill Cognito comun, MCP Cognito, Promptfoo, MCP PubMed | Gemini citește (sarcina 48), Andrei instalează ce alege, agenții probează | citirea făcută (sarcina 48, raportul e în `Jurnal.md`). Verdictul lui Gemini: de probat CodexBar (instalat de Andrei pe 11.12; panoul de control îi citește cotele) și RTK (`rtk-oss`); `ccusage` e deja folosit de dirijor; nu: Claude Token Optimizer, Token Optimizer, better-model, AutoMode; mai târziu: Promptfoo, PubMed MCP, claude-router, context-mode. Andrei alege ce instalează; RTK se probează după măsurătoarea de bază din sarcina 49. MCP Cognito se scrie după panoul de control |
 | 5 | Panoul de control: o pagină locală unde Andrei vede agenții (ce fac acum, cota în procente), coada și rezultatele pe scurt, și de unde pornește, oprește sau reia o sarcină; notificare când îl așteaptă ceva | Claude Code | sarcina 47, oprită la 20:42 de limita sesiunii Claude; o reia Andrei cu `reia 47 --forteaza`. Apoi sarcina 47b: dirijorul recunoaște singur această limită |
 | 6 | Al doilea cititor: alt furnizor citește planul și sarcinile scrise de Octopus; părerea ajunge la Andrei în cuvinte simple | Gemini acum, GPT de marți | prima citire făcută (sarcina 43b); se repetă la fiecare plan sau sarcină mare |
-| 7 | Consumul: modelul ales pe sarcină (câmpul `Model:`, sarcina 46b); ce se încarcă la pornirea unei sarcini și producția la `Efort: medium`, măsurate (sarcina 49); apoi consumul unei sesiuni Corvus în chat (ce se încarcă la pornire: Nucleu și Corvus, circa 37 KB de text) | Claude Code, Octopus | 46b în lucru; 49 în coadă, după 47 și 48 |
+| 7 | Consumul: modelul ales pe sarcină (câmpul `Model:`, sarcina 46b); ce se încarcă la pornirea unei sarcini și producția la `Efort: medium`, măsurate (sarcina 49); consumul unei sesiuni Corvus în chat (ce se încarcă la pornire: Nucleu și Corvus, circa 37 KB de text): sarcina 50, Gemini | Claude Code, Gemini | 46b în lucru; 49 în coadă, după 47 și 48 |
 
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
@@ -42,7 +42,7 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 | 3 | Corvus pe Genetică: modulul 34 de reluat, apoi 36–50 | Andrei, cu GPT sau cu Claude (de decis) | oricând |
 | 4 | Fabrica pe alte formate, măsurată: un LP cu imagini și o prezentare. Aici se probează Docling, Marker și OCRmyPDF | Gemini produce, alt furnizor verifică | după pasul 2 |
 | 5 | Materiile, în ordinea examenelor, fiecare în formatul ei (grile, liste, planșe, stații) | coada | după pasul 4 |
-| 6 | Sondaj de alt furnizor pe 20 de explicații. Criteriu în plus (Andrei, 11.12, la `c1:g046`): explicația spune ce înseamnă termenul de care depinde răspunsul, nu doar îl repetă | GPT sau Gemini | de pornit |
+| 6 | Sondaj de alt furnizor pe 20 de explicații. Criteriu în plus (Andrei, 11.12, la `c1:g046`): explicația spune ce înseamnă termenul de care depinde răspunsul, nu doar îl repetă | Gemini | sarcina 51, în coadă după 50 |
 
 ## După cele trei fire
 Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stație OSPE, ca pilot; rangurile B–A și cazurile clinice; statisticile și harta de acoperire cu punct de control pe examen; literatura de referință (Robbins, Fausto); treapta în care Andrei scrie sensul rădăcinii; încrederea în răspuns („sigur / ghicesc”); măsurarea progresului în timp; Tyto pe tabletă; ediția nouă pentru testeri; Ghidul la zi.
@@ -52,7 +52,7 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 |---|---|---|
 | Octopus (chat) | planul, fișierele de sarcină, arbitrajul pe scan, protocoalele | firul 1, pasul 4 |
 | Claude Code | codul (dirijor, registru, aplicație) | sarcinile 46b, 47, 49, apoi 42 |
-| Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | liber |
+| Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | sarcinile 50 și 51, în paralel cu Claude Code |
 | GPT (Codex) | a treia verificare, revizia codului, Corvus | liber; cota săptămânală 6%, revine marți 15.12 |
 | Modelul local | extracția Apis | liber |
 
