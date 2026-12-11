@@ -73,6 +73,10 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 - Două grile care urmează cartea, deși literatura spune altceva: `c10-g8` varianta B și `c12-g3`.
 - GPT Pro: se cumpără când apare una dintre condițiile de mai jos.
 
+## Mărunte de sistem, pentru următoarea sarcină de cod
+- `test_dirijor.py`, proba `test_ciorna_capitolului_xiii_se_citeste` caută ciorna comparației în `Coada/ciorne/` din folderul real. De când ciorna 59 a fost pornită (11.12, 23:15), proba pică la orice agent. Trebuie să-și facă singură fișierul de probă, nu să depindă de coada reală.
+- După instalare, dirijorul verifică dacă aplicația pornește.
+
 ## Protocoale, la zi
 - Regulă pentru sarcinile scrise de Octopus: o sarcină care schimbă un script din `Sistem/` are în antet `Scrie în Sistem: da`; fără el, agentul nu-și poate aduce munca pe `main` (sarcina 56, 11.12).
 - 11.12: Nucleu v1.29 (§3: punctul „Coada”, rolurile de acum, al doilea cititor), cu acordul lui Andrei.
