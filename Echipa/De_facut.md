@@ -1,4 +1,4 @@
-# Planul Cognito · 11 decembrie 2026, 20:15
+# Planul Cognito · 11 decembrie 2026, 20:20
 
 **Regula (Andrei, 11.12):** trei fire în paralel, sistemul AI primul. În fiecare fir, pașii vin unul după altul. Un fir are un singur agent odată. În date scrie un singur agent odată. Fără date de calendar.
 
@@ -16,10 +16,10 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 | 1 | Coada pornește și sarcinile de cod | Claude Code | făcut (sarcina 43); confirmat de sarcina 39, pornită și terminată din coadă |
 | 2 | Lucru în paralel: un agent lucrează la o singură sarcină odată, agenți diferiți lucrează deodată, scrierile în date una câte una | Claude Code | făcut (sarcina 44) |
 | 3 | Fără terminal: dirijorul instalează aplicația, veghea ia singură codul nou, copiile de lucru se curăță; două rânduri „Pentru Andrei” la fiecare lucrare | Claude Code | făcut (sarcina 46); proba reală a instalării și pazele cerute de al doilea cititor: sarcina 46b, în coadă |
-| 4 | Uneltele din comunitate, doar pentru afișare, control și consum; pentru fiecare, o probă mică și decizia „păstrăm / nu”. Candidați: CodexBar (cotele în bara de meniu); un filtru pentru ieșirea comenzilor (RTK); un audit al contextului de pornire (Token Optimizer) | Octopus alege, agenții probează | CodexBar: îl instalează Andrei, dacă vrea; restul, după pasul 5 |
+| 4 | Tot ce ține de AI și e făcut de comunitate: afișare, control, consum, alegerea modelului, legături externe. Pentru fiecare, o citire, o probă mică și decizia „păstrăm / nu”. Candidați: CodexBar; Claude Token Optimizer („CTO”), Token Optimizer, RTK; better-model, claude-router, AutoMode; skill Cognito comun, MCP Cognito, Promptfoo, MCP PubMed | Gemini citește (sarcina 48), Andrei instalează ce alege, agenții probează | sarcina 48, în coadă; MCP Cognito se scrie după panoul de control |
 | 5 | Panoul de control: o pagină locală unde Andrei vede agenții (ce fac acum, cota în procente), coada și rezultatele pe scurt, și de unde pornește, oprește sau reia o sarcină; notificare când îl așteaptă ceva | Claude Code | sarcina 47, în coadă după 46b |
 | 6 | Al doilea cititor: alt furnizor citește planul și sarcinile scrise de Octopus; părerea ajunge la Andrei în cuvinte simple | Gemini acum, GPT de marți | prima citire făcută (sarcina 43b); se repetă la fiecare plan sau sarcină mare |
-| 7 | Consumul: modelul ales pe sarcină (câmpul `Model:`, sarcina 46b); `Efort: medium` la `Tip: productie`, măsurat pe un capitol deja făcut | Claude Code, Gemini | 46b în coadă; măsurătoarea, de pornit |
+| 7 | Consumul: modelul ales pe sarcină (câmpul `Model:`, sarcina 46b); ce se încarcă la pornirea unei sarcini și producția la `Efort: medium`, măsurate (sarcina 49) | Claude Code | 46b în lucru; 49 în coadă, după 47 și 48 |
 
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
@@ -51,8 +51,8 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 | Agent | Rol | Acum |
 |---|---|---|
 | Octopus (chat) | planul, fișierele de sarcină, arbitrajul pe scan, protocoalele | firul 1, pasul 4 |
-| Claude Code | codul (dirijor, registru, aplicație) | sarcinile 46b și 47 |
-| Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor | liber |
+| Claude Code | codul (dirijor, registru, aplicație) | sarcinile 46b, 47 și 49 |
+| Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | sarcina 48 |
 | GPT (Codex) | a treia verificare, revizia codului, Corvus | liber; cota săptămânală 6%, revine marți 15.12 |
 | Modelul local | extracția Apis | liber |
 
@@ -67,7 +67,8 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 
 ## Schimbări de ordine
 - 11.12: sistemul AI trece primul, înaintea aplicației și a conținutului (Andrei).
-- 11.12, seara: în firul 1 intră afișarea, controlul și uneltele din comunitate, cerute de Andrei. După a doua părere (Gemini), din unelte rămân în fir doar cele pentru afișare, control și consum. Proiectele din afara Cognito nu intră în acest plan (Andrei).
+- 11.12, seara: în firul 1 intră afișarea, controlul și uneltele din comunitate, cerute de Andrei.
+- 11.12, 20:12: în firul 1 intră tot ce ține de AI, inclusiv legăturile externe (MCP), skill-ul comun și Promptfoo (Andrei, peste a doua părere a lui Gemini). MCP iese de la „În afara lunii”. Proiectele din afara Cognito nu intră în acest plan (Andrei).
 
 ## Când se cumpără GPT Pro
 - două sarcini de cod așteaptă în banda de lucru și Claude Code e ocupat sau la limită;
@@ -87,11 +88,11 @@ Vin din cele patru registre GPT și Gemini și din opinia Octopus. Registrele su
 - **Studiul merge offline, fără tokeni.** Fiecare materie în formatul ei (grile, planșe, stații, liste).
 - **Modelul local** doar pentru prefiltre verificabile. Fără LoRA acum.
 - **Git local în `Cognito/`.** Versiunile vechi se șterg; fără foldere de arhivă.
-- **În afara lunii:** Tauri/Vite, FSRS, MCP, sqlite-vec, Whisper, Tailscale, estimarea notei, Atlasul animat, proba reală 3/3, mutarea folderelor.
+- **În afara lunii:** Tauri/Vite, FSRS, sqlite-vec, Whisper, Tailscale, estimarea notei, Atlasul animat, proba reală 3/3, mutarea folderelor.
 - **GPT Pro** se cumpără când o sarcină are nevoie de Codex și cota o oprește.
 
 ## Rezervă, neordonată (nu se lucrează până nu urcă într-un fir)
-- Sistem: datele din JSON mutate în SQLite; extinderea setului Apis local; PC-ul cu RTX 3080 pentru un model local mai mare. Skill Cognito comun, MCP Cognito, Promptfoo și MCP PubMed rămân aici (a doua părere, 11.12: în firul 1 intră doar afișarea, controlul și consumul).
+- Sistem: datele din JSON mutate în SQLite; extinderea setului Apis local; PC-ul cu RTX 3080 pentru un model local mai mare. (Skill-ul comun, MCP Cognito, Promptfoo și MCP PubMed sunt în firul 1, pasul 4.)
 - Textul cărților: româna pentru Tesseract și OCRmyPDF, Docling și Marker, proba pe tabele; paginile PDF duble din Pașcanu, pentru „Vezi pagina”.
 - Ghidul: secțiunea de instalare, regulile „tellhim” și „readit”, PDF-ul de regenerat.
 - Apis și protocoale: „vecini de sens” (zigo-, junct-, apt-); o cerință are un singur termen Apis; modulele FUNDAMENTAL (★) nefolosite.
