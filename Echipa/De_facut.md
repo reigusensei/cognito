@@ -1,4 +1,4 @@
-# Planul Cognito · 11 decembrie 2026, 22:40
+# Planul Cognito · 11 decembrie 2026, 22:50
 
 **Regula (Andrei, 11.12):** trei fire în paralel, sistemul AI primul. În fiecare fir, pașii vin unul după altul. Un fir are un singur agent odată. În date scrie un singur agent odată. Fără date de calendar.
 
@@ -21,7 +21,7 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 | 6 | Al doilea cititor: alt furnizor citește planul și sarcinile scrise de Octopus; părerea ajunge la Andrei în cuvinte simple | Gemini acum, GPT de marți | prima citire făcută (sarcina 43b); se repetă la fiecare plan sau sarcină mare |
 | 7 | Consumul: modelul ales pe sarcină (`Model:`, făcut în 46b); ce se încarcă la pornirea unei sarcini și producția la `Efort: medium`, sarcina 49: pornirea unei sesiuni Claude din coadă a scăzut de la circa 30,7 k la circa 13 k tokeni (estimat; se confirmă la următoarea sarcină); producția la `Efort: medium` nu s-a putut rula din sandbox și se măsoară la următorul capitol real, cerut direct cu `Efort: medium`; consumul unei sesiuni Corvus: citit de Gemini (sarcina 50): pornirea ar scădea de la 38 KB la circa 21 KB dacă salvarea, harta materiei, auditul și regulile echipei s-ar citi doar la nevoie | Claude Code, Gemini | 49 în coadă; împărțirea protocoalelor: aprobată de Andrei pe 11.12; ciornele le scrie Gemini (sarcina 53), le verifică și le aplică Octopus |
 
-**Ce mai trebuie ca firul 1 să se închidă (11.12, 22:40; Andrei: „tot ce ține de AI”, nimic din material până atunci):** MCP Cognito (sarcina 55); comparația verificatorilor, în locul lui Promptfoo (sarcina 56); proba RTK (instalat de Andrei pe 11.12; cifrele vin în raportul sarcinii 55); commitul și capturile aplicației făcute de dirijor, nu din Terminal (sarcina 58; commitul sarcinii 42 l-a făcut Octopus). MCP PubMed: acoperit de căutarea pe web a lui Octopus din chat; agenții din coadă n-au rețea. Proba cu un capitol real produs fără intervenție se face la primul capitol din firul 3, când se reia materialul.
+**Ce mai trebuie ca firul 1 să se închidă (11.12, 22:40; Andrei: „tot ce ține de AI”, nimic din material până atunci):** MCP Cognito (sarcina 55: serverul e făcut și probat de Octopus la `initialize` și la lista uneltelor; rămâne legarea, de către Andrei); comparația verificatorilor, în locul lui Promptfoo (sarcina 56, în lucru); proba RTK (instalat de Andrei pe 11.12; cifrele vin în raportul sarcinii 55); commitul și capturile aplicației făcute de dirijor, nu din Terminal (sarcina 58; commitul sarcinii 42 l-a făcut Octopus). MCP PubMed: acoperit de căutarea pe web a lui Octopus din chat; agenții din coadă n-au rețea. Proba cu un capitol real produs fără intervenție se face la primul capitol din firul 3, când se reia materialul.
 
 **Făcut pe 11.12, seara:** împărțirea protocoalelor în „pornire” și „la nevoie” (Nucleu v1.30, Corvus v3.13, Apis v1.34, Tyto v1.33, șase fișiere la nevoie; pornirea unei sesiuni Corvus: 40,1 KB → 26,9 KB). Pachetul de pornire e același pentru cei trei asistenți: `AGENTS.md`, Nucleul și protocolul cerut. Instrucțiunile Octopus sunt la zi (secțiunea „Planul și răspunsurile”).
 
@@ -31,7 +31,7 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 | Pas | Ce | Cine | Starea |
 |---|---|---|---|
 | 1 | Explicațiile („de ce” și „capcana”) pe ecranul de verdict | Claude Code | făcut (sarcina 39); văzut de Andrei în aplicație pe 11.12, 20:21 |
-| 2 | Lizibilitatea: modul focus, caseta de dicționar într-o coloană, două variante de Start, „Se încarcă…” la pornire, butonul „Discută grila” | Claude Code | făcut (sarcina 42), instalat în Tyto nou. Rămâne alegerea lui Andrei între cele două variante de Start: `Echipa/Imagini/sarcina42/start-varianta-A.png` (o coloană) și `start-varianta-B.png` (două coloane, cu „Unde ești”) |
+| 2 | Lizibilitatea: modul focus, caseta de dicționar într-o coloană, două variante de Start, „Se încarcă…” la pornire, butonul „Discută grila” | Claude Code | făcut (sarcina 42), instalat în Tyto nou. Start: Andrei a văzut variantele pe 11.12; B e mai bună decât A, dar nu-i place nici ea. Rămâne deschis; nu se lucrează până nu se închide firul 1 |
 | 3 | Proba lui Andrei: 20 de grile; cele 10 semnalări din `Sistem/semnalari.jsonl` le închide el | Andrei | după pașii 1–2 |
 | 4 | Tyto nou ajunge la tot ce face Tyto vechi (revizia GPT, de marți); apoi Atlasul, Dicționarul, Biblioteca, Semnalările. Tyto vechi se retrage | Claude Code, GPT | după pasul 3 |
 | 5 | Direcția vizuală: interfață de program, minimalistă, cu influență de planșă tehnică și atlas de constelații; pe hărți, două degete și ciupire | Claude Code, cu variante din care alege Andrei | după pasul 4 |
@@ -55,14 +55,13 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 | Agent | Rol | Acum |
 |---|---|---|
 | Octopus (chat) | planul, fișierele de sarcină, arbitrajul pe scan, protocoalele | firul 1, pasul 4 |
-| Claude Code | codul (dirijor, registru, aplicație) | sarcina 55, apoi 56 și 58 |
+| Claude Code | codul (dirijor, registru, aplicație) | sarcina 56, apoi 58 |
 | Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | liber |
 | GPT (Codex) | a treia verificare, revizia codului, Corvus | liber; cota săptămânală 6%, revine marți 15.12 |
 | Modelul local | extracția Apis | liber |
 
 ## Ce așteaptă Andrei
-- Firul 2: alege varianta de Start pentru Tyto nou, A sau B (imaginile sunt în `Echipa/Imagini/sarcina42/`). Nu grăbește nimic din firul 1.
-- Copia de lucru a sarcinii 47 a rămas (fișierele ei erau identice cu `main` la 21:40; de atunci `main` s-a mișcat): se poate arunca.
+- Firul 1: leagă MCP Cognito la Claude Code și la Claude Desktop (comenzile sunt în raportul sarcinii 55) și rulează `rtk gain` în Terminal, ca să avem cifrele RTK.
 - Când pagina de stare cere „Închide Tyto și Tyto nou”: le închide, iar instalarea pornește singură (proba din sarcina 46b).
 - Unde face Corvus: cu GPT (de marți) sau cu Claude.
 - Care examen e primul.
@@ -79,6 +78,7 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 - 11.12: sistemul AI trece primul, înaintea aplicației și a conținutului (Andrei).
 - 11.12, seara: în firul 1 intră afișarea, controlul și uneltele din comunitate, cerute de Andrei.
 - 11.12, 20:12: în firul 1 intră tot ce ține de AI, inclusiv legăturile externe (MCP), skill-ul comun și Promptfoo (Andrei, peste a doua părere a lui Gemini). MCP iese de la „În afara lunii”. Proiectele din afara Cognito nu intră în acest plan (Andrei).
+- 11.12, 22:44: rămânem la sistemul AI (Andrei). Până se închide firul 1, nicio sarcină a aplicației nu intră în coadă, nici dacă un agent stă liber. Lizibilitatea din Tyto nou (sarcina 42) a rulat pentru că Octopus a pus-o în coadă pe banda liberă a lui Claude Code, cu acordul de la 20:40; a întârziat MCP Cognito cu circa 25 de minute.
 
 ## Când se cumpără GPT Pro
 - două sarcini de cod așteaptă în banda de lucru și Claude Code e ocupat sau la limită;
