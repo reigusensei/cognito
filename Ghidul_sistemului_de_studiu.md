@@ -107,6 +107,19 @@ Cognito/
 
 **Proiectul Octopus.** În instrucțiunile proiectului pui un singur rând: „Instrucțiunile tale sunt în fișierul `Protocoale/Octopus_instructiuni.md` din folderul Cognito: citește-l la începutul fiecărui chat și urmează-l. Dacă nu-l găsești, spune-mi înainte de orice.” Folderul Cognito e legat și de acest proiect. Aici aduci chaturile de studiu, rapoartele de audit sau problemele descrise pe scurt, ori de câte ori ai nevoie.
 
+**Coada și legătura MCP.** Coada și panoul de control (`http://127.0.0.1:8747/`) pornesc împreună, din folderul Cognito:
+
+```
+python3 Echipa/dirijor.py porneste
+```
+
+Dacă vrei doar să pornești panoul și să-i vezi adresa, rulezi `python3 Echipa/dirijor.py panou`.
+
+Ca asistenții să poată vedea starea cozii, să pregătească ciorne și să acționeze cu acordul tău, legi MCP Cognito o singură dată (merge doar din aplicațiile de pe Mac, nu din browser):
+
+- **Claude Code:** `claude mcp add -s user cognito -e PATH=/opt/homebrew/bin:/Users/andrei/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin -- /usr/bin/python3 /Users/andrei/Desktop/Medicina/Cognito/Echipa/mcp_cognito.py`
+- **Claude Desktop** (prin puntea locală, după ce panoul e pornit): `/usr/bin/python3 ~/.cognito/punte_mcp.py --leaga`, apoi închizi complet Claude Desktop (`⌘Q`) și îl redeschizi. Copia configurării de dinainte se păstrează automat.
+
 **O copie de siguranță** a folderului Cognito o faci din când în când, în alt loc de pe calculator: harta e singura memorie a sistemului. Scripturile folosesc mereu harta din folderul în care stau, nu copia.
 
 **Copiile automate.** Înainte ca un script (apis.py, tyto.py) să scrie registrul, banca sau harta lexicului, pune o copie a fișierului în `Sistem/.copii/` (cel mult 10 pe fișier, care se rotesc: se suprascrie cea mai veche). Treptele scrise direct de aplicația Tyto nu au copii automate. Dacă un fișier se strică, Octopus îl poate reface din ultima copie bună. Copiile nu înlocuiesc copia de siguranță a întregului folder, pe care o faci tu din când în când.
@@ -197,7 +210,45 @@ Rangul spune ce cere întrebarea; profilul de surse (cărțile, edițiile, pagin
 
 ## Echipa și Biblioteca
 
-**Trei asistenți, o singură memorie.** Cognito îl folosesc trei asistenți și un model local: Gemini (producția capitolelor, verificarea oarbă, al doilea cititor), GPT (Corvus, a treia verificare, revizia codului), Claude (Octopus, în chat: planul, deciziile de sistem, protocoalele, arbitrajul pe scan; Claude Code: codul) și modelul local (termenii candidați pentru Apis); oricare poate verifica grila altuia. Memoria comună e folderul, nu conversațiile: progresul stă în hartă, istoricul modificărilor în `Changelog_sistem.md`. Munca tehnică trece prin coadă (`Echipa/Coada/`, `dirijor.py`). O grilă o verifică orb un model de la alt furnizor decât producătorul (`Tip: verificare`, cu `agy`, `claude` sau `codex`), într-un apel pe etapă: întâi cheile din sursă, apoi comparația cu propunerea. Dacă cheile coincid, verdictul e „ok” și nu există semnale de format sau de pagină, dirijorul o trece în verificate; altfel rămâne nesigură, în lista „de arbitrat”, pentru al treilea model sau pentru tine. O grilă promovată cu semnal OCR (scanul paginii e în pachet) intră în lista „de sondat pe scan”, pe care o controlează Octopus. Trei verificări se cer doar la protocol și la schemă. Planul și sarcinile mari scrise de Octopus le citește, înainte de execuție, un model de la alt furnizor; părerea lui ajunge la tine, în cuvinte simple. Coada pornește cu `python3 Echipa/dirijor.py porneste` și ia singură sarcinile noi din `Echipa/Coada/`; ciornele stau în `Echipa/Coada/ciorne/`. Agenți diferiți lucrează deodată, câte o sarcină pe agent; scrierile în date trec una câte una, iar după fiecare dirijorul verifică baza și, dacă verificarea pică, oprește coada și arată ultima copie bună. Antetul fiecărei sarcini spune ce are voie: agentul, efortul, modelul, de ce alte sarcini depinde, dacă scrie în date (`Scrie în Sistem: da`) și dacă la sfârșit se instalează aplicația (`Construiește:`); aplicația o instalează dirijorul, cu Tyto și Tyto nou închise. Un capitol nou se cere cu `Tip: productie`, sursa, paginile și profilul. Fiecare sarcină se încheie cu un rând pentru tine, în română, pe care îl vezi în `Echipa/Stare.md`, la „Ultimele lucrări, pe scurt”; tot acolo vezi ce face fiecare agent și cota lui. Aceleași lucruri le vezi în panoul de control, în browser, la `http://127.0.0.1:8747/` (pornește odată cu coada): de acolo pornești și oprești coada, pornești o ciornă, reiei sau închizi o sarcină. Un eșec fără scrieri se reia cu `reia N`; unul cu scrieri posibile așteaptă decizia ta (`reia N --forteaza` sau `inchide N --motiv`) și apare la „De decis de Andrei”. O sarcină oprită de limita unui agent se amână și se reia singură. Stările din `Echipa/Coada/stare/` nu se șterg cu mâna. În date scrie câte unul odată (și aplicația Tyto, care scrie `lexic.json`, intră în regula asta). La pornire rulează `python3 Echipa/dirijor.py stare` și citesc `Echipa/Stare.md`, `Echipa/De_facut.md` și, din `Echipa/Jurnal.md`, intrările adresate lor de după ultima lor intrare, căutate după oră; în jurnal scriu doar când le spui „tellhim”, după regulile din capul lui. Tu nu mai copiezi texte de la unul la altul. Un dezacord între ei ajunge la tine, cu ambele argumente; decizia e a ta. Codul aplicației Tyto stă în `Aplicatia/` (cu modulul comun `runde.js` pentru cele două interfețe și verificarea de paritate `test_paritate.cjs`): implicit îl modifică Claude Code și îl verifică Codex (invers, la schimbările care pornesc din Corvus), iar Claude, din proiectul Octopus, probează aplicația instalată și o publică.
+**Cine ce face.** Sistemul e dus mai departe de trei asistenți și un model local, care împart același folder Cognito, nu conversațiile:
+
+- **Claude (Octopus, în chat):** ține planul, propune și modifică protocoalele, scrie lucrările și verifică scanurile când o grilă are semne de citire greșită.
+- **Claude Code:** scrie și repară codul (aplicația, coada, scripturile).
+- **Gemini:** produce capitolele noi, verifică orb grilele și citește din urmă planul și lucrările mari scrise de Octopus, ca al doilea cititor (părerea lui ajunge la tine în cuvinte simple).
+- **GPT:** predă în Corvus, revizuiește codul și face a treia verificare când două modele nu cad de acord.
+- **Modelul local:** scoate termenii candidați pentru Apis.
+
+Nu trebuie să copiezi texte de la un asistent la altul. Dacă doi asistenți nu sunt de acord, primești ambele argumente și decizi tu. O grilă o verifică orb un model de la alt furnizor decât producătorul: dacă cheile se potrivesc și nu sunt semne de format sau de pagină, intră singură la verificate; altfel intră la arbitraj. Poți rula și comparații între verificatori pe un capitol deja verificat, fără să atingi datele, ca să vezi cât de exact și cât de scump lucrează fiecare.
+
+**Cum ceri o lucrare.** O spui o singură dată lui Octopus, în chat. El pregătește fișierul lucrării: ce stă în `Echipa/Coada/` pornește singur cât timp coada e pornită, iar ce stă în `Echipa/Coada/ciorne/` așteaptă să-i dai tu drumul. Poți porni o ciornă din panou sau dându-i acordul lui Octopus prin legătura MCP. Prin MCP (în Claude Code și, prin puntea locală, în Claude Desktop), asistenții pot citi starea, pot scrie ciorne și pot chema aceleași acțiuni ca butoanele din panou, mereu cu acordul tău.
+
+Agenții diferiți lucrează în paralel, câte o lucrare odată pentru fiecare. Lucrările care scriu în date trec una câte una; după fiecare scriere, coada verifică baza și, dacă găsește o problemă, se oprește singură și păstrează copiile automate. Când o lucrare schimbă aplicația, tot coada o construiește, o instalează (după ce închizi Tyto și Tyto nou), salvează schimbările în Git și rulează probele cu capturi.
+
+**Panoul de control.** Îl deschizi în browser la `http://127.0.0.1:8747/`. Pornește odată cu coada, se reîmprospătează singur la 10 secunde și cere confirmare la fiecare buton. De sus în jos vezi:
+
+- **Antetul:** starea cozii și butonul **Pornește coada** / **Oprește coada**. Oprirea oprește ce rulează și nu mai pornește nimic nou, dar lasă panoul deschis, ca să o poți reporni de acolo.
+- **De făcut de tine:** lucrările care așteaptă un pas sau o decizie de la tine. Când nu e nimic, scrie „Nimic. Coada merge singură.” Pentru fiecare lucru nou primești o notificare pe Mac.
+- **Agenții:** ce face fiecare acum și cota lui pe sesiune și pe săptămână (citită prin CodexBar, cu ora resetării). Sub ei apare, când există evidență, rândul cu cifrele RTK din coadă (câte comenzi au trecut prin filtru și câți tokeni au fost scutiți).
+- **Coada:** ce rulează, ce urmează și **Ciorne**, unde fiecare ciornă are butonul **Pornește** (o mută în coadă și îi dă drumul când îi vine rândul).
+- **Ultimele lucrări, pe scurt:** fiecare lucrare terminată lasă cel mult două propoziții pe înțelesul tău, despre ce s-a schimbat și dacă ai ceva de făcut (aceleași rânduri apar și în `Echipa/Stare.md`).
+
+**Cardurile de la „De făcut de tine”.** Fiecare card explică situația pe scurt și are dedesubt **Detalii**, dacă vrei să vezi fișierele sau mesajul tehnic:
+
+- **Închide Tyto și Tyto nou:** o lucrare e gata să instaleze aplicația nouă. Închizi aplicațiile, iar instalarea pornește singură; restul cozii merge mai departe.
+- **S-a oprit fără să schimbe nimic:** apeși **Reia** (intră din nou la rând) sau **Închide…**.
+- **Instalarea aplicației n-a mers:** apeși **Reia instalarea** (reia doar instalarea, nu și munca agentului) sau **Închide…**.
+- **Salvarea schimbărilor (commitul) n-a mers singură:** vezi la Detalii ce fișiere sunt în joc și alegi **Reia commitul** (încearcă din nou), **Commit cu tot** (include și ce era modificat dinainte în acele fișiere) sau **Fără commit** (publică lucrarea și lasă schimbările necomise).
+- **S-a oprit la jumătate și poate fi schimbat deja ceva:** te uiți întâi în jurnal sau întrebi în chat ce a apucat să modifice. Apeși **Reia după control** doar după ce te-ai asigurat că nu strică nimic. Dacă nu mai vrei să continue, apeși **Închide…** și scrii pe scurt motivul (obligatoriu).
+- **Copie de lucru neștearsă** sau **Datele au picat verificarea:** nu au butoane în panou; decizia o iei în chat cu Octopus.
+
+**Limita unui agent.** Dacă un agent își atinge limita de utilizare în timpul unei lucrări, coada o recunoaște, amână lucrarea până la ora resetării (sau cu 30 de minute dacă ora nu e cunoscută) și o reia singură în aceeași sesiune. Lucrările care depind de ea nu pică, ci așteaptă la rând.
+
+**Ce nu trebuie făcut cu mâna.**
+
+- Nu șterge și nu edita fișierele din `Echipa/Coada/stare/` și nici fișierele de date din `Sistem/`.
+- Nu muta fișiere direct în `Echipa/Coada/` dacă nu vrei să pornească imediat; pentru pregătire există `Echipa/Coada/ciorne/`.
+- Nu edita `Echipa/Stare.md` — îl rescrie singură coada.
+- Nu lăsa Tyto sau Tyto nou deschise când o lucrare trebuie să scrie în date sau să instaleze aplicația.
 
 **Biblioteca.** Cărțile și cursurile stau în `Biblioteca/`, lângă folderul Cognito, organizate cum vrei tu (acum `Biblioteca/Anul II/[materie]/`); asistentul găsește materia după nume. Atunci nu mai atașezi nimic: în comandă numești sursa și partea, de exemplu `Corvus: Genetică medicală, cartea Pașcanu, p. 31–40`. Paginile sunt cele tipărite în carte; pagina din PDF o găsește asistentul. Cărțile scanate merită trecute prin OCR (de exemplu PDF24, cu limba română, rezultatul fiind un PDF cu text căutabil), ca asistentul să poată căuta în ele; cifrele și tabelele le verifică totuși pe imaginea paginii. Dacă folderul nu e conectat în chat, asistentul îți cere întâi acces. De acum, fiecare termen și fiecare dată nouă rețin cartea și pagina din care vin. Dacă sunt două surse sau două ediții și nu e clar care, asistentul te întreabă. Lucrul rămâne pe capitole sau pe pagini; tematica decide ce intră, iar datele de examen urmează cursul.
 
