@@ -23,28 +23,28 @@ Vin din cele patru registre GPT și Gemini și din opinia Octopus. Registrele su
 - [x] Un singur drum de comunicare: `Stare.md`, `De_facut.md`, `Jurnal.md`; `AGENTS.md` pe feluri de muncă; instrucțiunile Octopus la zi (11.12).
 - [x] `registru.py`: 10 copii păstrate; un lot face o singură copie (11.12).
 - [x] Un apel pe etapă și promovarea automată în `dirijor.py` (sarcina 13); regula în Nucleu v1.27 (11.12).
-- [ ] Proba reală: verificarea capitolului VI cu Gemini (sarcina 15), apoi sondajul Octopus pe lista „de sondat pe scan”.
-- [ ] Ecranul de verdict și tipografia în Tyto nou.
+- [x] Proba reală: verificarea capitolului VI cu Gemini (sarcina 15) și sondajul Octopus pe scan (11.12).
+- [x] Ecranul de verdict și tipografia în Tyto nou (sarcina 14, 11.12). Rămâne proba lui Andrei: 20 de grile.
 - [ ] „Anulează citirea” și anularea celor 59 de citiri de la capitolul I.
 - [ ] Cele 88 de enunțuri reformulate de Gemini: le verifică Claude (alt furnizor).
 
-## Planul lunii, pe etape
-Intervalele sunt estimări; se recalculează după măsurătoarea din etapa 4.
+## Planul, pe etape
+Etapele se fac una după alta, fără date și fără pauze; ce nu depinde de etapa în curs pornește în paralel.
 
-| Etapa | Ce conține | Cine lucrează | Când |
-|---|---|---|---|
-| **1. Ordine și consum** | Runda 1 de mai sus. Rămâne proba reală pe capitolul VI (sarcina 15) și sondajul pe scan. | Octopus, Claude Code, Gemini | 11.12 |
-| **2. Aplicația de studiu** | Proba lui Andrei pe ecranul de verdict (20 de grile). „Anulează citirea” și cele 59 de citiri. Explicațiile grilelor rescrise pentru student. Tyto nou devine singura aplicație (reluarea lecturii și a Dicționarului). | Claude Code scrie, Andrei probează, GPT revizuiește de marți | 11–14.12 |
-| **3. Genetica închisă** | Capitolul VI verificat; `c3:g011`, `c4:g020`, `c4:g034`; cele 88 de enunțuri (Claude); restul cărții Pașcanu (pp. 79–166). Corvus cu Andrei: modulul 34 de reluat, 36 de continuat. | Gemini produce, Claude verifică; GPT de marți (Corvus, producție) | 12–16.12 |
-| **4. Fabrica pentru orice material** | Inventarul Bibliotecii. O singură intrare pentru PDF, PPTX și DOCX. Măsurătoarea pe trei formate (procente de cotă, minute ale lui Andrei). Apis local pe alt manual. Datele din JSON mutate în SQLite. | Claude Code și Codex (cod), Gemini (documente cu imagini), modelul local (termeni) | 14–20.12 |
-| **5. Celelalte materii** | În ordinea examenelor (o spune Andrei), fiecare în formatul ei. O planșă reală și o stație OSPE pilot, apoi extinderea lor. | toți trei, pe loturi: unul produce, altul verifică | 21.12–3.01 |
-| **6. Închiderea** | Fără funcții noi. Probă offline, restaurare în alt dosar, un capitol adăugat fără abonamentul mare, Ghidul și ediția testerilor la zi. | Octopus, Claude Code | 4–10.01 |
+| Etapa | Ce conține | Cine lucrează |
+|---|---|---|
+| **1. Ordine și consum** | Runda 1 de mai sus. Încheiată pe 11.12. | Octopus, Claude Code, Gemini |
+| **2. Aplicația de studiu** | Proba lui Andrei pe ecranul de verdict (20 de grile). „Anulează citirea” și cele 59 de citiri. Explicațiile grilelor rescrise pentru student. Tyto nou devine singura aplicație (reluarea lecturii și a Dicționarului). | Claude Code scrie, Andrei probează, GPT revizuiește de marți |
+| **3. Genetica închisă** | Capitolul VI verificat; `c3:g011`, `c4:g020`, `c4:g034`; cele 88 de enunțuri (Claude); restul cărții Pașcanu (pp. 79–166). Corvus cu Andrei: modulul 34 de reluat, 36 de continuat. | Gemini produce, Claude verifică; GPT de marți (Corvus, producție) |
+| **4. Fabrica pentru orice material** | Inventarul Bibliotecii. O singură intrare pentru PDF, PPTX și DOCX. Măsurătoarea pe trei formate (procente de cotă, minute ale lui Andrei). Apis local pe alt manual. Datele din JSON mutate în SQLite. | Claude Code și Codex (cod), Gemini (documente cu imagini), modelul local (termeni) |
+| **5. Celelalte materii** | În ordinea examenelor (o spune Andrei), fiecare în formatul ei. O planșă reală și o stație OSPE pilot, apoi extinderea lor. | toți trei, pe loturi: unul produce, altul verifică |
+| **6. Închiderea** | Fără funcții noi. Probă offline, restaurare în alt dosar, un capitol adăugat fără abonamentul mare, Ghidul și ediția testerilor la zi. | Octopus, Claude Code |
 
 **În paralel, tot timpul:** Andrei studiază pe ce e deja verificat și semnalează din aplicație (⌘⇧N); semnalările intră în etapa în curs.
 
 ## Restanțe precise din Genetică
 
-- VI: pachetul pe copie s-a generat pentru toate cele 41 de grile, cu 16 imagini și nume relative scurte, inclusiv `p069.png` (11.12). Au trecut probele cu verificator simulat. Rămân verificarea reală și controlul verdictelor înainte de aplicare.
+- VI: 40 din 41 de grile promovate automat (sarcina 15, 11.12: 391.772 de tokeni în 4 apeluri; capitolul V costase 811.110 pentru 32 de grile). Octopus a confruntat două grile promovate cu scanul (pp. 67, 72): corecte. A 41-a (`lmc`) are corectura aplicată și așteaptă verificarea formei noi (sarcina 19).
 - I–IV: `c3:g011` (FRAXE) de refăcut, `c4:g020` și `c4:g034` corectate și rămase de confirmat.
 - II–IV: audit independent pentru 88 de enunțuri reformulate, în forma finală.
 
