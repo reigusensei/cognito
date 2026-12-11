@@ -1,4 +1,4 @@
-# Planul Cognito · 11 decembrie 2026, 22:05
+# Planul Cognito · 11 decembrie 2026, 22:20
 
 **Regula (Andrei, 11.12):** trei fire în paralel, sistemul AI primul. În fiecare fir, pașii vin unul după altul. Un fir are un singur agent odată. În date scrie un singur agent odată. Fără date de calendar.
 
@@ -15,11 +15,13 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 |---|---|---|---|
 | 1 | Coada pornește și sarcinile de cod | Claude Code | făcut (sarcina 43); confirmat de sarcina 39, pornită și terminată din coadă |
 | 2 | Lucru în paralel: un agent lucrează la o singură sarcină odată, agenți diferiți lucrează deodată, scrierile în date una câte una | Claude Code | făcut (sarcina 44) |
-| 3 | Fără terminal (rămâne: copiile de lucru aduse prin cherry-pick să se curețe singure, sarcina 54; limita lui Claude e recunoscută din sarcina 47b): dirijorul instalează aplicația, veghea ia singură codul nou, copiile de lucru se curăță; două rânduri „Pentru Andrei” la fiecare lucrare | Claude Code | făcut (sarcina 46); proba reală a instalării și pazele cerute de al doilea cititor: sarcina 46b, în lucru. De adăugat: după instalare, dirijorul verifică și că aplicația pornește până la Start |
+| 3 | Fără terminal (făcut, cu sarcinile 46, 46b, 47b și 54): dirijorul instalează aplicația, veghea ia singură codul nou, copiile de lucru se curăță; două rânduri „Pentru Andrei” la fiecare lucrare | Claude Code | făcut (sarcina 46); proba reală a instalării și pazele cerute de al doilea cititor: sarcina 46b, în lucru. De adăugat: după instalare, dirijorul verifică și că aplicația pornește până la Start |
 | 4 | Tot ce ține de AI și e făcut de comunitate: afișare, control, consum, alegerea modelului, legături externe. Pentru fiecare, o citire, o probă mică și decizia „păstrăm / nu”. Candidați: CodexBar; Claude Token Optimizer („CTO”), Token Optimizer, RTK; better-model, claude-router, AutoMode; skill Cognito comun, MCP Cognito, Promptfoo, MCP PubMed | Gemini citește (sarcina 48), Andrei instalează ce alege, agenții probează | citirea făcută (sarcina 48, raportul e în `Jurnal.md`). Verdictul lui Gemini: de probat CodexBar (instalat de Andrei pe 11.12; panoul de control îi citește cotele) și RTK (`rtk-oss`); `ccusage` e deja folosit de dirijor; nu: Claude Token Optimizer, Token Optimizer, better-model, AutoMode; mai târziu: Promptfoo, PubMed MCP, claude-router, context-mode. Andrei alege ce instalează; RTK se probează după măsurătoarea de bază din sarcina 49. MCP Cognito se scrie după panoul de control |
-| 5 | Panoul de control: `http://127.0.0.1:8747/`. Andrei vede agenții (ce fac acum, cota în procente, din CodexBar), coada și rezultatele pe scurt, și pornește, oprește sau reia o sarcină; notificare când îl așteaptă ceva | Claude Code | făcut (sarcina 47); probat de Andrei pe 11.12. Aspectul se schimbă la cererea lui (cyberpunk, de unealtă informatică): sarcina 52, Gemini |
+| 5 | Panoul de control: `http://127.0.0.1:8747/`. Andrei vede agenții (ce fac acum, cota în procente, din CodexBar), coada și rezultatele pe scurt, și pornește, oprește sau reia o sarcină; notificare când îl așteaptă ceva | Claude Code | făcut (sarcina 47); făcut și probat de Andrei pe 11.12; aspectul nou (întunecat, cyan, litere de terminal), cerut de el, e aplicat (sarcina 52) |
 | 6 | Al doilea cititor: alt furnizor citește planul și sarcinile scrise de Octopus; părerea ajunge la Andrei în cuvinte simple | Gemini acum, GPT de marți | prima citire făcută (sarcina 43b); se repetă la fiecare plan sau sarcină mare |
 | 7 | Consumul: modelul ales pe sarcină (`Model:`, făcut în 46b); ce se încarcă la pornirea unei sarcini și producția la `Efort: medium`, sarcina 49: pornirea unei sesiuni Claude din coadă a scăzut de la circa 30,7 k la circa 13 k tokeni (estimat; se confirmă la următoarea sarcină); producția la `Efort: medium` nu s-a putut rula din sandbox și se măsoară la următorul capitol real, cerut direct cu `Efort: medium`; consumul unei sesiuni Corvus: citit de Gemini (sarcina 50): pornirea ar scădea de la 38 KB la circa 21 KB dacă salvarea, harta materiei, auditul și regulile echipei s-ar citi doar la nevoie | Claude Code, Gemini | 49 în coadă; împărțirea protocoalelor: aprobată de Andrei pe 11.12; ciornele le scrie Gemini (sarcina 53), le verifică și le aplică Octopus |
+
+**Ce mai trebuie ca firul 1 să se închidă (11.12, 22:20):** proba RTK (îl instalează Andrei: `brew install rtk`, apoi `rtk init -g`; se judecă după `rtk gain` și după sarcinile din coadă care nu pică din cauza lui); un capitol real produs cu `Tip: productie` și `Efort: medium`, fără intervenția lui Andrei (așteaptă sursa: Andrei spune dacă se poate lua un capitol din altă carte de Genetică din `Biblioteca/`); aplicarea împărțirii protocoalelor (după ciornele sarcinii 53). MCP Cognito, skill-ul comun, Promptfoo și MCP PubMed: propuse „mai târziu”, pentru că panoul acoperă controlul; decide Andrei.
 
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
@@ -51,13 +53,13 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 | Agent | Rol | Acum |
 |---|---|---|
 | Octopus (chat) | planul, fișierele de sarcină, arbitrajul pe scan, protocoalele | firul 1, pasul 4 |
-| Claude Code | codul (dirijor, registru, aplicație) | sarcina 54, apoi 42 |
-| Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | sarcinile 52 și 53 |
+| Claude Code | codul (dirijor, registru, aplicație) | sarcina 42 |
+| Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | sarcina 53 |
 | GPT (Codex) | a treia verificare, revizia codului, Corvus | liber; cota săptămânală 6%, revine marți 15.12 |
 | Modelul local | extracția Apis | liber |
 
 ## Ce așteaptă Andrei
-- În panou: „Închide” la sarcina 49, cu motivul „pasul 1 făcut; producția la efort mediu se măsoară la următorul capitol real”. După asta pornește sarcina 42.
+- Copia de lucru a sarcinii 47 a rămas (fișierele ei erau identice cu `main` la 21:40; de atunci `main` s-a mișcat): se poate arunca.
 - La aplicarea împărțirii protocoalelor: confirmarea celor cinci reparații de contradicții (sunt în sarcina 53).
 - Când pagina de stare cere „Închide Tyto și Tyto nou”: le închide, iar instalarea pornește singură (proba din sarcina 46b).
 - Unde face Corvus: cu GPT (de marți) sau cu Claude.
