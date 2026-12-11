@@ -1,4 +1,4 @@
-# Planul Cognito · 11 decembrie 2026, 23:45
+# Planul Cognito · 11 decembrie 2026, 23:55
 
 **Regula (Andrei, 11.12):** trei fire în paralel, sistemul AI primul. În fiecare fir, pașii vin unul după altul. Un fir are un singur agent odată. În date scrie un singur agent odată. Fără date de calendar.
 
@@ -61,13 +61,14 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 | Agent | Rol | Acum |
 |---|---|---|
 | Octopus (chat) | planul, fișierele de sarcină, arbitrajul pe scan, protocoalele | firul 1, pasul 4 |
-| Claude Code | codul (dirijor, registru, aplicație) | sarcina 60, apoi 62 |
+| Claude Code | codul (dirijor, registru, aplicație) | sarcina 62 (RTK măsurat), apoi 66 (MCP întărit după revizia GPT; commitul pentru Codex) |
 | Gemini (agy) | producția capitolelor, verificarea oarbă, al doilea cititor, citirea uneltelor | sarcina 63 (proba uscată a protocoalelor împărțite), apoi 64 (revizia codului de coordonare scris pe 11.12) |
 | GPT (Codex) | a treia verificare, revizia codului, Corvus | liber; cota săptămânală 6%, revine marți 15.12 |
 | Modelul local | extracția Apis | liber |
 
 ## Ce așteaptă Andrei
-- Firul 1: MCP Cognito e legat la Claude Code. În Claude Desktop îl oprește macOS: aplicația are deja acces la folderul Desktop (verificat de Andrei), dar procesele pe care le pornește nu-l moștenesc (jurnalul din 11.12; aceeași problemă e raportată public pentru folderele protejate). Soluția: puntea din afara Desktopului, care vorbește cu panoul (sarcina 60, după a doua citire a lui Gemini, sarcina 61). La sfârșit, Andrei rulează o singură comandă care mută intrarea `cognito` din configurarea lui Claude Desktop pe punte.
+- Firul 1: puntea MCP e pe `main` și panoul o servește (`~/.cognito/`, socket Unix; sarcina 60). De rulat o dată: `/usr/bin/python3 ~/.cognito/punte_mcp.py --leaga`, apoi Claude Desktop închis de tot și redeschis. Abia atunci se vede dacă procesul pornit de Claude Desktop ajunge la punte.
+- Firul 1: acordul pentru cele cinci reparații din proba uscată a protocoalelor (Gemini, sarcina 63; raportul e în jurnal, 11.12, 23:44). Primele două îndreaptă împărțirea de azi: Corvus fără material nou rămâne fără legenda hărții materiei, regula de predare a premiselor și regula „fără alte fișiere”; regula din Nucleu despre salvarea fără comandă la finalul unui material e scrisă ca și cum ar fi valabilă și în Apis și Tyto.
 - Când pagina de stare cere „Închide Tyto și Tyto nou”: le închide, iar instalarea pornește singură (proba din sarcina 46b).
 - Unde face Corvus: cu GPT (de marți) sau cu Claude.
 - Care examen e primul.
