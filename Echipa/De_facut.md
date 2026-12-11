@@ -32,7 +32,7 @@ Vin din cele patru registre GPT și Gemini și din opinia Octopus. Registrele su
 ## Urmează (propuse de Octopus, 11.12; pornesc cu acordul lui Andrei)
 - **Producția în puține apeluri și linterul grilelor:** ciorna e în `Coada/ciorne/36-productia-intr-un-apel.md`. Un capitol costă acum circa 5% din cota săptămânală Gemini.
 - **Cota Claude în tabloul agenților** (acum „necunoscută”): un statusline Claude Code care o salvează.
-- **Explicațiile grilelor pentru student** (aprobate de Andrei, 11.12): pentru fiecare grilă, „de ce e corect” și „capcana”, scrise din textul paginii. Stau într-un câmp separat de grilă, ca să nu atingă verificarea (orice schimbare în grilă o face din nou nesigură). Cele 90 ale capitolului I sunt scrise de Octopus în `Lucru/explicatii/` și în Git. Rămân: tabelul în registru și afișarea în Tyto nou (terminalul, după sarcina 36), restul de 352 și un sondaj făcut de alt furnizor.
+- **Explicațiile grilelor pentru student** (aprobate de Andrei, 11.12): pentru fiecare grilă, „de ce e corect” și „capcana”, scrise din textul paginii. Stau într-un câmp separat de grilă, ca să nu atingă verificarea (orice schimbare în grilă o face din nou nesigură). Capitolele I–V (274 din 456) sunt scrise de Octopus în `Lucru/explicatii/`, câte un fișier pe capitol, cu id-ul complet al grilei, și sunt în Git. Rămân: capitolele VI–XIII (182), tabelul în registru și afișarea în Tyto nou (terminalul, după sarcina 36) și un sondaj făcut de alt furnizor.
 - **Sondajul grilelor (0 tokeni, 11.12, 442 de grile):** niciun enunț cu trimitere la carte sau cu negație; pozițiile și numărul variantelor corecte sunt echilibrate; cuvintele absolute apar în 89 de variante greșite față de 20 corecte (indiciu de ghicit); la 38 de grile variantele corecte sunt de peste 1,5 ori mai lungi.
 - **Atenție:** cu modul automat pornit, orice fișier `.md` pus direct în `Echipa/Coada/` pornește singur. Ciornele stau în `Coada/ciorne/`.
 
@@ -54,11 +54,12 @@ Etapele se fac una după alta, fără date și fără pauze; ce nu depinde de et
 
 ## Restanțe precise din Genetică
 
-- VI: 40 din 41 de grile promovate automat (sarcina 15, 11.12: 391.772 de tokeni în 4 apeluri; capitolul V costase 811.110 pentru 32 de grile). Octopus a confruntat două grile promovate cu scanul (pp. 67, 72): corecte. A 41-a (`lmc`) are corectura aplicată și așteaptă verificarea formei noi (sarcina 19).
-- VII–XII: produse de Gemini și verificate de Claude (sarcinile 17–29, 11.12); 126 de grile promovate, una de arbitrat (`c9-g17`, corectată, o verifică GPT: sarcina 33). Sondaj Octopus pe scan, trei grile cu cifre (pp. 92, 139, 152): corecte. Capitolul XIII (pp. 159–165) urmează: sarcinile 34–35.
-- I–IV: `c3:g011` (FRAXE) de refăcut, `c4:g020` și `c4:g034` corectate și rămase de confirmat.
-- II–IV: enunțurile reformulate sunt citite de Octopus (11.12); nimic de corectat.
-- `c3:g011` (FRAXE): respinsă la verificare (sarcina 31), eroare de tipar în sursă; de refăcut sau de scos.
+Închise (11.12): cartea Pașcanu este întreagă în registru, capitolele I–XIII: **456 de grile verificate, niciuna nesigură**.
+
+- XIII: 14 grile produse de Gemini (sarcina 34), 13 promovate de Claude (sarcina 35). `c13-g1` a fost arbitrată: din varianta E a ieșit exemplul tipărit greșit la p. 159 (factor VIII în „hemofilia tip B”); forma finală e a lui GPT (sarcina 37), confirmată de Octopus pe scan.
+- `c3:g011` (FRAXE) e înlocuită de `c3:g049`, care întreabă despre situsul Xq27.3 fără denumirea tipărită greșit la p. 32; verificată de Gemini (sarcina 38).
+- Sondaj Octopus pe scan, grile promovate: 6 din 6 corecte (pp. 67, 72, 92, 139, 152, 165).
+- De ținut minte la producția viitoare: grilele lui Gemini din XIII au varianta corectă vizibil mai lungă decât celelalte (de exemplu `c13-g7`); linterul din sarcina 36 trebuie să o prindă.
 
 ## Eficiența sistemului
 - [ ] Aplicarea automată a verdictelor (cheia oarbă coincide, verdict ok, fără semnale), după sondajul lui Claude pe capitolele II–IV.
