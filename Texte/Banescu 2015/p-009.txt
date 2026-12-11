@@ -1,0 +1,63 @@
+Formele A, C, D, şi E sunt orientate spre dreapta, diferenţele identificate între
+
+acestea fiind diametrul şi lungimea moleculelor. Astfel, forma A este mai groasă
+şi mai scurtă, iar formele C, D şi E sunt mai subțiri şi mai lungi, comparaţia
+făcându-se cu tipul B. ADN tip Z are structură dublucatenară, elicoidală, fiind
+un tip particular ce are orientarea spre stânga.
+
+Forma predominantă a ADN-ului, respectiv conformaţia de tip B se
+poate transforma în ADN tip A sau ADN tip Z, modificare caracterizată de
+reversibilitate.
+
+Proprietăţi fizice şi chimice ale ADN
+
+Absorbţia
+
+razelor
+
+ultra-violete
+
+(UV)
+
+împreună
+
+cu
+
+denaturarea-
+
+renaturarea-hibridizarea moleculară sunt principalele proprietăți chimice şi
+fizice ale ADN.
+Absorbţia razelor ultra-violete (UV)
+Prezenţa bazelor azotate în structura ADN predispun la un risc mutagen
+crescut datorită absorbției razelor ultra-violete. Riscul maxim de modificări
+structurale şi funcţionale este pentru lungimea de undă de 260 nm. Leziunea
+caracteristică apare între două pirimidine învecinate (dimeri de timină) prin
+
+formarea de legături intracatenare. Alterările structurale sunt recunoscute şi
+reparate prin mecanismul NER - nucleotide excision repair.
+Denaturarea-renaturarea-hibridizarea
+Denaturarea reprezintă desfacerea parţială sau totală a celor două catene
+din
+
+componența
+
+ADN-ului,
+
+proces
+
+realizat
+
+în
+
+condiţii
+
+naturale
+
+sau
+
+experimentale. In vitro, procesul de denaturare cel mai frecvent utilizat este cel
+termic. Cunoscut şi sub denumirea de “topire”, denaturarea termică este
+caracterizată de temperatura medie de topire (Im), respectiv valoarea termică la
+care jumătate din cantitatea de ADN dublucatenar este denaturat. Numărul
+
+crescut de perechi G=C din structura catenei determină o valoare ridicată a Tm.

@@ -1,0 +1,61 @@
+Proteinele nehistonice, slab reprezentate în nucleu, sunt proteine
+heterogene, cu caracter neutru sau acid. Îşi manifestă rolul funcțional prin
+fixarea în marea incizură, intervenind în reglarea şi modularea specifică a
+activităţii genelor. Un grup limitat de proteine nehistonice are rol structural,
+fiind implicat în formarea matricei cromozomiale.
+
+Tabel nr |. Clasificarea histonelor
+
+HI
+
+200-265.
+
+| fosforilare
+
+H2A
+
+129-155
+
+13.9
+
+ubiquitinizare
+
+H2B
+
+121-148
+
+13.8
+
+ubiquitinizare
+
+H3
+
+135
+
+15.3
+
+metilare; fosforilare;
+acetilare
+
+H4
+
+102
+
+11.3
+
+metilare; fosforilare;
+acetilare
+
+În funcţie de faza ciclului celular și condensarea cromatinei, din punct de
+vedere morfologic şi funcţional, distingem eucromatina şi heterocromatina.
+Eucromatina are următoarele particularități:
+> se replică precoce, la începutul fazei S;
+> slab condensată;
+
+> bogată în ADN nerepetitiv;
+> predomină perechile G=C şi proteinele nehistonice;
+> reprezintă partea activă genetic — transcripțional.
+Heterocromatina are următoarele particularități:
+» se replică tardiv, la sfârșitul fazei S;
+» înalt condensată;
+13

@@ -1,0 +1,77 @@
+notată AF508), care este responsabilă de majoritatea (> 70%) cazurilor de
+fibroză chistică (CF) în populaţia europeană |mutaţia F508 del apare în urma
+deleţiei a trei perechi de nucleotide din gena CF ducând la pierderea
+fenilalaninei (reprezentată prin simbolul F) din poziţia 508 a proteinei
+
+CFTR].
+În cazul în care numărul nucleotidelor deletate (sau inserate) nu este un
+
+multiplu de trei se produce o decalare a cadrului de lectură al genei (figura
+nr.14 ) deoarece va fi modificată întreaga secvență de aminoacizi situată în
+aval de locul mutaţiei (adică după locul mutaţiei), fiind produsă prin deleţie
+sau inserție. Acest tip de mutații sunt numite “frameshift mutations »
+(mutații cu decalarea cadrului de lectură).
+
+ai nrmaal
+Lant
+
+AUG AAG UUU CASC
+
+GCA UUG GAA N
+
+Met
+
+Ala
+
+Lys
+
+Phe
+
+Gly
+
+Lean
+
+ia
+
+T
+
+N
+
+Frameshift
+
+ATC AAG UUG GCG CAU UGO AA
+
+Lant
+|
+polipeptidic
+
+Afet
+
+Ess
+
+Lea
+
+Ala
+
+His
+
+Trp
+
+-
+
+,
+
+Figura nr. 14 Reprezentarea schematică a mutaților asociate cu decalarea
+cadrului de lectură
+
+La fel ca substituţiile sau deleţiile, adiția sau inserțiile parcurg acelaşi
+algoritm, pentru o întelegere eficientă a noţiunilor este necesar din nou să
+
+răspundeţi întrebărilor anterioare.
+
+Efectul adiţiilor este reprezentat de
+
+modificarea cadrului de lectură în funcţie de numărul de nucleotide inserate
+(figura nr.15).
+
+96

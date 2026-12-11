@@ -1,0 +1,51 @@
+=
+
+în terapia genică se pot folosi retrovirusuri (conţin ARN şi se
+inseră în ADN-ul celulei gazdă, datorită reverstranscriptazei)
+sau adenovirusuri (conţin ADN, permit transferarea de gene
+mari inclusiv în celulele care se divid lent, nu se integrează
+în genomul celular, dar au imunogenitatea crescută).
+
+o
+
+vectorii nonvirali, sunt vectori inerți, artificiali.
+=
+
+vectorii chimici — de exemplu lipozomii (vezicule lipidice
+sintetice, care au încorporat in vitro ADN-ul ce va fi
+
+transferat celulelor ţintă in vivo. Aceştia au fost utilizaţi
+pentru transferul ADNe al genei CFTR localizată la nivel
+7931.2, prin aerosoli, în fibroza chistică/mucoviscidoză).
+a
+
+vectorii fizici — metode mecanice care introduc ADN-ul de
+interes în celula gazdă, prin traversarea membranei celulare.
+
+> fixarea
+o
+
+"fixarea transgenei în celula ţintă (prin trecerea transgenei din
+
+citoplasmă în nucleu, unde gena va fi integrată în genomul celulei
+gazdă" sau
+o
+
+"gena poate rămâne extracromozomic (episom), ceea ce îi conferă
+caracter ereditar, fiind posibilă transmiterea genei în succesiunea
+generaţiilor de celule (situaţie utilă în tratamentul bolilor ereditare)”.
+
+o
+
+Dezavantajul este reprezentat de inserarea întâmplătoare, putând
+produce: absenţa expresiei genice, declanşarea apoptozei sau iniţierea
+unui proces neoplazic (prin activarea unei oncogene sau inactivarea
+unei gene supresoare tumorale).
+
+> exprimarea corectă a genei la nivelul celulei ţintă cu sinteza proteinei
+deficitare;
+
+Terapia genică la om.
+Aplicarea la om a experimentelor de terapie genică care au avut succes in
+vitro sau in vivo (pe animale de laborator) a generat numeroase controverse, atât
+242

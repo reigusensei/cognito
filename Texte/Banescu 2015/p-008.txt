@@ -1,0 +1,69 @@
+aşezarea
+
+nucleotidelor
+
+în
+
+lungul
+
+catenelor
+
+de
+
+ADN,
+
+dacă
+
+legea
+
+complementarităţii bazelor este respectată.
+Prin împerecherea corectă a bazelor purinice cu cele pirimidinice și
+respectarea legăturilor stereochimice, cele două catene polinucleotidice devin
+antiparalele.
+
+Rezultă astfel “catena sens”, polimerizată în direcţia 5'—3”,
+
+respectiv “catena antisens”, polimerizată în direcția 3"—5”.
+Cele două axe fosfoglucidice formează scheletul extem al dublu
+
+helixului, iar bazele azotate hidrofobe, legate între ele prin punți de hidrogen,
+sunt orientate spre interior, perpendicular pe axul imaginar al moleculei. Se
+
+generează astfel o dublă spirală elicoidală, orientată spre dreapta, numită și
+“elicea vieţii”, model ce corespunde formei B a ADN, având următoarele
+caracteristici:
+
+YV
+
+dextrogiră;
+
+YV
+
+diametrul de 204 2 nm);
+
+V
+
+pasul elicei de 34Ă (3,4 nm);
+
+V
+
+10 perechi de baze la fiecare tur de spiră;
+
+Y VY
+
+>» structură perfect regulată;
+
+fiecare pereche de baze rotită cu 36" faţă de nucleotidele învecinate;
+incizura mare: locul de fixare al moleculelor proteice reglatoare ale
+transcripției şi translației;
+
+> incizura mică: locul de fixare al histonelor cu rol în stabilizarea
+moleculei de ADN
+
+Polimorfismul structurii ADN
+
+Conformaţia de tip B este cea descrisă iniţial de către J.A.Watson şi
+F.Crick, fiind totodată forma ce predomină în condiţii fiziologice. Și alte
+conformaţii ale moleculei de ADN au fost identificate, cu aceeași structură de
+elice dublă, diferenţele fiind date de pasul şi numărul de nucleotide al acesteia.
+8

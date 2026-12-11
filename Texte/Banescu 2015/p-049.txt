@@ -1,0 +1,68 @@
+repetitiv 10%. La ora actuală s-au adoptat alţi termeni, însă noţiunile se
+întrepătrund între ele. ADN nerepetitiv - secvenţe unice sau cu număr mic de
+copii, ADN moderat repetitiv = repetiţii dispersate produse prin transpoziţie,
+ADN înalt repetitiv = repetiții în tandem.
+În continuare vom trata fiecare termen din figura de mai sus.
+
+1. Gene ce codifică proteine - Secvenţe codante
+
+Reprezintă aproximativ 1.1% din genom, procent surprinzător de mic
+comparativ cu complexitatea organismelor umane, fapt ce susține ideea că
+
+numărul de gene nu este implicat în heterogenitatea organismelor și se explică
+prin două mecanisme:
+a) genele produc un număr mare de proteine (cele aproximativ 30000 de gene
+produc un numar triplu de proteine).
+
+b) generarea unor “mutații” sau “inactivarea” genelor cu apariția unui fenotip
+particular, unic.
+Studiile au arătat că densitatea genelor este inegală atât între cromozomi
+
+diferiţi cât şi în același cromozom astfel cromozomii 13, 18, X şi Y sunt mai
+“săraci”
+
+în
+
+gene
+
+intracromozomiale
+
+comparativ
+
+cu
+
+“centrale”
+
+au
+
+cromozomii
+
+17,
+
+densitate
+
+genică
+
+o
+
+109,
+
+22;
+
+regiunile
+
+mare
+
+(regiunile
+
+subtelomerice) comparativ cu zonele “deşertice” doar cu ADN necodant
+(aproximativ 24% din genom).
+Structura şi funcţia acestor gene prezintă diferențe semnificative
+raportate la mărime, unele gene sub 10 kb codifică: histone H4, a-interferon,
+
+insulina, B-globulina iar altele foarte mari: imunoglobuline, distrofina — 2.400 kb
+(cea mai mare genă cunoscută).
+Variabilitatea genelor nu se opreşte aici, marea majoritate sunt
+fragmentate în exoni (secvenţe codante) respectiv introni (regiuni necodante) cu
+particularitatea primului şi ultimului exon care conţin regiuni necodante (5”UTR. respectiv 3'-UTR). De la o genă la alta numărul şi mărimea exonilor
+49

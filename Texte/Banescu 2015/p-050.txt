@@ -1,0 +1,37 @@
+variază mult cu o medie de 8-9 exoni/genă și 145 pb/exon , deasemenea şi
+mărimea intronilor de la câteva zeci de kb la 8000 kb cu o medie de 3.365
+kb/intron. Astfel lungimea intronilor este foarte variabilă, mult mai mare decât a
+exonilor, cu excepţia genelor pentru histone şi interferoni în care intronii lipsesc.
+
+2. secvențele necodante ale ADN-ului genic
+
+Iniţial s-a crezut că acest ADN necodant, parte semnificativă a ADN-ului
+
+genic- 98.9%, nu ar avea funcţii biologice, de aceea a fost și supranumit ADN
+deşeu/inutil sau inert/egoist („junk ADN”), ulterior s-a demonstrat că
+
+majoritatea acestor secvenţe sunt transcrise (faptul că sunt transcrise nu implică
+neapărat şi existenţa unei funcții biologice), dar mai mult de atât unele au funcţie
+
+în reglarea sintezei proteinelor. Acest domeniu este unul din mulțimea de
+domenii ale geneticii care încă este sub semn de întrebare şi în atenţia multor
+cercetători, majoritatea la ora actuală având funcţie încă nedeterminată.
+Elementele descrise în tabelul nr. V fac parte din această categorie.
+În concluzie, ADN-ul genic reprezintă doar 25%, din care doar 1,1%
+sunt secvențele codante care codifică proteine, fără de care viața ar fi imposibilă.
+Restul de 98.9% sunt secvențele necodante, la prima vedere ADN-ul “inutil”
+
+(„junk ADN”) dar buna funcţionare, a ambelor, în parametrii consideraţi normali
+
+permit supraviețuirea sau normalitatea unui organism mai bine spus. O
+explicaţie a acestei afirmaţii este lista actuală a categoriilor funcţionale de gene:
+> 41% din genele care codifică proteine nu au încă o funcţie cunoscută,
+» 14.5% gene care codifică proteine implicate în metabolism sau reglarea
+acizilor nucleici,
+
+> 14.2% gene care codifică proteine participante la transducția semnalelor
+(receptori, etc.),
+>» lista continuă descrescator până la: 2.9% protooncogene, doar 0.9% gene
+pentru imunoglobuline, etc.
+
+50

@@ -1,0 +1,77 @@
+Tabelul nr. XVIII Efectul SNP-urilor în funcţie de localizare
+
+Polimorfism exonie
+
+(în secvențele
+
+codante)
+
+Este localizat în exoni şi poate fi:
+Sinonim, dacă nu se modifică AA codificat. Foarte
+
+frecvent este afectat cel de al III-lea nucleotid din codon.
+Non-sinonim, dacă se codifică alt AA în urma SNP. Pot
+
+să producă sau să nu producă boala.
+Polimorfism
+
+Este localizat în introni şi poate fi: fară efect funcţional
+
+intronic
+
+sau cu efect funcțional, posibil prin afectarea matisării
+ARNm şi ca urmare sinteza proteinelor va fi modificată
+(translaţia)
+
+Polimorfism în
+
+Pot la rândul lor să fie:
+
+regiunile
+
+Fară efect funcţional
+
+necodante ale
+ARNm
+
+Cu efect funcţional, afectând procesul de maturare
+ARNm
+
+(regiunea 3” si $
+netranslate )
+Polimorfism în
+
+Localizate în promotor, activator (enhancer), atenuator
+
+regiunile
+
+(silencer),
+
+pot
+
+să
+
+modifice
+
+reglatoare
+
+sintetizată.
+
+Polimorfism
+
+La distanţă de regiunile codante.
+
+cantitatea
+
+de
+
+ARNm
+
+extragenic
+
+Mutaţiile cu câştig de funcție au efecte asupra fenotipului clinic. Acest
+lucru se produce prin creşterea sintezei sau a funcţiei proteinei anormale, prin
+dobândirea unor funcţii noi sau prin implicarea acestei mutații în pierderea
+controlui proto-oncogenele având ca rezultat proliferarea celulară necontrolată
+care va conduce la dezvoltatea neoplaziilor.
+104

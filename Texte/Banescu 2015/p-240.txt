@@ -1,0 +1,50 @@
+Terapia genetică
+
+Succesele terapeutice înregistrate în ultimele decenii sunt limitate la un
+număr mic de boli genetice, deșii dezvoltarea tehnologiilor ADN recombinant şi
+identificarea genomului uman au permis crearea de noi clase de medicamente şi
+introducerea terapiei genice în unele boli ereditare precum și în boli dobândite.
+O explicație o reprezintă complexitatea mecanismelor patogenice
+implicate în afecțiunile genetice:
+>» existenţa uneia/mai multor mutații genetice,
+> sinteza unuia/mai multor produşi funcționali anormali, care pot acţiona fie la
+nivelul celulei în care a fost produs fie la distanţă, în ţesuturi diferite,
+> intervenţia unor factori modulatori (genetici sau de mediu) care pot acţiona
+nociv sau protectiv.
+
+La ora actuală se poate vorbi de: terapia genică şi de terapia derivată din
+acumularea cunoştinţelor despre gene şi mutaţiilor acestora.
+
+Principiul terapiei genică îl reprezintă introducerea în celulele mutante
+
+(anormale) a unor secvenţe de ADN normale care să înlocuiască gena sau
+fragmentul de genă mutantă
+
+[astfel este favorizată creşterea sintezei unei
+
+proteine cu rol terapeutic într-o afecţiune dobândită (cancer, infecţie) sau a unei
+enzime în anumite boli ereditare].
+
+Terapia genică este imposibil de realizat în majoritatea bolilor genetice,
+în unele cazuri este în fază experimentală sau are aplicabilitate redusă.
+
+Principala direcţie de dezvoltare a terapiei genetice o reprezintă "terapia
+derivată din acumularea cunoştinţelor despre gene şi mutaţiilor acestora”.
+Progresele acumulate în ultimul timp în domeniile proteomicii, metabolomicii,
+nutrigenomicii
+
+identificarea
+
+genomului
+
+uman
+
+au
+
+permis
+
+identificarea
+
+mecanismului patogenic al unei afecţiuni genetice, realizarea unor medicamente
+noi.
+240

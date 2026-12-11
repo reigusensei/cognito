@@ -1,0 +1,38 @@
+Promotorul conține mai multe elemente sau module cis activatoare. Pe
+aceste secvenţe se fixează nişte proteine reglatoare (trans-activatoare/factori de
+transcripție) şi astfel ARN polimeraza este poziționată exact la situsul de iniţiere
+
+al transcripţiei și ulterior activată.
+
+Promotorul este alcătuit din elemente care
+
+inițiază transcripția, formând împreună cu ARN polimeraza şi factorii de
+transcripție generali complexul transcripțional bazal.
+Elementele promotorului sunt:
+» In regiunea proximală se găsesc: elemente de expresie specific tisulară şi
+elemente de răspuns.
+CG box (cutia CG) este situată în amonte față de situsul de iniţiere al
+transcripţiei Înr şi leagă factorul de transcripție SPl care are rol în
+modelarea transcripţiei bazale a genelor comune. În cazul genelor
+„housekeeping” secvenţa TATA este înlocuită cu secvenţa CG.
+
+CAAT box (cutia CAAT) este situată între cele două (TATA şi CG) şi
+fixează alți factori de transcripție care modulează transcripția bazală,
+fiind iniţiate de secvenţa TATA.
+
+TATA box (cutia TATA) este situată la aproxomativ 25pb în amonte de
+situsul Inr fiind locul la care se fixează ARN polimeraza 2 la ADN prin
+intermediul factorului de transcripție Il. Această secvenţă este importantă
+în demararea precisă a transcripției. Iniţierea nu este împiedicată prin
+mutaţiile produse în acest loc dar acestea produc o deplasare a punctului
+de start faţă de normal.
+
+Regiunea centrală se transcrie integral în ARN mesager precursor,
+
+reacţie catalizată de enzima ARN polimeraza 2. Locul de unde porneşte
+transcripţia se numeste sizus de inițiere al transcripției (Inr) acesta fiind urmat
+de o regiune necodantă (transcrisă dar netranslată) ce cuprinde câteva sute de
+nucleotide numită regiunea 5'UTR (untranslated region) sau secvenţa lider,
+codonul start AUG care iniţiază translaţia, o alternanță exoni-intoni-exoni,
+
+23

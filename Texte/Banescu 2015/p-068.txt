@@ -1,0 +1,68 @@
+epigenetice joacă un rol important în reglarea expresiei genice. Ele nu modifică
+
+secvenţa de ADN, dar furnizează în schimb un punct de control suplimentar al
+transcripției prin producerea de modificări sterice în structura cromatinei sau
+recrutarea de complexe de proteine care reglează transcrierea, replicarea sau
+repararea ADN-ului.
+Comparativ cu metilarea ADN-ului, se ştie mult mai puţin despre
+semnificaţia biologică a modificărilor post-translaţionale (PTMs) ale histonelor,
+mai ales din cauza limitărilor în tehnologiile disponibile. Western blot a fost
+
+mult timp folosită ca o metodă de analiză a modificărilor histonelor, dar această
+metodă nu are capacitatea de a evidenția cu uşurinţă un număr mare de
+modificări.
+Modificările epigenetice sunt reprezentate de modificarea structurii
+cromatinei şi anume modificarea histonelor şi metilarea ADN. Modificările
+epigenetice se caracterizează prin “potenţialul reversibil”, făcând posibilă
+utilizarea lor în controlul expresiei genice.
+Modificarea histonelor produse prin metilare, acetilare, dezacetilare
+determină modificări ale structurii cromatinei. Heterocromatina, este inactivă
+
+transcripțional, este puternic condensată în timp ce eucromatina,
+
+este activă
+
+transcripţional, este decondensată, adică adoptă o conformaţie "mai laxă"
+
+produsă de acetilarea histonelor.
+Metilarea
+
+histonelor
+
+se
+
+realizează
+
+în
+
+prezența
+
+unor
+
+histon-
+
+metiltransferaze, metilarea ADN în prezența unor ADN-metiltransferaze
+(DNMT, unele DNMT meţin modelul de metilare de la o generaţie la alta —
+DNMTI,
+
+iar altele intervin în producerea unui model nou de metilare -
+
+DNMT3).
+Acetilarea histonelor prin intervenţia unor histon-acetiltransferaze, HAT,
+favorizează transcripția
+
+(deoarece
+
+se produce
+
+o
+
+“relaxare
+
+a
+
+structurii
+
+cromatinei”) iar dezacetilarea represează transcripția (deoarece se produce o
+condensare, o compactare a structurii cromatinei sub acţiunea unor histondeacetilaze, HDAC).
+68

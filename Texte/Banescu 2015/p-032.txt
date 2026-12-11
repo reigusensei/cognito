@@ -1,0 +1,43 @@
+Codul genetic
+
+Fiecare aminoacid este codificat de unul sau mai mulţi codoni, secvenţă
+de 3 nucleotide. Cu cele 4 litere ale “alfabetului genetic” (A-G-T-C) transcrise
+în ARN mesager pe bază de complementaritate în U-C-A-G şi “traduse”
+(ulterior într-o secvență de aminoacizi) se pot scrie ulterior cuvinte “alcătuite din
+
+3 litere”, gena fiind deci “o frază formată dintr-o înșiruire de codoni”, ce
+determină o anumită secvență de AA (aminoacizi) într-un polipeptid. Deci
+
+descifrarea codului genetic din anul 1965 a tost una dintre cele mai importante
+descoperiri, “mai importantă decât descifrarea hieroglifelor”, marcând debutul
+erei biologiei moleculare.
+Există 64 de codoni posibili, 3 fiind codoni STOP “nonsens” iar restul de
+61 sunt codoni sens ce codifică cei 20 de aminoacizi, notati AA (figura nr. 5).
+
+Glicina Gh,G
+Alanina Ala, A
+Valina Val, V
+Heucina Leu, Î
+Izoleucina Ile, ]
+Fenilalanina Phe, F
+Metionina Me, A
+Serina Ser, $
+Treonina The,
+
+Cisteina Cys, C
+Tirosina Tyr, Y
+Asparagina Asan, N
+
+Glutanina Gln, Q
+Acid aspartic (asparagic), Asp,D
+Acid gintamic Gilu, E
+
+Lisina Lys, A
+Arginina Arp, R
+Histidina His, ZI
+Prolina Pro, P
+Triptojan Trp, W
+
+Figura nr. 5 Codul genetic
+
+32

@@ -1,0 +1,31 @@
+polialelie sunt reprezentate de sistemul ABO şi complexul major de
+histocompatibilitate (CMH) .
+Genotipul homozigot se referă la situația în care cele două alele ce
+ocupă loci omologi sunt identice, în cazul în care acestea sunt diferite genotipul
+este heterozigot . Cel mai frecvent heterozigoţii au o alelă normal și una
+anormală, dar există și situaţia în care ambele alele pot fi mutante diferite
+(heterozigot compus). La bărbat datorită faptului că există doi cromozomi
+diferiți (XY) o genă autozomală de pe X nu are de obicei echivalent pe Y (s-a
+discutat anterior despre existența mai ales pe cromozomul X a caracterelor
+autozomale şi raritatea lor pe cromozomul Y) , existând astfel o singură genă
+pentru un caracter, în acest caz genotipul este hemizigot.
+În funcţie de “puterea” de expresie a genelor la heterozigoţi genele alele
+se pot manifesta fenotipic diferit, astfel gena și caracterul care se manifestă sunt
+numite dominante și se notează cu majuscule. Gena care nu se manifestă
+fenotipic la heterozigoți se numeşte recesivă şi se notează cu literă mică.
+
+Excepţie fac genele codominate care la heterozigoți se manifestă fenotipic
+ambele.
+
+Concepţia actuală despre structura genei.
+În concepția actuală gena reprezintă totaliatea liniară de secvenţe
+nucleotidice care este necesară pentru producerea unui polipeptid sau a unei
+molecule de ARN funcţional, cu secvențe implicate atât în transcripție cât şi în
+reglarea acesteia, fiind o unitate structurală şi functională de sine stătătoare.
+
+Structura genei
+O genă este constituită structural din două componente: regiunea centrală
+(cadru deschis de lectură) care conţine mesajul codificat necesar sintezei
+proteinelor şi două regiuni laterale de reglare a genei care nu se transcriu,
+majoritatea genelor au o structură discontinuă (figura nr. 1).
+21

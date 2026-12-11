@@ -1,0 +1,42 @@
+>» Iniţierea,
+» Elongaţia,
+>» Terminarea translației.
+Fiecare etapă necesită energie (furnizată de ATP sau GTP) şi înaintea
+acestor trei etape este necesară etapa de activare a unui aminoacid (unii autori
+
+descriu patru etape iar acesta ar fi prima) care va fi fixat covalent (prin grupul COOH) la ARNt corespunzător, graţie enzimei aminoacil ARNt sintetaza,
+
+această enzimă are o activitate de corecție (recunoaşte şi îndepărtează orice
+aminoacid incorect legat), procesul realizându-se astfel cu mare fidelitate.
+Iniţierea, plasarea primului aminoacid al proteinei în dreptul codonului
+
+inițiator (AUG) din ARNm şi asamblarea în această poziţie a celor 2 subunități
+ribozomale (ribozom activ) (figura nr. 6).
+_
+
+Subunitatea
+
+ribozomaia mica
+Secventa lider
+|
+
+[]
+
+Secvenia
+
+ARN mm 5
+Subunitatea
+ribozamala mare
+
+ARN initiator
+Asamblarea=
+Înitierea Translatiei
+
+COMPLEXA
+INITIATOR
+
+Situsari
+ribozomale
+
+Figura nr. 6 Procesul de translație
+36

@@ -1,0 +1,54 @@
+păstrarea
+
+unei
+
+monocatene
+
+semiconservativ.
+
+originare,
+
+replicarea
+
+are
+
+caracter
+
+|
+
+> "Catena directoare” reprezintă catena nou sintetizată în direcţia
+5'—3”. Având în vedere faptul că replicarea pe "catena în întârziere”
+nu este posibilă în sens 3'—5”, procesul va avea loc tot în sens
+5'—3”, dar numai pe regiuni de aproximativ 200 de nucleotide
+(semi-discontinuu), numite fragmente Okazaki.
+>
+
+Asincronismul se remarcă prin faptul că regiunile de eucromatină
+sunt replicate la începutul fazei S, în timp ce replicarea regiunilor de
+heterocromatină are loc la sfârşitul fazei S a ciclului celular.
+
+>» Procesul este multicentric prin faptul că inițierea replicării moleculei
+
+debutează simultan în mai multe puncte, numite origini ale replicării
+(ori). Genomul uman cuprinde aproximativ 30.000 ori, acestea fiind
+situate pe toată lungimea cromozomului, fapt ce conduce la un timp
+
+de replicare de 6-8 ore. Procesul replicării ar dura aproximativ 500 de
+ore dacă ar fi iniţiat la un capăt al cromozomului şi s-ar opri la
+celălalt capăt. Prin formarea buclelor de replicare, denumite
+repliconi, procesul se propagă bidirecțional. Replicarea din cadrul
+unui replicon, provenit dintr-o singură origine a replicării, continuă
+pâna la momentul în care bucla de replicare vine în contact cu buclele
+
+de replicare învecinate. În cadrul unui ciclu celular un replicon se
+replică o singură dată.
+Întreg procesul replicării este guvernat de sintesom, un complex de
+proteine şi enzime cheie:
+> ADN polimeraza — prin folosirea catenei inițiale ca şi matriţă,
+permite sinteza unei noi catene de ADN. Catena nouă este
+
+sintetizată prin adăugarea de nucleotide la grupările libere 3'O0H
+doar în direcția 5'——3”, cu respectarea legii complementarității
+bazelor. ADN polimeraza nu poate iniţia sinteza unei noi catene,
+
+Ei

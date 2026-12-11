@@ -1,0 +1,42 @@
+Glucidul ce intră în alcătuirea structurii ADN-ului uman este D-2-
+
+deoxiriboza în formă furanozică, un glucid cu cinci atomi de carbon - pentoză.
+Împreună cu baza azotată, prin legarea grupării fosforice la carbonul din
+
+poziţia 5” al D-2-deoxiribozei se formează nucleotidul - unitatea fundamentală a
+catenei de ADN. Caracterul de „acid” al moleculei de ADN este atribuit de
+
+gruparea fosfat, un rest al acidului ortofosforic. În acelaşi timp, acesta conferă
+moleculei sarcini negative, neutralizate în organismele vii prin fixarea unor
+proteine bazice, denumite histone.
+D-2-deoxiriboza şi grupul fosfat reprezintă partea invaribilă a moleculei
+de ADN. Variabilitatea moleculei de ADN este reprezentată doar de schimbarea
+bazei azotate, existând astfel patru tipuri de
+
+deoxiribonucleotide:
+
+acid
+
+deoxiadenilic, acid deoxiguanilic, acid deoxicitidilic şi acid deoxitimidilic.
+
+Legarea nucleotidelor la nivelul aceleiaşi catene de ADN se realizează
+prin legături covalente 3'-5” fosto-diester, realizate între gruparea hidroxil a
+carbonului din poziţia 3” al D-2-deoxiribozei și gruparea fosforică fixată la
+carbonul din poziţia 5” al nucleotidului succesiv.
+Această succesiune neîntreruptă a nucleotidelor, ce formează o catenă
+liniară, neramificată, polarizată electric reprezintă structura primară a ADNului uman.
+Axul catenei de ADN este alcătuit din elementele invariabile, existând o
+alternanță a D-2-deoxiribozei şi grupului fosfat. Componentele variabile,
+reprezentate de bazele azotate, se fixează perpendicular şi lateral pe acest ax
+
+fosfoglucidic, prin intermediul unei legături covalente, la carbonul din poziţia 1?
+al deoxiribozei. Bazele azotate nu prezintă niciodată legături între ele, în cadrul
+aceleiași catene.
+
+Informaţia genetică codificată este consecința ordonării nucleotidelor în
+lungul catenei de ADN, stabilindu-se astfel ordinea aminoacizilor în proteine.
+Poziţiile libere, neangajate în legături chimice, respectiv 5'-fosfat a
+
+primului nucleotid şi 3'-hidroxil a ultimului nucleotid determină polaritatea
+5'—3" a catenei de ADN, impunând sensul de citire al moleculei. Astfel, citirea
+6

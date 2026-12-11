@@ -1,0 +1,37 @@
+CAPITOLUL 4
+Epigenetică
+
+Epigenetica reprezintă mecanismul prin care informația genetică sau
+fenotipul celular se pot transmite descendenților, generaţiilor viitoare cu ocazia
+
+diviziunilor celulare (în limba greacă „epi” înseamnă deasupra).
+Epigenetica se referă la studiul modificărilor genomice produse de
+diverşi factori nongenetici interni sau externi (factori dietetici, metabolici etc.),
+
+prin modificări ale ADN-ului de tipul metilării citozinei (C) din ADN și
+modificărilor chimice ale histonelor (fosforilare, metilare, acetilare)
+
+care
+
+condiționează transcripția, reglarea expresiei genice. Astfel, epigenetica
+reprezintă o cale prin care genomul “învaţă din propria experiență”. Efectele
+
+epigenetice sunt considerate modificări ereditare în expresia genelor care depind
+de modificările de la nivelul cromatinei, şi nu de cele care interesează secvenţa
+ADN.
+Perturbarea mecanismelor epigenetice poate duce la boli genetice rare
+sau la cancere.
+
+În cancere au fost descrise atât aberaţii genetice cât şi epigenetice.
+Metilarea ADN (un eveniment epigenetic major) poate fi un indicator al
+activităţii genice şi al organizării întregului genom, aceste evenimente
+
+epigenetice având rol în iniţierea neoplaziilor.
+Mecanismele epigenetice aberante se manifestă la nivelul cromatinei,
+interesând promotorii genelor care influențează procesul de transcriere al unor
+factori importanţi pentru creşterea şi dezvoltarea celulară.
+Mecanismele epigenetice implică modificări chimice ale cromatinei,
+inclusiv modificări post-translaţionale (PTMs) ale proteinelor histonice (H2A,
+
+H2B, H3 şi H4) şi metilarea reziduurilor de citozină în ADN. Aceste modificări
+67

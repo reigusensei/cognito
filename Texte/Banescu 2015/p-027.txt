@@ -1,0 +1,35 @@
+nivelul nucleului cât şi în mitocondrii. Copierea se face numai de pe una din
+catenele ADN în sensul 3'—>5” (catena matriță), alegerea acesteia depinde în
+mare parte de localizarea şi orientarea promotorului. Fixarea promotorului este
+
+dependentă de factorii de transcripție şi ARN polimeraza Il. Secvenţele de baze
+de la nivelul ARN mesager respectă legea complemantarităţii (conform legii
+Whatson-Crick) cu excepția Uracilului complementar cu Adenina (la nivelul
+ADN A=T iar la nivelul ARN A=U, cu alte cuvinte Timina este înlocuită cu
+
+Uracilul la nivelul ARN).
+În procesul de transcripție întâlnim două etape, datorat alternanţei dintre
+introni Şi exoni:
+> formarea ARN mesager precursor
+
+> maturarea ARN mesager precursor constă în maturare și matisare
+Formarea ARN mesager se realizează prin decondensarea ADN-ului şi
+reducerea gradului de compactare a nucleofilamentelor, astfel se diferenţiază 3
+
+etape:
+a) Iniţierea transcripției — se fixează TATA binding protein (primul
+factor de transcripție) la nivelul cutiei TATA de la nivelul secvenţei
+ADN (la nivelul promotorului), ulterior acestă proteină atrage un
+
+complex format din mai mulți factori transcripționali, având loc în
+final fixarea şi ulterior activarea ARN polimerazei (figura nr.3).
+b) Elongaţia — separarea catenelor, sinteza catenei de ARN prin adiţia
+nucleotidelor în direcţia 5'—3”, desprinderea pre ARN mesager şi
+refacerea catenei de ADN.
+c) Terminarea transcripţiei — adiția unui factor care recunoaşte codonul
+STOP.
+Maturarea pre — ARN mesager este esențială pentru ca ARN mesager
+precursor să poată fi :
+> Transportat din nucleu în citoplasmă
+
+27

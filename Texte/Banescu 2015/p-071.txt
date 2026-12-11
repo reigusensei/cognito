@@ -1,0 +1,73 @@
+Modelul de amprentare poate fi analizat cu ajutorul testelor bazate pe
+PCR, analiza MLPA.
+
+Au fost identificate mai multe boli (tabelul IX) care au apărut datorită
+faptului ambele copii ale unui cromozom provin de la același părinte
+(determinând disomia uniparentală, UPD, a unor cromozomi). Astfel au fost
+descrise boli genetice asociate cu defecte de amprentare (manifestările
+fenotipice depind de originea parentală a defectului genetic).
+
+Tabelul nr. IX Boli asociate cu defecte de amprentare
+
+Sindromul Prader —Willi
+
+1 5q1 1-q13
+
+SNRPN
+
+Sindrom Angelman
+
+15q11-q13
+
+UBE3A
+
+Sindrom Beckwith-
+
+11p15.5
+
+H19, IGEZ,
+
+Wiedemann
+
+KCNQIOTI
+
+Sindrom Silver-Russell
+
+Pseudohipoparatiroidism
+
+7pl1.2
+
+GRB10
+
+11p15.5
+
+H19, IGEFZ,
+
+20q13.2
+
+GNASI
+
+(PHP1A)
+Până la ora actuală au fost descrise peste 80 de gene amprentate
+(accesând
+
+următorul
+
+species.Homo+sapiens
+
+link
+
+hrtp://geneimprint.com/site/genes-by-
+
+aveţi acces la o listă a genelor amprentate la om).
+
+Acestea au o serie de trăsături comune:
+—
+
+expresia monoalelică care depinde de originea parentală (expresia fie
+numai a alelei materne, fie numai a alelei paterne), fiind un fenomen
+
+extrem de complex
+o există gene care se exprimă monoalelic doar în anumite perioade
+de dezvoltare ontogenetică sau doar în anumite ţesuturi (dar
+71

@@ -1,0 +1,64 @@
+> Terapia transeripţională, urmăreşte modificarea activităţii ARNm produs
+de o anumită genă, putându-se modifica: cantitatea de ARNm (precum şi
+sinteza proteică) blocarea utilizării ARNm (cu diminuarea sintezei) sau
+conţinutul
+
+informaţional
+
+(prin
+
+"reprogramare
+
+transcripţională
+
+sau
+
+=
+
+translaţională”).
+
+o
+
+terapia antisens - determină blocarea expresiei genelor mutante la nivelul
+transcripţiei sau translaţiei prin folosirea de molecule antisens anti-ADN
+sau anti-ARN (oligonucleotide antisens sau OAS). Acestea ar putea fi
+
+utilizate în tratamentul cancerului, bolilor infecțioase virale, bolilor
+inflamatorii prin favorizarea apoptozei celulelor neoplazice, diminuarea
+chemorezistenţei celulelor canceroase, reducerea inflamaţiei etc.
+o
+
+complexele peptido-nucleice (Peptide Nucleic Acids — PNAS),
+
+o
+
+ribozimele — molecule de ARN cu funcţii de enzime, produc clivarea
+catalitică a ARN-ului;
+
+o
+
+ARN interferent (ARNi) — molecule mici de ARN bicatenar de 21-22
+nucleotide, care inhibă
+
+expresia genică, acţionând la nivel
+
+posttranscripţional prin mecanismul de interferență, există teste în
+
+bolile monogenice dominante (boala Huntington), cancere şi boli
+virale
+
+o anticorpii intracelulari artificiali —
+
+imhibă funcţia unor polipeptide
+
+specifice.
+> Terapia proteomică, posibilă datorită faptului că multe din genele umane
+intervin la nivel fenotipic prin intermediul unei proteine. Terapia proteomică
+poate fi :
+o
+
+Primară — aplicabilă în cazul în care gena mutantă determină sinteza
+unei proteine anormale cu acţiune directă asupra fenotipului [de
+exemplu în boli autozomal recesive AR situaţie în care cantitatea de
+proteină/enzimă prezentă în celulele pacienţilor este mai mică de
+245

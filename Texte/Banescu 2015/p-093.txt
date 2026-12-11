@@ -1,0 +1,32 @@
+În continuare, termenii folosiţi în tabelul nr. XV, vor fi definiţi şi vom
+descrie dealtfel calea şi efectele produse prin substituţii, deleţii şi inserţii.
+Presupunein ca această este dimensiunea
+normala a unei secvente ADN
+
+Pierderea unei nucleotide = DELETIE
+
+Aditia unei nucleotide = INSERȚIE
+
+Inlocuirea unei nucleotide = SUBSTITUTIE
+
+CUM?
+Modalitate
+
+Tranziţii
+
+Figura nr.12 Modalitatea de producere a mutaţiilor punctiforme
+
+În momentul în care descriem fenomenul substituţiei pentru o înţelegere
+şi memorare mai uşoară ar trebui urmat următorul algoritm care răspunde de fapt
+unor întrebări elementare pentru elucidarea substituţiei:
+> Ce este substituţia?
+Vezi definiţia enunțată anterior (tabelul nr.XV).
+> Ce fel de mutații se produc prin sustituţie?
+Prin substituție se produc mutații punctiforme (simple) parte a mutaţiilor
+genice.
+> Cum se produc substituţile?
+
+Substituţile se produc prin tranziții (baza azotată este înlocuită cu alta de
+același tip, adică înlocuirea unei baze pirimidinice TC tot cu o bază
+pirimidinică, respectiv înlocuirea unei baze purinice A<—G tot cu o bază
+93

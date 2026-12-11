@@ -1,4 +1,4 @@
-# Planul Cognito · 12 decembrie 2026, 01:50
+# Planul Cognito · 12 decembrie 2026, 02:00
 
 **Regula (Andrei, 11.12):** trei fire în paralel, sistemul AI primul. În fiecare fir, pașii vin unul după altul. Un fir are un singur agent odată. În date scrie un singur agent odată. Fără date de calendar.
 
@@ -34,6 +34,8 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 **Făcut pe 11.12, seara:** împărțirea protocoalelor în „pornire” și „la nevoie” (Nucleu v1.30, Corvus v3.13, Apis v1.34, Tyto v1.33, șase fișiere la nevoie; pornirea unei sesiuni Corvus: 40,1 KB → 26,9 KB). Pachetul de pornire e același pentru cei trei asistenți: `AGENTS.md`, Nucleul și protocolul cerut. Instrucțiunile Octopus sunt la zi (secțiunea „Planul și răspunsurile”).
 
 **Coada de noapte, 12.12 (Andrei, 01:30: „facem o coadă faină”, ca să nu stea cota):** întâi reparațiile de sistem (67–70) și reviziile lui Gemini (77–79, 71). Apoi refacerea explicațiilor, din firul 3, pe capitolele deja verificate din Pașcanu, după `Echipa/Import/EXPLICATII.md`: Claude rescrie, Gemini verifică fiecare explicație cu cele șase întrebări ale sondajului, Claude îndreaptă ce pică și importă. Pilotul: capitolele 3 și 9 (sarcinile 80–83). Celelalte capitole (84–113) pornesc doar dacă pilotul trece pragul din sarcina 82 (cel puțin 80% trec din prima verificare, cel mult două greșeli de fapt). Importurile au o pază: nu scriu în date dacă Gemini spune, în verificarea reparațiilor (71) sau în revizia scripturilor de date (78), că nu e sigur; atunci explicațiile rămân în fișiere, iar importul așteaptă la „De decis”. Explicațiile vechi rămân în Git. La coada cozii, ca să nu stea Claude Code dacă explicațiile se opresc la prag: inventarul lui Tyto nou față de specificație și de Tyto vechi (sarcina 114, doar citire și o listă); din el, Octopus scrie lucrările etapelor din `INTERFATA.md` care nu cer o alegere de aspect.
+
+**Cartea de curs de Genetică (Andrei, 12.12, 01:40: „și dacă punem în coadă și cartea de curs?”):** Bănescu 2015 intră în producție; regula „nimic în afară de Pașcanu până se organizează Biblioteca” rămâne pentru celelalte materii. Textul pe pagini e în `Texte/Banescu 2015/` (scos de Octopus din stratul OCR al PDF-ului; pagina PDF = pagina tipărită + 6). Sarcina 115 pune cartea în registru (sursa, cuprinsul, textul) și lasă ciornele primului capitol. Producătorul e Claude, nu Gemini ca la Pașcanu: cota lui Gemini merge la verificări, iar a lui Claude e cea de consumat; verificarea oarbă rămâne la alt furnizor. Primul capitol e și proba „un capitol real, fără intervenție” din condițiile firului 1. Celelalte capitole pornesc după ce se vede primul.
 
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.

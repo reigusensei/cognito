@@ -1,0 +1,36 @@
+Concepţia clasică despre structura genei
+Definiţia genei conform concepției clasice a fost tratată anterior.
+Gena ocupă în cromozom întotdeauna aceeași poziţie, fixă, identică la
+toţi indivizii speciei, numită locus (loci), la rândul ei acestă poziţie poate fi atât
+pe cromozomii somatici (loci autozomali) cât şi pe cromozomii sexuali.
+
+Noţiunile şi definițiile concepției clasice despre structura genei precum
+locus; genotip; gene alele; polialelie; homozigot; heterozigot; hemizigot;
+
+dominant, codominat şi recesiv, rămân valabile şi în momentul de faţă fiind
+folosite atât în cazul genelor cât şi în cazul altor markeri genetici, fapt pentru
+care fiecare termen va fi definit în continuare.
+Locus (plural loci) este locul ocupat întotdeauna de către genă la nivelul
+
+cromozomilor, care poate fi autozomal sau heterozomal. Cromozomii X şi Y au
+deasemenea și gene care determină caractere nesexuale, nu doar sexuale.
+Cromozomul X are multe asemenea gene în comparaţie cu cromozomul Y unele
+dintre aceste gene sunt genele pentru grupa sangvină, factorul de coagulare VIII
+şi IX, vederea colorată, etc.
+Genotipul reprezintă structura genetică unică şi caracteristică unui
+
+organism şi constă în totalitatea materialului genetic al unui individ. Noţiunea de
+genotip se referă în mod specific la o anumită trăsătură determinată de
+materialul genetic caracteristic unei perechi de gene. Interacțiunea dintre genotip
+
+şi factorii de mediu duce la stabilirea formei finale în care se va exprima
+caracterul (fenotip).
+Genele alele sunt rezultatul mutaţiei genelor tipice, standard sau
+sălbatice (“wild type”). Acestea ocupă același locus şi determină acelaşi caracter
+
+ca şi gena iniţială. O genă poate suferi mai multe mutații diferite care au efecte
+fenotipice identice sau diferite dar limitate la același caracter. Se formează astfel
+alele multiple, fenomenul fiind numit polialelie.
+În general genele sunt monoalelice (70%) şi mai puţin dialelice (30%),
+foarte rare sunt genele polialele, unele dintre exemplele cele mai bune de
+20

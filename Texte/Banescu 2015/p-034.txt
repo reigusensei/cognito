@@ -1,0 +1,33 @@
+» Codul genetic este sensibil la mutații. Mutaţiile punctiforme schimbă un
+
+singur nucleotid prin 3 mecanisme posibile: substituție, deleţie şi inserție
+(vezi capitolul Variabilitatea genetică).
+>» Codul genetic este considerat un sistem îngheţat, care nu a mai evoluat
+semnificativ de la apariția bacteriilor.
+
+Aparatul de translație
+Este alcătuit din următoarele componenete:
+> ARN mesager (furnizează informaţia — secvenţa de codoni care va fi
+translată într-o secvență de aminoacizi în proteine); el se fixează pe
+ribozom,
+> Ribozomii (alcătuiți din ARN ribozomal şi proteine) reprezintă platforma
+de sinteză a polipeptidului,
+> ARN transfer (“traducătorul”),
+> Aminoacizi, factori de inițiere, factori de elongaţie, energie, magneziu,
+etc.
+
+Ribozomii sunt organite citoplasmatice formate din 2 subunități, libere și
+disociate în citoplasmă care se reunesc în momentul inițierii translaţiei formând
+
+astfel ribozomul activ (“platforma de asamblare a aminoacizilor în proteine”).
+La nivelul unitatății mici (40S) se află situsul de fixare a extremității 5” a ARN
+mesager, subunitatea mare (60S) conține situsul peptidil P și A aminoacil cu rol
+
+important în fixarea moleculelor de ARNt cuplate cu aminoacizii lor specifici,
+tot acestă subunitate conţine şi situsul de ieşire E (exit).
+Odată ce procesul de translație este inițiat, ribozomii sunt cei care se
+deplasează de-a lungul ARN mesager din direcția 5” spre capătul 3”. Dacă alţi
+ribozomi încep translația aceleaşi molecule de ARN mesager, în acelaşi timp şi
+la distanță (pe măsura deplasarii), alcătuiesc împreună un poliribozom.
+
+34

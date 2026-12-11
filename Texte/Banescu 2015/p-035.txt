@@ -1,0 +1,36 @@
+ARNt transportă aminoacizii din citoplasmă la ribozomi, având rol de
+translator (“citeşte codonii din ARNm şi îi traduce în aminoacizi”). Există
+molecule diferite de ARNt, fiecare tip traduce un anumit codon din ARN
+mesager şi implicit, codifică un anumit aminoacid. ARNt specific fixează
+aminoacidul specific în prezența ATP şi a unei enzime numită aminoacil —
+ARNt sintetaza, la celălalt capăt are tripletul de nucleotide (anticodon) care se
+asociază pe bază de complementaritate cu codonul adecvat din ARN mesager.
+
+Primul pas este activarea intracitoplasmatică a aminoacidului în prezenţa ATP şi
+a magneziu-lui după care aminoacidul activat se cuplează cu ARNt, acest
+complex ARNt — aminoacid specific nou format va ajunge la ribozom unde
+aminoacidul este transferat pe ribozom și inserat într-o pozitie specifică, în
+funcţie de mesajul din ARN mesager. În timp ce molecula de ARN mesager se
+deplasează prin ribozom aminoacizii transportaţi de ARNt sunt atașați covalent
+la catena polipeptidică de fiecare dată când apare în ARN mesager codonul
+corespunzător.
+Ribozomul asigură legătura dintre ARNt şi ARNm şi pozitionează noul
+
+aminoacid în vederea ataşării la capătul -COOH al unui polipeptid în elongare,
+după care catalizează formarea unei legături peptidice. Mesajul genetic este
+tradus codon după codon pe masură ce ARNt transportă aminoacizi în ordinea
+prescrisă iar ribozomul adaugă acești aminoacizi la capătul în elongare al unei
+catene şi îi uneşte covalent în catena polipeptidică.
+Enzimele şi cofactorii proteici. În procesul de translație sunt implicate
+
+aminoacil ARNt sintetazele (20 de enzime cu dublă specificitate, una pentru
+fiecare aminoacid) şi peptidil transferaza (catalizează formarea legăturii
+
+peptidice între 2 aminoacizi). Cofactorii proteici implicați intervin în anumite
+etape ale translaţiei şi în funcție de asta sunt: factorii de inițiere (elF16 —
+
+eukaryotic Initiation Factor), factorii de elongație (EF12) şi un factor de
+determinare (RF). Inactivarea acestora (de către diferite toxine microbiene spre
+exemplu) blochează procesul de translație şi produce moartea celulară.
+Procesul de translație se desfășoară în trei etape successive:
+35

@@ -1,0 +1,64 @@
+oricărei secvenţe de nucleotide se realizează în direcția 5'—>3”, iar scrierea se
+realizează de la stânga, începând cu capătul 5”.
+
+Structura secundară a ADN
+
+În 1953 J.A.Watson şi F.Crick propun un model al configurației spaţiale
+a moleculei de ADN, conformaţie ce corespunde astăzi structurii secundare. În
+urma studiilor bazate pe difracţia cu raze X, cei doi observă că molecula de
+ADN are o organizare bine definită, fiind compusă din două catene de ADN
+unite în mod complementar, prin intermediul bazelor azotate. Cele două catene
+se înfăşoară plectonemic, atât una în jurul celeilalte, cât şi împreună în jurul unui
+ax comun imaginar, formând un dublu helix orientat spre dreapta.
+Ca urmare a studiului chimic al moleculei de ADN s-a dovedit că
+raportul
+
+dintre
+
+suma
+
+bazelor
+
+purinice
+
+şi
+
+suma
+
+bazelor
+
+pirimidinice
+
+(A+G)/(T+CRI1, în timp ce raportul (A+T)/(G+C) este diferit de 1, fiind o
+caracteristică a fiecărei specii [pentru specia umană raportul (A+T)/(G+C)=1,7].
+Astfel, complementaritatea a fost decrisă ca împerecherea preferenţială a bazelor
+
+azotate, cele purinice unindu-se cu cele pirimidinice (A=T şi G=C) prin
+intermediul unor legături electrostatice slabe, punţile de hidrogen. Mai exact,
+între adenină şi timină se formează două punți de hidrogen, în timp ce între
+citozină şi guanină se realizează trei punți de hidrogen. În consecinţă, secvenţa
+nucleotidelor de pe o catenă determină secvenţa nucleotidelor celeilalte catene,
+
+cele două catene polinucleotidice de ADN fiind complementare şi strict
+codeterminate, nu identice. De aceea, cunoaşterea secvenţei de nucleotide a unei
+catene este suficientă pentru determinarea secvenţei polinucleotidice a catenei
+
+complementare.
+
+Funcţiile
+
+genetice
+
+ale
+
+replicarea, recombinarea şi repararea,
+
+ADN-ului,
+
+precum
+
+transcripţia,
+
+sunt posibile numai graţie legii
+
+complementarităţii bazelor. Pe de altă parte însă, nu există reguli care să dicteze

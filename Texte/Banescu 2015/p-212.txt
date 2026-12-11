@@ -1,0 +1,29 @@
+media
+Es
+683%)
+isi
+la 35%
+2
+8
+
+(239,75
+
+Figura nr. 24 Distribuţia normală (gaussiană) a caracterelor multifactoriale
+cantitative
+
+datorită distribuţiei de tip gaussian, majoritatea persoanelor manifestă
+caracterul respectiv cu o intensitate medie, în timp ce valorile extreme ale
+
+caracterului respectiv, foarte mici sau foarte mari, se regăsesc la puţine
+persoane în populație. Prin urmare, nu există o distincție clară între normal
+şi patologic, iar diferenţierea se realizează prin calcularea deviaţiei standard
+(DS) şi/sau al percentilelor (P). Deviaţia standard este egală cu radicalul
+variaţiei fenotipice.
+68% din indivizii populaţiei se încadrează în medie şi au intensitatea
+manifestării fenotipice corespunzătoare unei valori ce se înscrie în intervalul
++1 DS, iar 95% în intervalul +2 DS. Valorile extreme, care nu se încadrează
+în intervalul — 2D$S — + 2D$, se consideră patologice.
+observăm o tendinţă de regresie spre medie a caracterului în succesiunea
+generaţiilor (un exemplu, dacă un cuplu prezintă un caracter cantitativ,
+precum greutatea, a cărui valoare este situată spre unul din capetele scalei de
+212

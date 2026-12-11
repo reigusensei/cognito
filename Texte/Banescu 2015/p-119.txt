@@ -1,0 +1,37 @@
+NER implică cooperarea unei număr mare de proteine (mecanismul de
+reparare este complex şi încă discutat ), aceste proteine sunt codificate de gene, iar
+mutaţiile acestor gene vor interacţiona cu buna funcţionare a sistemului de
+
+reparare. Prin mutaţiile acestor gene se produc şi anumite afecţiuni rare:
+Xeroderma pigmentosum, sindromul Cockayne şi o formă de fotosensibilitate a
+trichotiodistrofinei.
+Toate aceste patologii foarte diferite între ele prin manifestările clinice, au o
+
+trăsătură comună şi anume sensibilitatea la expunerea solară. Prin expunerea la
+soare organismul primeşte o anumită doză de radiații UV, drept urmare se vor
+produce erori care nu pot fi reparare prin acest mecanism, UV fiind cauza
+producerii lor.
+Xeroderma pigmentosum (XP) este o afecțiune cu un potenţial foarte
+mare de malignizare, riscul fiiind de 2000 de ori mai mare decât în cazul
+
+persoanelor normale de a dezvolta cancer cutanat şi în multe cazuri o
+neurodegenerare accelerată. Pacienţii au un aspect poikilodermic în „tablă de şah”,
+leziuni de tipul eritemului, edem, bule pe zonele expuse la lumina solară (față, gât,
+decolteu în general),
+
+pete pigmentare gălbui, pete atrofice cicatriciale, leziuni
+
+keratozice la nivelul buzelor şi conjunctivelor. Xeroderma pigmentosum apare
+adesea la copii născuţi din părinţi consangvini (transmitere autozomală recesivă
+- în peste 10% din cazuri), are un prognostic rezervat, datorită evoluţiei
+constante a leziunilor iniţiale spre epitelioame bazo- sau spinocelulare şi chiar
+
+spre melanoame. Profilaxia se face prin sfat genetic iar tratamentul local este
+fotoprotecţia.
+Repararea rupturilor ADN monocatenare produse de speciile reactive de
+oxigen (stres oxidativ) se face prin intermediul enzimelor responsabile de ultimele
+etape ale mecanismului BER.
+
+Rupturile bicatenare ale ADN-ului nuclear este un proces complex ce are
+loc prin interacţiunea multor molecule prin următoarele etape:
+119

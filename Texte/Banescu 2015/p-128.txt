@@ -1,0 +1,62 @@
+Răspunsul la anticoagulante orale este influenţat de variabilitatea
+farmacocinetică şi farmacodinamică. Variabilitatea răspunsului la anticoagulante
+poate fi explicată în aproximativ 50% din cazuri de polimorfismele genelor
+CYP2C9 (izoforma 2C9 a citocrom P450) şi VKORCI (vitamin K epoxid
+reductaza complexul 1).
+
+CYP2C9*1 reprezintă alela normală, “sălbatică sau wild-type” și
+codifică enzima normală, cu activitate enzimatică normală, astfel homozigoții
+CYP2C9*1/*1 sunt considerați „metabolizatori rapizi”, ceea ce determină o
+
+eliminare mai rapidă și o eficacitate mai redusă a medicamentelor. În populaţia
+
+europeană, cele mai frecvente variante alelice ale genei CYP2C9 sunt: CYP2C9
+*2 (c.430C>T) şi *3 (c.1075A>C).
+Persoanele
+
+heterozigote
+
+CYP2C9*2
+
+sau
+
+CYP2C9*3,
+
+reprezintă
+
+aproximativ 25-30% din populaţia generală) sunt considerate „metabolizatoare
+intermediare”.
+Persoanele
+
+homozigote
+
+pentru
+
+alela variantă
+
+CYP2C9*2/*2
+
+sau
+
+CYP2C9*3/*3, sunt considerate „metabolizatoare lente”, asociind un risc
+
+crescut de acumulare şi apariţie a efectelor adverse (dozele de anticoagulant
+
+necesare în aceste cazuri fiind cu 60-75% mai mici decât în cazul homozigoților
+pentru alela normală).
+În grupa de metabolizatori lenți sunt incluși şi heterozigoţii compuși
+CYP2C9*2/*3, adică cazurile care au două alele variante diferite. Se estimează
+
+că metabolizatorii lenți reprezintă 3-5% din populaţia generală.
+La nivelul VKORCI
+
+au fost descrise mai multe polimorfisme
+
+mononucleotidice (SNP), acestea fiind utilizate în definirea unor haplotipuri.
+Dintre acestea, polimorfismele VKORCI-1639 G>A şi 1173 C>T au un rol
+major în variabilitatea răspunsului la anticoagulantele orale (warfarină,
+acenocumarol). Alele variante ale VKORC se asociază cu nivel scăzut de
+ARNm şi cu expresie diminuată. Se estimează că aproximativ 35-40% din
+populaţia europeană au o alelă variantă VKORCI.
+
+128

@@ -1,0 +1,31 @@
+Mecanismele epigenetice, după cum s-a menţionat anterior, vor produce
+
+modificări în structura cromatinei, aceste modificări nu se produc în secvenţa lor
+nucleotidică (epi = în plus față de) dar vor influența expresia spaţială şi/sau
+temporală.
+Dintre aceste mecanisme epigenetice amintim:
+
+>» modificările histonelor nucleozomale. Acetilarea histonelor activează
+transripţia, dezacetilarea produce represia acesteia. Metilarea histonelor
+produce în general represia transcripției, există însă şi cazuri în care
+metilarea produce activarea transcipției (metilarea lizinei în anumite
+poziţii ale histonei H3).
+remodelarea cromatinei prin schimbarea poziţiei nucleozomilor. Se
+produce repoziţionarea nucleozomilor printr-un proces activ şi prin
+intervenţia complexelor de remodelare a cromatinei.
+
+metilarea ADN. În general produce represia transcripţiei, adică
+inactivarea ei. Aproape întotdeauna acestă metilare se produce în
+dinucleotidele CpG concentrate sub formă de insule la nivelul
+promotorului (insule CpG), dar şi în interiorul unor gene. Procesul de
+metilare este produs prin acţiunea ADN-metiltransferazei având ca
+rezultat represia transcripţiei, pe de cealaltă parte demetilarea şi activarea
+
+genică se realizează prin acţiunea ADN - demetilazei. Inactivarea
+transcripţiei se poate produce printr-un mecanism direct (ADN-ul metilat
+împiedică legarea factorilor de transcripție) sau indirect (prin intermediul
+unor proteine care recunosc şi se leagă la grupările metil ataşate citozinei
+prin intermediul domeniului pe care aceste proteine îl deţin (MBD =
+Methyl-citosyne-Binding Domain).
+
+39

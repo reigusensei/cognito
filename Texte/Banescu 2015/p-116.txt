@@ -1,0 +1,30 @@
+> refacerea secvenţei normale prin sinteză în prezenţa ADN-polimerazei și
+integrarea fragmentului de ADN nou sintetizat, realizată de către ADNligaza.
+
+Sistemul MMR este eficient prin intervenţia următoarelor proteine
+(mutatoare): MSH2, MSH3, MSH6 implicate în recunoaşterea erorilor de replicare
+şi MLHI,PMSI şi PMS2 care produc îndepărtarea lor. Bineînţeles că aceste
+
+proteine sunt codificate de anumite gene, iar acestea la rândul pot suferi mutații,
+care vor avea ca rezultat sinteza de proteine anormale. Ca urmare aceste proteine
+nu vor funcţiona eficient, erorile de replicare putând fi recunoscute (prin mutații în
+proteinele cu rol de reparare, cele de recunoștere nu sunt afectate) şi imposibil de
+reparat, viceversa sau mixt (mutații în ambele categorii de gene), în funcţie de care
+din aceste proteine este codificată de o gena mutantă.
+
+_
+i
+
+Baza azotată
+4 incorecta
+
+3
+
+ADN polimeraza
+
+j
+
+ADN ligaza
+
+Figura nr. 20 Etapele mecanismului de reparare a erorilor de împerechere MMR
+116

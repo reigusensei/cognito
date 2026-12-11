@@ -1,0 +1,36 @@
+SECVENTA ADN €
+NORMALA
+PCT ENDOGENI
+
+SUV, ALFATONINA,
+
+A BER
+
+NER
+
+BENZPIREN
+
+ADN HELICAZA
+
+ADN POLIMERAZA
+ADN LIGAZA 1
+
+ADN POLIMERAZA
+ADN LIGAZAJ-ARCC 1
+=
+
+Figura nr. 21 Mecanismele de reparare BER și NER
+Repararea prin excizia de nucleotide (NER) se produce prin următoarele etape:
+>» erorile/modificările la nivelul nucleotidelor produse de factori exogeni vor
+produce distorsiunea structurii dublu elicoidale (cel mai frecvent radiaţiile
+UV care produc dimeri de timină T-T),
+> recunoaşterea leziunii de către un complex specific,
+» formarea unui macroagregat proteic necesar pentru incizia duală (la
+distanţă de leziune, superior şi inferior) a catenei ce conţine leziunea,
+>» îndepărtarea unui fragment ADN (24-32 de nucleotide) care conţine
+leziunea,
+
+» resinteza prin intermediul ADN polimeraza şi legarea capetelor prin
+intermediul ADN ligazei.
+
+118

@@ -1,0 +1,39 @@
+molecula de ARN mesager matur este de 4 — 10 ori mai mică decât ARN
+mesager precursor. La nivelul extremităților intronilor (graniţele cu exonii) se
+
+găsesc secvenţe dinucleotidice care formează situsul donor şi situsul acceptor,
+acestea sunt de fapt situsurile de clivare cu o structură puternic conservată și
+
+locul unde are loc secționarea intronilor (situsul donor 5"GU şi situsul acceptor
+3"AG). Eliminarea intronilor şi reunirea exonilor sunt procese care necesită o
+
+precizie exactă şi orice eroare va determina prin urmare decalarea cadrului de
+lectură şi ulterior sinteza unei proteine anormale.
+Matisarea este asigurată prin acțiunea aparatului de matisare, un
+spliceosom (splicing = matisare, un agregat nucleo proteic complex), acesta este
+format din mici organite celulare care conţin ribonucleotide mici de tipul
+ARNSsn (5 tipuri Ul—U6 dotate cu activitate enzimatică şi peste 50 de proteine),
+acestea recunosc capetele 5” şi 3" ale intronilor şi cu ajutorul unor enzime
+
+specifice are loc astfel eliminarea intronilor şi unirea exonilor, acest proces la
+rândul lui se poate realiza prin mai multe modalități rezultând astfel mai multe
+tipuri de matisare (figura nr.4):
+
+> Matisarea constituivă este procesul prin care sunt eliminați intronii și
+ulterior se păstrează aceeași ordine a exonilor din ARN mesager
+
+precursor.
+> Matisarea alternativă este procesul prin care sunt eliminaţi intronii dar
+
+se vor elimina şi o parte din exoni, ca urmare molecula de ARN mesager
+matur conţine doar o parte din exoni care vor fi dispuşi în aceeaşi ordine
+însă cu lipsa exonilor eliminați.
+Astfel se explică de ce o moleculă de ARN mesager precursor formează
+molecule diferite de ARN mesager matur, care la randul lor vor codifica
+
+proteine diferite. Un astfel de exemplu este gena calcitoninei care
+produce calcitonina în celulele C din glanda tiroidă iar în hipotalamus un
+peptid înrudit cu calcitonina însă cu funcţii diferite (calcitonin — related
+peptide), cu rol neuromodulator şi trofic.
+
+29

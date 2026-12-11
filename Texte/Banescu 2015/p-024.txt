@@ -1,0 +1,37 @@
+ultimul exon fiind un codon stop după care urmează regiunea 3"UTR. Toate
+acestea formează cadrul de lectură.
+Situsul de inițiere al transcripției este locul de unde porneşte transcripția
+ADN-ului în ARN pre mesager. Se găseşte la capătul 5” al secvenţei codante și
+intră în structura primului exon. Prin adăugarea GTP “cap” la începutul ARNului mesager matur oferă protecție (nu se degradează ) împotriva 5 exonucleazei.
+Regiunea 5'UTR nu codifică proteine (transcrisă dar netranslatată) dar
+
+are un important rol în controlul, menţinerea stabilitaţii ARN-ului mesager şi în
+iniţierea translației. Această regiune conţine o secvenţă consens în toate genele
+
+(această secvenţă include codonul inițiator sau start ATG).
+Situsul de iniţiere al translaţiei reprezintă secvenţa care codifică
+începutul lanţului polipeptidic (codonul start ATG). Acesta codifică metionina,
+astfel fiecare ARNm are ca prim codon AUG dar prin eliminarea acestuia în
+marea majoritate a cazurilor, nu toate polipeptidele vor începe cu metionina
+(Met).
+Exonii sunt secvenţe care se transcriu în ARN mesager precursor şi sunt
+conservate în ARN mesager matur prin procesul de matisare. Aceştia reprezintă
+
+părţile funcţionale ale genei care codifică subunitați polipeptidice distincte
+(denumite domenii şi traduse în aminoacizi) ale proteinelor pe care le formează.
+
+Lungimea lor este variabilă în medie fiind 150-200pb, mult mai mică decât a
+intronilor şi în număr variabil, putând fi de la 1 la 79 (media 8).
+Intronii sunt secvenţe necodante ale genei, transcrise în ARN mesager
+
+precursor şi decupate precis din ARN mesager matur, astfel intronii nu participă
+
+la procesul de translație. Numărul intronilor este cu unu mai mic decât cel al
+exonilor (datorită faptului că secvențele încep şi se termină cu exoni, ca de
+
+exemplu E-I-E-I-E), însă lungimea lor este mult mai mare. Decuparea precisă şi
+corectă a intronilor se produce datorită faptului că aproape toţi intronii încep cu
+dinucleotidul GT şi se termină cu AG (acţionează ca un semnal), o mică parte a
+intronilor sunt delimitaţi de secvențele dinucleotidice AT respectiv AC.
+
+24

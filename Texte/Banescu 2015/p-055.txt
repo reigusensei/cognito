@@ -1,0 +1,53 @@
+6. Repetiţii dispersate
+Repetiţiile dispersate sunt produse prin transpoziţie, aceasta implică
+deplasarea unui transpozon (secvența ADN) într-o altă poziţie (loci) la nivelul
+genomului celulei din poziţia inițială.
+În funcţie de mecanism, transpozonii sunt de două tipuri (figura numărul
+8):
+> 'Transpozoni de clasa 1: retrotranspozoni, retropozoni (retroelemente)
+> Transpozoni de clasa 2: transpozoni
+Transpozonii din clasa
+
+1
+
+prin intermediul transcriptazei inverse
+
+(retrotranscriptaza) au capacitatea de a se autocopia, cei din clasa 2 prin
+intermediul unei enzime numită transpotaza (enzima care „taie și lipeşte””) mută
+ADN-ul
+
+într-un alt loc la nivelul genomului, acesta fiind un proces direct
+
+(Figura nr. 8). Repetiţiile dispersate produse prin transpoziție au dus la
+expansiunea genomul uman, acestea reprezintă aproximativ 45%.
+
+PP
+N m
+
+Elementele transpozabile sunt:
+LINEs — Long Înterspeced Nuclear Elements
+
+e
+
+LINES
+
+SINEs- Short Interspeced Nuclear Elements
+LTR- Long Terminal Repeats (retrotranspozoni)
+Transpozonii ADN “fosil”.
+
+Sunt cele mai des întâlnite, localizate des în benzile G pozitive bogate în
+AT şi frecvent formează "familii" de secvenţe înrudite (familia LINE 1, LINE 2,
+
+LINE 3). Familia LINE 1 este una din cele mai importante elemente
+transpozabile,
+
+codifică transcriptaza şi
+
+endonucleaza necesare propriei
+
+transpoziţii (deci este autonomă).
+Locurile în care se poate insera familia LINE 1 sunt diverse și multiple
+ca urmare pot produce mutații şi boli (unele cazuri de hemofilie A, B sau de
+distrofie musculară Duchenne), prin producerea acestei transcriptaze inverse,
+
+55

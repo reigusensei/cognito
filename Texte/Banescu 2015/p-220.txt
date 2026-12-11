@@ -1,0 +1,88 @@
+Tabel nr. XXVII Exemple de sindroame care asociază DLP şi
+mutaţia genică identificată
+
+DL
+
+DP
+
+EFNBI
+
+Sindrom cranio-fronto-nazal
+
+ESCO2
+
+Sindrom Roberts
+
+GLI2
+
+Holoprozencefalie
+
+GLI3
+
+Sindrom oro-facio-digital
+
+IRF6
+
+Van der Woude
+
+PHF38
+
+Retardul mental legat de X asociat cu DL/DP
+
+PVRLI
+
+Displazia ectodermală asociată cu DL/DP
+
+OFDI
+
+Sindrom Oro-facio-digital tip |
+
+MIDI
+
+X-linked Opiiz G/BBB syndrome (XLOS)
+
+BCOR
+
+Sindrom oculo-facio-cardio-dental
+
+CHD7
+
+Sindrom CHARGE
+
+COLZ2AI
+
+Sindrom Stickler tip 1
+
+COLIIAl
+
+Sindrom Stickler tip 2
+
+COLI 142
+
+Sindrom Stickler tip 3
+
+DHCR7
+
+Sindrom Smith-Lemli-Opitz (SLOS)
+
+EFNBI
+
+Sindrom cranio-fronto-nazal
+
+FGFRI
+
+Sindrom Kallmann
+
+FGFR2
+
+Sindrom Crouzon
+
+FGFR2
+
+Sindrom Apert
+
+TBXI
+
+Sindrom DiGeorge
+
+220

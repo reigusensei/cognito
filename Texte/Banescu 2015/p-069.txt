@@ -1,0 +1,38 @@
+In genetica clinică, efectele epigenetice sunt importante în următoarele
+
+situaţii: inactivarea cromozomului X, amprentare (“imprinting”) şi cancer.
+Inactivarea cromozomului X
+
+Potrivit “Iyonizării” (după numele celei care a formulat ipoteza dr Mary
+Lyon), la femei se găsește în stare activă genetic un singur cromozom X, la fel
+
+ca şi la sexul masculin. Prin această inactivare se realizează o compensare de
+dozaj genic (pentru genele care se găsesc pe cromozomul X, la femei existând
+
+doi cromozomi X formula cromozomială fiind 46,XX iar la bărbaţi există un
+singur X, formula cromozomială fiind 46,XY).
+La femeile normale citogenetic (46,XX), are loc inactivarea unuia dintre
+
+"cei doi cromozomi X, inactivarea fiind totală, precoce, întâmplătoare (interesând
+
+fie cromozomul X de origine maternă, fie cel de origine paternă), independentă
+şi ireversibilă (adică definitive).
+Cromozomul X inactivat este intact, dar majoritatea genelor nu se
+exprimă (totuşi unele gene de pe cromozomul X scapă inactivării).
+Inactivarea cromozomului X este un proces epigenetic, care depinde de
+modificările conformaţionale ale cromatinei, şi care se transmite celulelor fiice,
+
+dar nu generaţiilor următoare. În celulele germinale feminine cromozomul X
+inactivat este reactivat. Ambii cromozomi X sunt activi în zigot (celula formată
+după fecundare), iar inactivarea se va produce la întâmplare. Această inactivare
+este controlată de o genă XIST (X inactivation specific transcript), localizată la
+nivelul Xq13. XIST este exprimată numai de cromozomul X inactiv. Aceasta
+codifică o moleculă de ARN netranscrisă, care îmbracă/înveleşte cromozomul
+
+X. Acesta este semnalul pentru modificarea conformaţiei cromatinei.
+
+La nivelul braţului scurt al cromozomului X s-a identificat o secvență de
+2,6 Mb care are niște proprietăţi speciale. O secvenţă similară există pe brațul
+scurt al cromozomului Y. Genele din această regiune scapă inactivării. Astfel la
+ambele sexe, există două copii active ale acestor gene, şi se pare că se transmit
+69

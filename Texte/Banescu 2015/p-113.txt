@@ -1,0 +1,33 @@
+Potrivit The GenoGraphic Project până acum 60000 de ani nu exista nici
+
+un om modern în afara Africii, acesta fiind locul în care au fost izolați 140000
+de ani înainte de-a migra. Prima migraţie “out of Africa” s-a produs acum 60000
+de ani prin strâmtoarea Bab-el-Mandeb populând astfel Asia de sud, Indonezia şi
+Australia. Au urmat alte migrații din afara Africii şi nu numai, Antarctica fiind
+ultima colonizată.
+
+Mecanisme de reparare ale ADN-ului nuclear
+
+Deşi genomul uman suferă numeroase leziuni, spontane sau induse de
+factori exogeni sau endogeni (descrişi în cadrul mutaţiilor spontane şi induse) rata
+mutaţiilor este menţinută la un nivel scăzut prin intervenţia unor sisteme de
+recunoaştere a leziunilor ADN şi reparare enzimatică, în genomul uman momentan
+sunt cunoscute peste 130 de gene care codifică proteine implicate în sistemele de
+
+reparare.
+Sistemele de reparare nu sunt specifice pentru un anumit tip de leziune, ci
+recunosc modificările din structura ADN care vor reprezenta semnalul pentru
+
+“activarea acestor mecanisme de reparare. Nici unul dintre sistemele de reparare ale
+ADN-ului nu are o eficiență absolută, dar, în general au o eficienţă ridicată,
+repararea poate fi parţială, cu defect sau cu o reconstrucție fidelă.
+În funcţie de tipul de leziune din structura ADN-ului, există o varietate de
+mecanisme de reparare a ADN-ului care acţinoneză cu scopul restabilirii secvenţei
+genice (figura nr. 19).
+Mecanismul de reparare al ADN-ului la modul general este posibil prin
+excizie şi resinteză, atât în cazul BER (reparare prin excizie de baze), NER
+(reparare prin excizie de nucleotide), cât şi MMR (mismatch repair system), ele
+se diferenţiază unele de celelalte prin ţinta lor (nucleotide inserate greșit, baze
+azotate alterate), modul de recunoaştere a leziunii şi moleculele implicate în
+reparare. Etapele acestui mecanism general sunt :
+113

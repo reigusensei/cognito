@@ -1,0 +1,32 @@
+acest lucru efectuându-se prin sinteza unei amorse (primer) de
+ARN, proces guvernat de acțiunea ADN primazei.
+ADN primaza — catalizează sinteza amorselor de ARN.
+
+Topoizomeraza — secționează catenele în amonte de origine,
+având rol în spiralizarea/despiralizarea dublu-helixului. ADN-ul
+este despiralizat prin realizarea unei incizii la nivelul grupării
+fosfat, apoi continuitatea moleculei este asigurată de refacerea
+legăturilor fosfo-diesterice.
+Helicaze şi proteine destabilizatoare — permit înaintarea furcii de
+replicare prin ruperea punților de hidrogen şi astfel desfac
+catenele ADN-ului.
+ADN ligaza — leagă fragmentele de ADN nou-sintetizate de
+catena matriţă. În cadrul ADN dublu catenar pot asigura repararea
+unei monocatene.
+Proteine SSB (single strand binding proteins) — menţin separate
+cele două monocatene, împiedicănd recombinarea matriţelor.
+Proteine inițiator.
+Enzime de degradare a amorselor ARN.
+
+Cromatina și organizarea cromatinei
+Fibrele de cromatină reprezintă asocierea ADN-ului cu proteine
+
+histonice şi nehistonice. Structura supramoleculară a ADN se datorează
+interacțiunilor dintre histone şi ADN.
+Histonele, prezente doar în nucleul eucariotelor, sunt proteine ce au
+caracter puternic alcalin, cu afinitate crescută pentru ADN, ce se fixează la
+nivelul micii incizuri, unde neutralizează sarcinile acide ale ADN.
+Cele cinci clase de histone descrise, HI, H2A, H2B, H3, H4 prezintă o
+
+structură stabilă, constantă pe parcursul evoluţiei, excepţie făcând histona H1.
+12

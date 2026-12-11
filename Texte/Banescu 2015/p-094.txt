@@ -1,0 +1,37 @@
+purinică) şi prin transversii (0 bază de tip purinic, A sau G, este înlocuită
+de o bază de tip pirimidinic, T sau C şi vice versa ).
+Unde se produc substituţile?
+De reţinut este faptul că la nivelul ADN-ului există anumite zone
+
+predispuse la mutații cu o frecvenţă crescută. Aceste zone au primit
+denumirea de puncte fierbinţi (hot spots). Aceste puncte fierbinţi se pot
+afla însa în secvenţe de ADN reglatoare (se soldează cu modificarea
+ratei transcripţiei sau este afectată stabilitatea moleculei ARNm formate;
+determinând alterarea ratei sintezei proteice), în secvențele necodante
+intragenice (au loc mai ales la nivelul intronilor dar uneori şi în regiunile
+netranscrise 5” sau 3' UTR) sau în secvențele codante (întâlnite în
+
+majoritatea mutaţiilor patogene, pot fi mutații sinonime/silenţioase și
+nesinonime; predomină substituţiile nesinonime).
+Care sunt efectele substituţiei?
+
+Efectele substituţiei au fost descrise anterior pentru secvențele reglatoare
+şi necodante, dar dacă substituţia se produce la nivelul exonilor (secvenţe
+codante) determină modificarea unui singur codon. Substituţia se poate
+
+produce într-un codon sens / nonsens (figura nr.13).
+Pe de altă parte dacă substituţia se produce într-un codon nonsens/stop,
+rezultatul substituţiei poate fi un alt codon stop (UGA devine UAA, nu
+are efect asupra lungimii proteinei sau asupra fenotipului) sau un codon
+
+sens (UGA devine UGG, semnifică un aminoacid, în acest exemplu Trp,
+codonul stop este anulat şi se formează un ARNm mai lung care la
+rândul său are ca rezultat formarea unei proteine mai lungi).
+
+După acelaşi model în momentul în care descriem fenomenul deleţiei
+
+pentru o întelegere şi memorare mai uşoară ar trebui urmat acelaşi algoritm după
+modelul întrebărilor expuse anterior, la explicarea substituţilor. ( Ce este
+deleţia? Ce fel de mutații se produc prin delții? Cum se produc deleţiile? Unde
+se produc deleţiile? Care sunt efectele deleţiilor?).
+94

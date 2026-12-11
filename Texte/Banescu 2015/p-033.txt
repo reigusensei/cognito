@@ -1,0 +1,56 @@
+Codul genetic are următoarele caracteristici:
+> Codul genetic este triplet: combinaţii de 4 nucleotide luate câte 3, 3* =
+64 de combinaţii,
+
+> Codul genetic are un codon iniţiator/start AUG şi 3 codoni stop
+(nonsens) UAA, UAG, UGA,
+
+» Codul genetic este degenerat: mai mulţi codoni codifică acelaşi
+
+aminoacid, fiind numiţi codoni sinonimi, excepţie de la acestă regulă
+sunt metionina (Met) şi triptofanul (Irp) codificați de câte un singur
+
+codon. Caracterul degenerat al codului genetic oferă un avantaj pentru
+celulă atunci când se produc mutații
+
+silenţioase (vezi capitolul
+
+Variabilitatea genetică), această proprietate este un sistem de protecţie
+împotriva efectelor mutaţiilor.
+> Codul genetic este lipsit de ambiguitate, un codon codifică întotdeauna
+
+un anumit aminoacid. Există o anumită flexibilitate în ceea ce priveşte
+interpetarea codonilor de către anticodoni. Între al 3-lea nucleotid din
+codon și primul codon din anticodon pot exista și împerecheri
+
+nespecifice, astfel cei 61 de codoni sunt interpretaţi de numai 32 de
+anticodoni.
+> Codul genetic este nesuperpozabil şi fără virgule: codonii vecini nu au un
+nucleotid comun şi nu sunt separați printr-un nucleotid cu rol de virgulă.
+> Codul genetic este aproape universal, acelaşi la toate organismele:
+excepţie de la regulă şi motivul folosirii cuvântului aproape este codul
+
+genetic mitocondrial care are câteva mici diferențe față de cel nuclear
+(vezi capitolul Genomul uman). Acest fenomen stă la baza tehnologiei
+
+ADN-ului recombinant şi constituie dogma centrală a ingineriei genetice,
+tehnologie prin care s-au sintetizat unele proteine umane care au fost
+administrate
+
+ca
+
+şi
+
+medicamente
+
+recombinat, etc).
+
+33
+
+(insulina
+
+umană,
+
+factorul
+
+VII

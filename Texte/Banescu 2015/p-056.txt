@@ -1,0 +1,46 @@
+extrem de veche și datorită autonomiei caracteristice aparţine clasei 1 de
+transpozoni. LINE 2, LINE 3 sunt inactive, deoarece transciptaza inversă este
+nefuncţională.
+
+TRANSPOZONII DE CLASA 1 -Zranspozirie replicativa
+
+Secvente tinta
+
+Secventa danor
+
+Integrare
+
+Mecanism "COPY & PASTE" -LINEs; SINEs; LIR
+( Elementul trenspozabil este copiat;
+copia se insera in seomentul cromozomial tinta )
+
+Secventa donor
+Ed
+
+TRANSPOZONII DE CLASA 2 - Transporitie conservativa
+Secvenia dona
+
+Secventa tinta
+
+ADA LIGAZA
+TRANSPOZAZA
+Mecanism "CUT & PASTE”- Transposonii ADN "fosili"
+Secventa donor
+Pa
+
+amane
+
+Zranspozaza se leaga de capetele transpozonului original, le sectionaaza — lasand
+in urma “aticky ends”- si alipeste în alt loc al genomului; ADNpolimeraza umple
+golurile dintre capetele ramase 'lipicioase” ; ADN ligaza inchide scheletul
+glucidofosforie
+
+Figua nr. 8 Transpozonii clasa 1 si 2
+
+e
+
+SINEs
+SINEs nu codifică transcriptaza inversă şi prin urmare sunt neautonome,
+
+totuşi acestea se multiplică iar aceste copii sunt inserate în genom folosind
+56

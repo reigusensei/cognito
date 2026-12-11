@@ -1,0 +1,28 @@
+CAPITOLUL 6
+Farmacogenetică. Farmacogenomică
+
+Farmacogenetica şi farmacogenomica reprezintă ramuri medicale noi
+care au la bază progresele în medicina moleculară.
+
+Farmacogenetica reprezintă ştiinţa care studiază variațiile individuale în
+secvenţa de ADN și care interesează farmacocinetica (absorbţia, metabolizarea,
+excreţia,distribuţia unui medicament) şi farmacodinamica medicamentelor
+(acţiunea acestora).
+Farmacogenomica studiază modul în care un pacient reacționează la un
+medicament, relaţia dintre profilul genetic al pacientului și răspunsul la un
+anumit medicament. Farmacogenomica, studiază diferenţele dintre medicamente
+în ceea ce priveşte modificarea expresiei genice pe care o induc la nivelul
+genomului.
+Testarea farmacogenomică presupune studiul variațiilor interindividuale
+
+la nivelul întregului genom sau al polimorfismelor mononucleotidice (SNP) ale
+genelor candidate, haplotipului şi al expresiei genice, care ar putea fi corelate cu
+activitatea farmacologică şi care sunt predictive pentru răspunsul individual la
+terapie.
+
+Răspunsul la medicamente înregistrează o mare variabilitate ce depinde
+de mai mulți factori și anume: factori de mediu (dietă, fumat, interacțiuni
+medicamentoase), factori genetici dar şi de alţi factori precum vârsta pacientului,
+sexul acestuia, severitatea bolii, patologia asociată, etc.
+
+125

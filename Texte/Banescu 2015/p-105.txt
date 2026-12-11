@@ -1,0 +1,63 @@
+YV
+
+Mărimea dezechilibrului,
+
+YV vV
+
+Conţinutul genic,
+
+Y
+
+Tipul de anomalie,
+
+YV
+
+Gravitatea afectării fenotipice depinde de:
+
+Numărul celulelor afectate.
+
+Cantitatea de eucromatină / heterocromatină,
+
+Din punct de vedere al cauzei, mutaţiile se clasifică în mutații spontane
+
+şi mutații induse.
+Mutaţiile
+
+spontane
+
+se
+
+produc
+
+natural
+
+având
+
+factori
+
+cauzali
+
+nerecunoscuţi, cele mai importante mecanisme de producere a lor fiind:
+> erorile din cursul replicării sunt cea mai importantă sursă de leziuni
+ADN, apar în urma unui fenomen de tautomerie (prin care se deplasează
+un atom de H din nucleotid) şi astfel se formează structuri alternative
+care vor avea ca rezultat împerecherea greşită a bazelor (mismatch). Nu
+se mai respectă astfel complementaritatea dintre A=T şi G=C catalizată
+de ADN polimerazele e şi 6. Există însă mecanisme de reparare eficiente
+care fac ca erorile apărute în urma procesului de replicare cu o fracvenţă
+de 50.000 pe genom/zi să fie extrem de reduse, aproximativ o singură
+
+încorporare greşită în ADN la 10%-10!0 nucleotide.
+> dezamimarea spontană a citozinei, adeninei, guaninei sau Smetil citozinei
+duc la formarea uracilului, hipoxantinei, xantinei şi a timinei. Acestea
+
+apar în mod spontan în condiţii fiziologice şi în absenţa replicării, la fel
+
+ca şi formarea situsurilor abazice (favorizate de temperaturi crescute) în
+urma hidrolizei reziduurilor nucleotidice.
+Mutaţiile induse (artificiale) sunt produse de factori mutageni externi
+sau interni şi fizici sau chimici administrații o anumită perioadă de timp din
+diferite motive (rântgenterapia şi chimioterapia în cancer sau expunerea pe
+parcursul efectuării unor lucrări de cercetare).
+
+105

@@ -1,0 +1,35 @@
+CAPITOLUL 2
+
+Gena
+
+Noţiunea de genă a fost introdusă pentru prima dată de către Gregor
+Mendel în anul 1865, potrivit acestuia “o pereche de factori ereditari determină
+un caracter și se transmite la urmași independent de alţi factori, gena fiind
+
+considerată astfel unitatea de bază a eredității. Ulterior în
+
+1909 se
+
+fundamentează teoria cromozomială a ereditaţii conform căreia gena reprezenta
+un segment de cromozom, care determină realizarea unui anumit caracter, sau
+pus astfel bazele concepției clasice despre genă.
+Conform concepției clasice, gena reprezintă un segment cromozomial
+
+continuu foarte bine delimitat care determină un anumit caracter fenotipic.
+Ulterior s-a constatat faptul că este dificil ca gena sa fie definită din punct de
+
+vedere spaţial, structural şi funcțional într-un mod precis datorită complexității
+funcţiei şi structurii genelor.
+In concepția actuală gena este definită ca un ansamblu liniar de secvențe
+nucleotidice necesar pentru a produce un polipeptid (sau o moleculă de ARN
+
+funcţional) care se transcrie într-o moleculă de ARN premesager şi realizează
+împreună cu elementele de control adiacente ambelor capete o unitate structurală
+și funcțională.
+Mai mult decât atât ulterior secvențierii genomului uman, descoperirii
+
+abundenței genelor ARN şi mai ales prin proiectul ENCODE (2007) s-a
+reformulat definirea genei din concepţia actuală prin excluderea elementelor de
+control ca parte a genei.
+
+19

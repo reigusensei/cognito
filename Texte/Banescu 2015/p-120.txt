@@ -1,0 +1,45 @@
+> rupturiile apar fie spontan fie sub acţiunea radiaţilor ionizante,
+> complexul multiproteic BASC (BRCAI associated genome surveillance
+complex) care sesizează prezenţa rupturii bicatenare,
+> kinazele ATM şi ATR devin active şi produc la rândul lor fie activarea
+unor proteine pentru reparare (NBSI sau BRCAI) fie blocarea ciclului
+
+celular în punctul de control (prin intermediul MDM2 şi p53),
+> după aceste etape comune celula alege o variantă de continuare,
+
+fie
+
+recombinarea omoloagă fie unirea neomoloagă a capetelor (figura nr. 22).
+
+UNIREA NEOMOLOAGA A
+CAPETELOR
+
+RECOMBINARE OMOLOAIGA
+
+surori
+
+:/
+
+Se pierd nucleotide priu
+degradarea capetelor
+
+Se pierd nucleotide prin
+degradarea capetelor
+
+Unirea capetelor
+
+Procesare si
+resinteza folosina ca
+matrita cromatida
+sora
+
+Deieţia unei secvente ADN
+
+Figura nr. 22 Rupturile bicatenare ale ADN-ului nuclear (adaptata dupa Strachan si
+
+Read 2010).
+
+Recombinarea omoloagă este mecanismul cel mai frecvent folosit şi cel
+
+mai convenabil, astfel în reparare este folosită o catena ADN intactă de pe
+120

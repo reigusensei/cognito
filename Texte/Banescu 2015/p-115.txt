@@ -1,0 +1,39 @@
+Repararea erorilor de împerechere din cursul replicării ADN-ului
+După separarea catenelor de ADN, nucleotidele activate se aranjează pe
+bază de complementaritate pe întreaga porțiune a matriţei de ADN. Pe parcursul
+aranjării nucleotidelor pe bază de complementaritate apar şi încorporări greşite
+de nucleotide care duc la împerecheri greşite (mai frecvent G-T) care vor
+
+modifica configurația spaţială a helix-ului.
+Replicarea secvenţelor repetitive ale ADN-ului se însoţeşte relativ
+frecvent de fenomenul de “alunecare sau glisare” a ADN-polimerazei, ducând
+
+la apariţia unor “bucle” la nivelul unei catene având ca rezultat alungirea (prin
+inserție) sau scurtarea (prin deleţie) secvenţei repetitive. Datorită intervenţiei
+unor mecanisme care asigură fidelitatea replicării şi conservarea informaţiei
+
+genetice rata mutaţiilor este menţinută la un nivel scăzut .
+Trebuie reținut faptul că ADN polimeraza nu catalizează încorporarea
+pasivă a oricărui nucleotid care este deja legat prin punți de hidrogen la catena
+matriţă. ADN polimerazele au o „activitate de autocorecţie ” adică verifică dacă
+
+există greşeli de împerechere. În cazul unei astfel de erori de împerechere ele pot să
+excizeze nucleotidul greşit inserat (datorită activităţii exonucleazice 3' — 5! pe care
+o au) şi să-l înlocuiască cu unul corespunzător, asigurându-se astfel fidelitatea
+replicării.
+Dacă apar erori de împerechere (de exemplu perechile de baze care nu
+respectă legea complementarităţii, adiţii de nucleotide) şi acestea nu sunt corectate
+
+prin activitatea de autocorecție a ADN-polimerazelor atunci
+
+vor interveni
+
+mecanismele de reparare a erorilor de împerechere (MMR de la mismatch
+repair).
+Sistemul MMR (mismatch repair) de reparare a erorilor de împerechere
+acţionează în mai multe etape (figura nr.20) :
+> identificarea nucleotidelor împerecheate greşit,
+> secţionarea endonucleazică şi degradarea exonucleazică a fragmentului de
+ADN care conţine erorile de replicare (fragmente cu o lungime > 1-2 kb),
+
+115

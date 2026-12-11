@@ -1,0 +1,50 @@
+Renaturarea reprezintă reasocierea celor două monocatene respectând
+principiul complementarității bazelor. Iniţial are loc un proces de nucleaţie,
+urmat de o asociere rapidă a bazelor azotate. Desfășurarea procesului de
+renaturare depinde doar de gradul de complementaritate, nu și de sursa
+monocatenelor.
+Hibridizarea respectă principiul complementarităţii, fiind un proces de
+renaturare a unor secvenţe nucleotidice cu origine diferită. Astfel se obţin
+molecule bicatenare hibride, de tipul: ADN-ADN, ADN-ARN, ARN-ARN.
+Stabilitatea
+
+moleculei
+
+astfel
+
+obţinute
+
+este
+
+influențată
+
+de
+
+gradul
+
+de
+
+complementaritate al celor două secvențe monocatenare.
+
+Replicarea ADN
+
+Replicarea ADN este procesul prin care are loc sinteza unei noi molecule
+de ADN ce are structură identică cu molecula iniţială. Fiind un proces esenţial
+
+implicat în stabilitatea organismelor vii, este necesar ca acesta să fie complet,
+fidel şi să urmeze etapele:
+> apariţia “furcii de replicare”, structură în formă de Y alcătuită din
+catene parentale separate, monocatenare, stabilizate;
+
+» iniţierea replicării,
+> elongarea în direcţia 5'—3” a unei noi catene prin sinteza
+complementară (A=T şi G=C),
+> terminarea replicării;
+> alăturarea catenelor.
+
+Particularităţile replicării ADN:
+» Cele două molecule de ADN rezultate în urma procesului de replicare
+vor avea o structură bicatenară, fiind alcătuite dintr-o monocatenă
+
+provenită din molecula inițială şi o monocatenă nou sintetizată. Prin
+10

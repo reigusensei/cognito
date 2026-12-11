@@ -1,0 +1,37 @@
+v diferenţierea celulelor pe o anumită direcţie,
+v reintroducerea celulelor modificate la nivelul țesutului
+țintă.
+
+Terapia genică în bolile ereditare.
+
+Au fost realizate protocoale de terapie genică pentru câteva boli
+genetice: hemofilia A, hemofilia B, fibroza chistică (mucoviscidoza), distrofia
+musculară Duchenne/Becker, deficienţa de alfaI-antitripsină, fenilcetonurie,
+boala Gaucher, mucopolizaharidoze (sindrom Hurler, sindrom Hunter), boala
+Pompe, talasemii, sicklemie/drepanocitoză.
+
+Terapia genică în bolile dobândite
+
+> Terapia genică a cancerului are ca şi obiective generale: distrugerea naturală
+
+(prin modularea răspunsului imun) sau artificială a celulelor canceroase (prin
+introducerea de gene “toxice”, enzimele codificate de acestea duc la
+
+transformarea unei molecule nontoxice într-una toxică); asigurarea protecției
+celulelor normale de efectele chimio- sau radioterapiei (gena MDRI
+multiple drug resistance type 1); stimularea activităţii genelor supresoare
+tumorale (Rb1, P53, BRCA, etc).
+
+> Terapia genică în bolile cardiovasculare
+
+o
+
+stimularea angiogenezei în boli ischemice,
+
+a
+
+genele factorilor de creştere: VEGF (factorul de creştere
+vascular endotelial, Vascular Endothelial Growth Factor;
+FGF-1, FGF-2, FGF-4 (factorul de creştere fibroblastic, PIGF
+(factorul de creştere placental), Ang-l (angiotensina 1), HGF
+247

@@ -1,0 +1,65 @@
+ADN-ul extragenic este parte a genomului nuclear în procent de
+aproximativ 75% şi cuprinde la rândul său secvențele unice sau cu număr mic de
+
+copii (gene ARN), duplicaţiile segmentare şi ADN-ul repetitiv.
+
+Tabelul nr. V Caracteristicile secvenţelor necodante
+
+5 UTR și 3"'UTR
+
+Sunt elemente cis reglatoare care se pot situa în
+regiunile reglatoare 5” şi 3” ale genei (promotor,
+enhancer, etc.) sau în regiunile 5” şi 3” ale primului şi
+ultimului exon.
+
+“Intronii
+
+Secvenţe genice transcrise în ARNm precursor şi
+îndepărtate ulterior prin matisare.
+
+Unii au funcţii catabolice.
+Pseudogenele
+
+„__Secvenţe ADN care nu mai deţin funcţia avută, au
+
+pierdut-o fiind copii nefuncţionale. Prin pseudogene se
+explică fenomenul „morţii” genelor, acestea fiind gene
+"moarte”.
+
+Moartea
+
+genelor
+
+apare
+
+prin
+
+mutații,
+
+duplicația fiind principala cauză.
+Secvenţele
+
+Reglează expresia genelor.
+
+reglatoare
+
+Există mai multe tipuri de secvenţe reglatoare, fiecare
+îndeplinind un rol anume:
+e
+
+Promotor - la acesta se fixează ARN polimeraza
+şi inițiază transcripția
+
+e
+
+Enhancer - amplifică funcţia
+
+e
+
+Silencer - represor al funcţiei
+
+e
+
+ÎInsulators - izolează, limitează genele vecine
+
+51

@@ -1,0 +1,40 @@
+3. Genele ARN
+Genele ARN necodante sunt transcrise în molecule ARN necodant
+
+(ARNnc) care nu vor fi translatate, adică nu vor codifica proteine, dar intervin în
+realizarea translaţiei și în reglarea ei sau a altor procese biologice.
+Numărul total este greu de stabilit, ar putea fii la fel de numeroase ca şi
+
+genele care codifică proteine (30000-35000).
+De subliniat este faptul că au un rol
+
+important în producerea,
+
+prognosticul şi chiar în tratamentul diferitelor boli comune sau în răspunsul
+organismului la diferite injurii, precum infecțiile.
+Interesant este faptul că şi aceste gene suferă mutații sau polimorfisme
+
+ARNnc şi prin aceasta duc la influențarea organismului prin producerea
+diferitelor boli (manifestate clinic mai subtil decât mutaţiile în regiunile codante,
+dar mai greu de identificat): neoplasme (ARNmi, ARNIIinc), sindromul Prader
+Willi (deleţia ARNsno SNORD 116), boala Alzheimer, autism, etc..
+Viitorul tratament al
+
+acestor boli (după identificarea modificărilor
+
+reglatorii produse de ARNnc) se speră a fii terapia cu medicamente care reuşesc
+să influenţeze o anumită genă, să o facă mai mult sau mai puţin activă.
+
+Genele ARNnc sunt implicate în :
+» Sinteza de proteine (translație), prin intermediul ARN ribosomal (ARNT),
+ARN de transfer (ARN), ARN din particulele de recunoaştere a
+semnalului (ARNsrp) acesta fixează şi dirijează polipeptidele în curs de
+formare la diferite component celulare,
+>» Replicarea ADN, iar prin intermediul ARN telomerazei > replicarea
+telomerelor
+> Procesarea post-transcripțională (matisare) prin intermediul ARN nuclear
+mic (ARNsn) şi ARN nucleolar mic (ARNsno),
+> Reglarea genică,
+» Alte funcţii: ampretare, inactivarea cromozomului X etc.
+
+52

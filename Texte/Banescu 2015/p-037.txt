@@ -1,0 +1,44 @@
+Elongaţia este procesul în cursul căreia se formează legăturile peptidice
+între aminoacizii aşezaţi pe baza ordinii codonilor din ARNm. După plasarea
+ARNt în poziția P a ribozomului încărcat cu primul aminoacid — AAI —
+metionina, primul codon fiind AUG, situsul A eliberat primeşte un nou ARN2
+încărcat cu aminoacidul 2, codificat de al doilea codon din ARNm. Între cei doi
+
+aminoacizi se formează o legătură peptidică sub acțiunea enzimei peptidil
+transferaza formându-se astfel un dipeptid, ulterior sub influenţa factorului de
+elongaţie GTP şi a unei translocaze ribozomul se deplasează cu 3 nucleotide dea
+lungul ARNm în direcția 3'—>5”. Odată cu această deplasare de 3 nucleotide (un
+codon) ARNI este scos din situsul P în situsul E, situsul P va fi ocupat de
+ARNO iar situsul A este liber. Moment oportun pentru legarea unui nou ARNt.
+Terminarea, oprirea elongării atunci când ribozomul ajunge la un codon
+stop, în acest moment se produce dezasamblarea tuturor componentelor prin
+intervenţia unui factor proteic RF şi peptidul este eliberat din ribozom, acesta
+
+suferă ulterior o serie de modificări posttranslaţionale pentru a avea forma
+tridimensională specifică (activă).
+În cursul sintezei sau imediat după, catena primară a proteinelor suferă
+modificări multiple, calitative și cantitative care vor produce forma activă a
+proteinei
+
+(tridimensională),
+
+majoritatea
+
+proteinelor
+
+suferă
+
+următoarele
+
+modificări posttranslaţionale:
+> Modificări chimice (reversibile ale unor AA) prin care proteina
+achiziționează diferite grupe funcţionale, carbohidrați etc.,
+» Clivarea unor AA ,
+> Scindarea unui precursor mare (exemplu sugestiv este sinteza insulinei),
+> Modificări conformaţionale cu formarea unor structuri securdare. În
+acest proces un rol major îl au proteinele “Chaperones”, tot aceste
+proteine joacă un rol important în prevenirea plierii şi formării
+configurației spaţiale, tridimensionale (forma activă) a proteinelor care
+trebuie transportate în diferite compartimente celulare, prevenind astfel
+activarea lor în locul nepotrivit.
+37

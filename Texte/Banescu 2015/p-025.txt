@@ -1,0 +1,32 @@
+Granițele dintre exoni şi introni suni reprezentate de situs donor GT la
+capătul 5” şi se termină cu o secvență - situs acceptor AG la capătul 3” în cazul
+intronilor, care vor fi eliminate prin matisare (splicing) în cadrul modificărilor
+posttranscripționale.
+Ultimul exon conţine unul din codonii stop (TAA, TAG, TGA), acesta
+
+marchează sfârșitul cadrului de lectură (în final lungimea polipeptidului). În aval
+de codonul stop se află regiunea 3'UTR necodantă (transcrisă dar netranslatată)
+formată din hexanucleotidul AATAAA (situs de poliadenilare/coada poli ).
+Coada poliA are rol în clivarea moleculelor de ARN mesager la nivelul unei
+dinucleotide CA şi adăugarea secvenţei poli la acest nivel. Tot la acest nivel se
+
+pot fixa proteine şi ARNmi (micro ARN) cu rol în reglarea transcripţiei.
+Regiunea laterală 3” este implicată în reglarea expresiei genice. Această
+regiune nu se transcrie şi mărginește cadrul de lectură al genei. Secvenţele
+semnal existente la acest nivel sunt implicate în procesarea, stabilitatea şi durata
+de viață a ARN mesager.
+
+Expresia informaţiei genice
+Este un proces complex care realizează fenotipul caracteristic fiecărui tip
+celular, realizându-se pe baza unui flux informațional universal şi unidirecţional.
+
+Se realizează prin intermediul proceselor de transcripție şi translație (procese
+puternic corelate).
+Pentru ca informaţia genetică să poată fi utilizată este necesar ca în
+nucleul celulei prin procesul transcripţiei să se formeze o copie a ADN, şi
+anume ARN, complementară cu catena matriţă a ADN-ului dublu catenar. Copia
+ARN va fi procesată şi ulterior, în citoplasmă, va fi utilizată în procesul de
+translație pentru a da naştere unei anumite proteine, proces cunoscut sub
+denumirea de dogma centrală a geneticii (expresia informaţiei genice — figura
+nr.2)
+25

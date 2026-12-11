@@ -1,0 +1,46 @@
+Astfel, metilarea ADN şi dezacetilarea histonelor reprezintă principalul
+mecanismul de represie, de inhibare al transcripţiei.
+Analiza metilării ADN se poate realiza prin:
+>» Precipitarea ADN metilat prin utilizarea anticorpilor anti-Smetil citozină,
+> Digestia cu ajutorul anumitor enzime de restrictive (care recunosc
+situsirile care conţin insule CpG şi vor secționa secvenţa doar dacă este
+nemetilată)
+> Secvenţierea cu bisulfit (în urma tratării cu bisulfit citozina se transformă
+
+în uracil, dar S-metil citozina este rezistentă la acţiunea acesteia, iar după
+amplificare citozina nemetilată va fi reprezentată de tiamină în produsul
+PCR, iar citozina metilată apare tot ca citozină.
+
+În cancere apare frecvent inactivarea genelor supresoare tumorale prin
+hipermetilare şi o activare a oncogenelor prin hipometilare. Hipermetilarea este
+
+asociată cu dezacetilarea histonelor, ducând la modificarea conformaţiei
+structurale
+
+a
+
+cromatinei.
+
+Inactivarea genelor
+
+supresoare tumorale
+
+prin
+
+hipermetilare a fost observat în cazul genei BRCAI, APC, etc.
+În neoplazii, modificările epigenetice privind expresia genică pot fi
+observate şi în cazul genelor amprentate (de exemplu IGF2). Gena IGF2 se
+exprimă monoalelic (şi anume expresia doar a alelei paterne), iar defectele de
+metilare pot duce la expresia bialelică (cunoscut sub numele de pierdere a
+amprentării, loss of imprinting)
+Mecanismele epigenetice sunt implicate în controlul expresiei genice.
+
+Sindromul Prader-Willi (SPW)
+Este o afecţiune multisistemică, cu o inidenţă de 1/10000-1/30000 nou-
+
+născuţi, cu hipotonie marcată cu debut prenatal sau nonatal, dismorfim facial
+caracteristic (diametru bifrontal îngust, ochi migdalaţi, comisuri bucale
+
+coborâte, gură mică, buza superioară subțire. salivă vâscoasă), tegumente,
+ochilor şi păr mai deschis la culoare (ăn aproximativ 30% din cazuri)i,
+73

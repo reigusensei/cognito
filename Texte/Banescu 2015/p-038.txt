@@ -1,0 +1,55 @@
+Fiecare proteină funcționează într-un anumit compartiment celular,
+
+proteinele cu o localizare specială (tubulina în citosol, colagenul în spaţiul
+extracelular, receptorii hormonilor peptidici pe membrana celulară) posedă una
+
+sau mai multe “secvenţe semnal” care vor determina adresa de destinaţie.
+În procesul de dirijare a proteinelor nou sintetizate spre locul de
+destinaţie intervin semnalul peptidic, SRP (signal recognition particule), NLS
+(nuclear localization signal).
+Erorile de dirijare a proteinelor sintetizate spre compartimenetele
+corespunzătoare (datorită mutaţiilor ce afectează semnalele de localizare pot
+genera diferite boli genetice).
+
+Reglarea expresiei informaţiei ereditare
+Reglarea expresiei genice este un mecanism complex ce se realizează în
+mai multe etape:
+
+VYV
+
+Reglarea transcripţională,
+
+YV YV
+
+Reglarea postranscripţională,
+Reglarea translaţională,
+
+V
+
+> Reglarea pretranscriţională,
+
+Reglarea posttranslațională.
+Reglarea
+
+pretranscripțională
+
+se
+
+realizează
+
+prin
+
+modificări
+
+în
+
+conformaţia ADN şi prin interventia unor mecanisme epigenetice care vor
+
+produce modificări în structura cromatinei.
+Pentru ca interacţiunea dintre diferite molecule exogene reglatoare şi
+anumite secvențe ADN să fie posibilă, structura ADN-ului suferă anumite
+modificări conformaţionale. De exemplu structura ADN-ului este pliată de patru
+ori şi formează tetrada G în promotorul unor protooncogene bogate în Guanină,
+blocând astfel transcripţia lor. Evident că mutații ale acestui mecanism vor
+determina multe forme de cancer.
+38

@@ -1,0 +1,55 @@
+calculată prin corelaţia dintre masurătorile unei trăsături sau prezenţa boli printre
+rude (părinţi-copii, soră-soră, gemenii MZ şi DZ). Valoarea heritabilității
+variază între O şi 1 sau 100%, astfel cu cât valoarea este mai mare, cu atât
+
+contribuția eredității la realizarea caracterului este mai importantă. Boli cu
+
+heritabilitate crescută sunt schizofrenia (heritabilitate 85), astmul (80),
+despicătura labio-palatină (76), stenoză pilorică, etc..
+Tipuri de ereditate multifactorială
+Distingem
+
+trei
+
+modele
+
+patogenice
+
+care
+
+explică
+
+determinismul
+
+caracterelor multifactoriale:
+
+=
+
+modelul distribuţiei continue - caractere multifactoriale cantitative;
+
+=
+
+modelul distribuţiei discontinue - caractere multifactoriale "cu prag”;
+
+=
+
+modelul eredității oligogenice.
+
+1. Ereditatea multifactorială a caracterelor cantitative
+
+Modul de transmitere a numeroase caractere cantitative, de exemplu:
+tensiunea arterială, talia, inteligenţa, greutatea, etc. prezintă o distribuţie
+continuă în populaţia generală (conform teoriei lui Fisher a eredității
+
+poligenice). Aceste caractere sunt rezultatul intervenţei mai multor gene nealele
+şi a factorilor de mediu. Efectele acestor gene, care ocupă loci diferiţi, sunt
+minore şi aditive (cumulative), fără a exista relaţii de dominanţă — recesivitate
+sau codominanţă.
+Particularităţile caracterelor cantitative poligenice sunt:
+—
+
+distribuţia normală, continuă, în populaţie (la toate persoanele, însă se
+manifestă cu grade diferite de intensitate) — reprezentată grafic printr-o curbă
+de distribuţie de tip gaussian.
+
+211

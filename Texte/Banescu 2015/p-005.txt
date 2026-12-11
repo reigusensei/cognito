@@ -1,0 +1,39 @@
+CAPITOLUL 1
+
+Structura ADN
+
+ADN-ul este un macropolimer liniar alcătuit din unităţi repetitive
+deoxiribonucleotidice, având lungimea şi greutatea moleculară foarte mari.
+Rolul său principal este în stocarea informaţiei genetice, dar ADN-ul este
+responsabil şi pentru transmiterea și exprimarea informaţiei ereditare. Cantitatea
+de ADN este constantă la indivizii aceleiași specii, fiind diferită de la o specie la
+alta. De asemenea, cantitatea de material genetic este invariabilă în celulele
+somatice diploide ale unui individ.
+
+Structura primară a ADN
+
+Deoxiribonucleotidul reprezintă unitatea structurală de bază a ADN-ului,
+fiind o macromoleculă organică constituită din trei elemente: o bază azotată
+heterociclică, un glucid şi o grupare fosforică, unirea lor realizându-se prin
+legături covalente.
+Bazele
+
+azotate
+
+reprezintă
+
+partea
+
+variabilă
+
+din
+
+alcătuirea
+
+dezoxiribonucleotidului. În structura ADN-ului uman, bazele azotate pot fi
+purinice sau pirimidinice. Cele purinice conțin două heterocicluri cu azot și sunt
+reprezentate de adenină (A) şi guanină (G). În același timp, bazele azotate
+pirimidinice conțin un singur heterociclu cu azot, fiind reprezentate de timină
+
+(T) şi citozină (C). Prin legarea lor la carbonul din poziţia 1' al D-—2deoxiribozei, formează împreună cu aceasta o grupare nucleozidică (=
+nucleozid).

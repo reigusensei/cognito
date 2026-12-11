@@ -1,0 +1,32 @@
+valori, la descendenţi valoarea caracterului respectiv va fi apropiată de
+media manifestării).
+
+2. Ereditatea multifactorială cu prag
+Numeroase anomalii congenitale izolate si unele boli comune ale
+adultului au o distribuţie familială și nu respectă trasmiterea mendeliană. Ele
+prezintă o distribuție discontinuă/bimodală (unele persoane prezentând acel
+caracter anormal, altele nu), spre deosebire de caracterele cantitative care au o
+distribuţie continuă în populaţie. Astfel, geneticianul Falconer in 1971 a extins
+
+teoria poligenică în modelul eredității multifactoriale cu prag.
+Modelul eredității multifactoriale cu prag presupune:
+=
+
+o predispoziţie genetică la boală (influenţată de factorii genetici) prezintă
+variaţii în populaţie, cu distribuţie continuă (gaussiană). Adică, orice
+persoană dintr-o populaţie prezintă o predispoziţie la boală, mai mare sau
+mai mică.
+
+=
+
+există aşa numitul prag al acestei predispoziţii, dincolo de care boala se
+manifestă. Astfel, putem distinge în populație două fenotipuri distincte,
+sănătoși şi bolnavi.
+
+=
+
+acest model explică tendinţa de agregare a acestor boli în familie.
+
+Predispoziţia genetică
+
+213

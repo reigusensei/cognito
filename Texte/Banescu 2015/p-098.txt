@@ -1,0 +1,47 @@
+Potrivit „1000 Genomes Project” sunt în număr de 28.000 variantele
+
+structurale — ample porţiuni din genomul uman care diferă de la individ la
+individ — care au fost identificate în urma unei detaliate analize ADN a 185 de
+subiecţi.
+În funcţie de mărimea segmentului genomic implicat şi de numărul de gene
+localizate la nivelul acestuia, se poate produce:
+> boli mendeliene: boala polichistică renală autozomal dominantă (ADPKD),
+hemofilia (tip A), alfa şi beta talasemiile, boala Charcot-Marie-Tooth (tip
+
+1A), neurofibromatoza tip 1, atrofia musculară spinală, distrofia musculară
+Duchenne (DMD), hiperplazia congenitală de suprarenală, sindromul de
+insensibilitate la androgeni, boala Gaucher tip 1, cancerul colorectal non-
+
+polipozic ereditar (HNPCC, cunoscut și ca sindromul Lynch tip ID),
+discromatopsia pentru culoarea roşu/verde, etc.
+> un sindrom al genelor contigue — microdeleţii: sunt produse prin pierderea sau
+câştigul unor fragmente cromozomiale mici (1-4 Mb), care pot fi detectate
+
+numai prin tehnicile de analiză de citogenetică moleculară (de exemplu
+FISH, array CGH). Fenotipul sindroamelor cu microdeleţie este de obicei
+determinat de haploinsuficienţa uneia sau mai multor gene învecinate, situate
+în segmentul absent (de aceea, se mai numesc sindroame ale genelor
+
+contigue). Conform bazei de date DECIPHER2, se cunosc mai mult de 60 de
+asemenea sindroame (de exemplu: sindromul velo-cardio-facial cunoscut
+
+sub numele de sindrom DiGeorge, sindromul Williams, etc).
+> anomalii cromozomiale care interesează un braţ întreg (de exemplu inversii,
+izocromozom de braţ lung Xq).
+
+Mutaţiile cromozomiale
+Mutaţiile
+
+cromozomiale
+
+sunt
+
+modificări
+
+cromozomiale
+
+structurale
+
+(anomalii cromozomiale) care rezultă în urma unei erori de recombinare meiotică
+sau în urma reparării greşite a rupturilor cromozomiale. Dacă mutaţiile
+98

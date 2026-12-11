@@ -1,0 +1,38 @@
+Deşi acestea sunt mutații echilibrate şi nu afectează fenotipul, recent s-a
+dovedit faptul că pot avea consecinţe reproductive, stabilit fiind faptul că în 3-6 %
+dintre cuplurile sterile sau cu avorturi spontane repetate cel puţin o persoană din
+cuplu are o mutație neutră.
+
+Polimorfismele genetice sunt variaţii de secvență nucleotidică, sunt fără
+modificări fenotipice şi apar la >1% din populaţie. Acestea sunt responsabile de
+aspectele care diferenţiază persoanele între ele (variabilitate), culoarea ochilor, a
+părului, grupa sangvină (Al, A2,...), etc.
+La modul general acestea nu au efecte negative, sunt echilibrate şi nu
+afectează fenotipul fiind produse prin mutații neutre, dar unele dintre ele pot
+creşte riscul (susceptibilitatea) de a dezvolta o boală anume, mai mult de atât, pot
+fi implicate în evoluţia bolii sau în răspunsul la tratament (rezistenţă la tratament).
+Polimorfismul unui singur nucleotid (Single-nucleotide polymorphism,
+SNP) este pronunţat „snips ” şi este o variaţie în secvenţa ADN-ului genomic
+care după cum îi spune şi numele afectează un singur nucleotid. SNP-urile sunt
+clasificate în funcţie de locul în care se produce (tabelul nr.X VIII)
+O altă clasificarea a mutaţiilor le clasifică în: mutații favorabile şi mutații
+nefavorabile.
+Mutaţiile favorabile sunt rare, au permis adaptarea la mediu şi rezistența
+la anumite boli.
+Mutatiile nefavorabile (patogene) la rândul lor sunt clasificate după
+modul de apariţie în:
+> Mutaţii cu pierderea funcţiei
+> Mutatii cu câştig de funcţie
+Mutaţiile cu pierderea funcţiei sunt cele mai frecvente cauze de boală,
+acestea se pot produce prin multe mecanisme însă cele mai frecvente sunt:
+
+> Deleţiile | Produc modificarea cadrului de lectură („frameshift”)
+> Inserţiile |
+>
+
+Mutaţii nonsens
+
+>
+
+Mutaţii cu sens greşit („missense”).
+103

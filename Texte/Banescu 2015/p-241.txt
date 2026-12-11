@@ -1,0 +1,66 @@
+Y
+
+tratamentul simptomatic (încearcă să schimbe fenotipului clinic anormal),
+
+YV
+
+tratamentul tulburărilor metabolice sau biochimice,
+
+Y
+
+înlocuirea proteinei anormale,
+
+YV
+
+transplantele de organ (ficat, rinichi, etc) şi terapia celulară,
+
+V
+
+modularea expresiei genice şi
+
+Y
+
+Metodele de tratament care pot fi utilizate în bolile genetice pot fi:
+
+terapia genică.
+
+TERAPIA GENICĂ
+Terapia genică implică un transfer genic la nivelul organismului afectat
+
+şi obţinerea unor modificări terapeutice (acestea putând fi tranzitorii sau
+permanente) şi implică următoarele etape:
+> identificarea genei mutante şi a tipului mutaţiei;
+> stabilirea secvenţei genice;
+> sinteza in vitro sau ex vivo a genei ţintă — numită transgenă
+o
+
+transgenele sunt secvenţe de ADN codant, produse in vitro, pe baza
+tehnologiei
+
+ADN-ului
+
+recombinant,
+
+de
+
+către
+
+microorganisme
+
+(bacterii, levuri) prin inserarea în genomul celulei procariote a unei
+structuri artificiale de tip plasmidic;
+o
+
+se pot folosi şi minigene - acestea conţin doar fragmente din gena
+normală ( acestea au fost folosite în distrofia musculară Duchenne gena distrofinei, situaţie în care s-a dovedit că proteina păstrează
+activitate funcţională, chiar dacă sunt absenţi mai mulți exoni).
+
+> transferul unei genei sintetizate în organismul țintă/afectat (cu ajutorul unui
+vector viral sau nonviral);
+o
+
+vectorii virali - sunt reprezentaţi de virusurile naturale “sălbatice”
+care au fost modificate (adică au fost eliminate elementele genetice
+virale patogene, imunogene şi replicative şi în genomul viral a fost
+inserată gena de interes).
+241

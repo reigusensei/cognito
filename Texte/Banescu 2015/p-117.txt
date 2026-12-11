@@ -1,0 +1,36 @@
+O boală frecventă cauzată prin acest mecanism este cancerul colorectal
+
+non-polipozic ereditar, acesta are un mecanism mixt: suferă atât calea de
+recunoaştere a erorilor de replicare (MSH2) cât şi posibilitatea îndepărtării erorilor
+
+(MLH1). Acesta este responsabil de 5% dintre cazurile de cancer colorectal, dar se
+asociază cu un risc crescut de dezvoltare a unor neoplazii maligne cu alte
+localizări. Markerul principal al acestei boli este instabilitatea microsateliților
+
+(secvente di-, tri- sau tetranucleotidice înalt repetitive, dispersate în genom).
+
+Repararea bazelor modificate sau alterate după replicare
+Erorile ADN se pot produce în timpul replicării şi vor fi reparate prin
+procesul descris anterior sau, se pot produce după replicare prin acţiunea
+agenţilor endogeni, acestea fiind reparate prin mecanismul de excizie a bazelor
+(BER) iar cele produse prin agenţii mutageni exogeni (produc distorsiunea
+dublului helix prin legături încrucişate intra- sau inter- catenare) vor fi reparate
+prin excizia de nucleotide (NER figura nr.21)
+Repararea prin excizia bazei (BER) se produce prin următoarele etape:
+> modificarea chimică (cel mai frecvent prin dezaminare spontană ) sub
+
+acţiunea factorilor endogeni,
+> clivarea şi îndepărtarea acestei baze prin intervenţia ADN-glicozilazei,
+> rezultatul îl reprezintă apariţia unui situs abazic în ADN (fără o bază
+azotată ),
+
+» situsul abazic va fi recunoscut de către endonucleaza APEI (apurinic/
+apirimidinic endonuclease 1) care va cliva catena ADN pe flancul 5” al
+situsului abazic,
+> intervenţia ADN polimerazei f cu îndepărtarea reziduului 5'dezoxiribo-
+
+fosfat (dRp), inserarea nucleotidului corect (corespunzător, pe bază de
+complementaritate) şi recrutarea complexului ADN ligaza3- XRCCI care
+va reface continuitatea catenei.
+
+117

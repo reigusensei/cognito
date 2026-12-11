@@ -1,0 +1,78 @@
+4. Duplicaţiile sezmentare
+Sunt denumite și dupliconi şi reprezintă 5.5% din genomul nuclear. Sunt
+elemente repetitive netranspozabile și în număr mic de copii care se găsesc în
+blocuri (fragmente lungi), într-un singur loc sau în mai multe locuri. Dupliconii
+
+pot să aibă o localizare intracromozomială sau intercromozomială (pe
+cromozomi diferiți).
+Duplicaţiile segmentare, secvențe omoloage, cvasi-identice joacă un rol
+important în schimbul egal de segmente al crossing-over-ului din cursul
+meiozei, pe de cealaltă parte ele pot genera un crossing-over inegal cu formarea
+deleţiilor/duplicaţiilor şi ca urmare a acestora apariţia unor boli cromozomiale
+(Sindroamele Wiliams, DiGeorge) sau genice (Boala Charcot-Marie-Tooth).
+Dupliconii pot genera şi variaţii ale numărului de copii - CNV (toate aceste
+
+informaţii sunt descries în capitolul Variabilitatea genetică).
+5. Repetiţiile în tandem
+Aceste repetiţii sunt grupate (în tandem) în diferite regiuni din
+cromozomi. Lungimea acestor repetiţii stă la baza clasificării acestora în: ADN
+satelit, ADN minisatelit şi ADN microsatelit (tabelul nr. VI).
+
+Tabelul nr. VI Sepetţi în tandem
+
+Subip
+ni
+
+i
+N
+
+|
+
+.
+
+. Caraciristici |
+
+Sunt repetiţii scurte ( 1-15 pb ) de ADN, Repetiţia unui
+
+microsateli!
+
+dinucleotid,
+
+în
+
+special
+
+GT,
+
+duce la apariția
+
+(SSRs- simple
+
+microsateliților. Aceştia au o structură
+
+polimorfă şi o
+
+sequence repeats
+
+distribuţie uniformă în întregul genom uman.
+
+sau VNDR
+—
+
+În schiţa iniţială a genomului uman microsateliţii şi
+
+variable number of
+
+minisateliții au fost tratați împreună și într-o altă
+
+dinucleotides
+
+categorie fiind denumiti SSRs - 3% .
+
+repeats)
+
+53
+
+AC
+
+şi

@@ -1,0 +1,38 @@
+pentru majoritatea genelor se exprimă amele alele, şi cea maternă
+şi cea paternă),
+—
+
+prezenţa unor dinucleotide CpG la nivelul promotorului la nivelul cărora
+se poate produce metilarea, dar aceasta este dependentă de originea
+parentală,
+
+—
+
+existenţa unor molecule de ARN care sunt transcrise de pe catena ADN
+opusă (ARN antisens) — care au un rol important în reglarea expresiei
+acestor genc.
+
+Metilarea ADN
+Metilarea ADN-ului are un rol important în determinarea conformaţiei
+
+cromatinei şi deţine/reprezintă cheia eredității modificărilor epigenetice.
+Metilarea are loc la nivelul citozinei din poziţia 5? de la nivelul
+
+regiunilor bogate în dinucleotide CpG (numite “insule CpG”) prin adăugarea
+grupurilor “metil” şi formarea de 5-metil citozină în prezența unor ADNmetiltransferaze. Gruparea metil se dispune la nivelul marii incizuri a dublului
+helix, fiind accesibile proteinelor. Metilarea nu interesează toate insulele CpG,
+
+astfel la nivelul catenelor de ADN există dinucleotide CpG metilate cît şi
+nemetilate. După replicarea ADN, toate secvențele de pe catena nouă sunt inițial
+nemetilate. Dar prin intervenţia metiltransferazelor are loc metilarea insulelor
+CpG de pe catena nou sintetizată, şi anume aceasta interesează doar pe cele care
+
+sunt situate vizavi de insulelor CpG metilate de pe catena matriţă. Prin acest
+proces modelul de metilare se transmite de la celula mamă la celulele fiice.
+Metilarea ADN şi modificarea histonelor sunt interdependente. ADN-ul
+metilat fixează proteine care modifică histonele, iar histonele modificate
+
+acţionează ca şi situsuri de ancorare pentru matiltransferaze.
+Metilarea AND se asociază cu represia transcripției, respectiv cu represia
+expresiei genice
+72
