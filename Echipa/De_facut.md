@@ -40,6 +40,8 @@ Etapele se fac una după alta, fără date și fără pauze; ce nu depinde de et
 | **5. Celelalte materii** | În ordinea examenelor (o spune Andrei), fiecare în formatul ei. O planșă reală și o stație OSPE pilot, apoi extinderea lor. | toți trei, pe loturi: unul produce, altul verifică |
 | **6. Închiderea** | Fără funcții noi. Probă offline, restaurare în alt dosar, un capitol adăugat fără abonamentul mare, Ghidul și ediția testerilor la zi. | Octopus, Claude Code |
 
+**Biblioteca (decizia lui Andrei, 11.12):** în afară de Pașcanu, nimic din `Biblioteca/` nu intră în producție până nu o organizează Andrei. Etapele 4 și 5 pornesc când spune el.
+
 **În paralel, tot timpul:** Andrei studiază pe ce e deja verificat și semnalează din aplicație (⌘⇧N); semnalările intră în etapa în curs.
 
 ## Restanțe precise din Genetică
