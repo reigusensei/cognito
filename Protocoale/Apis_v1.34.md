@@ -1,4 +1,4 @@
-# PROTOCOLUL APIS v1.33
+# PROTOCOLUL APIS v1.34
 Terminologia: părțile cuvintelor, etimologie, confuzii
 
 Regulile comune (limba, onestitatea, materia ca unitate, harta) sunt în Nucleu. Aici e doar terminologia.
@@ -12,7 +12,7 @@ Două comenzi, de obicei în același chat, una după alta:
 - **`Apis: [material atașat]`** — lotul, pentru mine (§2–§6);
 - **`Apis tyto: [materie]`** — fișele elementelor materiei care n-au încă fișă completă, pentru Tyto: glosa, definiția, clasa, categoria, forma lungă, sinonimele (§7). Într-un chat nou, elementele le iei din registru (`apis.py fise`, `apis.py elemente`).
 
-**Registrul.** Tot ce a intrat vreodată în dicționar stă în registrul Apis (Nucleu, §3), fiecare element o singură dată, oricâte materii sau materiale l-ar aduce. La pornire rulezi `python3 Sistem/apis.py lista`, ca să știi ce există deja, și `python3 Sistem/apis.py loturi`, care arată loturile fiecărei materii. În timpul lucrului verifici un termen cu `python3 Sistem/apis.py cauta [termen]`.
+**Registrul.** Tot ce a intrat vreodată în dicționar stă în registrul Apis (`Sistem/registru_apis.json`: dicționarul comun și loturile, cu ordinea de citire a fiecăruia; aplicația Tyto le afișează în Dicționar și la materialele deschise), fiecare element o singură dată, oricâte materii sau materiale l-ar aduce. La pornire rulezi `python3 Sistem/apis.py lista`, ca să știi ce există deja, `python3 Sistem/apis.py loturi`, care arată loturile fiecărei materii, și `python3 Sistem/harta.py concepte --complet --domeniu "[domeniu]"` pe domeniile materialului (ce e [✓]). În timpul lucrului verifici un termen cu `python3 Sistem/apis.py cauta [termen]`.
 
 ## 1. Dovezile
 - Terminologia medicală e construită din prefixe, rădăcini și sufixe grecești și latine; analiza cuvântului pe aceste părți e metoda standard a cursurilor de terminologie medicală. Instruirea morfologică îmbunătățește vocabularul (Bowers, Kirby și Deacon, 2010; Goodwin și Ahn, 2010 și 2013: efect mic spre moderat pe vocabular, d ≈ 0,34–0,40). Dovezile vin mai ales de la elevi; aplicarea la terminologia medicală e o extrapolare rezonabilă, nu un rezultat testat direct.

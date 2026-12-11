@@ -1,4 +1,4 @@
-# Planul Cognito · 11 decembrie 2026, 22:25
+# Planul Cognito · 11 decembrie 2026, 22:55
 
 **Regula (Andrei, 11.12):** trei fire în paralel, sistemul AI primul. În fiecare fir, pașii vin unul după altul. Un fir are un singur agent odată. În date scrie un singur agent odată. Fără date de calendar.
 
@@ -21,7 +21,9 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 | 6 | Al doilea cititor: alt furnizor citește planul și sarcinile scrise de Octopus; părerea ajunge la Andrei în cuvinte simple | Gemini acum, GPT de marți | prima citire făcută (sarcina 43b); se repetă la fiecare plan sau sarcină mare |
 | 7 | Consumul: modelul ales pe sarcină (`Model:`, făcut în 46b); ce se încarcă la pornirea unei sarcini și producția la `Efort: medium`, sarcina 49: pornirea unei sesiuni Claude din coadă a scăzut de la circa 30,7 k la circa 13 k tokeni (estimat; se confirmă la următoarea sarcină); producția la `Efort: medium` nu s-a putut rula din sandbox și se măsoară la următorul capitol real, cerut direct cu `Efort: medium`; consumul unei sesiuni Corvus: citit de Gemini (sarcina 50): pornirea ar scădea de la 38 KB la circa 21 KB dacă salvarea, harta materiei, auditul și regulile echipei s-ar citi doar la nevoie | Claude Code, Gemini | 49 în coadă; împărțirea protocoalelor: aprobată de Andrei pe 11.12; ciornele le scrie Gemini (sarcina 53), le verifică și le aplică Octopus |
 
-**Ce mai trebuie ca firul 1 să se închidă (11.12, 22:25; Andrei: „tot ce ține de AI”, nimic din material până atunci):** MCP Cognito (sarcina 55); comparația verificatorilor, în locul lui Promptfoo (sarcina 56); proba RTK (instalat de Andrei pe 11.12; cifrele vin în raportul sarcinii 55); aplicarea împărțirii protocoalelor (după ciornele sarcinii 53), care dă și pachetul comun de pornire pentru cei trei asistenți (skill-ul comun); instrucțiunile Octopus la zi. MCP PubMed: acoperit de căutarea pe web a lui Octopus din chat; agenții din coadă n-au rețea. Proba cu un capitol real produs fără intervenție se face la primul capitol din firul 3, când se reia materialul.
+**Ce mai trebuie ca firul 1 să se închidă (11.12, 22:55; Andrei: „tot ce ține de AI”, nimic din material până atunci):** MCP Cognito (sarcina 55); comparația verificatorilor, în locul lui Promptfoo (sarcina 56); proba RTK (instalat de Andrei pe 11.12; cifrele vin în raportul sarcinii 55). MCP PubMed: acoperit de căutarea pe web a lui Octopus din chat; agenții din coadă n-au rețea. Proba cu un capitol real produs fără intervenție se face la primul capitol din firul 3, când se reia materialul.
+
+**Făcut pe 11.12, seara:** împărțirea protocoalelor în „pornire” și „la nevoie” (Nucleu v1.30, Corvus v3.13, Apis v1.34, Tyto v1.33, șase fișiere la nevoie; pornirea unei sesiuni Corvus: 40,1 KB → 26,9 KB). Pachetul de pornire e același pentru cei trei asistenți: `AGENTS.md`, Nucleul și protocolul cerut. Instrucțiunile Octopus sunt la zi (secțiunea „Planul și răspunsurile”).
 
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
@@ -60,7 +62,6 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 
 ## Ce așteaptă Andrei
 - Copia de lucru a sarcinii 47 a rămas (fișierele ei erau identice cu `main` la 21:40; de atunci `main` s-a mișcat): se poate arunca.
-- La aplicarea împărțirii protocoalelor: confirmarea celor cinci reparații de contradicții (sunt în sarcina 53).
 - Când pagina de stare cere „Închide Tyto și Tyto nou”: le închide, iar instalarea pornește singură (proba din sarcina 46b).
 - Unde face Corvus: cu GPT (de marți) sau cu Claude.
 - Care examen e primul.
@@ -68,7 +69,10 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 - GPT Pro: se cumpără când apare una dintre condițiile de mai jos.
 
 ## Protocoale, la zi
-- 11.12: Nucleu v1.29 (§3: punctul „Coada”, rolurile de acum, al doilea cititor), cu acordul lui Andrei. Ghidul `.md` e la zi; PDF-ul Ghidului rămâne cel din 10.12 până la refacerea Ghidului („După cele trei fire”).
+- 11.12: Nucleu v1.29 (§3: punctul „Coada”, rolurile de acum, al doilea cititor), cu acordul lui Andrei.
+- 11.12, seara: Nucleu v1.30, Corvus v3.13, Apis v1.34, Tyto v1.33 și fișierele citite la nevoie (`Salvare_harta.md`, `Audit.md`, `Corvus_harta_materiei.md`, `Corvus_final.md`, `Faze.md`, `Sistem_echipa.md`), cu acordul lui Andrei pentru cele cinci clarificări. De urmărit la prima sesiune Corvus: citește `Salvare_harta.md` înainte de bloc și `Corvus_harta_materiei.md` la un material nou.
+- De făcut de Octopus după ce se termină lucrul în curs la aplicație: în `Aplicatia/AGENTS.md` și `Tyto-nou/AGENTS.md`, regula „Echipa” trimite încă la Nucleu; acum e în `Protocoale/Sistem_echipa.md`. `Aplicatia/REGISTRU.md` trimite la Nucleu §3 pentru „Progresul pe bibliografie”, mutat tot acolo.
+- Ghidul `.md` e la zi; PDF-ul Ghidului rămâne cel din 10.12 până la refacerea Ghidului („După cele trei fire”).
 
 ## Schimbări de ordine
 - 11.12: sistemul AI trece primul, înaintea aplicației și a conținutului (Andrei).

@@ -75,7 +75,7 @@ Fiecare nume vine de la un comportament real, documentat științific, care seam
 
 1. În instrucțiunile proiectului pui un singur rând, care nu se mai schimbă la versiunile noi: „Instrucțiunile tale sunt în folderul Cognito, în `Protocoale/`: Nucleul (`Nucleu_vX.md`, singurul fișier Nucleu) și protocolul sistemului pe care îl pornesc. Citește Nucleul la începutul fiecărui chat și urmează-l. Dacă nu-l găsești, spune-mi înainte de orice.”
 2. Folderul Cognito, de pe calculator, e legat ca sursă a proiectului: protocoalele, harta și scripturile se citesc direct de acolo, deci nu urci nimic separat. De aceea pornești sesiunile de studiu din aplicația desktop, cu folderul Cognito atașat.
-3. În folder stă câte un singur fișier pe sistem; versiunile vechi se șterg.
+3. În folder stă câte un singur fișier pe sistem; versiunile vechi se șterg. Regulile care nu se aplică la fiecare sesiune (salvarea în hartă, construirea hărții materiei, finalul materialului, auditul, fazele 2–3) stau în fișiere separate, pe care asistentul le citește doar când ajunge la ele; așa, o sesiune pornește cu mai puțin text.
 4. Pentru Corvus alegi cel mai capabil model disponibil.
 5. Instalezi aplicația **Tyto** (fostul Tyto Lexic, același link): deschizi https://claude.ai/artifact/8dCrmyjMc9E8ZWsKJDsJsn în aplicația Claude pentru desktop și alegi „Install as app” din meniul artifactului (sau butonul din pagină). La prima deschidere îi dai acces complet și confirmi folderul Cognito.
 
@@ -262,11 +262,14 @@ Sistemul crește odată cu tine, în trei faze; treci la următoarea doar când 
 
 | Fișier | Versiune | Locul |
 |---|---|---|
-| Nucleu_v1.29.md | 1.29 | `Protocoale/` (instrucțiunile proiectului de studiu trimit la el) |
-| Corvus_v3.12.md | 3.12 (fostul Prometheus) | `Protocoale/` |
-| Tyto_v1.32.md | 1.32 (fostul ARES) | `Protocoale/` |
+| Nucleu_v1.30.md | 1.30 | `Protocoale/` (instrucțiunile proiectului de studiu trimit la el) |
+| Corvus_v3.13.md | 3.13 (fostul Prometheus) | `Protocoale/` |
+| Tyto_v1.33.md | 1.33 (fostul ARES) | `Protocoale/` |
 | Principii_invatare.md | — | `Protocoale/` (tehnicile de studiu și dovezile lor) |
-| Apis_v1.33.md | 1.33 | `Protocoale/` |
+| Apis_v1.34.md | 1.34 | `Protocoale/` |
+| Salvare_harta.md, Audit.md | — | `Protocoale/` (citite la `salvează` sau la finalul unui material, respectiv la `audit`) |
+| Corvus_harta_materiei.md, Corvus_final.md, Faze.md | — | `Protocoale/` (Corvus le citește la un material nou, la finalul materialului, la trecerea în faza 2 sau 3) |
+| Sistem_echipa.md | — | `Protocoale/` (echipa, coada, progresul pe bibliografie; se citește doar la lucrul la sistem) |
 | Changelog_sistem.md | — | `Protocoale/` (istoricul versiunilor tuturor protocoalelor; îl citește doar Octopus) |
 | Tyto | aplicație (Dicționar, Test în cinci moduri) | aplicația desktop, din artifactul Tyto |
 | harta.py, tyto.py, apis.py | — | `Sistem/` |
