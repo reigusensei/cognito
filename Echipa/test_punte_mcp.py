@@ -182,6 +182,45 @@ class ProbePunte(unittest.TestCase):
         self.assertEqual([], self.cere(p, "tools/list")["result"]["tools"])
         self.assertTrue(self.unealta(p, "stare")[1].startswith("Coada e oprită"))
 
+    def test_puntea_mesaje_stricate(self):
+        """Sarcina 66: aceleași intrări stricate ca la mcp_cognito.py; puntea răspunde cu eroare și continuă."""
+        p = self.porneste_puntea()
+        adanc = 1
+        for _ in range(40):
+            adanc = [adanc]
+        for caz, (date, cod, id_) in {
+                "name listă": (b'{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":["stare"]}}',
+                               -32602, 5),
+                "id cu surogat izolat": (b'{"jsonrpc":"2.0","id":"\\ud800","method":"ping"}', -32600, None),
+                "id obiect": (b'{"jsonrpc":"2.0","id":{"a":1},"method":"ping"}', -32600, None),
+                "imbricare peste interpretor": (b"[" * 200000 + b"]" * 200000, -32700, None),
+                "imbricare peste limită": (json.dumps({"jsonrpc": "2.0", "id": 8, "method": "ping",
+                                                       "params": {"x": adanc}}).encode(), -32600, None),
+                "mesaj prea mare": (b'{"x":"' + b"a" * (5 * 1024 * 1024) + b'"}', -32600, None)}.items():
+            p.stdin.write(date + b"\n")
+            p.stdin.flush()
+            r = json.loads(p.stdout.readline())
+            self.assertEqual((cod, id_), (r["error"]["code"], r.get("id")), caz)
+            self.assertEqual({}, self.cere(p, "ping")["result"], caz)
+        self.assertIsNone(p.poll())
+
+    def test_panoul_cereri_stricate(self):
+        """Sarcina 66: și partea panoului a punții (ServerPunte) refuză curat cererile stricate."""
+        server = self.server_punte()
+        cod = (self.punte / "cod").read_text().strip()
+        self.assertEqual({"eroare": "Cod lipsă sau greșit."}, self.trimite_brut(server, b"[" * 200000 + b"\n"))
+        self.assertEqual({"eroare": "Cerere nevalidă."}, self.trimite_brut(
+            server, json.dumps({"cod": cod, "unealta": "jurnal", "argumente": {"\ud800": 1}}).encode() + b"\n"))
+        self.assertEqual({"eroare": "Unealtă necunoscută: ['jurnal']."}, self.trimite_brut(
+            server, json.dumps({"cod": cod, "unealta": ["jurnal"], "argumente": {}}).encode() + b"\n"))
+        r = self.trimite_brut(server, json.dumps({"cod": cod, "unealta": "sarcina_noua", "argumente": {
+            "numar": "59", "nume": "x", "antet": {"Lucrător": "claude", "Dosar": ".."}, "titlu": "t",
+            "text": "t"}}).encode() + b"\n")
+        self.assertTrue(r["rezultat"]["isError"])
+        self.assertIn("doar dosarul Cognito", r["rezultat"]["content"][0]["text"])
+        self.assertEqual(["12-o-ciorna.md"], [x.name for x in (self.coada / "ciorne").iterdir()])
+        self.assertIsNone(self.panou.ultima)
+
     # --- legătura punte–panou, fără ascultare (socketpair) ----------------------------------
     def server_punte(self):
         cognito = mcp_cognito.Cognito(self.dosar, self.panou)

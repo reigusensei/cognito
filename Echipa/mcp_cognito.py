@@ -61,7 +61,7 @@ LIMITA_INTRARE = 30000                    # caractere dintr-o intrare de jurnal
 LIMITA_TEXT_CIORNA = 100000
 CAMPURI_ANTET = ("Lucrător", "Efort", "Dosar", "Depinde de", "Tip", "Profil", "Număr", "Text OCR", "Pagini",
                  "Producător", "Sursa", "Părți", dirijor.CAMP_SCRIERI, dirijor.CAMP_PRIORITATE,
-                 dirijor.CAMP_CONSTRUIRE, dirijor.CAMP_MODEL)        # aceleași ca în Dirijor.sarcina
+                 dirijor.CAMP_CONSTRUIRE, dirijor.CAMP_MODEL, dirijor.CAMP_FISIERE)   # ca în Dirijor.sarcina
 NUME_CIORNA = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 CHEI_ORA = ("inceput", "terminat", "publicat_la", "reluare", "la", "de_la")
 ACTIUNE = "ACȚIUNE (schimbă starea cozii; cere acordul lui Andrei la fiecare apel). "
@@ -74,6 +74,65 @@ PUNTE = Path(__file__).resolve().with_name("punte_mcp.py")
 DOSAR_PUNTE = os.environ.get("COGNITO_PUNTE", "~/.cognito")
 LIMITA_CERERE_PUNTE = 1024 * 1024          # octeți; o ciornă are cel mult 100000 de caractere
 TIMP_CERERE_PUNTE = 30                      # secunde pentru citirea cererii
+# Sarcina 66 (revizia GPT): un mesaj stricat primește o eroare JSON-RPC, iar serverul continuă.
+LIMITA_MESAJ = 4 * 1024 * 1024              # octeți pe linie (o ciornă: 100000 de caractere, oricum escapate)
+ADANCIME_MAXIMA = 32                        # imbricarea obiectelor și listelor dintr-un mesaj
+
+
+def problema_json(valoare):
+    """None dacă mesajul decodat se poate trata; altfel motivul (imbricare prea adâncă, surogat Unicode izolat,
+    pe care UTF-8 nu-l poate scrie înapoi). Fără recursie, ca să nu cadă chiar verificarea."""
+    stiva = [(valoare, 1)]
+    while stiva:
+        v, adancime = stiva.pop()
+        if adancime > ADANCIME_MAXIMA:
+            return f"imbricare mai adâncă de {ADANCIME_MAXIMA}"
+        if isinstance(v, dict):
+            stiva.extend((x, adancime + 1) for x in v.values())
+            stiva.extend((k, adancime) for k in v)
+        elif isinstance(v, list):
+            stiva.extend((x, adancime + 1) for x in v)
+        elif isinstance(v, str):
+            try:
+                v.encode("utf-8")
+            except UnicodeEncodeError:
+                return "text cu surogat Unicode izolat"
+    return None
+
+
+def id_valid(id_):
+    """JSON-RPC: identificatorul e șir, număr sau null."""
+    return id_ is None or isinstance(id_, str) or (isinstance(id_, (int, float)) and not isinstance(id_, bool))
+
+
+def linii_limitate(intrare, limita=LIMITA_MESAJ):
+    """Liniile intrării; o linie mai lungă decât limita se sare întreagă și apare ca None."""
+    while True:
+        linie = intrare.readline(limita + 1)
+        if not linie:
+            return
+        if len(linie) > limita and not linie.endswith(b"\n"):
+            while True:
+                rest = intrare.readline(limita + 1)
+                if not rest or rest.endswith(b"\n"):
+                    break
+            yield None
+            continue
+        yield linie
+
+
+def decodeaza(linie):
+    """(mesaj, None) sau (None, eroare JSON-RPC) pentru o linie din intrare (sau None, linie prea lungă)."""
+    if linie is None:
+        return None, Server.eroare(None, -32600, f"Mesaj prea mare (peste {LIMITA_MESAJ} octeți).")
+    try:
+        mesaj = json.loads(linie)
+    except (ValueError, RecursionError):            # UnicodeDecodeError e tot ValueError
+        return None, Server.eroare(None, -32700, "JSON nevalid.")
+    motiv = problema_json(mesaj)
+    if motiv:
+        return None, Server.eroare(None, -32600, f"Cerere nevalidă: {motiv}.")
+    return mesaj, None
 
 
 class EroareUnealta(Exception):
@@ -343,6 +402,13 @@ class Cognito:
             linii.append(f"{camp}: {valoare.strip()}")
         if "Lucrător" not in antet:
             raise EroareUnealta("Antetul cere câmpul Lucrător.")
+        if "Dosar" in antet:
+            dosar = Path(antet["Dosar"].strip()).expanduser()
+            if not dosar.is_absolute():
+                dosar = self.d.radacina / dosar
+            if dosar.resolve() != self.d.radacina.resolve():
+                raise EroareUnealta(f"Dosar: se acceptă doar dosarul Cognito ({self.d.radacina}) sau câmpul lipsă; "
+                                    f"„{antet['Dosar'].strip()}” nu e el. Nu am scris nimic.")
         for dep in re.split(r"[,\s]+", antet.get("Depinde de", "").strip()):
             if dep and not dirijor.NUMAR.fullmatch(dep):
                 raise EroareUnealta(f"Depinde de: „{dep}” nu e un număr de sarcină.")
@@ -363,25 +429,61 @@ class Cognito:
         if motiv:
             raise EroareUnealta(f"Dirijorul n-ar putea citi ciorna ca sarcină: {motiv} Nu am scris nimic.")
 
-        ciorne.mkdir(mode=0o700, exist_ok=True)
-        if ciorne.is_symlink() or ciorne.resolve() != self.d.coada.resolve() / "ciorne":
-            raise EroareUnealta("Echipa/Coada/ciorne/ nu e un dosar obișnuit; nu scriu.")
         tinta = ciorne / f"{nr}-{nume}.md"
-        if tinta.resolve().parent != ciorne.resolve():
-            raise EroareUnealta("Calea ciornei iese din Echipa/Coada/ciorne/; nu scriu.")
-        temporar = ciorne / f".{nr}-{nume}.{uuid4().hex}.tmp"
+        # Sarcina 66: de la rădăcină în jos, fiecare dosar se deschide fără a urma legături simbolice, iar
+        # scrierea, publicarea și curățarea se fac față de descriptorul dosarului ciorne/, nu pe drum: dosarul
+        # nu poate fi redirecționat între verificare și scriere.
+        fd = self.dosar_ciorne()
+        temporar = f".{nr}-{nume}.{uuid4().hex}.tmp"
         try:
-            with temporar.open("x", encoding="utf-8") as f:
-                f.write(continut)
-                f.flush()
-                os.fsync(f.fileno())
-            os.link(temporar, tinta)          # eșuează dacă ținta există: nicio suprascriere, nici la cursă
-        except FileExistsError:
-            raise EroareUnealta(f"Există deja {tinta.name}; nu suprascriu.") from None
+            try:
+                ft = os.open(temporar, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o644, dir_fd=fd)
+                with os.fdopen(ft, "w", encoding="utf-8") as f:
+                    f.write(continut)
+                    f.flush()
+                    os.fsync(f.fileno())
+                # eșuează dacă ținta există: nicio suprascriere, nici la cursă
+                os.link(temporar, tinta.name, src_dir_fd=fd, dst_dir_fd=fd, follow_symlinks=False)
+            except FileExistsError:
+                raise EroareUnealta(f"Există deja {tinta.name}; nu suprascriu.") from None
+            finally:
+                try:
+                    os.unlink(temporar, dir_fd=fd)
+                except FileNotFoundError:
+                    pass
         finally:
-            temporar.unlink(missing_ok=True)
+            os.close(fd)
         return {"ok": True, "ciorna": str(tinta.relative_to(self.d.radacina)),
                 "text": f"Ciorna {nr} e scrisă și nepornită; o pornește porneste_ciorna sau butonul din panou."}
+
+    def dosar_ciorne(self):
+        """Descriptorul dosarului Echipa/Coada/ciorne/ (creat, dacă lipsește), deschis componentă cu componentă
+        de la rădăcina Cognito, fără a urma vreo legătură simbolică."""
+        try:
+            parti = self.d.coada.relative_to(self.d.radacina).parts + ("ciorne",)
+        except ValueError:
+            raise EroareUnealta("Coada nu e în dosarul Cognito; nu scriu.") from None
+        fd = os.open(self.d.radacina, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            for i, parte in enumerate(parti):
+                fanioane = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+                try:
+                    nou = os.open(parte, fanioane, dir_fd=fd)
+                except FileNotFoundError:
+                    if i != len(parti) - 1:
+                        raise
+                    try:
+                        os.mkdir(parte, 0o700, dir_fd=fd)
+                    except FileExistsError:
+                        pass
+                    nou = os.open(parte, fanioane, dir_fd=fd)
+                os.close(fd)
+                fd = nou
+        except OSError as e:
+            os.close(fd)
+            raise EroareUnealta(f"{'/'.join(parti)}/ nu e un dosar obișnuit (legătură simbolică sau lipsă: "
+                                f"{e.strerror or e}); nu scriu.") from None
+        return fd
 
     def apeleaza(self, nume, argumente):
         if nume == "stare":
@@ -408,9 +510,12 @@ class Server:
         self.scriere = threading.Lock()
 
     def trimite(self, mesaj):
-        date = json.dumps(mesaj, ensure_ascii=False, separators=(",", ":")) + "\n"
+        try:
+            date = (json.dumps(mesaj, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+        except UnicodeEncodeError:                  # surogat izolat într-un rezultat: escapat, tot JSON valid
+            date = (json.dumps(mesaj, ensure_ascii=True, separators=(",", ":")) + "\n").encode("ascii")
         with self.scriere:
-            self.iesire.write(date.encode("utf-8"))
+            self.iesire.write(date)
             self.iesire.flush()
 
     @staticmethod
@@ -419,7 +524,7 @@ class Server:
 
     def apel_unealta(self, params):
         nume = params.get("name")
-        unealta_ = DUPA_NUME.get(nume)
+        unealta_ = DUPA_NUME.get(nume) if isinstance(nume, str) else None
         if unealta_ is None:
             return None
         argumente = params.get("arguments") or {}
@@ -439,10 +544,13 @@ class Server:
         if not isinstance(mesaj, dict) or mesaj.get("jsonrpc") != "2.0" or not isinstance(mesaj.get("method"), str):
             if isinstance(mesaj, dict) and "method" not in mesaj and ("result" in mesaj or "error" in mesaj):
                 return None                         # răspuns al clientului la ceva ce n-am cerut: ignorat
-            return self.eroare(mesaj.get("id") if isinstance(mesaj, dict) else None, -32600, "Cerere nevalidă.")
+            id_ = mesaj.get("id") if isinstance(mesaj, dict) else None
+            return self.eroare(id_ if id_valid(id_) else None, -32600, "Cerere nevalidă.")
         if "id" not in mesaj:
             return None                             # notificare (initialized, cancelled…)
         id_, metoda, params = mesaj["id"], mesaj["method"], mesaj.get("params") or {}
+        if not id_valid(id_):
+            return self.eroare(None, -32600, "id trebuie să fie șir, număr sau null.")
         if not isinstance(params, dict):
             return self.eroare(id_, -32602, "params trebuie să fie un obiect.")
         if metoda == "initialize":
@@ -457,31 +565,39 @@ class Server:
         elif metoda == "tools/call":
             rezultat = self.apel_unealta(params)
             if rezultat is None:
-                return self.eroare(id_, -32602, f"Unealtă necunoscută: {params.get('name')!r}.")
+                return self.eroare(id_, -32602, f"Unealtă necunoscută: {str(params.get('name'))[:100]!r}.")
         else:
             return self.eroare(id_, -32601, f"Metodă necunoscută: {metoda}.")
         return {"jsonrpc": "2.0", "id": id_, "result": rezultat}
 
+    def raspuns_sigur(self, mesaj):
+        """Ca raspuns, dar orice excepție devine eroare JSON-RPC: un mesaj nu poate opri serverul."""
+        try:
+            return self.raspuns(mesaj)
+        except Exception as e:
+            id_ = mesaj.get("id") if isinstance(mesaj, dict) else None
+            return self.eroare(id_ if id_valid(id_) and problema_json(id_) is None else None, -32603,
+                               f"Eroare internă: {type(e).__name__}.")
+
     def trateaza(self, mesaj):
         if isinstance(mesaj, list):                 # lot JSON-RPC (2025-03-26)
-            raspunsuri = [r for r in map(self.raspuns, mesaj) if r is not None] if mesaj else \
+            raspunsuri = [r for r in map(self.raspuns_sigur, mesaj) if r is not None] if mesaj else \
                 [self.eroare(None, -32600, "Lot gol.")]
             if raspunsuri:
                 self.trimite(raspunsuri)
             return
-        r = self.raspuns(mesaj)
+        r = self.raspuns_sigur(mesaj)
         if r is not None:
             self.trimite(r)
 
     def ruleaza(self):
         fire = []
-        for linie in self.intrare:
-            if not linie.strip():
+        for linie in linii_limitate(self.intrare):
+            if linie is not None and not linie.strip():
                 continue
-            try:
-                mesaj = json.loads(linie)
-            except ValueError:
-                self.trimite(self.eroare(None, -32700, "JSON nevalid."))
+            mesaj, eroare = decodeaza(linie)
+            if eroare:
+                self.trimite(eroare)
                 continue
             # Apelurile de unelte (o acțiune poate dura minute) rulează separat; restul, pe loc.
             if isinstance(mesaj, dict) and mesaj.get("method") == "tools/call":
@@ -556,7 +672,11 @@ class CererePunte(socketserver.StreamRequestHandler):
         except OSError:
             return
         self.connection.settimeout(None)
-        self.wfile.write((json.dumps(self.server.raspunde(linie), ensure_ascii=False) + "\n").encode("utf-8"))
+        try:
+            raspuns = self.server.raspunde(linie)
+        except Exception as e:                      # o cerere stricată nu oprește firul cu o excepție nefinisată
+            raspuns = {"eroare": f"Eroare internă: {type(e).__name__}."}
+        self.wfile.write((json.dumps(raspuns, ensure_ascii=True) + "\n").encode("ascii"))
 
 
 class ServerPunte(socketserver.ThreadingUnixStreamServer):
@@ -570,7 +690,14 @@ class ServerPunte(socketserver.ThreadingUnixStreamServer):
     def raspunde(self, linie):
         if len(linie) > LIMITA_CERERE_PUNTE:
             return {"eroare": "Cerere prea mare."}
-        cerere = dirijor.obiect(linie.decode("utf-8", errors="replace"))
+        try:
+            cerere = json.loads(linie.decode("utf-8", errors="replace"))
+        except (ValueError, RecursionError):
+            cerere = {}
+        if not isinstance(cerere, dict):
+            cerere = {}
+        if problema_json(cerere):
+            return {"eroare": "Cerere nevalidă."}
         try:
             cod = self.cod_fisier.read_text(encoding="utf-8").strip()
         except OSError:

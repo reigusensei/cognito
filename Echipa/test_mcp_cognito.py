@@ -9,6 +9,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 SERVER = Path(__file__).with_name("mcp_cognito.py")
 TABLOU = {
@@ -193,6 +194,10 @@ class ProbeMcp(unittest.TestCase):
             "antet pe mai multe rânduri": {"numar": "59", "antet": {"Lucrător": "claude\n# Titlu"}},
             "dependență nevalidă": {"numar": "59", "antet": {"Lucrător": "claude", "Depinde de": "../1"}},
             "text gol": {"numar": "59", "text": "  "},
+            "dosar părinte": {"numar": "59", "antet": {"Lucrător": "claude", "Dosar": ".."}},
+            "dosar străin": {"numar": "59", "antet": {"Lucrător": "claude", "Dosar": "/tmp"}},
+            "dosar ocolit": {"numar": "59", "antet": {"Lucrător": "claude", "Dosar": "Echipa/../.."}},
+            "schimbă în afară": {"numar": "59", "antet": {"Lucrător": "codex", "Schimbă": "../x"}},
         }
         for caz, schimbari in refuzuri.items():
             eroare, text = self.unealta("sarcina_noua", **{**buna, **schimbari})
@@ -203,6 +208,113 @@ class ProbeMcp(unittest.TestCase):
                          f.read_text(encoding="utf-8"))                         # nesuprascrisă
         self.assertEqual({"12-o-ciorna.md", "58-proba-noua.md"}, {x.name for x in (self.coada / "ciorne").iterdir()})
         self.assertFalse((self.dosar / "Sistem").exists())
+        # Sarcina 66: Dosar doar Cognito; refuzul spune limpede de ce.
+        eroare, text = self.unealta("sarcina_noua", **{**buna, "numar": "59", "antet": {"Lucrător": "claude",
+                                                                                      "Dosar": ".."}})
+        self.assertTrue(eroare)
+        self.assertIn("se acceptă doar dosarul Cognito", text)
+        for nr, dosar in (("60", str(self.dosar)), ("61", "."), ("62", "Echipa/..")):
+            eroare, r = self.unealta("sarcina_noua", **{**buna, "numar": nr, "antet": {"Lucrător": "codex",
+                                                                                       "Dosar": dosar,
+                                                                                       "Schimbă": "Echipa/x.md"}})
+            self.assertFalse(eroare, (dosar, r))
+
+    def brut(self, date):
+        self.proces.stdin.write(date + b"\n")
+        self.proces.stdin.flush()
+        linie = self.proces.stdout.readline()
+        self.assertTrue(linie, self.proces.stderr.read().decode() if self.proces.poll() is not None else "fără răspuns")
+        return json.loads(linie)
+
+    def test_mesaje_stricate(self):
+        """Sarcina 66 (revizia GPT): fiecare intrare stricată primește o eroare JSON-RPC, iar serverul continuă."""
+        self.initializeaza()
+        adanc = 1
+        for _ in range(40):
+            adanc = [adanc]
+        cazuri = {
+            "name listă": (b'{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":["stare"]}}', -32602, 5),
+            "name obiect": (b'{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":{"a":1}}}', -32602, 6),
+            "id cu surogat izolat": (b'{"jsonrpc":"2.0","id":"\\ud800","method":"ping"}', -32600, None),
+            "id obiect": (b'{"jsonrpc":"2.0","id":{"a":[1]},"method":"ping"}', -32600, None),
+            "argument cu surogat": (b'{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"jurnal",'
+                                    b'"arguments":{"\\udfff":1}}}', -32600, None),
+            "imbricare peste interpretor": (b"[" * 200000 + b"]" * 200000, -32700, None),
+            "imbricare peste limită": (json.dumps({"jsonrpc": "2.0", "id": 8, "method": "ping",
+                                                   "params": {"x": adanc}}).encode(), -32600, None),
+            "UTF-8 stricat": (b'{"jsonrpc":"2.0","id":9,"method":"\xff"}', -32700, None),
+            "mesaj prea mare": (b'{"x":"' + b"a" * (5 * 1024 * 1024) + b'"}', -32600, None),
+        }
+        for caz, (date, cod, id_) in cazuri.items():
+            r = self.brut(date)
+            self.assertEqual((cod, id_), (r["error"]["code"], r.get("id")), caz)
+            self.assertEqual({}, self.cere("ping")["result"], caz)                # serverul continuă
+        r = self.brut(b'[{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":["a"]}},'
+                      b'{"jsonrpc":"2.0","id":11,"method":"ping"}]')               # în lot, ca în revizie
+        self.assertEqual([(10, -32602), (11, None)], [(x["id"], x.get("error", {}).get("code")) for x in r])
+        self.assertFalse(self.unealta("jurnal", n=1)[0])
+        self.assertIsNone(self.proces.poll())
+
+
+class ProbeCiorna(unittest.TestCase):
+    """Sarcina 66: ciorna nu se scrie printr-o legătură simbolică, nici dacă dosarul e înlocuit după verificare."""
+
+    def setUp(self):
+        self.dosar = Path(tempfile.mkdtemp(prefix="cognito-mcp-", dir="/tmp")).resolve()
+        self.addCleanup(shutil.rmtree, self.dosar, True)
+        self.coada = self.dosar / "Echipa/Coada"
+        (self.coada / "ciorne").mkdir(parents=True)
+        (self.coada / "stare").mkdir()
+        (self.coada / "_comun.md").write_text("Reguli de probă.\n", encoding="utf-8")
+        self.afara = self.dosar.parent / (self.dosar.name + "-afara")
+        self.afara.mkdir()
+        self.addCleanup(shutil.rmtree, self.afara, True)
+        mediu = patch.dict(os.environ, {"COGNITO_FARA_ANUNT": "1", "COGNITO_FARA_PANOU": "1", "COGNITO_CODEXBAR": ""})
+        mediu.start()
+        self.addCleanup(mediu.stop)
+        sys.path.insert(0, str(SERVER.parent))
+        import mcp_cognito
+        self.m = mcp_cognito
+        self.c = mcp_cognito.Cognito(self.dosar)
+
+    def scrie(self, nr="70"):
+        return self.c.sarcina_noua(nr, "proba", {"Lucrător": "claude"}, "Probă", "Text.")
+
+    def inlocuieste(self, cale):
+        cale.rename(cale.with_name(cale.name + "-vechi"))
+        cale.symlink_to(self.afara, target_is_directory=True)
+
+    def test_ciorne_legatura(self):
+        self.assertTrue(self.scrie("69")["ok"])
+        self.inlocuieste(self.coada / "ciorne")
+        with self.assertRaises(self.m.EroareUnealta) as e:
+            self.scrie()
+        self.assertIn("nu e un dosar obișnuit", str(e.exception))
+        self.assertEqual([], list(self.afara.iterdir()))
+
+    def test_coada_legatura(self):
+        (self.afara / "ciorne").mkdir()
+        self.inlocuieste(self.coada)
+        with self.assertRaises(self.m.EroareUnealta):
+            self.scrie()
+        self.assertEqual([], list((self.afara / "ciorne").iterdir()))
+
+    def test_inlocuit_intre_verificare_si_scriere(self):
+        citibila = self.m.Cognito.citibila
+
+        def si_inlocuieste(c, cale, nr):
+            motiv = citibila(c, cale, nr)
+            self.inlocuieste(self.coada / "ciorne")                            # cursa, după verificare
+            return motiv
+        with patch.object(self.m.Cognito, "citibila", si_inlocuieste), self.assertRaises(self.m.EroareUnealta):
+            self.scrie()
+        self.assertEqual([], list(self.afara.iterdir()))
+        self.assertEqual([], list((self.coada / "ciorne-vechi").iterdir()))
+
+    def test_dosar_ciorne_lipsa_se_creeaza(self):
+        (self.coada / "ciorne").rmdir()
+        self.assertTrue(self.scrie()["ok"])
+        self.assertTrue((self.coada / "ciorne/70-proba.md").is_file())
 
 
 if __name__ == "__main__":

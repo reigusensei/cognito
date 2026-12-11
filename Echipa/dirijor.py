@@ -236,6 +236,13 @@ COPII_PASTRATE = 10
 FISIERE_DATE = ("Sistem/cognito.db", "Sistem/cognito.db-wal", "Sistem/registru_apis.json",
                 "Sistem/date.json", "Sistem/lexic.json")
 FARA_AMPRENTA = ("Echipa/Stare.md", "Echipa/Consum.tsv", "Echipa/Coada/stare/", "Echipa/PAUZA")
+# Sarcina 66: sandboxul lui Codex nu scrie în .git, deci commitul unei sarcini codex cu text liber îl face dirijorul,
+# doar dacă sarcina a schimbat numai fișierele permise: jurnalul (raportul) și cele din „Schimbă: a, b/”
+# (căi față de dosarul sarcinii; cu „/” la final, tot dosarul). Ce scrie dirijorul însuși, datele (păzite separat)
+# și urmele sesiunilor (.claude/) nu se socotesc ale sarcinii.
+CAMP_FISIERE = "Schimbă"
+PERMISE_CODEX = ("Echipa/Jurnal.md",)
+NESOCOTITE_CODEX = FARA_AMPRENTA + FISIERE_DATE + (".claude/",)
 # Producția în apeluri fără unelte (sarcina 36). Numele merg în `generat_de`, ca verificarea să afle furnizorul.
 PRODUCATORI = {"agy": "Gemini", "claude": "Claude"}
 # Câmpurile capitolului pe părți: „una” cere tot capitolul într-un răspuns; „feluri” îl cere în trei apeluri.
@@ -341,6 +348,15 @@ def stare_depozit(top):
         if len(intrare) > 3:
             fisiere[intrare[3:]] = amprenta_fisier(Path(top) / intrare[3:])
     return {"ramura": git_depozit(top, "rev-parse", "--abbrev-ref", "HEAD").strip(), "fisiere": fisiere}
+
+
+def instantaneu_dosar_git(dosar):
+    """Sarcina 66: {top, ramura, fisiere} al depozitului Git al dosarului, sau None dacă dosarul nu e în Git."""
+    r = comanda("git", "-C", str(dosar), "rev-parse", "--show-toplevel", timeout=60)
+    if r.returncode:
+        return None
+    top = r.stdout.strip()
+    return {"top": top, **stare_depozit(top)}
 
 
 def operatie_git(top):
@@ -540,6 +556,7 @@ class Sarcina:
     construieste: tuple = ()
     model: str = ""
     configuratii: tuple = ()
+    fisiere: tuple = ()                   # „Schimbă:” (sarcina 66)
 
     @property
     def text_liber(self):
@@ -1406,7 +1423,7 @@ class Dirijor:
                 camp, _, valoare = linie.partition(":")
                 if camp in ("Lucrător", "Efort", "Dosar", "Depinde de", "Tip", "Profil", "Număr",
                             "Text OCR", "Pagini", "Producător", "Sursa", "Părți", CAMP_SCRIERI,
-                            CAMP_PRIORITATE, CAMP_CONSTRUIRE, CAMP_MODEL, CAMP_CONFIGURATII):
+                            CAMP_PRIORITATE, CAMP_CONSTRUIRE, CAMP_MODEL, CAMP_CONFIGURATII, CAMP_FISIERE):
                     antet[camp] = valoare.strip()
         tip = antet.get("Tip", "")
         profil = antet.get("Profil", "")
@@ -1479,9 +1496,17 @@ class Dirijor:
                           and tip not in ("verificare", "productie", "apis-local", "comparatie")):
             raise ValueError(f"{CAMP_MODEL} se dă doar la claude sau codex, la o sarcină cu text liber, ca nume "
                              f"de model fără spații (de pildă sonnet), în {f.name}.")
+        fisiere = tuple(dict.fromkeys(filter(None, (x.strip() for x in antet.get(CAMP_FISIERE, "").split(",")))))
+        for cale in fisiere:
+            parti = cale.split("/")
+            if cale.startswith(("/", "~")) or ".." in parti or "." in parti[:-1] or "\\" in cale:
+                raise ValueError(f"{CAMP_FISIERE}: „{cale}” trebuie să fie o cale relativă, în dosarul sarcinii, "
+                                 f"în {f.name}.")
+        if fisiere and tip in ("verificare", "productie", "apis-local", "comparatie"):
+            raise ValueError(f"{CAMP_FISIERE} se dă doar la o sarcină cu text liber, în {f.name}.")
         return Sarcina(nr, f, lucrator, efort, dosar, list(dict.fromkeys(filter(None, depinde))),
                        tip, profil, numar, text_ocr, pagini, producator, sursa, impartire, scrieri == "da",
-                       prioritate == "sistem", CONSTRUIRI.get(construire, ()), model, configuratii)
+                       prioritate == "sistem", CONSTRUIRI.get(construire, ()), model, configuratii, fisiere)
 
     def pregateste_verificare(self, s):
         rezultat = comanda(sys.executable, str(s.dosar / "Sistem/pachet_verificare.py"),
@@ -2555,7 +2580,7 @@ class Dirijor:
                     # Nimic de păstrat: pornește din nou, eventual cu alt lucrător sau efort din fișier.
                     stare["incercari_anterioare"] = stare.get("incercari_anterioare", []) + stare.pop("incercari", [])
                     for camp in ("sesiune", "lucrator", "efort", "verificare", "apis_local", "inlocuit", "log",
-                                 "depozite_inainte"):
+                                 "depozite_inainte", "cognito_inainte"):
                         stare.pop(camp, None)
                 if "pachet" in stare and not Path(stare["pachet"]).is_dir():
                     for camp in ("pachet", "sablon_verdicte", "chei_fixate"):
@@ -2949,6 +2974,93 @@ class Dirijor:
         self.salveaza(s.nr, stare)
         return None
 
+    def permise_codex(self, s, top):
+        """Căile (față de rădăcina depozitului) pe care sarcina codex le poate schimba; cele cu „/” sunt dosare."""
+        try:
+            baza = Path(os.path.relpath(s.dosar.resolve(), Path(top).resolve())).as_posix()
+        except ValueError:
+            baza = "."
+        baza = "" if baza == "." else baza + "/"
+        return tuple(baza + x for x in PERMISE_CODEX + s.fisiere)
+
+    def comite_codex(self, s, stare):
+        """Sarcina 66: commitul unei sarcini codex cu text liber, făcut de dirijor (sandboxul lui Codex nu scrie
+        în .git). Doar dacă fișierele schimbate de sarcină sunt toate permise și niciunul nu era deja modificat
+        înainte; altfel sarcina merge la „De decis” (fel „commit”), ca la sarcina 58. None: gata sau nimic de făcut."""
+        if "cognito_inainte" in stare and stare["cognito_inainte"] is None:
+            return None                              # dosarul nu e într-un depozit Git
+        c = stare.setdefault("commit", {})
+        if c.get("sarit"):
+            return None
+        gata = c.setdefault("gata", {})
+        inainte = stare.get("cognito_inainte")
+        cu_tot = c.get("cu_tot", False)
+        mesaj = f"{self.titlu(s.nr)} (sarcina {s.nr})"
+        top = str(s.dosar)
+
+        def esuat(motiv, fisiere=()):
+            c["esuat"] = {"depozit": top, "motiv": motiv, "fisiere": list(fisiere), "codex": True}
+            stare.update(faza="neconfirmat", fara_scrieri=True, motiv=(
+                f"Lucrul e gata, dar commitul în {top} nu l-am făcut: {motiv}"
+                + (" Fișiere în joc: " + ", ".join(fisiere[:8]) + ("…" if len(fisiere) > 8 else "") + "."
+                   if fisiere else "")))
+            self.salveaza(s.nr, stare)
+            print(stare["motiv"], flush=True)
+            return 1
+
+        try:
+            if inainte is None:
+                acum = instantaneu_dosar_git(s.dosar)
+                if acum is None:
+                    return None
+            else:
+                acum = {"top": inainte["top"], **stare_depozit(inainte["top"])}
+            top = acum["top"]
+            if top in gata:
+                return None
+            permise = self.permise_codex(s, top)
+
+            def permis(f):
+                return any(f == p or (p.endswith("/") and f.startswith(p)) for p in permise)
+
+            operatie = operatie_git(top)
+            if operatie:
+                return esuat(f"depozitul e în mijlocul unei alte operații ({operatie}).")
+            if inainte is None:
+                schimbate = sorted(f for f in acum["fisiere"] if permis(f))
+                if not cu_tot:
+                    return esuat("starea dinainte de sarcină nu e cunoscută, deci nu se știe care fișiere sunt "
+                                 "ale ei.", schimbate)
+            else:
+                schimbate = sorted(f for f, h in acum["fisiere"].items()
+                                   if inainte["fisiere"].get(f) != h and not f.startswith(NESOCOTITE_CODEX))
+                straine = [f for f in schimbate if not permis(f)]
+                atinse = [f for f in schimbate if f in inainte["fisiere"]]
+                if not cu_tot:
+                    if straine:
+                        return esuat("sarcina a schimbat și fișiere pe care nu le avea în „Schimbă:” (permise: "
+                                     + ", ".join(permise) + ").", straine)
+                    if atinse:
+                        return esuat("unele fișiere erau deja modificate înainte de sarcină; commitul le-ar lua "
+                                     "și pe ale altcuiva.", atinse)
+                    if acum["ramura"] != inainte["ramura"] and schimbate:
+                        return esuat(f"depozitul e pe {acum['ramura']}, nu pe {inainte['ramura']}, ca la pornire.")
+            if not schimbate:
+                print(f"Commit: nimic schimbat de sarcină în {top}.", flush=True)
+                gata[top] = None
+                self.salveaza(s.nr, stare)
+                return None
+            git_depozit(top, "add", "-A", "--", *schimbate)
+            git_depozit(top, "commit", "-q", "--only", "-m", mesaj, "--", *schimbate)
+            gata[top] = {"commit": git_depozit(top, "rev-parse", "HEAD").strip(), "fisiere": len(schimbate),
+                         "ramura": acum["ramura"]}
+        except (OSError, RuntimeError, subprocess.SubprocessError, KeyError, TypeError) as e:
+            return esuat(f"git a refuzat ({' '.join(str(e).split())}).")
+        c.pop("esuat", None)
+        self.salveaza(s.nr, stare)
+        print(f"Commit în {top} ({acum['ramura']}): {len(schimbate)} fișiere, „{mesaj}”.", flush=True)
+        return None
+
     def electron(self, top):
         """Electron-ul cu care rulează proba: din variabilă, din depozit sau din folderele de construcție."""
         if os.environ.get(VAR_ELECTRON):
@@ -3100,6 +3212,10 @@ class Dirijor:
             if cod is not None:
                 return cod
             self.capturi(s, stare)
+        if s.lucrator == "codex" and s.text_liber:
+            cod = self.comite_codex(s, stare)
+            if cod is not None:
+                return cod
         if s.tip == "verificare":
             if "promovare" not in stare:
                 if stare.get("promovare_pornita"):
@@ -3377,6 +3493,12 @@ class Dirijor:
                 if s.construieste and "depozite_inainte" not in stare:
                     # Ce era deja modificat în depozitele aplicațiilor nu intră în commitul sarcinii (sarcina 58).
                     stare["depozite_inainte"] = self.instantaneu_depozite(s)
+                if s.lucrator == "codex" and s.text_liber and "cognito_inainte" not in stare:
+                    # Ce era deja modificat în dosar nu intră în commitul făcut de dirijor (sarcina 66).
+                    try:
+                        stare["cognito_inainte"] = instantaneu_dosar_git(s.dosar)
+                    except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+                        print(f"Starea Git dinainte nu s-a putut citi ({e}); commitul va cere decizia.", flush=True)
                 # Împărțit: apelurile agenților merg în paralel (fiecare ține lacătul lui, mai sus), dar nu
                 # odată cu o rulare a predărilor, care ia modele.lock exclusiv (predare.py).
                 with lacat(self.echipa / "modele.lock", impartit=True):
@@ -3700,7 +3822,8 @@ class Dirijor:
             if st.get("commit", {}).get("esuat"):
                 e = st["commit"]["esuat"]
                 fisiere = e.get("fisiere") or []
-                punct("commit", nr, f"- `{self.eticheta(nr)}` e gata și construită, dar commitul în `{e['depozit']}` "
+                punct("commit", nr, f"- `{self.eticheta(nr)}` e gata" + ("" if e.get("codex") else " și construită")
+                      + f", dar commitul în `{e['depozit']}` "
                       f"nu s-a făcut: {e['motiv']}"
                       + (" Fișiere în joc: " + ", ".join(f"`{f}`" for f in fisiere[:8])
                          + ("…" if len(fisiere) > 8 else "") + "." if fisiere else "")

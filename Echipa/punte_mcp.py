@@ -29,6 +29,49 @@ TIMP_LEGATURA = 10                 # secunde pentru conectare și trimiterea cer
 TIMP_APEL = 1000                   # o acțiune a panoului poate dura până la 900 s
 LIMITA_RASPUNS = 8 * 1024 * 1024
 CONFIG_DESKTOP = "~/Library/Application Support/Claude/claude_desktop_config.json"
+# Sarcina 66: aceleași limite ca în mcp_cognito.py; puntea nu importă nimic din Cognito, deci le are pe ale ei.
+LIMITA_MESAJ = 4 * 1024 * 1024
+ADANCIME_MAXIMA = 32
+
+
+def problema_json(valoare):
+    """None dacă mesajul decodat se poate trata; altfel motivul (imbricare prea adâncă, surogat Unicode izolat)."""
+    stiva = [(valoare, 1)]
+    while stiva:
+        v, adancime = stiva.pop()
+        if adancime > ADANCIME_MAXIMA:
+            return "imbricare mai adâncă de %d" % ADANCIME_MAXIMA
+        if isinstance(v, dict):
+            stiva.extend((x, adancime + 1) for x in v.values())
+            stiva.extend((k, adancime) for k in v)
+        elif isinstance(v, list):
+            stiva.extend((x, adancime + 1) for x in v)
+        elif isinstance(v, str):
+            try:
+                v.encode("utf-8")
+            except UnicodeEncodeError:
+                return "text cu surogat Unicode izolat"
+    return None
+
+
+def id_valid(id_):
+    return id_ is None or isinstance(id_, str) or (isinstance(id_, (int, float)) and not isinstance(id_, bool))
+
+
+def linii_limitate(intrare, limita=LIMITA_MESAJ):
+    """Liniile intrării; o linie mai lungă decât limita se sare întreagă și apare ca None."""
+    while True:
+        linie = intrare.readline(limita + 1)
+        if not linie:
+            return
+        if len(linie) > limita and not linie.endswith(b"\n"):
+            while True:
+                rest = intrare.readline(limita + 1)
+                if not rest or rest.endswith(b"\n"):
+                    break
+            yield None
+            continue
+        yield linie
 
 
 def citeste_unelte():
@@ -104,9 +147,12 @@ class Punte:
         self.scriere = threading.Lock()
 
     def trimite(self, mesaj):
-        date = json.dumps(mesaj, ensure_ascii=False, separators=(",", ":")) + "\n"
+        try:
+            date = (json.dumps(mesaj, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+        except UnicodeEncodeError:
+            date = (json.dumps(mesaj, ensure_ascii=True, separators=(",", ":")) + "\n").encode("ascii")
         with self.scriere:
-            self.iesire.write(date.encode("utf-8"))
+            self.iesire.write(date)
             self.iesire.flush()
 
     @staticmethod
@@ -118,10 +164,13 @@ class Punte:
         if not isinstance(mesaj, dict) or mesaj.get("jsonrpc") != "2.0" or not isinstance(mesaj.get("method"), str):
             if isinstance(mesaj, dict) and "method" not in mesaj and ("result" in mesaj or "error" in mesaj):
                 return None
-            return self.eroare(mesaj.get("id") if isinstance(mesaj, dict) else None, -32600, "Cerere nevalidă.")
+            id_ = mesaj.get("id") if isinstance(mesaj, dict) else None
+            return self.eroare(id_ if id_valid(id_) else None, -32600, "Cerere nevalidă.")
         if "id" not in mesaj:
             return None
         id_, metoda, params = mesaj["id"], mesaj["method"], mesaj.get("params") or {}
+        if not id_valid(id_):
+            return self.eroare(None, -32600, "id trebuie să fie șir, număr sau null.")
         if not isinstance(params, dict):
             return self.eroare(id_, -32602, "params trebuie să fie un obiect.")
         info = citeste_unelte()
@@ -142,33 +191,48 @@ class Punte:
             nume = params.get("name")
             cunoscute = {u.get("name") for u in info.get("tools") or [] if isinstance(u, dict)}
             if not isinstance(nume, str) or (cunoscute and nume not in cunoscute):
-                return self.eroare(id_, -32602, f"Unealtă necunoscută: {nume!r}.")
+                return self.eroare(id_, -32602, f"Unealtă necunoscută: {str(nume)[:100]!r}.")
             argumente = params.get("arguments")
             rezultat = apel_panou(nume, {} if argumente is None else argumente)
         else:
             return self.eroare(id_, -32601, f"Metodă necunoscută: {metoda}.")
         return {"jsonrpc": "2.0", "id": id_, "result": rezultat}
 
+    def raspuns_sigur(self, mesaj):
+        try:
+            return self.raspuns(mesaj)
+        except Exception as e:
+            id_ = mesaj.get("id") if isinstance(mesaj, dict) else None
+            return self.eroare(id_ if id_valid(id_) and problema_json(id_) is None else None, -32603,
+                               "Eroare internă: %s." % type(e).__name__)
+
     def trateaza(self, mesaj):
         if isinstance(mesaj, list):
-            raspunsuri = [r for r in map(self.raspuns, mesaj) if r is not None] if mesaj else \
+            raspunsuri = [r for r in map(self.raspuns_sigur, mesaj) if r is not None] if mesaj else \
                 [self.eroare(None, -32600, "Lot gol.")]
             if raspunsuri:
                 self.trimite(raspunsuri)
             return
-        r = self.raspuns(mesaj)
+        r = self.raspuns_sigur(mesaj)
         if r is not None:
             self.trimite(r)
 
     def ruleaza(self):
         fire = []
-        for linie in self.intrare:
+        for linie in linii_limitate(self.intrare):
+            if linie is None:
+                self.trimite(self.eroare(None, -32600, "Mesaj prea mare (peste %d octeți)." % LIMITA_MESAJ))
+                continue
             if not linie.strip():
                 continue
             try:
                 mesaj = json.loads(linie)
-            except ValueError:
+            except (ValueError, RecursionError):
                 self.trimite(self.eroare(None, -32700, "JSON nevalid."))
+                continue
+            motiv = problema_json(mesaj)
+            if motiv:
+                self.trimite(self.eroare(None, -32600, "Cerere nevalidă: %s." % motiv))
                 continue
             if isinstance(mesaj, dict) and mesaj.get("method") == "tools/call":
                 fir = threading.Thread(target=self.trateaza, args=(mesaj,))

@@ -1346,6 +1346,92 @@ else:
         with self.assertRaisesRegex(ValueError, "nu așteaptă o decizie despre commit"):
             self.d.reia("1", fara_commit=True)
 
+    # --- Commitul unei sarcini codex, făcut de dirijor (sarcina 66) -------------------------------------
+    def depozit_cognito(self, lucru):
+        """Dosarul de probă devine depozit Git, ca Cognito; `lucru` e ce scrie Codex-ul fals în el."""
+        def git(*a):
+            return subprocess.run(["git", "-C", str(self.dosar), *a], check=True, capture_output=True,
+                                  text=True).stdout
+        git("init", "-q", "-b", "main")
+        git("config", "user.name", "Probă")
+        git("config", "user.email", "proba@example.invalid")
+        (self.dosar / ".gitignore").write_text("apeluri\nbin/\nlucru.py\nEchipa/Coada/stare/\n*.lock\n")   # ca în Cognito
+        (self.d.echipa / "Jurnal.md").write_text("# Jurnal\n")
+        (self.d.echipa / "cod.py").write_text("cod\n")
+        git("add", "-A")
+        git("commit", "-q", "-m", "început")
+        (self.dosar / "lucru.py").write_text(lucru)
+        os.environ["COGNITO_PROBA_LUCRU"] = str(self.dosar / "lucru.py")
+        self.addCleanup(os.environ.pop, "COGNITO_PROBA_LUCRU", None)
+        return git
+
+    def test_codex_commitul_il_face_dirijorul(self):
+        git = self.depozit_cognito('Path("Echipa/Jurnal.md").write_text("# Jurnal\\n\\n## raport\\n")\n'
+                                   'Path("Echipa/nou.md").write_text("nou\\n")\n'
+                                   'Path("Echipa/Stare.md").write_text("al dirijorului\\n")\n')
+        (self.dosar / "notite.txt").write_text("ale lui Andrei\n")              # deja neurmărit: rămâne afară
+        self.sarcina("1", "codex", extra="Schimbă: Echipa/nou.md\n")
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual(stare["faza"], "publicat")
+        self.assertEqual(git("log", "-1", "--format=%s").strip(), "Probă (sarcina 1)")
+        self.assertEqual(git("show", "--name-only", "--format=", "HEAD").split(), ["Echipa/Jurnal.md", "Echipa/nou.md"])
+        self.assertEqual(sorted(git("status", "--porcelain").splitlines()), ["?? Echipa/Coada/1-proba.md", "?? Echipa/Consum.tsv",
+                                                                   "?? Echipa/Stare.md", "?? notite.txt"])
+        self.assertEqual(stare["commit"]["gata"][str(self.dosar.resolve())]["fisiere"], 2)
+        # Un Codex care n-a schimbat nimic: nimic de comis, se publică.
+        self.sarcina("2", "codex")
+        os.environ.pop("COGNITO_PROBA_LUCRU")
+        inceput = git("rev-parse", "HEAD")
+        self.assertEqual(self.d.ruleaza("2"), 0)
+        self.assertEqual(git("rev-parse", "HEAD"), inceput)
+
+    def test_codex_cu_fisiere_nepermise_ramane_de_decis(self):
+        git = self.depozit_cognito('Path("Echipa/Jurnal.md").write_text("# Jurnal\\n\\n## raport\\n")\n'
+                                   'Path("Echipa/cod.py").write_text("schimbat\\n")\n')
+        self.sarcina("1", "codex")
+        self.sarcina("2", "codex", dupa="1")
+        inceput = git("rev-parse", "HEAD")
+        self.assertEqual(self.d.ruleaza("1"), 1)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual((stare["faza"], stare["commit"]["esuat"]["fisiere"]), ("neconfirmat", ["Echipa/cod.py"]))
+        self.assertIn("nu le avea în „Schimbă:”", stare["motiv"])
+        self.assertEqual(git("rev-parse", "HEAD"), inceput)
+        decis = "\n".join(self.d.de_decis())
+        self.assertIn("`1-proba` e gata, dar commitul în", decis)
+        self.assertIn("Fișiere în joc: `Echipa/cod.py`.", decis)
+        self.assertEqual(self.d.ruleaza("2"), 1)                                  # dependentele nu pornesc
+        # „Commit cu tot”, după controlul lui Andrei: agentul nu e chemat din nou.
+        with patch.object(self.d, "adauga"):
+            self.d.reia("1", forteaza=True)
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
+        self.assertEqual(git("show", "--name-only", "--format=", "HEAD").split(), ["Echipa/Jurnal.md", "Echipa/cod.py"])
+        self.assertEqual(len(self.apeluri()), 1)
+
+    def test_codex_jurnal_deja_modificat_ramane_de_decis(self):
+        git = self.depozit_cognito('Path("Echipa/Jurnal.md").write_text(Path("Echipa/Jurnal.md").read_text() + "raport\\n")\n')
+        (self.d.echipa / "Jurnal.md").write_text("# Jurnal\n\nal altcuiva\n")
+        self.sarcina("1", "codex")
+        inceput = git("rev-parse", "HEAD")
+        self.assertEqual(self.d.ruleaza("1"), 1)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual(stare["commit"]["esuat"]["fisiere"], ["Echipa/Jurnal.md"])
+        self.assertIn("deja modificate", stare["motiv"])
+        self.assertEqual(git("rev-parse", "HEAD"), inceput)
+        with patch.object(self.d, "adauga"):
+            self.d.reia("1", fara_commit=True)
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(git("rev-parse", "HEAD"), inceput)
+
+    def test_campul_schimba(self):
+        for valoare in ("../x", "/etc/passwd", "~/x", "Echipa/../../x", "a/./b"):
+            self.sarcina("1", "codex", extra=f"Schimbă: {valoare}\n")
+            with self.assertRaisesRegex(ValueError, "Schimbă"):
+                self.d.sarcina("1")
+        self.sarcina("1", "codex", extra="Schimbă: Echipa/a.md, Aplicatia/x/\n")
+        self.assertEqual(self.d.sarcina("1").fisiere, ("Echipa/a.md", "Aplicatia/x/"))
+
     def test_fara_commit_din_panou_publica_sarcina(self):
         app, git = self.depozit_aplicatie('(app / "nou.html").write_text("nou\\n")\n')
         (app / "nou.html").write_text("al lui Andrei\n")
