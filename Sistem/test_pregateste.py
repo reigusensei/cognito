@@ -395,5 +395,38 @@ class TestPregateste(unittest.TestCase):
         self.assertIn("`capitol.json`", (d4 / "instructiune.md").read_text(encoding="utf-8"))
 
 
+class ProbeLinter(unittest.TestCase):
+    """Linterul redactării din importa.py (sarcina 36): avertizează, nu oprește importul."""
+
+    def grila(self, enunt, variante):
+        return {"id": "g", "enunt": enunt, "variante": [{"text": t, "corecta": c} for t, c in variante]}
+
+    def test_grila_curata_nu_are_avertismente(self):
+        import importa
+        g = self.grila("Un pacient are un cariotip 47,XXY. Ce afirmații sunt corecte?",
+                       [("Are un cromozom X suplimentar", True), ("Are fenotip masculin", True),
+                        ("Are cariotip feminin", False), ("Are o trisomie autozomală", False),
+                        ("Are doi cromozomi Y", False)])
+        self.assertEqual(importa.avertismente_grila(g), [])
+
+    def test_cele_patru_indicii(self):
+        import importa
+        g = self.grila("Conform tabelului 3, care dintre afirmații nu sunt corecte?",
+                       [("Apare întotdeauna la băieți", False), ("Se transmite doar matern", False),
+                        ("Variantă corectă explicată pe larg, cu detaliile mecanismului", True),
+                        ("Scurtă", False), ("Altă scurtă", False)])
+        a = " | ".join(importa.avertismente_grila(g))
+        for indiciu in ("trimite la sursă („tabelului", "negație („nu sunt", "absolute doar în variantele greșite (A, B)",
+                        "mai lungi"):
+            self.assertIn(indiciu, a)
+
+    def test_nu_din_scenariu_si_un_singur_absolut_trec(self):
+        import importa
+        g = self.grila("Fragmentul nu are centromer. Ce se întâmplă după telofază?",
+                       [("Formează un micronucleu", True), ("Se pierde doar uneori", False),
+                        ("Rămâne în nucleu", False), ("Se replică", False), ("Se atașează fusului", False)])
+        self.assertEqual(importa.avertismente_grila(g), [])
+
+
 if __name__ == "__main__":
     unittest.main()

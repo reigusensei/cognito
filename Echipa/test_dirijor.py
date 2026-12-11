@@ -15,7 +15,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from dirijor import COLOANE_VECHI, Dirijor, SCRIPT, VERDICTE, reluare_la
+from dirijor import COLOANE_VECHI, Dirijor, SCRIPT, VERDICTE, aplica_corectie, reluare_la
 
 LUCRATOR = r"""
 import json, os, sys, time
@@ -741,6 +741,263 @@ else:
         self.assertIn("| Gemini/agy | lucrează la `2-lunga`", tablou)
         self.assertIn("| Model local | liber | — | 0 · 0 (doar coada) | locală, fără cotă |", tablou)
         self.assertIn("17 · 17 (doar coada)", tablou)
+
+
+PRODUCATOR = r"""
+import json, os, sys
+from pathlib import Path
+
+def emit(**event):
+    print(json.dumps(event), flush=True)
+
+mod = os.environ["COGNITO_PROBA"]
+worker = Path(sys.argv[0]).name
+args = sys.argv[1:]
+intrare = json.loads(sys.stdin.read())
+if worker == "agy":
+    assert args[0] == "-p=" and args[args.index("--mode") + 1] == "plan"
+    assert args[args.index("--model") + 1] == "gemini-4-neon-high"
+    assert "write_file(**)" in args[args.index("--settings") + 1]
+    schema = json.loads(Path(args[args.index("--json-schema") + 1]).read_text())
+    prompt, imagini = intrare["message"]["content"], []
+    sesiune = args[args.index("--conversation") + 1] if "--conversation" in args else None
+else:
+    assert args[args.index("--tools") + 1] == ""
+    schema = json.loads(args[args.index("--json-schema") + 1])
+    blocuri = intrare["message"]["content"]
+    prompt, imagini = blocuri[0]["text"], [b for b in blocuri if b["type"] == "image"]
+    sesiune = args[args.index("--resume") + 1] if "--resume" in args else None
+apeluri = Path("apeluri")
+with apeluri.open("a") as f:
+    f.write(json.dumps({"args": args, "sesiune": sesiune, "imagini": len(imagini)}) + "\n")
+n = len(apeluri.read_text().splitlines())
+Path(f"prompt-{n}.txt").write_text(prompt)
+cerute = schema["required"]
+sectiuni = [{"id": "src:c1", "sursa": "src", "titlu": "Capitolul 1", "pagina_de": 1, "pagina_la": 2},
+            {"id": "src:c1:s1", "sursa": "src", "parinte": "src:c1", "titlu": "1. Prima", "pagina_de": 1,
+             "pagina_la": 1}]
+lot = {"surse": "Sursa, p. 1", "elemente": [{"element": "genă", "tip": "termen", "sens": "Unitate.",
+                                             "sursa": "Sursa, p. 1"}]}
+var = [{"text": f"V{i}", "corecta": i == 1, "justificare": "J", "pagina": 1} for i in range(1, 6)]
+grile = [{"id": "g1", "rang": "C", "cerinte": ["src:c1:1"], "enunt": "E?", "pas_decisiv": "slab",
+          "variante": var, "generat_de": "altcineva"}]
+cerinte = [{"id": "src:c1:1", "sectiune": "src:c1:s1", "pagina": 1, "text": "T", "tip": "aplicare"}]
+date = {"itemi": [{"id": "d1", "modul": "1", "tip": "valoare", "intrebare": "Î?", "raspuns": "R",
+                   "variante": ["a", "b", "c"], "leg": "t:gena", "context": "C", "sursa": "Sursa, p. 1"}]}
+if "elimina" in schema["properties"]:
+    assert sesiune and "## Pachetul" not in prompt and "EROARE" not in prompt
+    assert "Grila g1: pas_decisiv slab." in prompt and "Avertisment de redactare" in prompt
+    assert "- elementul 1 („genă”): tip greșit" in prompt
+    doc = {"grile": [{**grile[0], "pas_decisiv": "corectat"}]}
+elif sesiune:
+    assert prompt.startswith("Răspunsul anterior") and "## Pachetul" not in prompt
+    doc = {"materie": "Genetică", "sectiuni": sectiuni, "lot": lot, "cerinte": cerinte, "grile": grile, "date": date}
+elif "materie" in cerute:
+    assert "## Pachetul" in prompt and "TEXTUL PACHETULUI" in prompt
+    assert "## Instrucțiunea pachetului" in prompt and "Notă: păstrează ce scrie cartea." in prompt
+    assert "pagini/p-001.png" in prompt
+    doc = {"materie": "Genetică", "sectiuni": sectiuni, "lot": lot}
+    if "grile" in cerute:
+        doc.update(cerinte=cerinte, grile=grile, date=date)
+elif "grile" in cerute:
+    assert '"src:c1:s1"' in prompt and "partea 2 din 3" in prompt
+    doc = {"cerinte": cerinte, "grile": grile}
+else:
+    assert '"g1"' in prompt and "partea 3 din 3" in prompt
+    doc = {"date": date}
+text = json.dumps(doc)
+if mod == "json_rau" and n == 1:
+    text, doc = "nu e JSON", None
+uz = {"input_tokens": 100, "cache_read_tokens": 50, "output_tokens": 20, "thinking_tokens": 5}
+if worker == "agy":
+    emit(event="step_update", step_update={"step_index": 1, "state": "DONE", "usage": uz})
+    emit(event="result", result={"conversation_id": f"sesiune-{n}", "status": "SUCCESS", "response": text,
+                                 "structured_output": doc, "usage": uz})
+else:
+    emit(type="assistant", session_id=f"sesiune-{n}", message={"id": f"m{n}", "usage": {"input_tokens": 100,
+                                                                                         "output_tokens": 20}})
+    emit(type="result", subtype="success", is_error=False, session_id=f"sesiune-{n}", result=text,
+         structured_output=doc, usage={"input_tokens": 100, "output_tokens": 20})
+"""
+
+PREGATESTE = r"""
+import sys
+from pathlib import Path
+a = sys.argv[1:]
+assert a[a.index("--sursa") + 1] == "src" and a[a.index("--capitol") + 1] == "1-2"
+dosar = Path(a[a.index("--dosar") + 1])
+pachet = dosar / "Lucru/src-p1-2"
+if pachet.exists():
+    sys.exit(f"EROARE: Pachetul există deja în {pachet}.")
+(pachet / "pagini").mkdir(parents=True)
+(pachet / "pagini/p-001.png").write_bytes(b"\x89PNG proba")
+(pachet / "pachet.md").write_text("# TEXTUL PACHETULUI\n\n- [p. 1 (PDF 3)](pagini/p-001.png)\n")
+(pachet / "instructiune.md").write_text("1. Citește pachet.md.\n")
+print("Lucru/src-p1-2 · ~10 tokeni text (caractere / 4) · 1 imagini")
+"""
+
+IMPORTA = r"""
+import json, os, sys
+from pathlib import Path
+a = sys.argv[1:]
+d = json.loads(Path(a[-1]).read_text())
+assert all(g["generat_de"] == os.environ["PRODUCATOR_ASTEPTAT"] for g in d["grile"])
+assert d["profil"] == {"id": "src-c1-profil", "nume": "Capitolul 1",
+                       "continut": [{"sursa": "src", "sectiune": "src:c1"}]}, d["profil"]
+mod = os.environ["COGNITO_PROBA"]
+rau = mod == "proba_mereu_rea" or (mod == "proba_rea" and d["grile"][0]["pas_decisiv"] != "corectat")
+if "--proba" in a:
+    with open(os.environ["PROBE"], "a") as f:
+        f.write("proba\n")
+    print("Avertisment de redactare: grila g1: variantele corecte sunt lungi")
+    if rau:
+        print("EROARE: elementul 1 („genă”): tip greșit")
+        print("EROARE: Grila g1: pas_decisiv slab.", file=sys.stderr)
+        sys.exit(1)
+    print("Probă reușită. Nu am scris în dosar. Grile 1.")
+else:
+    with open(os.environ["PROBE"], "a") as f:
+        f.write("aplicat\n")
+    print("Import aplicat. Grile 1.")
+"""
+
+
+class ProbeProductie(unittest.TestCase):
+    executabil = ProbeDirijor.executabil
+    consum = ProbeDirijor.consum
+    randuri_consum = ProbeDirijor.randuri_consum
+
+    def setUp(self):
+        ProbeDirijor.setUp(self)
+        for worker in ("claude", "agy"):
+            self.executabil(self.dosar / "bin" / worker, PRODUCATOR)
+        sistem = self.dosar / "Sistem"
+        sistem.mkdir()
+        (sistem / "pregateste.py").write_text(PREGATESTE)
+        (sistem / "importa.py").write_text(IMPORTA)
+        self.probe = self.dosar / "probe.txt"
+        env = patch.dict(os.environ, {"PROBE": str(self.probe), "PRODUCATOR_ASTEPTAT": "Gemini"})
+        env.start()
+        self.addCleanup(env.stop)
+
+    def productie(self, worker="agy", parti="Părți: una\n"):
+        os.environ["PRODUCATOR_ASTEPTAT"] = {"agy": "Gemini", "claude": "Claude"}[worker]
+        (self.d.coada / "1-productie.md").write_text(
+            f"Tip: productie\nLucrător: {worker}\nEfort: high\nDosar: {self.dosar}\nSursa: src\nPagini: 1-2\n"
+            f"Profil: src-c1-profil\n{parti}\n# Producția capitolului 1\n\nNotă: păstrează ce scrie cartea.\n")
+        return self.dosar / "Lucru/src-p1-2"
+
+    def apeluri_pachet(self, pachet):
+        return [json.loads(x) for x in (pachet / "apeluri").read_text().splitlines()]
+
+    def test_un_apel_proba_si_aplicare(self):
+        pachet = self.productie()
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
+        self.assertEqual(len(self.apeluri_pachet(pachet)), 1)
+        self.assertEqual(self.probe.read_text(), "proba\naplicat\n")
+        capitol = json.loads((pachet / "capitol.json").read_text())
+        self.assertEqual(capitol["grile"][0]["generat_de"], "Gemini")
+        rezultat = (self.d.marcaj("1").parent / "rezultat.md").read_text()
+        self.assertIn("Import aplicat. Grile 1.", rezultat)
+        self.assertIn("Avertismente de redactare (1)", rezultat)
+        self.assertIn("apeluri la model 1; tokeni 170: intrare nouă 100, cache 50, ieșire 15, raționament 5", rezultat)
+        self.assertEqual([r["rezultat"] for r in self.randuri_consum()], ["produs"])
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(self.probe.read_text(), "proba\naplicat\n")
+
+    def test_trei_parti_cu_claude_si_scanuri_atasate(self):
+        pachet = self.productie("claude", "Părți: feluri\n")
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        apeluri = self.apeluri_pachet(pachet)
+        self.assertEqual([a["imagini"] for a in apeluri], [1, 1, 1])
+        self.assertEqual([r["rezultat"] for r in self.randuri_consum()], ["parte_gata", "parte_gata", "produs"])
+        capitol = json.loads((pachet / "capitol.json").read_text())
+        self.assertEqual(set(capitol), {"materie", "sectiuni", "lot", "cerinte", "grile", "date", "profil"})
+        self.assertEqual(capitol["grile"][0]["generat_de"], "Claude")
+
+    def test_eroarea_probei_retrimisa_doar_cu_lista(self):
+        os.environ["COGNITO_PROBA"] = "proba_rea"
+        pachet = self.productie()
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        apeluri = self.apeluri_pachet(pachet)
+        self.assertEqual([a["sesiune"] for a in apeluri], [None, "sesiune-1"])
+        self.assertLess(len((pachet / "prompt-2.txt").read_text()), 1200)
+        self.assertEqual(json.loads((pachet / "capitol.json").read_text())["grile"][0]["pas_decisiv"], "corectat")
+        self.assertEqual(self.probe.read_text(), "proba\nproba\naplicat\n")
+        self.assertEqual([r["rezultat"] for r in self.randuri_consum()], ["reluare_productie", "produs"])
+
+    def test_proba_refuzata_de_trei_ori_nu_aplica(self):
+        os.environ["COGNITO_PROBA"] = "proba_mereu_rea"
+        pachet = self.productie()
+        self.assertEqual(self.d.ruleaza("1"), 1)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual(stare["faza"], "neconfirmat")
+        self.assertTrue(stare["fara_scrieri"])
+        self.assertIn("după 2 corecturi", stare["motiv"])
+        self.assertEqual(len(self.apeluri_pachet(pachet)), 3)
+        self.assertNotIn("aplicat", self.probe.read_text())
+        # Reluarea pornește din nou, cu același pachet.
+        os.environ["COGNITO_PROBA"] = "succes"
+        with patch.object(self.d, "adauga"):
+            self.d.reia("1")
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(len(self.apeluri_pachet(pachet)), 4)
+        self.assertTrue(self.probe.read_text().endswith("aplicat\n"))
+
+    def test_json_nevalid_retrimis_o_data(self):
+        os.environ["COGNITO_PROBA"] = "json_rau"
+        pachet = self.productie()
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(len(self.apeluri_pachet(pachet)), 2)
+        self.assertIn("nu este JSON valid", (pachet / "prompt-2.txt").read_text())
+
+    def test_tyto_deschis_amana_aplicarea_fara_apel_nou(self):
+        pachet = self.productie()
+        with patch.object(self.d, "aplica_productia", wraps=self.d.aplica_productia) as aplica, \
+                patch("dirijor.tyto_deschis", side_effect=[False, True]):
+            self.assertEqual(self.d.ruleaza("1"), 75)
+            aplica.assert_not_called()
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "produs")
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(len(self.apeluri_pachet(pachet)), 1)
+        self.assertEqual(self.probe.read_text(), "proba\naplicat\n")
+
+    def test_antetul_productiei(self):
+        f = self.d.coada / "1-productie.md"
+        for antet in ("Lucrător: codex\nSursa: src\nPagini: 1-2\nProfil: p\n",
+                      "Lucrător: agy\nPagini: 1-2\nProfil: p\n",
+                      "Lucrător: agy\nSursa: src\nPagini: 1-2\nProfil: p\nPărți: toate\n"):
+            f.write_text("Tip: productie\n" + antet + "\n# Probă\n")
+            with self.assertRaises(ValueError):
+                self.d.sarcina("1")
+        f.write_text("Tip: productie\nLucrător: agy\nSursa: src\nPagini: 1-2\nProfil: p\n\n# Probă\n")
+        self.assertEqual(self.d.sarcina("1").impartire, "feluri")
+
+    def test_consumul_agy_reluat_e_suma_pasilor(self):
+        from dirijor import citeste_log
+        log = self.dosar / "reluat.log"
+        uz = lambda i, c, o, r: {"input_tokens": i, "cache_read_tokens": c, "output_tokens": o, "thinking_tokens": r}
+        log.write_text("\n".join(json.dumps(e) for e in (
+            {"event": "step_update", "step_update": {"step_index": 21, "state": "DONE", "usage": uz(6, 150, 10, 4)}},
+            {"event": "result", "result": {"conversation_id": "c", "status": "SUCCESS", "response": "{}",
+                                           "usage": uz(300, 200, 20, 8)}})) + "\n")
+        citit = citeste_log(log, "agy")
+        self.assertEqual((citit["intrare_fara_cache"], citit["cache"], citit["iesire"], citit["rationament"]),
+                         (6, 150, 6, 4))
+
+    def test_aplica_corectie(self):
+        doc = {"materie": "M", "sectiuni": [{"id": "s"}], "grile": [{"id": "a", "x": 1}, {"id": "b"}],
+               "lot": {"surse": "S", "elemente": [{"element": "e1", "sens": "vechi"}, {"element": "e2"}]},
+               "date": {"itemi": [{"id": "d1"}, {"id": "d2"}]}}
+        cor = {"grile": [{"id": "a", "x": 2}, {"id": "c"}], "elimina": ["b", "e2", "d2"],
+               "lot": {"elemente": [{"element": "e1", "sens": "nou"}]}}
+        rez = aplica_corectie(doc, cor)
+        self.assertEqual(rez["grile"], [{"id": "a", "x": 2}, {"id": "c"}])
+        self.assertEqual(rez["lot"], {"surse": "S", "elemente": [{"element": "e1", "sens": "nou"}]})
+        self.assertEqual(rez["date"]["itemi"], [{"id": "d1"}])
+        self.assertEqual(rez["sectiuni"], [{"id": "s"}])
+        self.assertNotIn("surse", rez)
 
 
 if __name__ == "__main__":

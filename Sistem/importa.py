@@ -25,6 +25,21 @@ NUME_JSON = ("registru_apis.json", "date.json")
 MARCA = "ultima_tranzactie_import"
 PENDINTA = "in_curs"
 Eroare = registru.Eroare
+# Linterul redactării (sarcina 36): avertismente, nu erori. Pragurile sunt calibrate pe cele 442 de grile
+# din 11.12.2026: nicio trimitere, nicio negație, 13 grile cu absolute doar la greșite, 38 cu corecte lungi.
+TRIMITERE = re.compile(
+    r"\b(?:cart(?:e|ea|ii)|manual(?:ul|ului)?|autor(?:ul|ului|ii|ilor)?|tabel(?:ul|ului|e|ele)?|"
+    r"figur(?:a|ă|ii|ile)|fig\.|pagin(?:a|ă|ii|ile)|pp?\.\s*\d+|capitol(?:ul|ului)?|"
+    r"(?:textul|pasajul|sursa) (?:de mai sus|citat|dat))(?!\w)", re.I)
+NEGATIE = re.compile(
+    r"\bcu excepția\b|\bniciuna\b|\bnu\s+(?:este|e|sunt|se|poate|pot|apare|apar|reprezintă|caracterizează|"
+    r"corespunde|corespund|aparține|aparțin|explică|justifică|confirmă|include|conține|are|au)\b|"
+    r"\b(?:sunt|este|e)\s+(?:false|falsă|fals|incorect[eă]?|greșit[eă]?|neadevărat[eă]?)\b|"
+    r"\bafirmați\w*\s+(?:false|falsă|incorect\w*|greșit\w*)", re.I)
+ABSOLUT = re.compile(r"\b(?:întotdeauna|totdeauna|niciodată|mereu|exclusiv|numai|doar|obligatoriu|invariabil|"
+                     r"în toate cazurile|absolut|niciun|nicio|toți|toate)\b", re.I)
+PRAG_ABSOLUTE = 2
+RAPORT_LUNGIME = 1.5
 
 
 def citeste(cale):
@@ -384,6 +399,38 @@ def pregateste_date(dosar, reg, date, materie, continut):
     return f"date noi {len(noi)-referinte}, referințe {referinte}, proveniențe {len(proveniente)}"
 
 
+def avertismente_grila(grila):
+    """Indiciile de redactare ale unei grile: le citește modelul la retrimitere, nu opresc importul."""
+    enunt = grila.get("enunt") if isinstance(grila.get("enunt"), str) else ""
+    variante = [v for v in grila.get("variante") or [] if isinstance(v, dict) and isinstance(v.get("text"), str)]
+    corecte = [v["text"] for v in variante if v.get("corecta") is True]
+    gresite = [v["text"] for v in variante if v.get("corecta") is False]
+    avert = []
+    if m := TRIMITERE.search(enunt):
+        avert.append(f"enunțul trimite la sursă („{m[0]}”); dă datele direct în enunț")
+    # Doar propoziția care pune întrebarea: un „nu” din scenariu este o condiție, nu o negație a cerinței.
+    intrebare = re.split(r"(?<=[.!])\s+", enunt.strip())[-1]
+    if m := NEGATIE.search(intrebare):
+        avert.append(f"enunțul e formulat prin negație („{m[0]}”); întreabă ce este corect")
+    absolute = [l for l, v in zip(registru.LITERE, variante) if v.get("corecta") is False and ABSOLUT.search(v["text"])]
+    if len(absolute) >= PRAG_ABSOLUTE and not any(ABSOLUT.search(t) for t in corecte):
+        avert.append(f"cuvinte absolute doar în variantele greșite ({', '.join(absolute)}); "
+                     "ele trădează cheia")
+    if corecte and gresite:
+        medie_c, medie_g = sum(map(len, corecte)) / len(corecte), sum(map(len, gresite)) / len(gresite)
+        if medie_c > RAPORT_LUNGIME * medie_g:
+            avert.append(f"variantele corecte sunt de {medie_c / medie_g:.1f} ori mai lungi decât cele greșite; "
+                         "echilibrează lungimile")
+    return avert
+
+
+def linteaza_grile(itemi):
+    avert = [f"grila {it.get('id', '?')}: {a}" for it in itemi for a in avertismente_grila(it)]
+    for a in avert:
+        print(f"Avertisment de redactare: {a}")
+    return len(avert)
+
+
 def cheie_distributie(con, itemi):
     grile = []
     sabloane = Counter()
@@ -465,9 +512,11 @@ def pregateste_capitol(con, dosar, reg, date, d):
         if lipsa := {r["id"] for r in lista} - incluse:
             raise Eroare(f"Profilul {p} omite {len(lipsa)} înregistrări din capitol: {', '.join(sorted(lipsa)[:5])}.")
     distributie = cheie_distributie(con, itemi)
+    redactare = linteaza_grile(itemi)
     banca = pregateste_date(dosar, reg, date, materie, d.get("date", {}))
     return reg, date, (f"Secțiuni {len(sectiuni)}, cerințe {len(cerinte)}, grile {len(itemi)}, "
-                       f"texte {len(texte)}, profilul {p}; {lot}; {banca}.\n{distributie}.")
+                       f"texte {len(texte)}, profilul {p}; {lot}; {banca}.\n{distributie}."
+                       + (f"\nAvertismente de redactare: {redactare}." if redactare else ""))
 
 
 def main(argv=None):

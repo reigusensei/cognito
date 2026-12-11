@@ -80,6 +80,52 @@ COPII_PASTRATE = 10
 FISIERE_DATE = ("Sistem/cognito.db", "Sistem/cognito.db-wal", "Sistem/registru_apis.json",
                 "Sistem/date.json", "Sistem/lexic.json")
 FARA_AMPRENTA = ("Echipa/Stare.md", "Echipa/Consum.tsv", "Echipa/Coada/stare/", "Echipa/PAUZA")
+# Producția în apeluri fără unelte (sarcina 36). Numele merg în `generat_de`, ca verificarea să afle furnizorul.
+PRODUCATORI = {"agy": "Gemini", "claude": "Claude"}
+# Câmpurile capitolului pe părți: „una” cere tot capitolul într-un răspuns; „feluri” îl cere în trei apeluri.
+PARTI = {
+    "tot": (("materie", "sectiuni", "lot", "cerinte", "grile", "date"), ("surse", "texte")),
+    "structura": (("materie", "sectiuni", "lot"), ("surse", "texte")),
+    "grile": (("cerinte", "grile"), ()),
+    "date": (("date",), ()),
+}
+IMPARTIRI = {"una": ("tot",), "feluri": ("structura", "grile", "date")}
+# Măsurat 11.12 (sarcina 36): agy (gemini-4-neon-high) se oprește la ~65,5 k tokeni de ieșire într-un răspuns,
+# cu ERROR și fără nimic parțial, după ~28 min (~38 tokeni/s). Capitolul XII are ~110 KB JSON (~31 k tokeni plus
+# raționamentul): un singur răspuns e la limită, deci implicit trei apeluri; „una” pentru capitole mici.
+IMPARTIRE_IMPLICITA = "feluri"
+CORECTURI_PROBA = 2
+CAPITOL = "capitol.json"
+TIPURI_APIS = ["parte", "termen", "notiune", "capcana"]      # apis.TIPURI
+TIPURI_DATE = ["valoare", "nume", "lista", "ordine", "formula"]  # tyto.verifica_banca
+RANGURI_GRILA = [r + s for r in ("D", "C", "B", "A", "S") for s in ("", "!")]
+SCAN = re.compile(r"\]\(\s*<?(pagini/[^)>\s]+\.png)>?\s*\)")
+PROMPT_PRODUCTIE = """Ești producătorul capitolului din pachetul de mai jos. Ai în acest mesaj tot textul pachetului;
+nu căuta, nu rula și nu edita fișiere. Răspunzi numai cu JSON după schema dată. Dirijorul scrie
+capitol.json din răspunsurile tale și rulează el proba importului: pașii din pachet și din instrucțiune
+care spun să scrii capitol.json sau să rulezi importa.py se îndeplinesc prin răspunsul tău. Dacă proba
+găsește erori, primești înapoi doar lista lor.
+Câmpurile pe care le completează dirijorul: `generat_de` la fiecare grilă ({producator}) și `profil`
+(`{profil}`, cu secțiunile de vârf ale capitolului). Nu le trimite. Grilele intră ca nesigure.
+"""
+PROMPT_PARTE = {
+    "tot": "## Ce trimiți acum\n\nCapitolul întreg, într-un singur răspuns: materie, sectiuni, lot (Apis), "
+           "cerinte, grile și date; surse și texte doar dacă adaugi ceva nou.\n",
+    "structura": "## Ce trimiți acum (partea 1 din 3)\n\nMateria, secțiunile și lotul Apis (surse și texte doar "
+                 "dacă adaugi ceva nou). Cerințele, grilele și datele le ceri în apelurile următoare; "
+                 "lotul cuprinde toți termenii de care vor avea nevoie.\n",
+    "grile": "## Ce trimiți acum (partea 2 din 3)\n\nCerințele și grilele capitolului. Secțiunile și lotul Apis "
+             "de mai jos sunt fixate: folosește-le ID-urile.\n",
+    "date": "## Ce trimiți acum (partea 3 din 3)\n\nDatele capitolului (`date`). Restul capitolului, de mai jos, "
+            "e fixat.\n",
+}
+PROMPT_CORECTIE_PROBA = """Proba importului (`importa.py --proba`) a refuzat capitolul. Erorile și avertismentele:
+{erori}
+Trimite numai ce schimbi, ca JSON după schema dată. La sectiuni, cerinte, grile, texte și date.itemi,
+fiecare obiect trimis îl înlocuiește întreg pe cel cu același `id` (sau se adaugă); la lot.elemente,
+pe cel cu același `element`. În `elimina` dai ID-urile (sau, la Apis, numele elementelor) de scos.
+Restul capitolului rămâne cum l-ai trimis. Nu adăuga alt text.
+"""
 
 
 def comanda(*args, **kw):
@@ -248,6 +294,8 @@ class Sarcina:
     text_ocr: str = ""
     pagini: str = ""
     producator: str = ""
+    sursa: str = ""
+    impartire: str = ""
 
     def cli(self, prompt, sesiune):
         if self.lucrator == "ollama":
@@ -386,7 +434,8 @@ def citeste_log(cale, lucrator):
                         instrument = pas["tool_info"].get("name")
                     if pas.get("state") == "ERROR" and instrument == "read_file":
                         date["citire_esuata"] = True
-                    if (pas.get("state") == "DONE" and isinstance(pas.get("usage"), dict)
+                    # Și pasul oprit cu ERROR (de pildă la plafonul de ieșire) a consumat tokeni.
+                    if (pas.get("state") in ("DONE", "ERROR") and isinstance(pas.get("usage"), dict)
                             and type(pas.get("step_index")) is int):
                         usage_partial[pas["step_index"]] = pas["usage"]
                 if e["event"] == "result" and isinstance(e.get("result"), dict):
@@ -415,7 +464,10 @@ def citeste_log(cale, lucrator):
     partial = Counter()
     for uz in usage_partial.values():
         partial.update({k: v for k, v in uz.items() if type(v) is int and v >= 0})
-    date.update(consum_tokeni({**partial, **usage_final}, lucrator))
+    # La agy, `usage` final al unei conversații reluate (--conversation) cumulează toate turele ei
+    # (măsurat 11.12, sarcina 36): consumul apelului e suma pașilor lui, când există.
+    uz = dict(partial) if lucrator == "agy" and partial else {**partial, **usage_final}
+    date.update(consum_tokeni(uz, lucrator))
     # Apelurile la model: pașii cu consum propriu (agy, claude), turele (codex), altfel unul pe rezultat.
     date["apeluri"] = len(usage_partial) or ture or (1 if date["sfarsit"] or usage_final else None)
     return date
@@ -499,6 +551,124 @@ def schema_etapa(ids, etapa):
             "required": ["verdict", "motiv", "pagina", "variante_corectate"], "additionalProperties": False}
     return {"type": "object", "properties": {i: rand for i in ids}, "required": list(ids),
             "additionalProperties": False}
+
+
+def schema_productie(parte):
+    """Schema răspunsului pentru o parte a capitolului; „corectie” are toate câmpurile opționale."""
+    text, intreg, da_nu = {"type": "string"}, {"type": "integer"}, {"type": "boolean"}
+
+    def ob(cerute, optionale=None, inchis=True):
+        s = {"type": "object", "properties": {**cerute, **(optionale or {})}, "required": list(cerute)}
+        if inchis:
+            s["additionalProperties"] = False
+        return s
+
+    def lista(element, n=None):
+        return {"type": "array", "items": element, **({"minItems": n, "maxItems": n} if n else {})}
+
+    texte = lista(text)
+    varianta = ob({"text": text, "corecta": da_nu, "justificare": text, "pagina": intreg})
+    fisa = ob({}, {"glosa": text, "definitie": text, "clasa": text, "categorie": text, "forma_lunga": text,
+                   "nume_lexic": text, "origine": text, "descompunere": text, "sinonime": texte, "lexic": da_nu},
+              inchis=False)
+    campuri = {
+        "materie": text,
+        "surse": lista(ob({"id": text, "fisier": text, "autor": text, "titlu": text, "fel": text}, inchis=False)),
+        "sectiuni": lista(ob({"id": text, "sursa": text, "titlu": text, "pagina_de": intreg, "pagina_la": intreg},
+                             {"parinte": text})),
+        "lot": ob({"surse": text, "elemente": lista(ob(
+            {"element": text, "tip": {"type": "string", "enum": TIPURI_APIS}, "sens": text, "sursa": text},
+            {"subtip": text, "completare": da_nu, "alt_sens": da_nu, "lexic": da_nu, "forma_lunga": text,
+             "sinonime": texte, "fisa": fisa}, inchis=False))}, {"presupune": text}),
+        "texte": lista(ob({"sursa": text, "pagina": intreg, "text": text})),
+        "cerinte": lista(ob({"id": text, "sectiune": text, "pagina": intreg, "text": text, "tip": text},
+                            {"element": text})),
+        "grile": lista(ob({"id": text, "rang": {"type": "string", "enum": RANGURI_GRILA}, "cerinte": texte,
+                           "enunt": text, "pas_decisiv": text, "variante": lista(varianta, 5)})),
+        "date": ob({"itemi": lista(ob({"id": text, "modul": text}, {
+            "tip": {"type": "string", "enum": TIPURI_DATE}, "intrebare": text, "raspuns": text, "variante": texte, "leg": text, "context": text,
+            "sursa": text, "ref": text, "accepta": texte, "surse": texte}, inchis=False))}, {
+            "module": {"type": "object"}, "casete": {"type": "object"}, "surse": texte,
+            "proveniente": lista(ob({"id": text, "sursa": text}, {"surse": texte}))}),
+    }
+    if parte == "corectie":
+        return ob({}, {**campuri, "elimina": texte})
+    cerute, optionale = PARTI[parte]
+    return ob({k: campuri[k] for k in cerute}, {k: campuri[k] for k in optionale})
+
+
+def erori_parte(doc, parte):
+    """Controlul de formă al unei părți; conținutul îl judecă proba importului."""
+    if parte == "corectie":
+        cerute, optionale = PARTI["tot"]
+        permise = {*cerute, *optionale, "elimina"}
+        erori = [f"câmp necunoscut {k}" for k in doc if k not in permise]
+        if not any(k in doc for k in permise):
+            erori.append("corectura nu schimbă nimic")
+        return erori
+    cerute, optionale = PARTI[parte]
+    erori = [f"lipsește câmpul {k}" for k in cerute if k not in doc]
+    erori += [f"câmp nepermis în această parte: {k}" for k in doc if k not in (*cerute, *optionale)]
+    for k in ("sectiuni", "cerinte", "grile"):
+        if k in doc and (not isinstance(doc[k], list) or not doc[k]):
+            erori.append(f"{k} trebuie să fie o listă nevidă")
+    return erori
+
+
+def uneste_lista(vechi, noi, cheie, elimina):
+    rezultat = [x for x in vechi if not (isinstance(x, dict) and cheie(x) in elimina)]
+    pozitii = {cheie(x): i for i, x in enumerate(rezultat) if isinstance(x, dict)}
+    for x in noi if isinstance(noi, list) else []:
+        if isinstance(x, dict) and cheie(x) in pozitii:
+            rezultat[pozitii[cheie(x)]] = x
+        else:
+            rezultat.append(x)
+    return rezultat
+
+
+def aplica_corectie(doc, cor):
+    """Corectura trimite doar obiectele schimbate; le pune în locul celor cu același ID."""
+    elimina = set(x for x in cor.get("elimina", []) if isinstance(x, str))
+    id_ = lambda x: x.get("id")
+    for k in ("sectiuni", "cerinte", "grile", "surse"):
+        if k in cor or elimina:
+            doc[k] = uneste_lista(doc.get(k, []), cor.get(k, []), id_, elimina)
+    if "texte" in cor:
+        doc["texte"] = uneste_lista(doc.get("texte", []), cor["texte"], lambda x: (x.get("sursa"), x.get("pagina")), ())
+    if "materie" in cor:
+        doc["materie"] = cor["materie"]
+    if "lot" in cor or elimina:
+        lot, nou = doc.setdefault("lot", {"surse": "", "elemente": []}), cor.get("lot", {})
+        lot.update({k: v for k, v in nou.items() if k != "elemente"})
+        lot["elemente"] = uneste_lista(lot.get("elemente", []), nou.get("elemente", []),
+                                       lambda x: x.get("element"), elimina)
+    if "date" in cor or elimina:
+        date, nou = doc.setdefault("date", {"itemi": []}), cor.get("date", {})
+        for k in ("itemi", "proveniente"):
+            if k in nou or elimina:
+                date[k] = uneste_lista(date.get(k, []), nou.get(k, []), id_, elimina)
+        for k in ("module", "casete"):
+            if isinstance(nou.get(k), dict):
+                date[k] = {**date.get(k, {}), **nou[k]}
+        if "surse" in nou:
+            date["surse"] = nou["surse"]
+    for k in ("surse", "texte"):
+        if k in doc and not doc[k]:
+            doc.pop(k)
+    return doc
+
+
+def scanuri_pachet(pachet):
+    """Scanurile la care trimite pachetul de producție (legături spre pagini/*.png)."""
+    pachet = pachet.resolve()
+    imagini = []
+    for link in SCAN.finditer((pachet / "pachet.md").read_text(encoding="utf-8")):
+        cale = Path(link[1])
+        if ".." in cale.parts or not (pachet / cale).is_file():
+            raise ValueError(f"Scan citat indisponibil în pachet: {cale}")
+        if cale not in imagini:
+            imagini.append(cale)
+    return imagini
 
 
 def raspuns_json(citit):
@@ -680,7 +850,7 @@ class Dirijor:
                     break
                 camp, _, valoare = linie.partition(":")
                 if camp in ("Lucrător", "Efort", "Dosar", "Depinde de", "Tip", "Profil", "Număr",
-                            "Text OCR", "Pagini", "Producător"):
+                            "Text OCR", "Pagini", "Producător", "Sursa", "Părți"):
                     antet[camp] = valoare.strip()
         tip = antet.get("Tip", "")
         profil = antet.get("Profil", "")
@@ -702,6 +872,17 @@ class Dirijor:
                 raise ValueError(f"Verificarea cere câmpul Profil în {f.name}.")
             if numar and not re.fullmatch(r"[1-9][0-9]*", numar):
                 raise ValueError(f"Număr trebuie să fie un întreg pozitiv în {f.name}.")
+        sursa, impartire = antet.get("Sursa", ""), antet.get("Părți", "")
+        if tip == "productie":
+            # Codex cere schemă strictă (toate câmpurile obligatorii); capitolul are câmpuri opționale.
+            if lucrator not in PRODUCATORI or efort not in ("low", "medium", "high", "xhigh"):
+                raise ValueError(f"Producția cere agy sau claude și efort low, medium, high sau xhigh în {f.name}.")
+            if not (re.fullmatch(r"[a-z0-9][a-z0-9_.-]*", sursa) and re.fullmatch(r"[0-9]+-[0-9]+", pagini)
+                    and re.fullmatch(r"[a-z0-9][a-z0-9:._-]*", profil)):
+                raise ValueError(f"Producția cere Sursa (ID), Pagini (DE-LA) și Profil (ID) în {f.name}.")
+            impartire = impartire or IMPARTIRE_IMPLICITA
+            if impartire not in IMPARTIRI:
+                raise ValueError(f"Părți trebuie să fie {' sau '.join(IMPARTIRI)} în {f.name}.")
         dosar = Path(antet.get("Dosar") or self.radacina).expanduser()
         if not dosar.is_absolute():
             dosar = self.radacina / dosar
@@ -710,7 +891,7 @@ class Dirijor:
         if producator and producator not in FURNIZORI:
             raise ValueError(f"Producător trebuie să fie codex, claude, agy sau ollama în {f.name}.")
         return Sarcina(nr, f, lucrator, efort, dosar, list(dict.fromkeys(filter(None, depinde))),
-                       tip, profil, numar, text_ocr, pagini, producator)
+                       tip, profil, numar, text_ocr, pagini, producator, sursa, impartire)
 
     def pregateste_verificare(self, s):
         rezultat = comanda(sys.executable, str(s.dosar / "Sistem/pachet_verificare.py"),
@@ -785,6 +966,193 @@ class Dirijor:
         parti.append("## Pachetul\n\n" + (pachet / "pachet.md").read_text(encoding="utf-8"))
         argv, intrare = s.cli_verificare(pachet, "\n".join(parti), imagini, schema, None)
         return pachet, argv, intrare
+
+    # --- Producția unui capitol în apeluri fără unelte ------------------------------------------
+    def pachet_productie(self, s):
+        """Rulează pregateste.py; refolosește pachetul existent doar dacă nu are încă un capitol.json."""
+        r = comanda(sys.executable, str(s.dosar / "Sistem/pregateste.py"), "--dosar", str(s.dosar),
+                    "--sursa", s.sursa, "--capitol", s.pagini, cwd=s.dosar, timeout=600)
+        existent = re.search(r"Pachetul există deja în (.+?)\.?$", r.stderr.strip())
+        if r.returncode and not existent:
+            raise RuntimeError(r.stderr.strip() or r.stdout.strip() or "Pregătirea pachetului a eșuat.")
+        cale = Path(existent[1]) if existent else s.dosar / r.stdout.partition(" · ")[0].strip()
+        pachet = cale if cale.is_absolute() else s.dosar / cale
+        if (pachet.resolve().parent != (s.dosar / "Lucru").resolve()
+                or not all((pachet / f).is_file() for f in ("pachet.md", "instructiune.md"))):
+            raise RuntimeError(f"Pregătirea nu a întors un pachet valid: {cale}")
+        if existent and (pachet / CAPITOL).exists():
+            raise RuntimeError(f"{pachet} are deja {CAPITOL}; mută-l sau dă alt interval.")
+        return pachet
+
+    def note_sarcina(self, s):
+        text = s.fisier.read_text(encoding="utf-8")
+        corp = re.split(r"^#", text, maxsplit=1, flags=re.M)
+        return ("#" + corp[1]).strip() if len(corp) == 2 else ""
+
+    def pregateste_productie(self, s, stare):
+        """Dosarul de lucru, comanda CLI și stdin pentru următorul apel al producției."""
+        if "pachet" not in stare:
+            stare["pachet"] = str(self.pachet_productie(s))
+            self.salveaza(s.nr, stare)
+        pachet = Path(stare["pachet"])
+        imagini = scanuri_pachet(pachet)
+        schema = self.marcaj(s.nr).parent / "schema-productie.json"
+        corectie = stare.get("corectie")
+        gata = stare.setdefault("parti_gata", [])
+        if corectie:
+            parte = corectie["parte"]
+        else:
+            parte = next(p for p in IMPARTIRI[s.impartire] if p not in gata)
+        stare["parte"] = parte
+        scrie(schema, json.dumps(schema_productie(parte), ensure_ascii=False, indent=2) + "\n")
+        lista = "\n".join(f"- {e}" for e in corectie["erori"]) if corectie else ""
+        sablon = PROMPT_CORECTIE_PROBA if corectie and corectie.get("fel") == "proba" else PROMPT_CORECTIE
+        if corectie and corectie.get("sesiune"):
+            # Retrimiterea continuă conversația: doar lista erorilor.
+            return (pachet, *s.cli_verificare(pachet, sablon.format(erori=lista), imagini, schema,
+                                              corectie["sesiune"]))
+        parti = [PROMPT_PRODUCTIE.format(producator=PRODUCATORI[s.lucrator], profil=s.profil),
+                 "## Instrucțiunea pachetului\n\n" + (pachet / "instructiune.md").read_text(encoding="utf-8"),
+                 "## Pachetul\n\n" + (pachet / "pachet.md").read_text(encoding="utf-8")]
+        if imagini:
+            sablon_imagini = IMAGINI_AGY if s.lucrator == "agy" else IMAGINI_ATASATE
+            parti.append(sablon_imagini.format(nume=", ".join(str(x) for x in imagini)))
+        if note := self.note_sarcina(s):
+            parti.append("## Notele sarcinii\n\n" + note + "\n")
+        if parte == "corectie":
+            # Fără sesiune (pierdută): capitolul trimis vine în prompt, cu erorile.
+            parti.append(f"## Capitolul trimis\n\n" + (pachet / CAPITOL).read_text(encoding="utf-8"))
+        else:
+            parti.append(PROMPT_PARTE[parte])
+            fixat = self.capitol_din_parti(s, pachet, gata)
+            if fixat:
+                parti.append("## Partea fixată a capitolului\n\n" + json.dumps(
+                    fixat, ensure_ascii=False, separators=(",", ":")) + "\n")
+        if corectie:
+            parti.append(sablon.format(erori=lista))
+        return pachet, *s.cli_verificare(pachet, "\n".join(parti), imagini, schema, None)
+
+    def capitol_din_parti(self, s, pachet, parti):
+        doc = {}
+        for parte in parti:
+            doc.update(json.loads((pachet / f"parte-{parte}.json").read_text(encoding="utf-8")))
+        return doc
+
+    def completeaza_capitol(self, s, doc):
+        """Câmpurile dirijorului: producătorul grilelor și profilul pe secțiunile de vârf."""
+        for g in doc.get("grile", []):
+            if isinstance(g, dict):
+                g["generat_de"] = PRODUCATORI[s.lucrator]
+                g.pop("stare", None)
+        sectiuni = [x for x in doc.get("sectiuni", []) if isinstance(x, dict)]
+        ids = {x.get("id") for x in sectiuni}
+        varf = [x for x in sectiuni if x.get("parinte") not in ids]
+        titlu = "; ".join(str(x.get("titlu", x.get("id"))) for x in varf) or s.profil
+        doc["profil"] = {"id": s.profil, "nume": titlu,
+                         "continut": [{"sursa": x.get("sursa", s.sursa), "sectiune": x.get("id")} for x in varf]}
+        return doc
+
+    def proba_capitol(self, s, pachet, aplica=False):
+        """(cod, erori, avertismente, ieșirea) pentru importa.py --proba (sau aplicarea)."""
+        try:
+            r = comanda(sys.executable, str(s.dosar / "Sistem/importa.py"), "--dosar", str(s.dosar),
+                        *([] if aplica else ["--proba"]), str(pachet / CAPITOL), cwd=s.dosar, timeout=1800)
+            cod, iesire, eroare = r.returncode, r.stdout, r.stderr
+        except (OSError, subprocess.SubprocessError) as e:
+            cod, iesire, eroare = None, "", str(e)
+        # Validatorii Apis scriu „EROARE: …” pe stdout; pe stderr vine eroarea finală (sau doar rezumatul).
+        erori = [re.sub(r"^EROARE: ", "", x) for x in iesire.splitlines() if x.startswith("EROARE")]
+        erori += [re.sub(r"^EROARE: ", "", x) for x in eroare.strip().splitlines() if x.strip()]
+        avert = [x for x in iesire.splitlines() if x.startswith("Avertisment")]
+        if cod and not erori:
+            erori = [f"importa.py a ieșit cu codul {cod} fără mesaj"]
+        return cod, erori, avert, (iesire + eroare).strip()
+
+    def rezultat_productie(self, s, stare, citit, cod, motiv):
+        corectie = stare.pop("corectie", None)
+        parte = stare.get("parte")
+        pachet = Path(stare["pachet"])
+        retrimise = stare.setdefault("retrimiteri", [])
+
+        def reia(motiv, erori, fel=parte):
+            # O retrimitere pe parte pentru forma răspunsului; proba are bugetul ei.
+            if fel in retrimise:
+                return "neconfirmat", motiv
+            retrimise.append(fel)
+            stare["corectie"] = {"parte": parte, "fel": "forma", "sesiune": citit["sesiune"], "erori": erori}
+            return "reluare_productie", motiv
+
+        if citit["citire_esuata"]:
+            if corectie:
+                stare["corectie"] = corectie
+            if "citire" in retrimise:
+                return "neconfirmat", "Producătorul a raportat din nou o citire eșuată."
+            retrimise.append("citire")
+            return "reluare_productie", "Producătorul a raportat o citire eșuată."
+        if citit["limita"]:
+            if corectie:
+                stare["corectie"] = corectie
+            return "limita", ""
+        if not (citit.get("succes") or citit["rezultat"] is not None or citit["structurat"] is not None
+                or cod == 0):
+            return "neconfirmat", motiv
+        try:
+            doc = raspuns_json(citit)
+            erori = erori_parte(doc, parte)
+        except ValueError as e:
+            erori = [str(e)]
+        if erori:
+            return reia(f"Răspuns JSON nevalid ({parte}): " + "; ".join(erori[:5]), erori[:40])
+        if parte == "corectie":
+            capitol = aplica_corectie(json.loads((pachet / CAPITOL).read_text(encoding="utf-8")), doc)
+        else:
+            scrie(pachet / f"parte-{parte}.json", json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+            stare["parti_gata"].append(parte)
+            if any(p not in stare["parti_gata"] for p in IMPARTIRI[s.impartire]):
+                return "parte_gata", ""
+            capitol = self.capitol_din_parti(s, pachet, stare["parti_gata"])
+        scrie(pachet / CAPITOL, json.dumps(self.completeaza_capitol(s, capitol), ensure_ascii=False, indent=1) + "\n")
+        cod_proba, erori, avert, iesire = self.proba_capitol(s, pachet)
+        stare.setdefault("probe", []).append({"cod": cod_proba, "erori": erori[:20], "avertismente": len(avert)})
+        if cod_proba != 0:
+            if stare.get("corecturi", 0) >= CORECTURI_PROBA:
+                return "neconfirmat", (f"Proba importului a refuzat capitolul și după {CORECTURI_PROBA} corecturi: "
+                                       + "; ".join(erori[:3]))
+            stare["corecturi"] = stare.get("corecturi", 0) + 1
+            stare["corectie"] = {"parte": "corectie", "fel": "proba", "sesiune": citit["sesiune"],
+                                 "erori": (erori + avert)[:60]}
+            return "reluare_productie", "Proba importului: " + "; ".join(erori[:3])
+        stare["proba"] = {"iesire": iesire, "avertismente": avert}
+        citit["rezultat"] = "productie"            # rezultat.md îl compune publica(), după aplicare
+        return "produs", ""
+
+    def aplica_productia(self, s, stare):
+        pachet = Path(stare["pachet"])
+        cod, erori, avert, iesire = self.proba_capitol(s, pachet, aplica=True)
+        return {"cod": cod, "iesire": iesire}
+
+    def text_productie(self, s, stare):
+        pachet = Path(stare["pachet"])
+        incercari = stare["incercari"]
+        def suma(camp):
+            valori = [x.get(camp) for x in incercari if type(x.get(camp)) is int]
+            return sum(valori) if valori else "?"
+        proba, aplicare = stare.get("proba", {}), stare["aplicare"]
+        avert = [a for a in proba.get("avertismente", []) if a.startswith("Avertisment de redactare")]
+        randuri = [f"# Producție {s.sursa}, pp. {s.pagini} — {PRODUCATORI[stare['lucrator']]} ({stare['lucrator']}, "
+                   f"{stare['efort']})", "",
+                   f"Capitolul: `{pachet / CAPITOL}`. Părți: {', '.join(stare['parti_gata'])}; "
+                   f"corecturi după probă: {stare.get('corecturi', 0)}.", "",
+                   f"Apeluri CLI {len(incercari)}, apeluri la model {suma('apeluri')}; tokeni {suma('tokeni')}: "
+                   f"intrare nouă {suma('intrare_fara_cache')}, cache {suma('cache')}, ieșire {suma('iesire')}, "
+                   f"raționament {suma('rationament')}.", ""]
+        if aplicare.get("neconfirmata"):
+            randuri += [f"**Atenție:** {aplicare['neconfirmata']}", ""]
+        else:
+            randuri += ["## Aplicarea", "", "```", aplicare["iesire"] or "(fără ieșire)", "```", ""]
+        randuri += [f"## Avertismente de redactare ({len(avert)})", "",
+                    *([f"- {a.partition(': ')[2]}" for a in avert] or ["- niciunul"])]
+        return "\n".join(randuri)
 
     def marcaj(self, nr):
         return self.stari / nr / "stare.json"
@@ -1063,6 +1431,10 @@ class Dirijor:
                 for camp in ("faza", "motiv", "retrimiteri", "corectie", "fara_scrieri", "amanare", "reluare"):
                     stare.pop(camp, None)
                 if fara_scrieri:
+                    # Producția pornește din nou de la prima parte; pachetul rămâne.
+                    for camp in ("productie", "parti_gata", "parte", "corecturi", "probe", "proba"):
+                        stare.pop(camp, None)
+                if fara_scrieri:
                     # Nimic de păstrat: pornește din nou, eventual cu alt lucrător sau efort din fișier.
                     stare["incercari_anterioare"] = stare.get("incercari_anterioare", []) + stare.pop("incercari", [])
                     for camp in ("sesiune", "lucrator", "efort", "verificare", "apis_local", "inlocuit", "log"):
@@ -1148,6 +1520,34 @@ class Dirijor:
                     stare["promovare"] = self.promoveaza(s, stare)
                 self.salveaza(s.nr, stare)
             stare["rezultat"] = self.text_verificare(s, stare)
+        if s.tip == "productie":
+            if "aplicare" not in stare:
+                if stare.get("aplicare_pornita"):
+                    stare["aplicare"] = {"neconfirmata": (
+                        "aplicarea a pornit și nu s-a confirmat; rulează `python3 Sistem/importa.py --recupereaza` "
+                        f"și controlează registrul înainte de a aplica din nou `{Path(stare['pachet']) / CAPITOL}`.")}
+                else:
+                    if tyto_deschis():
+                        print("Tyto este deschis; aplicarea capitolului așteaptă.", flush=True)
+                        return 75
+                    stare["aplicare_pornita"] = True
+                    self.salveaza(s.nr, stare)
+                    aplicare = self.aplica_productia(s, stare)
+                    if aplicare["cod"] != 0:
+                        # importa.py e atomic: la un refuz curat nu a scris nimic, iar aplicarea se poate relua.
+                        curat = aplicare["cod"] is not None and "EROARE:" in aplicare["iesire"]
+                        if curat:
+                            stare.pop("aplicare_pornita")
+                        stare.update(faza="neconfirmat", fara_scrieri=False, motiv=(
+                            "Aplicarea capitolului a eșuat după proba reușită: " + aplicare["iesire"][-400:]
+                            + (" Reia cu `dirijor.py reia " + s.nr + " --forteaza` (doar aplicarea)." if curat else
+                               " Rulează `python3 Sistem/importa.py --recupereaza` și controlează registrul.")))
+                        self.salveaza(s.nr, stare)
+                        print(stare["motiv"], flush=True)
+                        return 1
+                    stare["aplicare"] = aplicare
+                self.salveaza(s.nr, stare)
+            stare["rezultat"] = self.text_productie(s, stare)
         continut = stare["rezultat"].rstrip() + "\n"
         rezultate = {"rezultat.md": continut}
         if s.tip == "apis-local":
@@ -1240,10 +1640,14 @@ class Dirijor:
             raise ValueError("Lucrătorul și efortul s-au schimbat după începerea sarcinii.")
         verificare = [s.profil, s.numar, str(s.dosar)] if s.tip == "verificare" else None
         apis_local = [s.text_ocr, s.pagini, str(s.dosar)] if s.tip == "apis-local" else None
+        productie = ([s.sursa, s.pagini, s.profil, s.impartire, str(s.dosar)]
+                     if s.tip == "productie" else None)
         if (stare.get("incercari") or faza == "in_lucru") and stare.get("verificare") != verificare:
             raise ValueError("Tipul sau setările verificării s-au schimbat după pornire.")
         if (stare.get("incercari") or faza == "in_lucru") and stare.get("apis_local") != apis_local:
             raise ValueError("Textul sau paginile Apis local s-au schimbat după pornire.")
+        if (stare.get("incercari") or faza == "in_lucru") and stare.get("productie") != productie:
+            raise ValueError("Sursa, paginile, profilul sau părțile producției s-au schimbat după pornire.")
         stare.setdefault("incercari", [])
         stare.update(lucrator=s.lucrator, efort=s.efort)
         if verificare:
@@ -1251,6 +1655,13 @@ class Dirijor:
         elif apis_local:
             stare["apis_local"] = apis_local
             prompt = ""
+        elif productie:
+            stare["productie"] = productie
+            if stare.get("proba"):
+                # Proba a trecut; a rămas doar aplicarea (de pildă după `reia --forteaza`).
+                stare.update(faza="produs", rezultat="productie")
+                self.salveaza(nr, stare)
+                return self.publica(s, stare)
         else:
             prompt = (self.coada / "_comun.md").read_text(encoding="utf-8") + "\n\n"
             prompt += s.fisier.read_text(encoding="utf-8")
@@ -1282,7 +1693,16 @@ class Dirijor:
                 if not s.dosar.is_dir():
                     raise ValueError(f"Dosarul sarcinii lipsește: {s.dosar}")
                 dosar_cli, intrare = s.dosar, None
-                if verificare:
+                if productie:
+                    try:
+                        dosar_cli, argv, intrare = self.pregateste_productie(s, stare)
+                    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as e:
+                        stare.update(faza="neconfirmat", motiv=f"Pregătirea producției a eșuat: {e}",
+                                     fara_scrieri=True)
+                        self.salveaza(nr, stare)
+                        print(stare["motiv"])
+                        return 1
+                elif verificare:
                     try:
                         dosar_cli, argv, intrare = self.pregateste_etapa(s, stare)
                     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as e:
@@ -1294,7 +1714,7 @@ class Dirijor:
                 else:
                     argv = s.cli(prompt, stare.get("sesiune"))
                 stare.pop("amanare", None)
-                urma = None if verificare else amprenta(s.dosar)
+                urma = None if verificare or productie else amprenta(s.dosar)
                 with lacat(self.echipa / "modele.lock"):
                     self.verifica_pauza()
                     stare.update(faza="in_lucru", inceput=time.time(), log=f"{uuid4().hex}.log")
@@ -1312,16 +1732,20 @@ class Dirijor:
             citit = citeste_log(log, s.lucrator)
             sfarsit = log.stat().st_mtime if log.exists() else time.time()
             motiv = citit.get("diagnostic") or f"Fără rezultat terminal (cod CLI: {cod})."
-            sesiune = citit["sesiune"] or (None if verificare else stare.get("sesiune"))
+            sesiune = citit["sesiune"] or (None if verificare or productie else stare.get("sesiune"))
             if verificare:
                 rezultat, motiv = self.rezultat_etapa(stare, citit, cod, motiv)
+            elif productie:
+                rezultat, motiv = self.rezultat_productie(s, stare, citit, cod, motiv)
             else:
                 rezultat = "produs" if citit["rezultat"] else "limita" if citit["limita"] else "neconfirmat"
             incercare = {"id": log.stem, "inceput": stare["inceput"], "sesiune": sesiune,
                          "durata": max(0, sfarsit - stare["inceput"]), "rezultat": rezultat,
                          **{k: citit[k] for k in ("tokeni", *CAMPI_CONSUM, "apeluri")}}
-            if rezultat in ("reluare_verificare", "neconfirmat"):
+            if rezultat in ("reluare_verificare", "reluare_productie", "neconfirmat"):
                 incercare["motiv"] = motiv
+            if productie:
+                incercare["parte"] = stare.get("parte")
             stare["incercari"].append(incercare)
             stare.update(faza=rezultat)
             if rezultat == "produs":
@@ -1329,11 +1753,14 @@ class Dirijor:
             elif rezultat == "limita":
                 reluare = reluare_la(citit["limita"], sfarsit)
                 stare.update(reluare=reluare, sesiune=sesiune)
-            elif rezultat == "reluare_verificare":
+            elif rezultat in ("reluare_verificare", "reluare_productie"):
                 stare["motiv"] = motiv
             elif rezultat == "neconfirmat":
                 stare["motiv"] = motiv
-                if verificare:
+                if productie:
+                    # Producătorul nu are unelte de scriere; proba nu scrie în date.
+                    stare["fara_scrieri"] = True
+                elif verificare:
                     # Verificatorul nu are unelte de scriere; dirijorul scrie în date doar la promovare.
                     stare["fara_scrieri"] = not stare.get("promovare_pornita")
                 else:
@@ -1365,6 +1792,10 @@ class Dirijor:
                     return 0
             elif rezultat == "reluare_verificare":
                 print(f"{motiv} Reiau o singură dată. Vezi {log}", flush=True)
+            elif rezultat == "reluare_productie":
+                print(f"{motiv} Retrimit. Vezi {log}", flush=True)
+            elif rezultat == "parte_gata":
+                print(f"Partea {incercare['parte']} primită.", flush=True)
             elif rezultat == "neconfirmat":
                 print(f"{motiv} Vezi {log}")
                 return 1
