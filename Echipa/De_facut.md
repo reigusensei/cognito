@@ -32,7 +32,7 @@ Vin din cele patru registre GPT și Gemini și din opinia Octopus. Registrele su
 ## Urmează (propuse de Octopus, 11.12; pornesc cu acordul lui Andrei)
 - **Producția în puține apeluri și linterul grilelor:** ciorna e în `Coada/ciorne/36-productia-intr-un-apel.md`. Un capitol costă acum circa 5% din cota săptămânală Gemini.
 - **Cota Claude în tabloul agenților** (acum „necunoscută”): un statusline Claude Code care o salvează.
-- **Explicațiile grilelor pentru student:** cere întâi o decizie de schemă. Dacă se rescrie `pas_decisiv` prin `item corecteaza`, toate grilele redevin nesigure; e nevoie de un câmp separat, care să nu atingă verificarea.
+- **Explicațiile grilelor pentru student** (aprobate de Andrei, 11.12): pentru fiecare grilă, „de ce e corect” și „capcana”, scrise din textul paginii. Stau într-un câmp separat de grilă, ca să nu atingă verificarea (orice schimbare în grilă o face din nou nesigură). Primele 45 (capitolul I, g001–g045) sunt scrise de Octopus în `Lucru/explicatii/` și în Git. Rămân: tabelul în registru și afișarea în Tyto nou (terminalul, după sarcina 36), restul de 397 și un sondaj făcut de alt furnizor.
 - **Sondajul grilelor (0 tokeni, 11.12, 442 de grile):** niciun enunț cu trimitere la carte sau cu negație; pozițiile și numărul variantelor corecte sunt echilibrate; cuvintele absolute apar în 89 de variante greșite față de 20 corecte (indiciu de ghicit); la 38 de grile variantele corecte sunt de peste 1,5 ori mai lungi.
 - **Atenție:** cu modul automat pornit, orice fișier `.md` pus direct în `Echipa/Coada/` pornește singur. Ciornele stau în `Coada/ciorne/`.
 
