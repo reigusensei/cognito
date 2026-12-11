@@ -35,7 +35,9 @@
     "33b": "Compensarea de doză și ipoteza Lyon",
     "34": "Cromatina X și cromatina Y",
     "42": "Genotipul: homozigot, heterozigot, dominant, recesiv, codominant; înlănțuirea",
-    "46": "Ereditatea, variabilitatea, genotipul și fenotipul"
+    "46": "Ereditatea, variabilitatea, genotipul și fenotipul",
+    "41": "Gena: definiția clasică și actuală, locusul, alelele",
+    "47": "Clasificarea etiopatogenică a bolilor și determinismul caracterelor"
    },
    "itemi": [
     {
@@ -9196,6 +9198,351 @@
      "leg": "t:risc de recurenta",
      "context": "Ambii părinți afectați sunt heterozigoți (Aa × Aa → 1 AA letal, 2 Aa afectați, 1 aa sănătos), deci 2 din 3 copii supraviețuitori sunt afectați.",
      "sursa": "Pașcanu 2005, p. 113"
+    },
+    {
+     "id": "pascanu2005-c10-d1",
+     "modul": "41",
+     "tip": "valoare",
+     "intrebare": "Care este pragul minim de frecvență în populație al celei mai rare alele pentru ca variabilitatea unui locus să fie numită polimorfism?",
+     "raspuns": "peste 1%",
+     "variante": [
+      "peste 0,1%",
+      "peste 5%",
+      "peste 10%"
+     ],
+     "leg": "t:polimorfism",
+     "context": "Termenul polimorfism se referă la faptul că frecvența celei mai rare alele depășește în populație 1%.",
+     "sursa": "Pașcanu 2005, p. 115"
+    },
+    {
+     "id": "pascanu2005-c10-d2",
+     "modul": "46",
+     "tip": "nume",
+     "intrebare": "Cine a descoperit grupele sanguine AB0 în anul 1900?",
+     "raspuns": "Karl Landsteiner",
+     "variante": [
+      "Gregor Mendel",
+      "Alexander Wiener",
+      "Mary Lyon"
+     ],
+     "leg": "t:aglutinogen",
+     "context": "Grupele sanguine AB0 au fost descoperite în 1900 de către Karl Landsteiner.",
+     "sursa": "Pașcanu 2005, p. 115"
+    },
+    {
+     "id": "pascanu2005-c10-d3",
+     "modul": "41",
+     "tip": "valoare",
+     "intrebare": "Pe ce cromozom și bandă este localizată gena H din sistemul AB0?",
+     "raspuns": "19q13",
+     "variante": [
+      "9q34",
+      "1p34",
+      "19p13"
+     ],
+     "leg": "t:antigen h",
+     "context": "Gena H este localizată la nivelul cromozomului 19q13 și codifică o fucoziltransferază.",
+     "sursa": "Pașcanu 2005, p. 116"
+    },
+    {
+     "id": "pascanu2005-c10-d4",
+     "modul": "41",
+     "tip": "valoare",
+     "intrebare": "Pe ce cromozom și bandă este situată gena I (locusul alelelor A1, A2, B, 0)?",
+     "raspuns": "9q34",
+     "variante": [
+      "19q13",
+      "9p34",
+      "4q28"
+     ],
+     "leg": "t:aglutinogen",
+     "context": "Asupra antigenului H acționează enzimele codificate de alelele genei I situate pe cromozomul 9q34.",
+     "sursa": "Pașcanu 2005, p. 116"
+    },
+    {
+     "id": "pascanu2005-c10-d5",
+     "modul": "42",
+     "tip": "nume",
+     "intrebare": "Ce enzimă codifică gena H pentru a transforma paraglobozidul în antigen H?",
+     "raspuns": "fucoziltransferază",
+     "variante": [
+      "galactoziltransferază",
+      "acetiltransferază",
+      "fosfoglucomutază"
+     ],
+     "leg": "t:antigen h",
+     "context": "Gena H codifică o fucoziltransferază ce atașează o moleculă de fucoză la galactoza terminală a paraglobozidului.",
+     "sursa": "Pașcanu 2005, p. 116"
+    },
+    {
+     "id": "pascanu2005-c10-d6",
+     "modul": "42",
+     "tip": "formula",
+     "intrebare": "Ce genotip la locusul H determină fenotipul Bombay?",
+     "raspuns": "hh (homozigot recesiv)",
+     "variante": [
+      "Hh (heterozigot)",
+      "HH (homozigot dominant)",
+      "00 (homozigot la locusul I)"
+     ],
+     "leg": "t:fenotip bombay",
+     "context": "Indivizii homozigoți recesivi cu genotip hh nu pot transforma precursorul sfingolipidic în antigen H și prezintă fenotip Bombay.",
+     "sursa": "Pașcanu 2005, p. 116"
+    },
+    {
+     "id": "pascanu2005-c10-d7",
+     "modul": "42",
+     "tip": "nume",
+     "intrebare": "Ce reactivi se utilizează pentru identificarea fenotipului Bombay (reacție negativă la hh)?",
+     "raspuns": "lectine anti-H",
+     "variante": [
+      "ser anti-A",
+      "imunoglobuline anti-D",
+      "ser anti-B"
+     ],
+     "leg": "t:lectina",
+     "context": "Reacția de aglutinare a hematiilor cu lectine vegetale sau animale anti-H este pozitivă la persoanele HH sau Hh și negativă la hh.",
+     "sursa": "Pașcanu 2005, p. 117"
+    },
+    {
+     "id": "pascanu2005-c10-d8",
+     "modul": "46",
+     "tip": "valoare",
+     "intrebare": "Care sunt frecvențele grupelor sanguine 0, A, B și AB?",
+     "raspuns": "0: 32,7%, A: 43,2%, B: 16,5%, AB: 7,6%",
+     "variante": [
+      "0: 43,2%, A: 32,7%, B: 16,5%, AB: 7,6%",
+      "0: 32,7%, A: 43,2%, B: 7,6%, AB: 16,5%",
+      "0: 45%, A: 40%, B: 10%, AB: 5%"
+     ],
+     "leg": "t:aglutinogen",
+     "context": "Frecvențele din Tabelul 16 sunt: 0 — 32,7%, A (A1+A2) — 43,2%, B — 16,5%, AB (A1B+A2B) — 7,6%.",
+     "sursa": "Pașcanu 2005, p. 117"
+    },
+    {
+     "id": "pascanu2005-c10-d9",
+     "modul": "41",
+     "tip": "valoare",
+     "intrebare": "Pe ce cromozom și bandă sunt situați cei 3 loci înlănțuiți ai sistemului Rh?",
+     "raspuns": "1p34",
+     "variante": [
+      "1q34",
+      "9q34",
+      "4q28"
+     ],
+     "leg": "t:haplotip",
+     "context": "În determinismul genetic al sistemului Rh sunt implicați 3 loci genetici înlănțuiți situați pe cromozomul 1p34 (C/c, D/d, E/e).",
+     "sursa": "Pașcanu 2005, p. 118"
+    },
+    {
+     "id": "pascanu2005-c10-d10",
+     "modul": "46",
+     "tip": "valoare",
+     "intrebare": "Care este distribuția fenotipurilor Rh+ și Rh− în populația europeană?",
+     "raspuns": "85% Rh+ și 15% Rh−",
+     "variante": [
+      "70% Rh+ și 30% Rh−",
+      "80% Rh+ și 20% Rh−",
+      "95% Rh+ și 5% Rh−"
+     ],
+     "leg": "t:haplotip",
+     "context": "În populația europeană, persoanele Rh+ (DD sau Dd) reprezintă 85%, iar persoanele Rh− (dd) 15%.",
+     "sursa": "Pașcanu 2005, p. 118"
+    },
+    {
+     "id": "pascanu2005-c10-d11",
+     "modul": "46",
+     "tip": "valoare",
+     "intrebare": "Ce proporție din populația bască are fenotip Rh negativ?",
+     "raspuns": "30%",
+     "variante": [
+      "15%",
+      "50%",
+      "aproape 0%"
+     ],
+     "leg": "t:haplotip",
+     "context": "În anumite comunități izolate precum populația bască, 30% din populație este Rh− (în Orientul Apropiat aproape 100% este Rh+).",
+     "sursa": "Pașcanu 2005, p. 118"
+    },
+    {
+     "id": "pascanu2005-c10-d12",
+     "modul": "47",
+     "tip": "nume",
+     "intrebare": "Ce tip de imunoglobuline sunt anticorpii materni anti-D implicați în boala hemolitică a nou-născutului?",
+     "raspuns": "IgG",
+     "variante": [
+      "IgM",
+      "IgA",
+      "IgE"
+     ],
+     "leg": "t:boala hemolitica a nou-nascutului",
+     "context": "Anticorpii anti-D sintetizați de mamă sunt de tip IgG, cu dimensiuni reduse, putând traversa bariera placentară.",
+     "sursa": "Pașcanu 2005, p. 119"
+    },
+    {
+     "id": "pascanu2005-c10-d13",
+     "modul": "47",
+     "tip": "lista",
+     "intrebare": "Care este triada clinică caracteristică bolii hemolitice a nou-născutului?",
+     "raspuns": "anemie, icter nuclear, hepatosplenomegalie",
+     "variante": [
+      "anemie, febră, adenopatie",
+      "icter fiziologic, poliglobulie, splenomegalie",
+      "hemoliză, cianoză, edem pulmonar"
+     ],
+     "leg": "t:icter nuclear",
+     "context": "Tabloul clinic al bolii hemolitice a nou-născutului este reprezentat de triada: anemie, icter nuclear, hepatosplenomegalie.",
+     "sursa": "Pașcanu 2005, p. 119"
+    },
+    {
+     "id": "pascanu2005-c10-d14",
+     "modul": "47",
+     "tip": "nume",
+     "intrebare": "De ce tip sunt anticorpii materni produși în incompatibilitatea materno-fetală AB0?",
+     "raspuns": "IgM",
+     "variante": [
+      "IgG",
+      "IgA",
+      "IgD"
+     ],
+     "leg": "t:aglutinina",
+     "context": "Anticorpii produși de mamă în incompatibilitatea AB0 sunt de tip IgM, de dimensiuni mai mari, și nu pot trece de obicei bariera placentară.",
+     "sursa": "Pașcanu 2005, p. 120"
+    },
+    {
+     "id": "pascanu2005-c10-d15",
+     "modul": "41",
+     "tip": "valoare",
+     "intrebare": "Pe ce cromozom și bandă se află genele sistemului de grup sanguin MNSs?",
+     "raspuns": "4q28",
+     "variante": [
+      "4p28",
+      "1p34",
+      "6p21.31"
+     ],
+     "leg": "t:haplotip",
+     "context": "Genele determinanților antigenici M, N, S, s se găsesc pe cromozomul 4q28 și se transmit înlănțuit sub formă de haplotip.",
+     "sursa": "Pașcanu 2005, p. 120"
+    },
+    {
+     "id": "pascanu2005-c10-d16",
+     "modul": "33b",
+     "tip": "valoare",
+     "intrebare": "Pe ce bandă cromozomială este situat locusul sistemului de grup sanguin Xg?",
+     "raspuns": "Xp22",
+     "variante": [
+      "Xq22",
+      "Xp11",
+      "Yp11"
+     ],
+     "leg": "t:regiunea pseudoautozomala",
+     "context": "Locusul Xg este situat pe Xp22, în regiunea pseudoautozomală a cromozomului X, nefiind supus inactivării la femei.",
+     "sursa": "Pașcanu 2005, p. 121"
+    },
+    {
+     "id": "pascanu2005-c10-d17",
+     "modul": "42",
+     "tip": "valoare",
+     "intrebare": "Care este proporția persoanelor secretoare față de cele nesecretoare în populația umană?",
+     "raspuns": "80% secretori și 20% nesecretori",
+     "variante": [
+      "85% secretori și 15% nesecretori",
+      "67% secretori și 33% nesecretori",
+      "75% secretori și 25% nesecretori"
+     ],
+     "leg": "t:sistemul secretor",
+     "context": "Populația umană se împarte în secretori (80%, genotip SeSe sau Sese) și nesecretori (20%, genotip sese).",
+     "sursa": "Pașcanu 2005, p. 122"
+    },
+    {
+     "id": "pascanu2005-c10-d18",
+     "modul": "41",
+     "tip": "valoare",
+     "intrebare": "Unde sunt localizate genele sistemului HLA și ce lungime acoperă această regiune?",
+     "raspuns": "6p21.31, aproximativ 3,6 Mpb",
+     "variante": [
+      "6q21.31, aproximativ 3,6 Mpb",
+      "6p21.31, aproximativ 36 Mpb",
+      "15q21, aproximativ 3,6 Mpb"
+     ],
+     "leg": "t:hla",
+     "context": "Genele care determină sinteza proteinelor HLA sunt localizate pe cromozomul 6p21.31 și acoperă o regiune de aproximativ 3,6 Mpb.",
+     "sursa": "Pașcanu 2005, p. 123"
+    },
+    {
+     "id": "pascanu2005-c10-d19",
+     "modul": "41",
+     "tip": "valoare",
+     "intrebare": "Pe ce cromozom este localizată gena microglobulinei β2 (lanțul β al moleculelor HLA de clasă I)?",
+     "raspuns": "cromozomul 15",
+     "variante": [
+      "cromozomul 6",
+      "cromozomul 19",
+      "cromozomul 9"
+     ],
+     "leg": "t:microglobulina beta 2",
+     "context": "Lanțul beta al moleculei antigenice HLA de clasă I este codificat de gena microglobulinei beta 2, aflată pe cromozomul 15.",
+     "sursa": "Pașcanu 2005, p. 123"
+    },
+    {
+     "id": "pascanu2005-c10-d20",
+     "modul": "42",
+     "tip": "valoare",
+     "intrebare": "Care sunt probabilitățile ca doi frați să fie identici, semiidentici sau diferiți pentru haplotipurile HLA?",
+     "raspuns": "25% identici, 50% semiidentici, 25% diferiți",
+     "variante": [
+      "50% identici, 25% semiidentici, 25% diferiți",
+      "25% identici, 25% semiidentici, 50% diferiți",
+      "50% identici, 50% semiidentici, 0% diferiți"
+     ],
+     "leg": "t:fratrie",
+     "context": "Conform legilor mendeliene, în fratrie un individ are o probabilitate de 25% de a fi identic, 50% semiidentic și 25% diferit față de un frate.",
+     "sursa": "Pașcanu 2005, p. 124"
+    },
+    {
+     "id": "pascanu2005-c10-d21",
+     "modul": "42",
+     "tip": "valoare",
+     "intrebare": "Care este distribuția în populație a gustătorilor și negustătorilor pentru feniltiocarbamidă (PTC)?",
+     "raspuns": "2/3 gustători și 1/3 negustători",
+     "variante": [
+      "3/4 gustători și 1/4 negustători",
+      "1/2 gustători și 1/2 negustători",
+      "4/5 gustători și 1/5 negustători"
+     ],
+     "leg": "t:ptc",
+     "context": "Gustătorii (GG sau Gg) reprezintă 2/3 din populație, iar negustătorii (gg) restul de 1/3.",
+     "sursa": "Pașcanu 2005, p. 126"
+    },
+    {
+     "id": "pascanu2005-c10-d22",
+     "modul": "46",
+     "tip": "valoare",
+     "intrebare": "Ce concentrație are soluția de bază (soluția 1) de PTC și prin ce factor de diluție se prepară celelalte soluții?",
+     "raspuns": "1,3 g% (1300 mg%), diluție succesivă la 1/4",
+     "variante": [
+      "1,3 g% (1300 mg%), diluție succesivă la 1/2",
+      "0,32 g% (320 mg%), diluție succesivă la 1/4",
+      "1,3 mg%, diluție succesivă la 1/10"
+     ],
+     "leg": "t:prag gustativ",
+     "context": "Se folosesc 7 soluții pornind de la soluția 1 de 1,3 g% (1300 mg%) PTC, diluată succesiv la 1/4 până la soluția 7 (0,32 mg%).",
+     "sursa": "Pașcanu 2005, p. 127"
+    },
+    {
+     "id": "pascanu2005-c10-d23",
+     "modul": "46",
+     "tip": "lista",
+     "intrebare": "La care dintre cele 7 soluții de PTC este încadrat un individ ca gustător?",
+     "raspuns": "soluțiile 7, 6 sau 5",
+     "variante": [
+      "soluțiile 1, 2 sau 3",
+      "numai soluția 7",
+      "soluțiile 4, 3 sau 2"
+     ],
+     "leg": "t:prag gustativ",
+     "context": "Testarea începe cu soluția cea mai diluată (7); se consideră gustător individul care percepe gustul amar la soluția 7, 6 sau 5.",
+     "sursa": "Pașcanu 2005, p. 127"
     }
    ],
    "casete": {
