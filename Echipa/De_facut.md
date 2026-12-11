@@ -29,6 +29,13 @@ Vin din cele patru registre GPT și Gemini și din opinia Octopus. Registrele su
 - [x] Enunțurile reformulate de Gemini în II–IV: Octopus a citit toate cele 90 lângă forma veche (11.12). Toate păstrează sensul și cheia. La `c4:g010`, cheia urmează cartea (p. 42 trece trisomia 8 între excepțiile viabile), iar literatura actuală o consideră viabilă doar în mozaic; diferența e notată în justificare și rămâne așa, pentru că cheia urmează sursa profilului.
 - [x] Autonomia cozii, paza datelor și tabloul agenților (sarcina 30); Nucleu v1.28 (11.12).
 
+## Urmează (propuse de Octopus, 11.12; pornesc cu acordul lui Andrei)
+- **Producția în puține apeluri și linterul grilelor:** ciorna e în `Coada/ciorne/36-productia-intr-un-apel.md`. Un capitol costă acum circa 5% din cota săptămânală Gemini.
+- **Cota Claude în tabloul agenților** (acum „necunoscută”): un statusline Claude Code care o salvează.
+- **Explicațiile grilelor pentru student:** cere întâi o decizie de schemă. Dacă se rescrie `pas_decisiv` prin `item corecteaza`, toate grilele redevin nesigure; e nevoie de un câmp separat, care să nu atingă verificarea.
+- **Sondajul grilelor (0 tokeni, 11.12, 442 de grile):** niciun enunț cu trimitere la carte sau cu negație; pozițiile și numărul variantelor corecte sunt echilibrate; cuvintele absolute apar în 89 de variante greșite față de 20 corecte (indiciu de ghicit); la 38 de grile variantele corecte sunt de peste 1,5 ori mai lungi.
+- **Atenție:** cu modul automat pornit, orice fișier `.md` pus direct în `Echipa/Coada/` pornește singur. Ciornele stau în `Coada/ciorne/`.
+
 ## Planul, pe etape
 Etapele se fac una după alta, fără date și fără pauze; ce nu depinde de etapa în curs pornește în paralel.
 
