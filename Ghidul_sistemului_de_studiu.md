@@ -262,11 +262,11 @@ Sistemul crește odată cu tine, în trei faze; treci la următoarea doar când 
 
 | Fișier | Versiune | Locul |
 |---|---|---|
-| Nucleu_v1.30.md | 1.30 | `Protocoale/` (instrucțiunile proiectului de studiu trimit la el) |
-| Corvus_v3.13.md | 3.13 (fostul Prometheus) | `Protocoale/` |
-| Tyto_v1.33.md | 1.33 (fostul ARES) | `Protocoale/` |
+| Nucleu_v1.31.md | 1.31 | `Protocoale/` (instrucțiunile proiectului de studiu trimit la el) |
+| Corvus_v3.14.md | 3.14 (fostul Prometheus) | `Protocoale/` |
+| Tyto_v1.34.md | 1.34 (fostul ARES) | `Protocoale/` |
 | Principii_invatare.md | — | `Protocoale/` (tehnicile de studiu și dovezile lor) |
-| Apis_v1.34.md | 1.34 | `Protocoale/` |
+| Apis_v1.35.md | 1.35 | `Protocoale/` |
 | Salvare_harta.md, Audit.md | — | `Protocoale/` (citite la `salvează` sau la finalul unui material, respectiv la `audit`) |
 | Corvus_harta_materiei.md, Corvus_final.md, Faze.md | — | `Protocoale/` (Corvus le citește la un material nou, la finalul materialului, la trecerea în faza 2 sau 3) |
 | Sistem_echipa.md | — | `Protocoale/` (echipa, coada, progresul pe bibliografie; se citește doar la lucrul la sistem) |

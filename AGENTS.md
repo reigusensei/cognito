@@ -4,7 +4,7 @@ Ești în folderul sistemului meu de studiu. Răspunzi în română. Citești do
 
 1. **Sarcină din coadă** (cod, import, verificare de grile; o primești ca fișier din `Echipa/Coada/`): citești `Echipa/Coada/_comun.md` și fișierul sarcinii. Nu citești protocoalele întregi și nu explorezi folderul.
 2. **Sesiune de studiu** (`Corvus: …`, `Tyto …`, `Apis: …`): citești `Protocoale/Nucleu_v*.md` (există unul singur), apoi protocolul sistemului cerut, tot din `Protocoale/`. Nu citești `Protocoale/Sistem_echipa.md` și nici fișierele la nevoie decât când le cere protocolul. Urmezi doar protocolul sistemului activ (Nucleu §1).
-3. **Lucru la sistem, cu mine în chat** (decizii, protocoale, planuri): citești `Protocoale/Sistem_echipa.md`, `Echipa/Stare.md`, `Echipa/De_facut.md` și, din `Echipa/Jurnal.md`, doar intrările adresate ție. Din Nucleu, doar secțiunea de care ai nevoie.
+3. **Lucru la sistem, cu mine în chat** (decizii, protocoale, planuri): citești `Protocoale/Sistem_echipa.md`, rulezi `python3 Echipa/dirijor.py stare` (sau unealta `stare` din MCP Cognito), apoi citești `Echipa/Stare.md`, `Echipa/De_facut.md` și, din `Echipa/Jurnal.md`, doar intrările adresate ție sau tuturor. Din Nucleu, doar secțiunea de care ai nevoie.
 
 Reguli pentru toate:
 - **Comunicarea are trei locuri:** `Echipa/Stare.md` (ce este acum; îl generează `python3 Echipa/dirijor.py stare`), `Echipa/De_facut.md` (deciziile și tot ce e de făcut) și `Echipa/Jurnal.md` (mesaje între asistenți, doar la „tellhim”). Nu creezi alte fișiere de plan, analiză sau predare.

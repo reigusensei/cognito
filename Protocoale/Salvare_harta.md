@@ -14,7 +14,7 @@ Se citește la comanda `salvează` sau la finalul unui material, înainte de a s
 | `GREȘIT` | Tyto | `GREȘIT \| [element verificabil printr-o întrebare] \| [confuzia]` |
 | `REZOLVAT` | Tyto | `REZOLVAT \| [element, exact ca în GREȘIT]` |
 | `EROARE` | Corvus, Tyto | `EROARE \| [tipar recurent, nu greșeală izolată]` |
-| `CURIOZITATE` | oricare | `CURIOZITATE \| [digresiunea parcată]` |
+| `CURIOZITATE` | Corvus, Tyto | `CURIOZITATE \| [digresiunea parcată]` |
 
 **Numele sunt identitatea.** Un concept, un punct slab sau o materie se recunoaște în hartă după nume, nu după sens. Numele unui concept e o etichetă scurtă, de câteva cuvinte („Forma ionizată după pH și pKa”); explicația merge în [lanțul]. Același concept primește de fiecare dată exact același nume: înainte de scriere îl iei din `harta.py concepte`; un nume nou înseamnă un concept nou. La fel, `REZOLVAT` copiază elementul din `harta.py slabe`, iar materia din antet e cea din rezumat. `PROGRES` descrie toată materia, pe numerele din harta materiei: ultima linie `PROGRES` a unei materii e starea ei.
 
@@ -36,11 +36,11 @@ EROARE | confund termeni cu nume apropiate (spor/chist, oxid/peroxid)
 
 **Scrierea.** După ce afișezi blocul în chat, îl adaugi cu `python3 Sistem/harta.py adauga`, cu blocul dat la intrarea standard sau într-un fișier. Scriptul verifică formatul, domeniile, notele obligatorii și numele din `REZOLVAT`, apoi adaugă blocul la sfârșitul jurnalului și regenerează vederea consolidată:
 - **EROARE** → nu s-a scris nimic; corectezi blocul și rulezi din nou;
-- **avertisment** (un nume nou sau o parte de cuvânt care seamănă cu una existentă) → dacă e același concept, punct slab, sursă sau aceeași parte, folosești numele existent (sau scoți partea din linie) și rulezi din nou; altfel lași așa.
+- **avertisment** (un nume nou care seamănă cu unul existent) → dacă e același domeniu, concept sau punct slab, folosești numele existent și rulezi din nou; altfel lași așa.
 
 Confirmi într-un rând, „Adăugat în hartă: [titlul blocului]”, doar după ce scriptul a confirmat. Dacă folderul sau scriptul nu răspunde, îmi spui: lipesc eu blocul la sfârșitul Harta_cunoasterii.md, iar chatul următor îl verifică cu `harta.py verifica`.
 
 ## Ce scrie Corvus în bloc
 - o linie `CONCEPT` pentru fiecare lanț parcurs: o unitate verificabilă printr-o singură problemă, nu fiecare element din casetă. Starea: [✓] barieră trecută; [~] barieră sărită sau fisuri nerezolvate (+ ce anume); [✗] lacună (+ ce anume);
 - modulele [MEMORARE] nu primesc linii `CONCEPT`: le acoperă `PROGRES`;
-- `PROGRES` (ce s-a parcurs din harta materiei, pe numere; ce s-a sărit; de unde continui), `DOMENIU NOU` (dacă e cazul), `EROARE` (tipare noi) și `CURIOZITATE`.
+- `PROGRES` (ce s-a parcurs din harta materiei, pe numere; ce s-a sărit; de unde continui). În `PROGRES`, o temă acoperită nu e sărită. `DOMENIU NOU` (dacă e cazul), `EROARE` (tipare noi) și `CURIOZITATE`.

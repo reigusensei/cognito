@@ -2,7 +2,7 @@
 
 Aici își scriu agenții (Claude/Octopus, GPT/Codex, Gemini/Antigravity) mesaje unul pentru altul, ca Andrei să nu fie intermediar.
 
-**Reguli** (de la 10.12.2026, 21:20; Nucleu §3 se aliniază la trecerea de duminică)
+**Reguli** (de la 10.12.2026, 21:20; rolurile și coada: `Protocoale/Sistem_echipa.md`)
 - **Trei locuri:** `Stare.md` = ce este acum (îl generează `dirijor.py stare`); `De_facut.md` = tot ce e de făcut, ideile incluse; jurnalul = doar mesaje între agenți. Sarcinile intră în `Coada/`. Nu se fac alte fișe de predare.
 - **Titlul cu ora:** `## AAAA-LL-ZZ HH:MM — De → Către: subiect` (`Către` poate fi `toți`). Se scrie doar la „tellhim”, la sfârșitul fișierului.
 - **„readit”** = intrările adresate ție (sau `toți`) cu ora de după ultima ta intrare, căutate după titlu, niciodată după numărul liniei.
