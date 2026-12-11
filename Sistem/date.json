@@ -37,7 +37,10 @@
     "42": "Genotipul: homozigot, heterozigot, dominant, recesiv, codominant; înlănțuirea",
     "46": "Ereditatea, variabilitatea, genotipul și fenotipul",
     "41": "Gena: definiția clasică și actuală, locusul, alelele",
-    "47": "Clasificarea etiopatogenică a bolilor și determinismul caracterelor"
+    "47": "Clasificarea etiopatogenică a bolilor și determinismul caracterelor",
+    "26": "ARN-ul: structura și tipurile",
+    "28b": "Denaturarea, renaturarea și hibridizarea",
+    "43": "Structura genei: regiunea centrală (exoni, introni, UTR)"
    },
    "itemi": [
     {
@@ -9543,6 +9546,366 @@
      "leg": "t:prag gustativ",
      "context": "Testarea începe cu soluția cea mai diluată (7); se consideră gustător individul care percepe gustul amar la soluția 7, 6 sau 5.",
      "sursa": "Pașcanu 2005, p. 127"
+    },
+    {
+     "id": "pascanu2005-c11-d1",
+     "modul": "28b",
+     "tip": "valoare",
+     "intrebare": "Ce lungime au situsurile de restricție recunoscute de enzimele de restricție?",
+     "raspuns": "4–8 bp",
+     "variante": [
+      "15–25 bp",
+      "100–500 bp",
+      "1–2 bp"
+     ],
+     "leg": "t:situs de restrictie",
+     "context": "Enzimele de restricție recunosc specific secvențe scurte de nucleotide denumite situsuri de restricție (4–8 bp).",
+     "sursa": "Pașcanu 2005, p. 130"
+    },
+    {
+     "id": "pascanu2005-c11-d2",
+     "modul": "28b",
+     "tip": "formula",
+     "intrebare": "Care este secvența situsului de restricție recunoscut și tăiat de enzima Eco RI?",
+     "raspuns": "5'-G|AATTC-3'",
+     "variante": [
+      "5'-GGA|TCC-3'",
+      "5'-AAG|CTT-3'",
+      "5'-CTGCA|G-3'"
+     ],
+     "leg": "t:enzima de restrictie",
+     "context": "Eco RI secționează decalat secvența 5'-G|AATTC-3' / 3'-CTTAA|G-5'.",
+     "sursa": "Pașcanu 2005, p. 131"
+    },
+    {
+     "id": "pascanu2005-c11-d3",
+     "modul": "28b",
+     "tip": "valoare",
+     "intrebare": "Ce lungime au amorsele (primerii) utilizate în metoda PCR?",
+     "raspuns": "15–25 pb",
+     "variante": [
+      "4–8 pb",
+      "50–60 pb",
+      "100–200 pb"
+     ],
+     "leg": "t:amorsa",
+     "context": "Amorsele (primerii) sunt oligonucleotide de 15–25 pb complementare cu cele două capete 3' ale secvenței de amplificat.",
+     "sursa": "Pașcanu 2005, p. 131"
+    },
+    {
+     "id": "pascanu2005-c11-d4",
+     "modul": "28b",
+     "tip": "nume",
+     "intrebare": "Din ce bacterie termofilă este obținută Taq polimeraza utilizată în PCR?",
+     "raspuns": "Thermus aquaticus",
+     "variante": [
+      "Escherichia coli",
+      "Bacillus subtilis",
+      "Streptomyces albus"
+     ],
+     "leg": "t:taq polimeraza",
+     "context": "Taq polimeraza este o ADN-polimerază termorezistentă obținută din bacteria termofilă Thermus aquaticus.",
+     "sursa": "Pașcanu 2005, p. 131"
+    },
+    {
+     "id": "pascanu2005-c11-d5",
+     "modul": "28b",
+     "tip": "valoare",
+     "intrebare": "La ce temperatură are loc denaturarea termică într-un ciclu PCR?",
+     "raspuns": "95 °C",
+     "variante": [
+      "50–60 °C",
+      "72 °C",
+      "37 °C"
+     ],
+     "leg": "t:pcr",
+     "context": "Prima etapă a unui ciclu PCR este denaturarea termică la 95 °C a moleculelor de ADN.",
+     "sursa": "Pașcanu 2005, p. 133"
+    },
+    {
+     "id": "pascanu2005-c11-d6",
+     "modul": "28b",
+     "tip": "valoare",
+     "intrebare": "În ce interval de temperatură are loc hibridizarea amorselor într-un ciclu PCR?",
+     "raspuns": "50–60 °C",
+     "variante": [
+      "72 °C",
+      "95 °C",
+      "35–42 °C"
+     ],
+     "leg": "t:pcr",
+     "context": "Hibridizarea amorselor aflate în exces cu capetele 3' ale lanțurilor monocatenare se produce la 50–60 °C.",
+     "sursa": "Pașcanu 2005, p. 133"
+    },
+    {
+     "id": "pascanu2005-c11-d7",
+     "modul": "28b",
+     "tip": "valoare",
+     "intrebare": "La ce temperatură are loc polimerizarea nucleotidelor într-un ciclu PCR?",
+     "raspuns": "72 °C",
+     "variante": [
+      "50–60 °C",
+      "95 °C",
+      "65 °C"
+     ],
+     "leg": "t:pcr",
+     "context": "Polimerizarea nucleotidelor în ciclul PCR are loc la 72 °C.",
+     "sursa": "Pașcanu 2005, p. 133"
+    },
+    {
+     "id": "pascanu2005-c11-d8",
+     "modul": "28b",
+     "tip": "valoare",
+     "intrebare": "Ce lungime au sondele oligonucleotidice sintetice utilizate în tehnica ASO?",
+     "raspuns": "15–20 baze",
+     "variante": [
+      "4–8 baze",
+      "47–50 baze",
+      "100–200 baze"
+     ],
+     "leg": "t:aso",
+     "context": "În tehnica ASO se utilizează probe oligonucleotidice sintetice de 15–20 baze, complementare cu alela normală și alela mutantă.",
+     "sursa": "Pașcanu 2005, p. 135"
+    },
+    {
+     "id": "pascanu2005-c11-d9",
+     "modul": "18a",
+     "tip": "valoare",
+     "intrebare": "Câte oligonucleotide sunt sintetizate in situ prin fotolitografie pe un chip ADN de silicon?",
+     "raspuns": "10 000–260 000",
+     "variante": [
+      "100–500",
+      "1 000–5 000",
+      "1 000 000–5 000 000"
+     ],
+     "leg": "t:microarray",
+     "context": "Metoda oligonucleotidelor realizează sinteza in situ a 10 000–260 000 de oligonucleotide pe o suprafață solidă de silicon prin fotolitografie.",
+     "sursa": "Pașcanu 2005, p. 136"
+    },
+    {
+     "id": "pascanu2005-c11-d10",
+     "modul": "50",
+     "tip": "valoare",
+     "intrebare": "Ce procent din mutații detectează metoda SSC în produși PCR de până la 200 pb și, respectiv, în fragmente de peste 400 pb?",
+     "raspuns": "70–90% la ≤ 200 pb; 50% la > 400 pb",
+     "variante": [
+      "100% la ≤ 200 pb; 70% la > 400 pb",
+      "50% la ≤ 200 pb; 20% la > 400 pb",
+      "95% la ≤ 200 pb; 80% la > 400 pb"
+     ],
+     "leg": "t:ssc",
+     "context": "Metoda SSC detectează 70–90% din mutațiile din produși PCR de până la 200 pb și numai 50% din cele din fragmente de peste 400 pb.",
+     "sursa": "Pașcanu 2005, p. 138"
+    },
+    {
+     "id": "pascanu2005-c11-d11",
+     "modul": "50",
+     "tip": "valoare",
+     "intrebare": "Ce lungime maximă de fragmente și ce sensibilitate poate atinge clivarea chimică a împerecherilor greșite?",
+     "raspuns": "până la 1,7 kb; sensibilitate până la 100%",
+     "variante": [
+      "până la 200 pb; sensibilitate 70–90%",
+      "până la 400 pb; sensibilitate 50%",
+      "până la 10 kb; sensibilitate 80%"
+     ],
+     "leg": "t:clivare chimica a imperecherilor gresite",
+     "context": "Clivarea chimică a împerecherilor greșite permite screeningul fragmentelor lungi (până la 1,7 kb, ordinul 10³ bp), iar sensibilitatea poate atinge 100%.",
+     "sursa": "Pașcanu 2005, pp. 138–139"
+    },
+    {
+     "id": "pascanu2005-c11-d12",
+     "modul": "50",
+     "tip": "lista",
+     "intrebare": "Ce reactivi modifică timina, citozina și realizează clivarea în metoda clivării chimice a împerecherilor greșite?",
+     "raspuns": "tetraoxid de osmiu (T), hidroxialanină (C), piperidină (clivare)",
+     "variante": [
+      "hidrazină (T), acid fumaric (C), fosfatază alcalină (clivare)",
+      "piperidină (T), tetraoxid de osmiu (C), Eco RI (clivare)",
+      "NaCl (T), Taq polimerază (C), soluție alcalină (clivare)"
+     ],
+     "leg": "t:clivare chimica a imperecherilor gresite",
+     "context": "Împerecherile greșite ale timinei sunt modificate chimic cu tetraoxid de osmiu, ale citozinei cu hidroxialanină (conform sursei), iar clivarea se face cu piperidină.",
+     "sursa": "Pașcanu 2005, p. 138"
+    },
+    {
+     "id": "pascanu2005-c11-d13",
+     "modul": "50",
+     "tip": "valoare",
+     "intrebare": "La ce interval de perechi de baze apar diferențe nucleotidice interindividuale în genomul uman?",
+     "raspuns": "la fiecare 100–500 bp",
+     "variante": [
+      "la fiecare 4–8 bp",
+      "la fiecare 15–25 bp",
+      "la fiecare 10 000–25 000 bp"
+     ],
+     "leg": "t:rflp",
+     "context": "În genomul uman la fiecare 100–500 bp există diferențe nucleotidice interindividuale, majoritatea extragenice, realizând polimorfismul ADN.",
+     "sursa": "Pașcanu 2005, p. 139"
+    },
+    {
+     "id": "pascanu2005-c11-d14",
+     "modul": "42",
+     "tip": "valoare",
+     "intrebare": "Ce valori au fracția de recombinare maximă (θ) și distanța genetică pentru doi loci neînlănțuiți?",
+     "raspuns": "θ = 0,5; > 50 cM",
+     "variante": [
+      "θ = 0; 0 cM",
+      "θ = 1; > 100 cM",
+      "θ = 0,01; 1 cM"
+     ],
+     "leg": "t:fractie de recombinare",
+     "context": "Pentru loci complet înlănțuiți θ = 0 (distanță nulă); pentru loci neînlănțuiți θ maximă este 0,5 și distanța genetică depășește 50 cM.",
+     "sursa": "Pașcanu 2005, p. 140"
+    },
+    {
+     "id": "pascanu2005-c11-d15",
+     "modul": "42",
+     "tip": "valoare",
+     "intrebare": "Care sunt valorile prag ale scorului lod (lod score) pentru dovedirea înlănțuirii și pentru excluderea ei?",
+     "raspuns": "≥ 3 dovedește înlănțuirea; < −2 indică segregare independentă",
+     "variante": [
+      "≥ 2 dovedește înlănțuirea; < −3 indică segregare independentă",
+      "≥ 1 dovedește înlănțuirea; < 0 indică segregare independentă",
+      "≥ 5 dovedește înlănțuirea; < −1 indică segregare independentă"
+     ],
+     "leg": "t:lod score",
+     "context": "Un lod score egal sau mai mare decât 3 dovedește o înlănțuire semnificativă, iar o valoare mai mică decât −2 indică o segregare independentă.",
+     "sursa": "Pașcanu 2005, p. 141"
+    },
+    {
+     "id": "pascanu2005-c11-d16",
+     "modul": "42",
+     "tip": "valoare",
+     "intrebare": "Câte generații trebuie să cuprindă cel puțin familiile mari utilizate în studiile de înlănțuire?",
+     "raspuns": "cel puțin 3 generații",
+     "variante": [
+      "cel puțin 2 generații",
+      "cel puțin 5 generații",
+      "exact 1 generație"
+     ],
+     "leg": "t:analiza de inlantuire",
+     "context": "Pentru studiile de înlănțuire sunt utile familiile mari, cu cel puțin trei generații și informative pentru locii cercetați.",
+     "sursa": "Pașcanu 2005, p. 140"
+    },
+    {
+     "id": "pascanu2005-c11-d17",
+     "modul": "42",
+     "tip": "nume",
+     "intrebare": "Ce marker HLA și ce boală sunt date ca exemplu de dezechilibru de înlănțuire (linkage disequilibrium)?",
+     "raspuns": "HLA-B27 și spondilita anchilozantă",
+     "variante": [
+      "HLA-DR4 și fibroza chistică",
+      "HLA-A2 și drepanocitoza",
+      "HLA-B8 și sindromul Down"
+     ],
+     "leg": "t:dezechilibru de inlantuire",
+     "context": "Prezența HLA-B27 se asociază prin linkage disequilibrium cu predispoziția pentru spondilita anchilozantă (menționată în sursă cu risc relativ de 90%).",
+     "sursa": "Pașcanu 2005, p. 141"
+    },
+    {
+     "id": "pascanu2005-c11-d18",
+     "modul": "28b",
+     "tip": "nume",
+     "intrebare": "Ce grupare chimică lipsește din structura didezoxiribonucleotidelor (ddNTP) folosite în metoda Sanger?",
+     "raspuns": "gruparea –OH în poziția 3'",
+     "variante": [
+      "gruparea fosfat în poziția 5'",
+      "baza azotată în poziția 1'",
+      "gruparea –OH în poziția 5'"
+     ],
+     "leg": "t:didezoxiribonucleotid",
+     "context": "Didezoxiribonucleotidul este un analog nucleotidic fără grupare –OH în poziția 3', care împiedică realizarea legăturii ester cu următorul nucleotid.",
+     "sursa": "Pașcanu 2005, p. 141"
+    },
+    {
+     "id": "pascanu2005-c11-d19",
+     "modul": "28b",
+     "tip": "lista",
+     "intrebare": "Ce patru grupe de baze sunt îndepărtate chimic în cele patru eprubete ale secvențierii Maxam-Gilbert?",
+     "raspuns": "G; G și A; C; C și T",
+     "variante": [
+      "A; T; G; C",
+      "A și T; G și C; A; G",
+      "ddATP; ddGTP; ddCTP; ddTTP"
+     ],
+     "leg": "t:secventiere adn",
+     "context": "În metoda chimică Maxam-Gilbert, cele patru eprubete tratează ADN-ul cu agenți chimici care îndepărtează specific G; G și A; C; C și T.",
+     "sursa": "Pașcanu 2005, p. 142"
+    },
+    {
+     "id": "pascanu2005-c11-d20",
+     "modul": "42",
+     "tip": "valoare",
+     "intrebare": "La câte perechi de baze corespunde în medie 1 cM pe hărțile genetice?",
+     "raspuns": "1 000 000 bp (1 Mb)",
+     "variante": [
+      "1 000 bp (1 Kb)",
+      "100 000 bp",
+      "10 000 000 bp"
+     ],
+     "leg": "t:centimorgan",
+     "context": "Pe hărțile genetice distanța relativă se exprimă în cM, unde 1 cM corespunde în medie la 1 000 000 bp.",
+     "sursa": "Pașcanu 2005, p. 143"
+    },
+    {
+     "id": "pascanu2005-c11-d21",
+     "modul": "43",
+     "tip": "valoare",
+     "intrebare": "Câte gene umane și ce procent din genom sunt menționate la identificarea genelor?",
+     "raspuns": "peste 25 000 de gene, ~5% din genom",
+     "variante": [
+      "aproximativ 100 000 de gene, ~50% din genom",
+      "aproximativ 5 000 de gene, ~1% din genom",
+      "peste 50 000 de gene, ~25% din genom"
+     ],
+     "leg": "t:clonare pozitionala",
+     "context": "Stabilirea celor peste 25 000 de gene umane existente, reprezentând aproximativ 5% din genom, se realizează prin strategii multiple.",
+     "sursa": "Pașcanu 2005, p. 144"
+    },
+    {
+     "id": "pascanu2005-c11-d22",
+     "modul": "26",
+     "tip": "lista",
+     "intrebare": "Ce două metode sunt indicate pentru studiul direct al ARNm și care este principala dificultate tehnică?",
+     "raspuns": "RT-PCR și Northern blotting; sensibilitatea ridicată a ARN la ARN-aze",
+     "variante": [
+      "PCR și Southern blotting; instabilitatea termică a ARN",
+      "ASO și RFLP; lipsa legăturilor de hidrogen ale ARN",
+      "Sanger și Maxam-Gilbert; absența grupării fosfat 5'"
+     ],
+     "leg": "t:northern blotting",
+     "context": "Studiul direct al ARNm folosește RT-PCR și Northern blotting, fiind mult mai dificil deoarece ARN-ul este foarte sensibil la acțiunea ARN-azelor.",
+     "sursa": "Pașcanu 2005, p. 144"
+    },
+    {
+     "id": "pascanu2005-c11-d23",
+     "modul": "50",
+     "tip": "valoare",
+     "intrebare": "Ce dimensiuni au fragmentul normal și cel cu deleția ΔF508 din exonul 10 al genei CFTR?",
+     "raspuns": "50 bp vs 47 bp",
+     "variante": [
+      "100 bp vs 90 bp",
+      "50 bp vs 44 bp",
+      "47 bp vs 50 bp"
+     ],
+     "leg": "t:deletie",
+     "context": "Deleția ΔF508 din exonul 10 al genei CFTR scurtează fragmentul normal de 50 bp la 47 bp.",
+     "sursa": "Pașcanu 2005, p. 146"
+    },
+    {
+     "id": "pascanu2005-c11-d24",
+     "modul": "50",
+     "tip": "valoare",
+     "intrebare": "Ce proporție din cazurile de fibroză chistică este cauzată de deleția ΔF508 în exonul 10 al genei CFTR?",
+     "raspuns": "peste 70%",
+     "variante": [
+      "aproximativ 25%",
+      "aproximativ 50%",
+      "peste 95%"
+     ],
+     "leg": "t:deletie",
+     "context": "Fibroza chistică este cauzată în peste 70% din cazuri de o deleție în exonul 10 al genei CFTR care determină apariția ΔF508.",
+     "sursa": "Pașcanu 2005, p. 146"
     }
    ],
    "casete": {

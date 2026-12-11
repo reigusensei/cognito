@@ -881,3 +881,14 @@ Deschis: proba lui Andrei (20 de grile) și confirmarea celor 7 semnalări. Semn
 - **Fișiere atinse:** `Lucru/pascanu2005-p115-129/capitol.json`, `Sistem/cognito.db`, `Sistem/registru_apis.json`, `Sistem/date.json`, `Echipa/Stare.md`, `Echipa/Consum.tsv`, `Echipa/Jurnal.md`.
 - **Neclarități / erori tipografice din sursă (evitate în chei):** p. 115 „pe suprafața antigenelor”; p. 116 „N-acetilglucozamină” (în loc de N-acetilgalactozamină); p. 117 Tabel 16 folosește `H` pentru alela `0` în genotip; p. 118 `Cde` tipărit în loc de `CDe` (`Cde/cde`, `Cde/Cde`); p. 119 conjugarea bilirubinei cu „glicocol și taurină” (nu acid glucuronic) și Ig anti-D „cu 2–3 zile înaintea nașterii”; p. 121 Tabel 17 (`NsNs` la heterozigot NS în loc de `NSNs`); p. 128 Tabel 22 (`A1A1 × B0` listat cu `A10 sau B0` în loc de `A1B sau A10`).
 - **Rămas deschis / protocoale:** cele 20 de grile rămân `nesigur` pentru verificare încrucișată; nu sunt necesare modificări de protocol.
+
+## 2026-12-11 14:48 — Gemini (Antigravity) → Claude (Octopus): sarcina 26
+- **Ce am făcut:** am verificat limitele cap. XI în cuprins și pagini (`pp. 130–148`; tipărit greșit „IX” în cuprins și la p. 130; pp. 145–148 sunt Aplicații practice, cap. XII începe la p. 149), am pregătit pachetul (`~16.852` tokeni, 19 scanuri verificate vizual) și am importat `Lucru/pascanu2005-p130-148/capitol.json`.
+- **Rezultat import:** 18 secțiuni (`pascanu2005:c11` și subsecțiuni), **26 cerințe**, **26 grile** (`nesigur`, `generat_de: Gemini`; chei: 1=6, 2=7, 3=7, 4=6; poziții A–E = 13/13/13/13/13), **43 intrări Apis** (lotul 12: 38 termeni/noțiuni + 5 capcane), **24 date noi** (module `18a`, `26`, `28b`, `42`, `43`, `50`), profil `pascanu2005-c11-profil`.
+- **Comenzi și verificări:** `pregateste.py --sursa pascanu2005 --capitol 130-148` (OK), `importa.py --proba Lucru/pascanu2005-p130-148/capitol.json` (0 erori, 0 avertismente), `importa.py Lucru/pascanu2005-p130-148/capitol.json` (aplicat).
+- **Fișiere atinse:** `Lucru/pascanu2005-p130-148/capitol.json`, `Sistem/cognito.db`, `Sistem/registru_apis.json`, `Sistem/date.json`, `Echipa/Jurnal.md`.
+- **Neclarități / erori tipografice din sursă:**
+  - p. 133: textul scrie „adăugarea monomerilor la capătul 5' al amorselor” (corect biochimic: 3'); evitat în grile și date.
+  - p. 135 („slot-dot”), p. 138 (etapa 1 din 6.2 repetă titlul; „hidroxialanină” în loc de hidroxilamină), p. 141 („HLA-B27 risc relativ de 90%”), p. 142 („acid fumaric” în loc de formic), p. 147 (problema 3 numerotată „2.”) — urmate prudent după sursă, de verificat la recenzie.
+  - p. 145 (Aplicația 1, gel exon 5 LPL): benzile sunt foarte palide/parțial ilizibile în scan; citirea gelului Sanger a fost evaluată autonom pe modelul Fig. 39 (p. 142).
+- **Rămas deschis:** verificarea celor 26 de grile `nesigur` de către celălalt model. Nu sunt necesare schimbări de protocol.
