@@ -29,8 +29,10 @@ COGNITO = SCRIPT.parent.parent
 NUMAR = re.compile(r"[0-9]+[a-z]?")
 LIMITA = re.compile(
     r"usage limit|rate.limit(?:ed| exceeded)?|quota (?:has been )?exceeded|"
-    r"try again at|hit your limit|(?:HTTP |status(?: code)? )429\b", re.I
+    r"try again at|hit your (?:[\w-]+ )?limit|(?:HTTP |status(?: code)? )429\b", re.I
 )
+# Rezultatul lui `claude` la limita contului (11.12, 20:42): aceste câmpuri spun limita, oricare ar fi textul.
+LIMITA_API = {"api_error_status": 429, "api_error_type": "rate_limit_error", "api_error": "usage_limit_reached"}
 ORA = re.compile(r"(?:try again at|resets? (?:at )?)[ \t]*(\d{1,2}):(\d{2})\s*(am|pm)?\s*(utc|gmt)?\b", re.I)
 COLOANE_VECHI = "data\tsarcina\tlucrator\tefort\ttokeni\tminute"
 CAMPI_CONSUM = ("intrare_fara_cache", "cache", "iesire", "rationament")
@@ -569,6 +571,17 @@ def citeste_log(cale, lucrator):
                     ture += 1
             elif lucrator == "claude" and tip:
                 date["sesiune"] = e.get("session_id") or date["sesiune"]
+                if any(e.get(k) == v for k, v in LIMITA_API.items()):
+                    parametri = e.get("api_error_params")
+                    parametri = parametri if isinstance(parametri, dict) else {}
+                    info = parametri.get("rate_limit_info")
+                    resetare = info.get("resetsAt") if isinstance(info, dict) else None
+                    text = next((x for x in (e.get("result"), parametri.get("plan_limit_line"))
+                                 if isinstance(x, str) and x.strip()), "")
+                    if not date["limita"] or ORA.search(text):
+                        date["limita"] = text or "usage limit (" + str(e.get("api_error") or 429) + ")"
+                    if type(resetare) in (int, float) and resetare > 0:
+                        date["reluare"] = float(resetare)
                 if e.get("error"):
                     eroare = e.get("message") or e["error"]
                 if tip == "result":
@@ -2732,6 +2745,9 @@ class Dirijor:
                 stare.update(rezultat=citit["rezultat"], terminat=sfarsit)
             elif rezultat == "limita":
                 reluare = reluare_la(citit["limita"], sfarsit)
+                # Ora exactă din câmpurile limitei, când CLI-ul o dă și e plauzibilă (cel mult o săptămână).
+                if sfarsit < citit.get("reluare", 0) <= sfarsit + 7 * 86400:
+                    reluare = citit["reluare"]
                 stare.update(reluare=reluare, sesiune=sesiune)
             elif rezultat in ("reluare_verificare", "reluare_productie"):
                 stare["motiv"] = motiv

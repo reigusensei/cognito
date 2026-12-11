@@ -21,6 +21,8 @@ from dirijor import COLOANE_VECHI, Dirijor, SCRIPT, VERDICTE, aplica_corectie, r
 # Probele nu trimit notificări, nu pornesc panoul pe portul real și nu întreabă CodexBar-ul real.
 os.environ.update({"COGNITO_FARA_ANUNT": "1", "COGNITO_FARA_PANOU": "1", "COGNITO_CODEXBAR": ""})
 
+PROBA_LIMITA_CLAUDE = Path(__file__).with_name("proba_limita_claude.jsonl")
+
 LUCRATOR = r"""
 import json, os, sys, time
 from pathlib import Path
@@ -145,6 +147,11 @@ elif worker == "codex":
     emit(type="item.completed", item={"type": "agent_message", "text": "Rezultat Codex\nREZULTAT: făcut"})
     emit(type="turn.completed", usage={"input_tokens": 10, "cached_input_tokens": 3,
                                       "output_tokens": 5, "reasoning_output_tokens": 2})
+elif worker == "claude" and mode == "limita_claude" and len(calls.read_text().splitlines()) == 1:
+    # Rezultatul real de la 20:42 (11.12), cu resetsAt mutat peste o oră ca proba să nu depindă de ceas.
+    real = Path(os.environ["COGNITO_PROBA_LIMITA"]).read_text()
+    print(real.replace("1797016800", str(int(time.time()) + 3600)), end="", flush=True)
+    sys.exit(1)
 elif worker == "claude":
     # Ca CLI-ul real: evenimentul init spune modelul (aliasul din --model, rezolvat), apoi rezultatul.
     model = args[args.index("--model") + 1] if "--model" in args else "opus"
@@ -783,6 +790,55 @@ else:
         self.assertFalse([c for c in comenzi if c[0] == "start"])
         (self.d.stari / "automat").unlink()
         self.assertEqual(self.d.planifica(), [])
+
+    def test_limita_claude_reala_din_campurile_api(self):
+        from dirijor import LIMITA, citeste_log
+        citit = citeste_log(PROBA_LIMITA_CLAUDE, "claude")
+        self.assertEqual(citit["limita"], "You've hit your 5-hour limit · resets 9:20pm (Europe/Bucharest)")
+        self.assertEqual(citit["reluare"], 1797016800)          # 11.12, 21:20 la București
+        self.assertIsNone(citit["rezultat"])
+        self.assertEqual(citit["sesiune"], "5ab14d7b-636e-40f5-a8fa-a59619ca8996")
+        self.assertTrue(LIMITA.search("You've hit your 5-hour limit"))
+        acum = datetime(2026, 12, 11, 20, 42).timestamp()
+        self.assertEqual(datetime.fromtimestamp(reluare_la(citit["limita"], acum)), datetime(2026, 12, 11, 21, 20))
+        # Câmpurile singure ajung, oricare ar fi textul.
+        fals = self.dosar / "fals.jsonl"
+        fals.write_text(json.dumps({"type": "result", "subtype": "success", "is_error": True, "session_id": "s",
+                                    "api_error_type": "rate_limit_error", "result": "Altceva"}) + "\n")
+        self.assertTrue(citeste_log(fals, "claude")["limita"])
+        fals.write_text(json.dumps({"type": "result", "subtype": "success", "is_error": True, "session_id": "s",
+                                    "api_error_status": 500, "result": "Overloaded"}) + "\n")
+        self.assertFalse(citeste_log(fals, "claude")["limita"])
+
+    def test_limita_claude_amana_si_dependentele_asteapta(self):
+        os.environ.update(COGNITO_PROBA="limita_claude", COGNITO_PROBA_LIMITA=str(PROBA_LIMITA_CLAUDE))
+        self.sarcina("1", "claude")
+        self.sarcina("2", "codex", dupa="1")
+        with patch.object(self.d, "stare"):
+            self.assertEqual(self.d.ruleaza("1", amana=True), 0)
+            stare = self.d.citeste_stare("1")
+            self.assertEqual(stare["faza"], "limita")
+            self.assertEqual(stare["sesiune"], "5ab14d7b-636e-40f5-a8fa-a59619ca8996")
+            self.assertAlmostEqual(stare["reluare"], time.time() + 3600, delta=30)   # din resetsAt
+            self.assertIn("claude", self.d.limite())
+            self.assertEqual(self.d.ruleaza("2", amana=True), 0)            # dependenta: așteaptă, nu cade
+            self.assertIn("așteaptă sarcina 1", self.d.citeste_stare("2")["amanare"])
+            self.assertNotEqual(self.d.citeste_stare("2").get("faza"), "neconfirmat")
+            self.assertFalse(any(x in "\n".join(self.d.de_decis()) for x in ("1-proba", "2-proba")))
+            (self.d.stari / "automat").touch()
+            with patch.object(self.d, "adauga") as adauga:
+                self.d.planifica()
+            adauga.assert_not_called()                                      # până la ora resetării
+            stare.update(reluare=time.time() - 1)
+            self.d.salveaza("1", stare)
+            self.d.sterge_limita("claude")
+            with patch.object(self.d, "adauga") as adauga:
+                self.assertEqual(self.d.planifica(), ["1", "2"])
+            self.assertEqual(self.d.ruleaza("1", amana=True), 0)            # reluată în aceeași sesiune
+            self.assertIn("5ab14d7b-636e-40f5-a8fa-a59619ca8996", self.apeluri()[1])
+            self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
+            self.assertEqual(self.d.ruleaza("2", amana=True), 0)
+            self.assertEqual(self.d.citeste_stare("2")["faza"], "publicat")
 
     def test_limita_unui_agent_nu_opreste_ceilalti(self):
         os.environ["COGNITO_PROBA"] = "ora"
