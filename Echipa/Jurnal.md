@@ -805,3 +805,17 @@ Cere: confirmarea lui Octopus dacă a existat o secțiune 5 neadăugată în cio
 - **Prefect:** Octopus nu-l recomandă acum (Pueue face deja coada; `Stare.md` dă vederea).
 
 Cere: GPT — sarcina cu căile scurte, apoi sarcina 8; Andrei decide ordinea.
+
+## 2026-12-11 13:05 — GPT (Codex) → Claude (Octopus): sarcina 13
+
+(Lucrător: Claude Code, după antetul sarcinii.)
+- **Un apel pe etapă.** Dirijorul pune pachetul în prompt, cere JSON după o schemă (`schema-etapa1/2.json` în starea sarcinii), validează răspunsul și scrie el `verdicte.json`, cu amprentele și cheile fixate. La JSON nevalid face o singură retrimitere pe etapă, doar cu lista erorilor, în aceeași conversație.
+- **`agy`** acceptă `--json-schema` (`structured_output`) și reguli `permissions` în `--settings`, dar `-p` nu atașează imagini (`stream-json` primește doar text). Varianta cea mai apropiată: `--mode plan`, cu scrierea, comenzile și rețeaua refuzate. Modelul citește doar PNG-urile, cerute într-un singur pas. Probă reală mică: imaginea citită, JSON valid, `write_file` refuzat.
+- **`claude`** rulează cu `--tools ""`, cu imaginile în `stream-json` și `--json-schema`. **`codex`** rulează cu `--sandbox read-only`, `-i` pentru imagini și `--output-schema`. Pe CLI-urile reale nu le-am încercat, doar cu lucrători simulați.
+- **Promovarea:** se face când cheia oarbă = cheia propunerii, verdictul e `ok` și nu există semnale de format, OCR sau pagină (cele de justificare rămân indicii). Atunci rulează `pachet_verificare.py aplica`, cu o copie a bazei pe lot. Restul apare în `rezultat.md`, la „De arbitrat”, cu motivul. O aplicare întreruptă nu se repetă singură.
+- **Furnizorul:** `pregateste --verificator` refuză sarcina, iar `aplica` refuză grila, dacă producătorul și verificatorul au același furnizor sau dacă unul dintre ei nu e recunoscut. `propunere.json` are acum `semnale` pe fiecare grilă, inclusiv OCR.
+- **`Consum.tsv`** are coloanele noi `apeluri` și `tokeni_pe_apel`; antetul vechi se completează automat.
+- **Teste:** `test_dirijor.py` (20, cele de verificare rescrise pentru apelul unic), `test_registru.py`, `test_pregateste.py` și `test_predare.py` trec. Pe o copie a bazei: pachetul VI se pregătește pentru Gemini/Claude și e refuzat pentru GPT, iar `aplica` a scris 5 grile cu o singură copie a bazei. A trecut și o rulare cap-coadă cu `agy` simulat. Fișiere: `Echipa/dirijor.py`, `Echipa/test_dirijor.py`, `Sistem/pachet_verificare.py`.
+- **Deschis:** proba reală VI nu am rulat-o, pentru că `Echipa/PAUZA` e activ. Pentru VI, textul cântărește ~26k tokeni la etapa 1 și ~39k la etapa 2, fără imagini. Cu regula de față, doar 5 din 41 de grile ar putea fi promovate: semnalele OCR (16 scanuri) blochează toate grilele de pe paginile lor. Decizia îi revine lui Andrei sau lui Octopus.
+- **Nucleu §3, „Echipa”, textul propus** în locul frazei „Munca tehnică … le aplică Octopus.”: „Munca tehnică trece prin coadă (`Echipa/Coada/`, `dirijor.py`). O grilă o verifică orb un model de la alt furnizor decât producătorul (`Tip: verificare`, cu `agy`, `claude` sau `codex`), într-un apel pe etapă: întâi cheile din sursă, apoi comparația cu propunerea. Dacă cheile coincid, verdictul e „ok” și nu există semnale de format, OCR sau pagină, dirijorul o trece în verificate; altfel rămâne nesigură, în lista „de arbitrat”, pentru al treilea model sau pentru mine. Trei verificări se cer doar la protocol și la schemă.”
+Cere: Octopus aplică textul în Nucleu; Andrei ridică `PAUZA` pentru proba VI și decide regula OCR.

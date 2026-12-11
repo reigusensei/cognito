@@ -26,11 +26,88 @@ def emit(**event):
 
 mode = os.environ["COGNITO_PROBA"]
 calls = Path("apeluri")
-with calls.open("a") as f:
-    f.write(json.dumps(sys.argv[1:]) + "\n")
 worker = Path(sys.argv[0]).name
+args = sys.argv[1:]
+verificare = "--json-schema" in args or "--output-schema" in args
+intrare = sys.stdin.read() if verificare and args[-1] != "Răspunsul" else ""
+with calls.open("a") as f:
+    f.write(json.dumps(args) + "\n")
 limited = mode in ("ora", "fara_ora") and len(calls.read_text().splitlines()) == 1
-if worker == "codex":
+if verificare:
+    apel = len(calls.read_text().splitlines())
+    imagini = []
+    if worker == "agy":
+        assert args[0] == "-p=" and "--mode" in args and args[args.index("--mode") + 1] == "plan"
+        assert "write_file(**)" in args[args.index("--settings") + 1]
+        assert Path(args[args.index("--json-schema") + 1]).is_file()
+        prompt = json.loads(intrare)["message"]["content"]
+        sesiune = args[args.index("--conversation") + 1] if "--conversation" in args else None
+    elif worker == "claude":
+        assert args[args.index("--tools") + 1] == ""
+        json.loads(args[args.index("--json-schema") + 1])
+        blocuri = json.loads(intrare)["message"]["content"]
+        prompt = blocuri[0]["text"]
+        imagini = [b for b in blocuri if b["type"] == "image"]
+        sesiune = args[args.index("--resume") + 1] if "--resume" in args else None
+    else:
+        assert "read-only" in " ".join(args)
+        sesiune = args[args.index(args[-2])] if "resume" in args else None
+        prompt = args[-1] if sesiune else intrare
+        imagini = [args[i + 1] for i, x in enumerate(args) if x == "-i"]
+    Path(f"prompt-{apel}.txt").write_text(prompt)
+    corectie = prompt.startswith("Răspunsul anterior")
+    if corectie:
+        assert sesiune and "## Pachetul" not in prompt
+        faza_chei = Path("etapa").read_text() == "1"
+    else:
+        assert sesiune is None and "## Pachetul" in prompt
+        assert "p069.png" in prompt and Path("p069.png").is_file()
+        assert str(Path.cwd().resolve()) not in prompt
+        if worker != "agy":
+            assert len(imagini) == 1
+        faza_chei = "Etapa 1" in prompt
+        assert Path("propunere.json").exists() != faza_chei
+        assert ("## Propunerea" in prompt) != faza_chei
+        Path("etapa").write_text("1" if faza_chei else "2")
+    if faza_chei:
+        doc = {"id": {"cheia_din_sursa": "AC"}}
+    else:
+        assert '"id": "AC"' in prompt or corectie
+        doc = {"id": {"verdict": "ok", "motiv": "Probă", "pagina": 69, "variante_corectate": None}}
+        if mode == "schimba_cheia":
+            doc["id"]["cheia_din_sursa"] = "AB"
+        if mode == "corectura":
+            doc["id"].update(verdict="corectura", variante_corectate=[
+                {"litera": "B", "text": "Nou", "corecta": True, "justificare": "Sursa", "pagina": 69}])
+    text = json.dumps(doc)
+    structurat = doc
+    if mode == "json_rau" and apel == 1:
+        text, structurat = "nu e JSON", None
+    refuz = []
+    if (mode == "refuz" and apel == 1) or (mode == "refuz_comparatie" and apel == 2):
+        refuz = [{"action": "read_file"}]
+    if mode == "gol" or (mode == "gol_comparatie" and not faza_chei):
+        text, structurat = "  ", None
+    uz = {"input_tokens": 30, "cache_read_tokens": 20, "output_tokens": 10,
+          "thinking_tokens": 3, "total_tokens": 40}
+    if mode == "partial":
+        emit(event="step_update", step_update={"step_index": 1, "state": "DONE", "usage": uz})
+        sys.exit(1)
+    if worker == "agy":
+        emit(event="step_update", step_update={"step_index": 1, "state": "DONE", "usage": uz})
+        emit(event="result", result={"conversation_id": "sesiune-agy", "status": "SUCCESS",
+                                     "response": text, "structured_output": structurat,
+                                     "usage": uz, "denied_actions": refuz})
+    elif worker == "claude":
+        emit(type="assistant", session_id="sesiune-claude",
+             message={"id": f"m{apel}", "usage": {"input_tokens": 30, "output_tokens": 10}})
+        emit(type="result", subtype="success", is_error=False, session_id="sesiune-claude", result=text,
+             structured_output=structurat, usage={"input_tokens": 30, "output_tokens": 10})
+    else:
+        emit(type="thread.started", thread_id="sesiune-codex")
+        emit(type="item.completed", item={"type": "agent_message", "text": text})
+        emit(type="turn.completed", usage={"input_tokens": 30, "output_tokens": 10})
+elif worker == "codex":
     emit(type="thread.started", thread_id="sesiune-codex")
     if limited:
         reason = "Usage limit; try again at 23:59" if mode == "ora" else "Usage limit"
@@ -44,41 +121,8 @@ elif worker == "claude":
          result="Rezultat Claude", usage={"input_tokens": 10, "output_tokens": 5,
                                          "cache_read_input_tokens": 2})
 else:
-    uz = {"total_tokens": 13}
-    raspuns, refuz = "Rezultat agy", []
-    if "Etapa" in sys.argv[2]:
-        prompt = sys.argv[2]
-        assert "- p069.png\n" in prompt
-        assert Path("p069.png").is_file()
-        assert str(Path.cwd().resolve()) not in prompt
-        assert "verdicte.json" in prompt
-        assert "verdicte-gemini.json" not in prompt
-        faza_chei = "Etapa 1" in prompt
-        assert Path("propunere.json").exists() != faza_chei
-        cale = Path("verdicte.json")
-        doc = json.loads(cale.read_text())
-        v = doc["id"]
-        if faza_chei:
-            assert v["cheia_din_sursa"] is None
-            v["cheia_din_sursa"] = "AC"
-        else:
-            assert v["cheia_din_sursa"] == "AC"
-            v.update(verdict="ok", motiv="Probă", pagina=69)
-            if mode == "schimba_cheia":
-                v["cheia_din_sursa"] = "AB"
-        cale.write_text(json.dumps(doc))
-        apel = len(calls.read_text().splitlines())
-        uz = {"input_tokens": 30, "cache_read_tokens": 20, "output_tokens": 10,
-              "thinking_tokens": 3, "total_tokens": 40}
-        if (mode == "refuz" and apel == 1) or (mode == "refuz_comparatie" and apel == 2):
-            refuz = [{"action": "read_file"}]
-        if mode == "gol" or (mode == "gol_comparatie" and not faza_chei):
-            raspuns = "  "
-        if mode == "partial":
-            emit(event="step_update", step_update={"step_index": 1, "state": "DONE", "usage": uz})
-            sys.exit(1)
     emit(event="result", result={"conversation_id": "sesiune-agy", "status": "SUCCESS",
-                                 "response": raspuns, "usage": uz, "denied_actions": refuz})
+                                 "response": "Rezultat agy", "usage": {"total_tokens": 13}})
 if mode == "oprire":
     Path("rezultat-produs").touch()
     time.sleep(60)
@@ -172,7 +216,7 @@ print(json.dumps(dict(model='apis-local-v2:latest', pagini=[{'pagina': 51}],
                 self.assertEqual(self.d.citeste_stare(nr)["faza"], "publicat")
                 self.assertEqual(self.randuri_consum()[-1]["tokeni"], asteptat)
                 self.assertEqual(self.randuri_consum()[-1]["rezultat"], "produs")
-        self.assertEqual(self.consum()[1], vechi + "\t" * 6)
+        self.assertEqual(self.consum()[1], vechi + "\t" * 8)
         codex = self.randuri_consum()[1]
         self.assertEqual([codex[k] for k in ("intrare_fara_cache", "cache", "iesire", "rationament")],
                          ["7", "3", "3", "2"])
@@ -324,33 +368,136 @@ print(json.dumps(dict(model='apis-local-v2:latest', pagini=[{'pagina': 51}],
         self.assertIn("Coada Pueue", pagina)
         self.assertEqual(initial, cale.read_text(encoding="utf-8"))
 
-    def pachet_verificare(self, mod, *, imagine=True):
+    def pachet_verificare(self, mod, *, imagine=True, worker="agy", cheie="AC", semnale=(), aplica="OK"):
         os.environ["COGNITO_PROBA"] = mod
-        self.sarcina(worker="agy")
+        self.sarcina(worker=worker)
         sarcina = self.d.coada / "1-proba.md"
         sarcina.write_text("Tip: verificare\nProfil: proba\n" + sarcina.read_text())
         pachet = self.dosar / "Lucru/pachet"
         pachet.mkdir(parents=True)
-        (pachet / "pachet.md").write_text("![Scanul paginii 69](p069.png)\n")
+        (pachet / "pachet.md").write_text("Grila id.\n\n![Scanul paginii 69](p069.png)\n")
         if imagine:
-            (pachet / "p069.png").touch()
-        (pachet / VERDICTE).write_text(json.dumps({"id": {"amprenta": "123", "cheia_din_sursa": None}}))
+            (pachet / "p069.png").write_bytes(b"\x89PNG proba")
+        (pachet / VERDICTE).write_text(json.dumps({"id": {"amprenta": "123", "cheia_din_sursa": None,
+                                                          "verdict": None, "motiv": None, "pagina": None}}))
         sistem = self.dosar / "Sistem"
         sistem.mkdir()
+        propunere = {"grile": {"id": {"cheie": cheie, "semnale": list(semnale)}}, "semnale_mecanice": []}
         (sistem / "pachet_verificare.py").write_text(f"""import json, sys
 from pathlib import Path
 pachet = Path({str(pachet)!r})
 if sys.argv[1] == "pregateste":
     assert "--fara-propunere" in sys.argv
+    verificator = next(a for a in sys.argv if a.startswith("--verificator="))
+    if {mod!r} == "acelasi_furnizor":
+        sys.exit("EROARE: verificatorul are același furnizor ca producătorul: id (GPT)")
     print(pachet)
-else:
+elif sys.argv[1] == "dezvaluie":
     verdicte = json.loads((pachet / {VERDICTE!r}).read_text())
     assert verdicte["id"]["cheia_din_sursa"] == "AC"
     stare = json.loads(Path("Echipa/Coada/stare/1/stare.json").read_text())
     assert stare["chei_fixate"] == {{"id": "AC"}}
-    print(json.dumps({{"grile": {{"id": {{"cheie": "AB"}}}}}}))
+    print(json.dumps({propunere!r}))
+else:
+    lot = json.loads(Path(sys.argv[sys.argv.index("--dosar") + 2]).read_text())
+    with (pachet / "aplicat").open("a") as f:
+        f.write(json.dumps([sys.argv[1:], lot]) + "\\n")
+    for i in lot:
+        print("OK " + i + ": verificare ok" if {aplica!r} == "OK" else "REFUZAT " + i + ": registrul refuză grila")
 """)
         return pachet
+
+    def aplicari(self, pachet):
+        cale = pachet / "aplicat"
+        return [json.loads(x) for x in cale.read_text().splitlines()] if cale.exists() else []
+
+    def rezultat(self):
+        return (self.d.marcaj("1").parent / "rezultat.md").read_text()
+
+    def test_verificare_un_apel_pe_etapa_si_promovare_automata(self):
+        for worker, model in (("agy", "Gemini Neon"), ("claude", "Claude Opus"), ("codex", "GPT (Codex)")):
+            with self.subTest(worker=worker):
+                if worker != "agy":
+                    self.setUp()
+                pachet = self.pachet_verificare("succes", worker=worker)
+                self.assertEqual(self.d.ruleaza("1"), 0)
+                self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
+                self.assertEqual(len((pachet / "apeluri").read_text().splitlines()), 2)
+                verdicte = json.loads((pachet / VERDICTE).read_text())
+                self.assertEqual(verdicte["id"], {"amprenta": "123", "cheia_din_sursa": "AC", "verdict": "ok",
+                                                  "motiv": "Probă", "pagina": 69})
+                (argv, lot), = self.aplicari(pachet)
+                self.assertIn(f"--de={model}", argv)
+                self.assertEqual(lot, {"id": verdicte["id"]})
+                self.assertIn("1 promovate automat, 0 de arbitrat", self.rezultat())
+                randuri = self.randuri_consum()
+                self.assertEqual([r["rezultat"] for r in randuri], ["chei_fixate", "produs"])
+                self.assertEqual([r["apeluri"] for r in randuri], ["1", "1"])
+                self.assertEqual(randuri[0]["tokeni_pe_apel"], randuri[0]["tokeni"])
+
+    def test_cheie_diferita_semnal_sau_corectura_raman_de_arbitrat(self):
+        cazuri = ((dict(mod="succes", cheie="AB"), "cheia oarbă AC ≠ cheia propunerii AB"),
+                  (dict(mod="succes", semnale=["id · format · lipsește pas_decisiv"]), "semnale: id · format"),
+                  (dict(mod="succes", semnale=["p, p. 69 · OCR · semnalare OCR"]), "semnale: p, p. 69 · OCR"),
+                  (dict(mod="corectura"), "verdict corectura: Probă"),
+                  (dict(mod="succes", semnale=["id, B, p. 69 · justificare · potrivire slabă", "fără categorie"]),
+                   "semnale: fără categorie"),
+                  (dict(mod="succes", aplica="REFUZAT"), "aplicarea a refuzat: registrul refuză grila"))
+        for i, (opt, motiv) in enumerate(cazuri):
+            with self.subTest(motiv=motiv):
+                if i:
+                    self.setUp()
+                pachet = self.pachet_verificare(**opt)
+                self.assertEqual(self.d.ruleaza("1"), 0)
+                self.assertIn("0 promovate automat, 1 de arbitrat", self.rezultat())
+                self.assertIn(f"- `id` — {motiv}", self.rezultat())
+                self.assertEqual(len(self.aplicari(pachet)), 1 if "aplica" in opt else 0)
+
+    def test_promovarea_pornita_nu_se_repeta(self):
+        pachet = self.pachet_verificare("succes")
+        with patch.object(self.d, "promoveaza", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                self.d.ruleaza("1")
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "produs")
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(self.aplicari(pachet), [])
+        self.assertIn("nu s-a confirmat", self.rezultat())
+
+    def test_acelasi_furnizor_refuza_sarcina(self):
+        pachet = self.pachet_verificare("acelasi_furnizor")
+        self.assertEqual(self.d.ruleaza("1"), 1)
+        self.assertIn("același furnizor", self.d.citeste_stare("1")["motiv"])
+        self.assertFalse((pachet / "apeluri").exists())
+
+    def test_verificatorul_si_furnizorii(self):
+        sys.path.insert(0, str(SCRIPT.parent.parent / "Sistem"))
+        import pachet_verificare as pv
+        for nume, furnizor in (("GPT", "openai"), ("Claude", "anthropic"), ("Gemini Neon", "google"),
+                               ("GPT (Codex)", "openai"), ("Claude Opus", "anthropic"), ("Altul", None)):
+            self.assertEqual(pv.furnizor(nume), furnizor)
+        for producator, verificator in (("GPT", "GPT (Codex)"), ("Claude", "Claude Opus"), ("Necunoscut", "Gemini Neon")):
+            with self.assertRaises(pv.registru.Eroare):
+                pv.refuza_acelasi_furnizor({"generat_de": producator}, verificator)
+        pv.refuza_acelasi_furnizor({"generat_de": "GPT"}, "Gemini Neon")
+        sarcina = self.d.coada / "1-proba.md"
+        for worker in ("agy", "claude", "codex"):
+            sarcina.write_text(f"Tip: verificare\nProfil: p\nLucrător: {worker}\n\n# Probă\n")
+            self.assertEqual(self.d.sarcina("1").lucrator, worker)
+        sarcina.write_text("Tip: verificare\nProfil: p\nLucrător: ollama\n\n# Probă\n")
+        with self.assertRaises(ValueError):
+            self.d.sarcina("1")
+
+    def test_json_nevalid_retrimis_o_data_doar_cu_erorile(self):
+        pachet = self.pachet_verificare("json_rau")
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        apeluri = [json.loads(x) for x in (pachet / "apeluri").read_text().splitlines()]
+        self.assertEqual(len(apeluri), 3)
+        self.assertEqual(apeluri[1][apeluri[1].index("--conversation") + 1], "sesiune-agy")
+        corectie = (pachet / "prompt-2.txt").read_text()
+        self.assertIn("nu este JSON valid", corectie)
+        self.assertLess(len(corectie), 300)
+        self.assertEqual([r["rezultat"] for r in self.randuri_consum()],
+                         ["reluare_verificare", "chei_fixate", "produs"])
 
     def proba_refuz(self, mod, rezultate):
         pachet = self.pachet_verificare(mod)
@@ -377,11 +524,12 @@ else:
         self.assertFalse((pachet / "propunere.json").exists())
 
     def test_cmp_nu_poate_schimba_cheia(self):
-        self.pachet_verificare("schimba_cheia")
+        pachet = self.pachet_verificare("schimba_cheia")
         self.assertEqual(self.d.ruleaza("1"), 1)
         stare = self.d.citeste_stare("1")
-        self.assertIn("chei modificate", stare["motiv"])
+        self.assertIn("câmpuri nepermise", stare["motiv"])
         self.assertEqual(stare["chei_fixate"], {"id": "AC"})
+        self.assertEqual(self.aplicari(pachet), [])
 
     def test_imagine_lipsa_opreste_inainte_de_cli(self):
         pachet = self.pachet_verificare("succes", imagine=False)

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Coadă Cognito peste Pueue. Starea locală păstrează încercările și publicarea."""
 import argparse
+import base64
 from collections import Counter
 from contextlib import contextmanager
 import csv
@@ -29,26 +30,43 @@ LIMITA = re.compile(
 ORA = re.compile(r"(?:try again at|resets? (?:at )?)[ \t]*(\d{1,2}):(\d{2})\s*(am|pm)?\s*(utc|gmt)?\b", re.I)
 COLOANE_VECHI = "data\tsarcina\tlucrator\tefort\ttokeni\tminute"
 CAMPI_CONSUM = ("intrare_fara_cache", "cache", "iesire", "rationament")
-COLOANE = "\t".join((COLOANE_VECHI, *CAMPI_CONSUM, "rezultat", "incercare"))
+COLOANE_V2 = "\t".join((COLOANE_VECHI, *CAMPI_CONSUM, "rezultat", "incercare"))
+COLOANE = COLOANE_V2 + "\tapeluri\ttokeni_pe_apel"
+COL_INCERCARE = COLOANE.split("\t").index("incercare")
 RELUA = ("Continuă sarcina din această sesiune după expirarea limitei. "
          "Verifică rezultatele și importurile deja făcute înainte de orice scriere. "
          "Finalizează raportul cerut o singură dată.")
 VERDICTE = "verdicte.json"
 CHEIE = re.compile(r"A?B?C?D?E?")
 IMAGINE = re.compile(r"!\[[^\]\n]*\]\(\s*(?:<([^>\n]+)>|([^\s)]+))")
-PROMPT_VERIFICARE = f"""Citește pachet.md și imaginile indicate în el, din dosarul de lucru.
-Limitează citirea la fișierele indicate pentru etapa curentă din acest dosar.
-Păstrează ID-urile și amprentele. Scrie numai în {VERDICTE}. Folosește instrumentele
-de citire și editare a fișierelor, fără comenzi de terminal ori scripturi.
-La final, confirmă pe scurt că ai scris {VERDICTE}.
+PROMPT_VERIFICARE = """Ești verificatorul orb al grilelor din pachetul de mai jos. Ai în acest mesaj
+tot textul pachetului; nu căuta, nu rula și nu edita fișiere. Răspunzi o singură dată, numai cu
+JSON după schema dată; dirijorul scrie verdicte.json din răspunsul tău, așa că pașii din pachet
+care spun să scrii în verdicte.json se îndeplinesc prin acest răspuns. Păstrează ID-urile exact.
 """
-PROMPT_CHEI = f"""Etapa 1 — rezolvă toate grilele din sursă și completează numai câmpurile
-cheia_din_sursa din {VERDICTE}. Folosește litere în ordine alfabetică, de exemplu AC,
-sau "" dacă sursa nu susține nicio variantă. Urmează pasul 1 din pachet.md.
+PROMPT_CHEI = """Etapa 1 — rezolvă fiecare grilă numai din sursă (pasul 1 din pachet). Pentru fiecare ID dai
+cheia_din_sursa: literele corecte în ordine alfabetică, de exemplu AC, sau "" dacă sursa nu
+susține nicio variantă. Propunerea producătorului nu îți este arătată în această etapă.
 """
-PROMPT_COMPARA = f"""Etapa 2 — citește propunere.json și urmează pașii 2 și 3 din pachet.md.
-Utilizează cheile deja fixate în {VERDICTE}. Lasă câmpurile cheia_din_sursa neschimbate.
+PROMPT_COMPARA = """Etapa 2 — cheile tale din sursă sunt fixate mai jos și nu le mai schimbi. Compară-le cu
+propunerea producătorului (pașii 2 și 3 din pachet). Pentru fiecare ID dai verdict (ok, corectura
+sau respinsa), motiv, pagina (numărul tipărit) și variante_corectate: lista variantelor schimbate
+la corectura, altfel null.
 """
+PROMPT_CORECTIE = """Răspunsul anterior nu respectă schema. Erorile:
+{erori}
+Trimite din nou întregul răspuns JSON, corectat, pentru aceeași etapă. Nu adăuga alt text.
+"""
+IMAGINI_ATASATE = "Scanurile citate în pachet sunt atașate acestui mesaj, în ordine: {nume}.\n"
+IMAGINI_AGY = ("Scanurile citate în pachet sunt fișiere în directorul curent: {nume}. Citește-le pe toate "
+               "într-un singur pas, cu citiri în paralel, și nu deschide alte fișiere.\n")
+# agy nu poate atașa imagini în -p: citește doar PNG-urile; scrierea, comenzile și rețeaua sunt refuzate.
+SETARI_AGY = json.dumps({"permissions": {"deny": ["command(*)", "write_file(**)", "read_url(*)"]}})
+VERIFICATORI = {"agy": "Gemini Neon", "claude": "Claude Opus", "codex": "GPT (Codex)"}
+LITERE = ["A", "B", "C", "D", "E"]
+# Semnalele de format, OCR, pagină (și orice categorie necunoscută) opresc promovarea;
+# cele de justificare sunt indicii pe care verificatorul le cântărește.
+SEMNALE_INDICII = ("justificare",)
 
 
 def comanda(*args, **kw):
@@ -157,6 +175,33 @@ class Sarcina:
             return ["agy", "-p", prompt, *opt]
         return ["agy", "-p", *opt] + (["--conversation", sesiune, RELUA] if sesiune else [prompt])
 
+    def cli_verificare(self, pachet, prompt, imagini, schema, sesiune):
+        """Un apel fără unelte de scriere: promptul pe stdin, răspunsul JSON după schemă."""
+        if self.lucrator == "claude":
+            continut = [{"type": "text", "text": prompt}]
+            for cale in [] if sesiune else imagini:
+                tip = "image/png" if cale.suffix.lower() == ".png" else "image/jpeg"
+                continut.append({"type": "image", "source": {"type": "base64", "media_type": tip,
+                                 "data": base64.b64encode((pachet / cale).read_bytes()).decode()}})
+            intrare = json.dumps({"type": "user", "message": {"role": "user", "content": continut}})
+            argv = ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json",
+                    "--verbose", "--tools", "", "--strict-mcp-config", "--disable-slash-commands",
+                    "--permission-mode", "dontAsk", "--effort", self.efort,
+                    "--json-schema", schema.read_text(encoding="utf-8")]
+            return argv + (["--resume", sesiune] if sesiune else []), intrare + "\n"
+        if self.lucrator == "codex":
+            opt = ["--json", "--skip-git-repo-check", "-c", 'approval_policy="never"',
+                   "-c", f'model_reasoning_effort="{self.efort}"', "--output-schema", str(schema)]
+            if sesiune:
+                return ["codex", "exec", "resume", "-c", 'sandbox_mode="read-only"', *opt, sesiune, prompt], None
+            atasate = [x for cale in imagini for x in ("-i", str(cale))]
+            return ["codex", "exec", "--sandbox", "read-only", *opt, *atasate, "-"], prompt
+        argv = ["agy", "-p=", "--input-format", "stream-json", "--output-format", "stream-json",
+                "--mode", "plan", "--sandbox", "--effort", self.efort, "--model", f"gemini-4-neon-{self.efort}",
+                "--settings", SETARI_AGY, "--json-schema", str(schema)]
+        intrare = json.dumps({"event": "user", "message": {"content": prompt}}, ensure_ascii=False)
+        return argv + (["--conversation", sesiune] if sesiune else []), intrare + "\n"
+
 
 def consum_tokeni(uz, lucrator):
     """Separă câmpurile care se suprapun în rapoartele native ale CLI-urilor."""
@@ -179,8 +224,9 @@ def consum_tokeni(uz, lucrator):
 
 def citeste_log(cale, lucrator):
     """Evenimentul terminal al CLI certifică rezultatul, inclusiv după întrerupere."""
-    date = {"sesiune": None, "rezultat": None, "limita": "", "sfarsit": False,
-            "citire_esuata": False, **consum_tokeni({}, lucrator)}
+    date = {"sesiune": None, "rezultat": None, "limita": "", "sfarsit": False, "structurat": None,
+            "citire_esuata": False, "apeluri": None, **consum_tokeni({}, lucrator)}
+    ture = 0
     mesaj = ""
     usage_final = {}
     usage_partial = {}
@@ -210,6 +256,8 @@ def citeste_log(cale, lucrator):
                     eroare = e.get("error", e.get("message", ""))
                 if tip in ("turn.completed", "turn.failed", "error"):
                     uz = e.get("usage")
+                if tip in ("turn.completed", "turn.failed"):
+                    ture += 1
             elif lucrator == "claude" and tip:
                 date["sesiune"] = e.get("session_id") or date["sesiune"]
                 if e.get("error"):
@@ -221,6 +269,7 @@ def citeste_log(cale, lucrator):
                         eroare = e.get("errors") or e.get("result") or eroare
                     else:
                         date["rezultat"] = e.get("result") or None
+                        date["structurat"] = e.get("structured_output")
                 elif tip == "assistant":
                     m = e.get("message")
                     if isinstance(m, dict) and m.get("id") and isinstance(m.get("usage"), dict):
@@ -250,7 +299,8 @@ def citeste_log(cale, lucrator):
                     ):
                         date["citire_esuata"] = True
                     if e.get("status") == "SUCCESS":
-                        date.update(rezultat=e.get("response") or None, succes=True)
+                        date.update(rezultat=e.get("response") or None, succes=True,
+                                    structurat=e.get("structured_output"))
                     else:
                         eroare = e.get("error") or ""
             elif not e:
@@ -264,6 +314,8 @@ def citeste_log(cale, lucrator):
     for uz in usage_partial.values():
         partial.update({k: v for k, v in uz.items() if type(v) is int and v >= 0})
     date.update(consum_tokeni({**partial, **usage_final}, lucrator))
+    # Apelurile la model: pașii cu consum propriu (agy, claude), turele (codex), altfel unul pe rezultat.
+    date["apeluri"] = len(usage_partial) or ture or (1 if date["sfarsit"] or usage_final else None)
     return date
 
 
@@ -326,6 +378,79 @@ def citeste_verdicte(pachet, sablon, fixe=None):
     ):
         raise ValueError(f"{cale} are chei modificate ori verdicte incomplete sau nevalide.")
     return verdicte
+
+
+def schema_etapa(ids, etapa):
+    text = {"type": "string"}
+    if etapa == 1:
+        rand = {"type": "object", "properties": {"cheia_din_sursa": {"type": "string", "pattern": "^A?B?C?D?E?$"}},
+                "required": ["cheia_din_sursa"], "additionalProperties": False}
+    else:
+        varianta = {"type": "object", "properties": {
+            "litera": {"type": "string", "enum": LITERE}, "text": text, "corecta": {"type": "boolean"},
+            "justificare": text, "pagina": {"type": "integer"}},
+            "required": ["litera", "text", "corecta", "justificare", "pagina"], "additionalProperties": False}
+        rand = {"type": "object", "properties": {
+            "verdict": {"type": "string", "enum": ["ok", "corectura", "respinsa"]}, "motiv": text,
+            "pagina": {"type": "integer"},
+            "variante_corectate": {"anyOf": [{"type": "array", "items": varianta}, {"type": "null"}]}},
+            "required": ["verdict", "motiv", "pagina", "variante_corectate"], "additionalProperties": False}
+    return {"type": "object", "properties": {i: rand for i in ids}, "required": list(ids),
+            "additionalProperties": False}
+
+
+def raspuns_json(citit):
+    """Răspunsul structurat al CLI ori textul final ca JSON; altfel ValueError."""
+    if isinstance(citit.get("structurat"), dict):
+        return citit["structurat"]
+    text = (citit.get("rezultat") or "").strip()
+    gard = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", text, re.S)
+    if gard:
+        text = gard[1]
+    if not text:
+        raise ValueError("răspunsul este gol")
+    try:
+        doc = json.loads(text, object_pairs_hook=obiect_fara_dubluri)
+    except ValueError as e:
+        raise ValueError(f"răspunsul nu este JSON valid ({e})") from None
+    if not isinstance(doc, dict):
+        raise ValueError("răspunsul trebuie să fie un obiect JSON indexat după ID-ul grilei")
+    return doc
+
+
+def erori_raspuns(doc, ids, etapa):
+    erori = [f"lipsește ID-ul {i}" for i in ids if i not in doc]
+    erori += [f"ID necunoscut {i}" for i in doc if i not in ids]
+    campuri = {"cheia_din_sursa"} if etapa == 1 else {"verdict", "motiv", "pagina", "variante_corectate"}
+    for i in [i for i in ids if i in doc]:
+        v = doc[i]
+        if not isinstance(v, dict):
+            erori.append(f"{i}: valoarea trebuie să fie un obiect")
+            continue
+        straine = set(v) - campuri
+        if straine:
+            erori.append(f"{i}: câmpuri nepermise {sorted(straine)}")
+        if etapa == 1:
+            if not isinstance(v.get("cheia_din_sursa"), str) or not CHEIE.fullmatch(v["cheia_din_sursa"]):
+                erori.append(f"{i}: cheia_din_sursa cere litere distincte A–E în ordine alfabetică sau \"\"")
+            continue
+        verdict, corectate = v.get("verdict"), v.get("variante_corectate")
+        if verdict not in ("ok", "corectura", "respinsa"):
+            erori.append(f"{i}: verdict trebuie să fie ok, corectura sau respinsa")
+        if not isinstance(v.get("motiv"), str) or not v["motiv"].strip():
+            erori.append(f"{i}: motiv lipsă")
+        if type(v.get("pagina")) is not int or v["pagina"] < 1:
+            erori.append(f"{i}: pagina trebuie să fie un întreg pozitiv")
+        if verdict == "corectura":
+            if not isinstance(corectate, list) or not corectate or any(
+                not isinstance(x, dict) or set(x) != {"litera", "text", "corecta", "justificare", "pagina"}
+                or x["litera"] not in LITERE or type(x["corecta"]) is not bool or type(x["pagina"]) is not int
+                for x in corectate
+            ):
+                erori.append(f"{i}: corectura cere variante_corectate cu litera, text, corecta, justificare, pagina")
+        elif corectate not in (None, []):
+            erori.append(f"{i}: variante_corectate se dau doar la corectura")
+    return erori
 
 
 class Dirijor:
@@ -392,8 +517,9 @@ class Dirijor:
         if lucrator == "ollama" and tip != "apis-local":
             raise ValueError(f"Ollama se folosește pentru Tip: apis-local în {f.name}.")
         if tip == "verificare":
-            if lucrator != "agy" or efort not in ("low", "medium", "high", "xhigh"):
-                raise ValueError(f"Verificarea cere agy și efort low, medium, high sau xhigh în {f.name}.")
+            if lucrator not in VERIFICATORI or efort not in ("low", "medium", "high", "xhigh"):
+                raise ValueError(f"Verificarea cere agy, claude sau codex și efort low, medium, high "
+                                 f"sau xhigh în {f.name}.")
             if not profil:
                 raise ValueError(f"Verificarea cere câmpul Profil în {f.name}.")
             if numar and not re.fullmatch(r"[1-9][0-9]*", numar):
@@ -408,7 +534,7 @@ class Dirijor:
     def pregateste_verificare(self, s):
         rezultat = comanda(sys.executable, str(s.dosar / "Sistem/pachet_verificare.py"),
                            "pregateste", "--dosar", str(s.dosar), f"--profil={s.profil}",
-                           "--fara-propunere",
+                           "--fara-propunere", f"--verificator={VERIFICATORI[s.lucrator]}",
                            *(["--numar", s.numar] if s.numar else []), cwd=s.dosar)
         if rezultat.returncode:
             raise RuntimeError(rezultat.stderr.strip() or rezultat.stdout.strip() or "Pregătirea a eșuat.")
@@ -421,6 +547,7 @@ class Dirijor:
         return pachet
 
     def pregateste_etapa(self, s, stare):
+        """Întoarce dosarul de lucru, comanda CLI și textul pentru stdin al etapei curente."""
         if "pachet" not in stare:
             pachet = self.pregateste_verificare(s)
             stare["pachet"] = str(pachet)
@@ -431,26 +558,45 @@ class Dirijor:
             raise ValueError(f"{pachet}: lipsește șablonul verificării în două etape.")
         imagini = imagini_pachet(pachet)
         chei = stare.get("chei_fixate")
+        etapa = 1 if chei is None else 2
         cale_propunere = pachet / "propunere.json"
         if chei is None and (cale_propunere.exists() or cale_propunere.is_symlink()):
             raise ValueError(f"{pachet}: propunerea a devenit vizibilă înainte de fixarea cheilor.")
+        schema = self.marcaj(s.nr).parent / f"schema-etapa{etapa}.json"
+        scrie(schema, json.dumps(schema_etapa(list(sablon), etapa), ensure_ascii=False, indent=2) + "\n")
+        corectie = stare.get("corectie")
+        if corectie and corectie.get("sesiune"):
+            # Retrimiterea continuă conversația: doar lista erorilor.
+            prompt = PROMPT_CORECTIE.format(erori="\n".join(f"- {e}" for e in corectie["erori"]))
+            argv, intrare = s.cli_verificare(pachet, prompt, imagini, schema, corectie["sesiune"])
+            return pachet, argv, intrare
         verdicte = {i: {**v, "cheia_din_sursa": chei[i]} for i, v in sablon.items()} if chei else sablon
         scrie(pachet / VERDICTE, json.dumps(verdicte, ensure_ascii=False, indent=2) + "\n")
-        if chei is not None:
-            r = comanda(sys.executable, str(s.dosar / "Sistem/pachet_verificare.py"),
-                        "dezvaluie", "--dosar", str(s.dosar), str(pachet), cwd=s.dosar)
-            if r.returncode:
-                raise RuntimeError(r.stderr.strip() or r.stdout.strip() or "Dezvăluirea a eșuat.")
-            doc = obiect(r.stdout)
-            grile = doc.get("grile")
-            if not isinstance(grile, dict) or grile.keys() != sablon.keys():
-                raise ValueError(f"{pachet}: propunerea nu corespunde șablonului.")
-            scrie(cale_propunere, json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
-        etapa = PROMPT_CHEI if chei is None else PROMPT_COMPARA
-        prompt = PROMPT_VERIFICARE + "\n" + etapa + "\nFolosește căile relative la directorul curent.\n"
+        parti = [PROMPT_VERIFICARE, PROMPT_CHEI if etapa == 1 else PROMPT_COMPARA]
+        if etapa == 2:
+            if not cale_propunere.is_file():
+                r = comanda(sys.executable, str(s.dosar / "Sistem/pachet_verificare.py"),
+                            "dezvaluie", "--dosar", str(s.dosar), str(pachet), cwd=s.dosar)
+                if r.returncode:
+                    raise RuntimeError(r.stderr.strip() or r.stdout.strip() or "Dezvăluirea a eșuat.")
+                doc = obiect(r.stdout)
+                grile = doc.get("grile")
+                if not isinstance(grile, dict) or grile.keys() != sablon.keys():
+                    raise ValueError(f"{pachet}: propunerea nu corespunde șablonului.")
+                scrie(cale_propunere, json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+            parti += ["## Cheile tale fixate\n\n" + json.dumps(chei, ensure_ascii=False),
+                      # Semnalele mecanice apar o dată, pe grilă (lista globală le dublează).
+                      "## Propunerea producătorului\n\n" + json.dumps(
+                          json.loads(cale_propunere.read_text(encoding="utf-8"))["grile"], ensure_ascii=False,
+                          separators=(",", ":"))]
         if imagini:
-            prompt += "Fișierele imaginilor din directorul curent:\n" + "\n".join(f"- {cale}" for cale in imagini) + "\n"
-        return pachet, prompt
+            sablon_imagini = IMAGINI_AGY if s.lucrator == "agy" else IMAGINI_ATASATE
+            parti.append(sablon_imagini.format(nume=", ".join(str(x) for x in imagini)))
+        if corectie:
+            parti.append(PROMPT_CORECTIE.format(erori="\n".join(f"- {e}" for e in corectie["erori"])))
+        parti.append("## Pachetul\n\n" + (pachet / "pachet.md").read_text(encoding="utf-8"))
+        argv, intrare = s.cli_verificare(pachet, "\n".join(parti), imagini, schema, None)
+        return pachet, argv, intrare
 
     def marcaj(self, nr):
         return self.stari / nr / "stare.json"
@@ -520,10 +666,12 @@ class Dirijor:
             if "id" not in incercare:
                 continue
             data = datetime.fromtimestamp(incercare["inceput"]).strftime("%Y-%m-%d %H:%M")
-            valori = (data, s.fisier.stem, s.lucrator, s.efort, incercare["tokeni"],
+            tokeni, apeluri = incercare["tokeni"], incercare.get("apeluri")
+            pe_apel = round(tokeni / apeluri) if type(tokeni) is int and type(apeluri) is int and apeluri else None
+            valori = (data, s.fisier.stem, s.lucrator, s.efort, tokeni,
                       round(incercare["durata"] / 60, 3),
                       *(incercare.get(camp) for camp in CAMPI_CONSUM),
-                      incercare["rezultat"], incercare["id"])
+                      incercare["rezultat"], incercare["id"], apeluri, pe_apel)
             randuri.append("\t".join("?" if v is None else str(v) for v in valori))
         if consum_vechi:
             randuri.append(consum_vechi)
@@ -533,17 +681,17 @@ class Dirijor:
             tsv = self.echipa / "Consum.tsv"
             continut = tsv.read_text(encoding="utf-8") if tsv.exists() else ""
             antet, *existente = continut.splitlines() or [COLOANE]
-            if antet not in (COLOANE, COLOANE_VECHI):
+            if antet not in (COLOANE, COLOANE_V2, COLOANE_VECHI):
                 raise ValueError(f"Antet necunoscut în {tsv}.")
             latime = len(COLOANE.split("\t"))
             existente = [r + "\t" * (latime - len(r.split("\t"))) for r in existente if r]
-            id_uri = {r.split("\t")[-1] for r in existente}
+            id_uri = {r.split("\t")[COL_INCERCARE] for r in existente}
             for rand in randuri:
                 campuri = rand.split("\t")
                 if len(campuri) == latime:
-                    if campuri[-1] in id_uri:
+                    if campuri[COL_INCERCARE] in id_uri:
                         continue
-                    id_uri.add(campuri[-1])
+                    id_uri.add(campuri[COL_INCERCARE])
                 else:
                     rand += "\t" * (latime - len(campuri))
                     if rand in existente:
@@ -555,6 +703,18 @@ class Dirijor:
 
     def publica(self, s, stare):
         dosar = self.marcaj(s.nr).parent
+        if s.tip == "verificare":
+            if "promovare" not in stare:
+                if stare.get("promovare_pornita"):
+                    stare["promovare"] = {"promovate": [], "arbitraj": {}, "neconfirmata": (
+                        "aplicarea automată a pornit și nu s-a confirmat; controlează grilele în registru "
+                        f"și `{Path(stare['pachet']) / 'promovare.json'}` înainte de o nouă aplicare.")}
+                else:
+                    stare["promovare_pornita"] = True
+                    self.salveaza(s.nr, stare)
+                    stare["promovare"] = self.promoveaza(s, stare)
+                self.salveaza(s.nr, stare)
+            stare["rezultat"] = self.text_verificare(s, stare)
         continut = stare["rezultat"].rstrip() + "\n"
         rezultate = {"rezultat.md": continut}
         if s.tip == "apis-local":
@@ -648,24 +808,26 @@ class Dirijor:
                         return 75
                     if not s.dosar.is_dir():
                         raise ValueError(f"Dosarul sarcinii lipsește: {s.dosar}")
-                    dosar_cli = s.dosar
+                    dosar_cli, intrare = s.dosar, None
                     if verificare:
                         try:
-                            dosar_cli, prompt = self.pregateste_etapa(s, stare)
+                            dosar_cli, argv, intrare = self.pregateste_etapa(s, stare)
                         except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as e:
                             stare.update(faza="neconfirmat", motiv=f"Pregătirea verificării a eșuat: {e}")
                             self.salveaza(nr, stare)
                             print(stare["motiv"])
                             return 1
+                    else:
+                        argv = s.cli(prompt, stare.get("sesiune"))
                     with lacat(self.echipa / "modele.lock"):
                         self.verifica_pauza()
                         stare.update(faza="in_lucru", inceput=time.time(), log=f"{uuid4().hex}.log")
                         self.salveaza(nr, stare)
                         with (dosar / stare["log"]).open("x") as log:
                             try:
-                                r = subprocess.run(s.cli(prompt, None if verificare else stare.get("sesiune")),
-                                                   cwd=dosar_cli, stdin=subprocess.DEVNULL,
-                                                   stdout=log, stderr=subprocess.STDOUT)
+                                flux = {"stdin": subprocess.DEVNULL} if intrare is None else {"input": intrare}
+                                r = subprocess.run(argv, cwd=dosar_cli, stdout=log, stderr=subprocess.STDOUT,
+                                                   text=True, **flux)
                                 cod = r.returncode
                             except OSError as e:
                                 print(f"Pornirea CLI a eșuat: {e}", file=log, flush=True)
@@ -681,7 +843,7 @@ class Dirijor:
                     rezultat = "produs" if citit["rezultat"] else "limita" if citit["limita"] else "neconfirmat"
                 incercare = {"id": log.stem, "inceput": stare["inceput"], "sesiune": sesiune,
                              "durata": max(0, sfarsit - stare["inceput"]), "rezultat": rezultat,
-                             **{k: citit[k] for k in ("tokeni", *CAMPI_CONSUM)}}
+                             **{k: citit[k] for k in ("tokeni", *CAMPI_CONSUM, "apeluri")}}
                 if rezultat in ("reluare_verificare", "neconfirmat"):
                     incercare["motiv"] = motiv
                 stare["incercari"].append(incercare)
@@ -692,7 +854,7 @@ class Dirijor:
                     reluare = reluare_la(citit["limita"], sfarsit)
                     stare.update(reluare=reluare, sesiune=sesiune)
                 elif rezultat == "reluare_verificare":
-                    stare.update(reluare_verificare=True, motiv=motiv)
+                    stare["motiv"] = motiv
                 elif rezultat == "neconfirmat":
                     stare["motiv"] = motiv
                 self.salveaza(nr, stare)
@@ -713,31 +875,117 @@ class Dirijor:
         sablon = stare.get("sablon_verdicte")
         if not sablon:
             return "neconfirmat", "Verificarea a pornit înainte de introducerea celor două etape."
-        raspuns = citit["rezultat"]
-        raspuns = raspuns.strip() if isinstance(raspuns, str) else ""
+        corectie = stare.pop("corectie", None)
+        fixe = stare.get("chei_fixate")
+        etapa = 1 if fixe is None else 2
+        retrimise = stare.setdefault("retrimiteri", [])
+
+        def reia(motiv, erori=None):
+            # O singură retrimitere pe etapă; la JSON nevalid, doar cu lista erorilor.
+            if etapa in retrimise:
+                return "neconfirmat", motiv
+            retrimise.append(etapa)
+            if erori:
+                stare["corectie"] = {"sesiune": citit["sesiune"], "erori": erori}
+            return "reluare_verificare", motiv
+
         if citit["citire_esuata"]:
-            motiv = "Gemini a raportat o citire eșuată."
-        elif citit["limita"]:
+            return reia("Verificatorul a raportat o citire eșuată.")
+        if citit["limita"]:
+            if corectie:
+                stare["corectie"] = corectie
             return "limita", ""
-        elif not raspuns and (citit.get("succes") or cod == 0):
-            motiv = "Gemini a dat un răspuns gol."
-        elif not citit.get("succes"):
+        if not (citit.get("succes") or citit["rezultat"] is not None or citit["structurat"] is not None
+                or cod == 0):
             return "neconfirmat", motiv
+        try:
+            doc = raspuns_json(citit)
+            erori = erori_raspuns(doc, list(sablon), etapa)
+        except ValueError as e:
+            erori = [str(e)]
+        if erori:
+            return reia(f"Răspuns JSON nevalid în etapa {etapa}: " + "; ".join(erori[:5]), erori[:40])
+        pachet = Path(stare["pachet"])
+        if etapa == 1:
+            if (pachet / "propunere.json").exists():
+                return "neconfirmat", "Propunerea a devenit vizibilă în etapa de rezolvare din sursă."
+            verdicte = {i: {**v, "cheia_din_sursa": doc[i]["cheia_din_sursa"]} for i, v in sablon.items()}
         else:
-            pachet = Path(stare["pachet"])
-            fixe = stare.get("chei_fixate")
+            verdicte = {}
+            for i, v in sablon.items():
+                r = doc[i]
+                verdicte[i] = {**v, "cheia_din_sursa": fixe[i], "verdict": r["verdict"],
+                               "motiv": r["motiv"].strip(), "pagina": r["pagina"]}
+                if r["verdict"] == "corectura":
+                    verdicte[i]["variante_corectate"] = r["variante_corectate"]
+        scrie(pachet / VERDICTE, json.dumps(verdicte, ensure_ascii=False, indent=2) + "\n")
+        try:
+            verdicte = citeste_verdicte(pachet, sablon, fixe)
+        except (OSError, ValueError, KeyError) as e:
+            return "neconfirmat", f"Verdictele nu pot fi confirmate: {e}"
+        if etapa == 1:
+            stare["chei_fixate"] = {i: v["cheia_din_sursa"] for i, v in verdicte.items()}
+            return "chei_fixate", ""
+        citit["rezultat"] = "verificare"          # rezultat.md îl compune publica(), după promovare
+        return "produs", ""
+
+    def promoveaza(self, s, stare):
+        """Aplică automat doar grilele sigure; restul rămân nesigure, pentru arbitraj."""
+        pachet = Path(stare["pachet"])
+        verdicte = json.loads((pachet / VERDICTE).read_text(encoding="utf-8"))
+        propuse = json.loads((pachet / "propunere.json").read_text(encoding="utf-8"))["grile"]
+        fixe = stare["chei_fixate"]
+        sigure, arbitraj = {}, {}
+        for i, v in verdicte.items():
+            motive = []
+            cheie = propuse[i].get("cheie")
+            if fixe[i] != cheie:
+                motive.append(f"cheia oarbă {fixe[i] or '—'} ≠ cheia propunerii {cheie or '—'}")
+            if v["verdict"] != "ok":
+                motive.append(f"verdict {v['verdict']}: {v['motiv']}")
+            semnale = propuse[i].get("semnale")
+            if not isinstance(semnale, list):
+                motive.append("propunerea nu are semnalele grilei")
+            elif blocante := [x for x in semnale if (x.split(" · ") + [""])[1] not in SEMNALE_INDICII]:
+                motive.append("semnale: " + "; ".join(blocante))
+            if motive:
+                arbitraj[i] = motive
+            else:
+                sigure[i] = v
+        promovate = []
+        if sigure:
+            lot = pachet / "promovare.json"
+            scrie(lot, json.dumps(sigure, ensure_ascii=False, indent=2) + "\n")
             try:
-                if fixe is None and (pachet / "propunere.json").exists():
-                    raise ValueError("propunerea a devenit vizibilă în etapa de rezolvare din sursă.")
-                verdicte = citeste_verdicte(pachet, sablon, fixe)
-            except (OSError, ValueError, KeyError) as e:
-                return "neconfirmat", f"Verdictele Gemini nu pot fi confirmate: {e}"
-            if fixe is None:
-                stare["chei_fixate"] = {i: v["cheia_din_sursa"] for i, v in verdicte.items()}
-                return "chei_fixate", ""
-            citit["rezultat"] = f"{raspuns}\n\nVerdicte pentru controlul lui Octopus — `{pachet / VERDICTE}`"
-            return "produs", ""
-        return ("neconfirmat" if stare.get("reluare_verificare") else "reluare_verificare"), motiv
+                r = subprocess.run([sys.executable, str(s.dosar / "Sistem/pachet_verificare.py"), "aplica",
+                                    "--dosar", str(s.dosar), str(lot), f"--de={VERIFICATORI[stare['lucrator']]}"],
+                                   cwd=s.dosar, text=True, capture_output=True, timeout=1800)
+                iesire, eroare = r.stdout, r.stderr.strip()
+            except (OSError, subprocess.SubprocessError) as e:
+                iesire, eroare = "", str(e)
+            for i in sigure:
+                ok = re.search(rf"^OK {re.escape(i)}: ", iesire, re.M)
+                refuz = re.search(rf"^REFUZAT {re.escape(i)}: (.*)$", iesire, re.M)
+                if ok:
+                    promovate.append(i)
+                else:
+                    arbitraj[i] = [f"aplicarea a refuzat: {refuz[1]}" if refuz else
+                                   f"aplicarea nu a confirmat grila ({eroare or 'fără mesaj'})"]
+        return {"promovate": promovate, "arbitraj": arbitraj}
+
+    def text_verificare(self, s, stare):
+        pachet = Path(stare["pachet"])
+        p = stare["promovare"]
+        total = len(stare["sablon_verdicte"])
+        randuri = [f"# Verificare {s.profil} — {VERIFICATORI[stare['lucrator']]}", "",
+                   f"{total} grile: {len(p['promovate'])} promovate automat, {len(p['arbitraj'])} de arbitrat.", ""]
+        if p.get("neconfirmata"):
+            randuri += [f"**Atenție:** {p['neconfirmata']}", ""]
+        randuri += ["## Promovate automat", "", *([f"- `{i}`" for i in p["promovate"]] or ["- niciuna"]),
+                    "", "## De arbitrat", "",
+                    *([f"- `{i}` — " + "; ".join(m) for i, m in p["arbitraj"].items()] or ["- niciuna"])]
+        randuri += ["", f"Verdictele: `{pachet / VERDICTE}`. Propunerea: `{pachet / 'propunere.json'}`."]
+        return "\n".join(randuri)
 
     def stare(self):
         with lacat(self.stari / "stare.lock"):

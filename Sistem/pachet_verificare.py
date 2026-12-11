@@ -37,6 +37,24 @@ NUMAR_FORMULA = re.compile(
 CANTITATE = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:kb|bp|ore?|minute|secunde|zile)\b"
                        r"|\b\d+\s*%|\b\d+\s*,\s*[xy]{1,3}\b", re.I)
 FIGURA = re.compile(r"\b(?:fig(?:ura|urii)?\.?|tabel(?:ul|ului)?)\s*(?:nr\.?\s*)?\d+", re.I)
+FURNIZORI = {"google": ("gemini", "agy", "antigravity", "google"),
+             "anthropic": ("claude", "opus", "sonnet", "haiku", "anthropic"),
+             "openai": ("gpt", "codex", "openai", "chatgpt")}
+
+
+def furnizor(model):
+    """Furnizorul unui model după nume; None dacă numele nu e recunoscut sau e ambiguu."""
+    text = (model or "").casefold()
+    gasiti = {f for f, nume in FURNIZORI.items() if any(re.search(rf"\b{n}", text) for n in nume)}
+    return gasiti.pop() if len(gasiti) == 1 else None
+
+
+def refuza_acelasi_furnizor(grila, model):
+    producator, verificator = furnizor(grila["generat_de"]), furnizor(model)
+    if None in (producator, verificator):
+        raise registru.Eroare(f"furnizorul lui {grila['generat_de']!r} sau al lui {model!r} nu e recunoscut.")
+    if producator == verificator:
+        raise registru.Eroare(f"grila a fost generată de {grila['generat_de']}; verificarea cere alt furnizor.")
 
 
 def json_scrie(cale, doc):
@@ -291,6 +309,14 @@ def propunere(grile, pagini, semnale_item):
                                "potrivire textuală slabă; verifică sensul în sursă")
     semnale.extend(f"{sursa}, p. {n} · pagină · {e}" for (sursa, n), p in sorted(pagini.items())
                    for e in p["erori"])
+    for grila in grile:
+        i = grila["id"]
+        proprii = [s for s in semnale if s.startswith((f"{i} ·", f"{i},"))]
+        for sursa, n in grila["pagini"]:
+            proprii += [s for s in semnale if s.startswith(f"{sursa}, p. {n} ·")]
+            if pagini[sursa, n]["scan"]:
+                proprii.append(f"{sursa}, p. {n} · OCR · semnalare OCR pe tema grilei; scanul e în pachet")
+        propuneri[i]["semnale"] = proprii
     return {"grile": propuneri, "semnale_mecanice": semnale}
 
 
@@ -331,6 +357,16 @@ def pregateste(dosar, a):
             grila = registru.versiune_grila(con, i)
             grila["amprenta"] = registru.amprenta_grilei(grila)
             grile.append(grila)
+        if a.verificator:
+            refuzate = []
+            for grila in grile:
+                try:
+                    refuza_acelasi_furnizor(grila, a.verificator)
+                except registru.Eroare:
+                    refuzate.append(f"{grila['id']} ({grila['generat_de']})")
+            if refuzate:
+                raise registru.Eroare(f"verificatorul {a.verificator} are același furnizor ca producătorul: "
+                                      + ", ".join(refuzate))
             semnale_item += [f"{i} · format · {e}" for e in registru.verifica_item(con, i)]
     pagini = incarca_pagini(dosar, grile)
     lucru = dosar / "Lucru"
@@ -431,8 +467,7 @@ def actiune_verdict(dosar, i, v, model):
     with closing(registru.deschide(dosar, doar_citire=True)) as con:
         con.execute("BEGIN")
         grila = registru.verifica_amprenta_grilei(con, i, amprenta)
-        if model.casefold() == grila["generat_de"].strip().casefold():
-            raise registru.Eroare(f"grila a fost generată de {grila['generat_de']}; verificarea cere alt model.")
+        refuza_acelasi_furnizor(grila, model)
         if verdict == "respinsa":
             return None, None, f"respinsă în raport, p. {pagina} — {motiv}"
         if verdict == "corectura":
@@ -498,6 +533,8 @@ def main():
     selector.add_argument("--id-uri", nargs="+", metavar="ID")
     preg.add_argument("--numar", type=numar_pozitiv, metavar="N")
     preg.add_argument("--fara-propunere", action="store_true", help="pregătește etapa de rezolvare din sursă")
+    preg.add_argument("--verificator", metavar="MODEL",
+                      help="refuză pachetul dacă o grilă e produsă de același furnizor")
     dez = comenzi.add_parser("dezvaluie", help="scrie la ieșirea standard propunerea după consemnarea cheilor")
     dez.add_argument("pachet", type=Path)
     apl = comenzi.add_parser("aplica", help="verifică amprentele și transmite verdictele la registru")
