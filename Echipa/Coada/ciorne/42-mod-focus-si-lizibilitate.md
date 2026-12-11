@@ -17,6 +17,8 @@ Citești: `../Tyto-nou/AGENTS.md` („Cum lucrăm”, „Testele”), `../Tyto-n
 2. **Caseta de dicționar.** O singură coloană, în ordine fixă: termenul, sensul pe scurt, apoi restul. Termenul din care s-a deschis rămâne marcat în grilă cât e caseta deschisă.
 3. **Start.** Două variante statice, cu literă și spațiere mai mari, salvate ca imagini în `Echipa/Imagini/`. Nu schimbi ecranul de Start până nu alege Andrei una.
 
+4. **Pornirea.** Cât se citesc datele, fereastra arată „Se încarcă…”, nu un ecran gol (11.12, 20:15: Andrei a văzut o fereastră goală la prima pornire după instalare; la a doua încercare s-a deschis).
+
 **Ce nu intră:** logica rundelor (`runde.js`), datele, tema de culori.
 
 Testele vechi trec toate; adaugi teste pentru modul focus (pornire, oprire, păstrarea alegerii). Pui în raport imaginile „înainte” și „după” pentru punctele 1 și 2. Raportul în jurnal, după `_comun.md`.
