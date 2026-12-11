@@ -2,7 +2,7 @@ Lucrător: claude
 Efort: high
 Dosar: ~/Desktop/Medicina/Cognito
 
-# Sarcina 44 (ciornă, după 43): două benzi în coadă, ca agenții să lucreze în paralel
+# Sarcina 44: două benzi în coadă, ca agenții să lucreze în paralel
 
 Citești: din `Echipa/dirijor.py`, locul unde se pornește Pueue (`parallel 1`, grupurile), `porneste`, `veghe`, limita pe agent și paza datelor; raportul sarcinii 43 din `Echipa/Jurnal.md`.
 
@@ -15,4 +15,4 @@ Citești: din `Echipa/dirijor.py`, locul unde se pornește Pueue (`parallel 1`, 
 
 **Ce nu intră:** alt orchestrator, două sarcini ale aceluiași agent deodată.
 
-Toate testele vechi trec; teste noi, cu lucrători simulați: două sarcini de lucru în paralel pe agenți diferiți, două scrieri puse la rând, prioritatea, o sarcină de date care așteaptă Tyto fără să oprească banda de lucru. Lucrezi într-un worktree și aduci schimbările când coada e goală. Raportul în jurnal, după `_comun.md`.
+Toate testele vechi trec; teste noi, cu lucrători simulați: două sarcini de lucru în paralel pe agenți diferiți, două scrieri puse la rând, prioritatea, o sarcină de date care așteaptă Tyto fără să oprească banda de lucru. Lucrezi într-un worktree și aduci schimbările pe `main` când nu rulează altă sarcină (cele care așteaptă la rând nu contează). Raportul în jurnal, după `_comun.md`.
