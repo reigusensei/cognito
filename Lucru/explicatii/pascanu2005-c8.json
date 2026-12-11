@@ -1,0 +1,92 @@
+[
+{
+"id": "pascanu2005-c8-g1",
+"de_ce": "Cromatina sexuală este heterocromatină vizibilă în nucleul interfazic. La femeie vine din inactivarea unuia dintre cei doi cromozomi X (corpusculul Barr). La bărbat este heterocromatina brațului lung al cromozomului Y (corpusculul F).",
+"capcana": "Mecanismele diferă între sexe, iar la femeie se inactivează un singur X. Testul arată doar cromozomii sexuali, nu și autozomii."
+},
+{
+"id": "pascanu2005-c8-g2",
+"de_ce": "Cromatina X poate sta oriunde în nucleu, dar de obicei este lipită de fața internă a membranei nucleare. Clinic se numără doar aceste formațiuni, ca să nu fie confundate cu nucleolul sau cu cromocentri nespecifici. Se colorează cu hematoxilină, orceină acetică sau carmin acetic și apare intens bazofilă.",
+"capcana": "Forma variază: ovală, plan-convexă, triunghiulară, sferică, în halteră. Central stă de obicei nucleolul. Cromatina X se vede și în bulbul pilos, în celule amniotice și în biopsii."
+},
+{
+"id": "pascanu2005-c8-g3",
+"de_ce": "Mărimea corpusculului urmează cantitatea de material a cromozomului X inactivat. Media este 1 ± 0,3 microni. Izocromozomul X de braț lung dă un corpuscul mai mare; deleția X, cromozomul X inelar și izocromozomul de braț scurt dau unul mai mic. Unele antibiotice îl micșorează temporar.",
+"capcana": "Izocromozomul de braț scurt are mai puțin material decât un X normal, deci corpusculul este mai mic, nu mai mare."
+},
+{
+"id": "pascanu2005-c8-g4",
+"de_ce": "Teoretic, fiecare nucleu feminin are un corpuscul Barr. În practică se găsesc 25–35% nuclei pozitivi, din trei motive: unii nuclei nu sunt buni pentru analiză, corpusculii centrali nu se numără și, probabil, unii factori celulari decondensează cromozomul X.",
+"capcana": "Procentul mic vine din citirea frotiului. Cromozomul X este inactivat în toate celulele somatice, nu într-un sfert din ele."
+},
+{
+"id": "pascanu2005-c8-g5",
+"de_ce": "După ipoteza Lyon, inactivarea unui X este precoce (în perioada embrionară), întâmplătoare (X matern în unele celule, X patern în altele), independentă de la o celulă la alta și definitivă: toate celulele descendente păstrează același X inactivat. Femeia este astfel un mozaic pentru genele de pe X.",
+"capcana": "Rămâne activ un singur X, ca la bărbat. Alegerea se face o singură dată în fiecare celulă embrionară și nu se reia la mitoze."
+},
+{
+"id": "pascanu2005-c8-g6",
+"de_ce": "Inactivarea fiind întâmplătoare, proporția celulelor în care alela mutantă este activă poate fi oriunde între 0% și 100%. De aceea femeile heterozigote pot fi sănătoase sau pot avea semne clinice. Cantitatea produșilor genelor de pe X este aceeași la ambele sexe și la persoanele cu mai mulți X; dovada este nivelul de G-6-PD și de globulină antihemofilică.",
+"capcana": "Heterozigota nu este garantat asimptomatică. Doza nu crește cu numărul de cromozomi X: toți cei suplimentari se inactivează."
+},
+{
+"id": "pascanu2005-c8-g18",
+"de_ce": "Corpusculi Barr = cromozomi X − 1; corpusculi F = cromozomi Y. Pacientul 1: doi X și un Y, deci 47,XXY. Pacientul 2: trei X, fără Y, deci 47,XXX. Pacientul 3: un corpuscul Barr mai mare de 1 micron sugerează un izocromozom X de braț lung.",
+"capcana": "Un Y în plus adaugă un corpuscul F, nu unul Barr. Duplexul este descris la corpusculul F; doi corpusculi Barr înseamnă trei X."
+},
+{
+"id": "pascanu2005-c8-g7",
+"de_ce": "Se aplică formula: corpusculi Barr = cromozomi X − 1. Fenotipul este masculin ori de câte ori există Y. 45,X: 0 corpusculi. 48,XXXY: 2. 48,XXYY: 1.",
+"capcana": "Cromozomii Y nu intră în calcul: 47,XYY are un singur X, deci 0 corpusculi Barr. 49,XXXXY are Y, deci fenotip masculin, și 3 corpusculi, nu 4."
+},
+{
+"id": "pascanu2005-c8-g8",
+"de_ce": "Tipul A (băț de tobă): nodul rotund sau oval, de circa 1,5 microni, mai intens colorat decât nucleul, legat printr-un filament subțire. Tipul B (nodul sesil): la fel, dar fără filament, prins de nucleu printr-o bază largă. Frecvența medie la femeia normală este 1 la 38 PMN (între 1 la 6 și 1 la 98). Nucleii cu mai mulți lobi au mai mulți apendici, de aceea mulți numără doar PMN cu 3–4 lobi.",
+"capcana": "Apendicii pot apărea și în eozinofile și bazofile. Se caută în neutrofile pentru că acestea sunt cele mai numeroase în câmp."
+},
+{
+"id": "pascanu2005-c8-g10",
+"de_ce": "Corpusculul F este aspectul interfazic al celor 2/3 distale ale brațului lung al cromozomului Y, bogate în heterocromatină constitutivă. Se vede fluorescent după colorare cu fluorocromi (quinacrină, acridin-orange), în lumină UV. Frecvența depinde de țesut: 75–85% în celule amniotice, 70–80% în fibroblaști, 40–45% în spermatozoizi, 25–50% în mucoasa bucală.",
+"capcana": "Corpusculul F are 0,25 microni și poate fi fixat la membrană sau liber; 1 ± 0,3 microni este mărimea corpusculului Barr. Mărimea lui variază și la bărbați normali. În spermatozoizi frecvența este sub 50%, pentru că doar jumătate dintre ei au Y."
+},
+{
+"id": "pascanu2005-c8-g9",
+"de_ce": "Se numără neutrofile până se adună 6 apendici A și B; frecvența medie este 6 la 300–500 PMN. Pentru a afirma că lipsesc trebuie numărate cel puțin 500 PMN.",
+"capcana": "Formațiunile fără semnificație sexuală se deosebesc astfel: nodulii mici au sub 1 micron și sunt mai slab colorați; „racheta de tenis” are centrul mai slab colorat; lobii mici sunt mai mari decât tipul B, cu contur neregulat și culoarea nucleului."
+},
+{
+"id": "pascanu2005-c8-g11",
+"de_ce": "Duplexul apare în 10–20% din nuclei: două formațiuni mai mici, apropiate, care sunt cele două cromatide ale brațului lung al lui Y, la sfârșitul fazei S sau în G2. Numărul de corpusculi F este egal cu numărul de cromozomi Y: la 47,XYY sunt doi, bine definiți și la mare distanță. Femeile nu au niciodată corpuscul F.",
+"capcana": "Duplexul nu înseamnă doi cromozomi Y: se deosebește prin apropiere și mărime. Un singur corpuscul apare în G1 sau în S timpurie, nu în G2."
+},
+{
+"id": "pascanu2005-c8-g12",
+"de_ce": "Indicațiile testului: sexul fătului din celule amniotice, când mama poartă o genă recesivă de pe X (de exemplu hemofilia); stările intersexuale la nou-născut (organe genitale ambigue, hipospadias, criptorhidie, hipertrofie clitoridiană), unde testul este obligatoriu; anomaliile gonozomale din disgeneziile gonadice (Turner, Klinefelter); medicina legală.",
+"capcana": "Testul este simplu și ieftin, dar diagnosticul final se pune numai prin analiză cromozomială."
+},
+{
+"id": "pascanu2005-c8-g13",
+"de_ce": "Un test Barr negativ la o persoană cu fenotip feminin arată doar că există un singur X. Poate fi sindrom Turner (45,X), sindrom Morris (46,XY) sau disgenezie gonadică mixtă (46,XY/45,X). Pentru diagnostic cert este nevoie de cariotip.",
+"capcana": "Testul nu arată mozaicurile gonozomale și nici anomaliile autozomale și este subiectiv. În sindromul Morris cariotipul este 46,XY, deci testul este negativ, deși fenotipul este feminin."
+},
+{
+"id": "pascanu2005-c8-g14",
+"de_ce": "După clătirea gurii, se raclează cu lame rodate fața internă a obrajilor (la copii și pacienți dificili, a buzelor) și se fac minimum două frotiuri relativ groase. Etapele: fixare 1 oră, hidratare, hidroliză acidă cu HCl 5N 10 minute la temperatura camerei, colorare cu albastru de toluidină 1% sau cresil violet 1%, diferențiere în alcool absolut 1 minut, deshidratare 2×2 minute, clarificare în două băi de xilol.",
+"capcana": "Xilolul vine la sfârșit, pentru clarificare; nu este fixator. Hidroliza vine după fixare și se face cu HCl 5N, 10 minute."
+},
+{
+"id": "pascanu2005-c8-g15",
+"de_ce": "Se citește la microscopul optic, de preferință cu imersie, pe celule bine etalate, nesuprapuse, cu membrană nucleară intactă și cromatină fin dispersată. Rezultatul: 0–5% negativ; 5–15% valori de limită, care cer investigații suplimentare (posibil mozaicism); peste 15% pozitiv. Un rezultat anormal se confirmă prin repetarea testului și prin citirea de către alt examinator.",
+"capcana": "10% este valoare de limită, nu rezultat pozitiv. Celulele suprapuse sau cu condensări excesive nu se citesc."
+},
+{
+"id": "pascanu2005-c8-g16",
+"de_ce": "Se folosesc frotiuri obișnuite de sânge, colorate May-Grünwald-Giemsa, pe care se caută apendicii A și B în cel puțin 300–500 PMN. La un rezultat nepotrivit cu sexul fenotipic sau civil se cercetează un număr dublu de PMN, eventual pe lame diferite. Frotiurile din concentrat leucocitar sunt o variantă mai bună.",
+"capcana": "Quinacrina și lumina UV se folosesc pentru cromatina Y, nu pentru apendicii din neutrofile."
+},
+{
+"id": "pascanu2005-c8-g17",
+"de_ce": "Cromatina Y se colorează cu quinacrin dihidroclorid 0,5%, proaspăt preparat, 2–5 minute, și se citește în UV. În laboratoarele moderne se folosește FISH interfazic cu sonde pentru X și Y, care dă diagnostic de certitudine, de obicei fără cariotip.",
+"capcana": "Testul clasic al cromatinei Y se folosește mai rar decât testul Barr: este mai laborios și cere microscop cu UV. Se poate face pe multe țesuturi, nu doar pe mucoasa bucală."
+}
+]

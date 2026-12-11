@@ -1,0 +1,82 @@
+[
+{
+"id": "pascanu2005-c7-g1",
+"de_ce": "Simbolurile au fost stabilite la conferințele de la Denver (1960), Londra (1963), Chicago (1966) și Paris (1971); Paris a fost suplimentată la Lake Placid (1974) și de Mitelman (1995). ISCN (1995) are la bază Conferința de la Paris și descrie atât cariotipul normal, cât și pe cel anormal.",
+"capcana": "Ordinea este Denver, Londra, Chicago, Paris. Baza ISCN este Paris, nu prima conferință."
+},
+{
+"id": "pascanu2005-c7-g2",
+"de_ce": "Formula începe cu numărul total de cromozomi, apoi o virgulă, apoi cromozomii sexuali: 46,XX și 46,XY sunt normale. 47,XXY are un X în plus la o persoană de sex masculin.",
+"capcana": "45,X este o persoană de sex feminin căreia îi lipsește un X. Punctul și virgula se folosesc doar între cromozomii implicați într-o anomalie structurală."
+},
+{
+"id": "pascanu2005-c7-g3",
+"de_ce": "Liniile unui mozaic se separă prin diagonală (/). Prima se scrie linia cu cel mai mic număr de cromozomi, apoi celelalte în ordine crescătoare: 45,X/46,XX/47,XXX.",
+"capcana": "Linia normală nu are prioritate; contează doar numărul de cromozomi. Semnul :: înseamnă ruptură urmată de reunire, iar ; separă cromozomi, nu linii celulare."
+},
+{
+"id": "pascanu2005-c7-g4",
+"de_ce": "p (petit) este brațul scurt, q (queue) brațul lung; pter și qter sunt telomerele lor. A–G sunt grupele, 1–22 perechile de autozomi. cen este centromerul, h heteromorfismul sau constricția secundară. Mozaicismul se notează cu / sau mos.",
+"capcana": "Sunt două inversări: p cu q și cen cu h."
+},
+{
+"id": "pascanu2005-c7-g5",
+"de_ce": "der: cromozom derivat (rearanjament). fra: situs fragil. mar: cromozom marker. rob: translocație robertsoniană. rcp: translocație reciprocă. mat și pat: matern și patern. dic: dicentric.",
+"capcana": "dup și upd au aceleași litere: dup este duplicația, upd este disomia uniparentală."
+},
+{
+"id": "pascanu2005-c7-g6",
+"de_ce": "Săgeata (→) arată o porțiune nemodificată între două repere. Un singur : înseamnă ruptură. Două (::) înseamnă ruptură urmată de reunirea segmentelor. Semnul ; separă cromozomii implicați.",
+"capcana": "Variantele greșite schimbă între ele : cu :: sau :: cu ;. Liniile de mozaic se separă prin /, nu prin ;."
+},
+{
+"id": "pascanu2005-c7-g15",
+"de_ce": "Litera t arată o translocație, iar ; separă cei doi cromozomi implicați. După p sau q, semnul − înseamnă material în minus, iar + material în plus: brațul scurt al lui 3 este scurtat, brațul lung al lui 12 este alungit.",
+"capcana": "Nu sunt două anomalii independente și nu este mozaic (acela s-ar scrie cu /). Translocația robertsoniană se notează rob și are 45 de cromozomi."
+},
+{
+"id": "pascanu2005-c7-g7",
+"de_ce": "Înaintea numărului cromozomului, + sau − înseamnă un cromozom întreg în plus sau în minus: 47,XX,+21 este trisomie 21. După p sau q, înseamnă material în plus sau în minus pe acel braț. Autozomii apar în formulă doar când au o anomalie, după cromozomii sexuali.",
+"capcana": "10q+ și 21q− lasă totalul la 46: se schimbă lungimea unui braț, nu numărul de cromozomi. Monosomia 21 s-ar scrie 45,XX,−21."
+},
+{
+"id": "pascanu2005-c7-g8",
+"de_ce": "inv(5p+q−): inversie pericentrică a cromozomului 5, cu brațul scurt mărit și cel lung redus. +mar: un cromozom marker în plus (extra-cromozom neidentificat), deci 47 în total.",
+"capcana": "În 46,X,… al doilea cromozom sexual este cel din paranteză: i(Xq) este un X, deci sex feminin, și este izocromozom de braț lung; dic(Y) este un Y, deci sex masculin. Litera r înseamnă inel; translocația reciprocă se notează rcp."
+},
+{
+"id": "pascanu2005-c7-g10",
+"de_ce": "Banda este o parte a cromozomului colorată mai intens sau mai palid decât segmentele vecine. Reperele (centromerul, unele benzi importante, telomerele) împart fiecare braț în regiuni. În prometafază o bandă se împarte în sub-benzi; la cromozomii profazici pot apărea sub-sub-benzi.",
+"capcana": "Subdiviziunile mai fine se văd pe cromozomi mai puțin condensați: prometafază pentru sub-benzi, profază pentru sub-sub-benzi. Fără marcaj în benzi, identificarea precisă nu este posibilă."
+},
+{
+"id": "pascanu2005-c7-g9",
+"de_ce": "Litera h notează constricția secundară și se scrie după simbolul brațului; + arată că este mai lungă. 46,XY,9qh+ este un cariotip normal, de sex masculin, cu constricția secundară de pe brațul lung al lui 9 alungită.",
+"capcana": "Aici + nu înseamnă material patologic în plus: h îl leagă de constricția secundară, o variantă normală. Situsul fragil se notează fra."
+},
+{
+"id": "pascanu2005-c7-g11",
+"de_ce": "Ordinea este: cromozom, braț, regiune, bandă, apoi sub-bandă după punct. Xp21.2: brațul scurt al lui X, regiunea 2, banda 1, sub-banda 2. 18q22.11 este o sub-sub-bandă, vizibilă la cromozomii profazici.",
+"capcana": "Cifrele se citesc separat: p11 este „unu-unu” (regiunea 1, banda 1), nu „unsprezece”. Și regiunile, și benzile se numără de la centromer spre telomer."
+},
+{
+"id": "pascanu2005-c7-g12",
+"de_ce": "Cele două sisteme sunt identice până la prima paranteză inclusiv. În prima paranteză, cromozomii se scriu în ordinea mărimii, separați prin ;, cu cromozomii sexuali sau cromozomul receptor primii. În a doua paranteză, sistemul prescurtat dă punctele de ruptură, iar cel detaliat descrie cromozomul de la un telomer la altul, începând cu pter; dacă pter lipsește, începe cu qter.",
+"capcana": "Punctele de ruptură apar în ambele sisteme. În practică se folosește mai ales cel prescurtat."
+},
+{
+"id": "pascanu2005-c7-g13",
+"de_ce": "Deleția terminală: del(1)(q21), detaliat (pter→q21:), unde : marchează ruptura fără reunire. Cromozomul inelar: r(2)(p21q31), detaliat (p21→q31).",
+"capcana": "La i(Xq) lipsește pter, deci descrierea începe cu qter: (qter→cen→qter). p21 și q31 sunt pe brațe diferite, deci inv(2)(p21q31) este pericentrică. Semnul :: înseamnă reunire, nu pierdere."
+},
+{
+"id": "pascanu2005-c7-g14",
+"de_ce": "rcp(2;5)(q21;q31): segmentele de după 2q21 și 5q31 se schimbă între ele; cei doi derivați sunt separați prin ;. rob(13;14): lipsește 13pter, deci descrierea începe cu 13qter. ins(6;12)(p21;q13q23): segmentul 12q13→12q23 intră în 6p21, iar pe 12 capetele q13 și q23 se reunesc.",
+"capcana": "La inserție, primul scris este receptorul (6), nu donorul. Robertsoniana are 45 de cromozomi, reciproca 46."
+},
+{
+"id": "pascanu2005-c7-g16",
+"de_ce": "Prescurtat: 46,XY,rcp(2;5)(q21;q31); 45,XX,rob(13;14)(p11;q11); 46,XX,ins(6;12)(p21;q13q23). În toate, ; separă cei doi cromozomi în prima paranteză și rupturile lor în a doua.",
+"capcana": "La inserție, primul se scrie receptorul (6); donorul (12) vine al doilea, cu cele două rupturi scrise legat: q13q23."
+}
+]
