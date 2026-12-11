@@ -75,6 +75,7 @@ if verificare:
         sesiune = args[args.index("--conversation") + 1] if "--conversation" in args else None
     elif worker == "claude":
         assert args[args.index("--tools") + 1] == ""
+        assert json.loads(args[args.index("--settings") + 1]) == {"autoMemoryEnabled": False}
         json.loads(args[args.index("--json-schema") + 1])
         blocuri = json.loads(intrare)["message"]["content"]
         prompt = blocuri[0]["text"]
@@ -376,6 +377,14 @@ print(json.dumps(dict(model='apis-local-v2:latest', pagini=[{'pagina': 51}],
         self.assertEqual(argv[argv.index("--permission-mode") + 1], "dontAsk")
         self.assertEqual(argv[argv.index("--allowedTools") + 1], "Bash,Read,Edit,Write,Glob,Grep")
         self.assertEqual(argv[argv.index("--add-dir") + 1:argv.index("--add-dir") + 3], [str(self.dosar.parent), "/tmp"])
+        # Sarcina 49: pornirea fără unelte, skills, MCP și memorie nefolosite; copiile de lucru rămân posibile.
+        self.assertEqual(argv[argv.index("--tools") + 1],
+                         "Bash,Read,Edit,Write,Glob,Grep,EnterWorktree,ExitWorktree,ToolSearch")
+        self.assertIn("--disable-slash-commands", argv)
+        self.assertIn("--strict-mcp-config", argv)
+        self.assertFalse(json.loads(argv[argv.index("--settings") + 1])["autoMemoryEnabled"])
+        for variadica in ("--tools", "--add-dir", "--allowedTools"):      # nu înghit promptul de la sfârșit
+            self.assertTrue(argv[argv.index(variadica) + 2 + (variadica == "--add-dir")].startswith("--"))
         setari = json.loads(argv[argv.index("--settings") + 1])["sandbox"]
         self.assertEqual((setari["enabled"], setari["allowUnsandboxedCommands"]), (True, False))
         scrieri = setari["filesystem"]["allowWrite"]

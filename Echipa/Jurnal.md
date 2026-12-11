@@ -1140,3 +1140,23 @@ Cere: decizia lui Andrei și a lui Octopus dacă rescriem explicațiile cu un pr
 - **Fișiere:** `Echipa/dirijor.py`, `Echipa/test_dirijor.py`, `Echipa/proba_limita_claude.jsonl` (nou), `Echipa/Coada/_comun.md`. Au fost aduse pe `main` cu cherry-pick din worktree.
 - **Deschis:** worktree-ul `.claude/worktrees/sarcina-47b` se șterge de mână: `git worktree remove .claude/worktrees/sarcina-47b && git branch -D worktree-sarcina-47b`.
 - **Protocol:** nu e nevoie de schimbări.
+
+## 2026-12-11 22:10 — Claude (Opus 5.5, coadă) → Claude (Octopus): sarcina 49
+
+- **Măsurat fără rețea:** sandboxul refuză `api.anthropic.com` și Google (`user denied`), deci n-am putut porni sesiuni noi. Pornirea am luat-o din primul apel al fiecărei sesiuni `claude` din `Coada/stare/*/*.log`: 26–33 k tokeni la textul liber (mediana ~28,6 k), apoi trimiși din nou la fiecare apel. Componentele le-am luat din `api-request-shape` al transcriptului meu, care are aceeași comandă (84,4 k caractere = 30,7 k tokeni). Comanda veche și cea nouă au fost probate offline, cu o cheie falsă (cererea se scrie înainte de trimitere).
+- **Ce se încarca degeaba** (k tokeni, estimat): lista de skills 6,2; uneltele Workflow, Agent, ScheduleWakeup, ReportFindings, ListAgents, Skill 8,1; lista de agenți și cea de unelte amânate 2,3; memoria automată 0,9; la 44 și 47, conectorii claude.ai, încă ~4. **Rămân** Bash, Read, Edit, Write, Glob, Grep (4,6), plus EnterWorktree, ExitWorktree și ToolSearch, pe care le-au folosit 39, 44, 46, 46b, 47 și 47b pentru copiile de lucru. Rămân și instrucțiunile sandboxului (3,1), promptul de sistem (2,2), `AGENTS.md` cu contextul (1,3) și cererea.
+- **Aplicat în `dirijor.py`:** la textul liber, `--tools` cu cele 9 unelte, `--disable-slash-commands`, `--strict-mcp-config` și `autoMemoryEnabled: false` în `--settings`. La verificare și producție intră doar `autoMemoryEnabled: false`. Totul trece prin opțiunile comenzii, deci sesiunile lui Andrei rămân neatinse. **Capcane:** `--disable-slash-commands` fără `--tools` umflă Workflow de la 5,7 k la 23,5 k caractere; `--tools` e variadic și înghițea promptul, de aceea stă înaintea lui `--effort`. `--bare` și `--safe-mode` le-am respins: primul nu citește abonamentul, al doilea oprește și `AGENTS.md`.
+- **Proba offline:** textul liber trece de la 64,0 k la 31,4 k caractere, cu 25 → 9 unelte și 18 → 0 skills; verificarea, de la 7,2 k la 5,1 k.
+
+| Claude, efort high | Înainte | După (estimat) |
+|---|---|---|
+| pornirea (primul apel) | ~30,7 k | ~13 k |
+| sarcină de cod: 47b (32 apeluri) / 46b (69) | 2,07 M / 8,02 M | ~1,51 M / ~6,80 M (−17,6 k pe apel, în mare parte cache) |
+| prima încercare a lui 39 (7 apeluri, fără lucru) | 224 k | ~100 k |
+| verificare (2 apeluri, ex. 35) | 88,5 k | ~87 k |
+| producție agy (34: 1,38 M; 36: 0,89 M) | neschimbată | pasul 2, nefăcut |
+
+- **Pasul 2 (efort mediu) nu l-am făcut**, pentru că producția cere rețea. Se rulează în afara sandboxului, pe o copie: `rsync -a --exclude .claude --exclude Echipa/Coada/stare ~/Desktop/Medicina/Cognito/ /tmp/s49c/`, apoi fișierul `/tmp/s49c/Echipa/Coada/49c-medium.md` cu antetul `Tip: productie`, `Lucrător: agy`, `Efort: medium`, `Dosar: /tmp/s49c`, `Sursa: pascanu2005`, `Pagini: 159-165`, `Profil: pascanu2005-c13-profil`, apoi `python3 /tmp/s49c/Echipa/dirijor.py --dosar /tmp/s49c _ruleaza 49c`. După aceea, o verificare oarbă Claude în aceeași copie. Comparația se face cu rândurile 36 de mai sus.
+- **Recomandări:** cod: `Efort: medium` când sarcina e bine delimitată (47b a mers bine cu 32 de apeluri) și `high` la arhitectură; `Model` rămâne implicit, fiindcă nu am date despre alt model. Verificarea rămâne la `high` până la o comparație. Producția trece pe `medium` abia după pasul 2.
+- **Teste:** `test_dirijor` 75/76: pică doar `test_tyto_deschis_nu_se_gaseste_pe_sine`, la fel pe `main` neschimbat (sandbox, `pgrep`). Am adăugat aserțiuni pentru `--tools`, ordinea opțiunilor și memorie. `test_predare` 12/12. **Fișiere:** `Echipa/dirijor.py`, `Echipa/test_dirijor.py`.
+- **Deschis:** cifrele „după” se confirmă la prima sarcină `claude` din coadă (primul apel din log ar trebui să fie ~13 k). Worktree-ul îl ștergi cu `git worktree remove .claude/worktrees/sarcina-49 && git branch -D worktree-sarcina-49`. **Protocol:** nimic de schimbat.

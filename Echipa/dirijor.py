@@ -78,6 +78,12 @@ SEMNALE_INDICII = ("justificare", "OCR")
 # API-urile (Claude, OpenAI) cer chei de schemă de forma ^[a-zA-Z0-9_.-]{1,64}$; ID-urile vechi au „:”.
 CHEIE_SIGURA = re.compile(r"[A-Za-z0-9_.-]{1,64}")
 UNELTE_CLAUDE = ("Bash", "Read", "Edit", "Write", "Glob", "Grep")
+# Sarcina 49: singurele unelte pe care sesiunea le primește (--tools; --allowedTools doar le scutește de întrebări).
+# Copiile de lucru se fac cu EnterWorktree/ExitWorktree, încărcate prin ToolSearch (39, 44, 46, 46b, 47, 47b).
+# Restul (Agent, Workflow, ScheduleWakeup, Skill, lista de skills și de agenți) costa ~17 k tokeni la fiecare apel.
+UNELTE_SESIUNE = UNELTE_CLAUDE + ("EnterWorktree", "ExitWorktree", "ToolSearch")
+# Memoria automată (instrucțiunile și indexul ei) nu intră în sesiunile din coadă: comunicarea e în Echipa/.
+FARA_MEMORIE = {"autoMemoryEnabled": False}
 
 # Unde scrie o sarcină de cod, pe lângă folderul de deasupra lui Cognito (Tyto-nou, worktree-urile):
 # copiile de test din /tmp, pachetele Node și construcțiile Tyto, cache-ul npm, $TMPDIR (electron-packager).
@@ -104,7 +110,8 @@ def setari_claude(*scrieri, interzise=()):
     (--add-dir nu ajunge: proba din 11.12 a refuzat `mkdir /tmp/…` până la filesystem.allowWrite).
     `interzise` (sarcina 46b): directoare în care nu scrie nici Bash (sandbox.filesystem.denyWrite, care
     bate allowWrite), nici Edit/Write (regula de refuz Edit(//cale/**), care bate --allowedTools)."""
-    setari = {"sandbox": {"enabled": True, "autoAllowBashIfSandboxed": True, "allowUnsandboxedCommands": False,
+    setari = {**FARA_MEMORIE,
+              "sandbox": {"enabled": True, "autoAllowBashIfSandboxed": True, "allowUnsandboxedCommands": False,
                           "filesystem": {"allowWrite": list(scrieri)}}}
     if interzise:
         setari["sandbox"]["filesystem"]["denyWrite"] = list(interzise)
@@ -455,9 +462,14 @@ class Sarcina:
             # 11.12 (sarcina 39): în dontAsk, fără unelte permise, sesiunea n-a avut Bash și Edit. Acum are
             # uneltele de lucru, fără întrebări; Bash rulează în sandbox și scrie doar în directoarele de lucru.
             # --add-dir: folderul de deasupra (Tyto-nou, worktree-urile Cognito-sNN) și /tmp (testele, pe copii).
+            # Sarcina 49: --tools, --disable-slash-commands și --strict-mcp-config scot din pornire ce sesiunea
+            # nu folosește (~30,7 k → ~13 k tokeni la primul apel). --disable-slash-commands fără --tools ar umfla
+            # descrierea lui Workflow (5,7 k → 23,5 k caractere). Opțiunile variadice stau înaintea lui --effort.
             opt = ["claude", "-p", "--output-format", "stream-json", "--verbose",
                    "--permission-mode", "dontAsk", "--allowedTools", ",".join(UNELTE_CLAUDE),
-                   "--add-dir", str(self.dosar.parent), "/tmp", "--effort", self.efort,
+                   "--add-dir", str(self.dosar.parent), "/tmp",
+                   "--tools", ",".join(UNELTE_SESIUNE), "--disable-slash-commands", "--strict-mcp-config",
+                   "--effort", self.efort,
                    "--settings", setari_claude(str(self.dosar.parent), *SCRIERI_COD, interzise=interzise)]
             if self.model:
                 opt += ["--model", self.model]
@@ -484,7 +496,7 @@ class Sarcina:
             intrare = json.dumps({"type": "user", "message": {"role": "user", "content": continut}})
             argv = ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json",
                     "--verbose", "--tools", "", "--strict-mcp-config", "--disable-slash-commands",
-                    "--permission-mode", "dontAsk", "--effort", self.efort,
+                    "--permission-mode", "dontAsk", "--effort", self.efort, "--settings", json.dumps(FARA_MEMORIE),
                     "--json-schema", schema.read_text(encoding="utf-8")]
             return argv + (["--resume", sesiune] if sesiune else []), intrare + "\n"
         if self.lucrator == "codex":
