@@ -1,0 +1,51 @@
+{
+ "id": "pascanu2005-c11-g12",
+ "rang": "B",
+ "tip": "grila",
+ "familie": "pascanu2005:c11:12",
+ "nr_familie": 1,
+ "enunt": "Comparând clivarea chimică a împerecherilor greșite cu metoda SSC pentru analiza mutațiilor în gene necunoscute, sunt corecte afirmațiile:",
+ "pas_decisiv": "Clivarea chimică analizează fragmente lungi (până la 1,7 kb / ordinul 10³ bp vs 10² bp la SSC), atinge sensibilitate de 100%, localizează și stabilește natura mutației, modificând timina cu tetraoxid de osmiu și clivând cu piperidină.",
+ "generat_de": "Gemini",
+ "motiv": "Corectură Octopus, 11.12, după scanul p. 138: din varianta C a ieșit „hidroxialanină”, eroare de tipar a cărții (hidroxilamină). Cheia rămâne ACD.",
+ "cerinte": [
+  "pascanu2005:c11:12"
+ ],
+ "variante": [
+  {
+   "litera": "A",
+   "text": "Clivarea chimică a împerecherilor greșite permite screeningul fragmentelor lungi (până la 1,7 kb, ordinul 10³ bp) și poate atinge o sensibilitate de 100%.",
+   "corecta": true,
+   "justificare": "Spre deosebire de SSC (limitată la ordinul 10² bp), clivarea chimică analizează fragmente până la 1,7 kb (10³ bp) cu sensibilitate până la 100%.",
+   "pagina": 138
+  },
+  {
+   "litera": "B",
+   "text": "Atât SSC, cât și clivarea chimică a împerecherilor greșite pot stabili cu exactitate locul și tipul mutației fără secvențiere ulterioară.",
+   "corecta": false,
+   "justificare": "SSC nu poate determina locul și tipul mutației; această capacitate aparține clivării chimice a împerecherilor greșite.",
+   "pagina": 138
+  },
+  {
+   "litera": "C",
+   "text": "În clivarea chimică, împerecherile greșite ale timinei sunt modificate cu tetraoxid de osmiu, iar clivarea se face cu piperidină.",
+   "corecta": true,
+   "justificare": "Acestea sunt etapele 5 și 6 ale metodei. Reactivul pentru citozină nu apare în variantă: la p. 138 este tipărit „hidroxialanină”, eroare pentru hidroxilamină.",
+   "pagina": 138
+  },
+  {
+   "litera": "D",
+   "text": "Spre deosebire de SSC, clivarea chimică implică marcarea radioizotopică a ADN-ului normal și mutant, hibridizarea monocatenelor și vizualizarea prin autoradiografie.",
+   "corecta": true,
+   "justificare": "Clivarea chimică include marcarea radioizotopică, denaturarea, hibridizarea normal–mutant, modificarea chimică, clivarea cu piperidină, electroforeza și autoradiografia.",
+   "pagina": 138
+  },
+  {
+   "litera": "E",
+   "text": "Metoda SSC este preferată pentru fragmentele de ordinul 10³ bp, în timp ce clivarea chimică este limitată la fragmente de ordinul 10² bp.",
+   "corecta": false,
+   "justificare": "Limitele dimensionale sunt inverse: SSC este limitată la 10² bp, iar clivarea chimică este utilă pentru fragmente mai lungi de ordinul 10³ bp.",
+   "pagina": 139
+  }
+ ]
+}

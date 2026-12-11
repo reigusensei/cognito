@@ -1,0 +1,51 @@
+{
+ "id": "pascanu2005-c11-g20",
+ "rang": "B",
+ "tip": "grila",
+ "familie": "pascanu2005:c11:20",
+ "nr_familie": 1,
+ "enunt": "Analizați etapele și modul de citire ale metodei chimice de secvențiere ADN (Maxam-Gilbert). Care afirmații sunt corecte?",
+ "pas_decisiv": "Maxam-Gilbert îndepărtează fosfatul 5' cu fosfatază alcalină, marchează capetele 5' cu fosfat radioactiv, separă monocatenele și tratează chimic în 4 eprubete (G; G+A; C; C+T): o bandă prezentă doar în A+G indică A, prezentă în A+G și G indică G, doar în C+T indică T, iar în C+T și C indică C.",
+ "generat_de": "Gemini",
+ "motiv": "Corectură Octopus, 11.12, după scanul p. 142: din varianta D a ieșit lista reactivilor, care conține „acid fumaric”, eroare de tipar a cărții (acid formic). Cheia rămâne BCDE.",
+ "cerinte": [
+  "pascanu2005:c11:20"
+ ],
+ "variante": [
+  {
+   "litera": "A",
+   "text": "Spre deosebire de metoda Sanger, metoda Maxam-Gilbert utilizează ADN polimerază și cele patru didezoxiribonucleotide în cele patru eprubete.",
+   "corecta": false,
+   "justificare": "Metoda Maxam-Gilbert este chimică (nu enzimatică de sinteză): folosește agenți chimici pentru îndepărtarea specifică a bazelor, nu ADN polimerază și ddNTP.",
+   "pagina": 142
+  },
+  {
+   "litera": "B",
+   "text": "Prima etapă constă în îndepărtarea grupării fosfat de la capătul 5' cu fosfatază alcalină și marcarea capetelor cu fosfat radioactiv.",
+   "corecta": true,
+   "justificare": "Fosfataza alcalină îndepărtează fosfatul 5' la ambele capete ale lanțului bicatenar pentru marcarea ulterioară cu fosfat radioactiv.",
+   "pagina": 142
+  },
+  {
+   "litera": "C",
+   "text": "După denaturarea ADN-ului bicatenar, cele două lanțuri monocatenare sunt separate prin electroforeză înainte de tratamentul chimic.",
+   "corecta": true,
+   "justificare": "Etapa 2 separă cele două monocatene prin electroforeză pentru a evita suprapunerea fragmentelor celor două catene.",
+   "pagina": 142
+  },
+  {
+   "litera": "D",
+   "text": "Tratarea în patru eprubete cu patru tipuri de agenți chimici îndepărtează specific bazele G; G și A; C; C și T.",
+   "corecta": true,
+   "justificare": "Cele patru reacții dau piste pentru G, purine (G și A), C și pirimidine (C și T). Lista reactivilor nu apare în variantă: la p. 142 este tipărit „acid fumaric”, eroare pentru acid formic.",
+   "pagina": 142
+  },
+  {
+   "litera": "E",
+   "text": "Pe autoradiograma metodei chimice, o bandă care apare atât pe pista A+G, cât și pe pista G corespunde bazei G, iar o bandă prezentă numai pe pista C+T corespunde bazei T.",
+   "corecta": true,
+   "justificare": "G apare în ambele piste (G și A+G), A numai în A+G, C în ambele (C și C+T), iar T numai în C+T.",
+   "pagina": 143
+  }
+ ]
+}

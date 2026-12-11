@@ -29,11 +29,19 @@ Vin din cele patru registre GPT și Gemini și din opinia Octopus. Registrele su
 - [x] Enunțurile reformulate de Gemini în II–IV: Octopus a citit toate cele 90 lângă forma veche (11.12). Toate păstrează sensul și cheia. La `c4:g010`, cheia urmează cartea (p. 42 trece trisomia 8 între excepțiile viabile), iar literatura actuală o consideră viabilă doar în mozaic; diferența e notată în justificare și rămâne așa, pentru că cheia urmează sursa profilului.
 - [x] Autonomia cozii, paza datelor și tabloul agenților (sarcina 30); Nucleu v1.28 (11.12).
 
-## Urmează (propuse de Octopus, 11.12; pornesc cu acordul lui Andrei)
-- **Producția în puține apeluri și linterul grilelor:** ciorna e în `Coada/ciorne/36-productia-intr-un-apel.md`. Un capitol costă acum circa 5% din cota săptămânală Gemini.
+## Urmează (starea la 11.12, 18:15)
+- **Explicațiile grilelor pentru student: scrise toate, 456 din 456** (capitolele VI–XIII adăugate de Octopus pe 11.12, din textul paginii). Stau în `Lucru/explicatii/`, câte un fișier pe capitol, în Git. Cele din VI–XIII sunt în medie mai lungi (411 caractere față de 303), pentru că grilele au mai multe fapte pe variantă. De făcut: un sondaj de alt furnizor pe 20 de explicații.
+- **În coadă, pornesc singure** (dirijorul le ține cât e Tyto deschis):
+  - `39` (Claude Code): tabelul `explicatii` în registru și afișarea „De ce” și „Capcana” pe ecranul de verdict din Tyto nou. Răspunde semnalării lui Andrei de la `c1:g024`.
+  - `40` (Claude Code, după 39): două corecturi în capitolul XI și importul explicațiilor în bază.
+  - `41` (GPT, după 40): verificarea celor două grile corectate.
+- **Două erori de tipar găsite la scrierea explicațiilor, confirmate pe scan:** p. 138 „hidroxialanină” (hidroxilamină) în `c11-g12`, varianta C; p. 142 „acid fumaric” (acid formic) în `c11-g20`, varianta D. Corecturile sunt în `Lucru/corecturi/`, probate pe o copie.
+- **De citit de Andrei, fără grabă** (cartea spune altceva decât literatura; grilele urmează cartea și cheia rămâne): `c10-g8`, varianta B, profilaxia secundară cu „hematii cu antigen D”; `c12-g3`, „supraestimarea vârstei gestaționale” crește AFP. Explicațiile nu repetă aceste formulări ca fapte.
+- **Ciornă, pornește cu acordul lui Andrei:** `Coada/ciorne/42-mod-focus-si-lizibilitate.md`, din semnalările și ideea lui de la proba din 11.12 (modul focus, caseta de dicționar, ecranul de Start).
+- **Sarcina 36, încheiată (11.12, 17:09):** `Tip: productie` în dirijor (trei apeluri fără unelte pe capitol) și linterul din `importa.py`. Proba pe capitolul XIII: 886 k tokeni față de 1,38 M (−36%), 15 din 15 grile promovate. De încercat: `Efort: medium` la producție. Propunere pentru Nucleu §3, în așteptarea lui Andrei: „Un capitol nou se cere cu `Tip: productie`, `Sursa`, `Pagini`, `Profil`; dirijorul produce, probează și aplică; fișierul sarcinii dă doar notele capitolului.”
+- **De verificat în dirijor:** verificarea „Tyto deschis” oprește orice sarcină înainte de pornire (`dirijor.py`, `tyto_deschis`, cod 75), nu doar pașii care scriu date. Cât studiază Andrei, nu lucrează niciun agent, nici la cod. De restrâns la pașii cu scrieri în date.
 - **Cota Claude în tabloul agenților** (acum „necunoscută”): un statusline Claude Code care o salvează.
-- **Explicațiile grilelor pentru student** (aprobate de Andrei, 11.12): pentru fiecare grilă, „de ce e corect” și „capcana”, scrise din textul paginii. Stau într-un câmp separat de grilă, ca să nu atingă verificarea (orice schimbare în grilă o face din nou nesigură). Capitolele I–V (274 din 456) sunt scrise de Octopus în `Lucru/explicatii/`, câte un fișier pe capitol, cu id-ul complet al grilei, și sunt în Git. Rămân: capitolele VI–XIII (182), tabelul în registru și afișarea în Tyto nou (terminalul, după sarcina 36) și un sondaj făcut de alt furnizor.
-- **Sondajul grilelor (0 tokeni, 11.12, 442 de grile):** niciun enunț cu trimitere la carte sau cu negație; pozițiile și numărul variantelor corecte sunt echilibrate; cuvintele absolute apar în 89 de variante greșite față de 20 corecte (indiciu de ghicit); la 38 de grile variantele corecte sunt de peste 1,5 ori mai lungi.
+- **Sondajul grilelor (0 tokeni, 11.12, 442 de grile):** niciun enunț cu trimitere la carte sau cu negație; cuvintele absolute apar în 89 de variante greșite față de 20 corecte; la 38 de grile variantele corecte sunt de peste 1,5 ori mai lungi. Linterul le prinde de acum la import.
 - **Atenție:** cu modul automat pornit, orice fișier `.md` pus direct în `Echipa/Coada/` pornește singur. Ciornele stau în `Coada/ciorne/`.
 
 ## Planul, pe etape
@@ -42,7 +50,7 @@ Etapele se fac una după alta, fără date și fără pauze; ce nu depinde de et
 | Etapa | Ce conține | Cine lucrează |
 |---|---|---|
 | **1. Ordine și consum** | Runda 1 de mai sus. Încheiată pe 11.12. | Octopus, Claude Code, Gemini |
-| **2. Aplicația de studiu** | Proba lui Andrei pe ecranul de verdict (20 de grile). „Anulează citirea” și cele 59 de citiri. Explicațiile grilelor rescrise pentru student. Tyto nou devine singura aplicație (reluarea lecturii și a Dicționarului). | Claude Code scrie, Andrei probează, GPT revizuiește de marți |
+| **2. Aplicația de studiu** | Proba lui Andrei pe ecranul de verdict (începută 11.12; 4 observații noi). „Anulează citirea” și cele 59 de citiri. Explicațiile grilelor afișate în Tyto nou (sarcinile 39–40). Modul focus (ciorna 42). Tyto nou devine singura aplicație (reluarea lecturii și a Dicționarului). | Claude Code scrie, Andrei probează, GPT revizuiește de marți |
 | **3. Genetica închisă** | Capitolul VI verificat; `c3:g011`, `c4:g020`, `c4:g034`; cele 88 de enunțuri (Claude); restul cărții Pașcanu (pp. 79–166). Corvus cu Andrei: modulul 34 de reluat, 36 de continuat. | Gemini produce, Claude verifică; GPT de marți (Corvus, producție) |
 | **4. Fabrica pentru orice material** | Inventarul Bibliotecii. O singură intrare pentru PDF, PPTX și DOCX. Măsurătoarea pe trei formate (procente de cotă, minute ale lui Andrei). Apis local pe alt manual. Datele din JSON mutate în SQLite. | Claude Code și Codex (cod), Gemini (documente cu imagini), modelul local (termeni) |
 | **5. Celelalte materii** | În ordinea examenelor (o spune Andrei), fiecare în formatul ei. O planșă reală și o stație OSPE pilot, apoi extinderea lor. | toți trei, pe loturi: unul produce, altul verifică |
