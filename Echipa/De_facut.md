@@ -26,7 +26,7 @@ Vin din cele patru registre GPT și Gemini și din opinia Octopus. Registrele su
 - [x] Proba reală: verificarea capitolului VI cu Gemini (sarcina 15) și sondajul Octopus pe scan (11.12).
 - [x] Ecranul de verdict și tipografia în Tyto nou (sarcina 14, 11.12). Rămâne proba lui Andrei: 20 de grile.
 - [ ] „Anulează citirea” și anularea celor 59 de citiri de la capitolul I.
-- [x] Enunțurile reformulate de Gemini în II–IV: Octopus a citit toate cele 90 lângă forma veche (11.12). 89 păstrează sensul și cheia. Una cere corectură: `c4:g010`, unde varianta A („trisomiile 13 și 8”) era adevărată doar ca „lista cărții”; fără trimiterea la carte, trisomia 8 completă nu e o excepție viabilă. De corectat varianta A la „Trisomia autozomală 13” și de verificat forma nouă.
+- [x] Enunțurile reformulate de Gemini în II–IV: Octopus a citit toate cele 90 lângă forma veche (11.12). Toate păstrează sensul și cheia. La `c4:g010`, cheia urmează cartea (p. 42 trece trisomia 8 între excepțiile viabile), iar literatura actuală o consideră viabilă doar în mozaic; diferența e notată în justificare și rămâne așa, pentru că cheia urmează sursa profilului.
 - [x] Autonomia cozii, paza datelor și tabloul agenților (sarcina 30); Nucleu v1.28 (11.12).
 
 ## Planul, pe etape
@@ -50,7 +50,7 @@ Etapele se fac una după alta, fără date și fără pauze; ce nu depinde de et
 - VI: 40 din 41 de grile promovate automat (sarcina 15, 11.12: 391.772 de tokeni în 4 apeluri; capitolul V costase 811.110 pentru 32 de grile). Octopus a confruntat două grile promovate cu scanul (pp. 67, 72): corecte. A 41-a (`lmc`) are corectura aplicată și așteaptă verificarea formei noi (sarcina 19).
 - VII–XII: produse de Gemini și verificate de Claude (sarcinile 17–29, 11.12); 126 de grile promovate, una de arbitrat (`c9-g17`, corectată, o verifică GPT: sarcina 33). Sondaj Octopus pe scan, trei grile cu cifre (pp. 92, 139, 152): corecte. Capitolul XIII (pp. 159–165) urmează: sarcinile 34–35.
 - I–IV: `c3:g011` (FRAXE) de refăcut, `c4:g020` și `c4:g034` corectate și rămase de confirmat.
-- II–IV: enunțurile reformulate sunt citite de Octopus (11.12); rămâne corectura la `c4:g010`.
+- II–IV: enunțurile reformulate sunt citite de Octopus (11.12); nimic de corectat.
 - `c3:g011` (FRAXE): respinsă la verificare (sarcina 31), eroare de tipar în sursă; de refăcut sau de scos.
 
 ## Eficiența sistemului
