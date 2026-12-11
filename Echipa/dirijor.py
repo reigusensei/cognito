@@ -173,8 +173,9 @@ class Sarcina:
             opt += ["--model", f"gemini-4-neon-{self.efort}"]
             if sesiune:
                 opt += ["--conversation", sesiune]
-            return ["agy", "-p", prompt, *opt]
-        return ["agy", "-p", *opt] + (["--conversation", sesiune, RELUA] if sesiune else [prompt])
+            return ["agy", f"-p={prompt}", *opt]
+        # agy: promptul se lipește de opțiune (-p=…); separat, -p ia opțiunea următoare drept prompt (sarcina 17, 11.12)
+        return ["agy", f"-p={RELUA if sesiune else prompt}", *opt] + (["--conversation", sesiune] if sesiune else [])
 
     def cli_verificare(self, pachet, prompt, imagini, schema, sesiune):
         """Un apel fără unelte de scriere: promptul pe stdin, răspunsul JSON după schemă."""
