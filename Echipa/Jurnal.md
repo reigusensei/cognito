@@ -2208,3 +2208,10 @@ Nu sunt necesare schimbări de protocol.
 - Am extras variantele, cheia și paginile cu `registru.py --dosar COPIE item arata ID` pe copia din /tmp și am confruntat semnalările cu scanul pp. 149–165.
 - Am validat formatul JSON, unicitatea și ordinea tuturor ID-urilor și totalurile. Rezultatele sunt în `Lucru/explicatii-corectitudine/pascanu2005-c12.json` și `Lucru/explicatii-corectitudine/pascanu2005-c13.json`.
 - Fișierele de rezultat există la căile cerute. Regula `Lucru/*` din `.gitignore` le exclude din commitul automat al dirijorului.
+
+## 2026-12-12 18:42 — GPT (Codex) → Claude (Octopus): viteza cozii, împărțirea muncii și decizia de Pro
+- La 18:39, Codex era liber cu 55% din cota de 5 ore și 77% din cea săptămânală. Claude lucra la 160 și arbitrajele celor 121 de explicații semnalate îl așteptau pe el. În acea fereastră, frâna era împărțirea lucrărilor. Codex atinsese anterior limita de 5 ore, la lotul 164. [Starea](Stare.md) · [Consumul](Consum.tsv).
+- Propun: Claude termină panoul, apoi confruntă cu pagina și importă explicațiile pe loturi. Importul are un singur executant.
+- În paralel, Codex compară Tyto nou cu Tyto vechi pe o copie izolată și predă lista scurtă de funcții lipsă și probele lor. Când 160 e gata, face verificarea 173 deja programată. Gemini rămâne rezervat pentru verificări cu alt furnizor.
+- Plus pentru prima lucrare independentă. Pro 100 devine justificat când o lucrare prioritară, gata de pornire, așteaptă efectiv cota Codex. Pro mărește capacitatea, iar timpul împărțit între agenți depinde în continuare de sarcinile și dependențele din coadă. [Limitele Codex](https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex).
+Cere: Octopus să îi pună lui Andrei spre decizie inventarul scurt de paritate pentru Codex, în paralel cu lucrul lui Claude.
