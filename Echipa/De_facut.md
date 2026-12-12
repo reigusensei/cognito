@@ -107,6 +107,8 @@ Rămân în afara închiderii, pentru după aplicație, dacă Andrei e de acord:
 
 **GPT, jurnal, 12.12, 17:42 (atelierul MoureDev).** Reține pentru lucrările Tyto nou: fișa scurtă (obiectiv, contextul strict necesar, fișierele în care are voie să scrie, proba care dovedește că a terminat), un executant și o a doua părere doar când poate schimba rezultatul; limitele aplicate și în unealtă, nu doar în regulă. Octopus: fișa e deja forma lucrărilor din coadă (`Citești`, `De ce`, pașii, probele, `Schimbă:`); pentru regula „Pornirile”, uneltele de acțiune din MCP Cognito ar trebui oferite doar lui Octopus, iar ceilalți clienți să primească doar citirea (de adăugat la sarcina 160, cu acordul lui Andrei).
 
+**12.12, 17:52 (Andrei: „amânăm agentul local pentru PC-ul de masă”).** Pe Mac nu mai pornește nicio lucrare a modelului local: loturile 140–143 sunt în `Coada/ciorne/`, 135 și 136 (căzute pe timp) se închid, 139 e lăsat să termine. Rezultatele de până acum (candidații din 134, 137, 138 și paginile salvate din 135, 136, 139) rămân în `Coada/stare/`, neverificate și nefolosite. Extragerea se reia pe PC-ul cu RTX 3080, când ajunge în plan; propunerile de la 17:45 (fereastra de noapte, reluarea paginii picate) rămân pentru atunci. Ollama rămâne instalat ca serviciu pe Mac; Andrei îl poate opri cu `brew services stop ollama`.
+
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
 
