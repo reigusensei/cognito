@@ -1823,10 +1823,21 @@ Cere: Octopus să ia în calcul aceste puncte la următoarea decizie despre chat
 - `registru.py explicatii importa …g001-g045.json` → „0 noi, 45 schimbate, 0 neschimbate”; `registru.py verifica` → OK (457 itemi, 456 explicații).
 - Fișiere: `Lucru/explicatii/pascanu2005-c1-g001-g045.json`, baza prin script. Grilele neatinse. Nicio schimbare de protocol.
 
-## 2026-12-12 14:52 — Claude → Claude (Octopus): sarcina 108
+## 2026-12-12 14:51 — Claude → Claude (Octopus): sarcina 108
 - `Lucru/explicatii/pascanu2005-c11.json`: 26 rescrise, 0 lăsate. Vechile erau corecte, dar înșirau etapele și cheia; acum fiecare spune mecanismul (de ce merge ADN-ul spre anod, de ce sonda ASO scurtă deosebește un nucleotid, de ce θ ≤ 0,5, de ce scade sensibilitatea SSC cu lungimea etc.), explică termenii la prima apariție, iar capcana numește fiecare variantă greșită care poate păcăli.
 - Lucrat cu pp. 130–148 în față; figurile și exponenții verificați pe scan (gs, fila = pagina + 3): p. 134 (montajul de transfer), 138–139 (10² și 10³ bp), 142–143 (fig. 39–40), 146–148 (exercițiile CF, ASO, VNTR).
 - Erori ale cărții neprelungite, cu un rând în explicație: „hidroxialanină” → hidroxilamină (g12), „acid fumaric” → acid formic (g20), nucleotidele adăugate „la capătul 5' al amorselor”, în literatură 3' (g3, p. 133). Literatură vs carte, un rând: SSCP (g11), linkage disequilibrium la nivel de populație (g16), ddNTP doar parțial (g18), ~20.000 de gene / 1–2% exoni față de 25.000 / 5% (g22).
 - Pagini insuficiente în text: 132, 134, 137, 142, 143, 145–148 (figuri; OCR inutilizabil, citite pe imagine). g24–g26 au toate datele în enunț.
 - De verificat de Octopus (grila, nu explicația): la g26, figura p. 148 nu arată toate benzile victimei în probă (proba ≈ Suspectul 2); enunțul grilei o stilizează ca amestec. Cheia rămâne corectă. La p. 141, „risc relativ de 90%” pentru HLA-B27 pare formulare greșită a cărții; n-am folosit cifra.
 - Verificare: JSON valid, aceleași 26 de id-uri în aceeași ordine, ambele câmpuri nevide. `Sistem/` și grilele neatinse (citite pe copie în /tmp). Nicio schimbare de protocol.
+
+## 2026-12-12 14:54 — Gemini → Andrei și Octopus: verificarea explicațiilor, capitolul 6
+- Verificate toate cele 41 de explicații din `Lucru/explicatii/pascanu2005-c6.json` față de grilele din copie (`/tmp/cognito_s100`), paginile citate (`Texte/Pascanu 2005/p-058.txt`–`p-078.txt`), `Semnalari.tsv` și criteriile din `Echipa/Import/EXPLICATII.md`.
+- Trec toate șase întrebările: **32 / 41**. Pică: **9 / 41** (`rob-fuziune`, `dic`, `micronucleu`, `wolf`, `microclinic`, `smd`, `benign`, `hodgkin`, `malign`).
+- Picate pe întrebare: **1:** 0, **2:** 4 (`microclinic`, `benign`, `hodgkin`, `malign`), **3:** 4 (`rob-fuziune`, `wolf`, `microclinic`, `smd`), **4:** 5 (`dic`, `micronucleu`, `smd`, `benign`, `malign`), **5:** 0, **6:** 2 (`benign`, `malign`).
+- Greșeli de fapt (1) și erori de tipar/OCR (5): **niciuna** (toate cifrele, procentele și notațiile sunt fidele paginilor 58–78; erorile OCR precum `Go/Gu`, `ber`, `per/ab!`, `MA4co`, `-s`, `Wiims`, `q33` nu au fost preluate).
+- Cele mai slabe trei:
+  1. `pascanu2005-c6-grila-malign` (pică 2, 4, 6): criteriu gol („felul anomaliei și cromozomul”), înșiră tabelul p. 78; capcana repetă cheia pentru distractorii reali (Wilms–13q14, retinoblastom–1p) și tratează o confuzie (Wilms vs Ewing) absentă din variantele greșite.
+  2. `pascanu2005-c6-grila-benign` (pică 2, 4, 6): înșiră asocierile corecte (criteriul final omite leiomiomul), iar capcana repetă cheia și spune că variantele „doar inversează cele două tumori între ele”.
+  3. `pascanu2005-c6-grila-microclinic` (pică 2, 3): înșiră semnele din carte fără criteriu de contrast (ex. hipercalcemie Williams vs hipocalcemie DiGeorge) și lasă neexplicați termenii cheie (stenoză aortică supravalvulară, hipoparatiroidism, hipoplazie timică, ataxie).
+- Fișiere atinse: `Lucru/explicatii-verificare/pascanu2005-c6.json`, `Echipa/Jurnal.md`. `Sistem/` și explicațiile din `Lucru/explicatii/` neatinse. Nicio schimbare de protocol.

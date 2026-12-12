@@ -1,0 +1,248 @@
+[
+  {
+    "id": "pascanu2005-c6-grila-faze",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-echilibru",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-mecanisme",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-practic-benzi",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-tip-del",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-metoda-del",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-dup",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-inel",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-inv-clasa",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-inv-efect",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-izo",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-marker",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-recip",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-philadelphia",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-recip-segregare",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-practic-rob",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-rob-fuziune",
+    "trece": false,
+    "pica": [3],
+    "motiv": "Nu explică pe înțeles ce sunt cromozomii acrocentrici și nici nu leagă 13 și 14 de restul grupului (15, 21, 22), deși varianta corectă despre acrocentricii neimplicați depinde de acest termen."
+  },
+  {
+    "id": "pascanu2005-c6-grila-insertie",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-rob-hetero",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-rob-homo",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-dic",
+    "trece": false,
+    "pica": [4],
+    "motiv": "Capcana nu numește confuzia reală a variantei cu două produse centrice echilibrate (translocația reciprocă, produsă tot prin câte o ruptură pe doi cromozomi) și doar contrazice varianta despre cei doi centromeri activi fără a explica rolul inactivării."
+  },
+  {
+    "id": "pascanu2005-c6-grila-criduchat",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-gap",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-micronucleu",
+    "trece": false,
+    "pica": [4],
+    "motiv": "Capcana respinge sec variantele despre cele două centromere active și dublarea unui set haploid („nu are legătură”), fără să numească fenomenele reale cu care se confundă (cromozomul dicentric, respectiv poliploidia)."
+  },
+  {
+    "id": "pascanu2005-c6-grila-antidown",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-practic-fenotip",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-wolf",
+    "trece": false,
+    "pica": [3],
+    "motiv": "Varianta greșită depinde de termenul „de novo”, însă explicația nu îl definește pe înțeles (apărut nou la copil, nemoștenit de la părinți) și îl înlocuiește în capcană cu alt termen neexplicat („sporadice”)."
+  },
+  {
+    "id": "pascanu2005-c6-grila-amprenta",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-microclinic",
+    "trece": false,
+    "pica": [2, 3],
+    "motiv": "„De ce” înșiră semnele din carte fără un criteriu de diferențiere (precum hipercalcemia din Williams față de hipocalcemia din DiGeorge), iar termenii cheie (stenoză aortică supravalvulară, hipoparatiroidism, hipoplazie timică, ataxie) nu sunt explicați pe înțeles."
+  },
+  {
+    "id": "pascanu2005-c6-grila-microgene",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-cancer",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-lal",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-lam",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-lams",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-llc",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-lmc",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-smd",
+    "trece": false,
+    "pica": [3, 4],
+    "motiv": "Termenul „de novo” (SMD primare, apărute fără tratament anterior) nu este explicat pe înțeles, iar capcana doar neagă varianta despre frecvența anomaliilor postterapie („sunt mai frecvente, nu mai rare”), fără să explice că terapia anterioară induce leziuni cromozomiale."
+  },
+  {
+    "id": "pascanu2005-c6-grila-benign",
+    "trece": false,
+    "pica": [2, 4, 6],
+    "motiv": "„De ce” înșiră asocierile corecte cu un criteriu incomplet care omite leiomiomul, iar capcana repetă cheia și spune că variantele „doar inversează cele două tumori între ele”, fără să ajute un student care le-a confundat."
+  },
+  {
+    "id": "pascanu2005-c6-grila-hodgkin",
+    "trece": false,
+    "pica": [2],
+    "motiv": "„De ce” parafrazează aproape literal cele trei variante corecte și cele două propoziții de la p. 77, fără un criteriu de contrast (de exemplu față de translocațiile caracteristice ale limfoamelor non-Hodgkin)."
+  },
+  {
+    "id": "pascanu2005-c6-grila-lmnh",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c6-grila-malign",
+    "trece": false,
+    "pica": [2, 4, 6],
+    "motiv": "„De ce” dă un criteriu gol („felul anomaliei și cromozomul”) și înșiră tabelul de la p. 78, iar capcana repetă cheia pentru delețiile greșite ale grilei (Wilms–13q14 și retinoblastom–1p) și dezvoltă în schimb o confuzie (Wilms vs Ewing) absentă din variantele greșite."
+  }
+]
