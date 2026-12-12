@@ -31,14 +31,15 @@ SESIUNE = re.compile(r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}", re.I)
 
 def codex(radacina, sesiune):
     # Profil doar pentru citire. Modul vechi --sandbox read-only ar permite și citirea din afara Cognito.
+    # 12.12 (proba lui Andrei): `-c cheie."cale"=…` păstrează ghilimelele în cheie („filesystem path "\"/Users/…\""
+    # must be absolute”), deci căile intră ca tabele TOML în valoare, unde cheile cu ghilimele se citesc corect.
     profil = 'permissions.discutie'
+    cale = json.dumps(str(radacina), ensure_ascii=False)
     opt = ["--json", "--ignore-user-config", "--ignore-rules", "--skip-git-repo-check",
            "-c", 'approval_policy="never"', "-c", 'default_permissions="discutie"',
-           "-c", f'{profil}.filesystem.":root"="deny"',
-           "-c", f'{profil}.filesystem.":minimal"="read"',
-           "-c", f'{profil}.filesystem.{json.dumps(str(radacina), ensure_ascii=False)}="read"',
+           "-c", f'{profil}.filesystem={{":root"="deny",":minimal"="read",{cale}="read"}}',
            "-c", f'{profil}.network.enabled=false',
-           "-c", f'projects.{json.dumps(str(radacina), ensure_ascii=False)}.trust_level="untrusted"',
+           "-c", f'projects={{{cale}={{trust_level="untrusted"}}}}',
            "-c", 'shell_environment_policy.inherit="none"', "-c", 'mcp_servers={}',
            "-c", 'web_search="disabled"', "-c", 'features.apps=false', "-c", 'features.hooks=false',
            "-c", 'features.multi_agent=false']

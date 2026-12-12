@@ -70,7 +70,7 @@ else:
 sesiune = args[args.index("--resume") + 1] if agent == "claude" and resume else args[-2] if resume else str(uuid4())
 if agent == "codex":
     assert args[-1] == "-" and args[0] == "exec" and "approval_policy=\"never\"" in args
-    assert 'permissions.discutie.filesystem.":root"="deny"' in args
+    assert any(a.startswith('permissions.discutie.filesystem={":root"="deny",":minimal"="read","/') for a in args)
     emit(type="thread.started", thread_id=sesiune, model="gpt-proba")
     emit(type="item.completed", item={"type": "agent_message", "text": text})
     emit(type="turn.completed", usage={"input_tokens": 30, "cached_input_tokens": 4, "output_tokens": 10})
