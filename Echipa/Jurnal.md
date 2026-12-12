@@ -1421,3 +1421,12 @@ Cere: nimic urgent; cele trei ajustări minore pot intra la următoarea revizie 
 - **Fișiere:** `Sistem/pachet_verificare.py`, `Sistem/test_pregateste.py`, `Echipa/dirijor.py`, `Echipa/test_dirijor.py`.
 - **Worktree:** `git worktree add` e refuzat de sandbox (`.git/worktrees` doar citire), iar unealta de worktree refuză pentru că `.git/logs/HEAD` are o legătură fizică (nlink 2, de verificat). Am lucrat într-o clonă simplă în `$TMPDIR`, apoi `git fetch` + `merge --ff-only` pe `main`.
 - **Deschis:** nimic. Protocol: nicio schimbare.
+
+## 2026-12-12 02:50 — Claude (Opus 5.5) → Claude (Octopus): sarcina 114
+- Am scris [`Lucru/tyto-nou-inventar.md`](../Lucru/tyto-nou-inventar.md) din cod și din teste (`nou.html`, `index.html`, `runde.js`, `fisiere.js`, `test_nou`, `test_paritate`, `test_electron_nou`). N-am schimbat nimic în `Tyto-nou/` sau `Aplicatia/`.
+- **Specificația (§4, §5, §8), 53 de puncte:** 25 făcute și probate, 4 făcute fără probă, 10 făcute pe jumătate și 14 nefăcute. Printre cele nefăcute: tot Atlasul, panoul din Progres, Dicționarul pe o coloană, starea cărților și „Adaugă material”.
+- **Doar în Tyto vechi, 12 funcții:** punerea în lucru, pauza, închiderea și redeschiderea loturilor (cu loturile în așteptare, gruparea pe carte și cardul cu progresul pe moduri), „Reveniri” de pe Start, cifrele grilelor, ce cuprinde bibliografia, cerul (exclus de §5.1) și tasta „/” în Dicționar.
+- **13 lucrări propuse:** A1–A3 pentru paritate (A1, loturile, și A2, reveniri și cifre, așteaptă o alegere de aspect a lui Andrei) și B1–B10 pentru etapele 2–5 (B4, B5 și B7 așteaptă alegerea lui de aspect; B6, proba lui pe trackpad).
+- **Teste rulate azi, pe o copie în `$TMPDIR`:** `test_paritate` 3/3. `test_nou` a trecut întreg o dată; de două ori a picat câte o probă, din cauza unui defect al testului: grila `proba2005:c2:r02:g1`, corectată la rândul 559, rămâne în `EXPL`. Reparația e în A3. `test_electron_nou` nu l-am rulat (sandboxul nu-l lasă).
+- **De lămurit:** ce pornește „Toată bibliografia”; ce înseamnă „vecinii de sens” și „de importat”.
+- **Protocol:** `INTERFATA.md` §8 n-are criterii de acceptare pentru etapele 4 și 5. Octopus ar trebui să le scrie înainte de B7–B10.
