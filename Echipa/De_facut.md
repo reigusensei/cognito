@@ -98,7 +98,7 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 - După instalare, dirijorul verifică dacă aplicația pornește.
 
 ## Protocoale, la zi
-- 12.12, 03:30: Nucleu v1.32, Tyto v1.35, `Salvare_harta.md`, `Sistem_echipa.md`, `Octopus_instructiuni.md` și Ghidul (.md), după analiza Octopus (vezi „Decizii 12.12, 03:14”). Instrucțiunile proiectului din claude.ai: de înlocuit de Andrei cu fișierul.
+- 12.12, 03:30: Nucleu v1.32, Tyto v1.35, `Salvare_harta.md`, `Sistem_echipa.md`, `Octopus_instructiuni.md` și Ghidul (.md), după analiza Octopus (vezi „Decizii 12.12, 03:14”). Instrucțiunile și descrierea proiectului din claude.ai: înlocuite de Andrei cu fișierul (12.12). `Aplicatia/` nu mai are schimbări necomise.
 - 12.12: Nucleu v1.31, Corvus v3.14, Apis v1.35, Tyto v1.34: cele cinci reparații din proba uscată (Gemini, sarcina 63), cu acordul lui Andrei.
 - Git din shellul Octopus: după fiecare repornire a lui Claude Desktop se cere din nou dreptul de ștergere, înaintea primului commit; altfel rămân fișiere `.lock` în `.git`.
 - Regulă pentru sarcinile scrise de Octopus: o sarcină care schimbă un script din `Sistem/` are în antet `Scrie în Sistem: da`; fără el, agentul nu-și poate aduce munca pe `main` (sarcina 56, 11.12).
