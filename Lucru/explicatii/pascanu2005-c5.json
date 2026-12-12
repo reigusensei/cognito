@@ -11,7 +11,7 @@
 },
 {
 "id": "pascanu2005-c5-g03",
-"de_ce": "Testul Barr caută cromatina X, adică corpusculul Barr: un cromozom X inactivat, condensat lângă membrana nucleară; o celulă are atâția corpusculi câți X are, minus unul. În 45,X omogen nu există un al doilea X, deci testul este negativ la toate cazurile. Valori reduse apar în două situații diferite: în mozaic (al doilea X există doar în celulele liniei normale, de exemplu 45,X/46,XX) și în monosomia parțială (al doilea X există, dar e modificat structural). Pentru că ambele dau același rezultat, tipul anomaliei îl stabilește cariotipul, esențial pentru diagnosticul de certitudine.",
+"de_ce": "Testul Barr caută cromatina X, adică corpusculul Barr: un cromozom X inactivat, condensat lângă membrana nucleară; o celulă are atâția corpusculi câți X are, minus unul. În 45,X omogen nu există un al doilea X, deci testul este negativ la toate cazurile. Valori reduse apar în două situații diferite: în mozaic (o parte din celule sunt 45,X, fără corpuscul, iar celelalte au doi sau mai mulți X, ca în 45,X/46,XX sau 45,X/46,XX/47,XXX) și în monosomia parțială (al doilea X există, dar e modificat structural). Pentru că ambele dau același rezultat, tipul anomaliei îl stabilește cariotipul, esențial pentru diagnosticul de certitudine.",
 "capcana": "Un test redus nu înseamnă 45,X omogen: acolo testul este negativ. Tocmai de aceea un test negativ nu exclude monosomia omogenă, ci este rezultatul ei. Testul nu deosebește mozaicul de monosomia parțială, iar cariotipul nu se face doar după un test negativ: este necesar pentru certitudine în orice caz suspect."
 },
 {
@@ -62,7 +62,7 @@
 {
 "id": "pascanu2005-c5-g13",
 "de_ce": "Un corpuscul Barr este un cromozom X inactivat; o celulă are atâția corpusculi câți X are, minus unul. Linia 46,XX are deci un corpuscul, iar linia 47,XXX doi, pentru că are un X în plus. Două formule găsite la cariotip înseamnă două linii celulare la același individ, adică mozaic 46,XX/47,XXX.",
-"capcana": "Corpusculii Barr singuri nu dovedesc mozaicul: cartea descrie celule cu unul sau doi corpusculi Barr în trisomia X în general, fie omogenă, fie în mozaic. Mozaicul îl arată cariotipul, iar linia 46,XX exclude forma omogenă. X-ul suplimentar este în linia 47,XXX, nu în 46,XX."
+"capcana": "Corpusculii Barr singuri nu dovedesc mozaicul: cartea dă cromatina X pozitivă în trisomia X, iar cariotipul poate arăta fie forma omogenă, fie mozaicul; doar el le deosebește. Linia 46,XX găsită la cariotip exclude forma omogenă. X-ul suplimentar este în linia 47,XXX, nu în 46,XX."
 },
 {
 "id": "pascanu2005-c5-g14",
@@ -101,8 +101,8 @@
 },
 {
 "id": "pascanu2005-c5-g21",
-"de_ce": "Testiculul are două compartimente cu funcții diferite. Celulele Leydig, situate între tubi, produc testosteron; degenerescența lor îl scade (la adult, sub jumătate din valoarea normală). Tubii seminiferi produc spermatozoizi; hialinizarea lor (înlocuirea țesutului tubular cu material fibros, fără celule) duce la azoospermie, adică lipsa spermatozoizilor din ejaculat, și la sterilitate primară definitivă. Testosteronul scăzut nu mai frânează hipofiza, așa că gonadotropinele cresc: hipogonadism hipergonadotrop.",
-"capcana": "Afectarea Leydig scade testosteronul, nu îl crește. Gonadotropinele sunt crescute, nu suprimate, pentru că defectul este în testicul, nu în hipofiză. Tubii hialinizați nu păstrează spermatogeneza."
+"de_ce": "Testiculul are două compartimente cu funcții diferite. Celulele Leydig, situate între tubi, produc testosteron; degenerescența lor îl scade (la adult, cel mult jumătate din valoarea normală). Tubii seminiferi produc spermatozoizi; hialinizarea lor (înlocuirea țesutului tubular cu material fibros, fără celule) duce la azoospermie, adică lipsa spermatozoizilor din ejaculat, și la sterilitate primară definitivă. Testosteronul scăzut nu mai frânează hipofiza, așa că gonadotropinele cresc: hipogonadism hipergonadotrop.",
+"capcana": "Afectarea Leydig scade testosteronul, nu îl crește. Gonadotropinele sunt crescute, nu suprimate, pentru că defectul este în testicul, nu în hipofiză. Tubii hialinizați nu păstrează spermatogeneza; cartea dă azoospermia printre tulburările constante, deci formularea „posibilă absență a spermatozoizilor” rămâne adevărată."
 },
 {
 "id": "pascanu2005-c5-g22",
@@ -116,7 +116,7 @@
 },
 {
 "id": "pascanu2005-c5-g24",
-"de_ce": "Riscul de recurență este probabilitatea ca un alt copil al acelorași părinți să aibă aceeași boală. În Klinefelter cartea îl dă egal cu cel din populația generală: cazul vine dintr-o nondisjuncție accidentală la formarea unui gamet, nu dintr-o anomalie pe care părinții o poartă în cariotip. Cei 30% sunt altceva: proporția cazurilor de Klinefelter corelate cu vârsta maternă.",
+"de_ce": "Riscul de recurență este probabilitatea ca un alt copil al acelorași părinți să aibă aceeași boală. În Klinefelter cartea îl dă egal cu cel din populația generală: cazul vine dintr-o eroare accidentală de separare a cromozomilor, fie o nondisjuncție la formarea unui gamet, fie, în forma mozaic, o nondisjuncție într-o diviziune a embrionului, nu dintr-o anomalie pe care părinții o poartă în cariotip. Cei 30% sunt altceva: proporția cazurilor de Klinefelter corelate cu vârsta maternă.",
 "capcana": "30% nu este un risc de recurență, ci partea din cazuri legată de vârsta maternă; nici riscul nu este dublu față de populație. O mamă tânără nu exclude recurența: majoritatea cazurilor nu sunt legate de vârsta maternă, iar riscul populațional rămâne."
 },
 {
@@ -146,7 +146,7 @@
 },
 {
 "id": "pascanu2005-c5-g30",
-"de_ce": "Cartea spune că date mai vechi sugerau o incidență crescută a XYY printre indivizii instituționalizați și delincvenți, dar studiile longitudinale prospective (care recrutează de la naștere și urmăresc în timp, indiferent de comportament) au găsit agresivitatea rară. Lotul dintr-o instituție are părtinire de selecție: intră în el doar cine a ajuns acolo, iar ajungerea depinde chiar de comportament, deci lotul nu reprezintă toți bărbații XYY. Proporția de XYY într-o instituție răspunde la întrebarea „câți instituționalizați sunt XYY”, nu „câți XYY devin agresivi”. Pentru a compara riscul, cohorta XYY și grupul comparator trebuie urmărite cu aceleași criterii de evaluare a agresivității.",
+"de_ce": "Cartea spune că date mai vechi sugerau o incidență crescută a XYY printre indivizii instituționalizați și delincvenți, dar studiile longitudinale prospective (care aleg participanții înainte de apariția comportamentului studiat și îi urmăresc în timp) au găsit agresivitatea rară. Lotul dintr-o instituție are părtinire de selecție: intră în el doar cine a ajuns acolo, iar ajungerea depinde chiar de comportament, deci lotul nu reprezintă toți bărbații XYY. Proporția de XYY într-o instituție răspunde la întrebarea „câți instituționalizați sunt XYY”, nu „câți XYY devin agresivi”. Pentru a compara riscul, cohorta XYY și grupul comparator trebuie urmărite cu aceleași criterii de evaluare a agresivității.",
 "capcana": "O frecvență mai mare într-un lot selectat nu dă riscul individual și nu dovedește cauzalitatea, pentru că selecția și alți factori o pot explica. O agresivitate rară în cohorta XYY nu arată, fără frecvența din grupul comparator, că riscul este egal: rar nu înseamnă identic."
 },
 {

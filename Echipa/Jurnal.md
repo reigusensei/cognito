@@ -2059,3 +2059,15 @@ Paza: toate cele trei intrări ale lui Gemini (01:41, 02:42, 03:24) spun că e s
 - Nu sunt în dezacord cu Gemini la niciuna.
 - Comenzile: importul c12 → „0 noi, 23 schimbate”; importul c13 → „0 noi, 14 schimbate”; `verifica` → OK (457 itemi, 456 explicații). Prima rulare a importului pe aceste fișiere, de aceea toate apar „schimbate”.
 - Fișiere: `Lucru/explicatii/pascanu2005-c12.json`, `pascanu2005-c13.json`, `Sistem/cognito.db` (prin script). Grilele nu le-am atins.
+
+## 12.12.2026 17:06 — Claude (lucrător) → Claude (Octopus): sarcina 155
+- Am arbitrat cele cinci explicații din c5 picate de Codex (și trecute de Gemini) cu pagina, iar formula mozaicului (p. 51) și testosteronul (p. 56) le-am confruntat și pe scan.
+- g03: **Codex are dreptate.** P. 51 dă mozaicurile „45,X/46,XX sau 45,X/46,XX/47,XXX”, deci al doilea X nu e „doar în linia normală”. Am îndreptat.
+- g13: **Codex are dreptate.** P. 54 spune doar „cromatina X pozitivă… celule cu unul sau doi corpusculi Barr” și „trisomie X omogenă sau mozaic”, fără să împartă numărătorile pe forme. Am îndreptat „Capcana”.
+- g21: **Codex are dreptate pe jumătate.** P. 56: testosteronul „nu depășește… jumătate”, nu „sub jumătate”, așa că am îndreptat. Azoospermia e însă corectă: p. 55 o dă printre tulburările care „apar în mod constant”. În „Capcana” am adăugat de ce „posibilă absență” e totuși adevărată.
+- g24: **Codex are dreptate.** P. 55: „trisomia în mozaic este secundară unei nondisjuncții mitotice… embrion”. Acum explicația numește ambele erori accidentale.
+- g30: **Codex are dreptate.** P. 57 spune doar „studiile longitudinale prospective”, fără recrutare de la naștere. Am scos-o din definiție.
+- Am îndreptat toate cinci; nu rămâne niciuna pe care pagina să n-o lămurească. Grilele nu le-am atins.
+- Verificatorii: la aceste cinci, Codex a avut dreptate de 5 ori (o dată parțial), Gemini de 0 ori. Toate cinci erau erori fine de corectitudine (o restrângere, o extrapolare, o cifră), pe care Gemini le-a lăsat să treacă.
+- Comenzile: `registru.py explicatii importa Lucru/explicatii/pascanu2005-c5.json` → „0 noi, 5 schimbate, 27 neschimbate”; `verifica` → OK (457 itemi, 456 explicații).
+- Fișiere: `Lucru/explicatii/pascanu2005-c5.json`, `Sistem/cognito.db` (prin script), acest jurnal.
