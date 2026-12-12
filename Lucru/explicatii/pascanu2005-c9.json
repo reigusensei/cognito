@@ -1,83 +1,83 @@
 [
 {
 "id": "pascanu2005-c9-g1",
-"de_ce": "Pedigree-ul se întocmește în două etape: ancheta familială, apoi reprezentarea grafică a datelor prin simboluri. Arată dacă un caracter este ereditar, cum se transmite, dacă segregă împreună cu alte trăsături sau boli și cât de variabil se exprimă clinic.",
-"capcana": "Este o metodă clinică: nu spune nimic despre secvența genei."
+"de_ce": "Arborele genealogic (pedigree) este reprezentarea grafică, prin simboluri, a membrilor unei familii și a bolii sau trăsăturii urmărite. Se face în două etape: ancheta familială, care adună datele, și reprezentarea lor grafică prin simboluri convenționale. Din felul în care trăsătura apare la rude se vede dacă e ereditară, prin ce mecanism se transmite, dacă se transmite împreună cu alte trăsături sau boli (co-segregare) și cât de diferit se manifestă la bolnavi (expresivitate clinică variabilă).",
+"capcana": "Arborele lucrează cu ce se observă la rude, nu cu ADN; secvența genei se află prin metode moleculare. Desenul nu se face fără anchetă, pentru că datele vin din ea. Co-segregarea este unul dintre scopurile metodei, nu ceva ce metoda exclude."
 },
 {
 "id": "pascanu2005-c9-g2",
-"de_ce": "Ancheta pornește de la consultand, care poate fi sau nu cazul primar (proband). Se investighează rudele în linie directă ascendentă și descendentă și în linie colaterală (fratrii), iar datele se trec în fișa de anchetă familială. Cazul primar poate fi găsit întâmplător, la cererea rudelor sau din cauza simptomelor.",
-"capcana": "Consultandul este cel care vine la consult; probandul este cazul afectat de la care pornește arborele. Pot fi persoane diferite."
+"de_ce": "Consultandul este persoana de la care pornește interogarea familiei; cazul primar (index, proband sau propositus) este bolnavul prin care familia a ajuns la medic. Pot fi aceeași persoană sau nu, de exemplu când la consult vine o rudă sănătoasă a bolnavului. Cazul primar poate fi descoperit accidental la un consult, la solicitarea rudelor sau din cauza simptomelor. Se investighează rudele în linie directă, ascendentă (părinți, bunici, străbunici) și descendentă (copii, nepoți, strănepoți), și în linie colaterală (frații), iar datele se notează în fișa de anchetă familială.",
+"capcana": "Consultandul nu trebuie să fie bolnav și nu este obligatoriu cazul primar. Frații nu se exclud: linia colaterală face parte din anchetă, iar la bolile recesive tocmai fratria arată cazurile."
 },
 {
 "id": "pascanu2005-c9-g3",
-"de_ce": "La antecedentele heredo-colaterale se notează bolile din familie, decesele (cauză și vârstă), sterilitatea, avorturile spontane, mortinatalitatea și căsătoriile consangvine. La copii se adaugă sarcina, nașterea și evoluția postnatală. Ancheta este îngreunată de dispersia geografică, de lipsa datelor medicale și de ascunderea unor elemente. Datele rămân confidențiale.",
-"capcana": "Fotografiile și registrele de nașteri, decese și stare civilă completează ancheta; nu sunt interzise."
+"de_ce": "Ancheta adună tot ce poate arăta o cauză ereditară în familie. La antecedentele heredo-colaterale (bolile rudelor) se notează bolile din familie, decesele cu cauza și vârsta, sterilitatea, avorturile spontane, mortinatalitatea și căsătoriile consangvine; la copii se adaugă sarcina, nașterea și evoluția postnatală. Interogarea se completează cu examen medical, documente medicale, registre de nașteri, decese și stare civilă și fotografii. Ancheta este îngreunată de dispersia geografică, de lipsa datelor medicale și de ignorarea sau ascunderea unor elemente, iar datele rămân confidențiale pe tot parcursul.",
+"capcana": "Fotografiile și registrele de nașteri, decese și stare civilă nu sunt interzise: cartea le enumeră printre sursele care completează interogarea."
 },
 {
 "id": "pascanu2005-c9-g4",
-"de_ce": "Generațiile se numerotează cu cifre romane, persoanele cu cifre arabe: IV/3 este a treia persoană din generația a patra. Consultandul se marchează cu o săgeată. Semnele neconvenționale se explică în legendă. Modelul circular se folosește când persoanele sunt foarte multe.",
-"capcana": "IV/3 se citește întâi generația, apoi persoana, nu invers."
+"de_ce": "Fiecare persoană din arbore este identificată prin două numere: generația, cu cifre romane, și persoana din acea generație, cu cifre arabe. IV/3 este deci a treia persoană din generația a patra. Consultandul se marchează cu o săgeată, iar orice semn neconvențional se explică în legendă. Reprezentarea este liniară sau, când persoanele sunt foarte multe, circulară.",
+"capcana": "„Al patrulea individ din generația a treia” inversează cele două numere, ca și regula cu generațiile în cifre arabe: cifra romană arată întotdeauna generația. Modelul circular nu este interzis familiilor mari; tocmai pentru ele se folosește."
 },
 {
 "id": "pascanu2005-c9-g5",
-"de_ce": "Cercul cu un punct în centru înseamnă purtătoare a unei mutații recesive legate de X.",
-"capcana": "Rombul este o persoană de sex neprecizat. Simbolul umplut pe jumătate este heterozigot dedus sau bolnav cu afectare unilaterală. Cifra dintr-un simbol gol este numărul de persoane sănătoase de acel sex. Consangvinitatea se notează cu linie dublă; două linii oblice înseamnă divorț."
+"de_ce": "Cercul înseamnă femeie, pătratul bărbat. Cercul cu un punct în centru este femeia purtătoare a unei mutații recesive legate de X: heterozigotă, sănătoasă, dar care poate transmite boala fiilor. Punctul o deosebește de simbolul umplut pe jumătate, folosit pentru un heterozigot dedus sau pentru un bolnav cu afectare unilaterală.",
+"capcana": "Rombul înseamnă persoană de sex neprecizat, nu consangvinitate; căsătoria consangvină se desenează cu linie dublă de căsătorie. Două linii oblice (//) pe linia de căsătorie marchează divorțul. Cifra dintr-un simbol gol este numărul de persoane sănătoase de acel sex, nu o vârstă."
 },
 {
 "id": "pascanu2005-c9-g6",
-"de_ce": "Genotipul are două sensuri: constituția genetică a individului și perechea de alele de la loci omologi. Hemizigotul are o singură alelă pentru un locus, cum se întâmplă cu genele de pe heterozomii bărbatului.",
-"capcana": "Alelele ocupă același locus. Homozigot înseamnă două alele identice; două diferite înseamnă heterozigot. Fenotipul cuprinde și caracterele fiziologice și biochimice, nu doar ce se vede."
+"de_ce": "Locusul este locul unei gene pe cromozom; alelele sunt variantele aceleiași gene și ocupă același locus pe cromozomii omologi. Genotipul are două sensuri: constituția genetică a individului și perechea de alele de la loci omologi. Homozigotul are la un locus două alele identice, heterozigotul două diferite, iar hemizigotul una singură, cum are bărbatul pentru genele de pe heterozomi, pe care îi are într-un singur exemplar. Fenotipul este totalitatea caracterelor morfologice, fiziologice și biochimice.",
+"capcana": "Alelele nu sunt pe loci diferiți: tocmai faptul că ocupă același locus le face alele. Două alele diferite definesc heterozigotul, nu homozigotul. Fenotipul nu înseamnă doar ce se vede la examenul clinic."
 },
 {
 "id": "pascanu2005-c9-g7",
-"de_ce": "Semidominanță (dominanță incompletă): heterozigotul are un fenotip intermediar între cei doi homozigoți. Epistazie: o genă interferă cu expresia altei gene, nealele, sau o suprimă. Dominanța și recesivitatea sunt proprietăți ale caracterelor și noțiuni relative, deși termenii se folosesc și pentru alele.",
-"capcana": "Exprimarea simultană a ambelor alele (grupe sanguine, HLA) este codominanță, nu semidominanță. Caracterul recesiv se exprimă doar la homozigot."
+"de_ce": "Dominant este caracterul care se exprimă și la homozigot, și la heterozigot; recesiv, cel care se exprimă doar la homozigot. În semidominanță (dominanță incompletă), heterozigotul are un fenotip intermediar între cei doi homozigoți. Epistazia este o relație între gene diferite (nealele): o genă interferă cu exprimarea alteia sau o suprimă. Cartea precizează că dominanța și recesivitatea sunt noțiuni relative și proprietăți ale caracterelor, deși termenii se folosesc și pentru alele.",
+"capcana": "Exprimarea simultană a ambelor alele, fiecare vizibilă ca atare (grupe sanguine, HLA), este codominanță; în semidominanță rezultă un fenotip de mijloc, nu ambele fenotipuri. Un caracter care se exprimă și la heterozigot este dominant, nu recesiv."
 },
 {
 "id": "pascanu2005-c9-g8",
-"de_ce": "Dintre trăsăturile și bolile monogenice, 50% se transmit autozomal dominant, 30% autozomal recesiv și circa 10% legat de X.",
-"capcana": "Sunt 5 tipuri de transmitere, nu 3: autozomal dominantă, autozomal recesivă, dominantă legată de X, recesivă legată de X și holandrică. Clasificarea folosește două criterii: poziția genei și tipul de exprimare."
+"de_ce": "Mecanismele monogenice se clasifică după două criterii: unde se află gena (pe un autozom, pe X sau pe Y) și cum se exprimă (dominant sau recesiv). Rezultă cinci tipuri: autozomal dominant, autozomal recesiv, dominant legat de X, recesiv legat de X și holandric (legat de Y). Ca pondere, 50% dintre trăsăturile și bolile monogenice se transmit autozomal dominant, 30% autozomal recesiv și aproximativ 10% legat de X.",
+"capcana": "Ponderile se încurcă ușor: 50% ține de transmiterea autozomal dominantă, 30% de cea autozomal recesivă, iar legate de X sunt doar circa 10%. Genele de pe heterozomi pot fi și dominante, deci tipurile sunt cinci, nu trei, iar clasificarea folosește ambele criterii."
 },
 {
 "id": "pascanu2005-c9-g10",
-"de_ce": "Bolnavul este de regulă heterozigot, deci poate avea copii sănătoși. Doi părinți sănătoși pot avea un copil bolnav doar prin mutație de novo. O rudă aparent sănătoasă poate transmite boala dacă penetranța este incompletă sau debutul tardiv.",
-"capcana": "Penetranță incompletă: unii purtători nu manifestă deloc boala. Expresivitate variabilă: bolnavii o manifestă diferit. Transmiterea orizontală și discontinuă ține de ereditatea autozomal recesivă."
+"de_ce": "Într-o boală autozomal dominantă o singură alelă mutantă ajunge ca boala să apară. Bolnavul este de regulă heterozigot (Aa), deci poate da copiilor alela normală, de unde copiii sănătoși. Doi părinți sănătoși (aa) nu au alela de transmis, așa că un copil bolnav al lor apare doar printr-o mutație nouă (de novo). O rudă aparent sănătoasă poate transmite totuși boala dacă are mutația, dar nu o manifestă (penetranță incompletă) sau boala ei încă nu a debutat (debut tardiv).",
+"capcana": "Expresivitatea variabilă înseamnă că bolnavii au forme diferite ale bolii; lipsa oricărui semn la un purtător de mutație este penetranță incompletă. Transmiterea orizontală și discontinuă, cu agregare în fratrie, descrie ereditatea autozomal recesivă; cea dominantă este verticală și continuă, cu sexele egal afectate."
 },
 {
 "id": "pascanu2005-c9-g9",
-"de_ce": "Bolnav este oricine are cel puțin o alelă A. AA × aa: toți Aa, 100% bolnavi. Aa × Aa: 1 AA, 2 Aa, 1 aa, deci 75% bolnavi și 25% sănătoși.",
-"capcana": "Aa × aa dă 50% bolnavi, nu 25%. AA × Aa dă 100% bolnavi, pentru că fiecare copil primește un A de la părintele AA. Doi părinți bolnavi heterozigoți pot avea un copil sănătos."
+"de_ce": "Cu penetranță completă, oricine are cel puțin o alelă A este bolnav. Fiecare părinte dă copilului una din cele două alele ale sale, cu probabilități egale. AA × aa: toți copiii primesc A de la primul părinte și a de la al doilea, deci toți sunt Aa, bolnavi. Aa × Aa: 1 AA, 2 Aa, 1 aa, adică 75% bolnavi și 25% sănătoși.",
+"capcana": "Aa × aa dă jumătate Aa și jumătate aa, adică 50% bolnavi, nu 25%. AA × Aa dă 100% bolnavi, pentru că părintele AA dă tuturor un A. Doi părinți bolnavi heterozigoți pot avea un copil sănătos (aa), cu probabilitatea de 25%."
 },
 {
 "id": "pascanu2005-c9-g11",
-"de_ce": "Bolile autozomal dominante sunt în general mai puțin grave decât cele recesive și pot apărea oricând: la naștere sau după câteva decenii. Vârsta paternă avansată crește riscul de mutații de novo. Exemple: neurofibromatoza, polidactilia, brahidactilia, clinodactilia, sindromul Marfan, acondroplazia, osteogeneza imperfectă, polipoza intestinală, sferocitoza ereditară, coreea Huntington.",
-"capcana": "Debutul neonatal nu este obligatoriu: boala poate începe și după câteva decenii."
+"de_ce": "Cartea dă pentru bolile autozomal dominante trei trăsături: sunt în general mai puțin grave decât cele recesive, pot fi prezente la naștere sau pot debuta după câteva decenii, iar vârsta paternă avansată crește riscul de mutații noi (de novo). Riscul crește cu vârsta tatălui pentru că celulele din care se formează spermatozoizii se divid toată viața, iar fiecare copiere a ADN-ului poate introduce o greșeală. Exemplele din listă: neurofibromatoza, polidactilia, brahidactilia, clinodactilia, sindromul Marfan, acondroplazia, osteogeneza imperfectă, polipoza intestinală, sferocitoza ereditară, coreea Huntington.",
+"capcana": "Debutul neonatal nu este obligatoriu: cartea spune că boala poate începe și după câteva decenii, cum se întâmplă de obicei în coreea Huntington, din aceeași listă."
 },
 {
 "id": "pascanu2005-c9-g12",
-"de_ce": "Bolnav este doar aa. Aa × Aa: 1 AA, 2 Aa, 1 aa, deci 75% sănătoși și 25% bolnavi. AA × Aa: 2 AA și 2 Aa, toți sănătoși, jumătate purtători.",
-"capcana": "AA × aa dă doar Aa: toți sănătoși, toți purtători. Aa × aa dă 50% bolnavi. aa × aa dă 100% bolnavi."
+"de_ce": "Într-o boală autozomal recesivă este bolnav doar homozigotul aa; heterozigotul Aa este purtător sănătos, pentru că alela normală îi ajunge. Aa × Aa: 1 AA, 2 Aa, 1 aa, deci 75% sănătoși și 25% bolnavi. AA × Aa: părintele AA dă tuturor un A, deci toți copiii sunt sănătoși, jumătate AA și jumătate Aa, purtători.",
+"capcana": "AA × aa dă numai Aa: toți sănătoși și toți purtători, nu 50% bolnavi. Aa × aa dă 50% bolnavi, nu 75%. aa × aa dă numai aa: toți bolnavi, niciun purtător sănătos."
 },
 {
 "id": "pascanu2005-c9-g13",
-"de_ce": "De obicei transmiterea autozomal recesivă este orizontală și discontinuă: cazurile se adună în fratrie, iar părinții sunt sănătoși, dar purtători. Când un părinte este bolnav (aa) și celălalt purtător (Aa), sunt afectate două generații la rând și riscul este 50%: pseudodominanță. Consangvinitatea și izolatele genetice cresc frecvența bolii.",
-"capcana": "Două generații afectate nu înseamnă automat transmitere dominantă. Doi părinți bolnavi (aa × aa) nu pot avea copii sănătoși. Sexele sunt egal afectate."
+"de_ce": "De obicei transmiterea autozomal recesivă este orizontală (cazurile se adună între frați) și discontinuă (boala nu apare în toate generațiile), pentru că părinții bolnavilor sunt de regulă purtători sănătoși (Aa). Când un părinte este bolnav (aa) și celălalt purtător (Aa), jumătate dintre copii primesc a de la amândoi: boala apare în două generații succesive, cu risc de 50%, și imită transmiterea dominantă; fenomenul se numește pseudodominanță. Căsătoriile consangvine și izolatele genetice cresc frecvența bolii, pentru că rudele poartă mai des aceeași alelă recesivă.",
+"capcana": "Doi părinți bolnavi (aa × aa) au numai alela a de transmis, deci nu pot avea copii sănătoși. Inegalitatea între sexe ține de genele de pe X; pentru o genă autozomală bărbatul are tot două alele, deci sexele sunt egal afectate."
 },
 {
 "id": "pascanu2005-c9-g14",
-"de_ce": "Prevalența bolii este q² = 1/10.000, deci q = 1/100 = 0,01. Din p + q = 1 rezultă p = 0,99. Purtătorii sunt 2pq = 2 × 0,99 × 0,01 ≈ 0,02, adică aproximativ 1 din 50.",
-"capcana": "Prevalența este q², nu q: trebuie extrasă rădăcina pătrată. 1/100 este frecvența alelei, nu a purtătorilor. p² sunt homozigoții dominanți, sănătoși."
+"de_ce": "Legea Hardy-Weinberg leagă frecvența alelelor de frecvența genotipurilor în populație: dacă p este frecvența alelei dominante (normale) și q a celei recesive, p + q = 1, iar genotipurile sunt p² (AA, sănătoși), 2pq (Aa, purtători sănătoși) și q² (aa, bolnavi). Prevalența bolii este q² = 1/10.000, deci q = 1/100 = 0,01 și p = 0,99. Purtătorii sunt 2pq = 2 × 0,99 × 0,01 ≈ 0,02, adică aproximativ 1 din 50.",
+"capcana": "Prevalența bolii este q², nu q, deci trebuie extrasă rădăcina pătrată. 1/100 este frecvența alelei, nu a purtătorilor. p² sunt homozigoții dominanți, sănătoși, iar p = 1 − 0,01 = 0,99, nu 0,9999."
 },
 {
 "id": "pascanu2005-c9-g15",
-"de_ce": "Bolile autozomal recesive sunt în general grave și se manifestă precoce. Exemple: fibroza chistică, enzimopatiile (fenilcetonuria, galactozemia, boala Gaucher, mucopolizaharidozele), anemia falciformă și talasemiile. Detectarea heterozigoților sănătoși poate preveni nașterea unor copii afectați, iar diagnosticul precoce, urmat de măsuri profilactice și terapeutice, îmbunătățește evoluția.",
-"capcana": "Singura variantă greșită neagă rolul diagnosticului precoce."
+"de_ce": "Cartea descrie bolile autozomal recesive ca în general grave și cu debut precoce. Exemplele: fibroza chistică, enzimopatiile (boli prin deficitul unei enzime: fenilcetonuria, galactozemia, boala Gaucher, mucopolizaharidozele), anemia falciformă și talasemiile. Prevenția are două căi: detectarea heterozigoților sănătoși poate preveni nașterea unor copii afectați, iar diagnosticul precoce, urmat de măsuri profilactice și terapeutice, influențează favorabil evoluția bolii.",
+"capcana": "Gravitatea acestor boli poate sugera că nu se poate face nimic; cartea spune opusul: diagnosticul precoce și măsurile profilactice și terapeutice ameliorează evoluția."
 },
 {
 "id": "pascanu2005-c9-g17",
-"de_ce": "Tatăl dă cromozomul X tuturor fiicelor și Y tuturor fiilor. De aceea, în transmiterea dominantă legată de X, bărbatul bolnav are toate fiicele bolnave și niciun fiu bolnav prin el. Doi părinți bolnavi pot avea copii sănătoși doar băieți, dacă mama este heterozigotă. Femeile bolnave sunt mai numeroase, pentru că mutațiile dominante sunt frecvent letale la hemizigoți.",
-"capcana": "Femeia bolnavă transmite boala la copii de ambele sexe. Transmiterea este verticală și continuă, ca la cea autozomal dominantă, deci acest aspect nu le deosebește."
+"de_ce": "Criteriul vine din felul în care tatăl transmite cromozomii sexuali: dă X tuturor fiicelor și Y tuturor fiilor. De aceea, în transmiterea dominantă legată de X, bărbatul bolnav are toate fiicele bolnave și niciun fiu bolnav prin el, pe când într-o boală autozomal dominantă un tată bolnav heterozigot poate afecta copii de ambele sexe. Doi părinți bolnavi pot avea copii sănătoși, dar numai băieți, dacă mama e heterozigotă: fiicele primesc sigur X-ul bolnav al tatălui. Femeile bolnave sunt mai numeroase, pentru că mutațiile dominante legate de X sunt frecvent letale la bărbații hemizigoți.",
+"capcana": "Femeia bolnavă dă X-ul ei mutant la fel de probabil fiilor și fiicelor, deci transmite boala la ambele sexe. Transmiterea verticală și continuă este comună cu cea autozomal dominantă, deci nu le deosebește; „orizontală și discontinuă” descrie transmiterea autozomal recesivă."
 },
 {
 "id": "pascanu2005-c9-g16",
@@ -91,13 +91,13 @@
 },
 {
 "id": "pascanu2005-c9-g19",
-"de_ce": "Transmiterea este oblică (băiatul bolnav are adesea un unchi bolnav) și discontinuă (sare generații prin femei purtătoare; adesea bunicul este afectat). Heterozigota manifestă apare când cromozomul X cu mutația rămâne activ în peste jumătate din celule, după lyonizare. Semnele ei pot ajuta la prevenirea nașterii unor băieți grav afectați. Exemple: distrofia musculară Duchenne, sindromul X fragil, hemofilia, daltonismul, boala Fabry.",
-"capcana": "Heterozigota manifestă are un tablou mult mai atenuat decât bărbatul hemizigot, nu mai grav."
+"de_ce": "În transmiterea recesivă legată de X, bărbatul, care are un singur X (hemizigot), e bolnav dacă acel X poartă mutația; femeia heterozigotă este de obicei purtătoare sănătoasă. Mutația trece prin femei purtătoare, așa că boala sare generații (discontinuă) și apare pe diagonală (oblică): băiatul bolnav are adesea un unchi sau un bunic bolnav. Heterozigota manifestă este purtătoarea care are totuși semne de boală, pentru că prin lyonizare (inactivarea unuia dintre cei doi X în fiecare celulă) X-ul cu mutația a rămas activ în peste jumătate din celule. Semnele ei, deși atenuate, o arată ca purtătoare și pot ajuta la prevenirea nașterii unor băieți grav afectați. Exemple: distrofia musculară Duchenne, sindromul X fragil, hemofilia, daltonismul, boala Fabry.",
+"capcana": "Heterozigota manifestă are un tablou mult mai atenuat decât bărbatul hemizigot, nu mai grav: o parte din celulele ei folosesc X-ul normal, pe când bărbatul nu are deloc un X normal."
 },
 {
 "id": "pascanu2005-c9-g20",
-"de_ce": "Trăsăturile holandrice sunt pe cromozomul Y: trec continuu de la tată la toți fiii și niciodată la fiice. Sunt foarte rare și fără importanță patologică deosebită.",
-"capcana": "Femeile nu au Y, deci nu pot fi purtătoare. Nu se sare nicio generație și nu există proporție de 50%."
+"de_ce": "Trăsăturile holandrice au gena pe cromozomul Y. Y îl au doar bărbații, iar tatăl îl dă tuturor fiilor și niciunei fiice; de aceea trăsătura trece continuu, de la tată la toți fiii, și nu apare niciodată la femei. Cartea le descrie ca foarte rare și fără importanță patologică deosebită.",
+"capcana": "Femeile nu au Y, deci nu pot fi purtătoare și nu pot transmite trăsătura. Transmiterea nu sare generații și nu este de 50%: toți fiii primesc Y-ul tatălui, nicio fiică nu îl primește. Trăsăturile nu sunt frecvente și nici cauze majore de patologie."
 },
 {
 "id": "pascanu2005-c9-g21",
