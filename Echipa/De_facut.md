@@ -85,6 +85,8 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 5. Primul capitol din Bănescu, produs fără intervenție: proba care închide firul 1 (115, apoi capitolul).
 Rămân în afara închiderii, pentru după aplicație, dacă Andrei e de acord: baza de date pentru coordonare, panoul cu statistici, lucrătorul `claude-api`, uneltele „mai târziu” (Promptfoo, MCP PubMed, claude-router). Octopus în Terminal (`opusplan`) e pregătit și pornește când vrea Andrei. Extragerile modelului local rulează în banda lor, fără cotă și fără să țină pe nimeni; nu intră în priorități și nu se raportează decât la cerere. Explicațiile rămase rulează în locurile libere; lucrările firului 1 au `Prioritate: sistem` și trec înaintea lor.
 
+**12.12, 16:07 (Andrei).** Gemini (15% din cota săptămânală, reîncărcare pe 17.12) rămâne liber și se păstrează pentru verificări; nu primește producție sau citiri până atunci.
+
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
 
