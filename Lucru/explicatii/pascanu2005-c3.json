@@ -11,8 +11,8 @@
 },
 {
 "id": "pascanu2005:c3:g003",
-"de_ce": "Cromozomii se ordonează descrescător după lungime: cel mai lung vine înaintea celui mai scurt. Când doi cromozomi au aceeași mărime, departajează poziția centromerului: metacentricul (centromer la mijloc, brațe aproape egale) trece primul. Grupele A și B sunt de cromozomi mari. Grupa E face excepție de la regula „aceeași mărime în grupă”: are un cromozom mijlociu (16) și doi mici (17, 18).",
-"capcana": "Regula de departajare favorizează metacentricul, nu acrocentricul (centromer aproape de un capăt); varianta cu acrocentricul primul inversează regula."
+"de_ce": "Prima regulă este lungimea: cromozomii se așază descrescător, cel mai lung primul. Când doi cromozomi au aceeași lungime, decide poziția centromerului (strangularea care împarte cromozomul în două brațe): cartea trece primul metacentricul, cu centromerul la mijloc și brațele egale, înaintea submetacentricului, la care un braț e mai scurt. Grupele urmează aceeași hartă a mărimilor: A și B sunt cromozomi mari, C, D și E mijlocii, iar E, F și G mici. E apare în ambele liste pentru că are un cromozom mijlociu (16) și doi mici (17, 18), de aceea este excepția de la „aceeași mărime în grupă”.",
+"capcana": "Departajarea la lungime egală favorizează centromerul aflat la mijloc. Acrocentricul are centromerul aproape de un capăt, adică exact opusul metacentricului, deci nu poate trece înaintea lui; varianta cu acrocentricul primul inversează regula."
 },
 {
 "id": "pascanu2005:c3:g004",
@@ -61,8 +61,8 @@
 },
 {
 "id": "pascanu2005:c3:g014",
-"de_ce": "Colorarea uniformă nu arată benzi, deci nu poate recunoaște modificări din interiorul unui cromozom; poate însă număra cromozomii și arăta rupturile. De aceea utilitatea ei se limitează la aneuploidii (cromozom în plus sau în minus), mozaicuri (linii de celule cu număr diferit de cromozomi la aceeași persoană) și situsuri fragile.",
-"capcana": "Microdelețiile (pierderi de segmente foarte mici) și localizarea genelor cer subbenzi vizibile, adică înalta rezoluție din generația a III-a; fără benzi, un segment mic lipsă nu are cum să fie observat."
+"de_ce": "Colorarea uniformă din generația I (1956) colorează tot cromozomul la fel, fără benzi, deci arată doar câți cromozomi sunt, ce formă au și unde sunt rupți. Din asta reies cele trei utilizări care au rămas: aneuploidiile (un cromozom în plus sau în minus) se văd prin numărare; mozaicurile (linii de celule cu număr diferit de cromozomi la aceeași persoană) se văd numărând mai multe celule; situsurile fragile (regiuni în care cromozomul se rupe mult mai des, scoase la iveală prin culturi speciale) se văd ca rupturi, fără să fie nevoie de benzi.",
+"capcana": "Microdelețiile (pierderi de segmente foarte mici) și localizarea genelor cer să vezi ce lipsește sau unde se află ceva în interiorul cromozomului, deci cer subbenzi. Acestea apar abia la tehnicile de înaltă rezoluție din generația a III-a (550–850 de benzi); pe un cromozom colorat uniform, un segment mic lipsă nu se vede."
 },
 {
 "id": "pascanu2005:c3:g015",
@@ -81,8 +81,8 @@
 },
 {
 "id": "pascanu2005:c3:g018",
-"de_ce": "Marcajul G se obține printr-un pretratament al cromozomilor (baze, soluții saline concentrate sau digestie controlată cu tripsină, o enzimă care digeră proteine), urmat de colorare cu soluție Giemsa. Benzile se văd la microscopul obișnuit, deci tehnica este relativ simplă și larg folosită. Dezavantajul ei: telomerele (capetele cromozomilor) rămân necolorate.",
-"capcana": "Quinacrina și fluorescența în ultraviolet aparțin marcajului Q. Q și G dau același model de benzi, de aceea protocoalele se amestecă; diferă colorantul și microscopul."
+"de_ce": "Pretratamentul (baze, soluții saline concentrate sau digestie controlată cu tripsină, o enzimă care digeră proteine) modifică cromatina, astfel încât colorantul Giemsa nu mai colorează cromozomul uniform, ci în benzi alternative, închise și deschise. Cartea spune că benzile intens colorate corespund regiunilor bogate în perechi de baze AT; capetele cromozomilor (telomerele) nu se colorează, iar acesta e dezavantajul metodei. Giemsa este un colorant obișnuit, deci preparatul se citește la microscopul obișnuit, de unde și faptul că tehnica e simplă și larg folosită.",
+"capcana": "Quinacrina și examinarea în ultraviolet aparțin marcajului Q, nu G. Confuzia vine din faptul că Q și G dau același model de benzi (benzile fluorescente Q corespund benzilor închise G); ele diferă prin colorant și prin microscop: Q cere fluorescență și echipament special, G doar Giemsa și microscop obișnuit."
 },
 {
 "id": "pascanu2005:c3:g019",
@@ -116,8 +116,8 @@
 },
 {
 "id": "pascanu2005:c3:g025",
-"de_ce": "Grupa C are cromozomi mijlocii, toți submetacentrici, așa că se deosebesc prin nuanțe. În interiorul grupei, 6, 7, 11 și X au centromerul mai aproape de mijloc (sunt „mai metacentrici”) decât 8, 9, 10 și 12. X are lungimea totală între cea a lui 7 și cea a lui 8. Cromozomul 9 poate avea o constricție secundară intercalară, care ajută la identificarea lui.",
-"capcana": "Comparația nu se inversează: 8, 9, 10 și 12 sunt cei mai puțin metacentrici. Ca lungime, X se află între 7 și 8, nu între 9 și 10."
+"de_ce": "Grupa C are cromozomi mijlocii, toți submetacentrici (centromerul puțin deplasat de la mijloc), deci se deosebesc între ei prin trei repere. Primul: cât de aproape de mijloc e centromerul; 6, 7, 11 și X îl au mai aproape („mai metacentrici”) decât 8, 9, 10 și 12. Al doilea: lungimea lui X, între cea a lui 7 și a lui 8. Al treilea: cromozomul 9 poate avea o constricție secundară intercalară, adică o îngustare a cromozomului pe unul dintre brațe, alta decât centromerul (constricția primară), care îl face recognoscibil.",
+"capcana": "X se scrie la sfârșitul grupei C, după 12, ceea ce sugerează că ar fi printre cei mai mici; după lungime el stă însă între 7 și 8, nu între 9 și 10. A doua confuzie inversează comparația: 8, 9, 10 și 12 sunt cei mai puțin metacentrici din grupă, X face parte din grupul cu centromerul mai aproape de mijloc."
 },
 {
 "id": "pascanu2005:c3:g026",
@@ -131,8 +131,8 @@
 },
 {
 "id": "pascanu2005:c3:g028",
-"de_ce": "Grupa E cuprinde perechile 16, 17 și 18 și este excepția de la regula „aceeași mărime în grupă”. 16 este mijlociu și metacentric și poate avea o constricție secundară intercalară. 17 și 18 sunt mici și submetacentrici; între ei departajează brațul scurt, mai mare la 17.",
-"capcana": "Brațul scurt mai mare îl are 17, nu 18. Este singurul reper care îi deosebește pe cei doi, pentru că au aceeași mărime și același tip, deci direcția comparației trebuie reținută exact."
+"de_ce": "Grupa E (16, 17, 18) amestecă mărimi, deci primul reper e mărimea: 16 este mijlociu, 17 și 18 sunt mici. Al doilea e poziția centromerului: 16 este metacentric (centromer la mijloc, brațe egale), 17 și 18 sunt submetacentrici (un braț scurt și unul lung). 16 se mai recunoaște după o posibilă constricție secundară intercalară, o îngustare pe un braț, alta decât centromerul. Între 17 și 18, care au aceeași mărime și același tip, rămâne un singur reper: brațul scurt, mai mare la 17.",
+"capcana": "Varianta care îi dă lui 18 brațul scurt mai mare inversează singurul reper care îi separă pe 17 și 18. Ordinea de numerotare ajută la memorare: 17, numerotat înainte, are brațul scurt mai mare; 18 are brațele scurte mai mici."
 },
 {
 "id": "pascanu2005:c3:g029",
@@ -141,8 +141,8 @@
 },
 {
 "id": "pascanu2005:c3:g030",
-"de_ce": "Grupa G cuprinde cromozomii mici acrocentrici: 21, 22 și Y. 21 și 22 pot avea sateliți pe brațele scurte, ca acrocentricii din grupa D. Y se recunoaște după trei repere: nu are sateliți, are cromatidele mai puțin divergente (mai apropiate una de alta) și poate avea o constricție pericentromerică pe brațul lung. Ca lungime, 21 este cel mai mic, urmat de 22 și apoi de Y.",
-"capcana": "Y este acrocentric, dar e excepția fără sateliți; tocmai lipsa lor îl deosebește de 21 și 22."
+"de_ce": "Grupa G cuprinde cromozomii mici acrocentrici (centromer aproape de un capăt, brațe scurte foarte mici): 21, 22 și Y. 21 și 22 pot avea sateliți, mici segmente atașate la capătul brațelor scurte, ca acrocentricii din grupa D. Y nu are sateliți, are cromatidele (cele două jumătăți ale cromozomului metafazic) mai puțin depărtate una de alta și poate avea o constricție pericentromerică, adică o îngustare lângă centromer, pe brațul lung. La lungime, cartea notează o excepție de la numerotare: 21 este mai mic decât 22, deși are numărul mai mic, iar Y este cel mai mare dintre ei.",
+"capcana": "Y este acrocentric ca 21 și 22, de aceea pare firesc să aibă și sateliți; tocmai lipsa sateliților este unul dintre reperele după care Y se deosebește de 21 și 22."
 },
 {
 "id": "pascanu2005:c3:g031",
@@ -196,8 +196,8 @@
 },
 {
 "id": "pascanu2005:c3:g041",
-"de_ce": "Cromozomii sexuali X și Y determină sexul genetic, deci cariotipul este indicat când sexul nu e clar sau dezvoltarea sexuală e anormală. În intersexualitate, el stabilește sexul genetic și caută anomalii ale cromozomilor sexuali. La tulburările de diferențiere sexuală, cartea enumeră lipsa de dezvoltare a caracterelor sexuale secundare, amenoreea primară (menstruația nu a apărut niciodată) și pubertatea întârziată.",
-"capcana": "Lista conține doar amenoreea primară. Amenoreea secundară (menstruația a apărut, apoi s-a oprit) nu apare în această indicație."
+"de_ce": "Cromozomii X și Y determină sexul genetic, deci cariotipul este indicat când sexul nu e clar sau dezvoltarea sexuală nu a avut loc normal. În intersexualitate (aspect sexual ambiguu), el stabilește sexul genetic și caută anomalii ale cromozomilor sexuali. La tulburările de diferențiere sexuală, cartea enumeră situațiile în care maturizarea sexuală nu a avut loc: lipsa de dezvoltare a caracterelor sexuale secundare, amenoreea primară (menstruația nu a apărut niciodată) și pubertatea întârziată.",
+"capcana": "Amenoreea secundară (menstruația a apărut, apoi s-a oprit) nu e în lista cărții. Faptul că menstruația a apărut arată că pubertatea și diferențierea sexuală s-au produs, deci oprirea ei nu ține de diferențierea sexuală, care e criteriul indicației."
 },
 {
 "id": "pascanu2005:c3:g042",
@@ -216,8 +216,8 @@
 },
 {
 "id": "pascanu2005:c3:g045",
-"de_ce": "Radiațiile și unele substanțe chimice pot rupe cromozomii celulelor persoanei expuse. Anomaliile apărute astfel sunt dobândite (nu moștenite) și neechilibrate, iar cariotipul persoanei expuse le caută. Diagnosticul prenatal se face la cuplurile cu risc crescut, nu la orice cuplu.",
-"capcana": "La expunere se caută anomalii dobândite, nu moștenite și nu echilibrate, și se caută la persoana expusă, nu ca estimare a unui risc prenatal. Diagnosticul prenatal are condiția de risc crescut."
+"de_ce": "Radiațiile și unele substanțe chimice pot rupe cromozomii celulelor persoanei expuse. Anomaliile apar în cursul vieții, deci sunt dobândite, nu moștenite, și sunt neechilibrate, adică s-a pierdut sau s-a câștigat material genetic; cariotipul persoanei expuse le caută. Diagnosticul prenatal are o condiție: cartea îl indică doar cuplurilor cu risc crescut.",
+"capcana": "Anomaliile moștenite echilibrate (material rearanjat, fără pierdere sau câștig) se caută în altă indicație, la părinții unui copil cu o anomalie neechilibrată; la expunere se caută ce a produs agentul în celulele persoanei. Studiul se face pe cromozomii persoanei expuse, nu ca estimare de risc prenatal fără analiză. Diagnosticul prenatal „pentru orice cuplu” omite condiția cărții, riscul crescut."
 },
 {
 "id": "pascanu2005:c3:g046",
@@ -231,8 +231,8 @@
 },
 {
 "id": "pascanu2005:c3:g048",
-"de_ce": "Exercițiul pornește de la o metafază bandată: cromozomii se recunosc comparându-i cu idiograma, se aranjează în perechi și grupe, apoi se scrie formula, adică numărul total de cromozomi, o virgulă și heterozomii găsiți. Doi X dau 46,XX; un X și un Y dau 46,XY.",
-"capcana": "Formula se scrie după heterozomii identificați efectiv: dacă apare un Y, nu se poate nota XX, chiar dacă un X a rămas neidentificat."
+"de_ce": "Exercițiul pornește de la o metafază bandată, în care fiecare cromozom are modelul lui de benzi. Cromozomii se recunosc comparându-i cu idiograma, desenul schematic al cromozomilor așezați descrescător după mărime, apoi se aranjează în perechi și grupe. Formula se scrie la final: numărul total de cromozomi, o virgulă și heterozomii (cromozomii sexuali) găsiți. Doi X dau 46,XX; un X și un Y dau 46,XY.",
+"capcana": "Formula descrie heterozomii prezenți. Dacă în preparat apare un Y, celula este masculină și formula este 46,XY; un X neidentificat nu poate fi „completat” până la XX, pentru că atunci ar avea trei heterozomi și Y-ul ar fi ignorat."
 },
 {
 "id": "pascanu2005:c3:g049",

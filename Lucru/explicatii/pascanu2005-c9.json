@@ -11,8 +11,8 @@
 },
 {
 "id": "pascanu2005-c9-g3",
-"de_ce": "Ancheta adună tot ce poate arăta o cauză ereditară în familie. La antecedentele heredo-colaterale (bolile rudelor) se notează bolile din familie, decesele cu cauza și vârsta, sterilitatea, avorturile spontane, mortinatalitatea și căsătoriile consangvine; la copii se adaugă sarcina, nașterea și evoluția postnatală. Interogarea se completează cu examen medical, documente medicale, registre de nașteri, decese și stare civilă și fotografii. Ancheta este îngreunată de dispersia geografică, de lipsa datelor medicale și de ignorarea sau ascunderea unor elemente, iar datele rămân confidențiale pe tot parcursul.",
-"capcana": "Fotografiile și registrele de nașteri, decese și stare civilă nu sunt interzise: cartea le enumeră printre sursele care completează interogarea."
+"de_ce": "Ancheta familială caută în familie ce poate arăta o cauză ereditară și ce o poate exclude. Antecedentele heredo-colaterale (bolile rudelor) arată dacă boala se repetă: se notează bolile, decesele cu cauza și vârsta, sterilitatea, avorturile spontane și mortinatalitatea (copii născuți morți), care pot semnala o anomalie genetică, și căsătoriile consangvine (între rude de sânge), care cresc riscul bolilor recesive. La copii, datele despre sarcină (de exemplu expunerea la teratogeni, substanțe care produc malformații), naștere și evoluție separă o cauză genetică de una dobândită înainte sau la naștere. Obstacolele sunt practice (rude împrăștiate, date medicale lipsă, elemente ignorate sau ascunse), iar confidențialitatea se păstrează pe tot parcursul.",
+"capcana": "Confidențialitatea privește ce se face cu datele obținute (nu se divulgă), nu restrânge sursele lor. Fotografiile și registrele de nașteri, decese și stare civilă sunt chiar printre sursele pe care cartea le dă pentru completarea interogării."
 },
 {
 "id": "pascanu2005-c9-g4",
@@ -31,8 +31,8 @@
 },
 {
 "id": "pascanu2005-c9-g7",
-"de_ce": "Dominant este caracterul care se exprimă și la homozigot, și la heterozigot; recesiv, cel care se exprimă doar la homozigot. În semidominanță (dominanță incompletă), heterozigotul are un fenotip intermediar între cei doi homozigoți. Epistazia este o relație între gene diferite (nealele): o genă interferă cu exprimarea alteia sau o suprimă. Cartea precizează că dominanța și recesivitatea sunt noțiuni relative și proprietăți ale caracterelor, deși termenii se folosesc și pentru alele.",
-"capcana": "Exprimarea simultană a ambelor alele, fiecare vizibilă ca atare (grupe sanguine, HLA), este codominanță; în semidominanță rezultă un fenotip de mijloc, nu ambele fenotipuri. Un caracter care se exprimă și la heterozigot este dominant, nu recesiv."
+"de_ce": "Relațiile dintre alelele aceluiași locus se definesc după ce arată heterozigotul (persoana cu două alele diferite). Dacă la el se exprimă caracterul, acesta e dominant; dacă se exprimă doar la homozigot, e recesiv. Dacă heterozigotul are un fenotip intermediar între cei doi homozigoți, relația este semidominanță. Dominanța și recesivitatea țin de caracterul observat, nu de alelă în sine: aceeași pereche de alele poate părea dominantă la un nivel de observație și codominantă la altul, de aceea cartea le numește noțiuni relative. Epistazia este altceva: o relație între gene de la locusuri diferite (nealele), în care o genă interferă cu exprimarea alteia sau o suprimă.",
+"capcana": "Exprimarea simultană a ambelor alele, fiecare vizibilă ca atare (grupele sanguine, HLA), este codominanță; în semidominanță rezultă un fenotip de mijloc, nu ambele fenotipuri. Un caracter care se exprimă și la heterozigot este dominant prin definiție; recesivul se vede doar la homozigot."
 },
 {
 "id": "pascanu2005-c9-g8",
@@ -71,23 +71,23 @@
 },
 {
 "id": "pascanu2005-c9-g15",
-"de_ce": "Cartea descrie bolile autozomal recesive ca în general grave și cu debut precoce. Exemplele: fibroza chistică, enzimopatiile (boli prin deficitul unei enzime: fenilcetonuria, galactozemia, boala Gaucher, mucopolizaharidozele), anemia falciformă și talasemiile. Prevenția are două căi: detectarea heterozigoților sănătoși poate preveni nașterea unor copii afectați, iar diagnosticul precoce, urmat de măsuri profilactice și terapeutice, influențează favorabil evoluția bolii.",
-"capcana": "Gravitatea acestor boli poate sugera că nu se poate face nimic; cartea spune opusul: diagnosticul precoce și măsurile profilactice și terapeutice ameliorează evoluția."
+"de_ce": "La o boală recesivă, bolnavul are ambele alele mutante, deci îi lipsește complet produsul normal al genei, iar la multe dintre aceste boli (enzimopatiile) produsul este o enzimă. De aici, după carte, bolile sunt în general grave și cu debut precoce. Exemplele: fibroza chistică, enzimopatii precum fenilcetonuria, galactozemia, boala Gaucher și mucopolizaharidozele, anemia falciformă și talasemiile. Prevenția are două căi: detectarea heterozigoților sănătoși (purtători) găsește cuplurile cu risc înainte de a avea un copil afectat, iar diagnosticul precoce permite măsuri profilactice și terapeutice care ameliorează evoluția.",
+"capcana": "Gravitatea sugerează că nu se poate face nimic; cartea spune opusul. De exemplu, în fenilcetonurie și galactozemie, un regim fără substanța pe care organismul nu o poate prelucra, început devreme, împiedică o parte din leziuni; de aceea diagnosticul precoce contează."
 },
 {
 "id": "pascanu2005-c9-g17",
-"de_ce": "Criteriul vine din felul în care tatăl transmite cromozomii sexuali: dă X tuturor fiicelor și Y tuturor fiilor. De aceea, în transmiterea dominantă legată de X, bărbatul bolnav are toate fiicele bolnave și niciun fiu bolnav prin el, pe când într-o boală autozomal dominantă un tată bolnav heterozigot poate afecta copii de ambele sexe. Doi părinți bolnavi pot avea copii sănătoși, dar numai băieți, dacă mama e heterozigotă: fiicele primesc sigur X-ul bolnav al tatălui. Femeile bolnave sunt mai numeroase, pentru că mutațiile dominante legate de X sunt frecvent letale la bărbații hemizigoți.",
+"de_ce": "Criteriul vine din felul în care tatăl transmite cromozomii sexuali: dă X tuturor fiicelor și Y tuturor fiilor. De aceea, în transmiterea dominantă legată de X, bărbatul bolnav are toate fiicele bolnave și niciun fiu bolnav prin el, pe când într-o boală autozomal dominantă un tată bolnav poate afecta copii de ambele sexe. Doi părinți bolnavi pot avea copii sănătoși, dar numai băieți, dacă mama e heterozigotă: fiicele primesc sigur X-ul bolnav al tatălui. Bărbații sunt hemizigoți, adică au o singură alelă pentru genele de pe X, fără o a doua alelă normală care să compenseze; de aceea mutațiile dominante legate de X sunt frecvent letale la ei, iar femeile bolnave (de obicei heterozigote) sunt mai numeroase.",
 "capcana": "Femeia bolnavă dă X-ul ei mutant la fel de probabil fiilor și fiicelor, deci transmite boala la ambele sexe. Transmiterea verticală și continuă este comună cu cea autozomal dominantă, deci nu le deosebește; „orizontală și discontinuă” descrie transmiterea autozomal recesivă."
 },
 {
 "id": "pascanu2005-c9-g16",
-"de_ce": "Se urmărește separat fiecare sex. Fiicele primesc cromozomul X al tatălui: dacă el este bolnav (X^A Y), toate fiicele sunt bolnave. Fiii primesc de la tată Y, deci la ei contează doar mama: heterozigotă dă 50% fii bolnavi, sănătoasă dă 0%.",
-"capcana": "Tatăl bolnav nu poate da boala fiilor. Mama homozigotă X^A X^A o dă tuturor copiilor, inclusiv băieților. Mama heterozigotă cu tată sănătos: 50% la fete și 50% la băieți."
+"de_ce": "Se urmărește separat fiecare sex, pentru că fiecare primește altceva de la tată. Fiicele primesc X-ul tatălui: dacă el este bolnav (X^A Y), toate fiicele sunt bolnave, căci o singură alelă X^A ajunge pentru boală într-o transmitere dominantă. Fiii primesc de la tată Y, deci la ei contează doar mama: heterozigotă dă 50% fii bolnavi, homozigotă bolnavă 100%, sănătoasă 0%.",
+"capcana": "Rezultatul „fete sănătoase, 50% băieți bolnavi” este cel al unei mame purtătoare într-o boală recesivă legată de X; aici X^A e dominant, deci fiica ce primește X^A de la mamă e bolnavă (50% la fiecare sex). „50% fete, 50% băieți bolnavi” de la tată bolnav este calculul autozomal dominant; tatăl nu dă X fiilor. Mama X^A X^A dă X^A tuturor copiilor, deci și băieții sunt toți bolnavi."
 },
 {
 "id": "pascanu2005-c9-g18",
-"de_ce": "În transmiterea recesivă legată de X, băiatul este bolnav dacă primește X^a de la mamă; fata este bolnavă doar dacă primește X^a de la ambii părinți. Mamă purtătoare cu tată sănătos: fete sănătoase (jumătate purtătoare), băieți 50% bolnavi. Mamă X^A X^A cu tată bolnav: toate fetele purtătoare, toți băieții sănătoși. Mamă purtătoare cu tată bolnav: 50% bolnavi la fiecare sex.",
-"capcana": "Mama bolnavă (X^a X^a) cu tată sănătos: toți băieții sunt bolnavi, iar fetele sunt purtătoare sănătoase, nu invers. Doi părinți bolnavi au toți copiii bolnavi."
+"de_ce": "În transmiterea recesivă legată de X, băiatul are un singur X, primit de la mamă, deci e bolnav dacă acesta este X^a. Fata are doi X, câte unul de la fiecare părinte, și e bolnavă doar dacă amândoi sunt X^a; cu un singur X^a este purtătoare sănătoasă. Mamă purtătoare cu tată sănătos: fete sănătoase (jumătate purtătoare), băieți 50% bolnavi. Mamă X^A X^A cu tată bolnav: toate fetele purtătoare, toți băieții sănătoși. Mamă purtătoare cu tată bolnav: 50% bolnavi la fiecare sex.",
+"capcana": "Mama bolnavă (X^a X^a) cu tată sănătos dă X^a tuturor copiilor, deci toți băieții sunt bolnavi; tatăl dă X^A tuturor fiicelor, deci fetele sunt purtătoare sănătoase. Varianta inversată aplică regula bolilor dominante legate de X. Când ambii părinți sunt bolnavi, niciunul nu are X^A, deci nu poate exista nicio fată sănătoasă: toți copiii sunt bolnavi."
 },
 {
 "id": "pascanu2005-c9-g19",
@@ -101,13 +101,13 @@
 },
 {
 "id": "pascanu2005-c9-g21",
-"de_ce": "Ambii părinți sunt Aa. Aa × Aa dă 1 AA, 2 Aa, 1 aa. AA este letal, deci dintre copiii viabili 2 din 3 au acondroplazie și 1 din 3 este sănătos. Fratele sănătos este aa; cu o parteneră aa nu poate transmite mutația familiei.",
-"capcana": "75% ar număra și homozigoții AA, care nu supraviețuiesc. La o boală dominantă nu există purtător sănătos: cine este sănătos nu are alela."
+"de_ce": "Homozigotul AA este letal, deci un adult cu acondroplazie nu poate fi decât heterozigot: ambii părinți sunt Aa. Aa × Aa dă 1 AA, 2 Aa, 1 aa; AA nu supraviețuiește, așa că dintre copiii viabili 2 din 3 au boala și 1 din 3 este sănătos. Într-o boală dominantă, cine are alela A e bolnav, deci fratele sănătos este aa; cu o parteneră sănătoasă (aa) nu poate transmite mutația.",
+"capcana": "75% afectați ar număra și homozigoții AA, care mor. 100% afectați aplică regula bolilor recesive (doi bolnavi aa au doar copii aa); aici părinții bolnavi pot da fiecare alela a. La o boală dominantă nu există purtător sănătos, deci fratele sănătos nu are 50% risc de purtător și nici 25% risc pentru copii."
 },
 {
 "id": "pascanu2005-c9-g22",
-"de_ce": "Doi bolnavi cu o boală recesivă sunt aa × aa: toți copiii sunt bolnavi. Un partener AA dă sigur un A, deci copiii lui nu pot fi aa, orice genotip ar avea sora. Verii sănătoși cu un copil bolnav sunt amândoi Aa: riscul este 25% la fiecare sarcină.",
-"capcana": "Sarcinile sunt independente: un copil deja bolnav nu schimbă riscul următorului."
+"de_ce": "Într-o boală recesivă, bolnavul este aa. Doi bolnavi aa × aa pot da doar a, deci toți copiii sunt bolnavi. Un partener AA dă sigur un A, deci copiii lui nu pot fi aa, orice genotip ar avea sora. Verii sănătoși cu un copil bolnav sunt amândoi Aa: riscul este 25% la fiecare sarcină.",
+"capcana": "„25% copii sănătoși” la doi bolnavi este calculul unei boli dominante (Aa × Aa); la o boală recesivă bolnavii nu au nicio alelă A. Riscul de 25% pentru sora căsătorită cu un partener AA ar cere ca ambii parteneri să poată da a; partenerul AA nu poate. Sarcinile sunt independente: un copil deja bolnav nu reduce riscul următoarelor, care rămâne 25% la fiecare."
 },
 {
 "id": "pascanu2005-c9-g23",
@@ -116,7 +116,7 @@
 },
 {
 "id": "pascanu2005-c9-g24",
-"de_ce": "Mama X^A X^a dă X^A cu probabilitatea de 50% fiecărui copil, deci riscul este 50% și la băieți, și la fete. Un fiu bolnav dă fiilor lui Y, deci niciun fiu al lui nu este afectat.",
-"capcana": "La o boală dominantă, rudele sănătoase nu au alela, deci nu o transmit: riscul la descendenții lor este 0%."
+"de_ce": "Aici X^A este alela mutantă, dominantă, și o singură copie produce boala. Mama X^A X^a dă X^A cu probabilitatea de 50% fiecărui copil, deci riscul este 50% și la băieți, și la fete. Un fiu bolnav (X^A Y) dă fiilor lui Y, nu X, deci niciun fiu al lui nu este afectat.",
+"capcana": "Fiul bolnav cu 50% fii afectați este calculul autozomal dominant; la transmiterea legată de X, tatăl nu dă X fiilor. Rudele sănătoase nu au alela X^A (altfel ar fi bolnave), deci nu o transmit: riscul la descendenții lor este 0%, nu 25%."
 }
 ]

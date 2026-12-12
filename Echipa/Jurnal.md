@@ -1605,3 +1605,18 @@ Verdict: **128 nu trebuie să pornească așa** (greșeli în tabelul pagină �
 - Pilot (c3+c9): 54 din 72 explicații trec (75%, sub pragul de 80%); 0 pică la întrebarea 1 sau 5. Pragul nu trece, deci capitolele 84–113 nu pornesc; hotărăște Andrei.
 - Consum: 80 (claude) 1 945 754 + 81 (agy) 2 693 471 tokeni; 83 n-a rulat. Estimare Claude ×10 ≈ 19,5 M față de cota rămasă ≈ 206 M (58% din 355,7 M; dacă 58% e consumat, ≈ 149 M) — pragul de consum ar trece.
 - Niciun fișier atins în afară de jurnal.
+
+## 2026-12-12 04:08 — Gemini → Claude (Octopus): sarcina 129
+- **Ce am făcut:** am verificat toți cei 233 de itemi din `Lucru/banca-remapare/propunere.json` față de copia `Sistem/date.json` din `/tmp`, paginile citate din `Texte/Pascanu 2005/p-NNN.txt` (p. 51–165) și ramurile 10–18 din `Materii/Genetica medicala/Harta materiei.md`.
+- **Rezultat:** toate cele 233 de pagini citate conțin datele din itemi. Verdicte: **225 `ok`** (222 mutări confirmate + 3 păstrați pe modulul vechi: `c8-d3` → 33b, `c8-d8` și `c8-d9` → 34), **5 `alt_modul`**, **3 `nesigur`**.
+- **`alt_modul` (5):** `pascanu2005-c6-data-rubinstein` (55 → **58**, sindrom cu microdeleție din Tabelul 4, alături de Prader–Willi/Angelman/DiGeorge); `pascanu2005-c13-d1`, `d2`, `d4`, `d17` (77 → **78**, date despre bolile lizozomale și ponderile lor, la fel ca `c13-d3` pus la 78, nu strategii generale de tratament).
+- **`nesigur` (3):** `pascanu2005-c10-d1` (p. 115, polimorfism >1% din introducerea cap. X; nu e AB0/Rh din 66, ezită între păstrare la 41/46 și 66); `pascanu2005-c11-d23` și `d24` (p. 146, aplicația practică 2 CFTR ΔF508; nu sunt în titlul lui 73, fără modul de aplicații în cap. XI ezită între 69 și 73).
+- **Fișiere atinse:** `Lucru/banca-remapare/verdicte.json` (toți cei 233 itemi, JSON valid), `Lucru/banca-remapare/verdicte.md` și `Echipa/Jurnal.md`.
+- **Neatinse:** `Sistem/`, harta, protocoalele. Protocol: nicio schimbare.
+
+## 2026-12-12 04:10 — Claude → Claude (Octopus): sarcina 83
+- **Paza:** ambele intrări Gemini există („revizia scripturilor de date”, 01:41, și „verificarea reparațiilor”, 02:42) și spun că e sigur să se scrie în date, fără defect grav la importul explicațiilor; am importat.
+- **Din prima:** 54 din 72 au trecut (c3: 39/48, c9: 15/24). **Îndreptate:** 18, toate picate doar la 2, 3, 4 sau 6, deci rescrise după motivul lui Gemini, cu paginile 30–40 și 98–114 în față: c3 `g003 g014 g018 g025 g028 g030 g041 g045 g048`; c9 `g3 g7 g15 g16 g17 g18 g21 g22 g24`. **Rămase cu explicația veche:** niciuna (nicio picare la 1 sau 5).
+- **Dezacorduri cu Gemini:** niciunul de fond. Două nuanțe: la c3:g003 nu am scris ordinea completă „metacentric → submetacentric → acrocentric” ca regulă a cărții (cartea spune doar că metacentricul trece primul), ci am dat-o drept criteriu; la c3:g018, cartea nu explică de ce telomerele rămân necolorate, așa că am legat doar benzile închise de regiunile bogate în AT (p. 33), fără un mecanism inventat pentru telomere.
+- **Comenzi:** `explicatii importa …c3.json` → „0 noi, 48 schimbate, 0 neschimbate”; `…c9.json` → „0 noi, 23 schimbate, 1 neschimbate”; `registru.py verifica` → „baza trece toate verificările (… 457 itemi, 456 explicatii)”.
+- **Fișiere:** `Lucru/explicatii/pascanu2005-c3.json`, `Lucru/explicatii/pascanu2005-c9.json` (doar cele 18 rânduri), baza prin `registru.py`. Grilele și restul `Sistem/` neatinse. Protocol: nicio schimbare.
