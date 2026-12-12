@@ -503,6 +503,9 @@ const DECIZII = {
     butoane: [["Reia", "reia_forteaza", true], ["Închide…", "inchide"]] }),
   antet: d => ({ text: "„" + titlu(d) + "” nu poate porni: fișierul ei are o greșeală (vezi la Detalii). Nu pornesc nici sarcinile care depind de ea. Spune în chat să fie corectată, sau închide-o.",
     butoane: [["Închide…", "inchide"]] }),
+  // Sarcina 153: un agent stă liber de cel puțin 5 minute și are cotă multă în ambele ferestre.
+  agent_liber: d => ({ text: (d.nume || d.agent) + " e liber de la " + ora(d.de_la) + " și are cotă multă (" + d.cota
+    + "). Îi dai ceva de lucru din «De făcut» sau rămâne liber? Spune în chat." }),
   tyto_scrie: d => ({ text: "Închide Tyto și Tyto nou: „" + titlu(d) + "” scrie în date și așteaptă să le închizi. Restul cozii merge mai departe." }),
 };
 function deFacut() {
@@ -520,12 +523,18 @@ function deFacut() {
 
 // --- Agenții ------------------------------------------------------------------------------------
 const FAZE = { publicat: "terminată", neconfirmat: "oprită", limita: "la limită", in_lucru: "în lucru", produs: "gata, se scrie" };
+// Sarcina 153: modelul ales și de unde vine (din antetul sarcinii sau din tabelul pe feluri de lucrare).
+function alegere(x) {
+  const din = x.model_din === "tabel" ? " (din tabel" + (x.fel ? ", " + x.fel : "") + ")"
+            : x.model_din === "antet" ? " (din sarcină)" : "";
+  return (x.model || "implicit") === "implicit" && !din ? "" : ", model " + (x.model || "implicit") + din;
+}
 function acumAgent(a) {
   const x = a.acum || {};
   if (x.stare === "neverificata" || date.panou?.nota_stare)
     return [el("p", { class: "acum" }, "Activitate neverificată")];
   if (x.stare === "lucreaza") {
-    const model = x.model && x.model !== "implicit" ? ", model " + x.model : "";
+    const model = alegere(x);
     return [el("p", { class: "acum" }, "Lucrează la „" + titlu(x) + "”"),
             el("p", { class: "sec mic" }, "de la " + ora(x.de_la) + (x.banda === "date" ? ", scrie în date" : "") + model)];
   }
@@ -537,7 +546,7 @@ function acumAgent(a) {
   const u = a.ultima;
   return [el("p", { class: "acum" }, "Liber"),
           u ? el("p", { class: "sec mic" }, "Ultima: " + String(u.eticheta || u.sarcina).replace(/^[0-9]+[a-z]?-/, "").replace(/-/g, " ")
-                 + " · " + (FAZE[u.faza] || u.faza) + " la " + ora(u.la)) : null];
+                 + " · " + (FAZE[u.faza] || u.faza) + " la " + ora(u.la) + alegere(u)) : null];
 }
 function cota(eticheta, f) {
   if (!f) return null;

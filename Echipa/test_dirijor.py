@@ -2857,6 +2857,214 @@ Path(tinta, "1-start.png").write_bytes(b"png")
             with self.assertRaisesRegex(ValueError, "Model"):
                 self.d.sarcina("6")
 
+    # --- Sarcina 153: modelul după felul lucrării, consumul pe model, agentul liber ------------------------------
+    def tabel_modele(self, alegeri, agent_liber=None):
+        doc = {"alegeri": alegeri, **({"agent_liber": agent_liber} if agent_liber else {})}
+        (self.d.echipa / "modele.json").write_text(json.dumps(doc), encoding="utf-8")
+
+    def sarcina_fel(self, nr, antet):
+        (self.d.coada / f"{nr}-proba.md").write_text(f"Dosar: {self.dosar}\n{antet}\n# Probă\n", encoding="utf-8")
+        return self.d.sarcina(nr)
+
+    def test_153_felul_alege_modelul_din_tabel_iar_antetul_bate_tabelul(self):
+        self.tabel_modele({"claude": {"explicatii": {"model": "sonnet", "efort": "low"}},
+                           "codex": {"cod": {"model": "gpt-a", "efort": "xhigh"}},
+                           "agy": {"verificare": {"efort": "high"}}})
+        s = self.sarcina_fel("1", "Lucrător: claude\nFel: explicatii\n")
+        self.assertEqual((s.model, s.efort, s.model_din, s.efort_din, s.fel), ("sonnet", "low", "tabel", "tabel",
+                                                                             "explicatii"))
+        s = self.sarcina_fel("2", "Lucrător: claude\nFel: explicatii\nModel: opus\nEfort: high\n")
+        self.assertEqual((s.model, s.efort, s.model_din, s.efort_din), ("opus", "high", "antet", "antet"))
+        s = self.sarcina_fel("3", "Lucrător: claude\nFel: explicatii\nModel: implicit\n")
+        self.assertEqual((s.model, s.efort, s.model_din, s.efort_din), ("", "low", "antet", "tabel"))
+        # Fără Fel: ca înainte (efort mediu, modelul implicit al CLI-ului); la fel, fără rând în tabel.
+        for antet in ("Lucrător: claude\n", "Lucrător: codex\nFel: explicatii\n"):
+            s = self.sarcina_fel("4", antet)
+            self.assertEqual((s.model, s.efort, s.model_din, s.efort_din), ("", "medium", "implicit", "implicit"))
+        # Tipul ține loc de fel; comparația nu ia nimic din tabel.
+        s = self.sarcina_fel("5", "Tip: verificare\nProfil: p\n")
+        self.assertEqual((s.lucrator, s.efort, s.efort_din, s.model, s.fel), ("agy", "high", "tabel", "", "verificare"))
+        # Fel necunoscut sau dat lângă Tip: refuzat, cu felurile posibile.
+        with self.assertRaisesRegex(ValueError, "„cântec” nu e un fel de lucrare cunoscut.*cod, verificare-cod, "
+                                                "explicatii, import, raport"):
+            self.sarcina_fel("6", "Lucrător: claude\nFel: cântec\n")
+        with self.assertRaisesRegex(ValueError, "Fel se dă doar la o sarcină fără Tip"):
+            self.sarcina_fel("6", "Tip: verificare\nProfil: p\nFel: cod\n")
+        # Tabelul greșit oprește doar sarcinile care îl citesc, cu mesaj clar.
+        self.tabel_modele({"agy": {"cod": {"model": "gemini"}}})
+        with self.assertRaisesRegex(ValueError, "modele.json, agy/cod: modelul se alege doar la claude sau codex"):
+            self.sarcina_fel("6", "Lucrător: agy\nFel: cod\n")
+        self.assertEqual(self.sarcina_fel("6", "Lucrător: agy\n").efort, "medium")
+        self.tabel_modele({"claude": {"cod": {"efort": "enorm"}}})
+        with self.assertRaisesRegex(ValueError, "efortul trebuie să fie low, medium, high, xhigh"):
+            self.sarcina_fel("6", "Lucrător: claude\nFel: cod\n")
+        # Fișierul din depozit pornește cu valorile de azi: nimic nu se schimbă la instalare.
+        shutil.copy(Path(dirijor.__file__).with_name("modele.json"), self.d.echipa / "modele.json")
+        for fel in dirijor.FELURI:
+            for lucrator in ("claude", "codex", "agy"):
+                s = self.sarcina_fel("7", f"Lucrător: {lucrator}\nFel: {fel}\n")
+                self.assertEqual((s.model, s.efort), ("", "medium"))
+        self.assertEqual(self.d.praguri_liber(), {"minute": 5, "sesiune": 50, "saptamana": 30})
+
+    def test_153_rularea_foloseste_tabelul_si_starea_arata_de_unde(self):
+        self.tabel_modele({"claude": {"explicatii": {"model": "sonnet", "efort": "low"}},
+                           "codex": {"cod": {"model": "gpt-a", "efort": "low"}}})
+        self.sarcina_fel("1", "Lucrător: claude\nFel: explicatii\n")
+        self.sarcina_fel("2", "Lucrător: claude\n")
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(self.d.ruleaza("2"), 0)
+        sonnet, implicit = self.apeluri()
+        self.assertEqual((sonnet[sonnet.index("--model") + 1], sonnet[sonnet.index("--effort") + 1]), ("sonnet", "low"))
+        self.assertNotIn("--model", implicit)
+        self.assertEqual(implicit[implicit.index("--effort") + 1], "medium")
+        st = self.d.citeste_stare("1")
+        self.assertEqual((st["fel"], st["model_din"], st["efort_din"]), ("explicatii", "tabel", "tabel"))
+        self.assertEqual(self.d.citeste_stare("2")["model_din"], "implicit")
+        # O sarcină începută păstrează alegerea din tabel, chiar dacă tabelul se schimbă înainte de reluare.
+        self.sarcina_fel("3", "Lucrător: codex\nFel: cod\n")
+        self.d.salveaza("3", {"lucrator": "codex", "efort": "low", "model": "gpt-a", "fel": "cod",
+                              "model_din": "tabel", "efort_din": "tabel", "incercari": [
+                                  {"id": "veche", "inceput": time.time() - 60, "durata": 5, "rezultat": "limita",
+                                   "tokeni": 2}]})
+        self.tabel_modele({"codex": {"cod": {"model": "gpt-b", "efort": "high"}}})
+        self.assertEqual(self.d.ruleaza("3"), 0)
+        codex = self.apeluri()[-1]
+        self.assertIn('model_reasoning_effort="low"', codex)
+        self.assertEqual(codex[codex.index("-m") + 1], "gpt-a")
+        # Stare.md și tablou.json: modelul și de unde vine.
+        comenzi, pueue = self.pueue_simulat()
+        self.d.salveaza("4", {"faza": "in_lucru", "lucrator": "claude", "inceput": time.time(), "model": "sonnet",
+                              "fel": "explicatii", "model_din": "tabel"})
+        self.tine_lacat(self.d.stari / "agent-claude.lock")
+        (self.d.coada / "4-proba.md").write_text("Lucrător: claude\n\n# Probă\n")
+        with patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "urmareste_agentii_liberi",
+                                                                            return_value=[]):
+            self.d.stare()
+        text = (self.d.echipa / "Stare.md").read_text()
+        self.assertIn("model sonnet (din tabel, fel explicatii)", text)
+        self.assertIn("model gpt-a (din tabel, fel cod)", text)
+        agenti = {a["agent"]: a for a in json.loads((self.d.stari / "tablou.json").read_text())["agenti"]}
+        self.assertEqual((agenti["claude"]["acum"]["model_din"], agenti["claude"]["acum"]["fel"]),
+                         ("tabel", "explicatii"))
+        self.assertEqual((agenti["codex"]["ultima"]["model"], agenti["codex"]["ultima"]["model_din"]), ("gpt-a", "tabel"))
+        self.assertIn("**Consum pe model, 7 zile**", text)
+
+    def test_153_consum_modele_pe_un_consum_de_proba(self):
+        tsv = self.d.echipa / "Consum.tsv"
+        coloane = dirijor.COLOANE.split("\t")
+
+        def rand(data, lucrator, model, tokeni, minute, cache):
+            v = {"data": data, "sarcina": "1-proba", "lucrator": lucrator, "efort": "high", "tokeni": tokeni,
+                 "minute": minute, "cache": cache, "rezultat": "produs", "incercare": f"{data}-{lucrator}-{model}",
+                 "model": model}
+            return "\t".join(str(v.get(c, "?")) for c in coloane)
+        tsv.write_text("\n".join([dirijor.COLOANE,
+                                  rand("2026-12-12 10:00", "claude", "claude-sonnet-5-5", 1000, 10, 600),
+                                  rand("2026-12-12 14:00", "claude", "claude-sonnet-5-5", 500, 5, "?"),
+                                  rand("2026-12-12 12:00", "claude", "claude-opus-5-5", 3000, 20, 1000),
+                                  rand("2026-12-12 13:00", "claude", "claude-opus-5-5", 100, 5, 0),
+                                  rand("2026-12-12 13:02", "claude", "claude-haiku-5-5", 100, 5, 0),
+                                  rand("2026-12-12 10:00", "codex", "?", "?", 3, "?"),
+                                  rand("2026-12-01 10:00", "codex", "vechi", 9, 1, 0)]) + "\n")
+
+        def ts(ora):
+            return datetime.fromisoformat(f"2026-12-12 {ora}").timestamp()
+
+        def citire(agent, ora, sesiune, saptamana, reset=None):
+            return json.dumps({"agent": agent, "citita": ts(ora), "sesiune": {"ramas": sesiune, "reset": reset},
+                               "saptamana": {"ramas": saptamana, "reset": None}})
+        (self.d.stari / "cote.jsonl").write_text("\n".join([
+            citire("claude", "09:55", 90, 60), citire("claude", "10:15", 85, 59),
+            citire("claude", "11:50", 80, 58), citire("claude", "12:25", 70, 56),
+            citire("claude", "12:55", 70, 56), citire("claude", "13:15", 60, 55),       # 13:00 și 13:02 se suprapun
+            citire("codex", "09:50", 20, 80, reset=ts("10:05")), citire("codex", "10:10", 100, 79)]) + "\n")
+        grupuri = {(g["lucrator"], g["model"]): g for g in self.d.consum_pe_modele(
+            acum=datetime(2026, 12, 12, 18, 0))}
+        self.assertNotIn(("codex", "vechi"), grupuri)                            # în afara celor 7 zile
+        sonnet = grupuri[("claude", "claude-sonnet-5-5")]
+        self.assertEqual((sonnet["rulari"], sonnet["tokeni"], sonnet["fara_cache"], sonnet["fara_cache_necunoscut"],
+                          sonnet["minute"], sonnet["masurate"]), (2, 1500, 400, 1, 15.0, 1))
+        self.assertEqual(sonnet["cota"], {"sesiune": 5.0, "saptamana": 1.0})
+        opus = grupuri[("claude", "claude-opus-5-5")]
+        self.assertEqual((opus["rulari"], opus["masurate"], opus["cota"]), (2, 1, {"sesiune": 10.0, "saptamana": 2.0}))
+        self.assertEqual(grupuri[("claude", "claude-haiku-5-5")]["masurate"], 0)
+        codex = grupuri[("codex", "necunoscut")]
+        # Fereastra de 5 ore s-a golit între citiri: doar cea săptămânală se compară.
+        self.assertEqual((codex["fara_tokeni"], codex["masurate_fereastra"], codex["cota"]["saptamana"]),
+                         (1, {"sesiune": 0, "saptamana": 1}, 1.0))
+        text = self.d.text_consum_modele(list(grupuri.values()))
+        self.assertIn("- claude · claude-sonnet-5-5: 2 rulări, 2 k tokeni, 400 în afara cache-ului (1 fără cache "
+                      "cunoscut), 15 min; cota: 5 h −5.0% (−5.0%/rulare, 1 măsurată) · săpt. −1.0% (−1.0%/rulare, 1 "
+                      "măsurată); la 1 nu se știe.", text)
+        self.assertIn("claude · claude-haiku-5-5: 1 rulare, 100 tokeni, 100 în afara cache-ului, 5 min; cota: nu se "
+                      "știe (nicio citire a cotei înainte și după).", text)
+        self.assertIn("claude/claude-opus-5-5 2× 3 k (2 k fără cache), 25 min, 5 h −10.0%/rulare, săpt. −2.0%/rulare",
+                      self.d.rand_consum_modele(list(grupuri.values())))
+        # Comanda: rândurile de azi, din dosarul dat.
+        azi = datetime.now().strftime("%Y-%m-%d %H:%M")
+        tsv.write_text(dirijor.COLOANE + "\n" + rand(azi, "claude", "claude-sonnet-5-5", 1000, 10, 600) + "\n")
+        r = subprocess.run([sys.executable, str(SCRIPT), "--dosar", str(self.dosar), "consum-modele"],
+                           capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("- claude · claude-sonnet-5-5: 1 rulare, 1 k tokeni, 400 în afara cache-ului, 10 min; cota: nu "
+                      "se știe", r.stdout)
+
+    def test_153_istoricul_cotelor(self):
+        cote = {"claude": dirijor.cota("CodexBar", sesiune={"ramas": 80.0, "reset": None}, citita=1000),
+                "codex": dirijor.cota("CodexBar", lipsa="nu răspunde"),
+                "ollama": dirijor.cota("local", lipsa="model local, fără cotă")}
+        self.d.noteaza_cotele(cote, 1000)
+        self.d.noteaza_cotele(cote, 1100)                                    # aceeași citire: nu se repetă
+        cote["claude"] = dirijor.cota("CodexBar", sesiune={"ramas": 70.0, "reset": None}, citita=1200)
+        self.d.noteaza_cotele(cote, 1200)
+        citiri = self.d.citiri_cote()
+        self.assertEqual(list(citiri), ["claude"])
+        self.assertEqual([x["sesiune"]["ramas"] for x in citiri["claude"]], [80.0, 70.0])
+        cote["claude"]["citita"] = 1000 + 15 * 86400                          # cele mai vechi de 14 zile se șterg
+        self.d.noteaza_cotele(cote, cote["claude"]["citita"])
+        self.assertEqual([x["citita"] for x in self.d.citiri_cote()["claude"]], [1000 + 15 * 86400])
+
+    def test_153_agentul_liber_se_anunta_o_data_si_dispare(self):
+        cote = {"claude": dirijor.cota("CodexBar", sesiune={"ramas": 80.0, "reset": None},
+                                       saptamana={"ramas": 60.0, "reset": None}),
+                "codex": dirijor.cota("CodexBar", sesiune={"ramas": 40.0, "reset": None},
+                                      saptamana={"ramas": 90.0, "reset": None}),      # 5 h sub prag
+                "agy": dirijor.cota("CodexBar", saptamana={"ramas": 35.0, "reset": None}),   # doar săptămâna
+                "ollama": dirijor.cota("local", lipsa="model local, fără cotă")}
+        trimise = []
+        with patch.object(self.d, "date_agenti", return_value={"cote": cote}), \
+                patch("dirijor.anunta", side_effect=lambda titlu, text: trimise.append(text) or True):
+            self.assertEqual(self.d.urmareste_agentii_liberi(acum=1000), [])
+            self.assertEqual(self.d.urmareste_agentii_liberi(acum=1299), [])
+            self.assertEqual([x["agent"] for x in self.d.urmareste_agentii_liberi(acum=1300)], ["claude", "agy"])
+            self.assertEqual(len(trimise), 2)
+            self.assertIn("Claude e liber", trimise[0])
+            self.assertIn("5 h: 80% · săpt.: 60%", trimise[0])
+            self.assertEqual(len(self.d.urmareste_agentii_liberi(acum=1400)), 2)
+            self.assertEqual(len(trimise), 2)                                 # nu se repetă cât rămâne liber
+            # Claude primește de lucru: punctul lui dispare; agy rămâne.
+            self.d.salveaza("1", {"faza": "in_lucru", "lucrator": "claude", "inceput": 1450})
+            self.assertEqual([x["agent"] for x in self.d.urmareste_agentii_liberi(acum=1500)], ["agy"])
+            # Liber din nou: o perioadă nouă, anunțată după alte 5 minute.
+            self.d.salveaza("1", {"faza": "publicat", "lucrator": "claude"})
+            self.assertEqual([x["agent"] for x in self.d.urmareste_agentii_liberi(acum=1600)], ["agy"])
+            self.assertEqual([x["agent"] for x in self.d.urmareste_agentii_liberi(acum=1900)], ["claude", "agy"])
+            self.assertEqual(len(trimise), 3)
+            # La limită nu e liber.
+            self.d.noteaza_limita("agy", time.time() + 3600, "1")
+            self.assertEqual([x["agent"] for x in self.d.urmareste_agentii_liberi(acum=2000)], ["claude"])
+            # Pragurile din modele.json.
+            self.tabel_modele({}, {"minute": 5, "sesiune": 90, "saptamana": 30})
+            self.assertEqual(self.d.urmareste_agentii_liberi(acum=2100), [])
+            self.tabel_modele({})
+            # „De decis”: punctul apare, fără a doua notificare din anunta_decizii.
+            self.assertEqual([(d["fel"], d["agent"]) for d in self.decizii(None) if d["fel"] == "agent_liber"],
+                             [("agent_liber", "claude")])
+            self.assertEqual(len(trimise), 3)
+            punct = next(d for d in self.d._tablou["de_decis"] if d["fel"] == "agent_liber")
+            self.assertIn("Claude e liber de la", punct["text"])
+            self.assertEqual(punct["cota"], "5 h: 80% · săpt.: 60%")
+
     # --- Sarcina 68: revizia lui Gemini, defectele 4, 5, 7, 8 și 9 ---------------------------------------------
     def pueue_oprit(self):
         """Pueue simulat după `opreste`: toate grupurile și veghea pe pauză; `start --all` le pornește."""
