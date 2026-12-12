@@ -1,0 +1,146 @@
+[
+  {
+    "id": "pascanu2005-c9-g1",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c9-g2",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c9-g3",
+    "trece": false,
+    "pica": [2, 3, 4, 6],
+    "motiv": "„De ce” înșiră variantele corecte fără a explica de ce se adună acele date (ex. diferențierea cauzelor genetice de cele obstetricale/teratogene) și lasă neexplicați termeni ca „mortinatalitate” și „consangvine”, iar „Capcana” spune doar că fotografiile și registrele „nu sunt interzise”, fără a numi confuzia cu confidențialitatea."
+  },
+  {
+    "id": "pascanu2005-c9-g4",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c9-g5",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c9-g6",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c9-g7",
+    "trece": false,
+    "pica": [2, 6],
+    "motiv": "„De ce” repetă aproape literal definițiile din variantele corecte, fără să explice de ce dominanța și recesivitatea sunt noțiuni relative ale caracterelor și fără să separe relațiile intralocus (alelice) de epistazie (interlocus)."
+  },
+  {
+    "id": "pascanu2005-c9-g8",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c9-g10",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c9-g9",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c9-g11",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c9-g12",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c9-g13",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c9-g14",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c9-g15",
+    "trece": false,
+    "pica": [2, 4, 6],
+    "motiv": "„De ce” înșiră cele patru variante corecte fără a explica de ce bolile recesive sunt grave/precoce sau cum funcționează cele două căi de prevenție, iar „Capcana” răspunde doar „cartea spune opusul” fără un motiv concret (ex. regim dietetic în fenilcetonurie)."
+  },
+  {
+    "id": "pascanu2005-c9-g17",
+    "trece": false,
+    "pica": [3],
+    "motiv": "Nu explică pe înțeles termenul „hemizigoți” (bărbații au un singur cromozom X, fără o a doua alelă normală compensatoare), de care depinde înțelegerea letalității la bărbați și a frecvenței mai mari a femeilor bolnave."
+  },
+  {
+    "id": "pascanu2005-c9-g16",
+    "trece": false,
+    "pica": [4, 6],
+    "motiv": "„Capcana” dă doar rezultatul 50%/50% pentru mama heterozigotă cu tată sănătos fără a numi confuzia reală cu transmiterea recesivă legată de X și fără a arăta de ce un singur X^A primit de fiice este suficient ca ele să fie bolnave."
+  },
+  {
+    "id": "pascanu2005-c9-g18",
+    "trece": false,
+    "pica": [4],
+    "motiv": "„Capcana” corectează doar cifrele celor două variante greșite („nu invers”, „toți copiii bolnavi”) fără a spune motivul genetic (tatăl sănătos dă X^A tuturor fiicelor, iar doi părinți bolnavi nu au niciun X^A) și confuzia care le face plauzibile."
+  },
+  {
+    "id": "pascanu2005-c9-g19",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c9-g20",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c9-g21",
+    "trece": false,
+    "pica": [2, 4, 6],
+    "motiv": "„De ce” afirmă direct că ambii părinți sunt Aa fără a justifica de ce (homozigotul AA fiind letal, adulții bolnavi nu pot fi decât Aa), iar „Capcana” omite varianta greșită „100% afectați”, care vine din confuzia cu bolile autozomal recesive."
+  },
+  {
+    "id": "pascanu2005-c9-g22",
+    "trece": false,
+    "pica": [4, 6],
+    "motiv": "„Capcana” tratează doar independența sarcinilor și omite celelalte două variante greșite: doi bolnavi recesivi aa × aa confundați cu doi bolnavi dominanți Aa × Aa (25% sănătoși) și presupunerea că sora posibil purtătoare ar da risc de 25% cu un partener AA."
+  },
+  {
+    "id": "pascanu2005-c9-g23",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c9-g24",
+    "trece": false,
+    "pica": [3, 4],
+    "motiv": "„De ce” introduce notația X^A X^a fără ca enunțul sau explicația să precizeze că X^A este alela mutantă dominantă, iar „Capcana” omite varianta greșită cu 50% fii afectați ai fiului bolnav (confuzia cu ereditatea autozomal dominantă)."
+  }
+]

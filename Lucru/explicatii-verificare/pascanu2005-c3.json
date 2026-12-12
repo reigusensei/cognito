@@ -1,0 +1,290 @@
+[
+  {
+    "id": "pascanu2005:c3:g001",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g002",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g003",
+    "trece": false,
+    "pica": [2, 4],
+    "motiv": "„De ce” repetă afirmația că grupele A și B sunt de cromozomi mari fără schema de mărimi A–G, iar „Capcana” spune doar că varianta cu acrocentricul inversează regula, fără a preciza ordinea după poziția centromerului (de la mijloc spre capăt)."
+  },
+  {
+    "id": "pascanu2005:c3:g004",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g005",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g006",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g007",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g008",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g009",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g010",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g012",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g013",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g014",
+    "trece": false,
+    "pica": [3],
+    "motiv": "Termenul „situsuri fragile”, esențial pentru una dintre variantele corecte, nu este explicat pe înțeles (regiuni predispuse la rupturi), deși aneuploidiile, mozaicurile și microdelețiile sunt definite."
+  },
+  {
+    "id": "pascanu2005:c3:g015",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g016",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g017",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g018",
+    "trece": false,
+    "pica": [2, 6],
+    "motiv": "„De ce” înșiră cele patru caracteristici din variantele corecte fără a explica mecanismul (rolul pretratamentului de a scoate la iveală benzi față de colorarea uniformă și de ce telomerele, bogate în GC, rămân necolorate)."
+  },
+  {
+    "id": "pascanu2005:c3:g019",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g020",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g021",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g022",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g023",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g024",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g025",
+    "trece": false,
+    "pica": [2, 3, 4, 6],
+    "motiv": "„De ce” repetă cele trei repere ale grupei C fără un criteriu de fixare și nu explică ce înseamnă „constricție secundară intercalară”, iar „Capcana” doar neagă variantele greșite fără a numi o confuzie reală."
+  },
+  {
+    "id": "pascanu2005:c3:g026",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g027",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g028",
+    "trece": false,
+    "pica": [2, 3, 4, 6],
+    "motiv": "„De ce” înșiră reperele grupei E fără a explica „constricție secundară intercalară” (sau metacentric/submetacentric), iar „Capcana” doar repetă că 17 are brațul scurt mai mare decât 18 și afirmă că direcția comparației trebuie reținută exact."
+  },
+  {
+    "id": "pascanu2005:c3:g029",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g030",
+    "trece": false,
+    "pica": [2, 3, 6],
+    "motiv": "„De ce” înșiră variantele corecte fără a semnala că 21 < 22 face excepție de la ordinea descrescătoare a numerotării și lasă neexplicați termenii „constricție pericentromerică” și „sateliți”."
+  },
+  {
+    "id": "pascanu2005:c3:g031",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g032",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g033",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g034",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g035",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g036",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g037",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g038",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g039",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g040",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g041",
+    "trece": false,
+    "pica": [4, 6],
+    "motiv": "„Capcana” spune doar că amenoreea secundară „nu apare în această indicație”, fără să explice motivul clinic (apariția menstruației arată că diferențierea sexuală a avut loc normal, deci cauza este de obicei dobândită, nu o tulburare de diferențiere)."
+  },
+  {
+    "id": "pascanu2005:c3:g042",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g043",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g044",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g045",
+    "trece": false,
+    "pica": [3, 4, 6],
+    "motiv": "Nu explică ce înseamnă „neechilibrate” (pierdere sau câștig de material genetic), iar „Capcana” doar repetă pe dos condițiile din cheie fără să arate de ce expunerea nu produce anomalii moștenite și de ce diagnosticul prenatal nu se face la orice cuplu."
+  },
+  {
+    "id": "pascanu2005:c3:g046",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g047",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c3:g048",
+    "trece": false,
+    "pica": [3, 4],
+    "motiv": "Nu explică ce este „idiograma” (desenul schematic de referință al cromozomilor), iar „Capcana” doar reformulează cu negație varianta greșită fără să arate că prezența lui Y definește formula masculină XY, indiferent de identificarea celuilalt heterozom."
+  },
+  {
+    "id": "pascanu2005:c3:g049",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  }
+]

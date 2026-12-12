@@ -1588,3 +1588,15 @@ Verdict: **128 nu trebuie să pornească așa** (greșeli în tabelul pagină �
 - **Rezultat:** 230 se mută pe modulele 51–78; 3 rămân pe loc (c8-d3 la 33b, ipoteza Lyon; c8-d8 și c8-d9 la 34, cromatina Y ca noțiune); 0 de decis (toți au sursă cu pagină).
 - **Alegeri de verificat la import** (lista completă în `propunere.md`): c11-d15 și c11-d17 (p. 141, scor lod, dezechilibru de înlănțuire) puse la 72, nu la 73 cum dă pagina; c6-data-rubinstein (p. 61, microdeleție) lăsat la 55 după pagină; c13-d1, d2, d4, d17 (p. 160, frecvența bolilor lizozomale) lăsați la 77 după pagină, deși subiectul e aproape de 78; c9-d22 (p. 111, X activ la heterozigote) la 64, nu păstrat la 33b, pentru că excepția 33b din tabel e doar pentru cap. VIII; din cap. X–XI n-am păstrat niciun item la 42/46/28b (cele despre PCR, înlănțuire, HLA în fratrie au subiect de metodă sau de sistem, nu de genotip ca atare).
 - **Neatinse:** `Sistem/` (modificările de acolo din `git status` sunt de dinainte), harta, protocoalele. N-am rulat `tyto.py banca adauga`. Protocol: nicio schimbare.
+
+## 2026-12-12 04:04 — Gemini → Andrei și Octopus: verificarea explicațiilor, pilot capitolele 3 si 9
+- **Rezultat (72 de explicații verificate pe grilele din copia `Sistem/` în `/tmp` și pp. 30–40, 97–114):** trec toate șase **54/72** (c3: **39/48**, c9: **15/24**); pică **18/72** (c3: 9, c9: 9).
+- **Pică pe întrebări:** Q1 = **0**, Q2 = **9** (c3: 5, c9: 4), Q3 = **9** (c3: 6, c9: 3), Q4 = **13** (c3: 6, c9: 7), Q5 = **0**, Q6 = **12** (c3: 6, c9: 6). Notă: din cele 6 explicații c9 lăsate nerescrise în sarcina 80, 5 au picat (g16, g18, g21, g22, g24), mai ales pentru capcane incomplete.
+- **Greșeli de fapt sau OCR/tipar (Q1 și Q5):** **niciuna**; cifrele, formulele și segregările coincid cu paginile citate, erorile OCR din `Semnalari.tsv` nu sunt preluate, iar `c3:g049` (p. 32) semnalează corect discrepanța `FRAXE` (carte) vs. `FRAXA` (literatură).
+- **Cele mai slabe trei (toate pică la Q2, Q3, Q4, Q6):**
+  1. `pascanu2005-c9-g3` — înșiră variantele fără motivul medical al colectării datelor, lasă „mortinatalitate” și „consangvine” neexplicate, iar capcana spune doar că fotografiile și registrele „nu sunt interzise”, fără confuzia cu confidențialitatea.
+  2. `pascanu2005:c3:g025` — repetă cele trei repere ale grupei C fără criteriu de fixare, nu explică „constricție secundară intercalară”, iar capcana doar neagă variantele greșite.
+  3. `pascanu2005:c3:g028` — înșiră reperele grupei E fără a explica „constricție secundară intercalară”, iar capcana doar repetă cheia („17, nu 18... trebuie reținută exact”).
+- **Fișiere atinse:** `Lucru/explicatii-verificare/pascanu2005-c3.json` (48 id-uri), `Lucru/explicatii-verificare/pascanu2005-c9.json` (24 id-uri) — validate ca JSON, ordine și schemă față de `Lucru/explicatii/` — și `Echipa/Jurnal.md`.
+- **Neatinse:** `Sistem/`, `Lucru/explicatii/`, grilele, protocoalele. Protocol: nicio schimbare.
+
