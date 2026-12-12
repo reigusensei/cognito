@@ -91,6 +91,11 @@ def citeste_proiecte(dosar):
                     raise registru.Eroare(f"intervalul secțiunii {s['id']} este invalid")
             lot = importa.obiect(d.get("lot", {}), "lot")
             importa.randuri(lot, "elemente")
+            for c in importa.randuri(d, "cerinte"):
+                try:
+                    registru.tip_cerinta(c.get("tip"), f"cerința {c.get('id', '?')}")
+                except registru.Eroare as e:
+                    avertismente.append(f"`{nume}` — {e} Importul o refuză.")
             proiecte.append((nume, sectiuni, importa.randuri(d, "cerinte"), importa.randuri(d, "grile"),
                              lot, d.get("materie")))
         except (OSError, ValueError, registru.Eroare) as e:
@@ -418,6 +423,8 @@ def reguli_suplimentare():
     clase_md = ", ".join(f"`{c}`" for c in apis.CLASE)
     return "\n".join([
         f"- **Clase Apis acceptate (listă închisă):** {clase_md}.",
+        "- **Tipul cerinței (`tip`, listă închisă; importul refuză orice alt tip):** "
+        + ", ".join(f"`{t}`" for t in registru.TIPURI_CERINTA) + ".",
         "- **Glosa și definiția Apis (fără dezvăluirea termenului):** glosa (cel mult ~6–8 cuvinte) și definiția (o propoziție, cel mult ~25 de cuvinte; fără cifre, decât dacă cifra identifică termenul) nu trebuie să conțină numele termenului sau rădăcina lui distinctivă (la părți de cuvânt, nici partea însăși: ex. *sub-* → „dedesubt”), deoarece la scriere în Tyto ar dezvălui răspunsul. Nu trimit la alt termen („alt nume pentru…”, „sinonim cu…”, „vezi…”; sinonimele se trec în `sinonime`) și nu sunt formulate ca întrebare.",
         "- **Enunțul grilei (fără trimiteri la sursă):** enunțul grilei nu trimite la carte, autor, tabel, figură sau pagină (nici la manual, ediție, capitol, secțiune sau schemă). Enunțul trebuie să fie autonom: include direct în enunț datele sau condițiile necesare judecării (de ex. valorile dintr-un tabel). Referința de pagină apare doar în câmpul `pagina` al cerinței și al fiecărei variante.",
         "- **Modulele la Date:** când subiectul nu are încă un modul propriu în *Modulele materiei*, asociază itemii de date cu cel mai apropiat modul existent din listă (nu inventa ID-uri din afara hărții).",

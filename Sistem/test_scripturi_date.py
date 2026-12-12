@@ -937,5 +937,85 @@ class ProbePartiOmonime(unittest.TestCase):
         self.assertIn("p:dis- (dys-)", tyto.parti_termen(reg[3], forme))
 
 
+# ================================================================== sarcina 133 (curățenia datelor din Pașcanu)
+
+class ProbeTipCerinta(Baza):
+    def setUp(self):
+        super().setUp()
+        self.dosar = baza_de_proba(self.tmp / "cognito", grile=1)
+
+    def cerinta(self, tip, i="s1:c1:s1:02"):
+        with registru.Scriere(self.dosar) as con:
+            registru.scrie_cerinta(con, {"id": i, "sectiune": "s1:c1:s1", "pagina": 3, "text": "T.", "tip": tip})
+
+    def test_tipul_din_afara_listei_e_refuzat(self):
+        for tip in ("memorare", "aplicație", "intelegere", "", None):
+            with self.subTest(tip=tip), self.assertRaisesRegex(registru.Eroare, "lista|unul dintre"):
+                self.cerinta(tip)
+        con = registru.deschide(self.dosar)
+        self.assertIsNone(con.execute("SELECT 1 FROM cerinte WHERE id = 's1:c1:s1:02'").fetchone())
+
+    def test_forma_fara_diacritice_se_aduce_la_lista(self):
+        self.cerinta("Comparatie")
+        con = registru.deschide(self.dosar)
+        self.assertEqual("comparație", con.execute("SELECT tip FROM cerinte WHERE id = 's1:c1:s1:02'").fetchone()[0])
+        self.assertEqual("definiție", con.execute("SELECT tip FROM cerinte WHERE id = 's1:c1:s1:01'").fetchone()[0])
+
+    def test_corectarea_tipului_lasa_istoric_si_verifica_trece(self):
+        con = registru.sqlite3.connect(str(registru.cale_baza(self.dosar)))
+        con.execute("UPDATE cerinte SET tip = 'memorare' WHERE id = 's1:c1:s1:01'")   # o cerință veche, dinainte de listă
+        con.commit()
+        con.close()
+        self.assertTrue(any("memorare" in e for e in registru.verifica_tot(registru.deschide(self.dosar))))
+        with registru.Scriere(self.dosar) as con:
+            registru.scrie_cerinta(con, {"id": "s1:c1:s1:01", "tip": "listă", "motiv": "lista închisă"}, corectare=True)
+        con = registru.deschide(self.dosar)
+        self.assertEqual([], registru.verifica_tot(con))
+        vechi = json.loads(con.execute("SELECT inainte FROM modificari WHERE tabel = 'cerinte' AND id = 's1:c1:s1:01'").fetchone()[0])
+        self.assertEqual("memorare", vechi["tip"])
+
+    def test_importa_refuza_tipul_din_afara_listei(self):
+        doc = {"cerinte": [{"id": "s1:c1:s1:03", "sectiune": "s1:c1:s1", "pagina": 3, "text": "T.", "tip": "cunoastere"}]}
+        with self.assertRaisesRegex(registru.Eroare, "cunoastere"):
+            with registru.Scriere(self.dosar) as con:
+                registru.importa(con, doc)
+
+    def test_pachetul_pregatit_spune_lista(self):
+        import pregateste
+        reguli = pregateste.reguli_suplimentare()
+        self.assertTrue(all(f"`{t}`" in reguli for t in registru.TIPURI_CERINTA))
+
+    def test_proiectul_cu_tip_gresit_apare_in_observatii(self):
+        scrie_json(self.tmp / "cognito" / "Lucru" / "p" / "capitol.json", {
+            "materie": "M", "sectiuni": [{"id": "s1:c1:s1", "sursa": "s1", "pagina_de": 1, "pagina_la": 5}],
+            "cerinte": [{"id": "s1:c1:s1:09", "sectiune": "s1:c1:s1", "pagina": 2, "text": "T.", "tip": "memorie"}]})
+        import pregateste
+        proiecte, avertismente = pregateste.citeste_proiecte(self.tmp / "cognito")
+        self.assertEqual(1, len(proiecte))   # proiectul rămâne în istoric
+        self.assertTrue(any("memorie" in a and "refuză" in a for a in avertismente))
+
+
+class ProbeTexteCarte(Baza):
+    def setUp(self):
+        super().setUp()
+        self.dosar = baza_de_proba(self.tmp / "cognito", grile=1)
+        with registru.Scriere(self.dosar) as con:
+            registru.scrie_sectiune(con, {"id": "s1:c11", "sursa": "s1", "titlu": "C11", "pagina_de": 130, "pagina_la": 148})
+
+    def test_paginile_adaugate_se_gasesc_fara_dubluri(self):
+        pagini = self.tmp / "texte.json"
+        scrie_json(pagini, [{"sursa": "s1", "pagina": p, "text": f"Pagina {p}: Thermus aquaticus ş ţ."} for p in (130, 131)])
+        for _ in range(2):   # a doua rulare înlocuiește, nu dublează
+            with registru.Scriere(self.dosar) as con:
+                for o in json.loads(pagini.read_text(encoding="utf-8")):
+                    registru.scrie_text(con, o)
+        con = registru.deschide(self.dosar)
+        self.assertEqual(2, con.execute("SELECT COUNT(*) FROM texte WHERE sursa = 's1'").fetchone()[0])
+        rez = registru.cauta_text(con, "thermus", "s1")
+        self.assertEqual([130, 131], [r["pagina"] for r in rez])
+        self.assertEqual({"s1:c11"}, {r["sectiune"] for r in rez})
+        self.assertEqual([], registru.verifica_tot(con))
+
+
 if __name__ == "__main__":
     unittest.main()

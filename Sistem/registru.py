@@ -14,6 +14,8 @@ Comenzi (rulate din folderul Cognito: python3 Sistem/registru.py …):
   sursa      adauga|corecteaza FIȘIER.json · lista
   sectiune   adauga|corecteaza FIȘIER.json · lista [--sursa ID]
   cerinta    adauga|corecteaza FIȘIER.json · lista [--sectiune ID] · exclude ID --motiv "…"
+             „tip” din lista închisă: definiție, mecanism, valoare, listă, ordine, clasificare, comparație,
+             aplicare, excepție, metodă, formulă, eponim, interpretare, alt
   item       adauga|corecteaza FIȘIER.json · lista [--cerinta ID] [--sectiune ID] [--profil ID] [--stare S]
              arata ID · verifica ID --de MODEL · exclude ID --motiv "…" · inlocuieste ID FIȘIER.json
   profil     adauga|corecteaza FIȘIER.json · lista · arata ID
@@ -70,6 +72,25 @@ RANG_RE = re.compile(r"^(D|C|B|A|S)!?$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9:._-]*$")
 FELURI = ("facultate", "referinta")
 STARI = ("nesigur", "verificat", "exclus")
+# Tipul unei cerințe (ce fel de afirmație e), listă închisă (sarcina 133). La scriere, aceeași formă fără
+# diacritice („definitie”) se aduce la forma din listă; orice alt tip e refuzat.
+TIPURI_CERINTA = ("definiție", "mecanism", "valoare", "listă", "ordine", "clasificare", "comparație", "aplicare",
+                  "excepție", "metodă", "formulă", "eponim", "interpretare", "alt")
+
+
+def _fara_diacritice(t):
+    return t.strip().lower().translate(str.maketrans("ăâîșşțţ", "aaisstt"))
+
+
+_TIP_CERINTA = {_fara_diacritice(t): t for t in TIPURI_CERINTA}
+
+
+def tip_cerinta(v, unde):
+    """Tipul cerinței din lista închisă (forma fără diacritice e acceptată și adusă la forma din listă)."""
+    t = _TIP_CERINTA.get(_fara_diacritice(v)) if isinstance(v, str) else None
+    if t is None:
+        raise Eroare(f"{unde}: „tip” e unul dintre {', '.join(TIPURI_CERINTA)}; nu {json.dumps(v, ensure_ascii=False)}.")
+    return t
 
 # ----------------------------------------------------------------------------------------------- schema
 # Migrările numerotate: fiecare rulează o singură dată, în ordine, într-o tranzacție; versiunea stă în `meta`.
@@ -693,7 +714,7 @@ def scrie_cerinta(con, o, corectare=False):
     el = o.get("element")
     if el is not None and (not isinstance(el, str) or not el.strip()):
         raise Eroare(f"{unde}: „element” e id-ul din registru_apis.json (text) sau lipsește.")
-    vals = (sec, pag, text_cerut(o, "text", unde), text_cerut(o, "tip", unde), el, int(o.get("ordine") or 0))
+    vals = (sec, pag, text_cerut(o, "text", unde), tip_cerinta(o.get("tip"), unde), el, int(o.get("ordine") or 0))
     if corectare:
         jurnal(con, "cerinte", i, o.get("motiv"))
         con.execute("UPDATE cerinte SET sectiune=?, pagina=?, text=?, tip=?, element=?, ordine=?, modificat=? WHERE id=?", vals + (acum(), i))
@@ -1061,6 +1082,11 @@ def verifica_tot(con):
     for c in con.execute("SELECT c.id, c.pagina, s.id AS sid, s.pagina_de, s.pagina_la FROM cerinte c JOIN sectiuni s ON s.id = c.sectiune"):
         if not c["pagina_de"] <= c["pagina"] <= c["pagina_la"]:
             e.append(f"cerința {c['id']}: pagina {c['pagina']} e în afara secțiunii {c['sid']}")
+    for (cid, tip) in con.execute(f"SELECT id, tip FROM cerinte WHERE tip NOT IN ({','.join('?' * len(TIPURI_CERINTA))})",
+                                  TIPURI_CERINTA):
+        if _fara_diacritice(tip) in _TIP_CERINTA:   # același tip, scris fără diacritice (baze vechi)
+            continue
+        e.append(f"cerința {cid}: tipul {tip!r} nu e în lista închisă ({', '.join(TIPURI_CERINTA)})")
     for (i,) in con.execute("SELECT id FROM itemi").fetchall():
         e += [f"itemul {i}: {x}" for x in verifica_item(con, i)]
     for r in con.execute("SELECT i.id, i.revizie, k.cheie, r.cheie AS cheie_rev FROM itemi i JOIN itemi_cheie k ON k.item = i.id "
