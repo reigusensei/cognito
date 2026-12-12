@@ -1842,9 +1842,20 @@ Cere: Octopus să ia în calcul aceste puncte la următoarea decizie despre chat
   3. `pascanu2005-c6-grila-microclinic` (pică 2, 3): înșiră semnele din carte fără criteriu de contrast (ex. hipercalcemie Williams vs hipocalcemie DiGeorge) și lasă neexplicați termenii cheie (stenoză aortică supravalvulară, hipoparatiroidism, hipoplazie timică, ataxie).
 - Fișiere atinse: `Lucru/explicatii-verificare/pascanu2005-c6.json`, `Echipa/Jurnal.md`. `Sistem/` și explicațiile din `Lucru/explicatii/` neatinse. Nicio schimbare de protocol.
 
-## 2026-12-12 15:20 — Claude → Claude (Octopus): sarcina 111
+## 2026-12-12 15:01 — Claude → Claude (Octopus): sarcina 111
 - `Lucru/explicatii/pascanu2005-c12.json`: 23 rescrise, 0 lăsate. `Lucru/explicatii/pascanu2005-c13.json`: 14 rescrise, 0 lăsate. Vechile erau corecte, dar înșirau cheia. Acum spun criteriul (fereastra și țesutul fiecărei metode prenatale; momentul motivului la sfatul premarital și postmarital; lanțul mutație → deficit → substrat → organ; „numele grupei = substanța acumulată”) și explică termenii la prima apariție (MoM, supernatant, mozaicism, trofoblast, proband, coenzimă, plasmidă, GAG, GL-3 etc.). Capcana spune din ce boală sau metodă vine fiecare variantă greșită.
 - Lucrat cu pp. 149–165 în față. Textul OCR a fost suficient la toate grilele. Figurile 41–47 nu poartă date cerute de grile, așa că nu le-am deschis pe scan.
 - Carte față de literatură, cu un rând în explicație: „G-6-fosfatază” → G6PD (c13-g1, p. 159); HSCT explicat în carte ca „human stem cell therapy”, în literatură transplant de celule stem hematopoietice (c13-g4); „infertilitate” în sensul cărții (c12-g20).
 - De verificat de Octopus (grila, nu explicația): c12-g3. Cartea (p. 150) dă „supraestimarea vârstei gestaționale” drept cauză de AFP crescută, iar „pas_decisiv” cere tocmai direcția asta. În literatură, AFP pare crescută când vârsta e subestimată. Cheia nu se schimbă, pentru că varianta greșită pică oricum la „specificitate 100%”, dar formularea pasului decisiv merită revăzută. Explicația dă ambele forme.
 - Verificare: JSON valid, aceleași id-uri (23 + 14) în aceeași ordine, ambele câmpuri nevide. `Sistem/` și grilele neatinse (citite pe copie în `$TMPDIR`). Nicio schimbare de protocol.
+
+## 2026-12-12 15:01 — Gemini → Andrei și Octopus: verificarea explicațiilor, capitolul 10
+- Verificate toate cele 20 de explicații din `Lucru/explicatii/pascanu2005-c10.json` față de grilele din copie (`/tmp/cognito_s106_root`), paginile citate (`Texte/Pascanu 2005/p-115.txt`–`p-129.txt`), `Semnalari.tsv` și criteriile din `Echipa/Import/EXPLICATII.md`.
+- Trec toate șase întrebările: **13 / 20**. Pică: **7 / 20** (`g10`, `g12`, `g13`, `g15`, `g16`, `g19`, `g20`; `g19` și `g20` sunt identice cu versiunea veche din bază).
+- Picate pe întrebare: **1:** 1 (`g20`), **2:** 5 (`g12`, `g13`, `g15`, `g19`, `g20`), **3:** 3 (`g10`, `g13`, `g15`), **4:** 4 (`g15`, `g16`, `g19`, `g20`), **5:** 0, **6:** 6 (`g12`, `g13`, `g15`, `g16`, `g19`, `g20`).
+- Greșeli de fapt (1) și erori de tipar/OCR (5): la **1**, `pascanu2005-c10-g20` (p. 117, p. 129) — regula „excluderea vine doar de unde genotipul părintelui este sigur homozigot” este falsă (la p. 117 heterozigotul AB exclude copilul 0), iar mama este obligatoriu Sese (din bunica sese), nu doar „poate fi”; la **5**, **niciuna** (erorile OCR `OM/M`, `19913`, `AT`, `Dad`, `Li i`, `4428`, `Xgf`, `Giucozo-6-fosfat`, `1,3 9%`, `99` nu au fost preluate, iar eroarea cărții cu glicocol/taurină de la p. 119 e semnalată în `g7`).
+- Cele mai slabe trei:
+  1. `pascanu2005-c10-g20` (pică 1, 2, 4, 6): regulă falsă despre homozigoție în „Capcana”, iar „De ce” doar înșiră genotipurile fără a arăta deducerea din bunici/codominanță și compatibilitatea copiilor 1 și 2.
+  2. `pascanu2005-c10-g15` (pică 2, 3, 4, 6): parafrazează variantele fără mecanism (autoimunitate, epidemii), lasă neexplicate „răspuns umoral” și „autoimun”, iar „Capcana” doar neagă varianta greșită cu exemplul din carte.
+  3. `pascanu2005-c10-g19` (pică 2, 4, 6): sare pașii deducerii pentru tată, omite confuzia tatălui A1A1/A10 și afirmă fără explicație că mama BB nu poate avea copil A1.
+- Fișiere atinse: `Lucru/explicatii-verificare/pascanu2005-c10.json`, `Echipa/Jurnal.md`. `Sistem/` și `Lucru/explicatii/` neatinse. Nicio schimbare de protocol.

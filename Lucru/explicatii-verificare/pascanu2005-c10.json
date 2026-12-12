@@ -1,0 +1,122 @@
+[
+  {
+    "id": "pascanu2005-c10-g1",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c10-g2",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c10-g3",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c10-g4",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c10-g5",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c10-g6",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c10-g7",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c10-g8",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c10-g9",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c10-g10",
+    "trece": false,
+    "pica": [3],
+    "motiv": "Termenul „regiunea pseudoautozomală”, de care depinde respingerea variantei cu inactivarea cromozomului X și mozaicismul, este doar numit, fără a explica pe înțeles ce este și de ce scapă de inactivare."
+  },
+  {
+    "id": "pascanu2005-c10-g11",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c10-g12",
+    "trece": false,
+    "pica": [2, 6],
+    "motiv": "După definiția inițială a HLA, „De ce” doar repetă variantele corecte (6p21.31/3,6 Mpb, listele claselor I/II și E–G din E–L) fără un criteriu de diferențiere sau memorare (ex. prefixul D în clasa II, pseudogenele neexprimate H–L), lăsând nelămurit un student care a greșit aceste variante."
+  },
+  {
+    "id": "pascanu2005-c10-g13",
+    "trece": false,
+    "pica": [2, 3, 6],
+    "motiv": "„De ce” parafrazează cele patru variante corecte fără a explica diferența funcțională dintre expresia ubicuitară a clasei I și cea restrânsă a clasei II, iar termenul „interferonul gamma” (de care depinde inducția clasei II) este doar numit, nu explicat pe înțeles."
+  },
+  {
+    "id": "pascanu2005-c10-g14",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c10-g15",
+    "trece": false,
+    "pica": [2, 3, 4, 6],
+    "motiv": "„De ce” doar parafrazează variantele despre modificarea HLA, autoimunitate și epidemii fără mecanism, lasă neexplicați termenii „răspuns umoral” și „autoimun”, iar „Capcana” neagă varianta greșită citând exemplul din carte fără a lămuri confuzia sau de ce protecția diferă între boli."
+  },
+  {
+    "id": "pascanu2005-c10-g16",
+    "trece": false,
+    "pica": [4, 6],
+    "motiv": "Pentru varianta care inversează metodele de separare, „Capcana” spune doar că „metodele se inversează ușor” și repetă cele două liste din „De ce”, fără un criteriu de asociere (ex. gammaglobuline/imunoglobuline la imunoelectroforeză) care să ajute studentul să nu le mai confunde."
+  },
+  {
+    "id": "pascanu2005-c10-g17",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c10-g18",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c10-g19",
+    "trece": false,
+    "pica": [2, 4, 6],
+    "motiv": "„De ce” sare pașii care arată de ce A2 și 0 trebuie să vină de la tată, iar „Capcana” omite complet confuzia privind tatăl A1A1/A10 și afirmă fără motiv că mama BB nu poate avea un copil A1, lăsând nelămurit un student care a greșit aceste variante."
+  },
+  {
+    "id": "pascanu2005-c10-g20",
+    "trece": false,
+    "pica": [1, 2, 4, 6],
+    "motiv": "„Capcana” enunță o regulă genetică falsă („excluderea vine doar de unde genotipul părintelui este sigur homozigot”, contrazisă la p. 117 de heterozigotul AB care exclude copilul 0) și spune că mama „poate fi” heterozigotă ca secretoare deși bunica sese o face obligatoriu Sese, iar „De ce” doar înșiră genotipurile fără a arăta de ce rezultă ele din bunici/codominanță și cum sunt compatibili copiii 1 și 2."
+  }
+]
