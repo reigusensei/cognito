@@ -47,6 +47,8 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 
 **12.12, 03:50 (Andrei):** sarcina 128 scoasă în `Coada/ciorne/` până dimineață: Gemini (127) a găsit tabelul pagină → modul greșit (modulul 67 `132–127`, modulul 68 `129–132` peste cap. XI, paginile 145–148 lipsă la modulul 73). Octopus îl îndreaptă și o repune; 129, 130 și 133 așteaptă după ea.
 
+**12.12, 03:55 (Andrei: „modelul local stă liber”):** Ollama pornit ca serviciu (`brew services`, pornește și la login), modelul `apis-local-v2` creat din `Sistem/local/apis-local.Modelfile`. Sarcinile 134–138 (`Tip: apis-local`, tot Pașcanu, pp. 7–165, pe grupuri de capitole) rulează în grupul lui, în paralel cu restul cozii; nu scriu în date, rezultatul e `candidati.json` în `Coada/stare/`. Proba pe p. 120: 39 s pe pagină, 14 candidați, 13 fără potrivire în registru. Ce intră în Apis hotărăște Octopus, după verificare.
+
 **Cartea de curs de Genetică (Andrei, 12.12, 01:40: „și dacă punem în coadă și cartea de curs?”):** Bănescu 2015 intră în producție; regula „nimic în afară de Pașcanu până se organizează Biblioteca” rămâne pentru celelalte materii. Textul pe pagini e în `Texte/Banescu 2015/` (scos de Octopus din stratul OCR al PDF-ului; pagina PDF = pagina tipărită + 6). Sarcina 115 pune cartea în registru (sursa, cuprinsul, textul) și lasă ciornele primului capitol. Producătorul e Claude, nu Gemini ca la Pașcanu: cota lui Gemini merge la verificări, iar a lui Claude e cea de consumat; verificarea oarbă rămâne la alt furnizor. Primul capitol e și proba „un capitol real, fără intervenție” din condițiile firului 1. Celelalte capitole pornesc după ce se vede primul.
 
 ## Firul 2 · Aplicația
