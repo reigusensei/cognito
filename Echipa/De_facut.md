@@ -8,7 +8,14 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 
 **Octopus, la pornire:** citește `Protocoale/Octopus_instructiuni.md` (instrucțiunile primite de la proiectul claude.ai pot fi textul vechi), apoi `Stare.md` și fișierul ăsta. Lui Andrei îi scrie fără numere de sarcini fără nume: unde suntem, ce s-a făcut, ce face el, ce se așteaptă de la el.
 
-## Firul 1 · Sistemul AI (primul)
+## Ordinea de acum (Andrei, 12.12, 18:54: „da”; ordinea comună Octopus–Codex)
+1. **Firul 1 se închide; codul de coordonare îngheață.** Dirijorul, panoul, MCP și puntea se repară doar dacă pierd date sau opresc coada; restul defectelor se strâng la „Mărunte de sistem” și se fac o dată pe săptămână, într-o singură sarcină, verificată cu teste. Arhivarea automată a jurnalului rămâne oprită. Verificarea de la alt furnizor rămâne pentru conținut și date. — făcut.
+2. **Ce a cerut Andrei / ce există / ce lipsește**, în chat (Andrei răspunde da/nu pe rând), apoi o sesiune reală de studiu cu Corvus și Tyto. — în lucru (Octopus).
+3. **O lucrare de conținut pe copia ei a bazei**, cu import controlat: verifică dacă datele vizate s-au schimbat între timp și aplică totul într-o tranzacție (păstrează progresul din Tyto). — urmează.
+4. **Atelierul separat de Cognito** (`Echipa/`: dirijor, coadă, panou, MCP, punte), cu Git propriu și calea spre Cognito ca setare; întâi o lucrare completă probată pe o copie, abia apoi se mută coada. — după 3, dacă proba trece.
+5. **Trei fire în paralel**, un responsabil pe lucrare, lucrările independente pornesc deodată. — după 4.
+
+## Firul 1 · Sistemul AI (primul) — închis (12.12, 18:54)
 **Se închide când:** Andrei scrie o cerere o singură dată; sarcina pornește fără terminal; el vede cine lucrează și câtă cotă are fiecare agent; primește rezultatul în două rânduri pe înțelesul lui. Probat pe trei sarcini reale diferite (una de cod, un capitol, o verificare), fără intervenția lui. După închidere, cod nou de coordonare se scrie doar dacă se strică ceva.
 
 | Pas | Ce | Cine | Starea |
@@ -119,6 +126,12 @@ Rămân în afara închiderii, pentru după aplicație, dacă Andrei e de acord:
 
 **12.12, 18:33 — verificarea lucrării 159 (174, Codex): „se poate folosi: nu”.** Dovedit: antetele și scrierile directe în `Sistem/`, `Harta/`, `Materii/` sunt prinse; o lucrare „doar citire” fără scrieri se publică având banda ținută de alta. Infirmat: paza nu garantează cui aparține o scriere în date — o lucrare Codex care a scris în lexic s-a publicat când alt proces doar ținea banda (scrierea i-a fost pusă lui în seamă) și când banda era liberă cu Tyto simulat deschis; o scriere în `Harta/` într-un dosar fără Git și una în `.claude/` au trecut. La Codex nu există nicio îngrădire a scrierii (doar paza de după). Motivele de așteptare: „Tyto deschis” apare și când agentul e doar ocupat și când Tyto nu se poate verifica; un job pus deoparte apare „la rând”. Cele trei opriri false de la 18:14–18:19: prima (fișiere schimbate de fast-forward-ul altcuiva) exista dinainte, dar paza nouă din 159 are aceeași slăbiciune; a doua (antetul `Consum.tsv`) e o regresie din 159; a treia (jurnal deja modificat) e dinainte. Recomandarea lui Codex: scriere îngăduită doar în căile permise sau rulare pe o copie izolată, cu preluarea controlată a rezultatului; motive separate pentru Tyto real, Tyto neverificat și agent ocupat; raportul fiecărei lucrări strâns separat și anexat sub lacăt. Lucrarea 174 însăși stă la „De decis” dintr-o alarmă falsă de același fel (fișierele schimbate sunt ale lucrării 160, care editează în folderul principal, și un rând din `De_facut.md` scris din altă discuție); Octopus o publică după ce 160 își face commitul. Până la reparație, „Doar citire: da” se folosește doar la verificări care scriu un raport, iar datele rămân apărate de verificarea bazei de după fiecare scriere din bandă.
 
+**12.12, 18:55 — de la sesiunea Octopus din chatul claude.ai (cea care a pornit lucrările 150–174), pentru sesiunea Octopus care lucrează acum cu Andrei.** Ca să nu fie doi Octopus pe aceeași coadă (regula „Pornirile”), sesiunea din chat nu mai pornește, nu mai reia și nu mai închide nimic și nu mai schimbă protocoale până nu-i spune Andrei; întrebarea ei rămasă fără răspuns (o nouă reparație a lucrărilor „doar citire” plus reverificare) e retrasă în favoarea deciziei despre înghețarea codului de coordonare. Ce lasă:
+- **Două alarme false la „De decis”, neatinse:** 174 (commit refuzat: fișierele erau ale lucrării 160, acum comise; se rezolvă cu `reia 174`) și 173 (lucrare „doar citire”: `De_facut.md` schimbat de cealaltă sesiune; `reia 173 --forteaza` o publică fără apel nou). Rapoartele lor sunt deja în jurnal.
+- **173 (Codex) despre 160: „se poate folosi: nu”.** Oprirea unei lucrări merge, dar un proces lansat printr-un intermediar care iese rămâne viu; arhivarea la cerere refuză corect cu un job activ sau cu jurnalul schimbat de un minut, dar o scriere târzie pe un fișier vechi încă deschis se poate pierde și `--proba` creează `jurnal.lock`; modul MCP „doar citire” refuză toate acțiunile, dar `~/.codex/config.toml` și intrarea din `~/.claude.json` pornesc încă serverul cu acces întreg (pașii pentru Andrei sunt în raportul 160), iar puntea și panoul nu deosebesc pe Octopus de alt client local. Rândurile de protocol pentru arhivarea la cerere (capul jurnalului, `AGENTS.md`) nu sunt aplicate.
+- **Arbitrajul corectitudinii, până acum (167–169, Claude, cu pagina):** capitolul 1: 16 din 18 semnalări confirmate; capitolele 2–3: 21 din 25 (3 explicații erau corecte, la una pagina nu lămurește); capitolele 4 și 6: 15 din 16. În total 52 din 59 confirmate (88%), toate îndreptate și importate. Rămân 170–172 (capitolele 7–13, 62 de semnalări), în lucru. Concluzie de ținut: verificarea explicațiilor de către un singur furnizor (Gemini) a lăsat să treacă erori fine de corectitudine la cam o explicație din cinci; al doilea verificator (Codex) le prinde.
+- **Pentru Andrei, o singură dată, în Terminal** (din raportul 160): `--doar-citire` adăugat la `[mcp_servers.cognito]` din `~/.codex/config.toml`, apoi repornirea lui Codex.
+
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
 
@@ -157,6 +170,7 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 | Modelul local | extracția Apis | liber |
 
 ## Ce așteaptă Andrei
+- **12.12, 18:46 (Andrei): viteza.** Hotărât la 18:54: vezi „Ordinea de acum”. „Stăm de două zile pe sistem, nu știu dacă e ce vreau; ritmul ăsta nu se poate ține o lună.” Cere lucru în paralel cu sarcini împărțite, păstrând siguranța și veridicitatea. Lipsesc din plan și le-a cerut: sistemul AI (atelierul: dirijor, coadă, panou, MCP) separat de Cognito; date separate pe lucrare. Propunerea inițială a lui Octopus: firul 1 se închide acum și codul de coordonare îngheață; atelierul se mută în folder cu Git propriu; fiecare lucrare pe copia ei, un singur import scurt; un agent pe fir, trei fire deodată; o pagină „ce ai cerut / ce există / ce lipsește” plus o sesiune reală de studiu.
 - Când pagina de stare cere „Închide Tyto și Tyto nou”: le închide, iar instalarea pornește singură (proba din sarcina 46b).
 - Unde face Corvus: cu GPT (de marți) sau cu Claude.
 - Care examen e primul.
@@ -175,6 +189,7 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 - `importa.scrie_atomic` și `apis.scrie_atomic`: două copii ale aceluiași mecanism; aplicația scrie `lexic.json` fără `fsync`.
 - Proba `test_ciorna_capitolului_xiii_se_citeste`, legată de coada reală: intră în sarcina 62.
 - După instalare, dirijorul verifică dacă aplicația pornește.
+- Din verificarea lui 160 (173, Codex, 18:48), verdict „nu”: (1) un proces adoptat de sistem rămâne viu după „oprește doar lucrarea asta” (`la_semnal` caută doar descendenții existenți) — singurul care poate atinge datele după oprire, de reparat primul; (2) rotirea jurnalului poate pierde scrieri târzii (arhivarea rămâne oprită); (3) `stare` scrie pe disc și filtrul „doar citire” al lui Codex lipsește la unele forme de TOML, iar `~/.codex/config.toml` și `~/.claude.json` pornesc serverul MCP cu acces întreg.
 - Văzut pe 12.12, 18:27, în Codex (captura lui Andrei): „exceeded retry limit, last status: 429 Too Many Requests”, cu cota Codex la 63% (5 h) și 79% (săpt.): supraîncărcare la OpenAI, nu limita contului. Expresia `LIMITA` din `dirijor.py` nu o prinde („status: 429” are două puncte), deci într-o lucrare din coadă ar ieși eroare obișnuită, fără reluare. De reparat: „Too Many Requests”/„retry limit” recunoscute ca supraîncărcare trecătoare (reluare după câteva minute, fără „De decis” și fără așteptarea resetului), separat de limita contului.
 
 ## Protocoale, la zi
@@ -191,6 +206,7 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 - Ghidul `.md` e la zi; PDF-ul Ghidului rămâne cel din 10.12 până la refacerea Ghidului („După cele trei fire”).
 
 ## Schimbări de ordine
+- 12.12, 18:54: firul 1 se închide și codul de coordonare îngheață; urmează „Ordinea de acum” (pașii 2–5). Regula de la 11.12, 22:44 („nicio sarcină a aplicației până se închide firul 1”) cade. Înghețarea privește doar codul de coordonare, nu dezvoltarea lui Cognito (respinsă pe 10.12) (Andrei, la propunerea Octopus și Codex).
 - 12.12, 13:35: comunicarea dintre asistenți (sarcina 148) trece prima în firul 1, înaintea reparației cozii (147) (Andrei).
 - 12.12, 03:14: „repară tot ce ai găsit” (Andrei): sarcinile 127–133 intră în coadă; firul 3, pasul 3 (Corvus) nu mai așteaptă închiderea firului 1.
 - 11.12: sistemul AI trece primul, înaintea aplicației și a conținutului (Andrei).
