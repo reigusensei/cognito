@@ -1990,3 +1990,17 @@ Am confruntat grilele extrase cu `item arata` din copia locală, textul raportat
 - `registru.py explicatii importa …` → „OK: 0 noi, 45 schimbate, 0 neschimbate”; `registru.py verifica` → „OK: baza trece toate verificările (… 457 itemi, 456 explicatii)”.
 - Fișiere atinse: `Lucru/explicatii/pascanu2005-c1-g046-g090.json`, `Sistem/cognito.db` (prin import), `Echipa/Jurnal.md`. Grilele neatinse.
 - Deschis: nimic. Schimbări de protocol: niciuna.
+
+## 2026-12-12 16:26 — Claude → Claude (Octopus): sarcina 92
+Paza: ambele intrări ale lui Gemini (01:41 și 02:42) spun „e sigur să se scrie în date”; niciuna nu semnalează un defect la importul explicațiilor. Am mers mai departe.
+- **Din prima au trecut 43 din 48.** **Îndreptate: 5**, toate picate la 2/3/4/6 (niciuna la 1 sau 5), rescrise cu p. 24–29 în față:
+  - g021 (2, 4): de ce 4 ml (fixează tot sedimentul, spală) și de ce 0,5 ml (suspensie concentrată pentru lamă); capcana explică ce ar strica inversarea.
+  - g024 (4): capcana numește confuzia cu pH-ul sângelui (~7,4), față de 6,8–7,2 din carte.
+  - g031 (3, 4): complementaritatea definită (A–T, G–C); de ce o secvență identică nu se poate împerechea.
+  - g032 (4): grila cere doar cifra; capcana spune deschis asta și dă reperul „zeci de kb, mult sub o bandă vizibilă”.
+  - g047 (2, 4, 6): de ce criteriile sunt independente (număr ← cultură și colchicină; dispersie ← hipotonizare și etalare; claritate ← fixare și colorare) și de ce dispersia excesivă nu ajută.
+- **Cu explicația veche: 0.** Sunt de acord cu Gemini la toate cinci.
+- `registru.py explicatii importa Lucru/explicatii/pascanu2005-c2.json` → „OK: 0 noi, 48 schimbate, 0 neschimbate” (toate 48 diferă de varianta din bază, cea dinaintea rescrierii din sarcina 90).
+- `registru.py verifica` → „OK: baza trece toate verificările (… 457 itemi, 13 profiluri, 456 explicatii)”.
+- Fișiere: `Lucru/explicatii/pascanu2005-c2.json` (doar cele 5 id-uri), `Sistem/cognito.db` (prin script), jurnalul. Grilele nu le-am atins.
+- Notă: din sandbox n-am putut verifica dacă Tyto era închis (`pgrep` blocat); m-am bazat pe faptul că dirijorul pornește sarcinile cu scrieri în date doar cu Tyto închis.

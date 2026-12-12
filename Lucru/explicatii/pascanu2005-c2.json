@@ -101,8 +101,8 @@
 },
 {
 "id": "pascanu2005:c2:g021",
-"de_ce": "Cele două volume de fixator se deosebesc după momentul folosirii. Cei 4 ml de fixator proaspăt se adaugă peste sediment la începutul fixării, iar proba stă 20–30 de minute la frigider; fixarea se repetă de 2–3 ori, cu centrifugări între ele. Cei 0,5 ml de fixator servesc la resuspendarea finală, din care se face etalarea prin uscare la aer; lama se colorează apoi cu Giemsa 5% sau printr-o tehnică de bandare.",
-"capcana": "Volumul mare fixează sedimentul, iar volumul mic aduce celulele în suspensie pentru lamă; inversate, nu corespund etapelor. Cei 4 ml sunt fixator, nu colorant, iar xilolul servește la clarificarea preparatului deja colorat, înainte de montarea în balsam de Canada."
+"de_ce": "Fixatorul (amestecul care omoară și conservă celulele în forma lor) se folosește de două ori, cu scopuri diferite. Cei 4 ml de fixator proaspăt se adaugă peste sediment la începutul fixării: volumul mare acoperă toate celulele și diluează restul de soluție hipotonă, iar fixarea se repetă de 2–3 ori, cu centrifugări între ele, ca să curețe sedimentul. Cei 0,5 ml servesc la resuspendarea finală: volumul mic lasă o suspensie concentrată, din care câteva picături pe lamă dau destule metafaze. Lama uscată la aer se colorează apoi cu Giemsa 5% sau printr-o tehnică de bandare.",
+"capcana": "Criteriul: volumul mare fixează și spală, volumul mic concentrează celulele pentru lamă. Inversate, cei 0,5 ml n-ar ajunge să fixeze tot sedimentul, iar 4 ml la etalare ar dilua celulele atât de mult încât pe lamă ar cădea prea puține metafaze. Cei 4 ml sunt fixator, nu colorant; xilolul clarifică preparatul deja colorat, înainte de montarea în balsam de Canada."
 },
 {
 "id": "pascanu2005:c2:g022",
@@ -117,7 +117,7 @@
 {
 "id": "pascanu2005:c2:g024",
 "de_ce": "Cultura trebuie să hrănească limfocitele și să le țină sterile până la recoltarea mitozelor. Mediul de cultură, cel mai folosit fiind RPMI-1640, conține aminoacizi, vitamine și săruri minerale; se adaugă ser (fetal de vițel sau uman) și un antibiotic în concentrație bacteriostatică, adică una care oprește înmulțirea germenilor. pH-ul se menține între 6,8 și 7,2.",
-"capcana": "Intervalul 7,2–7,8 e deplasat în sus: 7,2 e limita de sus din carte, nu cea de jos."
+"capcana": "Intervalul 7,2–7,8 se alege dacă te gândești la pH-ul sângelui, ușor alcalin (în jur de 7,4). Cartea cere pentru cultura de limfocite intervalul 6,8–7,2, adică neutru spre ușor acid; 7,2 e limita de sus a acestui interval, nu cea de jos."
 },
 {
 "id": "pascanu2005:c2:g025",
@@ -151,13 +151,13 @@
 },
 {
 "id": "pascanu2005:c2:g031",
-"de_ce": "Figura 5 a cărții arată pașii în ordine. Din cromozom se ia dublul helix de ADN, care prin denaturare se desface în două catene; sonda marcată cu fluorocrom e și ea monocatenară. Sonda se împerechează cu catena țintă a cărei secvență îi este complementară (hibridizarea probei), iar la final semnalul fluorescent arată pe cromozom locul unde s-a fixat.",
-"capcana": "Sonda nu se poate împerechea cu un dublu helix intact: catenele trebuie întâi desfăcute. Împerecherea se face între secvențe complementare, nu identice, iar sonda se leagă de catena expusă a țintei, nu de un duplex refăcut între cele două catene ale țintei. Semnalul se citește abia după hibridizare."
+"de_ce": "Figura 5 a cărții arată pașii în ordine. Hibridizarea se bazează pe complementaritate: o catenă de ADN se împerechează doar cu catena a cărei secvență îi corespunde pereche cu pereche, A în fața lui T și G în fața lui C. De aceea dublul helix de ADN din cromozom se desface întâi prin denaturare în două catene, iar sonda marcată cu fluorocrom, tot monocatenară, se împerechează cu catena țintă complementară (hibridizarea). La final, semnalul fluorescent arată pe cromozom locul unde s-a fixat sonda.",
+"capcana": "O secvență identică cu sonda are aceleași baze în aceeași ordine, deci în fața lui A ar sta tot A: nu se pot forma perechi, așa că sonda nu se leagă. Sonda nu se poate împerechea nici cu un dublu helix intact, pentru că bazele lui sunt deja ocupate în perechi; catenele trebuie întâi desfăcute. Dacă cele două catene ale țintei se reunesc între ele, sonda nu mai are unde să se lege, iar semnalul se citește abia după hibridizare."
 },
 {
 "id": "pascanu2005:c2:g032",
 "de_ce": "Cartea dă pentru sonda specifică un ADN monocatenar de circa 40 kb (kilobaze, adică mii de nucleotide). Valoarea se reține ca atare; ajută să știi că e mult sub mărimea unei benzi cromozomiale vizibile la microscop, care are milioane de nucleotide, de aceea FISH poate arăta deleții submicroscopice.",
-"capcana": "Variantele greșite schimbă ordinul de mărime (4 sau 400 kb) ori înjumătățesc sau dublează valoarea din carte (20 sau 80 kb)."
+"capcana": "Aici nu există un mecanism, doar valoarea din carte: sonda are zeci de kilobaze, circa 40. Variantele de 4 și 400 kb greșesc ordinul de mărime (unități sau sute de kilobaze în loc de zeci), iar 20 și 80 kb sunt jumătatea și dublul cifrei; reperul care le exclude pe toate este „patru zeci de kilobaze”, mult sub milioanele de nucleotide ale unei benzi vizibile la microscop."
 },
 {
 "id": "pascanu2005:c2:g033",
@@ -231,8 +231,8 @@
 },
 {
 "id": "pascanu2005:c2:g047",
-"de_ce": "Lamele se compară după trei criterii separate: numărul de metafaze, dispersia cromozomilor și claritatea lor. Criteriile nu depind unul de altul: o lamă poate avea multe metafaze cu cromozomi neclari, iar alta puține metafaze, dar bine dispersate, în care cromozomii se deosebesc ușor.",
-"capcana": "Dispersia mai mare nu e mereu mai bună: cromozomii împrăștiați pe o suprafață prea mare pot proveni din celule diferite. Claritatea unui câmp nu spune câte metafaze are lama."
+"de_ce": "Lamele se compară după trei criterii separate: numărul de metafaze, dispersia cromozomilor și claritatea lor. Ele sunt independente pentru că depind de etape diferite ale preparării: numărul de metafaze ține de cât de bine s-au divizat celulele în cultură și de oprirea lor cu colchicină, dispersia (cât de departe stau cromozomii unii de alții) ține de hipotonizare și etalare, iar claritatea (cât de net se văd conturul și structura cromozomilor) ține de fixare și colorare. De aceea o lamă poate avea multe metafaze cu cromozomi neclari, iar alta puține metafaze, dar bine dispersate, în care cromozomii se deosebesc ușor.",
+"capcana": "Dispersia mai mare nu înseamnă claritate mai bună: dispersia spune doar cât de despărțiți sunt cromozomii, nu cât de net se văd, iar cromozomii împrăștiați pe o suprafață prea mare pot proveni din celule diferite, deci strică analiza. Nici claritatea bună a unui câmp nu spune câte metafaze are lama: numărul vine din cultură, claritatea din fixare și colorare."
 },
 {
 "id": "pascanu2005:c2:g048",
