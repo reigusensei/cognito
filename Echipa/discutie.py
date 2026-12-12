@@ -398,12 +398,14 @@ def apeleaza_agent(radacina, agent, prompt, sesiune, timp):
         model = model_codex(mediu, citit["sesiune"] or sesiune)
         if isinstance(model, str) and MODEL_VALID.fullmatch(model):
             citit["model"] = model
+    # Un răspuns terminat bine rămâne răspunsul, chiar dacă pe drum a apărut un avertisment de tip 429 (sarcina 149).
+    if (not expirat and proces.returncode == 0 and isinstance(citit["rezultat"], str)
+            and citit["rezultat"].strip()):
+        return "gata", citit["rezultat"], citit
     if citit["limita"]:
         return "cota", citit["limita"], citit
     if expirat:
         return "expirat", "Timpul de răspuns a expirat. Poți întreba din nou.", citit
-    if proces.returncode == 0 and isinstance(citit["rezultat"], str) and citit["rezultat"].strip():
-        return "gata", citit["rezultat"], citit
     return "eroare", citit.get("diagnostic") or erori.strip() or "Agentul s-a oprit fără răspuns.", citit
 
 

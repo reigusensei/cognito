@@ -53,6 +53,8 @@ if "EXPIRA" in mesaj:
 if "EȘEC LA RELUARE" in mesaj and resume:
     print("session not found", file=sys.stderr)
     raise SystemExit(1)
+if "AVERTISMENT" in mesaj:
+    print("WARN stream error: HTTP 429 rate limited, retrying in 2s", file=sys.stderr)
 if "COTA" in mesaj:
     if agent == "claude":
         emit(type="result", is_error=True, subtype="error_during_execution", errors=[COTA])
@@ -204,6 +206,12 @@ class ProbeDiscutie(unittest.TestCase):
         self.assertIn("Timpul de răspuns a expirat", r["text"])
         self.dis.trimite("COTA", ["claude"], fir)
         self.assertEqual(self.raspunsuri(fir)[-1]["text"], COTA)
+
+    def test_avertismentul_429_nu_inlocuieste_raspunsul_bun(self):
+        # Sarcina 149: un răspuns terminat bine rămâne răspunsul, chiar cu o linie de tip 429 în stderr.
+        fir = self.dis.trimite("AVERTISMENT", list(AGENTI))["fir"]
+        for m in self.raspunsuri(fir):
+            self.assertEqual((m["stare"], m["text"]), ("gata", m["autor"] + TEXT_INTEGRAL))
 
     def test_nume_cale_si_limite(self):
         fir = self.dis.trimite("../ /\t\x00 😺 Întrebare / #1", ["codex"])["fir"]
