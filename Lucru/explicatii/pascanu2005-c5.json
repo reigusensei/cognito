@@ -1,162 +1,162 @@
 [
 {
 "id": "pascanu2005-c5-g01",
-"de_ce": "Anomaliile cromozomilor sexuali pot fi numerice sau structurale, omogene sau în mozaic. Dau frecvent disgenezie gonadală și sterilitate.",
-"capcana": "Dezvoltarea fizică și psihică este în general mai puțin afectată decât în sindroamele autozomale, nu mai mult."
+"de_ce": "Heterozomii sunt cromozomii sexuali, X și Y. Anomalia lor poate fi numerică (un cromozom sexual în plus sau în minus) sau structurală (un cromozom sexual cu un segment pierdut sau rearanjat) și poate fi omogenă (în toate celulele) sau în mozaic (doar într-una din liniile celulare ale aceluiași individ). Cartea descrie aceste sindroame ca mai puțin severe decât cele autozomale, dar cu disgenezie gonadală (gonade dezvoltate anormal, nefuncționale) și sterilitate frecvente. Explicația din literatură: un X în plus este în mare parte inactivat, iar Y are puține gene, așa că dezechilibrul de doză genică este mai mic decât la un autozom în plus.",
+"capcana": "Gravitatea e inversată: dezvoltarea fizică și psihică este mai puțin afectată decât în sindroamele autozomale (trisomiile 21, 18, 13), nu mai mult. Ce suferă frecvent în aceste sindroame sunt gonadele și fertilitatea, nu dezvoltarea generală."
 },
 {
 "id": "pascanu2005-c5-g02",
-"de_ce": "Incidența se raportează la nou-născutele de sex feminin: 15.000 / 3.000 = 5 și 15.000 / 2.500 = 6 cazuri. Cei 95% sunt pierderi embrionare: din 200 de embrioni cu monosomie X se pierd aproximativ 190.",
-"capcana": "Numitorul sunt fetele, nu toți nou-născuții. 95% nu este ponderea cariotipului 45,X printre fetele cu Turner."
+"de_ce": "Monosomia X înseamnă lipsa unui cromozom X (formula 45,X). Incidența de 1/2.500–1/3.000 se raportează doar la nou-născutele de sex feminin, pentru că sindromul apare numai la fete: 15.000 / 3.000 = 5 și 15.000 / 2.500 = 6 cazuri. Procentul de 95% descrie altceva: embrionii cu monosomie X sunt avortați spontan în 95% din cazuri, deci din 200 se pierd circa 190 și ajung la naștere circa 10.",
+"capcana": "Numitorul este numărul de fete, nu totalul nașterilor. Cei 95% sunt pierderi embrionare, nu proporția cariotipului 45,X printre fetele născute cu Turner (aceea este de 50–60%). 5–6 cazuri corespund la 15.000 de fete, nu la 1.500, unde estimarea ar fi sub un caz."
 },
 {
 "id": "pascanu2005-c5-g03",
-"de_ce": "Un test Barr cu valoare redusă apare și în mozaic, și în monosomia parțială, deci nu le deosebește. Tipul anomaliei îl arată cariotipul.",
-"capcana": "În forma omogenă 45,X testul Barr este negativ, nu redus."
+"de_ce": "Testul Barr caută cromatina X, adică corpusculul Barr: un cromozom X inactivat, condensat lângă membrana nucleară; o celulă are atâția corpusculi câți X are, minus unul. În 45,X omogen nu există un al doilea X, deci testul este negativ la toate cazurile. Valori reduse apar în două situații diferite: în mozaic (al doilea X există doar în celulele liniei normale, de exemplu 45,X/46,XX) și în monosomia parțială (al doilea X există, dar e modificat structural). Pentru că ambele dau același rezultat, tipul anomaliei îl stabilește cariotipul, esențial pentru diagnosticul de certitudine.",
+"capcana": "Un test redus nu înseamnă 45,X omogen: acolo testul este negativ. Tocmai de aceea un test negativ nu exclude monosomia omogenă, ci este rezultatul ei. Testul nu deosebește mozaicul de monosomia parțială, iar cariotipul nu se face doar după un test negativ: este necesar pentru certitudine în orice caz suspect."
 },
 {
 "id": "pascanu2005-c5-g04",
-"de_ce": "Bara oblică separă linii celulare: 45,X/46,XX este mozaic cu două linii, 45,X/46,XX/47,XXX are trei. Deleția Xp este o anomalie structurală.",
-"capcana": "45,X singur este o singură linie. Un X inelar este o anomalie structurală, nu un mozaic."
+"de_ce": "În formula cariotipului, bara oblică separă liniile celulare ale aceluiași individ: fiecare formulă dintre bare este o populație de celule cu alt cariotip, iar două sau mai multe linii înseamnă mozaic. 45,X/46,XX are două linii, 45,X/46,XX/47,XXX are trei. Deleția Xp (pierderea unui segment din brațul scurt al lui X), izocromozomul X (un X format din două brațe lungi sau din două brațe scurte) și cromozomul inelar (un X care și-a pierdut capetele și s-a închis în inel) sunt anomalii structurale: schimbă forma unui cromozom, nu numărul de linii celulare.",
+"capcana": "45,X fără bară este o singură linie, monosomia omogenă, nu un mozaic. Un X inelar este o modificare de structură și poate exista în toate celulele; mozaicul cere cel puțin două linii celulare diferite, scrise cu bară."
 },
 {
 "id": "pascanu2005-c5-g05",
-"de_ce": "Fiecare gamet aduce 22 de autozomi, deci 44. Ovocitul aduce un X, spermatozoidul niciun heterozom. Total: 45,X.",
-"capcana": "44 este doar numărul autozomilor; X trebuie adăugat."
+"de_ce": "Autozomii sunt cromozomii nesexuali (22 într-un gamet, 44 într-o celulă diploidă), iar heterozomii sunt cromozomii sexuali X și Y. Formula cariotipului începe cu numărul total de cromozomi, apoi scrie heterozomii: 22 + 22 = 44 de autozomi, plus singurul X adus de ovocit, dau 45 de cromozomi, adică 45,X. Gametul patern fără heterozom este mecanismul dat de carte pentru peste jumătate din cazurile de 45,X omogen: nondisjuncție (cromozomii nu se separă) sau întârziere anafazică (cromozomul rămâne în urmă și se pierde) în meioza paternă.",
+"capcana": "44 este doar numărul autozomilor; numărul din formulă este totalul, deci X-ul se adună (45, nu 44). 46,XX sau 46,XY ar cere un heterozom și de la tată, iar 47,XXX trei X; aici spermatozoidul nu aduce niciunul."
 },
 {
 "id": "pascanu2005-c5-g06",
-"de_ce": "Pierderea brațului scurt (Xp) se leagă de hipostatură și malformații. Pierderea brațului lung (Xq) se leagă de disfuncția gonadică.",
-"capcana": "Nu le inversa: statura ține de Xp, gonadele de Xq."
+"de_ce": "Xp este brațul scurt al cromozomului X, iar Xq brațul lung. Cartea leagă pierderea brațului scurt de hipostatură (statură mică) și malformații congenitale, iar pierderea brațului lung de disfuncția gonadică. Explicația din literatură: pe Xp se află gena SHOX, iar o singură copie a ei nu ajunge pentru creșterea normală a oaselor; pe Xq se află regiuni necesare funcției ovariene.",
+"capcana": "Asocierile nu sunt simetrice: hipostatura și malformațiile țin de Xp, disfuncția gonadică de Xq. Pierderea Xp nu păstrează statura normală, iar disfuncția gonadică nu este atribuită de carte lui Xp."
 },
 {
 "id": "pascanu2005-c5-g07",
-"de_ce": "Înainte de pubertate, semnul cardinal este retardul de creștere, care poate ajunge la −3 deviații standard. Pot apărea pterygium coli, metacarpianul IV scurt (semnul Archibald) și rinichiul în potcoavă.",
-"capcana": "Semnul cardinal este statura mică, nu pubertatea precoce."
+"de_ce": "Înainte de pubertate, semnul cardinal (cel pe care se sprijină diagnosticul) este retardul major de creștere, care poate ajunge la −3 DS, adică trei deviații standard sub media pentru vârstă și sex; fără hormon de creștere, talia finală nu depășește 145 cm. Pe lângă el pot apărea, inconstant, multe anomalii: pterygium coli (pliu de piele pe fețele laterale ale gâtului), semnul lui Archibald (metacarpianul IV scurtat), rinichi în potcoavă (cei doi rinichi uniți într-o singură masă).",
+"capcana": "Pubertatea nu este precoce, ci absentă sau incompletă: ovarele sunt înlocuite de bandelete fibroase și nu produc estrogeni, lucru care devine vizibil abia la vârsta pubertății. Semnele somatice sunt inconstante, deci lipsa unuia nu exclude sindromul."
 },
 {
 "id": "pascanu2005-c5-g08",
-"de_ce": "Ovarul disgenetic nu produce estrogeni, iar hipofiza răspunde cu LH și FSH crescute (hipogonadism hipergonadotrop). De aici: amenoree primară, sterilitate primară și caractere sexuale secundare slab dezvoltate.",
-"capcana": "Celulele germinale lipsesc sau sunt puține; nu proliferează. Estrogenii sunt scăzuți, gonadotropinele crescute, nu invers."
+"de_ce": "Disgenezia ovariană înseamnă că ovarele nu se dezvoltă normal: celulele germinale sunt puține sau lipsesc, iar ovarele sunt înlocuite cu bandelete fibroase. Fără foliculi nu se produc estrogeni, deci la pubertate caracterele sexuale secundare lipsesc sau sunt slab dezvoltate (amastie sau hipomastie, organe genitale externe de tip infantil) și apare amenoree primară (menstruația nu a apărut niciodată) cu sterilitate primară. Estrogenii scăzuți nu mai frânează hipofiza, așa că LH și FSH cresc: hipogonadism hipergonadotrop, adică gonadă insuficientă cu gonadotropine mari.",
+"capcana": "Celulele germinale sunt hipoplazice sau absente; nu proliferează. Profilul cu estrogeni crescuți și LH, FSH scăzute este inversul: defectul e în ovar, nu în hipofiză, deci gonadotropinele cresc."
 },
 {
 "id": "pascanu2005-c5-g09",
-"de_ce": "Inteligența generală este normală sau la limita de jos a normalului, dar pot exista dificultăți de percepție spațială și de abstractizare.",
-"capcana": "Aceste dificultăți apar chiar cu inteligență normală. Deficitul auditiv este posibil, dar nu obligatoriu și nu e exclus."
+"de_ce": "Cartea descrie în sindromul Turner o inteligență normală sau la limita inferioară a normalului, cu scăderea percepției spațiale și a capacității de abstractizare. Deci un nivel intelectual general normal poate coexista cu deficite în aptitudini specifice. Deficitele auditive sunt o manifestare separată, doar posibilă.",
+"capcana": "Dificultățile spațiale nu cer o inteligență scăzută: sunt descrise tocmai alături de inteligența normală. Abstractizarea este scăzută, nu peste medie. Deficitul auditiv nu este exclus de inteligența normală și nici impus de dificultățile spațiale: este posibil, independent de ele."
 },
 {
 "id": "pascanu2005-c5-g10",
-"de_ce": "În copilărie pot apărea complicații ale malformațiilor cardiace sau renale. Tratamentul începe cu hormon de creștere; substituția estro-progestativă vine în perioada peripubertară. La adult sunt mai frecvente hipertensiunea, tiroiditele autoimune și obezitatea.",
-"capcana": "Ordinea: întâi hormonul de creștere, apoi estro-progestativele. Obezitatea este mai frecventă, nu mai rară."
+"de_ce": "Cartea dă evoluția pe etape. În copilărie, complicațiile vin din malformațiile cardiace sau renale. Diagnosticul precoce permite întâi tratamentul cu hormon de creștere, apoi, în jurul pubertății, substituția estro-progestativă (estrogeni și progestative care înlocuiesc hormonii pe care ovarul nu îi produce). Ordinea contează pentru că estrogenii grăbesc închiderea cartilajelor de creștere, după care hormonul de creștere nu mai poate crește talia. La adult sunt mai frecvente decât în populația generală HTA, obezitatea, diabetul zaharat non-insulinodependent și tiroiditele autoimune.",
+"capcana": "Substituția estro-progestativă nu vine înaintea hormonului de creștere, ci după el. Obezitatea este mai frecventă, nu mai rară: cartea notează o ușoară tendință la obezitate încă din copilărie."
 },
 {
 "id": "pascanu2005-c5-g11",
-"de_ce": "Ecografia dă semnele de alarmă (malformații cardiace sau renale, hidrops). Confirmarea o dă cariotipul, pe culturi de celule amniotice.",
-"capcana": "Niciun semn ecografic nu confirmă singur. Dozările hormonale nu înlocuiesc cariotipul."
+"de_ce": "Ecografia nu vede cromozomii; ea dă semne de alarmă care justifică testul: hidrops fetalis (acumulare de lichid în țesuturile și cavitățile fătului), malformații cardiace sau renale. Confirmarea cere cariotipul, iar pentru el sunt necesare celule în diviziune: de aceea celulele fetale din lichidul amniotic se pun în cultură, apoi li se analizează cromozomii.",
+"capcana": "Hidropsul ridică suspiciunea, dar apare și în alte boli, deci nu confirmă singur monosomia X. Cariotipul este testul de confirmare, nu un semn ecografic. LH și FSH apar în descrierea pubertății, când insuficiența ovariană devine evidentă; nu sunt o cale de confirmare prenatală și nu înlocuiesc cariotipul."
 },
 {
 "id": "pascanu2005-c5-g12",
-"de_ce": "Hipostatura și gâtul palmat apar și în Noonan, și în Turner. Spre Noonan orientează stenoza pulmonară și lipsa disgeneziei gonadale.",
-"capcana": "Gâtul palmat nu exclude Noonan; este o trăsătură comună."
+"de_ce": "Sindromul Noonan are un fenotip asemănător cu Turner: hipostatură, facies, gât palmat. Diferențele din carte: în Noonan malformațiile cardiace sunt mai severe (stenoză pulmonară, defect septal ventricular), retardul mental e mai frecvent și lipsește disgenezia gonadală. Malformațiile cardiace din Turner sunt altele (valvă aortică bicuspidă, coarctație de aortă, stenoză aortică), deci stenoza pulmonară și gonadele normale orientează spre Noonan. Hipostatura, fiind comună, nu deosebește singură sindroamele; diferențierea vine din ansamblul semnelor.",
+"capcana": "Gâtul palmat nu exclude Noonan: este una dintre asemănări. Semnele comune (hipostatura, gâtul palmat) nu deosebesc sindroamele; le deosebesc tipul malformației cardiace și starea gonadelor."
 },
 {
 "id": "pascanu2005-c5-g13",
-"de_ce": "Două formule înseamnă două linii celulare, deci mozaic 46,XX/47,XXX. Linia 47,XXX are un X în plus.",
-"capcana": "Testul Barr pozitiv apare și în forma omogenă, deci nu dovedește singur mozaicul."
+"de_ce": "Un corpuscul Barr este un cromozom X inactivat; o celulă are atâția corpusculi câți X are, minus unul. Linia 46,XX are deci un corpuscul, iar linia 47,XXX doi, pentru că are un X în plus. Două formule găsite la cariotip înseamnă două linii celulare la același individ, adică mozaic 46,XX/47,XXX.",
+"capcana": "Corpusculii Barr singuri nu dovedesc mozaicul: cartea descrie celule cu unul sau doi corpusculi Barr în trisomia X în general, fie omogenă, fie în mozaic. Mozaicul îl arată cariotipul, iar linia 46,XX exclude forma omogenă. X-ul suplimentar este în linia 47,XXX, nu în 46,XX."
 },
 {
 "id": "pascanu2005-c5-g14",
-"de_ce": "În meioza I se separă omologii. Dacă cei doi X merg la același pol, ovulul primește fie doi X, fie niciunul. Cu un spermatozoid X rezultă trei X, respectiv un singur X.",
-"capcana": "Meioza II separă cromatidele, deci nu repară eroarea din meioza I."
+"de_ce": "Nondisjuncția înseamnă că doi cromozomi sau două cromatide care trebuiau să se separe ajung la același pol. În meioza I se separă omologii (cei doi X ai mamei); dacă nu se separă, o celulă primește ambii X, cealaltă niciunul. Meioza II separă doar cromatidele surori ale fiecărui cromozom, deci ovulul din celula cu doi X păstrează câte o cromatidă din fiecare: doi X. Cu X-ul spermatozoidului rezultă trei X (47,XXX); dacă ovulul nu are X, zigotul are doar X-ul patern (45,X). Cartea dă nondisjuncția din meioza I maternă drept cauză în 90% din cazurile de trisomie X.",
+"capcana": "Meioza II normală nu corectează eroarea: ea împarte cromatidele fiecărui X, dar nu mai separă cei doi omologi care au intrat împreună în aceeași celulă. Eroarea din meioza I privește omologii, nu cromatidele surori."
 },
 {
 "id": "pascanu2005-c5-g15",
-"de_ce": "Trisomia X are un fenotip variabil: talie înaltă, dificultăți de limbaj, dismorfie discretă și nespecifică, tulburări menstruale.",
-"capcana": "Aspectul clinic nu deosebește forma omogenă de mozaic (asta o face cariotipul), iar lipsa dismorfiei nu exclude diagnosticul."
+"de_ce": "Trisomia X are un fenotip polimorf (variază mult de la o pacientă la alta), fără modificări majore caracteristice, așa că tabloul clinic doar sugerează diagnosticul. Cartea enumeră talia peste medie, tulburările de vorbire și de învățare, un sindrom dismorfic facial necaracteristic (de exemplu hipertelorism, adică ochi mai depărtați decât normal) și tulburări menstruale, printre care ciclurile neregulate. Confirmarea și tipul anomaliei le dă cariotipul.",
+"capcana": "Clinica nu deosebește trisomia omogenă de mozaicul 46,XX/47,XXX; liniile celulare se văd doar la cariotip. Lipsa unei dismorfii evidente nu exclude trisomia X, pentru că modificările sunt minore și necaracteristice."
 },
 {
 "id": "pascanu2005-c5-g16",
-"de_ce": "În 47,XXX fertilitatea variază: unele paciente sunt fertile, altele sterile.",
-"capcana": "Cariotipul nu impune sterilitatea. Fertilitatea nu arată că există o linie 46,XX. Ciclurile neregulate nu înseamnă sterilitate."
+"de_ce": "În trisomia X cartea descrie ambele situații: unele paciente au sterilitate sau avorturi spontane repetate, dar de multe ori aceste femei sunt fertile și pot avea copii normali, cu trisomie X sau cu sindrom Klinefelter. Fenotipul polimorf înseamnă tocmai că aceeași formulă 47,XXX are consecințe diferite la paciente diferite.",
+"capcana": "Formula 47,XXX nu impune sterilitatea. Fertilitatea nu arată că există o linie 46,XX: cartea descrie femei fertile fără să lege fertilitatea de mozaic. Ciclurile neregulate sunt o tulburare menstruală, distinctă de sterilitate, iar o sarcină anterioară nu exclude avorturi ulterioare."
 },
 {
 "id": "pascanu2005-c5-g17",
-"de_ce": "Incidența se raportează doar la băieți: 6.000 / 600 = 10 și 6.000 / 500 = 12 cazuri. Multe cazuri au semne discrete și rămân nediagnosticate.",
-"capcana": "Nu aduna și fetele la numitor (ar ieși 20–24). Estimarea include și formele greu de recunoscut."
+"de_ce": "Incidența este raportul dintre numărul de cazuri și numărul de nou-născuți din grupul la care se referă; pentru Klinefelter grupul sunt băieții, pentru că sindromul apare doar la sexul masculin. Deci 6.000 / 600 = 10 (limita inferioară) și 6.000 / 500 = 12 (limita superioară). Cartea adaugă că multe cazuri rămân nediagnosticate din cauza modificărilor fenotipice reduse, așa că diagnosticele puse pot fi mai puține decât cazurile estimate.",
+"capcana": "Fetele nu intră în calcul: cu toți cei 12.000 de nou-născuți ar ieși 20–24, adică dublul. Estimarea privește toate cazurile, inclusiv pe cele greu de recunoscut clinic, nu doar formele evidente."
 },
 {
 "id": "pascanu2005-c5-g18",
-"de_ce": "Cazul I: X și Y nu s-au separat în meioza I paternă; spermatozoidul XY plus ovulul X dau un zigot 47,XXY. Cazul II: eroarea apare într-o mitoză a embrionului, așa că rămân și celule 46,XY: mozaic.",
-"capcana": "În cazul II, linia 47,XXY nu exista înainte de prima mitoză."
+"de_ce": "Cazul I este o eroare în meioza I paternă: X și Y, care în această diviziune trebuie să se separe, rămân împreună, iar spermatozoidul XY plus ovulul X dau din start un zigot 47,XXY; cartea spune că în 60% din cazurile de Klinefelter X-ul suplimentar vine de la tată pe această cale. Cazul II este o nondisjuncție mitotică: zigotul e normal, 46,XY, iar eroarea apare la o diviziune a embrionului, deci doar descendenții celulei afectate au 47,XXY. Celulele neimplicate continuă linia 46,XY, iar individul devine mozaic.",
+"capcana": "În cazul II, linia 47,XXY nu exista la fecundare și nici înainte de prima mitoză: apare abia după eroare. Mozaicul nu vine dintr-un gamet anormal, ci dintr-o greșeală de diviziune după fecundare."
 },
 {
 "id": "pascanu2005-c5-g19",
-"de_ce": "46,XY/47,XXY este un mozaic. Liniile diferă printr-un X: prima are un X, a doua doi. Fiecare are un singur Y.",
-"capcana": "Nu este formă omogenă. Diferența este un X, nu un Y. Nicio linie nu are trei X."
+"de_ce": "Testul cromatinei X caută corpusculi Barr (X inactivați; numărul lor este numărul de X minus unu), iar testul cromatinei Y caută corpusculul F (porțiunea brațului lung al lui Y care devine fluorescentă la colorarea cu quinacrină). Ambele pozitive arată doar că există celule cu un X în plus și cu Y, nu câte linii sunt. Cariotipul 46,XY/47,XXY are două linii, despărțite de bară: una normală, cu un X, și una cu doi X; amândouă au un singur Y. Este forma de mozaic descrisă de carte ca cea mai frecventă.",
+"capcana": "Forma omogenă ar fi 47,XXY singur, fără linia 46,XY. Liniile diferă printr-un X, nu printr-un Y. 48,XXXY și 49,XXXXY au trei, respectiv patru X, mai mulți decât linia 47,XXY; cartea le descrie separat, cu dismorfie și retard mai severe pe măsură ce crește numărul de X. Testele pozitive nu spun câți X are linia cea mai încărcată."
 },
 {
 "id": "pascanu2005-c5-g20",
-"de_ce": "În Klinefelter, la pubertate testiculele sunt mici și ferme, dar penisul are dimensiuni normale (disociație peno-orhitică). Dislexia poate apărea cu inteligență normală. Ginecomastia apare doar la aproximativ o treime dintre adolescenți.",
-"capcana": "Statura înaltă singură nu pune diagnosticul. Testiculele sunt mici și ferme, nu mari și moi."
+"de_ce": "La pubertate, în Klinefelter testiculele sunt mici (lungimea nu depășește 3 cm) și ferme, pentru că tubii seminiferi, care dau cea mai mare parte din volumul testiculului, se hialinizează. Penisul este de obicei mic, dar poate fi de dimensiuni normale: aceasta este disociația peno-orhitică (penis normal, testicule mici). Dezvoltarea intelectuală este normală în majoritatea cazurilor, dar pot exista tulburări de învățare cu dislexie (dificultate specifică de citire). Ginecomastia (sâni dezvoltați la băiat) apare doar la o treime din adolescenți, deci lipsa ei nu exclude sindromul.",
+"capcana": "Statura înaltă din copilărie doar ridică suspiciunea; cartea spune că înainte de pubertate diagnosticul clinic este dificil. Testiculele tipice sunt mici și ferme, nu mari și moi."
 },
 {
 "id": "pascanu2005-c5-g21",
-"de_ce": "Celulele Leydig produc testosteron: afectarea lor scade testosteronul. Tubii seminiferi produc spermatozoizi: hialinizarea lor poate duce la azoospermie.",
-"capcana": "Testosteronul scade, iar gonadotropinele cresc, nu invers."
+"de_ce": "Testiculul are două compartimente cu funcții diferite. Celulele Leydig, situate între tubi, produc testosteron; degenerescența lor îl scade (la adult, sub jumătate din valoarea normală). Tubii seminiferi produc spermatozoizi; hialinizarea lor (înlocuirea țesutului tubular cu material fibros, fără celule) duce la azoospermie, adică lipsa spermatozoizilor din ejaculat, și la sterilitate primară definitivă. Testosteronul scăzut nu mai frânează hipofiza, așa că gonadotropinele cresc: hipogonadism hipergonadotrop.",
+"capcana": "Afectarea Leydig scade testosteronul, nu îl crește. Gonadotropinele sunt crescute, nu suprimate, pentru că defectul este în testicul, nu în hipofiză. Tubii hialinizați nu păstrează spermatogeneza."
 },
 {
 "id": "pascanu2005-c5-g22",
-"de_ce": "Gonadotropinele arată unde este defectul. Testosteron scăzut cu gonadotropine crescute: testiculul nu răspunde (insuficiență primară, ca în Klinefelter). Testosteron scăzut cu gonadotropine scăzute și anosmie: lipsește stimularea centrală (Kallmann).",
-"capcana": "Testosteronul scăzut singur nu localizează defectul. Profilul hormonal nu stabilește cariotipul."
+"de_ce": "Testosteronul scăzut arată doar că gonada funcționează insuficient; locul defectului îl arată gonadotropinele (LH, FSH), hormonii hipofizari care stimulează testiculul. Dacă sunt crescute, hipofiza stimulează, dar testiculul nu răspunde: insuficiență testiculară primară (hipogonadism hipergonadotrop), ca în Klinefelter. Dacă sunt scăzute, lipsește stimularea centrală: hipogonadism hipogonadotrop. Anosmia (pierderea mirosului) alături de acest profil orientează spre sindromul Kallmann, din diagnosticul diferențial al cărții; în literatură, Kallmann este un deficit hipotalamic de GnRH legat de dezvoltarea anormală a căilor olfactive.",
+"capcana": "Testosteronul scăzut singur nu localizează defectul, fiind scăzut în ambele profiluri. Localizarea inversată vine din citirea greșită a gonadotropinelor: crescute înseamnă testicul, scăzute înseamnă centru. Profilul hormonal nu stabilește cariotipul 47,XXY; formula o dă doar analiza cromozomială."
 },
 {
 "id": "pascanu2005-c5-g23",
-"de_ce": "Substituția androgenică începe la 11–12 ani, ca să prevină efectele lipsei de testosteron, și durează toată viața. Speranța de viață este normală.",
-"capcana": "Diabetul este mai frecvent la adulți, nu mai rar. Bronșita cronică apare la adult, nu în copilărie."
+"de_ce": "În Klinefelter speranța de viață este normală, dar testiculul nu produce destul testosteron niciodată, așa că substituția androgenică (testosteron administrat) se face pe toată durata vieții. Cartea o începe la 11–12 ani, vârsta pubertății, ca să prevină multe aspecte generate de lipsa testosteronului, de exemplu absența caracterelor sexuale secundare și conformația corporală de tip feminin. La adulți, diabetul zaharat și bronșita cronică sunt mai frecvente.",
+"capcana": "Diabetul este mai frecvent la adulți, nu mai rar. Bronșita cronică este descrisă la adulți, nu ca particularitate a copilăriei."
 },
 {
 "id": "pascanu2005-c5-g24",
-"de_ce": "Riscul de recurență este cel din populația generală. Cei 30% sunt cazurile corelate cu vârsta maternă crescută.",
-"capcana": "30% nu este un risc de recurență."
+"de_ce": "Riscul de recurență este probabilitatea ca un alt copil al acelorași părinți să aibă aceeași boală. În Klinefelter cartea îl dă egal cu cel din populația generală: cazul vine dintr-o nondisjuncție accidentală la formarea unui gamet, nu dintr-o anomalie pe care părinții o poartă în cariotip. Cei 30% sunt altceva: proporția cazurilor de Klinefelter corelate cu vârsta maternă.",
+"capcana": "30% nu este un risc de recurență, ci partea din cazuri legată de vârsta maternă; nici riscul nu este dublu față de populație. O mamă tânără nu exclude recurența: majoritatea cazurilor nu sunt legate de vârsta maternă, iar riscul populațional rămâne."
 },
 {
 "id": "pascanu2005-c5-g25",
-"de_ce": "Se numără doar băieții: 1.700 / 850 = 2 cazuri. Mulți bărbați XYY arată obișnuit, deci sunt greu de depistat.",
-"capcana": "Nu aduna fetele la numitor (ar ieși 4). Inteligența normală nu exclude condiția."
+"de_ce": "Sindromul XYY apare doar la băieți, deci incidența de 1/850 se aplică celor 1.700 de băieți: 1.700 / 850 = 2 cazuri. Cartea spune că diagnosticul este dificil pentru că aspectul fenotipic este deseori normal, iar dezvoltarea intelectuală este normală; de aceea multe cazuri nu sunt depistate clinic.",
+"capcana": "Cu fetele adunate în calcul ar ieși 4 cazuri, dublul estimării. Inteligența normală nu exclude XYY: este descrierea obișnuită, cu un coeficient de inteligență cu 10–15 puncte sub al rudelor. Nu există un fenotip constant, deci depistarea clinică nu poate fi completă."
 },
 {
 "id": "pascanu2005-c5-g26",
-"de_ce": "Un spermatozoid cu doi Y apare când cromatidele surori ale lui Y nu se separă în meioza II. Cu ovulul X rezultă 47,XYY; ambii Y vin de la tată.",
-"capcana": "Dacă X și Y ar fi rămas împreună în meioza I, ar fi rezultat un gamet XY, deci XXY, nu XYY."
+"de_ce": "În meioza I se separă X de Y; aici separarea e normală, deci o celulă primește X, cealaltă Y, fiecare cu două cromatide surori. În meioza II se separă cromatidele surori; dacă cele două cromatide ale lui Y nu se separă (nondisjuncție în meioza II), rezultă un spermatozoid cu doi Y. Ovulul aduce 22 de autozomi și un X, deci zigotul are 44 + X + Y + Y = 47,XYY. Ambii Y sunt paterni, pentru că mama nu are Y; cartea spune că toate cazurile de XYY vin din nondisjuncția în meioza II paternă.",
+"capcana": "Dacă X și Y ar fi rămas împreună în meioza I, spermatozoidul ar fi fost XY, iar zigotul 47,XXY, adică Klinefelter, nu XYY. Formula cere X-ul matern: fără el, zigotul nu ar avea niciun X."
 },
 {
 "id": "pascanu2005-c5-g27",
-"de_ce": "În 47,XYY există un singur X, deci testul Barr este negativ. Cromatina Y este pozitivă, iar cariotipul arată doi cromozomi Y.",
-"capcana": "Testele de cromatină nu înlocuiesc cariotipul: doar el arată al doilea Y."
+"de_ce": "Fiecare test arată altceva. Testul Barr arată X-urile inactivate (un corpuscul pentru fiecare X peste primul); cu un singur X, ca în 47,XYY, este negativ. Testul cromatinei Y arată prezența lui Y și este descris pozitiv. Doar cariotipul numără cromozomii Y și găsește Y-ul suplimentar: 47,XYY.",
+"capcana": "Cromatina Y pozitivă și testul Barr negativ apar și la un bărbat 46,XY, deci aceste teste nu identifică singure XYY. Un test Barr pozitiv cu doi X este profilul Klinefelter, nu XYY. O cromatină Y negativă contrazice rezultatul descris de carte pentru XYY."
 },
 {
 "id": "pascanu2005-c5-g28",
-"de_ce": "Fenotipul XYY este variabil: creștere accelerată și statură înaltă, întârziere de limbaj și deficit de atenție cu inteligență normală, uneori acnee nodulochistică sau sinostoză radioulnară.",
-"capcana": "Lipsa unui semn, de exemplu a acneei, nu pune la îndoială un cariotip deja stabilit."
+"de_ce": "Cartea spune că majoritatea bărbaților XYY nu au modificări caracteristice; semnele descrise sunt doar mai frecvente, nu obligatorii: talie înaltă ca urmare a accelerării creșterii în copilărie, dezvoltare intelectuală normală (cu un coeficient de inteligență cu 10–15 puncte sub al rudelor), întârziere de limbaj, deficit de atenție, acnee nodulochistică la pubertate (acnee severă, cu noduli și chisturi profunde), posibil sinostoză radioulnară (radiusul și ulna unite prin os). Fiecare poate apărea fără celelalte.",
+"capcana": "Absența unui semn, de exemplu a acneei, nu face improbabil un cariotip deja stabilit: semnele sunt inconstante, iar diagnosticul îl dă cariotipul, nu clinica."
 },
 {
 "id": "pascanu2005-c5-g29",
-"de_ce": "Majoritatea bărbaților XYY sunt fertili. La unii, tulburările de spermatogeneză scad fertilitatea, iar la descendenți pot apărea anomalii cromozomiale.",
-"capcana": "Fertilitatea nu infirmă cariotipul, iar cariotipul nu înseamnă azoospermie."
+"de_ce": "Cartea spune că majoritatea bărbaților 47,XYY sunt fertili, deci copiii acestui pacient nu contrazic cariotipul. Uneori apar tulburări ale spermatogenezei (formarea spermatozoizilor) care dau hipofertilitate, adică fertilitate scăzută, nu absentă. Separat de fertilitate, descendenții pot avea diferite anomalii cromozomiale.",
+"capcana": "Fertilitatea nu infirmă formula 47,XYY. Cariotipul nu înseamnă azoospermie (lipsa spermatozoizilor din ejaculat): aceasta este descrisă în Klinefelter, nu în XYY. Un tată fertil nu garantează descendenți cu cariotip normal."
 },
 {
 "id": "pascanu2005-c5-g30",
-"de_ce": "Un lot dintr-o instituție este selectat: cine ajunge acolo nu reprezintă toate persoanele XYY. Riscul se compară corect doar între cohorte urmărite cu aceleași criterii.",
-"capcana": "O proporție mai mare într-un lot selectat nu arată nici cauza, nici riscul individual. Un comportament rar într-o cohortă nu dovedește, fără grup de comparație, că riscul este egal."
+"de_ce": "Cartea spune că date mai vechi sugerau o incidență crescută a XYY printre indivizii instituționalizați și delincvenți, dar studiile longitudinale prospective (care recrutează de la naștere și urmăresc în timp, indiferent de comportament) au găsit agresivitatea rară. Lotul dintr-o instituție are părtinire de selecție: intră în el doar cine a ajuns acolo, iar ajungerea depinde chiar de comportament, deci lotul nu reprezintă toți bărbații XYY. Proporția de XYY într-o instituție răspunde la întrebarea „câți instituționalizați sunt XYY”, nu „câți XYY devin agresivi”. Pentru a compara riscul, cohorta XYY și grupul comparator trebuie urmărite cu aceleași criterii de evaluare a agresivității.",
+"capcana": "O frecvență mai mare într-un lot selectat nu dă riscul individual și nu dovedește cauzalitatea, pentru că selecția și alți factori o pot explica. O agresivitate rară în cohorta XYY nu arată, fără frecvența din grupul comparator, că riscul este egal: rar nu înseamnă identic."
 },
 {
 "id": "pascanu2005-c5-g31",
-"de_ce": "Hipostatura cu gât palmat sugerează Turner. Statura înaltă cu testicule mici și ferme și gonadotropine crescute sugerează Klinefelter. Statura înaltă cu întârziere de limbaj este compatibilă cu XYY. Statura înaltă singură nu deosebește ultimele două.",
-"capcana": "Fenotipul doar orientează: aceleași semne apar și în Noonan. Diagnosticul îl pune cariotipul."
+"de_ce": "Fiecare combinație de semne orientează spre un sindrom, dar formula o stabilește cariotipul. Hipostatura prepubertară cu gât palmat sugerează Turner. Statura înaltă cu testicule mici și ferme și gonadotropine crescute arată insuficiență testiculară primară, profilul Klinefelter. Statura înaltă cu întârziere de limbaj este compatibilă cu XYY, ale cărui semne sunt nespecifice. Statura înaltă este comună sindroamelor Klinefelter și XYY, deci singură nu le deosebește; le deosebește tabloul testicular.",
+"capcana": "Hipostatura și gâtul palmat apar și în sindromul Noonan, deci nu stabilesc singure diagnosticul citogenetic în cazul I."
 },
 {
 "id": "pascanu2005-c5-g32",
-"de_ce": "12 metafaze au 44 + X + Y = 46,XY. 18 metafaze au 44 + XX + Y = 47,XXY. Două linii: 46,XY/47,XXY.",
-"capcana": "Linia a doua are un X în plus, nu un Y, și 47 de cromozomi, nu 48."
+"de_ce": "La fiecare grup de metafaze se adună heterozomii la cei 44 de autozomi: 44 + X + Y = 46,XY (12 metafaze) și 44 + X + X + Y = 47,XXY (18 metafaze). Două grupuri cu formule diferite înseamnă două linii celulare, scrise cu bară: 46,XY/47,XXY, mozaicul descris de carte ca cel mai frecvent în Klinefelter.",
+"capcana": "47,XXY singur ignoră cele 12 metafaze normale și ar descrie forma omogenă. Linia a doua are un X în plus, nu un Y (47,XYY ar fi sindromul XYY), și 47 de cromozomi, nu 48 (48,XXXY ar cere trei X). 46,XX/47,XXX nu are niciun Y, deci nu corespunde."
 }
 ]
