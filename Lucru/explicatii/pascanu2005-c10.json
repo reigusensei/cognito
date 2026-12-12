@@ -1,93 +1,93 @@
 [
 {
 "id": "pascanu2005-c10-g1",
-"de_ce": "Caracterele monogenice depind de alelele unui singur locus, autozomal sau heterozomal. Mediul le influențează foarte puțin, iar distribuția lor în populație este bimodală sau multimodală. Polimorfism înseamnă că alela cea mai rară depășește 1% în populație. Catalogul lor, cu peste 10.000 de caractere, este OMIM.",
-"capcana": "Influența puternică a mediului și distribuția continuă nu descriu caracterele monogenice."
+"de_ce": "Un caracter monogenic (mendelian) este determinat de alelele unui singur locus, adică ale unei singure gene aflate într-un loc anume al unui cromozom; locusul poate fi pe un autozom sau pe un heterozom (cromozom sexual). Fiind controlat de o singură genă, caracterul este foarte puțin influențat de mediu, iar în populație fenotipurile apar în clase distincte: bimodal (caracterul este prezent la unii și lipsește la alții) sau multimodal (câteva variante). Polimorfism înseamnă că, la acel locus, cea mai rară alelă depășește în populație frecvența de 1%. Catalogul caracterelor mendeliene normale și patologice, disponibil pe Internet și actualizat continuu, este OMIM, cu peste 10.000 de caractere.",
+"capcana": "Influența puternică a mediului și distribuția continuă, fără clase separate, descriu caracterele poligenice (multifactoriale), la care contribuie multe gene și mediul, nu pe cele monogenice. Restrângerea la autozomi este greșită: locusul poate fi și pe un cromozom sexual, cum e sistemul Xg din același capitol."
 },
 {
 "id": "pascanu2005-c10-g2",
-"de_ce": "Antigenele AB0 sunt glicosfingolipide de membrană; specificitatea o dă restul glucidic. Gena H (19q13) codifică o fucoziltransferază care formează antigenul H. Asupra lui acționează enzimele alelelor genei I (9q34): alela B adaugă D-galactoză, iar alela 0 nu produce nicio enzimă activă, deci H rămâne nemodificat.",
-"capcana": "Cele două gene nu se schimbă între ele: H este pe 19q13 și dă fucoziltransferaza, I este pe 9q34. Alelele minore (de la A3 și B3) dau antigene slabe, iar persoana este considerată de grup 0."
+"de_ce": "Antigenele AB0 sunt glicosfingolipide de membrană (lipide care poartă un lanț de zaharuri), iar ce le deosebește este restul glucidic din capătul lanțului. Ele se construiesc în doi pași, cu enzime codificate de două gene diferite. Primul pas: gena H, de pe 19q13, codifică o fucoziltransferază care leagă fucoza de galactoza terminală a precursorului (paraglobozidul) și formează antigenul H. Al doilea pas: gena I, de pe 9q34, adaugă un zahăr peste H; alela B adaugă D-galactoză și dă antigenul B, alelele A1 și A2 dau antigenele A, iar alela 0 nu produce nicio enzimă activă, deci pe hematii rămâne antigenul H nemodificat.",
+"capcana": "Cele două gene se încurcă ușor: 19q13 și fucoziltransferaza țin de gena H (primul pas), 9q34 și D-galactoza țin de gena I (al doilea pas); fucoza nu o adaugă alela B. Alelele minore, de la A3 și B3 în sus, dau antigene slabe, care nu se determină în testele obișnuite, nu antigene puternice; de aceea purtătorii lor sunt considerați de grup 0."
 },
 {
 "id": "pascanu2005-c10-g3",
-"de_ce": "La locusul 9q34: A1 este dominantă față de A2; A1 și A2 sunt codominante cu B; A1, A2 și B sunt dominante față de 0. Aglutinina din ser este cea opusă antigenului de pe hematii: grupa B are aglutinogen B și aglutinină alfa (anti-A).",
-"capcana": "A1A2 are fenotip A1, nu ambele. Grupa AB nu are nicio aglutinină. Cea mai frecventă este grupa A (43,2%), apoi 0 (32,7%)."
+"de_ce": "La locusul AB0 de pe 9q34, alelele au relații diferite între ele. A1 este dominantă față de A2, deci genotipul A1A2 are fenotip A1. A1 sau A2 și B sunt codominante, adică se exprimă amândouă la heterozigot: A1B și A2B au ambele antigene. Toate trei sunt dominante față de 0, care nu dă antigen. Aglutininele din ser sunt anticorpi naturali îndreptați exact împotriva antigenului (aglutinogenului) care lipsește de pe hematii: grupa B are pe hematii aglutinogenul B și în ser aglutinina alfa (anti-A).",
+"capcana": "Codominanța este între A și B, nu între A1 și A2: A1A2 nu are două fenotipuri, ci doar fenotipul A1. Grupa AB are ambele antigene, deci nu are nici alfa, nici beta, altfel și-ar aglutina propriile hematii. La frecvențe, ordinea este inversă față de cea propusă: grupa A (A1 și A2 împreună) 43,2%, grupa 0 32,7%, apoi B 16,5% și AB 7,6%."
 },
 {
 "id": "pascanu2005-c10-g4",
-"de_ce": "În fenotipul Bombay (hh) nu se formează antigenul H, deci hematiile nu au niciun antigen și persoana pare de grup 0, orice alelă ar avea la locusul I (epistazie). În ser are aglutinine alfa și beta. Copilul primește de la acest părinte alela A1 ascunsă și de la celălalt (HH sau Hh) un H funcțional, deci exprimă A1.",
-"capcana": "Lectinele anti-H dau reacție negativă la hh și pozitivă la HH sau Hh: așa se recunoaște fenotipul Bombay."
+"de_ce": "Fenotipul Bombay apare la homozigoții hh: gena H nu funcționează, deci nu se formează antigenul H, iar fără el enzimele genei I nu au pe ce adăuga A sau B. Persoana nu are pe hematii nici H, nici A, nici B, pare de grup 0 și are în ser aglutinine alfa și beta, chiar dacă poartă alela A1 (literatura adaugă și anticorpi anti-H). Faptul că o genă (H) ascunde efectul alteia (I) se numește epistazie. Copilul primește de la părintele Bombay alela A1 și alela h, iar de la celălalt părinte, de grup 0 obișnuit (HH sau Hh), o alelă H; având H funcțional, alela A1 se exprimă, deci copilul este A1.",
+"capcana": "Lectinele anti-H aglutinează doar hematiile care au antigen H: reacția este pozitivă la HH și Hh și negativă la hh, deci tocmai lipsa reacției identifică părintele Bombay. Regula că antigenul A1 al copilului trebuie să fie vizibil la un părinte nu este absolută: fenotipul Bombay este chiar excepția de la ea."
 },
 {
 "id": "pascanu2005-c10-g5",
-"de_ce": "Părintele AB dă A sau B, deci nu are copii 0. Părintele 0 dă doar 0, deci nu are copii AB. Doi părinți heterozigoți (de exemplu A0 și B0) pot avea un copil 0. Antigenele A1, A2 și B apar la copil doar dacă există la cel puțin un părinte.",
-"capcana": "Alela 0 și alela A2 pot sta ascunse sub A1: doi părinți A1 pot avea copii A2 sau 0."
+"de_ce": "Regulile decurg din două fapte: fiecare părinte dă copilului o singură alelă AB0, iar alelele A1, A2 și B sunt dominante față de 0. De aceea un antigen A sau B al copilului trebuie să vină de la un părinte care îl are vizibil, iar fenotipul 0 cere alela 0 de la ambii părinți. Alela 0 poate sta ascunsă la un părinte heterozigot de grup A sau B, așa că doi părinți fără fenotip 0 (de exemplu A0 și B0) pot avea un copil 00, de grup 0.",
+"capcana": "Părintele AB nu are alela 0: dă fie A, fie B, deci nu poate avea copil 0, oricare ar fi celălalt părinte. Simetric, părintele 0 dă doar 0, deci copilul lui nu poate fi AB. La doi părinți A1, fenotipul ascunde genotipul: un părinte A1A2 sau A10 poate transmite A2 sau 0, deci copiii pot fi A2 sau 0, nu numai A1."
 },
 {
 "id": "pascanu2005-c10-g6",
-"de_ce": "Sistemul Rh depinde de 3 loci înlănțuiți pe 1p34, fiecare cu două alele: C/c, D/d, E/e. Antigenul D este cel mai imunogen, deci Rh+ înseamnă DD sau Dd (85% din europeni), iar Rh− doar dd (15%).",
-"capcana": "Persoanele Rh− nu au anticorpi anti-D din naștere, spre deosebire de aglutininele AB0. Îi formează după contactul cu hematii D: transfuzie, transplant sau sarcină cu făt Rh+."
+"de_ce": "Sistemul Rh înseamnă trei antigene proteice de pe hematii, C, D și E, codificate, după carte, de 3 loci înlănțuiți (transmiși împreună) pe 1p34, fiecare cu două alele: C/c, D/d, E/e. Dintre ele, D este cel mai imunogen, adică declanșează cel mai ușor formarea de anticorpi, de aceea fenotipul Rh se definește numai după el: Rh+ are antigenul D (DD sau Dd), iar Rh− nu îl are, deci este obligatoriu dd. Literatura actuală descrie două gene, RHD și RHCE, pe 1p36; la examen rămâne forma din carte.",
+"capcana": "Spre deosebire de aglutininele AB0, care există natural în ser, anticorpii anti-D nu există din naștere: persoana Rh− îi formează doar după contactul cu hematii care au D. Acest contact poate veni din transfuzie de la un donator Rh+, din transplant de organ Rh+ sau din sarcina cu făt Rh+, nu doar din transfuzie. Procentele sunt inverse față de cele propuse: în populația europeană 85% sunt Rh+ și 15% Rh−."
 },
 {
 "id": "pascanu2005-c10-g7",
-"de_ce": "Mama este dd. Cu tată Dd, fătul este Rh+ în 50% din cazuri; cu tată DD, în 100%. La prima sarcină trec puține hematii fetale și fătul nu este afectat; imunizarea se produce la naștere sau la avort. La sarcina următoare, anticorpii anti-D, de tip IgG, trec placenta și distrug hematiile fătului. Hemoliza stimulează eritropoieza fetală, de unde hepatosplenomegalia.",
-"capcana": "Înainte de naștere, bilirubina este metabolizată de ficatul mamei. Icterul nuclear apare după naștere, când nou-născutul nu o poate conjuga."
+"de_ce": "Mama Rh− este dd, deci fătul poate primi D doar de la tată: cu tată Dd, jumătate din feți sunt Dd (Rh+), cu tată DD toți. În prima sarcină trec în circulația mamei puține hematii fetale, prea puține pentru un răspuns imun, deci fătul nu este afectat; la naștere sau la avort trec multe, mama începe să sintetizeze anti-D, iar limfocitele B cu memorie păstrează informația. La sarcina următoare, chiar puține hematii fetale reactivează răspunsul, iar anticorpii anti-D, de tip IgG și de dimensiuni mici, traversează placenta și distrug hematiile fătului (hemoliză). Pierderea de hematii stimulează eritropoieza fetală, adică producția de hematii noi, care la făt se face și în ficat și splină; de aici hepatosplenomegalia.",
+"capcana": "Bilirubina rezultată din hemoliză nu face rău în uter, pentru că o metabolizează ficatul mamei. După naștere, ficatul nou-născutului nu o poate conjuga suficient, iar bilirubina neconjugată se acumulează și se depune în nucleii bazali ai creierului: icterul nuclear este icterul însoțit de aceste semne neurologice, deci apare postnatal, nu intrauterin. Cartea pune deficitul pe seama conjugării cu glicocol și taurină; în literatură, bilirubina se conjugă cu acid glucuronic."
 },
 {
 "id": "pascanu2005-c10-g8",
-"de_ce": "Profilaxia primară: imunoglobuline anti-D la femeia Rh− neimunizată, ca să nu pornească răspunsul imun. Profilaxia secundară, așa cum o descrie cartea: la femeia deja imunizată, hematii cu antigen D administrate periodic în sarcină, care fixează anticorpii mamei. Incompatibilitatea AB0 asociată reduce imunizarea anti-D, pentru că aglutininele mamei distrug imediat hematiile fetale ajunse la ea.",
-"capcana": "Incompatibilitatea AB0 apare la mamă de grup 0 cu făt A, B sau AB și dă forme ușoare: anticorpii sunt IgM, mari, și de obicei nu trec placenta."
+"de_ce": "Profilaxia primară se face la femeia Rh− încă neimunizată: imunoglobulinele anti-D administrate leagă antigenul D al hematiilor fetale ajunse la mamă, așa că sistemul ei imun nu mai pornește sinteza proprie de anti-D. Profilaxia secundară, așa cum o descrie cartea, se face la femeia deja imunizată: hematii cu antigen D, date periodic în timpul sarcinii, fixează anticorpii mamei și scad titrul care ajunge la făt. Când mama și fătul sunt incompatibili și în sistemul AB0, aglutininele alfa sau beta ale mamei distrug imediat hematiile fetale intrate în circulația ei, înainte ca acestea să o imunizeze anti-D; de aceea asocierea reduce imunizarea Rh.",
+"capcana": "Incompatibilitatea AB0 apare la mama de grup 0, care are ambele aglutinine, cu făt A, B sau AB; o mamă AB nu are aglutinine, deci nu are cu ce ataca hematiile fetale. Ea dă forme mai ușoare, nu mai severe: după carte, anticorpii sunt IgM, mari, și de obicei nu trec placenta. Literatura precizează că boala, ușoară, o produc puținii anticorpi anti-A și anti-B de tip IgG ai mamelor de grup 0, care trec placenta."
 },
 {
 "id": "pascanu2005-c10-g9",
-"de_ce": "Genele M, N, S și s sunt pe 4q28 și se transmit înlănțuit, ca haplotip (Ns, Ms, MS, NS). M și N sunt codominante; S este dominantă față de s. Fenotipul MNS cere M, N și cel puțin un S: genotipurile MSNs și MsNS.",
-"capcana": "Doar perechea M/N este codominantă. MsMs nu are N, deci dă fenotipul Ms; MNs vine numai din MsNs. Sistemul are importanță clinică minoră."
+"de_ce": "Genele M/N și S/s sunt pe 4q28, atât de apropiate încât se transmit înlănțuit: fiecare cromozom poartă un haplotip, adică o combinație fixă a celor două (la europeni cele mai frecvente sunt Ns, Ms, MS și NS). M și N sunt codominante, deci heterozigotul are ambele antigene; S este dominantă față de s, deci S apare în fenotip dacă există pe cel puțin un haplotip. Fenotipul MNS cere M și N pe haplotipuri diferite și cel puțin un S, deci îl dau atât MSNs, cât și MsNS. Literatura descrie S și s ca fiind codominante și plasează genele (GYPA, GYPB) pe 4q31; la examen rămâne forma din carte.",
+"capcana": "Codominanța este doar la perechea M/N; la S/s cartea descrie dominanță, de aceea un fenotip notat cu s înseamnă lipsa lui S. MsMs nu are niciun N, deci dă fenotipul Ms; fenotipul MNs vine numai din MsNs. Sistemul are importanță clinică minoră: a servit în expertiza paternității și dă doar rar accidente transfuzionale sau incompatibilitate feto-maternă, spre deosebire de AB0 și Rh."
 },
 {
 "id": "pascanu2005-c10-g10",
-"de_ce": "Locusul Xg este pe Xp22. Alela Xgᵃ este dominantă și dă antigenul; alela Xg, recesivă, nu îl dă. Bărbatul este hemizigot: Xg(a+) înseamnă XgᵃY. El dă cromozomul X tuturor fiicelor, deci toate vor fi Xg(a+).",
-"capcana": "Fiii primesc de la tată Y, nu antigenul. Locusul nu se inactivează la femei, fiind în regiunea pseudoautozomală. La femei, Xg(a−) apare doar la homozigota XgXg."
+"de_ce": "Locusul Xg este pe cromozomul X (Xp22) și are două alele: Xgᵃ, dominantă, care dă antigenul Xg pe hematii, și Xg, recesivă, care nu îl dă. Bărbatul are un singur X, deci este hemizigot: fenotipul arată direct alela pe care o are, iar Xg(a+) înseamnă XgᵃY. Tatăl dă cromozomul X tuturor fiicelor, deci toate primesc Xgᵃ și, alela fiind dominantă, sunt Xg(a+) orice ar primi de la mamă.",
+"capcana": "Fiii primesc de la tată cromozomul Y, deci antigenul Xg nu trece de la tată la fiu. Mozaicismul prin inactivarea unui X nu apare aici: locusul Xg este în regiunea pseudoautozomală și nu este inactivat. Heterozigota XgᵃXg are alela dominantă, deci este Xg(a+); la femei, Xg(a−) apare doar la homozigota XgXg."
 },
 {
 "id": "pascanu2005-c10-g11",
-"de_ce": "Alela Se, chiar într-o singură doză, face antigenele AB0 hidrosolubile, deci ele trec în salivă, urină, spermă, sudoare. Secretorii (SeSe, Sese) sunt 80% din populație, nesecretorii (sese) 20%. Genele Se sunt independente de genele AB0, dar le condiționează apariția în secreții (epistazie).",
-"capcana": "Se doar trece în secreții antigenele pe care persoana le are: un secretor de grup 0 nu are A sau B în salivă. Nesecretorul are antigenele pe hematii, în formă liposolubilă."
+"de_ce": "A fi secretor înseamnă a avea antigenele AB0 și în secreții (salivă, urină, spermă, sudoare), nu doar pe hematii. După carte, alela dominantă Se transformă antigenele AB0 din forma liposolubilă, legată de membrană, în formă hidrosolubilă, care poate trece în secreții; o singură doză ajunge, deci SeSe și Sese sunt secretori (80% din populație), iar sese sunt nesecretori (20%). Genele Se se moștenesc independent de cele AB0, dar decid dacă antigenele AB0 apar în secreții; o genă care condiționează exprimarea alteia se află cu ea în relație de epistazie. În literatură, gena Se (FUT2) codifică o fucoziltransferază activă în glandele secretoare, care formează antigenul H pe glicoproteine solubile, peste care se adaugă apoi A sau B.",
+"capcana": "Se nu creează antigene, ci trece în secreții doar ce produce genotipul AB0: un secretor de grup 0 nu are A sau B nici pe hematii, nici în salivă (literatura precizează că secretă doar antigen H). Nesecretorul sese are totuși antigenele AB0 pe hematii, în formă liposolubilă; îi lipsesc doar din secreții. Proporțiile sunt 80% secretori și 20% nesecretori, nu invers."
 },
 {
 "id": "pascanu2005-c10-g12",
-"de_ce": "Genele HLA sunt pe 6p21.31, pe circa 3,6 Mpb. Clasa I clasică: HLA-A, -B, -C. Clasa II: HLA-DR, -DQ, -DP. Dintre genele HLA-E, -F, -G, -H, -J, -K, -L (clasa I și Ib) se exprimă doar E, F și G.",
-"capcana": "Clasa IV a fost propusă în porțiunea telomerică a clasei III, nu în clasa II. Funcția complexului este pleiotropă, nu limitată la respingerea grefelor."
+"de_ce": "HLA (Human Leukocyte Antigens) este numele, la om, al complexului major de histocompatibilitate: un grup de gene ale căror proteine leagă peptide antigenice și le prezintă limfocitelor T. Genele sunt pe 6p21.31 și ocupă aproximativ 3,6 Mpb (milioane de perechi de baze), după haplotip, împărțite în regiunile clasei I, II și III. Antigenele clasice sunt HLA-A, -B, -C în clasa I și HLA-DR, -DQ, -DP în clasa II. Dintre celelalte gene ale regiunilor clasei I și Ib recunoscute în 1998 (HLA-E, -F, -G, -H, -J, -K, -L), se exprimă doar E, F și G.",
+"capcana": "Regiunea propusă a clasei IV ține de clasa III, nu de clasa II: ar fi în porțiunea telomerică a regiunii clasei III. Respingerea grefelor este doar rolul cel mai cunoscut: funcția complexului este pleiotropă (are mai multe efecte), cu histocompatibilitate, reglare imună și alte funcții încă puțin cunoscute."
 },
 {
 "id": "pascanu2005-c10-g13",
-"de_ce": "Clasa I: genele de pe cromozomul 6 codifică doar lanțul alfa; lanțul beta este microglobulina beta 2, codificată pe cromozomul 15. Se exprimă pe toate celulele somatice, la nivel diferit după țesut. Clasa II codifică ambele lanțuri și se exprimă pe un subgrup de celule imune; interferonul gamma o induce și pe alte celule. În numele locilor de clasă II, prima literă este clasa (D), a doua familia, a treia lanțul.",
-"capcana": "Clasa III are cea mai mare densitate de gene, iar multe dintre ele nu țin de sistemul imun."
+"de_ce": "Molecula HLA de clasă I are două lanțuri: lanțul alfa, codificat în regiunea clasei I de pe cromozomul 6, și lanțul beta, microglobulina beta 2, codificat de o genă de pe cromozomul 15. Clasa I se exprimă pe toate celulele somatice, cu nivel diferit după țesut; clasa II, cu ambele lanțuri codificate pe cromozomul 6, se exprimă normal doar pe un subgrup de celule imune (limfocite B, limfocite T activate, macrofage, celule dendritice, celule epiteliale timice), iar interferonul gamma o induce și pe alte celule. Numele locilor de clasă II au trei litere: D pentru clasă, apoi familia (M, O, P, Q sau R), apoi lanțul (A pentru alfa, B pentru beta); HLA-DRB înseamnă clasa II, familia R, lanțul beta.",
+"capcana": "Regiunea clasei III are cea mai mare densitate de gene, nu cea mai mică, și nu conține gene de imunoglobuline: are gene ale complementului (C2, C4A, C4B, BF) și TNF, dar și gene fără legătură cu imunitatea, ca CYP21, enzimă a sintezei hormonilor steroizi."
 },
 {
 "id": "pascanu2005-c10-g14",
-"de_ce": "Haplotipul HLA se transmite în bloc și se exprimă codominant. Copilul are un haplotip de la fiecare părinte, deci este semiidentic cu fiecare dintre ei. Față de un frate: 25% identic, 50% semiidentic, 25% diferit.",
-"capcana": "Cu un părinte nu poți fi complet identic: de la el vine doar unul dintre cele două haplotipuri. Recombinările în interiorul haplotipului sunt deosebit de rare."
+"de_ce": "Genele HLA de pe un cromozom 6 se transmit în bloc, ca haplotip, pentru că recombinarea în interiorul lor este deosebit de rară; cele două haplotipuri ale unei persoane se exprimă codominant, adică amândouă. Fiecare copil ia un haplotip de la mamă și unul de la tată, deci este semiidentic (împarte un haplotip) cu fiecare părinte. Între doi frați, fiecare părinte poate da același haplotip sau celălalt, cu șanse egale: la ambii părinți același haplotip înseamnă 1/2 × 1/2 = 25% frați identici, la ambii haplotipuri diferite 25% frați complet diferiți, iar restul de 50% frați semiidentici.",
+"capcana": "De la un părinte vine doar unul dintre cele două haplotipuri, deci identitatea completă se caută la frați, nu la părinți. Între haplotipuri nu există dominanță: cel patern și cel matern se exprimă amândouă. Șansa ca doi frați să nu împartă niciun haplotip este 25%, nu 50%; 50% este șansa de a fi semiidentici."
 },
 {
 "id": "pascanu2005-c10-g15",
-"de_ce": "Locii MHC exprimați au cel mai mare polimorfism din genom, deci fiecare individ are un set propriu, care îi definește self-ul. Antigenele HLA modificate (mutație, îmbătrânire, virusuri, agenți chimici) fac celula nonself, iar ea este eliminată. Unele combinații dau răspuns umoral puternic, dar predispun la boli autoimune: diabet insulino-dependent, miastenia gravis, boala Basedow, boala Addison. În epidemii, unele combinații au dat rezistență.",
-"capcana": "Nicio formulă HLA nu este avantajoasă în toate privințele: combinații care protejează de diabet cresc sensibilitatea la scleroza multiplă."
+"de_ce": "Locii MHC exprimați au cel mai mare polimorfism din genomul uman (cele mai multe alele), deci practic fiecare om are o combinație proprie de antigene HLA, care îl deosebește de ceilalți și îi definește self-ul, adică ce recunoaște sistemul imun ca propriu. Dacă antigenele HLA ale unei celule se modifică prin mutație, îmbătrânire, virusuri sau agenți chimici, celula nu mai este recunoscută ca self și este eliminată. Fiecare formulă HLA are avantaje și dezavantaje: unele combinații dau un răspuns umoral puternic, dar și răspunsuri autoimune (diabet insulino-dependent, miastenia gravis, boala Basedow, boala Addison). Tot datorită polimorfismului, în epidemiile din trecut au existat combinații rezistente, care au perpetuat specia.",
+"capcana": "Protecția dată de o formulă HLA nu se extinde automat la alte boli: cartea dă exemplul combinațiilor care protejează contra diabetului, dar cresc sensibilitatea la scleroza multiplă."
 },
 {
 "id": "pascanu2005-c10-g16",
-"de_ce": "Polimorfismul proteinelor serice este determinat monogenic. Variantele diferă prin sarcină electrică, mărime și formă, deci se pot separa. Electroforeză în gel: haptoglobuline, transferine, alfa-2 globuline. Imunoelectroforeză: gammaglobuline, beta-lipoproteine.",
-"capcana": "Varianta greșită inversează metodele: transferinele se separă prin electroforeză în gel, beta-lipoproteinele prin imunoelectroforeză."
+"de_ce": "Grupele serice sunt variantele aceleiași proteine din ser, produse de alelele diferite ale unui singur locus (polimorfism determinat monogenic): câte alele are locusul, atâtea variante are proteina; ele stau la baza individualității biologice. Variantele diferă prin sarcină electrică, mărime și formă, de aceea migrează diferit în câmp electric și pot fi separate. Electroforeza în gel le separă doar după aceste proprietăți și se folosește pentru haptoglobuline, transferine și alfa-2 globuline; imunoelectroforeza adaugă după migrare reacția cu anticorpi specifici și se folosește pentru gammaglobuline și beta-lipoproteine.",
+"capcana": "Afirmația că variantele au aceeași sarcină și mărime contrazice chiar motivul pentru care pot fi separate. Metodele se inversează ușor: transferinele merg cu haptoglobulinele și alfa-2 globulinele, la electroforeza în gel; beta-lipoproteinele merg cu gammaglobulinele, la imunoelectroforeză."
 },
 {
 "id": "pascanu2005-c10-g17",
-"de_ce": "Grupele enzimatice eritrocitare polimorfe sunt: fosfataza acidă, fosfoglucomutaza, adenilatkinaza și glucozo-6-fosfat dehidrogenaza.",
-"capcana": "Pseudocolinesteraza și creatinfosfokinaza sunt grupe serice, împreună cu acetiltransferaza și lacticodehidrogenaza."
+"de_ce": "Cartea împarte grupele enzimatice polimorfe după locul enzimei: în hematie (eritrocitare) sau în ser (serice). Eritrocitare sunt patru enzime ale metabolismului propriu al hematiei: fosfataza acidă, fosfoglucomutaza, adenilatkinaza și glucozo-6-fosfat dehidrogenaza. Serice sunt pseudocolinesteraza, acetiltransferaza, lacticodehidrogenaza și creatinfosfokinaza.",
+"capcana": "Pseudocolinesteraza se confundă cu acetilcolinesteraza, care chiar se află pe membrana hematiei; pseudocolinesteraza este însă enzima din ser și apare în lista serică a cărții. Creatinfosfokinaza seamănă, ca rol energetic, cu adenilatkinaza, dar cartea o trece la grupele serice."
 },
 {
 "id": "pascanu2005-c10-g18",
-"de_ce": "Sunt 7 soluții: soluția 1 are 1,3 g% (1300 mg%), iar fiecare următoare este de 4 ori mai diluată, până la 0,32 mg% (soluția 7). Se începe cu cea mai diluată (7), pe partea posterioară a limbii, și se urcă în concentrație. Gustător este cel care simte amarul la soluția 7, 6 sau 5. Gustătorii (GG, Gg) sunt 2/3 din populație, negustătorii (gg) 1/3.",
-"capcana": "Numărul soluției crește când concentrația scade. Cine simte amarul abia la soluțiile 4–1 nu este gustător."
+"de_ce": "Pragul gustativ este cea mai diluată soluție de PTC (feniltiocarbamidă) la care persoana simte gustul amar; cu cât soluția-prag e mai diluată, cu atât sensibilitatea e mai mare. Soluția 1 are 1,3 g% (1300 mg%), iar fiecare soluție următoare se obține diluând-o pe cea dinainte de 4 ori, până la soluția 7, de 0,32 mg%. Gustător este cel care simte amarul deja la soluțiile cele mai diluate, 7, 6 sau 5. Fenotipul gustător (GG sau Gg, alela G fiind dominantă) are aproximativ 2/3 din populație, iar negustătorul (gg), care percepe PTC ca insipidă, 1/3.",
+"capcana": "Numerotarea este inversă concentrației: soluția 1 este cea mai concentrată, soluția 7 cea mai diluată. Testarea începe cu soluția 7, pe porțiunea posterioară a limbii, și urcă spre concentrații mai mari, nu invers. Cine simte amarul abia la soluția 2 (325 mg%) are pragul la o concentrație mare, deci nu este gustător."
 },
 {
 "id": "pascanu2005-c10-g19",
