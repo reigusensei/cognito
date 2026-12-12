@@ -11,8 +11,8 @@
 },
 {
 "id": "pascanu2005-c8-g3",
-"de_ce": "Corpusculul Barr este cromozomul X inactivat și condensat, deci mărimea lui urmează cantitatea de material a acelui X; în medie are 1 ± 0,3 microni. Când unul dintre X este modificat structural, de regulă el este cel inactivat, iar corpusculul îi reflectă mărimea. Izocromozomul X de braț lung, format din două brațe lungi, are mai mult material decât un X normal, deci dă un corpuscul mai mare. Deleția, cromozomul X inelar și izocromozomul de braț scurt au mai puțin material, deci dau un corpuscul mai mic. Mărimea depinde și de tipul celulei, iar unele antibiotice o reduc temporar.",
-"capcana": "Izocromozomul de braț scurt este format din două brațe scurte, iar brațul scurt al lui X este mai mic decât cel lung; are mai puțin material, deci corpusculul este mai mic, nu mai mare. Mărimea nu este fixă: variază cu tipul celulei și cu factorii de mediu."
+"de_ce": "Corpusculul Barr este cromozomul X inactivat și condensat, deci mărimea lui urmează cantitatea de material a acelui X; în medie are 1 ± 0,3 microni. Când unul dintre X este modificat structural, de regulă el este cel inactivat, iar corpusculul îi reflectă mărimea. Izocromozomul X de braț lung, format din două brațe lungi, are mai mult material decât un X normal, deci corpusculul poate depăși valoarea normală. Deleția, cromozomul X inelar și izocromozomul de braț scurt au mai puțin material, deci corpusculul poate fi mai mic. Mărimea depinde și de tipul celulei, iar unele antibiotice o reduc temporar.",
+"capcana": "Izocromozomul de braț scurt este format din două brațe scurte, iar brațul scurt al lui X este mai mic decât cel lung; are mai puțin material, deci corpusculul poate fi mai mic, nu mai mare. Mărimea nu este fixă: variază cu tipul celulei și cu factorii de mediu."
 },
 {
 "id": "pascanu2005-c8-g4",
@@ -31,13 +31,13 @@
 },
 {
 "id": "pascanu2005-c8-g18",
-"de_ce": "Fiecare tip de corpuscul numără alt cromozom. Corpusculi Barr = cromozomi X − 1, pentru că toți X-ii în afară de unul se inactivează; corpusculi F = cromozomi Y, pentru că fiecare Y își arată heterocromatina. Pacientul 1: 1 Barr înseamnă 2 X, 1 F înseamnă 1 Y, deci 47,XXY, sindromul Klinefelter. Pacientul 2: 2 Barr înseamnă 3 X, fără F nu are Y, deci 47,XXX. Pacientul 3: un corpuscul Barr arată 2 X, iar mărimea peste normal arată că X-ul inactivat are mai mult material, ca un izocromozom X de braț lung; o deleție sau un inel ar fi dat un corpuscul mai mic.",
+"de_ce": "Fiecare tip de corpuscul numără alt cromozom. Corpusculi Barr = cromozomi X − 1, pentru că toți X-ii în afară de unul se inactivează; corpusculi F = cromozomi Y, pentru că fiecare Y își arată heterocromatina. Pacientul 1: 1 Barr înseamnă 2 X, 1 F înseamnă 1 Y, deci 47,XXY, sindromul Klinefelter. Pacientul 2: 2 Barr înseamnă 3 X, fără F nu are Y, deci 47,XXX. Pacientul 3: un corpuscul Barr arată 2 X, iar mărimea peste normal sugerează că X-ul inactivat are mai mult material, ca un izocromozom X de braț lung; la o deleție sau un inel, corpusculul ar putea fi mai mic.",
 "capcana": "Un Y în plus adaugă un corpuscul F, nu unul Barr: 47,XYY ar avea 0 corpusculi Barr și 2 corpusculi F. Duplexul este descris la corpusculul F, ca dedublare a aceluiași Y după replicare; doi corpusculi Barr înseamnă trei X."
 },
 {
 "id": "pascanu2005-c8-g7",
-"de_ce": "Toți X-ii în afară de unul se inactivează, deci numărul de corpusculi Barr este numărul de X minus 1, oricâți Y ar exista. Fenotipul se citește separat, după prezența lui Y: cu Y este masculin, fără Y feminin. 45,X: un X, deci 0 corpusculi, fenotip feminin (sindrom Turner). 48,XXXY: trei X, deci 2 corpusculi, fenotip masculin. 48,XXYY: doi X, deci 1 corpuscul, fenotip masculin.",
-"capcana": "Un cromozom sexual în plus crește numărul de corpusculi Barr doar dacă este X: 47,XYY are un singur X, deci 0 corpusculi. Formula scade un X din total: 49,XXXXY are patru X, deci 3 corpusculi, nu 4, și are Y, deci fenotipul este masculin."
+"de_ce": "Toți X-ii în afară de unul se inactivează, deci numărul de corpusculi Barr este numărul de X minus 1, oricâți Y ar exista. Fenotipul se citește separat: în tabelul cărții urmează prezența lui Y, cu Y masculin, fără Y feminin (excepții există, de exemplu sindromul Morris, 46,XY cu fenotip feminin). 45,X: un X, deci 0 corpusculi, fenotip feminin (sindrom Turner). 48,XXXY: trei X, deci 2 corpusculi, fenotip masculin. 48,XXYY: doi X, deci 1 corpuscul, fenotip masculin.",
+"capcana": "Un cromozom sexual în plus crește numărul de corpusculi Barr doar dacă este X: 47,XYY are un singur X, deci 0 corpusculi. Formula scade un X din total: 49,XXXXY are patru X, deci 3 corpusculi, nu 4, și are Y, iar tabelul îi dă fenotip masculin."
 },
 {
 "id": "pascanu2005-c8-g8",
@@ -61,13 +61,13 @@
 },
 {
 "id": "pascanu2005-c8-g12",
-"de_ce": "Testul numără corpusculii de cromatină X, deci arată câți X inactivi are celula și, prin asta, sexul genetic și anomaliile de număr ale cromozomilor sexuali. Indicațiile sunt situațiile în care tocmai aceasta este întrebarea. La o mamă purtătoare a unei gene recesive pe X, cum e hemofilia, boala apare la băieți (50% dintre ei), deci sexul fătului, aflat din celule amniotice, spune dacă sarcina e cu risc. La nou-născutul cu organe genitale ambigue, cu hipospadias (orificiul uretrei deschis pe fața inferioară a penisului) sau criptorhidie (testicul necoborât în scrot) ori la fata cu clitoris mărit, aspectul nu arată sexul, deci testul e obligatoriu pentru declararea sexului civil. Disgeneziile gonadice, adică gonade dezvoltate și funcționând necorespunzător, au adesea la origine un număr anormal de X, ca în sindroamele Turner și Klinefelter. În medicina legală, testul arată dacă pete de sânge, fire de păr sau țesuturi provin de la un bărbat sau de la o femeie.",
+"de_ce": "Testul numără corpusculii de cromatină X, deci arată câți X inactivi are celula și, prin asta, orientează asupra sexului genetic și asupra anomaliilor de număr sau de structură ale cromozomilor sexuali. Indicațiile sunt situațiile în care tocmai aceasta este întrebarea. La o mamă purtătoare a unei gene recesive pe X, cum e hemofilia, boala apare la băieți (50% dintre ei), deci sexul fătului, aflat din celule amniotice, spune dacă sarcina e cu risc. La nou-născutul cu organe genitale ambigue, cu hipospadias (orificiul uretrei deschis pe fața inferioară a penisului) sau criptorhidie (testicul necoborât în scrot) ori la fata cu clitoris mărit, aspectul nu arată sexul, deci testul e obligatoriu pentru declararea sexului civil. Disgeneziile gonadice, adică gonade dezvoltate și funcționând necorespunzător, au adesea la origine un număr anormal de X, ca în sindroamele Turner și Klinefelter. În medicina legală, testul arată dacă pete de sânge, fire de păr sau țesuturi provin de la un bărbat sau de la o femeie.",
 "capcana": "Testul este simplu și ieftin, dar orientativ: nu vede autozomii și nu dă formula cromozomială completă. De aceea diagnosticul final se pune numai prin analiza cromozomilor."
 },
 {
 "id": "pascanu2005-c8-g13",
-"de_ce": "Un test Barr negativ arată doar că celula nu are un al doilea X inactivat, adică are un singur X. La o persoană cu fenotip feminin, asta se potrivește cu mai multe cariotipuri: sindromul Turner (45,X), sindromul Morris (46,XY, cu fenotip feminin prin insensibilitate la androgeni) sau disgenezia gonadică mixtă (mozaicul 46,XY/45,X). Testul nu deosebește aceste situații, nu arată mozaicurile cromozomilor sexuali și nu vede autozomii, deci diagnosticul cert cere cariotipul.",
-"capcana": "Negativ nu înseamnă Turner, ci un singur X. Sindromul Morris are tot un singur X, deci este și el Barr negativ, nu exclus. Testul este subiectiv, depinde de experiența examinatorului, și nu spune nimic despre autozomi."
+"de_ce": "Un test Barr negativ arată doar că în celulele examinate nu s-a văzut un al doilea X, inactivat, ceea ce se potrivește cu un singur X. La o persoană cu fenotip feminin, asta se potrivește cu mai multe cariotipuri: sindromul Turner (45,X), sindromul Morris (46,XY, cu fenotip feminin prin insensibilitate la androgeni) sau disgenezia gonadică mixtă (mozaicul 46,XY/45,X). Testul nu deosebește aceste situații, nu arată mozaicurile cromozomilor sexuali și nu vede autozomii, deci diagnosticul cert cere cariotipul.",
+"capcana": "Negativ nu înseamnă Turner, ci doar lipsa unui X inactivat vizibil, compatibilă cu un singur X. Sindromul Morris are tot un singur X, deci este și el Barr negativ, nu exclus. Testul este subiectiv, depinde de experiența examinatorului, și nu spune nimic despre autozomi."
 },
 {
 "id": "pascanu2005-c8-g14",

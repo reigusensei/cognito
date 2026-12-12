@@ -11,7 +11,7 @@
 },
 {
 "id": "pascanu2005-c9-g3",
-"de_ce": "Ancheta familială caută în familie ce poate arăta o cauză ereditară și ce o poate exclude. Antecedentele heredo-colaterale (bolile rudelor) arată dacă boala se repetă: se notează bolile, decesele cu cauza și vârsta, sterilitatea, avorturile spontane și mortinatalitatea (copii născuți morți), care pot semnala o anomalie genetică, și căsătoriile consangvine (între rude de sânge), care cresc riscul bolilor recesive. La copii, datele despre sarcină (de exemplu expunerea la teratogeni, substanțe care produc malformații), naștere și evoluție separă o cauză genetică de una dobândită înainte sau la naștere. Obstacolele sunt practice (rude împrăștiate, date medicale lipsă, elemente ignorate sau ascunse), iar confidențialitatea se păstrează pe tot parcursul.",
+"de_ce": "Ancheta familială caută în familie ce poate arăta o cauză ereditară și ce o poate exclude. Antecedentele heredo-colaterale (bolile rudelor) arată dacă boala se repetă: se notează bolile, decesele cu cauza și vârsta, sterilitatea, avorturile spontane și mortinatalitatea (copii născuți morți), care pot semnala o anomalie genetică, și căsătoriile consangvine (între rude de sânge), care cresc riscul bolilor recesive. La copii, datele despre sarcină (de exemplu medicația primită și expunerea la factori teratogeni, adică agenți care pot produce malformații la făt), naștere și evoluție separă o cauză genetică de una dobândită înainte sau la naștere. Obstacolele sunt practice (rude împrăștiate, date medicale lipsă, elemente ignorate sau ascunse), iar confidențialitatea se păstrează pe tot parcursul.",
 "capcana": "Confidențialitatea privește ce se face cu datele obținute (nu se divulgă), nu restrânge sursele lor. Fotografiile și registrele de nașteri, decese și stare civilă sunt chiar printre sursele pe care cartea le dă pentru completarea interogării."
 },
 {
@@ -36,7 +36,7 @@
 },
 {
 "id": "pascanu2005-c9-g8",
-"de_ce": "Mecanismele monogenice se clasifică după două criterii: unde se află gena (pe un autozom, pe X sau pe Y) și cum se exprimă (dominant sau recesiv). Rezultă cinci tipuri: autozomal dominant, autozomal recesiv, dominant legat de X, recesiv legat de X și holandric (legat de Y). Ca pondere, 50% dintre trăsăturile și bolile monogenice se transmit autozomal dominant, 30% autozomal recesiv și aproximativ 10% legat de X.",
+"de_ce": "Mecanismele monogenice se clasifică după două criterii: unde se află gena (pe un autozom, pe X sau pe Y) și cum se exprimă (dominant sau recesiv). Rezultă cinci tipuri: autozomal dominant, autozomal recesiv, dominant legat de X, recesiv legat de X și holandric (legat de Y). Ca pondere, cartea estimează că 50% dintre trăsăturile și bolile monogenice se transmit autozomal dominant, 30% autozomal recesiv și aproximativ 10% legat de X.",
 "capcana": "Ponderile se încurcă ușor: 50% ține de transmiterea autozomal dominantă, 30% de cea autozomal recesivă, iar legate de X sunt doar circa 10%. Genele de pe heterozomi pot fi și dominante, deci tipurile sunt cinci, nu trei, iar clasificarea folosește ambele criterii."
 },
 {
@@ -71,7 +71,7 @@
 },
 {
 "id": "pascanu2005-c9-g15",
-"de_ce": "La o boală recesivă, bolnavul are ambele alele mutante, deci îi lipsește complet produsul normal al genei, iar la multe dintre aceste boli (enzimopatiile) produsul este o enzimă. De aici, după carte, bolile sunt în general grave și cu debut precoce. Exemplele: fibroza chistică, enzimopatii precum fenilcetonuria, galactozemia, boala Gaucher și mucopolizaharidozele, anemia falciformă și talasemiile. Prevenția are două căi: detectarea heterozigoților sănătoși (purtători) găsește cuplurile cu risc înainte de a avea un copil afectat, iar diagnosticul precoce permite măsuri profilactice și terapeutice care ameliorează evoluția.",
+"de_ce": "La o boală recesivă, bolnavul are ambele alele mutante, deci nu are nicio copie normală a genei care să-i asigure produsul, iar la multe dintre aceste boli (enzimopatiile) produsul este o enzimă. Cartea spune că aceste boli sunt în general grave și cu debut precoce. Exemplele: fibroza chistică, enzimopatii precum fenilcetonuria, galactozemia, boala Gaucher și mucopolizaharidozele, anemia falciformă și talasemiile. Prevenția are două căi: detectarea heterozigoților sănătoși (purtători) găsește cuplurile cu risc înainte de a avea un copil afectat, iar diagnosticul precoce permite măsuri profilactice și terapeutice care ameliorează evoluția.",
 "capcana": "Gravitatea sugerează că nu se poate face nimic; cartea spune opusul. De exemplu, în fenilcetonurie și galactozemie, un regim fără substanța pe care organismul nu o poate prelucra, început devreme, împiedică o parte din leziuni; de aceea diagnosticul precoce contează."
 },
 {
@@ -86,13 +86,13 @@
 },
 {
 "id": "pascanu2005-c9-g18",
-"de_ce": "În transmiterea recesivă legată de X, băiatul are un singur X, primit de la mamă, deci e bolnav dacă acesta este X^a. Fata are doi X, câte unul de la fiecare părinte, și e bolnavă doar dacă amândoi sunt X^a; cu un singur X^a este purtătoare sănătoasă. Mamă purtătoare cu tată sănătos: fete sănătoase (jumătate purtătoare), băieți 50% bolnavi. Mamă X^A X^A cu tată bolnav: toate fetele purtătoare, toți băieții sănătoși. Mamă purtătoare cu tată bolnav: 50% bolnavi la fiecare sex.",
+"de_ce": "În transmiterea recesivă legată de X, băiatul are un singur X, primit de la mamă, deci e bolnav dacă acesta este X^a. Fata are doi X, câte unul de la fiecare părinte, și de regulă e bolnavă doar dacă amândoi sunt X^a; cu un singur X^a este de obicei purtătoare sănătoasă (rar, heterozigotă manifestă, cu semne atenuate). Mamă purtătoare cu tată sănătos: fete sănătoase (jumătate purtătoare), băieți 50% bolnavi. Mamă X^A X^A cu tată bolnav: toate fetele purtătoare, toți băieții sănătoși. Mamă purtătoare cu tată bolnav: 50% bolnavi la fiecare sex.",
 "capcana": "Mama bolnavă (X^a X^a) cu tată sănătos dă X^a tuturor copiilor, deci toți băieții sunt bolnavi; tatăl dă X^A tuturor fiicelor, deci fetele sunt purtătoare sănătoase. Varianta inversată aplică regula bolilor dominante legate de X. Când ambii părinți sunt bolnavi, niciunul nu are X^A, deci nu poate exista nicio fată sănătoasă: toți copiii sunt bolnavi."
 },
 {
 "id": "pascanu2005-c9-g19",
 "de_ce": "În transmiterea recesivă legată de X, bărbatul, care are un singur X (hemizigot), e bolnav dacă acel X poartă mutația; femeia heterozigotă este de obicei purtătoare sănătoasă. Mutația trece prin femei purtătoare, așa că boala sare generații (discontinuă) și apare pe diagonală (oblică): băiatul bolnav are adesea un unchi sau un bunic bolnav. Heterozigota manifestă este purtătoarea care are totuși semne de boală, pentru că prin lyonizare (inactivarea unuia dintre cei doi X în fiecare celulă) X-ul cu mutația a rămas activ în peste jumătate din celule. Semnele ei, deși atenuate, o arată ca purtătoare și pot ajuta la prevenirea nașterii unor băieți grav afectați. Exemple: distrofia musculară Duchenne, sindromul X fragil, hemofilia, daltonismul, boala Fabry.",
-"capcana": "Heterozigota manifestă are un tablou mult mai atenuat decât bărbatul hemizigot, nu mai grav: o parte din celulele ei folosesc X-ul normal, pe când bărbatul nu are deloc un X normal."
+"capcana": "Heterozigota manifestă are, în general, un tablou mult mai atenuat decât bărbatul hemizigot, nu mai grav: o parte din celulele ei folosesc X-ul normal, pe când bărbatul nu are deloc un X normal."
 },
 {
 "id": "pascanu2005-c9-g20",
@@ -101,8 +101,8 @@
 },
 {
 "id": "pascanu2005-c9-g21",
-"de_ce": "Homozigotul AA este letal, deci un adult cu acondroplazie nu poate fi decât heterozigot: ambii părinți sunt Aa. Aa × Aa dă 1 AA, 2 Aa, 1 aa; AA nu supraviețuiește, așa că dintre copiii viabili 2 din 3 au boala și 1 din 3 este sănătos. Într-o boală dominantă, cine are alela A e bolnav, deci fratele sănătos este aa; cu o parteneră sănătoasă (aa) nu poate transmite mutația.",
-"capcana": "75% afectați ar număra și homozigoții AA, care mor. 100% afectați aplică regula bolilor recesive (doi bolnavi aa au doar copii aa); aici părinții bolnavi pot da fiecare alela a. La o boală dominantă nu există purtător sănătos, deci fratele sănătos nu are 50% risc de purtător și nici 25% risc pentru copii."
+"de_ce": "Homozigotul AA este letal, deci un adult cu acondroplazie nu poate fi decât heterozigot: ambii părinți sunt Aa. Aa × Aa dă 1 AA, 2 Aa, 1 aa; AA nu supraviețuiește, așa că dintre copiii viabili 2 din 3 au boala și 1 din 3 este sănătos. Acondroplazia are penetranță completă, adică toți cei care au alela A sunt bolnavi, deci fratele sănătos este aa; cu o parteneră sănătoasă (aa) nu poate transmite mutația.",
+"capcana": "75% afectați ar număra și homozigoții AA, care mor. 100% afectați aplică regula bolilor recesive (doi bolnavi aa au doar copii aa); aici părinții bolnavi pot da fiecare alela a. La acondroplazie nu există purtător sănătos, pentru că penetranța e completă (cartea cere atenție la penetranța incompletă în alte boli dominante), deci fratele sănătos nu are 50% risc de purtător și nici 25% risc pentru copii."
 },
 {
 "id": "pascanu2005-c9-g22",
