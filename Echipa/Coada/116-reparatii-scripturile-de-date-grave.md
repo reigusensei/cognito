@@ -3,7 +3,7 @@ Efort: high
 Dosar: ~/Desktop/Medicina/Cognito
 Prioritate: sistem
 Scrie în Sistem: da
-Depinde de: 80
+Depinde de: 
 
 # Sarcina 116: reparațiile din revizia scripturilor de date — cele patru defecte grave
 
