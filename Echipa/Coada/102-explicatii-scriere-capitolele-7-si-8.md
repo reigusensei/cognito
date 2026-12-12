@@ -1,6 +1,6 @@
 Lucrător: claude
 Efort: high
-Depinde de: 82
+Depinde de: 82, 149
 Dosar: ~/Desktop/Medicina/Cognito
 
 # Sarcina 102: explicațiile rescrise — capitolele 7 si 8

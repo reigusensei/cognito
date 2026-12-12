@@ -67,6 +67,8 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 
 **12.12, 13:41 (Andrei: „da”; „facem prima dată chatul și după decidem restul”).** Coada se repornește cu discuția în trei (148) la Codex și cu explicațiile reluate. Cerut în plus: modul „independent” — o opțiune în care asistenții nu-și văd răspunsurile, pentru recomandări; e în 148 și în verificarea ei (149). Reparația cozii (147) stă în `Coada/ciorne/` până hotărăște Andrei, după chat; la fel regulile „tellhim”/„readit”, reluarea extragerilor Apis și GPT Pro.
 
+**12.12, 13:45 (Andrei: „acum lucrăm la chat și după începem cu restul”).** Greșeala lui Octopus: a repornit și explicațiile, iar chatul (148) a așteptat 8 minute banda de date după o verificare a lui Gemini. Îndreptat: 148 lucrează din 13:50 (Codex); explicațiile neterminate (86–113, fără 97 și 105, care au apucat să se termine) au primit `Depinde de: 149`, deci nu pornesc până nu e chatul făcut și verificat. Regulă pentru Octopus: când Andrei spune „întâi X”, în coadă intră doar X.
+
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
 

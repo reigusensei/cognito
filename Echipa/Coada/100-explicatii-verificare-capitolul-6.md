@@ -1,6 +1,6 @@
 Lucrător: agy
 Efort: high
-Depinde de: 99
+Depinde de: 99, 149
 Dosar: ~/Desktop/Medicina/Cognito
 
 # Sarcina 100: explicațiile verificate de alt furnizor — capitolul 6

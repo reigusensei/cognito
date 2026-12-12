@@ -1,7 +1,7 @@
 Lucrător: claude
 Efort: medium
 Scrie în Sistem: da
-Depinde de: 94, 83
+Depinde de: 94, 83, 149
 Dosar: ~/Desktop/Medicina/Cognito
 
 # Sarcina 95: explicațiile îndreptate după verificare și importate — capitolul 4
