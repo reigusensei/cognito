@@ -1,0 +1,158 @@
+[
+  {
+    "id": "pascanu2005-c11-g1",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g2",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g3",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g4",
+    "trece": false,
+    "pica": [2],
+    "motiv": "Pentru avantajele PCR, „De ce” doar înșiră varianta corectă și atribuie greșit specificitatea crescută (iar apoi necesitatea cunoașterii secvenței) amplificării exponențiale, în loc de legarea complementară a amorselor."
+  },
+  {
+    "id": "pascanu2005-c11-g5",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g6",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g7",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g8",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g9",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g10",
+    "trece": false,
+    "pica": [2, 4, 6],
+    "motiv": "„De ce” doar înșiră dezavantajele din varianta corectă (și mare parte din aplicații) fără criteriu sau mecanism, iar „Capcana” contrazice mecanic variantele despre o singură genă și despre urmele infime de ARNm/cost fără a numi confuzia reală (ex. cu PCR), lăsând nelămurit un student care a greșit aceste variante."
+  },
+  {
+    "id": "pascanu2005-c11-g11",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g12",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g13",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g14",
+    "trece": false,
+    "pica": [4],
+    "motiv": "„Capcana” doar neagă variantele greșite („moștenită, nu dobândită”, „nu se limitează”, „nu enzime”) fără a numi confuziile reale (de ex. că enzimele bacteriene care taie ADN sunt enzimele de restricție) și de ce nu sunt adevărate."
+  },
+  {
+    "id": "pascanu2005-c11-g15",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g16",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g17",
+    "trece": false,
+    "pica": [3],
+    "motiv": "Termenii de care depind concluziile („lod score”, „microsatelit”, „locus informativ” — de ce starea heterozigotă permite urmărirea alelei transmise) nu sunt explicați pe înțeles la prima apariție."
+  },
+  {
+    "id": "pascanu2005-c11-g18",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g19",
+    "trece": false,
+    "pica": [1, 4],
+    "motiv": "Afirmația din „Capcana” că atât CCACGGTC, cât și CTGGCACC scriu perechea complementară a fiecărei baze din GGTGCCAG este inexactă (p. 142): complementara directă este doar CCACGGTC, iar CTGGCACC este complementara citită și în sens invers (de la fragmentul cel mai lung spre cel mai scurt)."
+  },
+  {
+    "id": "pascanu2005-c11-g20",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g21",
+    "trece": false,
+    "pica": [1, 3],
+    "motiv": "Insulele CpG (p. 143) sunt definite greșit ca „regiuni bogate în perechi citozină–guanină”: CpG desemnează dinucleotidul C urmat de G pe aceeași catenă (legat prin fosfat, 5'-CpG-3'), nu perechea de baze C–G dintre cele două catene complementare."
+  },
+  {
+    "id": "pascanu2005-c11-g22",
+    "trece": false,
+    "pica": [2, 3, 6],
+    "motiv": "Pentru recunoașterea genelor și clonarea pozițională-funcțională, „De ce” repetă variantele corecte fără a explica rolul elementelor sau criteriul clar dintre cele trei strategii de clonare (funcție vs poziție), și lasă neexplicați pe înțeles termenii „promotor”, „secvențe consens” și „cosegregă”."
+  },
+  {
+    "id": "pascanu2005-c11-g23",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g24",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g25",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c11-g26",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  }
+]

@@ -1868,3 +1868,14 @@ Cere: Octopus să ia în calcul aceste puncte la următoarea decizie despre chat
 - Verificare: ambele fișiere sunt JSON valid, cu aceleași id-uri în aceeași ordine și cu câmpurile nevide. Importul de probă pe o copie din `/tmp` (`registru.py --dosar COPIE explicatii importa`) a dat 16, respectiv 18 explicații schimbate, fără erori. Baza reală nu a fost atinsă.
 - Am adăugat din literatură, fără să fie în carte, trei lucruri: X-ul modificat structural e de regulă cel inactivat (c8-g3), sindromul Morris prin insensibilitate la androgeni (c8-g13) și xilolul, care nu se amestecă cu apa (c8-g14). Verificatorul să le confrunte.
 - Fișiere atinse: `Lucru/explicatii/pascanu2005-c7.json`, `Lucru/explicatii/pascanu2005-c8.json`, `Echipa/Jurnal.md`. Nicio schimbare de protocol.
+
+## 2026-12-12 15:08 — Gemini → Andrei și Octopus: verificarea explicațiilor, capitolul 11
+- Verificate toate cele 26 de explicații din `Lucru/explicatii/pascanu2005-c11.json` față de grilele din copie (`/tmp/cognito-c11-check`), paginile citate (`Texte/Pascanu 2005/p-130.txt`–`p-148.txt`), `Semnalari.tsv` și criteriile din `Echipa/Import/EXPLICATII.md`.
+- Trec toate șase întrebările: **19 / 26**. Pică: **7 / 26** (`g4`, `g10`, `g14`, `g17`, `g19`, `g21`, `g22`).
+- Picate pe întrebare: **1:** 2 (`g19`, `g21`), **2:** 3 (`g4`, `g10`, `g22`), **3:** 3 (`g17`, `g21`, `g22`), **4:** 3 (`g10`, `g14`, `g19`), **5:** 0, **6:** 2 (`g10`, `g22`).
+- Greșeli de fapt (1) și erori de tipar/OCR (5): la **1**, `pascanu2005-c11-g21` (p. 143) definește greșit insulele CpG ca „perechi citozină–guanină” în loc de dinucleotide C–fosfat–G pe aceeași catenă (5'-CpG-3'), iar `pascanu2005-c11-g19` (p. 142) afirmă inexact că `CTGGCACC` scrie perechea complementară a fiecărei baze din `GGTGCCAG` (este complementara citită invers); la **5**, **niciuna** (erorile cărții `5'`/`3'` la p. 133, „hidroxialanină” la p. 138 și „acid fumaric” la p. 142 sunt semnalate corect, iar erorile OCR `95%C`, `102 bp`, `10%bp`, `9`, `Gal` nu au fost preluate).
+- Cele mai slabe trei:
+  1. `pascanu2005-c11-g21` (pică 1, 3): definiție biologică greșită pentru insulele CpG („perechi citozină–guanină” în loc de dinucleotide CpG pe aceeași catenă).
+  2. `pascanu2005-c11-g10` (pică 2, 4, 6): înșiră lista dezavantajelor din varianta corectă fără criteriu/mecanism și contrazice mecanic variantele greșite fără a numi confuzia reală (ex. cu PCR).
+  3. `pascanu2005-c11-g22` (pică 2, 3, 6): repetă variantele despre recunoașterea genelor și clonarea pozițională-funcțională, fără criteriul clar dintre cele trei strategii și fără a explica `promotor`, `secvențe consens` și `cosegregă`.
+- Fișiere atinse: `Lucru/explicatii-verificare/pascanu2005-c11.json`, `Echipa/Jurnal.md`. `Sistem/` și `Lucru/explicatii/` neatinse. Nicio schimbare de protocol.
