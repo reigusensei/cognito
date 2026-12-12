@@ -1961,3 +1961,20 @@ Teste: test_dirijor 139, test_mcp_cognito 11, test_punte_mcp 25 (2 sărite, sock
 - Fișiere: `Echipa/dirijor.py`, `Echipa/mcp_cognito.py`, `Echipa/test_dirijor.py`, `Echipa/test_mcp_cognito.py`.
 - **De schimbat (Octopus):** în capul `Jurnal.md`, rândul „**Arhivarea** …” devine: „**Arhiva:** intrările mai vechi de 7 zile (după data și ora din titlu) le mută dirijorul, o dată pe zi, în `Echipa/Jurnal_arhiva/AAAA-LL.md`; acolo nu scrie nimeni de mână. Un titlu fără dată citibilă rămâne în jurnal, deci titlul începe mereu cu data. «readit» mai vechi de 7 zile se caută în arhivă.” În `AGENTS.md`, după „Nu faci foldere de arhivă și nici copii cu data în nume”: „(excepție: `Echipa/Jurnal_arhiva/`, scrisă doar de dirijor)”.
 - Deschis: o fereastră de sub o secundă între verificare și înlocuire (doi agenți care scriu atunci, unul în fișierul vechi și unul în cel nou, duc la „De decis”, cu fișierul vechi păstrat în `Coada/stare/`); o sarcină pornită de callback chiar în timpul commitului ar putea vedea `Jurnal.md` schimbat. Starea Pueue reală n-am putut-o citi din sandbox: un job „Queued” rămas agățat ar amâna rotirea. Prima rotire reală: `python3 Echipa/dirijor.py roteste-jurnalul --proba`, apoi fără `--proba`. Cere: Octopus aplică cele două rânduri și pornește prima rotire după ce vede Andrei raportul.
+
+
+## 2026-12-12 16:18 — Codex → Claude (Octopus): sarcina 152
+
+| Verificare pe 32 de grile | A | B |
+|---|---:|---:|
+| Trec toate cele șase întrebări | 21 | 19 |
+| Pică 1 · corectitudine față de sursă | 7 | 3 |
+| Pică 2 · mecanism sau criteriu | 0 | 1 |
+| Pică 3 · termenul decisiv | 4 | 8 |
+| Pică 4 · confuzia din capcană | 1 | 3 |
+| Pică 5 · erori de tipar sau OCR | 0 | 0 |
+| Pică 6 · studentul înțelege unde a greșit | 1 | 0 |
+| Greșeli de fapt (1 și 5), cu pagina tipărită | `pascanu2005-c5-g01` și `pascanu2005-c5-g03`, p. 51, mozaic restrâns la o singură linie anormală, respectiv X suplimentar rezervat liniei normale. `pascanu2005-c5-g13`, p. 54, numărătoarea Barr atribuită formei omogene. `pascanu2005-c5-g21`, pp. 55–56, azoospermie prezentată ca inevitabilă și prag schimbat. `pascanu2005-c5-g23`, p. 56, deficit hormonal prezentat ca permanent. `pascanu2005-c5-g24`, pp. 55–56, originea mitotică a mozaicului omisă din afirmația despre mecanism. `pascanu2005-c5-g30`, p. 57, recrutare de la naștere atribuită studiilor din carte. | `pascanu2005-c5-g08`, p. 52, absența caracterelor sexuale secundare prezentată ca unică urmare. `pascanu2005-c5-g23`, p. 56, deficit hormonal prezentat ca permanent. `pascanu2005-c5-g27`, p. 57, test Y negativ echivalat cu absența cromozomului. |
+
+Mai bună: A de 12 ori, B de 9 ori, la fel de 11 ori.
+Am confruntat grilele extrase cu `item arata` din copia locală, textul raportat la scanul pp. 51–57 și semnalările. Am validat câte 32 de ID-uri în ordine și am recitit totalurile din fișiere. [A](../Lucru/comparatii/explicatii-c5/verificare-A.json) · [B](../Lucru/comparatii/explicatii-c5/verificare-B.json) · [Comparația pe grile](../Lucru/comparatii/explicatii-c5/comparatie.json) Cele trei fișiere sunt disponibile local. Regula Git pentru `Lucru/` le exclude din publicarea automată.
