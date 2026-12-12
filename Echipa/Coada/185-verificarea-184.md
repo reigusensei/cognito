@@ -16,6 +16,6 @@ Lucrezi după `_comun.md`. Excepție: în Cognito modifici doar `Echipa/Jurnal.m
 2. Paza n-a slăbit: cauți o scriere făcută chiar de lucrare (în afara lui `Schimbă:`, în `Sistem/`, `Harta/`, `Materii/`, în `.claude/`, într-un dosar fără Git) care trece neobservată sau e pusă în seama altcuiva. Reiei și cazurile tale din raportul lucrării 174, punctul 2.
 3. Două lucrări care se publică în același timp: niciun raport pierdut, niciun commit amestecat.
 4. Suita, pe ambele versiuni de Python/SQLite.
-5. Dacă trece: unești `atelier-184` în `atelier` (fără să rescrii commituri) și spui commitul final din care se face mutarea. Proba nativă (`Lucru/atelier-183/proba_nativa.py`) o treci pe ramura finală și dai comanda unică pentru Andrei.
+5. Dacă trece: unești în `atelier`, fără să rescrii commituri, `atelier-184` și ramurile tale `atelier-191` (reparațiile importului JSON) și `atelier-195` (oprirea panoului și `revino`), și spui commitul final din care se face mutarea. Dacă verificarea 192 a lui Claude (pentru `atelier-191`) e în jurnal cu „nu”, lași `atelier-191` afară și spui. Proba nativă (`Lucru/atelier-183/proba_nativa.py`) o treci pe ramura finală și dai comanda unică pentru Andrei.
 
 Raportul în jurnal, cel mult 8 rânduri, cu „dovedit / infirmat / neverificat”, și un rând final: „se poate aplica: da / nu, din cauza …”. Apoi `PENTRU ANDREI:` și `REZULTAT:`.
