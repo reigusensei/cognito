@@ -3,7 +3,6 @@ Lucrător: ollama
 Text OCR: Texte/Banescu 2015
 Pagini: 55-104
 Dosar: ~/Desktop/Medicina/Cognito
-Depinde de: 139
 
 # Sarcina 140: modelul local propune termeni Apis — Bănescu 2015, pp. 55–104
 

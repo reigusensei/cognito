@@ -28,14 +28,15 @@ Citești: `Materii/Genetica medicala/Harta materiei.md` (ramurile 10–18, modul
 | 100–106 | 63 |
 | 106–112 | 64 |
 | 112–114 | 65 |
-| 115–128 (AB0, Rh) | 66 |
-| 127–129, 132–127 (MNSs, Xg, secreții, serice, enzimatice, gust) | 67 |
-| 129–132 (HLA) | 68 |
-| 130–135 (PCR, Southern) | 69 |
+| 115–120 (AB0, Rh) | 66 |
+| 120–122 (MNSs, Xg, grupele din secreții) și 125–127 (grupele serice, enzimatice, sensibilitatea gustativă) | 67 |
+| 122–125 (grupele tisulare, HLA) | 68 |
+| 127–129 (aplicațiile practice ale cap. X) | după subiectul itemului: 66, 67 sau 68 |
+| 130–135 (generalități, PCR, Southern) | 69 |
 | 135–137, 139 (ASO, microarray, RFLP) | 70 |
-| 138–139 (SSCP, clivarea chimică) | 71 |
-| 140–141 | 72 |
-| 141–144 | 73 |
+| 138 (SSCP, clivarea chimică) | 71 |
+| 140 (analiza de înlănțuire) | 72 |
+| 141–148 (secvențierea, cartografierea, identificarea genelor, studiul ARN) | 73 |
 | 149–150 | 74 |
 | 150–155 | 75 |
 | 156–158 | 76 |

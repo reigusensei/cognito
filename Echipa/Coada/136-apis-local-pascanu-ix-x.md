@@ -3,7 +3,6 @@ Lucrător: ollama
 Text OCR: Texte/Pascanu 2005
 Pagini: 97-129
 Dosar: ~/Desktop/Medicina/Cognito
-Depinde de: 135
 
 # Sarcina 136: modelul local propune termeni Apis — Pașcanu, capitolele IX–X (pp. 97–129)
 

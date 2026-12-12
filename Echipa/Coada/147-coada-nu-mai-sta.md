@@ -3,7 +3,6 @@ Efort: medium
 Dosar: ~/Desktop/Medicina/Cognito
 Scrie în Sistem: da
 Prioritate: sistem
-Depinde de: 148
 Schimbă: Echipa/dirijor.py, Echipa/test_dirijor.py, Echipa/mcp_cognito.py, Echipa/test_mcp_cognito.py, Echipa/panou.html, Sistem/apis.py, Sistem/local/
 
 # Sarcina 147: coada nu mai stă și nu mai e oprită din greșeală
@@ -19,8 +18,10 @@ Citești: din `Echipa/Jurnal.md`, intrarea ta „GPT (Codex) → Claude (Octopus
 4. **Anunțul când nu se lucrează nimic.** Dacă 5 minute nu rulează nimic și nimic nu poate porni, un singur anunț (panou și notificare), cu motivul și cu ce poate debloca Andrei. Nu se repetă până nu se schimbă motivul.
 5. **Apis pe pagină.** Extragerea modelului local își salvează rezultatul după fiecare pagină. O reluare reia doar paginile care au picat. Căderea unui lot nu ține lotul următor.
 
+6. **Un răspuns reușit, ascuns de o reîncercare.** Verificatorul chatului (sarcina 149, jurnal, 12.12, 14:20) a găsit că o linie „429 … retrying” în stderr transforma un răspuns reușit în „cotă terminată”. Verifici dacă dirijorul are aceeași greșeală la sarcinile din coadă; dacă da, răspunsul terminat cu succes are prioritate.
+
 **Proba de închidere**, pe o copie a cozii, cu incidentele de azi reproduse: aprobarea deblochează explicațiile; căderea unui lot Apis lasă următorul să pornească; un `stare` rulat din sandbox nu cere închiderea lui Tyto și nu pornește un al doilea daemon; anunțul apare o singură dată. Testele existente (`test_dirijor.py`, `test_punte_mcp.py`) trec.
 
-Din sandbox nu rulezi `dirijor.py stare`, `porneste` sau `panou` pe Cognito cel adevărat; doar pe copie. Pornește după discuția în trei (148), cerută de Andrei prima și care atinge tot `dirijor.py`.
+Din sandbox nu rulezi `dirijor.py stare`, `porneste` sau `panou` pe Cognito cel adevărat; doar pe copie.
 
 Nu atingi datele (registrul, banca, harta) și nici protocoalele. Raportul în jurnal: ce ai confirmat din ipoteză, fiecare punct cu proba lui, ce n-ai putut proba în sandbox. Lucrezi după `_comun.md`; dacă worktree-ul e refuzat, clonă în `$TMPDIR` și fast-forward pe `main`.

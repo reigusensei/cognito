@@ -1,7 +1,7 @@
 Lucrător: claude
 Efort: medium
 Scrie în Sistem: da
-Depinde de: 85, 83, 149
+Depinde de: 85, 83
 Dosar: ~/Desktop/Medicina/Cognito
 
 # Sarcina 86: explicațiile îndreptate după verificare și importate — capitolul 1 prima parte

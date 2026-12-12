@@ -1,5 +1,6 @@
 Lucrător: claude
 Efort: medium
+Scrie în Sistem: da
 Dosar: ~/Desktop/Medicina/Cognito
 Prioritate: sistem
 Depinde de: 130
