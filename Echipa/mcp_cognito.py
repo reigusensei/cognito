@@ -101,6 +101,8 @@ def problema_json(valoare):
                 v.encode("utf-8")
             except UnicodeEncodeError:
                 return "text cu surogat Unicode izolat"
+        elif isinstance(v, float) and not math.isfinite(v):
+            return "număr nefinit"                 # sarcina 144: 1e999 ajunge inf
     return None
 
 
@@ -831,10 +833,10 @@ def porneste_punte(panou, dosar=None, inlocuieste=False):
     dosar = instaleaza_punte(dosar, cod=cod)
     cale = dosar / "mcp.sock"
     if cale.exists() or cale.is_symlink():
-        if not stat.S_ISSOCK(os.lstat(cale).st_mode):
-            raise OSError(f"{cale} există și nu e un socket; nu-l ating.")
         if inlocuieste:
-            cale.unlink()
+            cale.unlink()                   # sarcina 144: și legătura simbolică sau fișierul (nu ținta legăturii)
+        elif not stat.S_ISSOCK(os.lstat(cale).st_mode):
+            raise OSError(f"{cale} există și nu e un socket; nu-l ating.")
         else:
             proba = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
             try:

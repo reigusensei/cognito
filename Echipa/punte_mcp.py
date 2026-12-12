@@ -68,6 +68,8 @@ def problema_json(valoare):
                 v.encode("utf-8")
             except UnicodeEncodeError:
                 return "text cu surogat Unicode izolat"
+        elif isinstance(v, float) and not math.isfinite(v):
+            return "număr nefinit"                 # sarcina 144: 1e999 ajunge inf
     return None
 
 
@@ -130,8 +132,8 @@ def problema_socket():
         return ""
     except OSError as e:
         return f"{SOCKET}: {e.strerror or e}"
-    if not stat.S_ISSOCK(st.st_mode) or st.st_uid != os.getuid():
-        return f"{SOCKET} nu e un socket al tău"
+    if not stat.S_ISSOCK(st.st_mode) or st.st_uid != os.getuid() or st.st_mode & 0o077:
+        return f"{SOCKET} nu e un socket doar al tău (0600)"
     return None
 
 

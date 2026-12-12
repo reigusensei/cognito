@@ -1280,16 +1280,18 @@ def uneste_itemii_bancii(d, exist, materie_de, *, capitol=False):
             noi.append(x)
             continue
         q, bune = _nd(x["intrebare"]), {_nd(x["raspuns"])} | {_nd(a) for a in x.get("accepta", [])}
-        gasit = None
+        gasit, omonime = None, []
         for y in exist:
             by = {_nd(y["raspuns"])} | {_nd(a) for a in y.get("accepta", [])}
             if _nd(y["intrebare"]) == q:
                 if bune & by and x.get("leg") != y.get("leg"):
-                    # aceeași formă, dar legată de alt termen (de obicei din altă materie): nu se unesc singure
-                    posibile.append(f"„{x['intrebare']}” ({x['id']}, legată de {x.get('leg')}) are aceeași întrebare și "
+                    # aceeași formă, dar legată de alt termen (de obicei din altă materie): nu se unesc singure.
+                    # Sarcina 144: căutarea continuă, poate mai jos e unul cu același `leg`.
+                    omonime.append(f"„{x['intrebare']}” ({x['id']}, legată de {x.get('leg')}) are aceeași întrebare și "
                                     f"același răspuns ca {y['id']} ({materie_de.get(y['id'], d['materie'])}, modulul "
                                     f"{y['modul']}, legată de {y.get('leg')}); rămân separate. Dacă e aceeași dată, "
                                     f"pune „ref”: \"{y['id']}\"; altfel spune în întrebare la ce se referă")
+                    continue
                 elif bune & by:
                     gasit = y
                 else:
@@ -1298,6 +1300,8 @@ def uneste_itemii_bancii(d, exist, materie_de, *, capitol=False):
             cq = {w[:5] for w in re.findall(r"[a-z0-9]{4,}", norm(x["intrebare"]))}; cy = {w[:5] for w in re.findall(r"[a-z0-9]{4,}", norm(y["intrebare"]))}
             if cq and cy and len(cq & cy) / len(cq | cy) >= 0.5 and bune & by:
                 posibile.append(f"„{x['intrebare']}” ({x['id']}) pare aceeași dată cu „{y['intrebare']}” ({y['id']}, {materie_de.get(y['id'], d['materie'])}, modulul {y['modul']}); dacă e, pune „ref”: \"{y['id']}\"")
+        if not gasit:
+            posibile.extend(omonime)
         if gasit:
             gasit.setdefault("surse", [])
             for sursa in (d.get("surse") or []) + (x.get("surse") or [] if capitol else []):

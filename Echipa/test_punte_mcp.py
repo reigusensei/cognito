@@ -48,13 +48,19 @@ runpy.run_path(sys.argv[0], run_name="__main__")
 
 
 def poate_asculta(dosar):
+    """Sarcina 144: și connect(), nu doar bind(); unele sandboxuri lasă legarea, dar refuză conectarea (EPERM)."""
     s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    c = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     try:
         s.bind(str(dosar / "proba.sock"))
+        s.listen(1)
+        c.settimeout(2)
+        c.connect(str(dosar / "proba.sock"))
         return True
     except PermissionError:
         return False
     finally:
+        c.close()
         s.close()
         (dosar / "proba.sock").unlink(missing_ok=True)
 
@@ -578,6 +584,63 @@ class ProbePunte(unittest.TestCase):
         self.assertEqual(0o600, stat.S_IMODE(os.lstat(self.punte / "mcp.sock").st_mode))
         p = self.porneste_puntea()
         self.assertFalse(self.unealta(p, "jurnal", n=1)[0])
+
+    def test_144_3a_inlocuieste_si_legatura_sau_fisierul_de_la_socket(self):
+        """Panoul cu lacăt înlocuiește la mcp.sock și o legătură simbolică sau un fișier obișnuit (ținta legăturii
+        rămâne neatinsă); fără `inlocuieste`, le lasă în pace, ca înainte."""
+        class ServerFals:
+            def __init__(self, cale, cognito, cod, leaga=True):
+                Path(cale).write_text("")
+
+            def serve_forever(self):
+                pass
+
+            def shutdown(self):
+                pass
+
+            def server_close(self):
+                pass
+        sock, tinta = self.punte / "mcp.sock", self.tmp / "tinta"
+        tinta.write_text("neatins")
+        for strica in (lambda: sock.symlink_to(tinta), lambda: sock.write_text("fals")):
+            sock.unlink(missing_ok=True)
+            strica()
+            with patch.object(mcp_cognito, "ServerPunte", ServerFals):
+                with self.assertRaises(OSError):
+                    mcp_cognito.porneste_punte(self.panou, self.punte)
+                opreste = mcp_cognito.porneste_punte(self.panou, self.punte, inlocuieste=True)
+            self.assertFalse(sock.is_symlink())
+            self.assertEqual("", sock.read_text())                                # e al serverului nou
+            opreste()
+            self.assertEqual("neatins", tinta.read_text())
+
+    def test_144_3b_socketul_citibil_de_altii_si_numar_nefinit(self):
+        punte = self.modul_punte()
+        # Sandboxul poate refuza bind(), deci socketul îl simulează lstat: un socket al tău, dar 0666.
+        with patch.object(punte.os, "lstat", lambda c: os.stat_result(
+                (stat.S_IFSOCK | 0o666, 0, 0, 1, os.getuid(), os.getgid(), 0, 0, 0, 0))):
+            self.assertIn("nu e un socket", punte.problema_socket())
+        with patch.object(punte.os, "lstat", lambda c: os.stat_result(
+                (stat.S_IFSOCK | 0o600, 0, 0, 1, os.getuid(), os.getgid(), 0, 0, 0, 0))):
+            self.assertIsNone(punte.problema_socket())
+        for modul in (punte, mcp_cognito):
+            self.assertTrue(modul.problema_json({"params": {"x": float("inf")}}), modul.__name__)
+            self.assertTrue(modul.problema_json([float("nan")]), modul.__name__)
+            self.assertIsNone(modul.problema_json({"params": {"x": 1.5}}), modul.__name__)
+        p = self.porneste_puntea()
+        p.stdin.write(b'{"jsonrpc":"2.0","id":1,"method":"ping","params":{"x":1e999}}\n')
+        p.stdin.flush()
+        r = json.loads(p.stdout.readline())
+        self.assertEqual((-32600, None), (r["error"]["code"], r["id"]))
+
+    def test_144_3c_poate_asculta_cere_si_connect(self):
+        """Unde bind() merge, dar connect() dă EPERM, probele cu socket real se sar."""
+        def refuza(self_, adresa):
+            raise PermissionError(errno.EPERM, "Operation not permitted")
+        with patch.object(socket.socket, "bind", lambda s, a: None), \
+                patch.object(socket.socket, "listen", lambda s, *a: None), \
+                patch.object(socket.socket, "connect", refuza):
+            self.assertFalse(poate_asculta(self.tmp))
 
     def test_118_5_copia_de_siguranta_privata_si_neatinsa(self):
         config = self.home / "Library/Application Support/Claude/claude_desktop_config.json"
