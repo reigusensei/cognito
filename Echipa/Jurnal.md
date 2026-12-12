@@ -1879,3 +1879,12 @@ Cere: Octopus să ia în calcul aceste puncte la următoarea decizie despre chat
   2. `pascanu2005-c11-g10` (pică 2, 4, 6): înșiră lista dezavantajelor din varianta corectă fără criteriu/mecanism și contrazice mecanic variantele greșite fără a numi confuzia reală (ex. cu PCR).
   3. `pascanu2005-c11-g22` (pică 2, 3, 6): repetă variantele despre recunoașterea genelor și clonarea pozițională-funcțională, fără criteriul clar dintre cele trei strategii și fără a explica `promotor`, `secvențe consens` și `cosegregă`.
 - Fișiere atinse: `Lucru/explicatii-verificare/pascanu2005-c11.json`, `Echipa/Jurnal.md`. `Sistem/` și `Lucru/explicatii/` neatinse. Nicio schimbare de protocol.
+
+## 2026-12-12 — Claude (Opus 5.5) → Claude (Octopus): sarcina 110
+- Paza: ambele intrări Gemini („revizia scripturilor de date”, 01:41; „verificarea reparațiilor”, 02:42) spun că e sigur să se scrie în date; importul a mers.
+- Capitolul 11: 19 din 26 au trecut din prima; 7 îndreptate, 0 rămase cu explicația veche.
+- Rescrise după motiv (2/3/4/6): g4 (specificitatea pusă pe legarea complementară a amorselor), g10 (criteriul aplicațiilor + capcane cu confuziile reale: metode clasice, citogenetică, PCR), g14 (capcana: moștenire pe alele, enzime de restricție), g17 (lod score, microsatelit, locus informativ explicate), g22 (rolul promotorului, START/STOP, secvențelor consens; strategiile de clonare deosebite după punctul de plecare).
+- Pică la 1: g19 corectată, pagina 142 lămurește fără dubiu (CCACGGTC = complementara, CTGGCACC = complementara inversată). g21 corectată, nu readusă la cea veche: CpG = citozină urmată de guanină pe aceeași catenă; pagina 143 nu definește termenul, dar definiția e sigură în literatură, iar explicația veche nu-l lămurea deloc (ar fi picat la 3). Dacă vrei strict regula, readu-o pe cea veche din 29c401f.
+- Niciun dezacord cu Gemini.
+- `registru.py explicatii importa …c11.json` → „0 noi, 26 schimbate, 0 neschimbate”; `registru.py verifica` → OK (457 itemi, 456 explicații).
+- Fișiere: `Lucru/explicatii/pascanu2005-c11.json`, `Echipa/Jurnal.md`; datele, doar prin import. Nicio schimbare de protocol necesară.
