@@ -1,0 +1,194 @@
+[
+  {
+    "id": "pascanu2005-c5-g01",
+    "trece": false,
+    "pica": [1],
+    "motiv": "Definește greșit mozaicul ca anomalie prezentă doar într-una din liniile celulare; în realitate mozaicul înseamnă cel puțin două linii celulare diferite, iar pe p. 51 chiar exemplul 45,X/46,XX/47,XXX are două linii anormale."
+  },
+  {
+    "id": "pascanu2005-c5-g02",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g03",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g04",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g05",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g06",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g07",
+    "trece": false,
+    "pica": [2],
+    "motiv": "În «De ce», anomaliile compatibile sunt doar înșirate din cheie fără criteriul care le unește și le plasează în tabloul prepubertar (semne de creștere și malformații somatice congenitale prezente înainte de pubertate, spre deosebire de afectarea gonadică)."
+  },
+  {
+    "id": "pascanu2005-c5-g08",
+    "trece": false,
+    "pica": [1, 4],
+    "motiv": "Capcana implică greșit că un defect în hipofiză ar da estrogeni crescuți cu LH și FSH scăzute (insuficiența hipofizară scade și estrogenii, nu îi crește; p. 52) și doar neagă proliferarea celulelor germinale fără să explice confuzia."
+  },
+  {
+    "id": "pascanu2005-c5-g09",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g10",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g11",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g12",
+    "trece": false,
+    "pica": [3],
+    "motiv": "Termenii de care depinde diferențierea (gât palmat, hipostatură, stenoză pulmonară, disgenezie gonadală) nu sunt explicați pe înțeles la prima apariție."
+  },
+  {
+    "id": "pascanu2005-c5-g13",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g14",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g15",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g16",
+    "trece": false,
+    "pica": [2, 4, 6],
+    "motiv": "«De ce» doar parafrazează cheia fără să explice mecanismul fertilității și al avorturilor în 47,XXX, iar «Capcana» doar neagă că formula impune sterilitatea și că o sarcină anterioară exclude avorturile, fără să numească confuzia cu Turner sau Klinefelter și fără să lămurească unde greșește studentul."
+  },
+  {
+    "id": "pascanu2005-c5-g17",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g18",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g19",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g20",
+    "trece": false,
+    "pica": [3],
+    "motiv": "Folosește «se hialinizează» ca explicație pentru testiculele mici și ferme fără să spună pe înțeles ce înseamnă hialinizarea (înlocuirea țesutului tubular cu material fibros, rigid)."
+  },
+  {
+    "id": "pascanu2005-c5-g21",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g22",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g23",
+    "trece": false,
+    "pica": [4, 6],
+    "motiv": "«Capcana» doar neagă cuvânt cu cuvânt variantele greșite (mai frecvent, nu mai rar; la adulți, nu în copilărie), fără să numească confuzia reală sau motivul, astfel că nu lămurește studentul care a greșit."
+  },
+  {
+    "id": "pascanu2005-c5-g24",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g25",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g26",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g27",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g28",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g29",
+    "trece": false,
+    "pica": [2, 6],
+    "motiv": "«De ce» parafrazează una după alta cele trei variante corecte fără să explice de ce spermatogeneza se păstrează de obicei în 47,XYY (spre deosebire de Klinefelter) și de ce un tată fertil poate avea totuși descendenți cu anomalii cromozomiale."
+  },
+  {
+    "id": "pascanu2005-c5-g30",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c5-g31",
+    "trece": false,
+    "pica": [2, 3, 6],
+    "motiv": "«De ce» reia aproape identic variantele corecte fără să explice de ce fiecare combinație trimite la sindromul respectiv, lasă neexplicați termenii-cheie (hipostatură, gât palmat, gonadotropine, insuficiență testiculară primară), iar «Capcana» nu precizează că sindromul Noonan are cariotip normal."
+  },
+  {
+    "id": "pascanu2005-c5-g32",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  }
+]
