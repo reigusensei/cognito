@@ -656,6 +656,8 @@ const INTREBARI = {
     ? ["Faci commitul „" + titlu(d) + "” cu tot?", "Intră în commit și fișierele de la Detalii, cu ce aveau modificat dinainte."]
     : d.fel === "pornire"
     ? ["Publici „" + titlu(d) + "” fără o probă de pornire reușită?", "Aplicația rămâne instalată așa cum e; deschide-o și uită-te tu."]
+    : d.fel === "eroare" && d.fara_scrieri
+    ? ["Reiei „" + titlu(d) + "”?", "Nu a apucat să schimbe nimic; intră din nou la rând."]
     : ["Reiei „" + titlu(d) + "” după control?", "Fă asta doar după ce ai văzut în jurnal că ce a apucat să schimbe nu strică nimic."],
   fara_commit: d => ["Mergi mai departe fără commit la „" + titlu(d) + "”?", "Schimbările aplicației rămân necomise; le salvezi tu când vrei."],
   inchide: d => ["Închizi „" + titlu(d) + "”?", "Nu se mai lucrează la ea. Scrie pe scurt de ce:"],

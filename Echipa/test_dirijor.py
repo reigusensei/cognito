@@ -741,6 +741,21 @@ else:
         self.assertIn("1 a intrat sigur", stare["pentru_andrei"])
         self.assertIn("**Atenție:** aplicarea automată nu s-a încheiat", self.rezultat())
 
+    def test_120_promovarea_la_timeout_pastreaza_iesirea_fara_flush(self):
+        # Sarcina 120 (defectul nou 3): pe pipe, fără `-u`, un `print` fără flush rămâne în bufferul procesului
+        # omorât la timeout; grila deja confirmată trebuie totuși să rămână promovată.
+        self.verificare_produsa("import time\nprint('OK a: verificare ok')\ntime.sleep(30)\n")
+        rulare = subprocess.run
+
+        def scurt(*args, **kw):
+            if "aplica" in args[0]:
+                kw["timeout"] = 1
+            return rulare(*args, **kw)
+        self.d.banda_curenta = "date"
+        with patch("dirijor.subprocess.run", side_effect=scurt):
+            self.assertEqual(self.d.ruleaza("1"), 1)
+        self.assertEqual(self.d.citeste_stare("1")["promovare"]["promovate"], ["a"])
+
     def test_refuzul_curat_al_aplicarii_nu_opreste_sarcina(self):
         # Refuzurile explicite (REFUZAT) sunt sigure: grila nu a intrat, rămâne de arbitrat, sarcina se publică.
         self.verificare_produsa("import sys\nprint('OK a: verificare ok')\nprint('REFUZAT b: registrul refuză')\n"
@@ -789,6 +804,51 @@ else:
         (self.d.echipa / "PAUZA").unlink()
         self.assertEqual(self.d.planifica(automat=False), [])
         self.assertEqual(self.d.ruleaza("2"), 1)
+
+    def test_120_text_liber_care_scrie_in_date_e_pazit_inainte_de_publicat(self):
+        # Sarcina 120 (defectul nou 1): o sarcină cu text liber care scrie în date (aici „Scrie în Sistem: da”)
+        # nu ajunge „publicat” dacă baza pică verificarea; cea dependentă nu pornește după ștergerea PAUZA.
+        sistem = self.dosar / "Sistem"
+        (sistem / ".copii").mkdir(parents=True)
+        (sistem / "cognito.db").write_text("bună")
+        (sistem / "registru.py").write_text(
+            "import json, pathlib, sys\n"
+            "d = pathlib.Path(sys.argv[sys.argv.index('--dosar') + 1])\n"
+            "faza = json.loads((d / 'Echipa/Coada/stare/1/stare.json').read_text())['faza']\n"
+            "open(d / 'paza.txt', 'a').write(faza + '\\n')\n"
+            "if (d / 'Sistem/cognito.db').read_text() != 'bună':\n"
+            "    sys.exit('EROARE: 1 probleme:\\n  itemul x e stricat')\n")
+        self.sarcina("1", "claude", extra="Scrie în Sistem: da\n")
+        self.sarcina("2", "claude", dupa="1")
+        os.environ["COGNITO_PROBA"] = "scrie_date"
+        tinut = []
+        pazeste = self.d.pazeste_datele
+
+        def urmarita(*args):
+            tinut.append(self.d._date_tinut)
+            return pazeste(*args)
+        comenzi, pueue = self.pueue_simulat()
+        with patch.object(self.d, "pazeste_datele", side_effect=urmarita), \
+                patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "stare"):
+            self.assertEqual(self.d.ruleaza("1", amana=True), 1)
+        self.assertEqual(tinut, [True])                      # o singură pază, cu banda încă ținută
+        self.assertEqual((self.dosar / "paza.txt").read_text(), "produs\n")      # înainte de „publicat”
+        stare = self.d.citeste_stare("1")
+        self.assertEqual((stare["faza"], stare["fara_scrieri"]), ("neconfirmat", False))
+        self.assertIn("Datele au picat verificarea după lucrul sarcinii", stare["motiv"])
+        self.assertIn(("pause", "--all"), comenzi)
+        self.assertFalse((self.d.marcaj("1").parent / "rezultat.md").exists())
+        (self.d.echipa / "PAUZA").unlink()
+        self.assertEqual(self.d.planifica(automat=False), [])
+        os.environ["COGNITO_PROBA"] = "succes"
+        self.assertEqual(self.d.ruleaza("2"), 1)
+        # După control, `reia --forteaza` publică fără un nou apel al agentului.
+        (sistem / "cognito.db").write_text("bună")
+        with patch.object(self.d, "adauga"):
+            self.d.reia("1", forteaza=True)
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
+        self.assertEqual(len([a for a in self.apeluri() if "--json-schema" not in a]), 1)
 
     def test_codex_si_agy_in_dosarul_datelor_trec_prin_banda_de_date(self):
         # Defectul 1: codex și agy pot scrie oriunde în dosarul lor; cu datele reale acolo, sarcina lor
@@ -1137,7 +1197,8 @@ else:
         os.environ["COGNITO_PROBA"] = "scrie_date"
         comenzi, pueue = self.pueue_simulat()
         with patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "stare"):
-            self.assertEqual(self.d.ruleaza("2", amana=True), 0)
+            self.assertEqual(self.d.ruleaza("2", amana=True), 1)   # sarcina 120: oprită, nepublicată
+        self.assertEqual(self.d.citeste_stare("2")["faza"], "neconfirmat")
         self.assertIn(("pause", "--all"), comenzi)                 # toate benzile
         pauza = (self.d.echipa / "PAUZA").read_text()
         self.assertIn("cognito-2026-01-01T00-00-00-000000.db", pauza)
@@ -2124,6 +2185,60 @@ Path(tinta, "1-start.png").write_bytes(b"png")
         self.assertIn("| Gemini/agy | oprit la „Probă” (`2-lunga`): coada e pe pauză", randuri)
         pagina = (SCRIPT.parent / "panou.html").read_text(encoding="utf-8")
         self.assertIn('x.stare === "oprit"', pagina)
+
+    def test_120_panoul_la_doua_joburi_si_la_o_sarcina_moarta(self):
+        """Sarcina 120 (defectul nou 2): după `opreste`, jobul de scriere stă „Queued”, dar agentul e pe pauză;
+        dintre două „in_lucru” ale aceluiași agent, se arată cea care își ține lacătul de lucru."""
+        acum = time.time()
+        for nr, nume in (("1", "moarta"), ("2", "vie")):
+            self.d.salveaza(nr, {"faza": "in_lucru", "lucrator": "agy", "inceput": acum})
+            (self.d.coada / f"{nr}-{nume}.md").write_text(f"Lucrător: agy\n\n# Sarcina {nume}\n")
+        self.tine_lacat(self.d.stari / "agent-agy.lock")
+        self.tine_lacat(self.d.marcaj("2").parent / "lucru.lock")
+
+        def agy(pueue=None):
+            self.d._tablou = {}
+            self.d.tablou_agenti(pueue)
+            agenti = self.d.__dict__.pop("_tablou")["agenti"]
+            return next(a for a in agenti if a["agent"] == "agy")["acum"]
+        merge = {"groups": {}, "tasks": {"7": {"id": 7, "label": "2-vie", "status": {"Running": {}}}}}
+        self.assertEqual(("lucreaza", "2"), (agy(merge)["stare"], agy(merge)["sarcina"]))
+        pe_pauza = {"groups": {}, "tasks": {
+            "7": {"id": 7, "label": "2-vie", "status": "Paused"},
+            "8": {"id": 8, "label": "2-vie" + dirijor.SUFIX_SCRIERE, "status": "Queued"}}}
+        self.assertEqual(("oprit", "pauza", "2"), tuple(agy(pe_pauza)[k] for k in ("stare", "motiv", "sarcina")))
+
+    def test_120_reia_scoate_eroarea_reziduala(self):
+        # Sarcina 120 (defectul nou 4): reluarea commitului, a construirii, a probei de pornire sau a unei
+        # promovări oprite nu lasă în urmă o eroare veche, care ar schimba felul unei opriri ulterioare.
+        self.sarcina("1", "claude")
+        vechi = {"faza": "in_lucru", "text": "veche", "ora": 1}
+        for oprire, forteaza in (({"commit": {"esuat": {"motiv": "x"}}}, False),
+                                 ({"construire": {"esuata": True}}, False),
+                                 ({"pornire_esuata": True}, False),
+                                 ({"promovare": {"promovate": []}, "fara_scrieri": False}, True)):
+            self.d.salveaza("1", {"faza": "neconfirmat", "rezultat": "gata", "lucrator": "claude",
+                                  "eroare": vechi, **oprire})
+            with patch.object(self.d, "adauga"):
+                self.d.reia("1", forteaza=forteaza)
+            st = self.d.citeste_stare("1")
+            self.assertEqual(st["faza"], "produs")
+            self.assertNotIn("eroare", st, oprire)
+
+    def test_120_instalarea_reluata_tinuta_de_tyto_apare_la_de_decis(self):
+        # Sarcina 120 (defectul nou 4): după o construire eșuată și `reia`, sarcina e „produs” fără `asteapta`;
+        # `planifica` o ține cât Tyto e deschis, deci „De decis” cere închiderea lui.
+        self.sarcina("1", "claude", extra="Construiește: tyto-nou\n")
+        self.d.salveaza("1", {"faza": "produs", "rezultat": "gata", "lucrator": "claude",
+                              "construire": {"gata": []}})
+        (self.d.stari / "automat").write_text("")
+        with patch("dirijor.tyto_deschis", return_value=True):
+            self.assertEqual(self.d.planifica(automat=False), [])
+            self.assertIn(("inchide_tyto", "1"), [(d["fel"], d["sarcina"]) for d in self.de_decis_tablou()])
+        with patch("dirijor.tyto_deschis", return_value=False):
+            self.assertNotIn("inchide_tyto", [d["fel"] for d in self.de_decis_tablou()])
+        pagina = (SCRIPT.parent / "panou.html").read_text(encoding="utf-8")
+        self.assertIn('d.fel === "eroare" && d.fara_scrieri', pagina)
 
     def test_scriptul_care_nu_spune_ce_a_construit_nu_instaleaza(self):
         self.scripturi_construire()
@@ -3203,6 +3318,26 @@ class ProbeComparatie(unittest.TestCase):
 
     def tabel(self):
         return (self.dosar / "Lucru/comparatii/1-comparatie.md").read_text()
+
+    def test_120_comparatia_schimbata_dupa_pornire_se_reia_fara_scrieri(self):
+        # Sarcina 120 (defectul nou 4): comparația nu scrie în date, deci oprirea ei la eroare e „fără scrieri”,
+        # iar reluarea pornește de la capăt, fără rezultatele vechilor setări.
+        self.sarcina("codex/high, claude/medium/sonnet")
+        self.d.salveaza("1", {"faza": "in_lucru", "incercari": [{"durata": 1}],
+                              "comparatie": {"setari": ["vechi"], "rezultate": {"agy/high": {}}}})
+        with self.assertRaisesRegex(ValueError, "s-au schimbat după pornire"):
+            self.d.ruleaza("1", amana=True)
+        st = self.d.citeste_stare("1")
+        self.assertEqual((st["faza"], st["fara_scrieri"]), ("neconfirmat", True))
+        self.d._tablou = {}
+        self.d.de_decis()
+        eroare = next(d for d in self.d.__dict__.pop("_tablou")["de_decis"] if d["fel"] == "eroare")
+        self.assertTrue(eroare["fara_scrieri"])
+        with patch.object(self.d, "adauga"):
+            self.d.reia("1", forteaza=True)
+        with patch.dict(os.environ, {"CHEI_codex": json.dumps({"g2": "AB"})}):
+            self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertNotIn("agy/high", self.d.citeste_stare("1")["comparatie"]["rezultate"])
 
     def test_comparatia_nu_scrie_in_date_sare_agentul_la_limita_si_scoate_tabelul(self):
         self.sarcina()

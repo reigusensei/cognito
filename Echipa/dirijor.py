@@ -913,6 +913,11 @@ def configuratii_comparatie(text, nume):
     return tuple(rezultat)
 
 
+def setari_comparatie(s):
+    """Ce trebuie să rămână la fel într-o comparație pornită: profilul, numărul, dosarul, configurațiile."""
+    return [s.profil, s.numar, str(s.dosar), [list(c) for c in s.configuratii]]
+
+
 def eticheta_configuratie(agent, efort, model):
     return "/".join(filter(None, (agent, efort, model)))
 
@@ -1622,9 +1627,9 @@ class Dirijor:
         """Fiecare configurație rezolvă orb același pachet (doar etapa „cheile din sursă”), într-un dosar temporar
         al ei, sub lacătul agentului ei. Nu promovează și nu scrie în Sistem/. Un agent la limită se sare."""
         nr, dosar = s.nr, self.marcaj(s.nr).parent
-        setari = [s.profil, s.numar, str(s.dosar), [list(c) for c in s.configuratii]]
+        setari = setari_comparatie(s)
         cmp = stare.setdefault("comparatie", {})
-        if stare.get("incercari") and cmp.get("setari") != setari:
+        if stare.get("incercari") and cmp.get("setari") != setari_comparatie(s):
             raise ValueError("Profilul, dosarul sau configurațiile comparației s-au schimbat după pornire.")
         cmp["setari"] = setari
         stare.setdefault("incercari", [])
@@ -2633,7 +2638,7 @@ class Dirijor:
                     commit["cu_tot"] = True
                 if fara_commit:
                     commit["sarit"] = True
-                for camp in ("motiv", "fara_scrieri", "amanare"):
+                for camp in ("motiv", "fara_scrieri", "amanare", "eroare"):
                     stare.pop(camp, None)
                 stare["faza"] = "produs"
                 self.salveaza(nr, stare)
@@ -2643,7 +2648,7 @@ class Dirijor:
             if faza == "neconfirmat" and stare.get("construire", {}).get("esuata") and "rezultat" in stare:
                 # Lucrul agentului e gata: se reia doar construirea (aplicațiile deja instalate nu se refac).
                 stare["construire"].pop("esuata")
-                for camp in ("motiv", "fara_scrieri", "amanare"):
+                for camp in ("motiv", "fara_scrieri", "amanare", "eroare"):
                     stare.pop(camp, None)
                 stare["faza"] = "produs"
                 self.salveaza(nr, stare)
@@ -2657,17 +2662,19 @@ class Dirijor:
                     stare["pornire_acceptata"] = True
                 else:
                     stare.pop("capturi", None)
-                for camp in ("motiv", "fara_scrieri", "amanare"):
+                for camp in ("motiv", "fara_scrieri", "amanare", "eroare"):
                     stare.pop(camp, None)
                 stare["faza"] = "produs"
                 self.salveaza(nr, stare)
                 print(f"Sarcina {nr}: " + ("se publică fără o probă de pornire reușită." if forteaza else
                                            "reiau proba de pornire a aplicației."))
                 faza = "produs"
-            if faza == "neconfirmat" and forteaza and ("promovare" in stare or "aplicare" in stare):
+            if faza == "neconfirmat" and forteaza and ("promovare" in stare or "aplicare" in stare
+                                                      or stare.get("paza_picata")):
                 # Sarcina 67: pasul de scriere s-a oprit nepublicat (întrerupt, neîncheiat sau cu datele picate).
-                # După controlul lui Andrei, se publică fără o nouă promovare sau aplicare.
-                for camp in ("motiv", "fara_scrieri", "amanare"):
+                # După controlul lui Andrei, se publică fără o nouă promovare sau aplicare. Sarcina 120: la fel
+                # o sarcină cu text liber oprită de paza datelor, fără un nou apel al agentului.
+                for camp in ("motiv", "fara_scrieri", "amanare", "eroare", "paza_picata"):
                     stare.pop(camp, None)
                 stare["faza"] = "produs"
                 self.salveaza(nr, stare)
@@ -2691,6 +2698,11 @@ class Dirijor:
                 for camp in ("faza", "motiv", "retrimiteri", "corectie", "fara_scrieri", "amanare", "reluare",
                              "eroare"):
                     stare.pop(camp, None)
+                if fara_scrieri and "comparatie" in stare and (
+                        stare["comparatie"].get("setari") != setari_comparatie(self.sarcina(nr))):
+                    # Sarcina 120: comparația schimbată după pornire începe din nou (rezultatele vechi sunt ale
+                    # altor setări).
+                    stare.pop("comparatie")
                 if fara_scrieri and "pachet" in stare and not self.pachet_valabil(nr, stare):
                     # Sarcina 70: setările sau lucrătorul s-au schimbat, deci pachetul se pregătește din nou.
                     for camp in ("pachet", "sablon_verdicte", "chei_fixate"):
@@ -3313,8 +3325,6 @@ class Dirijor:
             rand = (f"Din {total} {'grilă verificată' if total == 1 else 'grile verificate'}, "
                     + (f"{n} {'a intrat singură' if n == 1 else 'au intrat singure'} în banca ta de întrebări."
                        if n else "niciuna n-a intrat singură în banca ta de întrebări."))
-            if p.get("neconfirmata"):
-                return rand + " Intrarea lor n-a putut fi confirmată, așa că trebuie controlată."
             return rand + ((" Una te așteaptă să o arbitrezi." if arbitraj == 1 else
                             f" {arbitraj} te așteaptă să le arbitrezi.") if arbitraj else " Nu ai nimic de arbitrat.")
         if "aplicare" in st and "pachet" in st:
@@ -3442,11 +3452,15 @@ class Dirijor:
                     stare["aplicare"] = aplicare
                 self.salveaza(s.nr, stare)
             stare["rezultat"] = self.text_productie(s, stare)
-        if s.pas_de_scriere and not self.pazeste_scrierea(s):
-            # Sarcina 67 (defectul 6): paza datelor, cu banda ținută, înainte de „publicat”.
+        # Sarcina 67 (defectul 6): paza datelor, cu banda ținută, înainte de „publicat”. Sarcina 120: și la
+        # sarcinile cu text liber care scriu în date (banda o ține `ruleaza` până după paza din `finally`).
+        if (s.pas_de_scriere or self.scrie_in_date(s)) and not self.pazeste_scrierea(s):
+            pas = {"verificare": "promovare", "productie": "aplicare"}.get(s.tip, "lucrul sarcinii")
+            if not s.pas_de_scriere:
+                stare["paza_picata"] = True          # `reia --forteaza` publică fără un nou apel al agentului
             return self.opreste_scrierea(s, stare, (
-                f"Datele au picat verificarea după {'promovare' if s.tip == 'verificare' else 'aplicare'} "
-                "(vezi `Echipa/PAUZA`); sarcina nu s-a publicat.") + dupa_control)
+                f"Datele au picat verificarea după {pas} (vezi `Echipa/PAUZA`); sarcina nu s-a publicat.")
+                + dupa_control)
         continut = stare["rezultat"].rstrip() + "\n"
         rezultate = {"rezultat.md": continut}
         if s.tip == "apis-local":
@@ -3543,8 +3557,10 @@ class Dirijor:
         stare.update(faza="neconfirmat", motiv=f"Eroare în dirijor: {text}", eroare={
             "faza": faza, "text": text[:400], "ora": time.time()})
         # Fără scrieri doar dacă agentul n-a apucat să lucreze și nicio scriere a dirijorului n-a pornit.
-        stare["fara_scrieri"] = (not stare.get("incercari") and faza not in ("in_lucru", "produs")
-                                 and not stare.get("promovare_pornita") and not stare.get("aplicare_pornita"))
+        # Sarcina 120: comparația lucrează doar în dosare temporare și nu scrie în date.
+        stare["fara_scrieri"] = "comparatie" in stare or (
+            not stare.get("incercari") and faza not in ("in_lucru", "produs")
+            and not stare.get("promovare_pornita") and not stare.get("aplicare_pornita"))
         self.salveaza(nr, stare)
         print(f"Sarcina {nr} oprită: {stare['motiv']}", flush=True)
 
@@ -3941,7 +3957,8 @@ class Dirijor:
             lot = pachet / "promovare.json"
             scrie(lot, json.dumps(sigure, ensure_ascii=False, indent=2) + "\n")
             try:
-                r = subprocess.run([sys.executable, str(s.dosar / "Sistem/pachet_verificare.py"), "aplica",
+                # Sarcina 120: `-u`, ca rândurile „OK” deja scrise să ajungă în `e.stdout` și la un timeout.
+                r = subprocess.run([sys.executable, "-u", str(s.dosar / "Sistem/pachet_verificare.py"), "aplica",
                                     "--dosar", str(s.dosar), str(lot), f"--de={VERIFICATORI[stare['lucrator']]}"],
                                    cwd=s.dosar, text=True, capture_output=True, timeout=1800)
                 iesire, eroare = r.stdout, r.stderr.strip()
@@ -4103,10 +4120,10 @@ class Dirijor:
         puncte = []
         decizii = []                          # pentru tablou.json: {fel, sarcina, text}
 
-        def punct(fel, nr, text):
+        def punct(fel, nr, text, **extra):
             puncte.append(text)
             decizii.append({"fel": fel, "sarcina": nr, "titlu": self.titlu(nr) if nr else None,
-                            "text": text.removeprefix("- ")})
+                            "text": text.removeprefix("- "), **extra})
         pauza = self.echipa / "PAUZA"
         if pauza.is_file():
             text = pauza.read_text(encoding="utf-8", errors="replace")
@@ -4131,10 +4148,17 @@ class Dirijor:
             plan, gata = self.gata_de_pornire()
             scriu = [nr for nr in plan if self.scrie_acum(nr) and not self.asteapta_construirea(stari.get(nr, {}))
                      and all(gata.get(dep) == "publicat" for dep in self.sarcina(nr).depinde)]
-            if scriu and tyto_deschis():
+            # Sarcina 120: și instalarea reluată (fază „produs”, fără `asteapta`), ținută de `planifica`.
+            instalari = [nr for nr in plan if nr not in scriu and self.sarcina(nr).construieste
+                         and stari.get(nr, {}).get("faza") == "produs"
+                         and not self.asteapta_construirea(stari.get(nr, {}))]
+            if (scriu or instalari) and tyto_deschis():
                 for nr in scriu:
                     punct("tyto_scrie", nr, f"- **Închide Tyto și Tyto nou:** „{self.titlu(nr)}” scrie în date "
                           "și așteaptă să le închizi; după ea pornesc și sarcinile care depind de ea.")
+                for nr in instalari:
+                    punct("inchide_tyto", nr, f"- **Închide Tyto și Tyto nou:** după „{self.titlu(nr)}” se "
+                          "instalează aplicația din nou. Restul cozii merge mai departe.")
         for nr, st in sorted(stari.items(), key=lambda x: cheie_nr(x[0])):
             if self.asteapta_construirea(st):
                 aplicatii = " și ".join(APLICATII[a][0] for a in CONSTRUIRI.get(
@@ -4182,7 +4206,8 @@ class Dirijor:
             elif fel == "eroare":
                 # Sarcina 68 (defectul 5): o eroare de configurare sau a dirijorului, nu a agentului.
                 eroare = " ".join(str(st["eroare"].get("text") or motiv).split()).rstrip(".")
-                punct("eroare", nr, f"- `{self.eticheta(nr)}` s-a oprit dintr-o problemă de configurare, nu din "
+                punct("eroare", nr, fara_scrieri=bool(st.get("fara_scrieri")), text=
+                      f"- `{self.eticheta(nr)}` s-a oprit dintr-o problemă de configurare, nu din "
                       f"lucrul agentului: {eroare}. "
                       + ("Nu a apucat să schimbe nimic. " if st.get("fara_scrieri") else
                          "Poate avea scrieri: uită-te întâi în jurnal. ")
@@ -4280,6 +4305,14 @@ class Dirijor:
             scrie(cale, json.dumps(date, ensure_ascii=False) + "\n")
         return date
 
+    def lucru_tinut(self, nr):
+        """Un proces lucrează acum la sarcina `nr` (îi ține `lucru.lock`)."""
+        cale = self.marcaj(nr).parent / "lucru.lock"
+        if not cale.is_file():
+            return False
+        with lacat_liber(cale) as liber:
+            return not liber
+
     def lucrul_agentului(self, agent, nr, pueue):
         """Sarcina 69 (defectul 12): None dacă agentul chiar lucrează la `nr`; altfel de ce stă: „prabusit”
         (nimeni nu ține lacătul agentului: procesul a murit cu faza „in_lucru”) sau „pauza” (jobul ei e pe pauză
@@ -4287,8 +4320,12 @@ class Dirijor:
         if not self.agent_ocupat(agent):
             return "prabusit"
         joburi = (pueue or {}).get("tasks") or {}
+        # Sarcina 120: jobul de scriere al unei verificări sau producții stă „Queued” după `opreste`; contează
+        # doar jobul de lucru.
         stari_job = [j.get("status") for j in joburi.values() if isinstance(j, dict)
-                     and str(j.get("label") or "").split("-", 1)[0] == nr and "Done" not in (j.get("status") or {})]
+                     and str(j.get("label") or "").split("-", 1)[0] == nr
+                     and not str(j.get("label") or "").endswith(SUFIX_SCRIERE)
+                     and "Done" not in (j.get("status") or {})]
         if stari_job and all("Paused" in (st or {}) for st in stari_job):
             return "pauza"
         return None
@@ -4315,6 +4352,8 @@ class Dirijor:
         agenti = []
         for agent, nume in AGENTI:
             lucru = [nr for nr, st in stari.items() if st.get("lucrator") == agent and st.get("faza") == "in_lucru"]
+            # Sarcina 120: dintre mai multe „in_lucru” (una rămasă prăbușită), întâi cea care își ține lacătul.
+            lucru.sort(key=lambda nr: not self.lucru_tinut(nr))
             limita = self.la_limita(agent)
             oprit = self.lucrul_agentului(agent, lucru[0], pueue) if lucru else None
             if oprit:
