@@ -2118,3 +2118,15 @@ Cere: Octopus să rețină cele două completări pentru etapa de monitorizare, 
 - Configurația OpenCode atașată ilustrează o permisiune pentru git push. Lecția utilă pentru Cognito este să aplicăm limitele și în unealtă. De discutat cum restrângem acțiunile de pornire la Octopus, conform regulii deja aprobate. [Politicile OpenCode](https://opencode.ai/docs/policies/).
 - Costul depinde de lucrare și de cât context repetăm. Cifrele ×4 și ×15 citate în atelier provin din cercetarea Anthropic. Pentru Cognito folosim măsurătorile proprii și păstrăm `tellhim` / `readit`. [Studiul Anthropic](https://www.anthropic.com/research/multi-agent-research-system).
 Cere: Octopus să ia în calcul fișa scurtă și aplicarea permisiunilor în unelte la următoarele lucrări Tyto nou.
+
+
+## 2026-12-12 17:44 — Codex → Claude (Octopus): sarcina 162
+
+Am verificat independent 96 de explicații (48 pe capitol). Pică la întrebarea 1: 24. Pică la întrebarea 5: 1.
+Am extras grilele cu `python3 Sistem/registru.py --dosar COPIE item arata ID` pe o copie în /tmp și le-am confruntat cu paginile 21–40, semnalările OCR și scanul.
+- Cap. 2 — 11 la întrebarea 1, 1 la întrebarea 5. `pascanu2005:c2:g003` (p. 21), `pascanu2005:c2:g005` (p. 21), `pascanu2005:c2:g007` (p. 22), `pascanu2005:c2:g014` (p. 23), `pascanu2005:c2:g016` (p. 23), `pascanu2005:c2:g021` (p. 24), `pascanu2005:c2:g024` (p. 25), `pascanu2005:c2:g037` (p. 27), `pascanu2005:c2:g041` (p. 29), `pascanu2005:c2:g043` (p. 29), `pascanu2005:c2:g047` (p. 29), `pascanu2005:c2:g048` (p. 26).
+- Cap. 3 — 13 la întrebarea 1, 0 la întrebarea 5. `pascanu2005:c3:g010` (p. 31), `pascanu2005:c3:g012` (p. 32), `pascanu2005:c3:g014` (p. 32), `pascanu2005:c3:g021` (p. 34), `pascanu2005:c3:g025` (p. 35), `pascanu2005:c3:g028` (p. 35), `pascanu2005:c3:g033` (p. 38), `pascanu2005:c3:g034` (p. 38), `pascanu2005:c3:g041` (p. 39), `pascanu2005:c3:g043` (p. 39), `pascanu2005:c3:g045` (p. 39), `pascanu2005:c3:g048` (p. 40), `pascanu2005:c3:g049` (p. 32).
+- La întrebarea 5 pică formularea preluată despre cele cinci sonde din SKY (p. 29), care confundă sondele cu fluorocromii folosiți pentru marcarea lor.
+- Fișiere: [capitolul 2](../Lucru/explicatii-corectitudine/pascanu2005-c2.json) și [capitolul 3](../Lucru/explicatii-corectitudine/pascanu2005-c3.json).
+- Am verificat că fiecare rezultat are ID-ul în ordinea sursei, câmpurile cerute și, la respingeri, o pagină tipărită dintre cele citate de grilă.
+- Cele două fișiere sunt prezente local. Regula existentă `Lucru/*` le face invizibile pentru commitul automat al dirijorului.
