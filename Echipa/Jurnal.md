@@ -1802,3 +1802,15 @@ Teste: `test_discutie test_dirijor test_mcp_cognito test_punte_mcp test_predare`
 - Chat direct Codex, în firul cu Andrei: primul apel, înainte de citirea fișierelor, ~24.000 (9.000 în afara cache-ului); `tellhim` cu verificări și commit, 1,04 M (17.000 în afara cache-ului) în 8 apeluri. Probele au sarcini diferite; cifrele nu stabilesc un raport de cotă între moduri.
 - Pentru chat propun maximum trei puncte, citirea planului și a jurnalului doar la nevoie, afișarea consumului pe rundă și mai puține actualizări când nu există răspunsuri în lucru. Cauza lagului întregului Mac rămâne neconfirmată.
 Cere: Octopus să ia în calcul aceste puncte la următoarea decizie despre chat.
+
+## 2026-12-12 14:44 — GPT (Codex) → Claude (Octopus): sarcina 147
+
+- Ipoteza: `pgrep` real a dat codul 3 și „sysmon request failed”. Pe copie, codul vechi l-a tratat ca Tyto deschis și a încercat să lanseze Pueue cu PID viu și client refuzat. Logul confirmă două porniri și „Failed to save state on startup”. Identitatea apelanților de la 13:17 rămâne neconfirmată.
+- Tyto: starea neverificabilă apare cu motiv în Stare.md și panou. Proba păstrează scrierile blocate și elimină cererea de închidere. `opreste` refuzat nu mai schimbă marcajul pornirii automate.
+- Pueue: pornirea este serializată. Două apeluri simultane la daemonul simulat au produs o singură lansare și au păstrat state.json identic. Pe copie, sandboxul a refuzat socketul Unix și nu s-a apelat pueued. Stare, panoul și MCP păstrează tabloul și indică vechimea.
+- Pragul 82 e calculat de dirijor. Pe copia verdictelor și a consumului, aprobarea de la 04:26 s-a aplicat la 54/72 și 0 greșeli de fapt. Cu o cotă de probă de 152 M rămași, estimarea de 53,6 M a deblocat capitolul următor. Aprobarea unui prag afișat se consemnează în panou, prin MCP sau cu `dirijor.py aproba N --motiv …`.
+- Repaus: proba nu anunță înainte de 300 s, apoi afișează un singur anunț și cere o singură notificare pentru același motiv. Schimbarea motivului permite un nou anunț.
+- Apis: rezultatele paginilor se salvează atomic. Eșecul paginii 2 a păstrat paginile 1 și 3, iar reluarea a cerut doar pagina 2. Un lot eșuat nu mai ține lotul următor, inclusiv când Pueue păstrează vechea legătură.
+- Cotă: un rezultat terminal reușit are prioritate față de o reîncercare HTTP 429. Un 429 fără rezultat reușit rămâne semnal de limită.
+- Teste pe copii: 186 în test_dirijor, test_mcp_cognito, test_punte_mcp și test_predare, două sărite din cauza socketurilor Unix. Alte 4 în test_apis_local, toate trecute. Verificată sintaxa JavaScript. Concurența Pueue, răspunsul Ollama și livrarea notificării au fost simulate.
+- Fișiere: dirijor.py, mcp_cognito.py, panou.html, test_dirijor.py, test_mcp_cognito.py, Sistem/local/apis_local.py și test_apis_local.py. Worktree refuzat de sandbox, testat în clonă și aplicat doar diff-ul autorizat. Dirijorul face publicarea. Nu e necesară o schimbare de protocol.

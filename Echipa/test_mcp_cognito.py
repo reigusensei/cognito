@@ -103,7 +103,7 @@ class ProbeMcp(unittest.TestCase):
         unelte = {u["name"]: u for u in self.cere("tools/list")["result"]["tools"]}
         citiri = {"stare", "sarcina", "jurnal"}
         actiuni = {"porneste_coada", "opreste_coada", "porneste_ciorna", "reia", "reia_dupa_control", "inchide",
-                   "sarcina_noua"}
+                   "sarcina_noua", "aproba"}
         self.assertEqual(citiri | actiuni, set(unelte))
         for nume, u in unelte.items():
             self.assertEqual(nume in citiri, u["annotations"]["readOnlyHint"], nume)
@@ -142,6 +142,22 @@ class ProbeMcp(unittest.TestCase):
         self.assertTrue(self.unealta("jurnal", intrare=3)[0])
         self.assertTrue(self.unealta("jurnal", n="5")[0])
         self.assertTrue(self.unealta("stare", comanda="rm -rf /")[0])            # argument necunoscut: refuzat
+
+    def test_147_tablou_salvat_cand_socketul_e_refuzat(self):
+        pueue = self.dosar / "bin/pueue"
+        pueue.write_text(f"#!{sys.executable}\nimport sys\nprint('Operation not permitted', file=sys.stderr)\nsys.exit(1)\n")
+        tablou = self.coada / "stare/tablou.json"
+        tablou.write_text(json.dumps({**TABLOU, "coada": {"automat": True, "joburi": []}}))
+        vechi = time.time() - 3600
+        os.utime(tablou, (vechi, vechi))
+        self.initializeaza()
+        eroare, stare = self.unealta("stare")
+        self.assertFalse(eroare, stare)
+        self.assertGreaterEqual(stare["vechime_secunde"], 3600)
+        self.assertTrue(stare["coada"]["automat"])
+        self.assertFalse(stare["coada"]["verificata"])
+        self.assertIn("Acces refuzat la socketul Pueue", stare["nota"])
+        self.assertEqual(round(vechi), round(tablou.stat().st_mtime))
 
     def test_tablou_vechi_se_rescrie(self):
         tablou = self.coada / "stare/tablou.json"

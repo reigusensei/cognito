@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Extrage candidați Apis din pagini OCR, prin instanța locală Ollama."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -12,7 +13,7 @@ from urllib.request import ProxyHandler, Request, build_opener
 
 SISTEM = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SISTEM))
-from apis import cheie_element, forme_parte
+from apis import cheie_element, forme_parte, scrie_atomic
 
 MODEL = "apis-local-v2:latest"
 CONTEXT = 8192
@@ -41,14 +42,19 @@ def interval(text):
     raise ValueError("Pagini trebuie să fie o pagină tipărită sau un interval, de exemplu 51-57.")
 
 
-def citeste_pagini(dosar, pagini):
+def citeste_pagini(dosar, pagini, erori=None):
     texte = {}
     for pagina in pagini:
         cale = dosar / f"p-{pagina:03d}.txt"
-        text = " ".join(unicodedata.normalize("NFC", cale.read_text(encoding="utf-8-sig")).split())
-        if not text:
-            raise ValueError(f"Pagina {pagina} este goală: {cale}")
-        texte[pagina] = text
+        try:
+            text = " ".join(unicodedata.normalize("NFC", cale.read_text(encoding="utf-8-sig")).split())
+            if not text:
+                raise ValueError(f"Fișierul OCR este gol: {cale}")
+            texte[pagina] = text
+        except (OSError, ValueError) as e:
+            if erori is None:
+                raise ValueError(f"Pagina {pagina}: {e}") from e
+            erori.append(f"Pagina {pagina}: {e}")
     return texte
 
 
@@ -103,18 +109,54 @@ def verifica_candidat(candidat, pagina, text):
     return {**candidat, "termen": potrivire[0]}, None
 
 
-def extrage(texte, cunoscute, num_ctx):
-    inceput = time.monotonic()
-    rezultate, pagini, respinse = {}, [], []
-    intrare, iesire = [], []
-    for pagina, text in texte.items():
-        start = time.monotonic()
+def rezultat_pagina(pagina, text, num_ctx, reluare):
+    """Recuperează răspunsul complet doar dacă OCR-ul și configurația paginii coincid."""
+    cale = reluare / f"p-{pagina:03d}.json" if reluare is not None else None
+    amprenta = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    cheie = [MODEL, num_ctx, amprenta]
+    if cale is not None and cale.is_file():
         try:
-            candidati, tokeni_intrare, tokeni_iesire = cere(pagina, text, num_ctx)
+            date = json.loads(cale.read_text(encoding="utf-8"))
+            if (isinstance(date, dict) and date.get("cheie") == cheie
+                    and isinstance(date.get("candidati"), list)
+                    and isinstance(date.get("secunde"), (int, float))
+                    and all(k in date and (date[k] is None or type(date[k]) is int)
+                            for k in ("intrare", "iesire"))):
+                return date, False
+        except (UnicodeError, ValueError):
+            pass
+    start = time.monotonic()
+    candidati, intrare, iesire = cere(pagina, text, num_ctx)
+    date = {"cheie": cheie, "candidati": candidati, "intrare": intrare, "iesire": iesire,
+            "secunde": round(time.monotonic() - start, 2)}
+    if cale is not None:
+        scrie_atomic(cale, json.dumps(date, ensure_ascii=False) + "\n")
+    return date, True
+
+
+def suma_tokeni(valori):
+    return sum(valori) if all(type(n) is int for n in valori) else None
+
+
+def extrage(texte, cunoscute, num_ctx, reluare=None):
+    if reluare is not None:
+        reluare.mkdir(mode=0o700, parents=True, exist_ok=True)
+    rezultate, pagini, respinse, erori = {}, [], [], []
+    intrare, iesire, intrare_noua, iesire_noua = [], [], [], []
+    for pagina, text in texte.items():
+        try:
+            date, nou = rezultat_pagina(pagina, text, num_ctx, reluare)
         except (OSError, KeyError, TypeError, ValueError) as e:
-            raise ValueError(f"Pagina {pagina}: {e}") from e
-        intrare.append(tokeni_intrare)
-        iesire.append(tokeni_iesire)
+            if reluare is None:
+                raise ValueError(f"Pagina {pagina}: {e}") from e
+            erori.append(f"Pagina {pagina}: {e}")
+            continue
+        candidati = date["candidati"]
+        intrare.append(date["intrare"])
+        iesire.append(date["iesire"])
+        if nou:
+            intrare_noua.append(date["intrare"])
+            iesire_noua.append(date["iesire"])
         vazute = set()
         for propunere in candidati:
             candidat, motiv = verifica_candidat(propunere, pagina, text)
@@ -131,13 +173,13 @@ def extrage(texte, cunoscute, num_ctx):
                 "potriviri_registru": cunoscute.get(cheie, []), "aparitii": [],
             })
             inregistrare["aparitii"].append(candidat)
-        pagini.append({"pagina": pagina, "secunde": round(time.monotonic() - start, 2),
+        pagini.append({"pagina": pagina, "secunde": date["secunde"],
                        "propuneri": len(candidati), "validate_ocr": len(vazute)})
     return {
-        "model": MODEL, "num_ctx": num_ctx, "secunde": round(time.monotonic() - inceput, 2),
-        "tokeni_intrare": sum(intrare) if all(type(n) is int for n in intrare) else None,
-        "tokeni_iesire": sum(iesire) if all(type(n) is int for n in iesire) else None,
-        "pagini": pagini, "candidati": list(rezultate.values()), "respinse": respinse,
+        "model": MODEL, "num_ctx": num_ctx, "secunde": round(sum(p["secunde"] for p in pagini), 2),
+        "tokeni_intrare": suma_tokeni(intrare), "tokeni_iesire": suma_tokeni(iesire),
+        "tokeni_incercare": {"input_tokens": suma_tokeni(intrare_noua), "output_tokens": suma_tokeni(iesire_noua)},
+        "pagini": pagini, "candidati": list(rezultate.values()), "respinse": respinse, "erori": erori,
     }
 
 
@@ -147,15 +189,22 @@ def main():
     parser.add_argument("--pagini", required=True, help="număr tipărit sau interval, de exemplu 51-57")
     parser.add_argument("--registru", type=Path, default=SISTEM / "registru_apis.json")
     parser.add_argument("--num-ctx", type=int, default=CONTEXT)
+    parser.add_argument("--reluare", type=Path, help="dosar pentru rezultatele individuale ale paginilor")
     a = parser.parse_args()
     if a.num_ctx < 1:
         parser.error("--num-ctx trebuie să fie pozitiv.")
     try:
-        texte = citeste_pagini(a.text_ocr, interval(a.pagini))
-        raport = extrage(texte, index_registru(a.registru), a.num_ctx)
+        erori_ocr = [] if a.reluare else None
+        texte = citeste_pagini(a.text_ocr, interval(a.pagini), erori_ocr)
+        raport = extrage(texte, index_registru(a.registru), a.num_ctx, a.reluare)
+        raport["erori"].extend(erori_ocr or ())
         raport["dosar_ocr"] = str(a.text_ocr.resolve())
     except (OSError, KeyError, TypeError, ValueError) as e:
         print(f"Apis local: {e}", file=sys.stderr)
+        return 1
+    if raport["erori"]:
+        print(json.dumps({"eroare_apis": " | ".join(raport["erori"]),
+                          "tokeni_incercare": raport["tokeni_incercare"]}, ensure_ascii=False))
         return 1
     print(json.dumps(raport, ensure_ascii=False))
     return 0

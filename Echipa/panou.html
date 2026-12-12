@@ -479,6 +479,10 @@ function titlu(x) { return x.titlu || x.eticheta || x.sarcina || "?"; }
 
 // --- De făcut de tine ---------------------------------------------------------------------------
 const DECIZII = {
+  aproba: d => ({ text: d.motiv, butoane: [["Aprobă pragul…", "aproba", true]] }),
+  repaus: d => ({ text: d.motiv + ". " + d.actiune,
+    butoane: d.buton ? [["Repornește coada", d.buton, true]] : [] }),
+  tyto_neverificat: d => ({ text: simplu(d.text) }),
   inchide_tyto: d => ({ text: "Închide Tyto și Tyto nou, ca să se instaleze versiunea nouă după „" + titlu(d) + "”. Restul cozii merge mai departe." }),
   reia: d => ({ text: "„" + titlu(d) + "” s-a oprit fără să schimbe nimic. O poți relua.",
     butoane: [["Reia", "reia", true], ["Închide…", "inchide"]] }),
@@ -518,6 +522,8 @@ function deFacut() {
 const FAZE = { publicat: "terminată", neconfirmat: "oprită", limita: "la limită", in_lucru: "în lucru", produs: "gata, se scrie" };
 function acumAgent(a) {
   const x = a.acum || {};
+  if (x.stare === "neverificata" || date.panou?.nota_stare)
+    return [el("p", { class: "acum" }, "Activitate neverificată")];
   if (x.stare === "lucreaza") {
     const model = x.model && x.model !== "implicit" ? ", model " + x.model : "";
     return [el("p", { class: "acum" }, "Lucrează la „" + titlu(x) + "”"),
@@ -604,19 +610,22 @@ function antet() {
   const pornita = !!c.automat;
   // Sarcina 68: „pornită” doar dacă benzile și veghea chiar merg (altfel „De făcut de tine” spune de ce).
   const blocata = pornita && !date.pauza && (c.blocata || []).length > 0;
-  const stare = date.pauza ? "În pauză (marcajul PAUZA)" : blocata ? "Coada e pornită, dar stă pe loc"
+  const nota = date.panou?.nota_stare;
+  const necunoscuta = !!nota || c.verificata === false || !date.coada;
+  const stare = date.pauza ? "În pauză (marcajul PAUZA)" : necunoscuta ? "Starea cozii nu poate fi verificată"
+    : blocata ? "Coada e pornită, dar stă pe loc"
     : pornita ? "Coada e pornită" : "Coada e oprită";
-  document.getElementById("stare-coada").replaceChildren(el("span", { class: "punct" + (date.pauza || blocata ? " pauza" : pornita ? " viu" : "") }), stare);
+  document.getElementById("stare-coada").replaceChildren(el("span", { class: "punct" + (date.pauza || blocata || necunoscuta ? " pauza" : pornita ? " viu" : "") }), stare);
   const b = document.getElementById("buton-coada");
   b.textContent = pornita ? "Oprește coada" : "Pornește coada";
   b.className = pornita ? "" : "principal";
-  b.disabled = ocupat;
+  b.disabled = ocupat || !!nota || !date.coada;
   b.onclick = () => cere(pornita ? "opreste" : "porneste", {});
   const act = date.actualizat ? new Date(date.actualizat) : null;
   const vechi = act && Date.now() - act.getTime() > 180000;
-  document.getElementById("actualizat").textContent = act
+  document.getElementById("actualizat").textContent = nota || (act
     ? "Actualizat la " + act.toLocaleTimeString("ro-RO") + (vechi ? " — datele sunt mai vechi de 3 minute" : "")
-    : "Starea nu a fost scrisă încă.";
+    : "Starea nu a fost scrisă încă.");
   // Sarcina 132: încercările lui Andrei, doar ca număr (fără ținte și fără culori).
   const inc = date.incercari, p = document.getElementById("incercari");
   p.hidden = !inc;
@@ -665,6 +674,7 @@ const INTREBARI = {
     ? ["Reiei „" + titlu(d) + "”?", "Nu a apucat să schimbe nimic; intră din nou la rând."]
     : ["Reiei „" + titlu(d) + "” după control?", "Fă asta doar după ce ai văzut în jurnal că ce a apucat să schimbe nu strică nimic."],
   fara_commit: d => ["Mergi mai departe fără commit la „" + titlu(d) + "”?", "Schimbările aplicației rămân necomise; le salvezi tu când vrei."],
+  aproba: d => ["Aprobi pragul pentru „" + titlu(d) + "”?", d.motiv + " Scrie pe scurt de ce:"],
   inchide: d => ["Închizi „" + titlu(d) + "”?", "Nu se mai lucrează la ea. Scrie pe scurt de ce:"],
 };
 function cere(actiune, obiect) {
@@ -674,16 +684,17 @@ function cere(actiune, obiect) {
   const motiv = document.getElementById("confirma-motiv");
   document.getElementById("confirma-titlu").textContent = intrebare;
   document.getElementById("confirma-text").textContent = detaliu;
-  motiv.hidden = actiune !== "inchide";
+  const cereMotiv = actiune === "inchide" || actiune === "aproba";
+  motiv.hidden = !cereMotiv;
   motiv.value = "";
   dlg.returnValue = "";
   dlg.onclose = () => {
     if (dlg.returnValue !== "da") return;
-    if (actiune === "inchide" && !motiv.value.trim()) { mesaj("Închiderea cere motivul; n-am făcut nimic.", null, true); return; }
-    trimite({ actiune, sarcina: obiect.sarcina || null, motiv: actiune === "inchide" ? motiv.value : null }, intrebare);
+    if (cereMotiv && !motiv.value.trim()) { mesaj("Scrie motivul pentru a continua.", null, true); return; }
+    trimite({ actiune, sarcina: obiect.sarcina || null, motiv: cereMotiv ? motiv.value : null }, intrebare);
   };
   dlg.showModal();
-  (actiune === "inchide" ? motiv : document.getElementById("confirma-da")).focus();
+  (cereMotiv ? motiv : document.getElementById("confirma-da")).focus();
 }
 async function trimite(cerere, descriere) {
   ocupat = true;

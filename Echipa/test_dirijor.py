@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Probe izolate pentru dirijor. Toate scrierile merg în /tmp."""
+from concurrent.futures import ThreadPoolExecutor
 import contextlib
 import csv
 from datetime import datetime
@@ -667,15 +668,158 @@ sys.exit(1)
         self.assertFalse(tyto_deschis())
         semn.touch()
         self.assertTrue(tyto_deschis())
-        self.assertEqual("pgrep -x Tyto nou: cod 0; 4242 Tyto nou", dirijor.TYTO_DETALIU)
+        self.assertIn("4242 Tyto nou", dirijor.motiv_tyto(True))
         semn.unlink()
         self.assertFalse(tyto_deschis())
-        # O eroare a lui pgrep (cod ≥ 2) se reîncearcă de 5 ori, apoi contează ca „deschis” (prudent).
         self.executabil(self.dosar / "bin/pgrep", "import sys\nprint('pgrep: eroare', file=sys.stderr)\nsys.exit(3)\n")
-        with patch("dirijor.time.sleep") as somn:
-            self.assertTrue(tyto_deschis())
-        self.assertEqual(5, somn.call_count)
-        self.assertEqual("pgrep -x Tyto: cod 3; pgrep: eroare", dirijor.TYTO_DETALIU)
+        self.assertIsNone(tyto_deschis())
+        self.assertIn("pgrep -x Tyto: cod 3, pgrep: eroare", dirijor.motiv_tyto(None))
+
+    def test_147_stare_cu_socket_refuzat_si_tyto_neverificat(self):
+        self.sarcina("1", "claude", extra="Scrie în Sistem: da\n")
+        (self.d.stari / "automat").touch()
+        tablou = self.d.stari / "tablou.json"
+        tablou.write_text('{"coada":{"automat":true,"joburi":[]}}')
+        vechi = time.time() - 70
+        os.utime(tablou, (vechi, vechi))
+        self.executabil(self.dosar / "bin/pgrep", "import sys\nprint('sysmon request failed', file=sys.stderr)\nsys.exit(3)\n")
+        self.executabil(self.dosar / "bin/pueue", "import sys\nprint('Operation not permitted', file=sys.stderr)\nsys.exit(1)\n")
+        with patch.object(self.d, "porneste_daemon") as pornire:
+            raport = self.d.stare().read_text()
+            pornire.assert_not_called()
+        self.assertIn("Nu pot verifica dacă Tyto și Tyto nou sunt închise", raport)
+        self.assertIn("sysmon request failed", raport)
+        self.assertIn("Tablou salvat acum 70 s", raport)
+        self.assertNotIn("Închide Tyto", raport)
+        self.assertEqual(round(tablou.stat().st_mtime), round(vechi))
+        self.assertTrue(json.loads(tablou.read_text())["coada"]["automat"])
+        self.assertEqual(self.d.ruleaza("1"), 75)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "tyto_neverificat")
+        self.assertFalse((self.dosar / "apeluri").exists())
+        rezultat = subprocess.run([*self.d.cli, "opreste"], text=True, capture_output=True)
+        self.assertNotEqual(rezultat.returncode, 0)
+        self.assertTrue((self.d.stari / "automat").is_file())
+
+    def test_147_daemonul_nu_porneste_dublu_si_nu_scrie_sub_refuz(self):
+        date = {"groups": {}, "tasks": {}}
+        director = self.d.stari / "pueue"
+        director.mkdir()
+        state = director / "state.json"
+        pid = director / "pueue.pid"
+        stare = json.dumps(date)
+        state.write_text(stare)
+        porniri = []
+
+        def status():
+            if not pid.exists():
+                raise RuntimeError("Connection refused")
+            return json.loads(state.read_text())
+
+        def porneste(*args, **kw):
+            porniri.append(args)
+            time.sleep(0.1)
+            pid.write_text(str(os.getpid()))
+
+        alte = Dirijor(self.dosar)
+        with patch.object(Dirijor, "stare_daemon", side_effect=status), \
+                patch("dirijor.socket.socket"), patch("dirijor.subprocess.run", side_effect=porneste):
+            with ThreadPoolExecutor(max_workers=2) as fire:
+                viitor = [fire.submit(d.porneste_daemon) for d in (self.d, alte)]
+                self.assertEqual([date, date], [f.result(timeout=5) for f in viitor])
+        self.assertEqual(len(porniri), 1)
+        self.assertEqual(state.read_text(), stare)
+        with patch.object(self.d, "stare_daemon", side_effect=RuntimeError("Connection refused")), \
+                patch("dirijor.subprocess.run") as pornire:
+            with self.assertRaisesRegex(RuntimeError, "Connection refused"):
+                self.d.porneste_daemon()
+            pornire.assert_not_called()
+        pid.unlink()
+        with patch.object(self.d, "stare_daemon", side_effect=RuntimeError("Operation not permitted")), \
+                patch("dirijor.subprocess.run") as pornire:
+            with self.assertRaisesRegex(RuntimeError, "Operation not permitted"):
+                self.d.porneste_daemon()
+            pornire.assert_not_called()
+        self.assertEqual(state.read_text(), stare)
+
+    def test_147_aprobarea_pilotului_deblocheaza_urmatoarea_sarcina(self):
+        self.sarcina("81", "agy")
+        self.sarcina("84", "claude", dupa="82")
+        pilot = self.d.coada / (dirijor.PILOT_EXPLICATII + ".md")
+        pilot.write_text("Lucrător: claude\nDepinde de: 81\n\n# Pilot\n" + dirijor.APROBARE_PILOT_0426)
+        probe = self.dosar / "Lucru/explicatii-verificare"
+        probe.mkdir(parents=True)
+        for nr in (3, 9):
+            (probe / f"pascanu2005-c{nr}.json").write_text(json.dumps(
+                [{"trece": i < 27, "pica": [] if i < 27 else [2]} for i in range(36)]
+            ))
+        (self.d.echipa / "Consum.tsv").write_text(
+            "sarcina\ttokeni\n80-scriere\t200\n81-verificare\t400\n83-indreptare\t200\n"
+        )
+        self.d.salveaza("81", {"faza": "publicat"})
+        self.d.salveaza("83", {"faza": "publicat"})
+        self.d.salveaza("82", {"faza": "neconfirmat", "motiv": "pilotul sub prag, încercarea veche"})
+        date = {"tokeni": {"claude": [0, 10000]}, "cote": {"claude": {"saptamana": {"ramas": 20}}}}
+        with patch.object(self.d, "date_agenti", return_value=date):
+            self.assertIn("82", self.d.gata_de_pornire()[0])
+            self.assertEqual(self.d.ruleaza("84"), 1)
+            self.assertEqual(self.d.ruleaza("82"), 1)
+            blocaj = self.d.citeste_stare("82")
+            self.assertEqual(blocaj["prag_pilot"]["fel"], "consum")
+            self.assertIn("2 k (20%)", blocaj["motiv"])
+            self.assertNotIn("84", self.d.gata_de_pornire()[0])
+            self.d.aproba("82", "Pornesc capitolele cu acest consum.")
+            self.assertIn("82", self.d.gata_de_pornire()[0])
+            self.assertEqual(self.d.ruleaza("82"), 0)
+            self.assertEqual(self.d.ruleaza("82"), 0)
+        self.assertEqual(self.d.gata_de_pornire()[0], ["84"])
+        self.assertEqual(self.d.citeste_stare("82")["aprobari"]["calitate"]["probe"], [54, 72, 0])
+        self.assertFalse((self.dosar / "apeluri").exists())
+
+    def test_147_un_lot_apis_esuat_lasa_urmatorul_sa_porneasca(self):
+        for nr in ("134", "135"):
+            depinde = "Depinde de: 134\n" if nr == "135" else ""
+            (self.d.coada / f"{nr}-lot.md").write_text(
+                "Tip: apis-local\nText OCR: OCR\nPagini: 1\n" + depinde + "\n# Lot\n")
+        self.d.salveaza("134", {"faza": "neconfirmat"})
+        tasks = {"1": {"label": "134-lot", "status": {"Done": {"result": "Failed"}}},
+                 "2": {"label": "135-lot", "status": "Locked", "dependencies": [1]}}
+        self.assertEqual(self.d.joburi_moarte(tasks), ["2"])
+        p, (daemon, pueue, stare) = self.coada_simulata()
+        p.tasks.update({i: {"id": int(i), **j} for i, j in tasks.items()})
+        p.tasks["2"]["status"] = {"Queued": {}}  # simulatorul folosește doar Queued pentru joburile neîncepute
+        p.tasks["1"]["dependencies"] = []
+        with daemon, pueue, stare:
+            self.assertEqual(self.d.planifica(automat=False), ["135"])
+        job = next(j for j in p.tasks.values() if j.get("label") == "135-lot")
+        self.assertFalse(job.get("dependencies"))
+
+    def test_147_repaus_se_anunta_o_data_dupa_cinci_minute(self):
+        (self.d.stari / "automat").touch()
+        date = {"groups": {"date": {"status": "Running"}, "veghe": {"status": "Running"}},
+                "tasks": {"1": {"label": "veghe", "status": {"Running": {}}}}}
+        with patch("dirijor.anunta", return_value=True) as anunta:
+            self.assertIsNone(self.d.urmareste_repausul(date, acum=100))
+            self.assertIsNone(self.d.urmareste_repausul(date, acum=399))
+            self.assertEqual(self.d.urmareste_repausul(date, acum=400)["motiv"], "Nu mai sunt sarcini de pornit")
+            with patch("dirijor.time.time", return_value=401):
+                self.assertEqual([d["fel"] for d in self.decizii(date)], ["repaus"])
+                self.assertEqual([d["fel"] for d in self.decizii(date)], ["repaus"])
+            self.assertEqual(anunta.call_count, 1)
+            date["groups"]["date"]["status"] = "Paused"
+            self.assertEqual(self.d.urmareste_repausul(date, acum=410)["buton"], "porneste")
+            self.assertEqual(anunta.call_count, 2)
+            date["tasks"]["2"] = {"label": "1-proba", "status": {"Running": {}}}
+            self.assertIsNone(self.d.urmareste_repausul(date, acum=411))
+
+    def test_147_reincercarea_429_nu_ascunde_rezultatul(self):
+        log = self.d.stari / "agent.log"
+        succes = {"type": "result", "subtype": "success", "structured_output": {"rezultat": True}}
+        log.write_text("HTTP 429 retrying\n" + json.dumps(succes) + "\n")
+        rezultat = dirijor.citeste_log(log, "claude")
+        self.assertEqual(rezultat["structurat"], {"rezultat": True})
+        self.assertFalse(rezultat["limita"])
+        log.write_text("HTTP 429 retrying\n")
+        self.assertTrue(dirijor.citeste_log(log, "claude")["limita"])
 
     def test_tyto_deschis_opreste_doar_scrierile_in_sistem(self):
         self.sarcina("1", "claude")
@@ -2513,7 +2657,8 @@ Path(tinta, "1-start.png").write_bytes(b"png")
         self.sarcina("1", "claude", extra="Construiește: tyto-nou\n")
         with patch("dirijor.tyto_deschis", return_value=True):
             self.assertEqual(self.d.ruleaza("1", amana=True), 75)
-        self.assertIn("inchide_tyto", [d["fel"] for d in self.de_decis_tablou()])
+        with patch("dirijor.tyto_deschis", return_value=True):
+            self.assertIn("inchide_tyto", [d["fel"] for d in self.de_decis_tablou()])
         with patch("dirijor.tyto_deschis", return_value=False):
             self.assertEqual(self.d.ruleaza("1", amana=True), 0)
         in_construire = json.loads(martor.read_text())

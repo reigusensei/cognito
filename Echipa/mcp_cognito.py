@@ -217,6 +217,10 @@ UNELTE = [
     unealta("reia_dupa_control", "Reia după control",
             "Reia o sarcină oprită, care poate avea scrieri, după ce Andrei a controlat-o (`dirijor.py reia N "
             "--forteaza`).", {"sarcina": NR}, ("sarcina",), citire=False, distructiva=True),
+    unealta("aproba", "Aprobă pragul",
+            "Consemnează decizia lui Andrei pentru un prag care așteaptă aprobarea. Dirijorul o aplică automat.",
+            {"sarcina": NR, "motiv": {"type": "string", "maxLength": dirijor.LIMITA_MOTIV}},
+            ("sarcina", "motiv"), citire=False),
     unealta("inchide", "Închide cu motiv",
             "Închide fără rezultat din coadă o sarcină care așteaptă decizia (`dirijor.py inchide N --motiv …`).",
             {"sarcina": NR, "motiv": {"type": "string", "maxLength": dirijor.LIMITA_MOTIV}},
@@ -236,7 +240,7 @@ UNELTE = [
 ]
 DUPA_NUME = {u["name"]: u for u in UNELTE}
 ACTIUNI = {"porneste_coada": "porneste", "opreste_coada": "opreste", "porneste_ciorna": "ciorna",
-           "reia": "reia", "reia_dupa_control": "reia_forteaza", "inchide": "inchide"}
+           "reia": "reia", "reia_dupa_control": "reia_forteaza", "inchide": "inchide", "aproba": "aproba"}
 TIPURI = {"string": str, "boolean": bool, "object": dict}
 
 
@@ -279,21 +283,23 @@ class Cognito:
         """Rescrie tablou.json prin `dirijor.py stare` dacă e mai vechi de 30 s. Întoarce o notă la eșec."""
         vechime = self.vechime_tablou()
         if vechime is not None and vechime < VECHIME_MAXIMA:
-            return None
+            return getattr(self.panou, "nota_stare", None)
         with self.reimprospatare:
             vechime = self.vechime_tablou()
             if vechime is not None and vechime < VECHIME_MAXIMA:
-                return None
+                return getattr(self.panou, "nota_stare", None)
             try:
                 r = dirijor.comanda(*self.d.cli, "stare", timeout=180, stdin=subprocess.DEVNULL)
             except (OSError, subprocess.SubprocessError) as e:
                 return f"Tabloul nu s-a putut rescrie: {e}"
             if r.returncode:
                 return "Tabloul nu s-a putut rescrie: " + ((r.stderr or r.stdout).strip()[-500:] or "fără mesaj")
-        return None
+            if dirijor.acces_pueue_refuzat(r.stderr):
+                return r.stderr.strip()[:1200]
+        return getattr(self.panou, "nota_stare", None)
 
     def stare(self, reimprospateaza=True):
-        nota = self.reimprospateaza() if reimprospateaza else None
+        nota = self.reimprospateaza() if reimprospateaza else getattr(self.panou, "nota_stare", None)
         date = self.panou.tablou()
         if not date:
             raise EroareUnealta("Nu există încă Echipa/Coada/stare/tablou.json (rulează o dată `dirijor.py stare`).")
@@ -302,6 +308,13 @@ class Cognito:
         date["vechime_secunde"] = None if vechime is None else round(vechime)
         if nota:
             date["nota"] = nota
+            if dirijor.acces_pueue_refuzat(nota):
+                date["coada"] = {**(date.get("coada") or {}), "verificata": False}
+                date["de_decis"] = [d for d in date.get("de_decis", [])
+                                    if d["fel"] not in ("tyto_scrie", "inchide_tyto", "tyto_neverificat")]
+                tyto = next((x for x in nota.splitlines() if x.startswith("Nu pot verifica dacă Tyto")), None)
+                if tyto:
+                    date["de_decis"].append({"fel": "tyto_neverificat", "sarcina": None, "text": tyto})
         return date
 
     def fisier_sarcina(self, nr):
@@ -395,7 +408,7 @@ class Cognito:
             cerere["sarcina"] = numar(argumente["sarcina"])
         if "motiv" in argumente:
             cerere["motiv"] = argumente["motiv"]
-        if nume in ("reia", "reia_dupa_control", "inchide"):
+        if nume in ("reia", "reia_dupa_control", "inchide", "aproba"):
             self.reimprospateaza()           # decizia se caută în tablou.json, ca la panou: să fie la zi
         try:
             ok, text = self.panou.actioneaza(cerere)
