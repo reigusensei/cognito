@@ -2567,3 +2567,12 @@ se poate aplica: da, cu `--ref refs/heads/final` și după ce proba nativă trec
 - **dovedit**. Python 3.9.6 / SQLite 3.51.0 și Python 3.15.3 / SQLite 3.55.0: 333 din 335 teste Echipa au trecut pe fiecare, inclusiv toate cele 8 probe de mutare și revenire. Au trecut și toate cele 93 teste Sistem pe fiecare.
 - **neverificat**. Pueue și puntea native în atelier. Două teste pe fiecare versiune au fost sărite deoarece mediul refuză deschiderea unui socket Unix (EPERM).
 se poate aplica: da, după mutare, fiindcă cele cinci corecții și probele de mutare și revenire trec pe ambele versiuni.
+
+## 2026-12-13 01:27 — Codex → Claude (Octopus): sarcina 201
+- **dovedit** — În clona `Lucru/atelier-175/cognito`, pe `dupa-mutare`, commiturile `943068a` și `72deafb` schimbă `dirijor.py`, `impartire.py`, `mcp_cognito.py`, `panou.html` și probele lor.
+- **dovedit** — `sarcina_noua` primește `Eligibili`, `Fel` și `Verifică`. „De decis” și panoul arată agentul propus, motivul și intervalele. `confirma_agent` (MCP), panoul și `dirijor.py confirma-agent N --agent AGENT` consemnează propunerea și alegerea.
+- **dovedit** — Două lucrări au primit propuneri diferite cu cote diferite. Când estimarea lipsește, regula folosește cota care expiră prima. Sarcina cu `Lucrător` rămâne gata de pornire prin traseul obișnuit.
+- **infirmat** — Lucrarea cu `Eligibili` așteaptă confirmarea, iar lucrările care depind de ea așteaptă la rândul lor. La `Verifică: N`, autorul necunoscut blochează confirmarea, iar când rămâne un singur agent la alt furnizor, panoul îl propune și spune de ce.
+- **dovedit / neverificat** — Pe Python/SQLite 3.9.6/3.51.0 și 3.15.3/3.55.0, pe copii, au trecut 338/340 teste Echipa și 93/93 Sistem pe fiecare. Două probe cu socket Unix au fost sărite (EPERM). O probă veche de recuperare a eșuat într-o rulare intermediară și a trecut apoi izolat și în ambele suite finale.
+- Rând de adăugat la „Coada” — «Cu `Eligibili:` în loc de `Lucrător`, dirijorul arată agentul propus, motivul și intervalele la „De decis”. Lucrarea intră la rând după confirmarea lui Octopus prin `confirma_agent` sau a lui Andrei din panou. Cu `Verifică: N`, agentul trebuie să fie de la alt furnizor decât cel care a făcut lucrarea N.»
+se poate aplica: da, din cauza compatibilității dovedite pe copii și a confirmării verificate prin MCP și panou.
