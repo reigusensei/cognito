@@ -46,8 +46,8 @@
 },
 {
 "id": "pascanu2005:c1:g010",
-"de_ce": "Telomerele sunt regiunile terminale ale cromatidelor. Ele mențin individualitatea cromozomilor, adică împiedică unirea capetelor a doi cromozomi, și astfel le asigură stabilitatea. Sunt formate din repetări ale secvenței de șase nucleotide TTAGGG, de 900–2000 de ori (n = 900–2000), deci au 5–20 kb (kilobaze, mii de perechi de baze), lungime care variază cu vârsta și țesutul.",
-"capcana": "Zona centromerică e la mijlocul cromozomului, unde se leagă cromatidele; telomerele sunt la capete, cum spune și numele („telos” = capăt)."
+"de_ce": "Telomerele sunt capetele cromatidelor, alcătuite din aceeași secvență scurtă repetată: hexanucleotidul TTAGGG, de 900–2000 de ori (n = 900–2000). Rolul lor decurge din poziție: acoperă capetele cromozomului, așa că acestea nu sunt tratate ca niște rupturi și nu se lipesc de capetele altor cromozomi; astfel fiecare cromozom își păstrează individualitatea și stabilitatea. Lungimea totală, după carte, este de 5–20 kb (kilobaze, mii de perechi de baze) și variază cu vârsta și cu țesutul, pentru că la fiecare diviziune ADN-polimeraza nu poate copia complet capătul cromozomului, iar telomerul se scurtează puțin; țesuturile cu multe diviziuni și persoanele mai în vârstă au telomere mai scurte.",
+"capcana": "Regiunea centromerică este strangularea unde cele două cromatide sunt legate între ele și unde se prinde fusul de diviziune; ea se află de-a lungul cromozomului, nu la capete. Telomerele sunt, cum spune și numele („telos” = capăt), regiunile terminale."
 },
 {
 "id": "pascanu2005:c1:g011",
@@ -121,8 +121,8 @@
 },
 {
 "id": "pascanu2005:c1:g025",
-"de_ce": "Profaza e începutul diviziunii: cromozomii, deja replicați în faza S, deci bicromatidici, se condensează și se supraspiralizează progresiv. Cele două cromatide sunt atât de apropiate, încât la microscop nu se disting. Dispar nucleolii, centrozomul se divide în doi centrioli care migrează spre poli, iar membrana nucleară se dizolvă: nucleoplasma se amestecă cu citoplasma și formează mixoplasma.",
-"capcana": "Separarea cromatidelor surori are loc mai târziu, în anafază, când centromerul se scindează. În profază cromatidele sunt încă legate și nici nu se văd separat."
+"de_ce": "Profaza pregătește cromozomii ca să poată fi prinși și mutați de fusul de diviziune, iar toate evenimentele ei decurg din asta. Cromozomii sunt deja bicromatidici, adică dublați în faza S, cu cele două cromatide atât de apropiate încât la microscop nu se disting; ei se condensează și se supraspiralizează progresiv, ca ADN-ul lung să devină un corp compact, ușor de deplasat fără să se încurce sau să se rupă. Pe cromatina condensată transcripția se oprește, așa că nucleolii, locul unde se produc ARN-urile ribozomale, dispar. Membrana nucleară se dizolvă, pentru ca filamentele fusului, care pornesc de la centriolii aflați în citoplasmă, să ajungă la cromozomi; nucleoplasma se amestecă atunci cu citoplasma, iar amestecul se numește mixoplasmă.",
+"capcana": "Separarea cromatidelor surori e confundată cu dublarea lor: cromatidele există deja în profază, dar rămân legate la centromer. Ele se separă abia în anafază, după ce în metafază s-au aliniat în placa ecuatorială, când centromerul se scindează longitudinal."
 },
 {
 "id": "pascanu2005:c1:g026",
@@ -181,13 +181,13 @@
 },
 {
 "id": "pascanu2005:c1:g037",
-"de_ce": "Etapele profazei I urmează evenimentele dintre omologi: în leptoten cromozomii apar ca filamente subțiri și lungi; în zigoten omologii se aliniază; în pahiten se scurtează și fac crossing over; în diploten încep să se despartă, rămânând legați la chiasme; în diakineză chiasmele se terminalizează. Logica: întâi se apropie omologii, apoi fac schimb de segmente, apoi se depărtează.",
-"capcana": "Greșelile obișnuite inversează două etape vecine. Zigotenul vine înaintea pahitenului, pentru că omologii trebuie să se alinieze înainte de crossing over. Pahitenul vine înaintea diplotenului, pentru că chiasmele din diploten marchează crossing over-ul deja produs."
+"de_ce": "Ordinea etapelor profazei I urmează ce se întâmplă între cromozomii omologi, adică perechea formată dintr-un cromozom de la tată și unul de la mamă: întâi devin vizibili, apoi se apropie, fac schimb de segmente, apoi se depărtează. În leptoten cromozomii apar ca filamente subțiri și lungi. În zigoten omologii se aliniază unul lângă altul. În pahiten, alipiți, se scurtează și fac crossing over, adică schimbă reciproc segmente egale între o cromatidă paternă și una maternă. În diploten omologii încep să se separe, dar rămân prinși la chiasme, punctele în care cromatidele lor s-au încrucișat la crossing over. În diakineză chiasmele se terminalizează, adică alunecă spre capetele cromozomilor, iar omologii rămân legați doar la capete, înainte de metafaza I.",
+"capcana": "Fiecare ordine greșită inversează două etape vecine. Zigoten înainte de leptoten: cromozomii trebuie întâi să apară ca filamente individuale ca să se poată alinia. Pahiten înainte de zigoten: crossing over-ul cere omologi deja aliniați. Diploten înainte de pahiten: chiasmele din diploten sunt urmele unui crossing over deja produs. Diakineză înainte de diploten: chiasmele pot aluneca spre capete doar după ce omologii au început să se depărteze, în diploten."
 },
 {
 "id": "pascanu2005:c1:g038",
-"de_ce": "Leptotenul e prima etapă a profazei I: cromozomii abia încep să se condenseze, așa că se văd ca filamente subțiri și lungi, atașate prin telomer de membrana nucleară. Omologii nu s-au aliniat încă.",
-"capcana": "Complexul sinaptonemal se formează abia în zigoten, când omologii se aliniază, iar crossing over-ul are loc în pahiten. În leptoten cromozomii sunt subțiri și lungi, deci nu sunt maxim condensați."
+"de_ce": "Leptotenul este prima etapă a profazei I: cromozomii abia încep să se condenseze, de aceea se văd ca filamente subțiri și lungi. Capetele lor, telomerele, sunt atașate de membrana nucleară, iar omologii nu s-au aliniat încă unul lângă altul; alinierea vine abia în etapa următoare, zigotenul.",
+"capcana": "Complexul sinaptonemal este structura de proteine care se formează între doi omologi aliniați și îi ține alipiți pe toată lungimea; de aceea apare abia în zigoten, când omologii se aliniază. Crossing over-ul, schimbul de segmente între cromatida paternă și cea maternă, are nevoie de omologii deja alipiți prin acest complex, așa că are loc după zigoten, în pahiten. Condensarea maximă e caracteristică metafazei; în leptoten cromozomii sunt tocmai la începutul condensării, încă subțiri și lungi."
 },
 {
 "id": "pascanu2005:c1:g039",
@@ -216,8 +216,8 @@
 },
 {
 "id": "pascanu2005:c1:g044",
-"de_ce": "Meioza II pornește de la două celule haploide cu cromozomi bicromatidici și seamănă cu o mitoză: în anafaza II centromerul se scindează longitudinal și se separă cromatidele surori. Fiecare dintre cele două celule dă două, deci rezultă patru celule haploide, n, cu cromozomi monocromatidici, recombinați.",
-"capcana": "Două celule n cu cromozomi bicromatidici sunt rezultatul meiozei I. Variantele cu 2n uită că reducerea la n s-a făcut deja în meioza I și nu se mai anulează."
+"de_ce": "Meioza II pornește de la cele două celule rezultate din meioza I, fiecare cu număr haploid (n) de cromozomi bicromatidici, și decurge ca o mitoză: în anafaza II centromerul se scindează longitudinal, iar cromatidele surori se separă spre polii opuși. Numărul de cromozomi nu se mai înjumătățește, pentru că se separă cromatide, nu omologi; doar fiecare cromozom pierde o cromatidă. Fiecare dintre cele două celule dă câte două, deci la sfârșit rezultă patru celule haploide, n, cu cromozomi monocromatidici, recombinați.",
+"capcana": "Patru celule cu n cromozomi bicromatidici: numărul de celule și de cromozomi e corect, dar uită că în anafaza II cromatidele surori s-au separat, deci fiecare cromozom a rămas cu o singură cromatidă. Două celule cu n cromozomi bicromatidici: acesta e rezultatul meiozei I, diada, înainte de a doua diviziune. Două celule cu 2n cromozomi monocromatidici: acesta e rezultatul mitozei, care păstrează numărul diploid. Patru celule cu 2n: uită că reducerea la n s-a făcut deja în meioza I și nu se anulează."
 },
 {
 "id": "pascanu2005:c1:g045",

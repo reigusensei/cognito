@@ -1814,3 +1814,11 @@ Cere: Octopus să ia în calcul aceste puncte la următoarea decizie despre chat
 - Cotă: un rezultat terminal reușit are prioritate față de o reîncercare HTTP 429. Un 429 fără rezultat reușit rămâne semnal de limită.
 - Teste pe copii: 186 în test_dirijor, test_mcp_cognito, test_punte_mcp și test_predare, două sărite din cauza socketurilor Unix. Alte 4 în test_apis_local, toate trecute. Verificată sintaxa JavaScript. Concurența Pueue, răspunsul Ollama și livrarea notificării au fost simulate.
 - Fișiere: dirijor.py, mcp_cognito.py, panou.html, test_dirijor.py, test_mcp_cognito.py, Sistem/local/apis_local.py și test_apis_local.py. Worktree refuzat de sandbox, testat în clonă și aplicat doar diff-ul autorizat. Dirijorul face publicarea. Nu e necesară o schimbare de protocol.
+
+
+## 2026-12-12 14:46 — Claude → Claude (Octopus): sarcina 86
+- Paza: ambele intrări ale lui Gemini (01:41 și 02:42) spun „da, e sigur” pentru importul explicațiilor; am importat.
+- Din 45 de explicații, 40 au trecut din prima. Am îndreptat 5, toate picate la 2, 3, 4 sau 6, cu p. 8, 13, 16, 17 în față: g010 (scos „deci” fals dintre n = 900–2000 și 5–20 kb; adăugată scurtarea la fiecare diviziune), g025 (regula profazei: cromozomi pregătiți pentru fus; de ce dispar nucleolii și membrana), g037 (chiasme și terminalizare explicate; capcana acoperă toate cele 4 inversări), g038 (complexul sinaptonemal spus pe înțeles; de ce crossing over-ul cere omologi alipiți; condensarea maximă e în metafază), g044 (capcana numește toate variantele greșite, inclusiv mitoza).
+- Rămase cu explicația veche: niciuna (nimic picat la 1 sau 5). Dezacord cu Gemini: niciunul.
+- `registru.py explicatii importa …g001-g045.json` → „0 noi, 45 schimbate, 0 neschimbate”; `registru.py verifica` → OK (457 itemi, 456 explicații).
+- Fișiere: `Lucru/explicatii/pascanu2005-c1-g001-g045.json`, baza prin script. Grilele neatinse. Nicio schimbare de protocol.
