@@ -77,6 +77,14 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 
 **Idee pentru firul 1 (Andrei, 12.12, 14:46: „selecția de model automată, e posibilă?”).** Da, ca tabel în dirijor: modelul și efortul implicite după felul lucrării, cu `Model:` din antet peste ele. Dovezi azi doar la verificarea grilelor (110 grile: Sonnet și Haiku la efort mediu n-au pierdut nicio cheie; efortul mic pierde). Pentru scrierea explicațiilor și pentru cod nu există măsurătoare; înainte de a coborî modelul, o comparație mică pe un capitol. Cât cântărește fiecare model în cotă nu e măsurat: se vede din `Consum.tsv` și CodexBar.
 
+**Închiderea firului 1 (Andrei, 12.12, 15:00: „acum terminăm firul 1, cel cu modelele; facem tot ce ține de modele; după trecem la aplicație”; „AI-ul local l-am pus să ruleze ca să nu treacă noaptea degeaba, nu-l punem în lista de priorități”).** Ordinea propusă de Octopus, toate ciorne până la acordul lui Andrei:
+1. Verificarea reparației cozii și locul ținut de o lucrare oprită (150, Claude Code).
+2. Măsurătoarea de model pentru scrierea explicațiilor: Sonnet rescrie capitolul 5 (151), Codex verifică orb rescrierea lui și pe a lui Opus (152).
+3. Modelul ales după felul lucrării (`Fel:` în antet, tabel în `Echipa/modele.json`), consumul pe model și anunțul „agent liber” (153, Claude Code, după 150).
+4. Rotirea jurnalului (hotărâtă la 03:34; lucrarea nu e scrisă).
+5. Primul capitol din Bănescu, produs fără intervenție: proba care închide firul 1 (115, apoi capitolul).
+Rămân în afara închiderii, pentru după aplicație, dacă Andrei e de acord: baza de date pentru coordonare, panoul cu statistici, lucrătorul `claude-api`, uneltele „mai târziu” (Promptfoo, MCP PubMed, claude-router). Octopus în Terminal (`opusplan`) e pregătit și pornește când vrea Andrei. Extragerile modelului local rulează în banda lor, fără cotă și fără să țină pe nimeni; nu intră în priorități și nu se raportează decât la cerere. Explicațiile rămase rulează în locurile libere; lucrările firului 1 au `Prioritate: sistem` și trec înaintea lor.
+
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
 
