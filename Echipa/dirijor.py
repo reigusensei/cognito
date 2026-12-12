@@ -472,6 +472,24 @@ def scrie(cale, continut):
     temporar.replace(cale)
 
 
+def recupereaza_jurnalul(log, cale):
+    """Sarcina 146: dacă fișierul de la `cale` nu mai e cel deschis în `log` (înlocuit sau șters cât a rulat
+    procesul), ieșirea procesului, rămasă în fișierul deschis, se pune înapoi la `cale`. Întoarce True atunci."""
+    deschis = os.fstat(log.fileno())
+    try:
+        acum = os.stat(cale)
+        if (acum.st_dev, acum.st_ino) == (deschis.st_dev, deschis.st_ino):
+            return False
+    except FileNotFoundError:
+        pass
+    bucati, pozitie = [], 0
+    while bucata := os.pread(log.fileno(), 1 << 20, pozitie):
+        bucati.append(bucata)
+        pozitie += len(bucata)
+    scrie_binar(cale, b"".join(bucati))
+    return True
+
+
 def scrie_binar(cale, continut):
     """Ca `scrie`, pentru octeți."""
     temporar = cale.with_name(f".{cale.name}.{uuid4().hex}.tmp")
@@ -2679,6 +2697,13 @@ class Dirijor:
         # Cu un înlocuitor, `lucrator` e cel care a lucrat; la reluare pornește iar cel numit în antet.
         return salvate == self.setari_tip(s) and stare.get("lucrator") == s.lucrator
 
+    def fara_scrieri_prin_tip(self, nr):
+        """Sarcina 146: o sarcină apis-local nu poate scrie, oricum ar fi fost salvată starea (134)."""
+        try:
+            return self.sarcina(nr).tip == "apis-local"
+        except (OSError, ValueError):
+            return False
+
     def reia(self, nr, forteaza=False, fara_commit=False):
         self.verifica_pauza()
         if not NUMAR.fullmatch(nr):
@@ -2760,7 +2785,7 @@ class Dirijor:
                 print(f"Sarcina {nr}: reiau publicarea.")
                 faza = "produs"
             if faza == "neconfirmat":
-                fara_scrieri = stare.get("fara_scrieri")
+                fara_scrieri = stare.get("fara_scrieri") or self.fara_scrieri_prin_tip(nr)
                 if not fara_scrieri and not forteaza:
                     raise RuntimeError(
                         f"Sarcina {nr} poate avea scrieri: {stare.get('motiv', '')}\nControlează jurnalul și "
@@ -3922,7 +3947,7 @@ class Dirijor:
             return 0
         if faza == "neconfirmat":
             print("Încercarea anterioară " + ("a eșuat fără scrieri: `dirijor.py reia " + nr + "`."
-                  if stare.get("fara_scrieri") else
+                  if stare.get("fara_scrieri") or s.tip == "apis-local" else
                   "poate avea scrieri. Verifică jurnalul, apoi `dirijor.py reia " + nr + " --forteaza`."))
             return 1
         nepublicate = [dep for dep in s.depinde if self.citeste_stare(dep).get("faza") != "publicat"]
@@ -3977,6 +4002,7 @@ class Dirijor:
             return 75
         while True:
             cod = urma = None
+            rulat = inlocuit = False
             if stare.get("faza") != "in_lucru":
                 if not shutil.which(s.lucrator):
                     # Sarcina 68 (defectul 5): oprită la „De decis”, nu repusă la rând la nesfârșit.
@@ -4030,7 +4056,8 @@ class Dirijor:
                     argv = s.cli(prompt, stare.get("sesiune"), self.scrieri_interzise(s),
                                  rtk=(self.radacina / RTK_BAZA).resolve() if s.lucrator == "claude" else None)
                 stare.pop("amanare", None)
-                urma = None if verificare or productie else amprenta(s.dosar)
+                # Sarcina 146: apis_local.py nu scrie fișiere (dă rezultatul pe ieșire); amprenta n-are rost.
+                urma = None if verificare or productie or apis_local else amprenta(s.dosar)
                 if s.construieste and "depozite_inainte" not in stare:
                     # Ce era deja modificat în depozitele aplicațiilor nu intră în commitul sarcinii (sarcina 58).
                     stare["depozite_inainte"] = self.instantaneu_depozite(s)
@@ -4047,7 +4074,7 @@ class Dirijor:
                     stare.update(faza="in_lucru", inceput=time.time(), log=f"{uuid4().hex}.log",
                                  banda="date" if self._date_tinut else "lucru")
                     self.salveaza(nr, stare)
-                    with (dosar / stare["log"]).open("x") as log:
+                    with (dosar / stare["log"]).open("x+") as log:
                         try:
                             flux = {"stdin": subprocess.DEVNULL} if intrare is None else {"input": intrare}
                             flux["env"] = mediu_rtk(self.radacina) if s.lucrator == "claude" else mediu_lucrator()
@@ -4057,10 +4084,19 @@ class Dirijor:
                         except OSError as e:
                             print(f"Pornirea CLI a eșuat: {e}", file=log, flush=True)
                         os.fsync(log.fileno())
+                        inlocuit = recupereaza_jurnalul(log, dosar / stare["log"])
+                    rulat = True
             log = dosar / stare["log"]
             citit = citeste_log(log, s.lucrator)
-            sfarsit = log.stat().st_mtime if log.exists() else time.time()
+            # Sarcina 146: ora de sfârșit e a ceasului când procesul s-a încheiat sub ochii noștri; mtime-ul
+            # jurnalului (ora creării, dacă jurnalul e gol) rămâne doar pentru o rulare preluată după întrerupere.
+            sfarsit = time.time() if rulat or not log.exists() else log.stat().st_mtime
             motiv = citit.get("diagnostic") or f"Fără rezultat terminal (cod CLI: {cod})."
+            if rulat and log.exists() and log.stat().st_size == 0:
+                motiv += " Procesul s-a încheiat, dar jurnalul încercării e gol."
+            if inlocuit:
+                print("Jurnalul încercării a fost înlocuit în timpul rulării; ieșirea a fost recuperată din "
+                      "fișierul deschis.", flush=True)
             sesiune = citit["sesiune"] or (None if verificare or productie else stare.get("sesiune"))
             if verificare:
                 rezultat, motiv = self.rezultat_etapa(stare, citit, cod, motiv)
@@ -4082,6 +4118,8 @@ class Dirijor:
                 incercare["motiv"] = motiv
             if productie:
                 incercare["parte"] = stare.get("parte")
+            if inlocuit:
+                incercare["jurnal_inlocuit"] = True
             stare["incercari"].append(incercare)
             stare.update(faza=rezultat)
             if rezultat == "produs":
@@ -4096,8 +4134,9 @@ class Dirijor:
                 stare["motiv"] = motiv
             elif rezultat == "neconfirmat":
                 stare["motiv"] = motiv
-                if productie:
-                    # Producătorul nu are unelte de scriere; proba nu scrie în date.
+                if productie or apis_local:
+                    # Producătorul nu are unelte de scriere; proba nu scrie în date. apis_local.py (sarcina 146)
+                    # doar citește paginile și registrul și dă candidații pe ieșire.
                     stare["fara_scrieri"] = True
                 elif verificare:
                     # Verificatorul nu are unelte de scriere; dirijorul scrie în date doar la promovare.

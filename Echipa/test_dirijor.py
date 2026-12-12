@@ -309,6 +309,61 @@ print(json.dumps(dict(model='apis-local-v2:latest', pagini=[{'pagina': 51}],
         rezultat = self.d.marcaj("8").parent / "candidati.json"
         self.assertEqual("apis-local-v2:latest", json.loads(rezultat.read_text())["model"])
 
+    def apis_local_proba(self, sursa):
+        """Sarcina 146: o sarcină apis-local cu un apis_local.py de probă."""
+        dosar = self.dosar / "Sistem/local"
+        dosar.mkdir(parents=True)
+        self.executabil(self.dosar / "bin/ollama", "raise SystemExit(99)\n")
+        (dosar / "apis_local.py").write_text(sursa, encoding="utf-8")
+        (dosar.parent / "registru_apis.json").write_text("copie", encoding="utf-8")
+        (self.d.coada / "8-apis-local.md").write_text(
+            "Tip: apis-local\nText OCR: Texte\nPagini: 7-50\n\n# Probă\n", encoding="utf-8")
+
+    def test_146_apis_local_fara_rezultat_nu_poate_avea_scrieri(self):
+        # Alt lucru, în paralel, schimbă fișiere în dosar cât rulează modelul local (ca la 134).
+        self.apis_local_proba("from pathlib import Path\nPath('Lucru').mkdir(exist_ok=True)\n"
+                              "Path('Lucru/alta-sarcina.md').write_text('altă sarcină')\n")
+        self.assertEqual(self.d.ruleaza("8"), 1)
+        stare = self.d.citeste_stare("8")
+        self.assertEqual("neconfirmat", stare["faza"])
+        self.assertTrue(stare["fara_scrieri"])
+        self.assertNotIn("Fișiere schimbate", stare["motiv"])
+        self.assertIn("jurnalul încercării e gol", stare["motiv"])
+        with patch.object(self.d, "adauga"):
+            self.d.reia("8")                              # fără --forteaza
+        self.assertNotIn("faza", self.d.citeste_stare("8"))
+
+    def test_146_stare_veche_apis_local_se_reia_fara_forteaza(self):
+        # Starea lui 134, salvată înainte de reparație: fara_scrieri False.
+        self.apis_local_proba("")
+        self.d.salveaza("8", {"faza": "neconfirmat", "fara_scrieri": False, "incercari": [],
+                              "motiv": "Fără rezultat terminal (cod CLI: 0). Fișiere schimbate: De_facut.md."})
+        with patch.object(self.d, "adauga"):
+            self.d.reia("8")
+        self.assertNotIn("faza", self.d.citeste_stare("8"))
+
+    def test_146_durata_din_ceas_nu_din_jurnalul_gol(self):
+        self.apis_local_proba("import time\ntime.sleep(0.4)\n")
+        self.assertEqual(self.d.ruleaza("8"), 1)
+        self.assertGreaterEqual(self.d.citeste_stare("8")["incercari"][-1]["durata"], 0.35)
+
+    def test_146_jurnal_inlocuit_in_timpul_rularii_se_recupereaza(self):
+        stari = self.d.marcaj("8").parent
+        self.apis_local_proba(f"""
+import json
+from pathlib import Path
+for log in Path({str(stari)!r}).glob('*.log'):
+    log.unlink()
+    log.touch()
+print(json.dumps(dict(model='apis-local-v2:latest', pagini=[{{'pagina': 7}}], secunde=0.1,
+                      tokeni_intrare=1, tokeni_iesire=1, candidati=[], respinse=[])))
+""")
+        self.assertEqual(self.d.ruleaza("8"), 0)
+        stare = self.d.citeste_stare("8")
+        self.assertEqual("publicat", stare["faza"])
+        self.assertIn("apis-local-v2", (stari / stare["log"]).read_text())
+        self.assertTrue(stare["incercari"][-1]["jurnal_inlocuit"])
+
     def test_succes_si_consum_pe_incercare(self):
         tsv = self.d.echipa / "Consum.tsv"
         vechi = "2026-01-01 17:00\t0-vechi\tcodex\thigh\t900\t6"
@@ -341,8 +396,8 @@ print(json.dumps(dict(model='apis-local-v2:latest', pagini=[{'pagina': 51}],
             nonlocal ceas, asteptat
             stare = self.d.citeste_stare("1")
             if asteptat is None:
-                prima = self.d.marcaj("1").parent / stare["log"]
-                asteptat = reluare_la(text_limita, prima.stat().st_mtime)
+                # Sarcina 146: sfârșitul încercării e ora ceasului dirijorului (aici, cel simulat).
+                asteptat = reluare_la(text_limita, ceas)
                 self.assertEqual(stare["reluare"], asteptat)
                 self.assertEqual(len(self.apeluri()), 1)
             ceas = min(asteptat, ceas + secunde)
