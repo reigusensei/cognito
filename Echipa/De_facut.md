@@ -87,6 +87,8 @@ Rămân în afara închiderii, pentru după aplicație, dacă Andrei e de acord:
 
 **12.12, 16:07 (Andrei).** Gemini (15% din cota săptămânală, reîncărcare pe 17.12) rămâne liber și se păstrează pentru verificări; nu primește producție sau citiri până atunci.
 
+**12.12, 16:12 (Andrei: „da”).** Bănescu e conținut și trece la firul 3; nu pornește acum. Firul 1 se închide pe lucrările de sistem, fără proba „un capitol real, fără intervenție”, care rămâne neprobată până la primul capitol produs în firul 3. Sarcina 115 e închisă din 12.12, 02:34 („după firul 1”): la reluarea conținutului se scrie din nou, cu alt număr. Din lista de închidere a firului 1 mai rămân: rotirea jurnalului (154, în lucru; prima rotire reală, după ce Andrei vede raportul), rezultatul măsurătorii de model (152) și decizia lui Andrei despre tabelul de modele.
+
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
 
