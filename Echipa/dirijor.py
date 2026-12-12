@@ -218,7 +218,9 @@ RANDURI_EROARE = 12
 LINIE_ANDREI = re.compile(r"PENTRU ANDREI:\s*(.+)", re.I)
 ULTIMELE = 5
 # Copiile de lucru ale sarcinilor: .claude/worktrees/sarcina-N, ramura worktree-sarcina-N (sau sarcina-N).
-COPIE_SARCINA = re.compile(r"(?:worktree-)?sarcina-([0-9]+[a-z]?)")
+COPIE_SARCINA = re.compile(r"(?:worktree-)?sarcina-([0-9]+[a-z]?)(?:-[A-Za-z0-9][A-Za-z0-9._-]*)?")
+# Sarcina 131: și cu un nume după număr (`sarcina-62-rtk`), cum le face Claude Code; altfel nu se curățau.
+JOBURI_NEINCEPUTE = ("Queued", "Stashed", "Locked")   # stările Pueue ale unui job care n-a pornit încă
 # Cât de des (secunde) se uită veghea dacă dirijor.py s-a schimbat pe disc.
 PAS_VEGHE = float(os.environ.get("COGNITO_VEGHE_PAS", "10"))
 # Un eșec al CLI-ului fără fișiere schimbate, în acest interval, se poate relua fără control.
@@ -2215,6 +2217,9 @@ class Dirijor:
         """Pune în coadă sarcinile fără rezultat publicat care pot porni acum. Întoarce numerele puse."""
         if (self.echipa / "PAUZA").is_file() or (automat and not (self.stari / "automat").exists()):
             return []
+        # Sarcina 131: întâi joburile rămase în Pueue care ar porni doar ca să se amâne (după o amânare veche,
+        # o reordonare); scoase, sarcinile lor se pun din nou mai jos, după joburile de acum ale dependențelor.
+        self.scoate_joburi_moarte()
         plan, gata = self.gata_de_pornire()
         # Doar scrierile în Sistem/ așteaptă Tyto închis: sarcinile care și le declară și pasul de scriere
         # al verificărilor și producțiilor gata de promovat sau de aplicat. Restul pornesc.
@@ -2466,16 +2471,9 @@ class Dirijor:
                 return f"e blocată („{w['blocat']}”)"
             if proces_viu(int(m[1])):
                 return None                          # sesiunea care a făcut-o încă rulează
-        if not tinta:
-            return "ramura principală nu se poate afla"
-        ref = ramura or w.get("head", "")
-        r = self.git("merge-base", "--is-ancestor", ref, tinta)
-        if r.returncode == 1:
-            motiv = self.continut_neadus(ref, tinta)
-            if motiv:
-                return motiv
-        elif r.returncode:
-            return f"git nu poate compara ramura cu `{tinta}` ({(r.stderr or r.stdout).strip()[:120]})"
+        motiv = self.motiv_ramura(ramura or w.get("head", ""), tinta)
+        if motiv:
+            return motiv
         if not cale.exists():
             return ""
         r = self.git("rev-parse", "--absolute-git-dir", cwd=cale)
@@ -2491,14 +2489,37 @@ class Dirijor:
         if r.returncode:
             return f"starea copiei nu se poate citi ({r.stderr.strip()[:120]})"
         # Fișierele șterse se recuperează din Git; cele ignorate sunt regenerabile, în afară de Lucru/; .claude/
-        # ține doar urmele sesiunii care a lucrat în copie.
+        # ține doar urmele sesiunii care a lucrat în copie. Sarcina 131: nici evidența RTK din copie (Lucru/rtk/)
+        # nu e lucru; totalul RTK se citește doar din folderul principal.
         neduse = [x[3:] for x in filter(None, r.stdout.split("\0"))
                   if not (x[:2] in (" D", "D ") or x[3:].startswith(".claude/")
-                          or (x[:2] == "!!" and not x[3:].startswith("Lucru/")))]
+                          or (x[:2] == "!!" and (not x[3:].startswith("Lucru/")
+                                                 or x[3:].startswith(RTK_BAZA.rsplit("/", 1)[0] + "/"))))]
         if neduse:
             return (f"are {len(neduse)} {'fișier' if len(neduse) == 1 else 'fișiere'} neaduse pe `{tinta}` "
                     f"(de exemplu `{neduse[0]}`)")
         return ""
+
+    def motiv_ramura(self, ref, tinta):
+        """"" dacă munca ramurii (sau a commitului) `ref` e în ramura principală, altfel motivul."""
+        if not tinta:
+            return "ramura principală nu se poate afla"
+        r = self.git("merge-base", "--is-ancestor", ref, tinta)
+        if r.returncode == 1:
+            return self.continut_neadus(ref, tinta)
+        if r.returncode:
+            return f"git nu poate compara ramura cu `{tinta}` ({(r.stderr or r.stdout).strip()[:120]})"
+        return ""
+
+    def ramuri_ramase(self, copii):
+        """Sarcina 131: ramurile sarcinilor (`worktree-sarcina-N…`, `sarcina-N…`) fără copie de lucru: rămân după o
+        copie ștearsă de mână sau de altă unealtă. [{nr, ramura}]; [] dacă lista nu se poate citi."""
+        r = self.git("for-each-ref", "--format=%(refname:short)", "refs/heads/")
+        if r.returncode:
+            return []
+        luate = {w.get("ramura") for w in copii}
+        return [{"nr": m[1], "ramura": ramura} for ramura in r.stdout.split()
+                if ramura not in luate and (m := COPIE_SARCINA.fullmatch(ramura))]
 
     def continut_neadus(self, ref, tinta):
         """Pentru o ramură care nu e în ținta principală: "" dacă munca ei e totuși acolo (adusă prin
@@ -2568,6 +2589,24 @@ class Dirijor:
             else:
                 print(f"Copia de lucru a sarcinii {nr} ștearsă: {cale}" + (f", ramura {ramura}." if ramura else "."),
                       flush=True)
+        # Sarcina 131: și ramurile rămase fără copie, ale sarcinilor publicate, dacă munca lor e în ramura principală.
+        # Lista Git întreagă (cu folderul principal), ca să nu se atingă ramura pe care stă vreo copie.
+        r = self.git("worktree", "list", "--porcelain")
+        luate = [{"ramura": x[len("branch refs/heads/"):]} for x in r.stdout.splitlines()
+                 if x.startswith("branch refs/heads/")] if not r.returncode else None
+        for b in self.ramuri_ramase(luate) if luate is not None else ():
+            nr, ramura = b["nr"], b["ramura"]
+            if self.citeste_stare(nr).get("faza") != "publicat":
+                continue
+            motiv = self.motiv_ramura(ramura, tinta)
+            if not motiv:
+                r = self.git("branch", "-D", ramura)
+                if r.returncode:
+                    motiv = f"ramura `{ramura}` nu s-a putut șterge ({r.stderr.strip()[:160]})"
+            if motiv:
+                ramase.setdefault(nr, {"cale": "", "ramura": ramura, "motiv": motiv})
+            else:
+                print(f"Ramura rămasă a sarcinii {nr} ștearsă: {ramura}.", flush=True)
         if self.stari.is_dir() and (ramase or lista.is_file()):
             scrie(lista, json.dumps(ramase, ensure_ascii=False, indent=2) + "\n")
         return ramase
@@ -3635,7 +3674,88 @@ class Dirijor:
         stare["amanare"] = motiv
         self.salveaza(nr, stare)
         print(f"Amânată: {motiv}", flush=True)
+        # Sarcina 131: jobul acesta iese cu succes, deci joburile puse în Pueue după el ar porni doar ca să se
+        # amâne și ele (iar `adauga` nu le-ar mai înlocui, fiindcă eticheta le e „activă”). Le scot; `planifica`
+        # le pune din nou, cu dependențele de acum, când pot porni.
+        self.scoate_joburi_moarte(amanata=nr)
         return 0
+
+    def job_fara_rost(self, eticheta):
+        """Un job neînceput cu această etichetă, ale cărui dependențe din Pueue s-au terminat, ar porni doar ca să
+        se amâne (sarcina are dependențe nepublicate) sau ca să nu scrie nimic (pasul de scriere al unei sarcini
+        al cărei lucru nu s-a terminat)."""
+        m = re.match(r"([0-9]+[a-z]?)-", eticheta or "")
+        if not m:
+            return False
+        try:
+            s = self.sarcina(m[1])
+        except (ValueError, OSError):
+            return False
+        if eticheta not in (s.fisier.stem, s.fisier.stem + SUFIX_SCRIERE):
+            return False
+        if any(self.citeste_stare(dep).get("faza") != "publicat" for dep in s.depinde):
+            return True
+        return eticheta.endswith(SUFIX_SCRIERE) and self.citeste_stare(s.nr).get("faza") not in ("produs", "publicat")
+
+    def joburi_moarte(self, tasks, amanata=None):
+        """Id-urile joburilor Pueue neîncepute care ar porni doar ca să se amâne (sarcina 131): cele puse după
+        jobul care tocmai amână sarcina `amanata` și cele ale căror dependențe din Pueue s-au terminat, dar care
+        n-au încă rost (`job_fara_rost`). Cu tot cu joburile care depind de ele, fiindcă Pueue nu scoate un job
+        fără dependenții lui; un grup în care ar intra și un job pornit sau terminat rămâne neatins."""
+        def fel(j):
+            st = j.get("status")
+            return next(iter(st), "") if isinstance(st, dict) else str(st or "")
+        tasks = {str(i): j for i, j in tasks.items()}
+        neincepute = {i for i, j in tasks.items() if fel(j) in JOBURI_NEINCEPUTE}
+        dependenti = {}
+        for i, j in tasks.items():
+            for dep in j.get("dependencies") or ():
+                dependenti.setdefault(str(dep), set()).add(i)
+        seminte = set()
+        if amanata:
+            s = self.sarcina(amanata)
+            etichete = (s.fisier.stem, s.fisier.stem + SUFIX_SCRIERE)
+            for i, j in tasks.items():
+                if j.get("label") in etichete and fel(j) == "Running":
+                    seminte |= dependenti.get(i, set())
+        for i in neincepute:
+            deps = [str(d) for d in tasks[i].get("dependencies") or ()]
+            if all(fel(tasks[d]) == "Done" for d in deps if d in tasks) and self.job_fara_rost(tasks[i].get("label")):
+                seminte.add(i)
+        moarte = set()
+        for i in seminte:
+            grup, stiva = set(), [i]
+            while stiva:
+                x = stiva.pop()
+                if x in grup:
+                    continue
+                if x not in neincepute:
+                    break
+                grup.add(x)
+                stiva.extend(dependenti.get(x, ()))
+            else:
+                moarte |= grup
+        return sorted(moarte, key=int)
+
+    def scoate_joburi_moarte(self, amanata=None):
+        """Scoate din Pueue joburile `joburi_moarte`; întoarce id-urile scoase. O eroare nu oprește nimic: jobul
+        rămas doar se amână când îi vine rândul, ca înainte."""
+        if not self.config.is_file():
+            return []                                # fără daemonul cozii (probe, coadă nepornită): nimic de scos
+        try:
+            with lacat(self.stari / "coada.lock"):
+                tasks = json.loads(self.pueue("status", "--json")).get("tasks") or {}
+                ids = self.joburi_moarte(tasks, amanata)
+                if ids:
+                    self.pueue("remove", *ids)
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as e:
+            print(f"Dirijor: joburile fără rost din Pueue n-au putut fi scoase ({e}).", flush=True)
+            return []
+        if ids:
+            etichete = [tasks[i].get("label") or f"#{i}" for i in ids]
+            print(f"Scoase din Pueue {len(ids)} joburi care ar fi pornit doar ca să se amâne (#" + ", #".join(ids)
+                  + "): " + ", ".join(etichete) + ". Revin în coadă când pot porni.", flush=True)
+        return ids
 
     def _ruleaza(self, s, dosar, amana, agent):
         nr = s.nr
@@ -4173,7 +4293,9 @@ class Dirijor:
                 cale = str(Path(cale).resolve().relative_to(self.radacina.resolve()))
             except ValueError:
                 pass
-            punct("copie_de_lucru", nr, f"- Copia de lucru a lui `{self.eticheta(nr)}` (`{cale}`) n-a fost ștearsă: "
+            ce = (f"Copia de lucru a lui `{self.eticheta(nr)}` (`{cale}`)" if c.get("cale") else
+                  f"Ramura `{c.get('ramura', '?')}` a lui `{self.eticheta(nr)}` (fără copie de lucru)")
+            punct("copie_de_lucru", nr, f"- {ce} n-a fost ștearsă: "
                   f"{c.get('motiv', '?')}. O aduci pe `main` sau o arunci; până atunci rămâne.")
         for nr, st in sorted(stari.items(), key=lambda x: cheie_nr(x[0])):
             fel = self.fel_oprita(st)

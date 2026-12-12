@@ -181,6 +181,59 @@ if mode == "oprire":
 """
 
 
+class PueueSimulat:
+    """O coadă Pueue în memorie (sarcina 131): add cu --after, status --json, remove (doar joburi neîncepute, cu
+    tot cu dependenții lor, ca Pueue) și ce ar porni acum."""
+
+    def __init__(self):
+        self.tasks, self.urmator, self.scoase = {}, 100, []
+
+    def __call__(self, *args):
+        if args[0] == "add":
+            dupa, k = [], (args.index("--after") + 1 if "--after" in args else len(args))
+            while k < len(args) and not args[k].startswith("--"):
+                dupa.append(int(args[k]))
+                k += 1
+            self.urmator += 1
+            self.tasks[str(self.urmator)] = {"id": self.urmator, "label": args[args.index("--label") + 1],
+                                             "group": args[args.index("--group") + 1], "dependencies": dupa,
+                                             "status": {"Queued": {}}}
+            return str(self.urmator)
+        if args[:2] == ("status", "--json"):
+            return json.dumps({"groups": {}, "tasks": self.tasks})
+        if args[0] == "remove":
+            for i in args[1:]:
+                assert "Queued" in self.tasks[i]["status"], i
+                assert not any(int(i) in t["dependencies"] for k, t in self.tasks.items() if k not in args[1:]), i
+            for i in args[1:]:
+                del self.tasks[i]
+            self.scoase += args[1:]
+        return ""
+
+    def status(self):
+        return json.loads(self("status", "--json"))
+
+    def job(self, eticheta, fel="Queued"):
+        return next(i for i, t in self.tasks.items() if t["label"] == eticheta and fel in t["status"])
+
+    def vechi(self, eticheta, dupa=(), fel="Queued"):
+        self.urmator += 1
+        self.tasks[str(self.urmator)] = {"id": self.urmator, "label": eticheta, "group": "lucru-codex",
+                                         "dependencies": list(dupa), "status": {fel: {}}}
+        return str(self.urmator)
+
+    def porneste(self, i):
+        self.tasks[i]["status"] = {"Running": {}}
+
+    def termina(self, i):
+        self.tasks[i]["status"] = {"Done": {"result": "Success"}}
+
+    def gata(self):
+        """Joburile pe care Pueue le-ar porni acum: neîncepute, cu toate dependențele terminate."""
+        return [i for i, t in self.tasks.items() if "Queued" in t["status"]
+                and all("Done" in self.tasks[str(d)]["status"] for d in t["dependencies"] if str(d) in self.tasks)]
+
+
 class ProbeDirijor(unittest.TestCase):
     def setUp(self):
         self.dosar = Path(tempfile.mkdtemp(prefix="cognito-dirijor-", dir="/tmp"))
@@ -379,6 +432,80 @@ print(json.dumps(dict(model='apis-local-v2:latest', pagini=[{'pagina': 51}],
         # Sarcina 68 (defectul 5): oprită la „De decis”, nu „cli_lipsa”, pe care planifica o repornea mereu.
         self.assertEqual(self.d.citeste_stare("3")["faza"], "neconfirmat")
         self.assertIn("CLI lipsă: codex", self.d.citeste_stare("3")["motiv"])
+
+    def coada_simulata(self):
+        p = PueueSimulat()
+        self.d.config.write_text("")                            # daemonul cozii „există”
+        return p, (patch.object(self.d, "porneste_daemon", side_effect=p.status),
+                   patch.object(self.d, "pueue", side_effect=p), patch.object(self.d, "stare"))
+
+    def test_131_amanarea_scoate_joburile_de_dupa_ea(self):
+        self.sarcina("1")
+        self.sarcina("2", dupa="1")
+        self.sarcina("3", dupa="2")
+        p, peticuri = self.coada_simulata()
+        with contextlib.ExitStack() as stiva:
+            for x in peticuri:
+                stiva.enter_context(x)
+            self.d.adauga(["3"])
+            a, b, c = (p.job(f"{n}-proba") for n in "123")
+            self.assertEqual((p.tasks[b]["dependencies"], p.tasks[c]["dependencies"]), ([int(a)], [int(b)]))
+            # A pornește și se amână (agentul ei lucrează la altceva): B și C nu mai rămân după jobul ei încheiat.
+            p.porneste(a)
+            with patch.object(self.d, "ia_agentul", return_value=False):
+                self.assertEqual(self.d.ruleaza("1", amana=True), 0)
+            self.assertEqual(sorted(p.scoase), sorted([b, c]))
+            self.assertEqual([t["label"] for t in p.tasks.values()], ["1-proba"])
+            p.termina(a)
+            self.assertEqual(p.gata(), [])                      # niciun job care ar porni doar ca să se amâne
+            # Callbackul (planifica) le pune din nou, cu dependențele de acum.
+            (self.d.stari / "automat").touch()
+            self.assertEqual(self.d.planifica(), ["1", "2", "3"])
+            a2, b2, c2 = (p.job(f"{n}-proba") for n in "123")
+            self.assertEqual((p.tasks[b2]["dependencies"], p.tasks[c2]["dependencies"]), ([int(a2)], [int(b2)]))
+            self.assertEqual(p.gata(), [a2])
+            # Cât lucrează A, planificarea nu scoate nimic; după publicarea ei pornesc B, apoi C.
+            p.porneste(a2)
+            self.d.planifica()
+            self.assertEqual(sorted(p.scoase), sorted([b, c]))
+            self.d.salveaza("1", {"faza": "publicat"})
+            p.termina(a2)
+            self.assertEqual(p.gata(), [b2])
+            p.porneste(b2)
+            self.d.salveaza("2", {"faza": "publicat"})
+            p.termina(b2)
+            self.d.planifica()
+            self.assertEqual(p.gata(), [c2])
+            self.assertEqual(sorted(p.scoase), sorted([b, c]))
+
+    def test_131_planificarea_scoate_joburile_vechi_fara_rost(self):
+        # Ca după reordonarea de la 02:30: jobul vechi al lui A s-a încheiat (amânat), A are un job nou, iar B și C
+        # stau încă după cel vechi, deci ar porni înaintea lui A doar ca să se amâne.
+        for nr, dupa in (("1", ""), ("2", "1"), ("3", "2"), ("4", "5"), ("5", ""), ("6", ""), ("7", ""),
+                         ("8", "1")):
+            self.sarcina(nr, dupa=dupa)
+        self.d.salveaza("5", {"faza": "publicat"})
+        self.d.salveaza("6", {"faza": "produs"})
+        p, peticuri = self.coada_simulata()
+        a_vechi = p.vechi("1-proba", fel="Done")
+        b = p.vechi("2-proba", [a_vechi])
+        c = p.vechi("3-proba", [b])
+        a = p.vechi("1-proba")
+        h = p.vechi("8-proba", [a])                             # după jobul nou al lui A: are rost
+        d = p.vechi("4-proba", [p.vechi("5-proba", fel="Done")])     # dependența publicată: are rost
+        f = p.vechi("6-proba" + dirijor.SUFIX_SCRIERE, [p.vechi("6-proba", fel="Done")])  # lucrul gata: scrie
+        g = p.vechi("7-proba" + dirijor.SUFIX_SCRIERE, [p.vechi("7-proba", fel="Done")])  # nimic de scris
+        (self.d.stari / "automat").touch()
+        with contextlib.ExitStack() as stiva:
+            for x in peticuri:
+                stiva.enter_context(x)
+            self.d.planifica()
+        self.assertEqual(sorted(p.scoase, key=int), [b, c, g])
+        for i in (a, d, f, h):
+            self.assertIn(i, p.tasks)
+        b2, c2 = p.job("2-proba"), p.job("3-proba")
+        self.assertEqual((p.tasks[b2]["dependencies"], p.tasks[c2]["dependencies"]), ([int(a)], [int(b2)]))
+        self.assertNotIn(b2, p.gata())
 
     def test_claude_cu_text_liber_are_unelte_fara_intrebari(self):
         self.sarcina("1", "claude")
@@ -1942,10 +2069,54 @@ Path(tinta, "1-start.png").write_bytes(b"png")
             self.assertFalse(copii["3"].exists())
             self.assertNotIn("`3-proba`", "\n".join(self.d.de_decis()))
 
+    def test_131_copiile_cu_nume_si_ramurile_ramase_se_curata(self):
+        with patch.dict(os.environ, {"GIT_AUTHOR_NAME": "p", "GIT_AUTHOR_EMAIL": "p@p", "GIT_COMMITTER_NAME": "p",
+                                     "GIT_COMMITTER_EMAIL": "p@p"}):
+            (self.dosar / ".gitignore").write_text("Echipa/Coada/stare/\nbin/\napeluri\n.claude/\nLucru/rtk/\n")
+            self.git("init", "-q", "-b", "main")
+            (self.dosar / "README").write_text("x")
+            self.git("add", "-A")
+            self.git("commit", "-qm", "început")
+            # Ca `sarcina-62-rtk`: un nume după număr, cu lucrul adus pe main.
+            cale = self.dosar / ".claude/worktrees/sarcina-8-rtk"
+            self.git("worktree", "add", "-q", "-b", "worktree-sarcina-8-rtk", str(cale))
+            (cale / "cod-8.txt").write_text("8")
+            self.git("add", "-A", cwd=cale)
+            self.git("commit", "-qm", "sarcina 8", cwd=cale)
+            self.git("merge", "-q", "--ff-only", "worktree-sarcina-8-rtk")
+            (cale / "Lucru/rtk").mkdir(parents=True)              # evidența RTK a sesiunii din copie: nu e lucru
+            (cale / "Lucru/rtk/evidenta.db").write_text("rtk")
+            # Ramuri rămase fără copie: una adusă (9), una cu lucru neadus (10), una nepublicată (11).
+            self.git("branch", "worktree-sarcina-9-date")
+            self.git("checkout", "-q", "-b", "sarcina-10")
+            (self.dosar / "neadus.txt").write_text("lucru")
+            self.git("add", "neadus.txt")
+            self.git("commit", "-qm", "sarcina 10")
+            self.git("checkout", "-q", "main")
+            self.git("branch", "worktree-sarcina-11")
+            # O copie fără folder („prunable”), a unei sarcini publicate.
+            fara = self.dosar / ".claude/worktrees/sarcina-12-panou"
+            self.git("worktree", "add", "-q", "-b", "worktree-sarcina-12-panou", str(fara))
+            shutil.rmtree(fara)
+            for nr in ("8", "9", "10", "11", "12"):
+                self.sarcina(nr, "claude")
+                if nr != "11":
+                    self.d.salveaza(nr, {"faza": "publicat"})
+            ramase = self.d.curata_copii()
+            self.assertFalse(cale.exists())
+            self.assertEqual(sorted(self.ramuri()), ["main", "sarcina-10", "worktree-sarcina-11"])
+            self.assertNotIn("sarcina-12", self.git("worktree", "list", "--porcelain"))
+            self.assertEqual(sorted(ramase), ["10"])
+            self.assertEqual(ramase["10"]["ramura"], "sarcina-10")
+            self.assertIn("neadus.txt", ramase["10"]["motiv"])
+            self.d._tablou = {}
+            self.assertIn("Ramura `sarcina-10` a lui `10-proba` (fără copie de lucru) n-a fost ștearsă",
+                          "\n".join(self.d.de_decis()))
+
     def test_copiile_aduse_prin_cherry_pick_sau_copiere_se_curata(self):
         with patch.dict(os.environ, {"GIT_AUTHOR_NAME": "p", "GIT_AUTHOR_EMAIL": "p@p", "GIT_COMMITTER_NAME": "p",
                                      "GIT_COMMITTER_EMAIL": "p@p"}):
-            (self.dosar / ".gitignore").write_text("Echipa/Coada/stare/\nbin/\napeluri\n.claude/\n")
+            (self.dosar / ".gitignore").write_text("Echipa/Coada/stare/\nbin/\napeluri\n.claude/\nLucru/rtk/\n")
             self.git("init", "-q", "-b", "main")
             (self.dosar / "README").write_text("x")
             (self.dosar / "vechi.txt").write_text("de șters")
