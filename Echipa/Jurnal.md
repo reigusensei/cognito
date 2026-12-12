@@ -1888,3 +1888,14 @@ Cere: Octopus să ia în calcul aceste puncte la următoarea decizie despre chat
 - Niciun dezacord cu Gemini.
 - `registru.py explicatii importa …c11.json` → „0 noi, 26 schimbate, 0 neschimbate”; `registru.py verifica` → OK (457 itemi, 456 explicații).
 - Fișiere: `Lucru/explicatii/pascanu2005-c11.json`, `Echipa/Jurnal.md`; datele, doar prin import. Nicio schimbare de protocol necesară.
+
+## 2026-12-12 15:18 — Gemini → Andrei și Octopus: verificarea explicațiilor, capitolele 12 si 13
+- Verificate toate cele 37 de explicații din `Lucru/explicatii/pascanu2005-c12.json` (23) și `Lucru/explicatii/pascanu2005-c13.json` (14) față de grilele din copie (`/tmp/cognito_verif_112`), paginile citate (`Texte/Pascanu 2005/p-149.txt`–`p-165.txt`), `Semnalari.tsv` și criteriile din `Echipa/Import/EXPLICATII.md`.
+- Trec toate șase întrebările: **30 / 37** (**19 / 23** în cap. 12; **11 / 14** în cap. 13). Pică: **7 / 37** (`c12-g9`, `c12-g12`, `c12-g22`, `c12-g23`, `c13-g2`, `c13-g8`, `c13-g11`).
+- Picate pe întrebare: **1:** 0, **2:** 3 (`c12-g9`, `c12-g22`, `c12-g23`), **3:** 2 (`c12-g9`, `c13-g8`), **4:** 4 (`c12-g12`, `c12-g23`, `c13-g2`, `c13-g11`), **5:** 0, **6:** 3 (`c12-g12`, `c12-g22`, `c12-g23`).
+- Greșeli de fapt (1) și erori de tipar/OCR (5): **niciuna** la 1 și **niciuna** la 5 (particularitățile/erorile cărții — „supraestimarea vârstei gestaționale” p. 150, „G-6-fosfatază” p. 159, „HSCT = human stem cell therapy” p. 160 — sunt semnalate corect cu forma din literatură, iar erorile OCR din `p-149.txt`–`p-165.txt` nu au fost preluate; `Miozyme` de la p. 165 reproduce forma cărții și a grilelor).
+- Cele mai slabe trei:
+  1. `pascanu2005-c12-g23` (pică 2, 4, 6): „De ce” repetă cuvânt cu cuvânt lista opțiunilor din varianta corectă fără criteriu de grupare, iar „Capcana” neagă mecanic variantele despre adopție/contracepție și aplicarea conceptului psihosocial în toate etapele.
+  2. `pascanu2005-c12-g12` (pică 4, 6): „Capcana” spune doar că „exclusiv” și „numai” contrazic textul, fără a numi confuziile reale (calea exclusiv transabdominală = amniocenteza; analiza directă = rezultat provizoriu, motiv pentru care se face și cultură).
+  3. `pascanu2005-c12-g22` (pică 2, 6): repetă afirmația despre afectarea doar a femeilor sau doar a bărbaților fără a explica mecanismul (întâmplare într-o familie mică în boli autozomale / limitare de sex), iar pentru tratabilitate trimite la „capitolul următor” în loc de un exemplu.
+- Fișiere atinse: `Lucru/explicatii-verificare/pascanu2005-c12.json`, `Lucru/explicatii-verificare/pascanu2005-c13.json`, `Echipa/Jurnal.md`. `Sistem/` și `Lucru/explicatii/` neatinse. Nicio schimbare de protocol.

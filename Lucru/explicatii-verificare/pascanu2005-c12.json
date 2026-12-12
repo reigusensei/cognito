@@ -1,0 +1,140 @@
+[
+  {
+    "id": "pascanu2005-c12-g1",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g2",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g3",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g4",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g5",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g6",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g7",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g8",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g9",
+    "trece": false,
+    "pica": [2, 3],
+    "motiv": "„De ce” deschide cu o tautologie („fiecare semn ecografic se leagă de aneuploidia în care apare”) și reînșiră variantele corecte regrupate pe boli fără un criteriu de diferențiere între profiluri (ex. semne cervicale/limfatice în Down și Turner, extremități în trisomia 18, față mediană în trisomia 13), iar termeni ca „artrogripoze” și „hipoplazie facială” nu sunt explicați pe înțeles."
+  },
+  {
+    "id": "pascanu2005-c12-g10",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g11",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g18",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g12",
+    "trece": false,
+    "pica": [4, 6],
+    "motiv": "„Capcana” spune doar că afirmațiile cu „exclusiv” și „numai” contrazic textul, fără a numi confuziile reale (calea exclusiv transabdominală aparține amniocentezei, iar analiza directă dă doar un diagnostic provizoriu, motiv pentru care se face și cultură), lăsând nelămurit un student care a ales aceste variante."
+  },
+  {
+    "id": "pascanu2005-c12-g13",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g14",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g15",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g16",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g17",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g19",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g20",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g21",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c12-g22",
+    "trece": false,
+    "pica": [2, 6],
+    "motiv": "Pentru afectarea doar a femeilor sau doar a bărbaților dintr-o familie, „De ce” repetă afirmația corectă fără să explice de ce (întâmplare într-o familie mică în boli autozomale sau exprimare limitată de sex), iar pentru tratabilitate trimite la „capitolul următor” în loc de un exemplu concret, lăsând nelămurit un student care a greșit această variantă."
+  },
+  {
+    "id": "pascanu2005-c12-g23",
+    "trece": false,
+    "pica": [2, 4, 6],
+    "motiv": "„De ce” repetă cuvânt cu cuvânt lista opțiunilor din varianta corectă fără un criteriu de grupare (copil biologic controlat, adopție, evitarea sarcinii), iar „Capcana” neagă mecanic variantele despre adopție/contracepție reversibilă și aplicarea conceptului psihosocial în toate etapele fără a explica confuzia sau motivul."
+  }
+]
