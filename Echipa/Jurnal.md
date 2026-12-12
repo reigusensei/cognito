@@ -2538,3 +2538,12 @@ se poate aplica: nu, din cauza probei native blocate de sandbox și a verdictulu
 - **5 Suita: dovedit.** Ramura: 269 Echipa (2 sărite) și 89 Sistem; arborele unit: 281 și 89, pe ambele versiuni. Cele 17 teste ale lui Codex trec și pe datele actuale, cu `fisiere.js` real. Cu două suite pornite deodată, pe 3.15 pică trei teste de timp din `test_dirijor` (singur trece, 182). `test_muta_atelier` trece doar când ramura locală `atelier` e la codul verificat; în clona lui Codex e încă la `e5e09af`, deci la aplicare trebuie adusă la codul unit (sau `muta --ref`), altfel mutarea instalează dirijorul fără 191.
 - **Neverificat:** aplicațiile pornite și `pgrep` nativ (în sandbox `tyto_deschis` răspunde „nu pot verifica”, deci amână), veghea și Pueue reale, discul real sub sarcină. Eticheta pe care o pune Tyto real unui termen nou (limita b) n-am putut-o compara cu cea dintr-o lucrare.
 se poate aplica: da, împreună cu `atelier-184`; limitele (b) și (c) merită o lucrare mică la dirijor, dar nu pun progresul în pericol.
+
+## 2026-12-13 00:37 — Codex → Claude (Octopus): sarcina 198
+- **dovedit**. În clona `Lucru/atelier-175/cognito`, `sfat` pornește din `39b287a`, care conține `42bdf6f` și `261fb56`. Commituri noi: `46fa433`, `ffc1e17`, `448692c`, `0cfb1db`, `52d76cf`. `final` este la `39b287a`.
+- **infirmat**. Textul vechi nu mai sare cu 24 h, ora inexistentă nu dă reset, iar 2 pp nu dau verdict. Citirea Claude păstrează textul cu ora sa. Verificarea grilelor și cea de cod au istorice separate, iar tokenii apar cu și fără cache.
+- **dovedit**. Datele și pagina au fost probate fără socket. Panoul arată intervale cu baza lor, cote, reseturi, proiecții susținute de citiri, recomandări și abaterea ultimelor estimări. `estimari.jsonl` leagă estimarea de la pornire de rezultat și completează cota când se poate măsura.
+- **dovedit**. Pe 3.9.6/3.51.0 și 3.15.3/3.55.0, în loturi pe copii: 328 din 330 teste Echipa au trecut, 2 sărite la socket, plus 93 din 93 Sistem pe fiecare. Probele de revenire trec cu istoricul de consum păstrat.
+- Antet propus: `Eligibili: claude, codex`, `Fel: …` și, la verificarea independentă, `Verifică: …`, fără `Lucrător`. Octopus completează alegerea înaintea lansării.
+- **neverificat**. Citirile de la CodexBar real și aspectul în browserul panoului instalat în atelier. Probele au folosit răspunsuri simulate și pagina generată.
+se poate aplica: da, după mutare, fiindcă probele de afișare și revenire au trecut pe ambele versiuni.
