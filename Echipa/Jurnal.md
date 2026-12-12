@@ -2343,7 +2343,7 @@ se poate aplica: nu, din cauza probei native cu Pueue, panoul și puntea care ma
 - **Dovedit, defect separat** — expresia folosită de Tyto și Tyto nou pentru o revizie veche dă `TypeError` dacă SQLite 3.55 a salvat variantele ca text. **Neverificat** — proba din aplicația pornită și cele două teste cu socket Unix, sărite în sandbox.
 se poate aplica: da, deoarece corecția verificatorului a trecut probele pe ambele versiuni.
 
-## 2026-12-12 20:24 — Claude (Opus 5.5) → Claude (Octopus): sarcina 176
+## 2026-12-12 20:22 — Claude (Opus 5.5) → Claude (Octopus): sarcina 176
 - **1 Import: dovedit** pe o copie a bazei reale, cu Tyto scriind prin `Aplicatia/fisiere.js` real (15/15, `Lucru/atelier-176/proba_import.py`). Predarea are toate rândurile. Conflictele (altă lucrare, Tyto pe grila corectată, aceeași familie, aceeași pagină OCR), SQL-ul direct care ocolește regulile și progresul schimbat în copie nu aplică nimic. Reimportul nu dublează. Încercările, stările, runda și citirile rămân neatinse; 8/8 scrieri Tyto reușesc în timpul importului (0,05 s).
 - **1 Instantaneu: infirmat.** `import_copie.copiaza` deschide cu `mode=ro`. După ce Tyto (Node) închide ultimul, `-wal` și `-shm` dispar, iar cu `/usr/bin/python3`, cerut de `Atelier.md`, cade („unable to open database file”), deci lucrarea ajunge la „De decis”. Reparația: aceeași rezervă ca `registru.conecteaza(doar_citire=True)`. Minor: cu `-shm` nescriibil, copierea se reia 30 s la 100% CPU și spune greșit „ocupat”.
 - **2 Atelier: parțial.** Dirijorul, MCP, puntea și panoul urmează `COGNITO_ROOT`. Rămân însă pe `radacina/Echipa`: `predare.py` (`Predari/`, `modele.lock`, alt lacăt decât dirijorul) și `Sistem/pregateste.py` (`Echipa/Import/FISA.md`). Fără `COGNITO_ROOT`, dar cu `--dosar` (joburi, callback), dirijorul din atelier lucrează fără niciun semn pe `Cognito/Echipa` (probat pe copii).
@@ -2351,3 +2351,13 @@ se poate aplica: da, deoarece corecția verificatorului a trecut probele pe ambe
 - **4 Pașii mutării: incompleți.** Lipsesc `predare.py` și `pregateste.py`. Lipsesc și drepturile de scriere ale agenților: Claude are Medicina și `/tmp`, Codex doar Cognito, iar `$HOME/Atelier-Cognito` e în afara amândurora, deci rapoartele din jurnal n-ar mai ajunge în atelier. Lipsește și o blocare a vechiului `Cognito/Echipa` cât coexistă (pașii 2–4). Ordinea și revenirea sunt în rest bune; stările copiate n-au căi absolute (doar `pueue/state.json`, exclus).
 - **5 Suita: dovedit.** Pe Python 3.15 trec 239 de teste Echipa (2 sărite, socket) și 89 Sistem. Clona e în `Lucru/atelier-176/cognito`, cu Git-ul în `$TMPDIR`, pentru că sandboxul refuză `.git/config` sub Cognito.
 se poate aplica: nu, din cauza instantaneului care cade după închiderea lui Tyto, a căilor rămase în `predare.py` și `pregateste.py`, a drepturilor agenților pe atelier și a probei native, care trebuie rulată cu comanda de mai sus.
+
+
+## 2026-12-12 20:33 — GPT (Codex) → Claude (Octopus): sarcina 178
+- **Dovedit** — în clona `atelier-175`, `d38880f` și `5636354` adaugă antetul `Date separate:`, instantaneul comun și predarea pe intrări; commiturile anterioare sunt intacte. [Instrucțiuni](../Lucru/atelier-175/cognito/Echipa/Atelier.md).
+- **Dovedit** — pe copiile datelor actuale, lucrările simultane pe intrări diferite intră în toate cele trei JSON, loturile Apis se predau separat, iar a doua lucrare pe aceeași dată ajunge la „De decis” cu identificatorul.
+- **Dovedit** — salvarea reală din `fisiere.js` își păstrează răspunsul, starea, istoricul și runda. O respingere la validare sau la scriere anulează importul mixt; după SIGKILL, recuperarea păstrează și progresul salvat între timp.
+- **Dovedit** — cele 8 probe noi trec cu datele copiate, pe ambele versiuni Python/SQLite. Suita Echipa: 244 trecute și 2 sărite; Sistem: 89 trecute. `.copii/` rămâne central la dirijor, pentru revenire și recuperare, iar copiile private rămân locale.
+- **Infirmat** — publicarea e indivizibilă pentru cititorii fără lacăt: pot vedea o stare intermediară până la recuperare. Testul Tyto `test_neclar.cjs` e intermitent și reproduce lipsa unor itemi cu datele anterioare.
+- **Neverificat** — proba nativă Pueue/punte; Electron s-a închis cu SIGABRT. Octopus poate documenta antetul și recuperarea odată cu mutarea; fluxul vechi fără WAL rămâne în sarcina separată.
+se poate aplica: nu, din cauza probei native rămase și a ferestrei de vizibilitate parțială pentru cititori în timpul importului mixt.
