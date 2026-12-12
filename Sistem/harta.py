@@ -23,6 +23,7 @@ Doar biblioteca standard; Python 3.8+.
 """
 
 import argparse
+import contextlib
 import datetime as _dt
 import difflib
 import os
@@ -153,6 +154,12 @@ def materii_alese(stare, filtru):
     vorbe = re.findall(r"\w+", f)
     return {n for m, n in cunoscute.items()
             if vorbe and all(re.search(rf"(?<!\w){re.escape(v)}(?!\w)", m) for v in vorbe)}
+
+
+def _apis():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import apis
+    return apis
 
 
 def gaseste_dosar(explicit=None):
@@ -288,8 +295,8 @@ def citeste_harta(dosar):
 class Stare:
     def __init__(self):
         self.domenii = {}      # cheie -> nume afișat
-        self.concepte = {}     # cheie -> dict
-        self.slabe = {}        # cheie -> dict (deschise și rezolvate)
+        self.concepte = {}     # (domeniu, nume) normalizate -> dict: omonimele din domenii diferite rămân separate
+        self.slabe = {}        # (materie, element) normalizate -> dict (deschise și rezolvate)
         self.surse = {}        # cheie -> dict (liniile SURSĂ vechi)
         self.progres = {}      # materia (cheie) -> ultima linie PROGRES / SURSĂ a materiei
         self.scoruri = []
@@ -345,12 +352,17 @@ class Stare:
                 if len(nume) > LUNGIME_NUME:
                     avert.append(f"linia {nr}: numele are {len(nume)} caractere; numele e o etichetă scurtă, "
                                  f"lanțul merge în câmpul [lanțul]")
-                k = norm(nume)
+                k = (norm(dom), norm(nume))
                 if k not in self.concepte:
-                    sim = asemanatoare(k, list(self.concepte))
-                    if sim:
-                        avert.append(f"linia {nr}: conceptul nou „{nume}” seamănă cu „{self.concepte[sim[0]]['nume']}”; "
-                                     f"dacă e același concept, folosește exact numele existent")
+                    pe_nume = {n: c for (_, n), c in self.concepte.items()}
+                    if k[1] in pe_nume:
+                        avert.append(f"linia {nr}: conceptul „{nume}” există și în domeniul „{pe_nume[k[1]]['domeniu']}”; "
+                                     f"aici intră ca alt concept, în „{dom}”. Dacă e același concept, folosește domeniul existent")
+                    else:
+                        sim = asemanatoare(k[1], list(pe_nume))
+                        if sim:
+                            avert.append(f"linia {nr}: conceptul nou „{nume}” seamănă cu „{pe_nume[sim[0]]['nume']}”; "
+                                         f"dacă e același concept, folosește exact numele existent")
             elif tip == "SURSĂ":
                 if norm(c[1]) not in ("terminat", "neterminat"):
                     erori.append(f"linia {nr}: al doilea câmp al SURSĂ e „terminat” sau „neterminat”, nu „{c[1]}”")
@@ -371,23 +383,28 @@ class Stare:
                 if not re.search(r"\d", c[1]):
                     erori.append(f"linia {nr}: SCOR nu conține niciun scor")
             elif tip == "GREȘIT":
-                k = norm(c[0])
+                m = norm(bloc.materie or "")
+                k = (m, norm(c[0]))
                 if len(c) == 1 and re.search(r"\s[—–]\s", c[0]):
                     avert.append(f"linia {nr}: elementul GREȘIT conține „—”; dacă după el e confuzia, "
                                  f"mut-o în câmpul al doilea: „GREȘIT | [element] | [confuzia]”")
                 if k not in self.slabe:
-                    sim = asemanatoare(k, list(self.slabe))
+                    sim = asemanatoare(k[1], [e for mm, e in self.slabe if mm == m])
                     if sim:
-                        avert.append(f"linia {nr}: punctul slab nou „{c[0]}” seamănă cu „{self.slabe[sim[0]]['element']}”; "
+                        avert.append(f"linia {nr}: punctul slab nou „{c[0]}” seamănă cu „{self.slabe[(m, sim[0])]['element']}”; "
                                      f"dacă e același, folosește exact numele existent")
             elif tip == "REZOLVAT":
-                k = norm(c[0])
+                m = norm(bloc.materie or "")
+                k = (m, norm(c[0]))
                 deschis = k in self.slabe and self.slabe[k]["rezolvat"] is None
-                greșit_acum = any(t == "GREȘIT" and norm(x[0]) == k for _, t, x, _ in bloc.linii)
+                greșit_acum = any(t == "GREȘIT" and norm(x[0]) == k[1] for _, t, x, _ in bloc.linii)
                 if not deschis and not greșit_acum:
-                    deschise = [x for x, v in self.slabe.items() if v["rezolvat"] is None]
-                    sim = asemanatoare(k, deschise, prag=0.6)
-                    sugestie = f" Seamănă cu: „{self.slabe[sim[0]]['element']}”." if sim else ""
+                    deschise = [e for (mm, e), v in self.slabe.items() if mm == m and v["rezolvat"] is None]
+                    sim = asemanatoare(k[1], deschise, prag=0.6)
+                    aiurea = sorted(v["materie"] for (mm, e), v in self.slabe.items()
+                                    if e == k[1] and mm != m and v["rezolvat"] is None)
+                    sugestie = (f" E deschis la {', '.join(aiurea)}: REZOLVAT se scrie într-un bloc al acelei materii." if aiurea
+                                else f" Seamănă cu: „{self.slabe[(m, sim[0])]['element']}”." if sim else "")
                     erori.append(f"linia {nr}: „{c[0]}” nu e un punct slab deschis; REZOLVAT folosește exact "
                                  f"numele din GREȘIT (vezi `harta.py slabe`).{sugestie}")
                 elif greșit_acum and not deschis:
@@ -431,7 +448,7 @@ class Stare:
             ref = {"data": bloc.data, "materie": bloc.materie, "tema": bloc.tema}
             if tip == "CONCEPT":
                 dom, nume, stare, nivel, lant = c[:5]
-                k = norm(nume)
+                k = (norm(dom), norm(nume))
                 vechi = self.concepte.get(k)
                 self.domenii.setdefault(norm(dom), dom)
                 self.concepte[k] = dict(ref, nume=vechi["nume"] if vechi else nume, domeniu=self.domenii[norm(dom)], stare=stare,
@@ -448,14 +465,14 @@ class Stare:
             elif tip == "SCOR":
                 self.scoruri.append(dict(ref, mod_rang=c[0], scor=c[1]))
             elif tip == "GREȘIT":
-                k = norm(c[0])
+                k = (norm(bloc.materie or ""), norm(c[0]))
                 vechi = self.slabe.get(k)
                 self.slabe[k] = dict(ref, element=c[0],
                                      confuzie=c[1] if len(c) > 1 and c[1] else (vechi["confuzie"] if vechi else ""),
                                      ori=(vechi["ori"] if vechi else 0) + 1,
                                      prima=vechi["prima"] if vechi else bloc.data, rezolvat=None)
             elif tip == "REZOLVAT":
-                k = norm(c[0])
+                k = (norm(bloc.materie or ""), norm(c[0]))
                 if k in self.slabe:
                     self.slabe[k]["rezolvat"] = bloc.data
             elif tip == "EROARE":
@@ -667,7 +684,7 @@ def scrie_consolidata(dosar, faza, stare, probleme):
     ]
     if probleme:
         parti += ["## Probleme de format în jurnal", ""] + [f"- {p}" for p in probleme] + [""]
-    (dosar / "Harta" / NUME_CONSOLIDATA).write_text("\n".join(parti), encoding="utf-8")
+    _apis().scrie_atomic(dosar / "Harta" / NUME_CONSOLIDATA, "\n".join(parti))
 
 
 # ---------------------------------------------------------------- comenzile
@@ -712,12 +729,23 @@ def cmd_adauga(args, dosar):
 
     linii_bloc = [bloc.antet] + [x[3] for x in bloc.linii]
     cale = dosar / "Harta" / NUME_HARTA
-    sufix = "" if text.endswith("\n\n") else ("\n" if text.endswith("\n") else "\n\n")
-    with open(cale, "a", encoding="utf-8") as f:
-        f.write(sufix + "\n".join(linii_bloc) + "\n")
-
-    _, faza, _, stare_noua, probleme_noi = construieste(dosar)
-    scrie_consolidata(dosar, faza, stare_noua, probleme_noi)
+    apis = _apis()
+    # lacătul comun al scrierilor din Sistem/ (apis.py, tyto.py, importa.py)
+    with apis.lacat_sistem(dosar) if (dosar / "Sistem").is_dir() else contextlib.nullcontext():
+        brut = cale.read_bytes()
+        if cale.read_text(encoding="utf-8") != text:
+            sys.exit(f"EROARE: {NUME_HARTA} s-a schimbat după ce am citit-o (altă scriere în paralel). "
+                     "Nu am scris nimic; rulează din nou.")
+        sufix = "" if text.endswith("\n\n") else ("\n" if text.endswith("\n") else "\n\n")
+        apis.copie_de_siguranta(cale)   # o copie ratată oprește scrierea
+        apis.scrie_atomic(cale, brut + (sufix + "\n".join(linii_bloc) + "\n").encode("utf-8"))
+        _, faza, _, stare_noua, probleme_noi = construieste(dosar)
+        if len(probleme_noi) > len(probleme):
+            apis.scrie_atomic(cale, brut)
+            for p in probleme_noi[len(probleme):]:
+                print(f"EROARE: {p}")
+            sys.exit("Blocul ar fi adus probleme noi în jurnal; harta a rămas cum era.")
+        scrie_consolidata(dosar, faza, stare_noua, probleme_noi)
     print(f"Adăugat în hartă: {bloc.antet}")
     print(f"({len(bloc.linii)} linii; {NUME_CONSOLIDATA} regenerată)")
 

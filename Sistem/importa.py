@@ -354,7 +354,7 @@ def pregateste_date(dosar, reg, date, materie, continut):
             raise Eroare(f"Caseta {k}: modul inexistent.")
         casete_banca = banca.setdefault("casete", {})
         anterior = casete_banca.get(k, "")
-        if text != anterior:
+        if f"\n\n{text}\n\n" not in f"\n\n{anterior}\n\n":   # o casetă trimisă din nou nu se lipește a doua oară
             casete_banca[k] = anterior + "\n\n" + text if anterior else text
     ids_noi = set()
     for x in itemi:

@@ -1,4 +1,4 @@
-"""Probele defectelor grave din revizia scripturilor de date (sarcina 116).
+"""Probele defectelor din revizia scripturilor de date (sarcinile 116 și 117).
 
 Rulează: cd Sistem && python3 -m unittest test_scripturi_date
 Totul se face în foldere temporare; nicio probă nu atinge Cognito real.
@@ -9,6 +9,7 @@ import fcntl
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -21,6 +22,10 @@ AICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AICI))
 
 import apis  # noqa: E402
+import harta  # noqa: E402
+import importa  # noqa: E402
+import pachet_verificare  # noqa: E402
+import registru  # noqa: E402
 import tyto  # noqa: E402
 
 
@@ -371,6 +376,565 @@ class ProbeCompleteazaAltSens(unittest.TestCase):
         reg["elemente"].pop()
         e = self.completeaza(reg, {"fise": [{"element": "nucleu", "tip": "termen", "glosa": "organit cu cromatină"}]})
         self.assertEqual("organit cu cromatină", e["t:nucleu"]["glosa"])
+
+
+# ================================================================== sarcina 117 (defectele 5–12)
+
+def baza_de_proba(dosar, grile=3):
+    """O bază SQLite mică în dosar/Sistem: două surse, un capitol cu o secțiune, o cerință și grile nesigure."""
+    (dosar / "Sistem").mkdir(parents=True, exist_ok=True)
+    registru.init(dosar)
+    with registru.Scriere(dosar) as con:
+        for s in ("s1", "s2"):
+            registru.scrie_sursa(con, {"id": s, "fisier": f"T/{s}.pdf", "autor": "A", "titlu": s, "fel": "facultate"})
+        registru.scrie_sectiune(con, {"id": "s1:c1", "sursa": "s1", "titlu": "C1", "pagina_de": 1, "pagina_la": 10})
+        registru.scrie_sectiune(con, {"id": "s1:c1:s1", "sursa": "s1", "parinte": "s1:c1", "titlu": "S1",
+                                      "pagina_de": 1, "pagina_la": 5})
+        registru.scrie_cerinta(con, {"id": "s1:c1:s1:01", "sectiune": "s1:c1:s1", "pagina": 2, "text": "Definește satelitul.",
+                                     "tip": "definitie", "element": "t:satelit"})
+        for n in range(1, grile + 1):
+            registru.scrie_item(con, {
+                "id": f"s1:c1:s1:01:g{n}", "rang": "D", "tip": "grila", "cerinte": ["s1:c1:s1:01"],
+                "enunt": f"Enunțul {n}?", "pas_decisiv": "pasul", "generat_de": "claude-opus",
+                "variante": [{"litera": L, "text": f"Varianta {L}{n}", "corecta": L in "AC", "justificare": f"j{L}",
+                              "pagina": 2} for L in "ABCDE"]})
+    registru._inchide_conexiunile()
+    return dosar
+
+
+def fara_fisiere_laterale(dosar):
+    """Baza ca după o restaurare sau o copiere curată: modul WAL, dar fără -wal și -shm."""
+    registru._inchide_conexiunile()
+    c = registru.cale_baza(dosar)
+    con = registru.sqlite3.connect(str(c))
+    con.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    con.close()
+    for sufix in ("-wal", "-shm"):
+        Path(str(c) + sufix).unlink(missing_ok=True)
+    assert registru.sqlite3.connect(str(c)).execute("PRAGMA journal_mode").fetchone()[0] == "wal"
+
+
+# ------------------------------------------------------------------ defectul 5
+
+class ProbeUnireBanca(unittest.TestCase):
+    def item(self, id_, leg, materie_q="Câte perechi de cromozomi are omul"):
+        return {"id": id_, "modul": "1", "tip": "valoare", "leg": leg, "intrebare": materie_q, "raspuns": "23",
+                "variante": ["22", "24", "46"], "context": "c", "sursa": "carte, p. 1"}
+
+    def test_alt_termen_din_alta_materie_nu_se_contopeste(self):
+        exist = [self.item("alfa-1-01", "t:cromozom")]
+        nou = self.item("beta-1-01", "t:cariotip")
+        noi, unite, conflicte, posibile = tyto.uneste_itemii_bancii(
+            {"materie": "Beta", "itemi": [nou]}, exist, {"alfa-1-01": "Alfa"})
+        self.assertEqual(0, unite)
+        self.assertNotIn("ref", noi[0])
+        self.assertEqual("t:cariotip", noi[0]["leg"])
+        self.assertTrue(any("alfa-1-01" in p for p in posibile), posibile)
+
+    def test_acelasi_termen_se_contopeste_ca_inainte(self):
+        exist = [self.item("alfa-1-01", "t:cromozom")]
+        noi, unite, _, _ = tyto.uneste_itemii_bancii(
+            {"materie": "Beta", "itemi": [self.item("beta-1-01", "t:cromozom")]}, exist, {"alfa-1-01": "Alfa"})
+        self.assertEqual(1, unite)
+        self.assertEqual({"id": "beta-1-01", "modul": "1", "ref": "alfa-1-01"}, noi[0])
+
+
+# ------------------------------------------------------------------ defectul 6
+
+class ProbeAplicaVerdicte(Baza):
+    def setUp(self):
+        super().setUp()
+        self.dosar = baza_de_proba(self.tmp / "cognito")
+        con = registru.deschide(self.dosar)
+        self.ids = [f"s1:c1:s1:01:g{n}" for n in (1, 2, 3)]
+        verdicte = {i: {"verdict": "ok", "cheia_din_sursa": "AC", "motiv": "susținută", "pagina": 2,
+                        "amprenta": registru.amprenta_grilei(registru.versiune_grila(con, i))} for i in self.ids}
+        con.close()
+        self.verdicte = self.tmp / "verdicte.json"
+        scrie_json(self.verdicte, verdicte)
+
+    def aplica(self):
+        a = argparse.Namespace(de="gpt-5", verdicte=self.verdicte, proba=False)
+        iesire = io.StringIO()
+        with contextlib.redirect_stdout(iesire):
+            cod = pachet_verificare.aplica(self.dosar, a)
+        registru._inchide_conexiunile()
+        return cod, iesire.getvalue()
+
+    def stari(self):
+        con = registru.sqlite3.connect(str(registru.cale_baza(self.dosar)))
+        try:
+            return dict(con.execute("SELECT id, stare FROM itemi"))
+        finally:
+            con.close()
+
+    def test_o_scriere_picata_la_mijloc_nu_lasa_lotul_pe_jumatate(self):
+        con = registru.sqlite3.connect(str(registru.cale_baza(self.dosar)))
+        con.execute("CREATE TRIGGER oprire BEFORE UPDATE OF stare ON itemi WHEN NEW.id = 's1:c1:s1:01:g2' "
+                    "BEGIN SELECT RAISE(ABORT, 'oprire de probă'); END")
+        con.commit()
+        con.close()
+        cod, iesire = self.aplica()
+        self.assertEqual(1, cod)
+        self.assertEqual({"nesigur"}, set(self.stari().values()), iesire)
+        self.assertNotRegex(iesire, r"(?m)^OK ")
+        for i in self.ids:
+            self.assertRegex(iesire, rf"(?m)^REFUZAT {i}: ")
+        # reluarea, după ce cauza a dispărut, aplică tot lotul, fără refuzuri amestecate
+        con = registru.sqlite3.connect(str(registru.cale_baza(self.dosar)))
+        con.execute("DROP TRIGGER oprire")
+        con.commit()
+        con.close()
+        cod, iesire = self.aplica()
+        self.assertEqual(0, cod, iesire)
+        self.assertEqual({"verificat"}, set(self.stari().values()))
+        self.assertEqual(3, len(re.findall(r"(?m)^OK ", iesire)))
+
+    def test_lotul_face_o_singura_copie(self):
+        inainte = set((self.dosar / "Sistem" / ".copii").glob("cognito-*.db"))
+        cod, iesire = self.aplica()
+        self.assertEqual(0, cod, iesire)
+        self.assertEqual(1, len(set((self.dosar / "Sistem" / ".copii").glob("cognito-*.db")) - inainte))
+
+    def test_un_verdict_refuzat_la_verificare_nu_opreste_celelalte(self):
+        v = json.loads(self.verdicte.read_text(encoding="utf-8"))
+        v[self.ids[1]]["amprenta"] = "0" * 64
+        scrie_json(self.verdicte, v)
+        cod, iesire = self.aplica()
+        self.assertEqual(1, cod)
+        self.assertRegex(iesire, rf"(?m)^REFUZAT {self.ids[1]}: .*amprenta")
+        st = self.stari()
+        self.assertEqual(["verificat", "nesigur", "verificat"], [st[i] for i in self.ids])
+
+
+# ------------------------------------------------------------------ defectul 7
+
+class ProbeDoarCitire(Baza):
+    def setUp(self):
+        super().setUp()
+        self.dosar = baza_de_proba(self.tmp / "cognito", grile=1)
+        fara_fisiere_laterale(self.dosar)
+
+    def test_baza_wal_fara_fisiere_laterale_se_deschide_doar_pentru_citire(self):
+        con = registru.deschide(self.dosar, doar_citire=True)
+        try:
+            self.assertEqual(1, con.execute("SELECT COUNT(*) FROM itemi").fetchone()[0])
+            with self.assertRaises(registru.sqlite3.Error):
+                con.execute("DELETE FROM itemi")
+        finally:
+            con.close()
+        self.assertEqual(1, registru.sqlite3.connect(str(registru.cale_baza(self.dosar))).execute(
+            "SELECT COUNT(*) FROM itemi").fetchone()[0])
+
+    def test_copia_pentru_comparatie_merge_pe_baza_restaurata(self):
+        tinta = pachet_verificare.copie_baza(self.dosar, self.tmp / "copie")
+        con = registru.deschide(tinta, doar_citire=True)
+        try:
+            self.assertEqual(1, con.execute("SELECT COUNT(*) FROM itemi").fetchone()[0])
+        finally:
+            con.close()
+
+
+# ------------------------------------------------------------------ defectul 8
+
+HARTA_GOALA = "# Harta\n\n# JURNAL DE ACTUALIZĂRI\n"
+BLOC = "### 2026-12-12 — Tyto — Alfa — proba\nGREȘIT | satelit | confundat cu centromerul\n"
+
+
+class ProbeHartaAdauga(Baza):
+    def setUp(self):
+        super().setUp()
+        self.dosar = dosar_cognito(self.tmp / "cognito")
+        self.harta = self.dosar / "Harta" / "Harta_cunoasterii.md"
+        self.harta.write_text(HARTA_GOALA, encoding="utf-8")
+        self.bloc = self.tmp / "bloc.md"
+        self.bloc.write_text(BLOC, encoding="utf-8")
+        mic = mock.patch.object(apis, "LACAT_ASTEPTARE_S", 0.2)
+        mic.start()
+        self.addCleanup(mic.stop)
+
+    def adauga(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            harta.cmd_adauga(argparse.Namespace(fisier=str(self.bloc), doar_verifica=False), self.dosar)
+
+    def test_adauga_face_copie_si_scrie_atomic(self):
+        with mock.patch.object(apis.os, "fsync", wraps=os.fsync) as fsync:
+            self.adauga()
+        self.assertIn("GREȘIT | satelit", self.harta.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(fsync.call_count, 4)   # harta și harta consolidată: fișierul și folderul
+        copii = list((self.dosar / "Harta" / ".copii").glob("Harta_cunoasterii.*.md"))
+        self.assertEqual([HARTA_GOALA], [c.read_text(encoding="utf-8") for c in copii])
+
+    def test_adauga_asteapta_lacatul_comun(self):
+        with lacat_tinut(self.dosar / "Sistem"), self.assertRaises(SystemExit):
+            self.adauga()
+        self.assertEqual(HARTA_GOALA, self.harta.read_text(encoding="utf-8"))
+
+    def test_harta_schimbata_intre_citire_si_scriere_nu_e_suprascrisa(self):
+        construieste = harta.construieste
+
+        def intre_timp(dosar, *a, **k):
+            r = construieste(dosar, *a, **k)
+            if intre_timp.prima:   # alt chat scrie în hartă după ce am citit-o
+                intre_timp.prima = False
+                self.harta.write_text(HARTA_GOALA + "\n### 2026-12-11 — Corvus — Beta — alt chat\nPROGRES | modulul 1\n",
+                                      encoding="utf-8")
+            return r
+        intre_timp.prima = True
+        with mock.patch.object(harta, "construieste", side_effect=intre_timp), self.assertRaises(SystemExit), \
+                contextlib.redirect_stdout(io.StringIO()):
+            harta.cmd_adauga(argparse.Namespace(fisier=str(self.bloc), doar_verifica=False), self.dosar)
+        self.assertIn("alt chat", self.harta.read_text(encoding="utf-8"))
+        self.assertNotIn("satelit", self.harta.read_text(encoding="utf-8"))
+
+    def test_probleme_noi_dupa_scriere_refac_harta(self):
+        construieste = harta.construieste
+        apeluri = []
+
+        def cu_problema(dosar, *a, **k):
+            r = construieste(dosar, *a, **k)
+            apeluri.append(1)
+            return r[:4] + (r[4] + ["[bloc] problemă apărută după scriere"],) if len(apeluri) > 1 else r
+        with mock.patch.object(harta, "construieste", side_effect=cu_problema), self.assertRaises(SystemExit), \
+                contextlib.redirect_stdout(io.StringIO()):
+            harta.cmd_adauga(argparse.Namespace(fisier=str(self.bloc), doar_verifica=False), self.dosar)
+        self.assertEqual(HARTA_GOALA, self.harta.read_text(encoding="utf-8"))
+
+
+class CeasFix:
+    """Înlocuiește modulul datetime din tyto.py: două salvări în aceeași secundă."""
+    class datetime:
+        @staticmethod
+        def now():
+            import datetime as d
+            return d.datetime(2026, 12, 12, 10, 0, 0)
+    date = __import__("datetime").date
+
+
+class ProbeChei(Baza):
+    def setUp(self):
+        super().setUp()
+        self.dosar = dosar_cognito(self.tmp / "cognito")
+        self.chei = self.dosar / "Sistem" / "chei"
+        self.chei.mkdir()
+        scrie_json(self.dosar / "Sistem" / "lexic.json", {"elemente": {}, "istoric": []})
+
+    def cheie_grile(self):
+        cale = self.chei / "grile.json"
+        scrie_json(cale, {"mod": "grile", "grile": [{"nr": 1, "corecte": ["A"], "explicatii": {L: L for L in "ABCDE"}}]})
+        return cale
+
+    def test_corecteaza_scrie_cheia_atomic_cu_copie(self):
+        cale = self.cheie_grile()
+        inainte = cale.read_text(encoding="utf-8")
+        with mock.patch.object(apis.os, "fsync", wraps=os.fsync) as fsync, contextlib.redirect_stdout(io.StringIO()):
+            tyto.cmd_corecteaza(self.dosar, argparse.Namespace(cheie=str(cale), raspunsuri="1A"))
+        self.assertGreaterEqual(fsync.call_count, 2)
+        self.assertEqual(1, len(json.loads(cale.read_text(encoding="utf-8"))["incercari"]))
+        self.assertEqual([inainte], [c.read_text(encoding="utf-8") for c in (self.chei / ".copii").glob("grile.*.json")])
+
+    def test_contest_scrie_cheia_atomic(self):
+        cale = self.cheie_grile()
+        with mock.patch.object(apis.os, "fsync", wraps=os.fsync) as fsync, contextlib.redirect_stdout(io.StringIO()):
+            tyto.cmd_contest(self.dosar, argparse.Namespace(cheie=str(cale), nr=1, litere="B", motiv="sursa"))
+        self.assertGreaterEqual(fsync.call_count, 2)
+        self.assertEqual(["B"], json.loads(cale.read_text(encoding="utf-8"))["grile"][0]["corecte"])
+
+    def test_doua_salvari_in_aceeasi_secunda_nu_se_suprascriu(self):
+        f = self.tmp / "cheie.json"
+        for n in (1, 2):
+            scrie_json(f, {"mod": "oracol", "rang": "B", "materie": "Alfa", "nr": n})
+            with mock.patch.object(tyto, "verifica_cheie", return_value=([], [])), \
+                    mock.patch.object(tyto, "verifica_trepte", return_value=([], [])), \
+                    mock.patch.object(tyto, "_dt", CeasFix), contextlib.redirect_stdout(io.StringIO()):
+                tyto.cmd_salveaza(self.dosar, argparse.Namespace(fisier=str(f)))
+        salvate = sorted(json.loads(p.read_text(encoding="utf-8"))["nr"] for p in self.chei.glob("*.json"))
+        self.assertEqual([1, 2], salvate)
+
+    def cheie_lexic(self, termeni=("satelit", "centromer")):
+        cale = self.chei / "lexic.json"
+        scrie_json(cale, {"mod": "lexic", "mod_lexic": "definitii", "materie": "Alfa", "rang": "C",
+                          "itemi": [{"nr": n, "id": f"t:{t}", "termen": t, "treapta": 1} for n, t in enumerate(termeni, 1)]})
+        return cale
+
+    def rezultat(self, cale, evaluare, inlocuieste=False):
+        with contextlib.redirect_stdout(io.StringIO()):
+            tyto.cmd_rezultat(self.dosar, argparse.Namespace(cheie=str(cale), evaluare=evaluare, inlocuieste=inlocuieste))
+
+    def lexic(self):
+        return json.loads((self.dosar / "Sistem" / "lexic.json").read_text(encoding="utf-8"))
+
+    def test_rezultat_cu_lexicul_nescris_nu_marcheaza_cheia(self):
+        cale = self.cheie_lexic()
+        inainte = cale.read_bytes()
+        with mock.patch.object(tyto, "scrie_lexic", side_effect=SystemExit("EROARE: disc plin")), \
+                self.assertRaises(SystemExit):
+            self.rezultat(cale, "1 da, 2 nu")
+        self.assertEqual(inainte, cale.read_bytes())
+        self.rezultat(cale, "1 da, 2 nu")   # după ce cauza a dispărut, merge fără --inlocuieste
+        self.assertEqual(2, self.lexic()["elemente"]["t:satelit"]["treapta"])
+
+    def test_inlocuieste_nu_sterge_progresul_facut_intre_timp(self):
+        cale = self.cheie_lexic()
+        self.rezultat(cale, "1 da, 2 nu")
+        lex = self.lexic()
+        lex["elemente"]["t:satelit"].update(treapta=3, ultima="2099-01-01T00:00:00")   # runda din aplicație
+        scrie_json(self.dosar / "Sistem" / "lexic.json", lex)
+        with self.assertRaises(SystemExit):
+            self.rezultat(cale, "1 nu, 2 nu", inlocuieste=True)
+        self.assertEqual(3, self.lexic()["elemente"]["t:satelit"]["treapta"])
+
+    def test_inlocuieste_fara_progres_nou_merge_ca_inainte(self):
+        cale = self.cheie_lexic()
+        self.rezultat(cale, "1 da, 2 nu")
+        self.rezultat(cale, "1 nu, 2 nu", inlocuieste=True)
+        self.assertEqual(1, self.lexic()["elemente"]["t:satelit"]["treapta"])
+        self.assertEqual(1, len(self.lexic()["istoric"]))
+
+    def test_termen_repetat_in_cheie_pastreaza_starea_dinainte(self):
+        cale = self.cheie_lexic(("satelit", "satelit"))
+        self.rezultat(cale, "1 da, 2 da")
+        inainte = json.loads(cale.read_text(encoding="utf-8"))["rezultate"][-1]["inainte"]
+        self.assertEqual({"t:satelit": None}, inainte)
+        self.rezultat(cale, "1 nu, 2 nu", inlocuieste=True)
+        self.assertEqual(1, self.lexic()["elemente"]["t:satelit"]["treapta"])
+
+
+# ------------------------------------------------------------------ defectul 9
+
+class ProbeRegistru(Baza):
+    def setUp(self):
+        super().setUp()
+        self.dosar = baza_de_proba(self.tmp / "cognito", grile=1)
+
+    def test_sectiune_corecteaza_nu_muta_parintele_in_alta_sursa(self):
+        with self.assertRaisesRegex(registru.Eroare, "s1:c1:s1"):
+            with registru.Scriere(self.dosar) as con:
+                registru.scrie_sectiune(con, {"id": "s1:c1", "sursa": "s2"}, corectare=True)
+        self.assertEqual([], registru.verifica_tot(registru.deschide(self.dosar)))
+
+    def test_sectiune_corecteaza_nu_rupe_profilul(self):
+        con = registru.sqlite3.connect(str(registru.cale_baza(self.dosar)))
+        con.execute("INSERT INTO profiluri (id, nume, punctaj, creat) VALUES ('p', 'P', '{}', 'azi')")
+        con.execute("INSERT INTO profil_continut (profil, sursa, sectiune, ordine) VALUES ('p', 's1', 's1:c1:s1', 1)")
+        con.commit()
+        con.close()
+        with registru.Scriere(self.dosar) as con:   # frunza, fără părinte: altfel o oprește verificarea părintelui
+            con.execute("UPDATE sectiuni SET parinte = NULL WHERE id = 's1:c1:s1'")
+        with self.assertRaisesRegex(registru.Eroare, "profil"):
+            with registru.Scriere(self.dosar) as con:
+                registru.scrie_sectiune(con, {"id": "s1:c1:s1", "sursa": "s2"}, corectare=True)
+
+    def test_copie_ratata_nu_ramane_si_nu_scoate_copii_bune(self):
+        copii = self.dosar / "Sistem" / ".copii"
+        for f in copii.glob("cognito-*.db"):
+            f.unlink()
+        for n in range(registru.COPII_PASTRATE):
+            (copii / f"cognito-2000-01-01T00-00-{n:02d}-000000.db").write_bytes(b"copie buna")
+
+        class Rupta:
+            def backup(self, dst):
+                raise registru.sqlite3.OperationalError("disk I/O error")
+
+            def close(self):
+                pass
+        with mock.patch.object(registru, "conecteaza", return_value=Rupta()), self.assertRaises(Exception):
+            registru.copie_de_siguranta(self.dosar)
+        self.assertEqual([], [f.name for f in copii.iterdir() if f.stat().st_size == 0 or not f.name.startswith("cognito-2000")])
+        registru.copie_de_siguranta(self.dosar)
+        bune = [f for f in copii.glob("cognito-*.db") if f.stat().st_size > 0]
+        self.assertEqual(registru.COPII_PASTRATE, len(bune))
+        self.assertEqual(registru.COPII_PASTRATE, len(list(copii.glob("cognito-*.db"))))
+
+    def test_rollback_fara_tranzactie_nu_ascunde_eroarea(self):
+        with self.assertRaisesRegex(registru.Eroare, "eroarea adevărată"):
+            with registru.Scriere(self.dosar) as con:
+                con.execute("ROLLBACK")   # ca după o eroare care anulează singură tranzacția
+                raise registru.Eroare("eroarea adevărată")
+
+    def test_citeste_json_refuza_chei_dublate(self):
+        f = self.tmp / "dublat.json"
+        f.write_text('{"id": "x", "de_ce": "unu", "de_ce": "doi"}', encoding="utf-8")
+        with self.assertRaisesRegex(registru.Eroare, "de_ce"):
+            registru.citeste_json(str(f))
+
+
+# ------------------------------------------------------------------ defectul 10
+
+class ProbeCompletareRepetata(unittest.TestCase):
+    def registru(self):
+        return {"loturi": {"Alfa#1": {"materie": "Alfa", "nr": 1}}, "elemente": [
+            {"id": "t:satelit", "element": "satelit", "tip": "termen", "sens": "capăt de cromozom", "materie": "Alfa",
+             "lot": "Alfa#1", "ordine": 1, "sursa": "c, p. 1"}]}
+
+    def completeaza(self, reg):
+        with contextlib.redirect_stdout(io.StringIO()):
+            apis.lot_nou(reg, "Alfa", "carte nouă", None)
+            apis.adauga_elemente(reg, {"materie": "Alfa", "elemente": [
+                {"element": "satelit", "tip": "termen", "sens": "apare la acrocentrici", "completare": True}]})
+
+    def test_aceeasi_completare_in_lotul_urmator_nu_se_dubleaza(self):
+        reg = self.registru()
+        self.completeaza(reg)
+        with self.assertRaises(SystemExit):
+            self.completeaza(reg)
+        e = reg["elemente"][0]
+        self.assertEqual(1, e["sens"].count("apare la acrocentrici"))
+        self.assertEqual(1, len(e["aparitii"]))
+
+    def test_completare_noua_merge_ca_inainte(self):
+        reg = self.registru()
+        self.completeaza(reg)
+        with contextlib.redirect_stdout(io.StringIO()):
+            apis.lot_nou(reg, "Alfa", "a treia carte", None)
+            apis.adauga_elemente(reg, {"materie": "Alfa", "elemente": [
+                {"element": "satelit", "tip": "termen", "sens": "conține ADNr", "completare": True}]})
+        self.assertEqual(2, len(reg["elemente"][0]["aparitii"]))
+
+
+class ProbeCaseteRepetate(BazaBanca):
+    def test_caseta_trimisa_din_nou_nu_se_dubleaza(self):
+        date = json.loads(self.original)
+        date["banci"][0]["casete"] = {"1": "A\n\nB"}
+        reg = apis.citeste_registru(self.dosar)
+        importa.pregateste_date(self.dosar, reg, date, "Alfa", {"casete": {"1": "A"}})
+        self.assertEqual("A\n\nB", date["banci"][0]["casete"]["1"])
+        importa.pregateste_date(self.dosar, reg, date, "Alfa", {"casete": {"1": "C"}})
+        self.assertEqual("A\n\nB\n\nC", date["banci"][0]["casete"]["1"])
+
+
+class ProbeRefaceLot(BazaBanca):
+    def setUp(self):
+        super().setUp()
+        self.reg = {"loturi": {"Alfa#1": {"materie": "Alfa", "nr": 1}}, "elemente": [
+            {"id": "t:satelit", "element": "satelit", "tip": "termen", "sens": "s", "materie": "Alfa", "lot": "Alfa#1"},
+            {"id": "t:centromer", "element": "centromer", "tip": "termen", "sens": "s", "materie": "Alfa", "lot": "Alfa#1"}]}
+        self.salvate = []
+
+    def reface(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            apis.lot_nou(self.reg, "Alfa", None, None, refacere=self.dosar, salveaza=self.salvate.append)
+
+    def test_reface_refuza_elementele_legate_din_banca(self):
+        with self.assertRaises(SystemExit) as ex:
+            self.reface()
+        self.assertIn("t:satelit", str(ex.exception))
+        self.assertEqual([], self.salvate)
+        self.assertEqual(2, len(self.reg["elemente"]))
+
+    def test_reface_refuza_elementele_cerute_in_registru(self):
+        scrie_json(self.date, {"versiune": 1, "banci": []})
+        baza_de_proba(self.dosar, grile=1)   # cerința s1:c1:s1:01 are element t:satelit
+        fara_fisiere_laterale(self.dosar)
+        with self.assertRaises(SystemExit) as ex:
+            self.reface()
+        self.assertIn("s1:c1:s1:01", str(ex.exception))
+        self.assertEqual([], self.salvate)
+
+    def test_reface_fara_legaturi_merge_ca_inainte(self):
+        scrie_json(self.date, {"versiune": 1, "banci": []})
+        self.reface()
+        self.assertEqual([], self.reg["elemente"])
+        self.assertEqual(1, len(self.salvate))
+
+
+# ------------------------------------------------------------------ defectul 11
+
+class ProbeMaterii(unittest.TestCase):
+    def registru(self):
+        return {"loturi": {"Microbiologie#1": {"materie": "Microbiologie", "nr": 1}}, "elemente": [
+            {"id": "t:bacil", "element": "bacil", "tip": "termen", "sens": "s", "materie": "Microbiologie",
+             "lot": "Microbiologie#1", "categorie": "Forme", "clasa": apis.CLASE[0]}]}
+
+    def test_materia_nu_se_potriveste_in_interiorul_cuvantului(self):
+        for modul in (apis, tyto):
+            with self.subTest(modul=modul.__name__):
+                self.assertIsNone(modul.potriveste_materie(self.registru(), "Biologie"))
+                self.assertEqual("Microbiologie", modul.potriveste_materie(self.registru(), "microbiologie"))
+
+    def test_cuvant_intreg_se_potriveste_in_continuare(self):
+        reg = self.registru()
+        reg["loturi"]["Biologie celulară#1"] = {"materie": "Biologie celulară", "nr": 1}
+        self.assertEqual("Biologie celulară", apis.potriveste_materie(reg, "Biologie"))
+
+    def test_lot_pentru_biologie_nu_e_refuzat_din_cauza_microbiologiei(self):
+        reg = self.registru()
+        with contextlib.redirect_stdout(io.StringIO()):
+            lot = apis.lot_nou(reg, "Biologie", "carte", None)
+        self.assertEqual("Biologie", lot["materie"])
+
+    def test_categorii_pe_materie_nu_prind_alta_materie(self):
+        with self.assertRaises(SystemExit):   # „Biologie” nu există: nu se ating categoriile „Microbiologiei”
+            apis._cu_categorie(self.registru(), "Biologie")
+        self.assertEqual(1, len(apis._cu_categorie(self.registru(), "Microbiologie")))
+
+
+# ------------------------------------------------------------------ defectul 12
+
+def stare_harta(text):
+    blocuri, erori = harta.citeste_blocuri(text)
+    assert not erori, erori
+    st = harta.Stare()
+    probleme = []
+    for b in blocuri:
+        probleme += b.erori + st.aplica(b)
+    return st, probleme
+
+
+class ProbeHartaOmonime(unittest.TestCase):
+    def test_rezolvat_intr_o_materie_nu_inchide_punctul_slab_din_alta(self):
+        st, probleme = stare_harta(
+            "### 2026-12-01 — Tyto — Neurologie — nuclei\nGREȘIT | nucleu | cu ganglionul\n"
+            "### 2026-12-02 — Tyto — Genetică — celula\nGREȘIT | nucleu | cu nucleolul\n"
+            "### 2026-12-03 — Tyto — Genetică — celula\nREZOLVAT | nucleu\n")
+        self.assertEqual([], probleme)
+        self.assertIn("nucleu", harta.text_slabe(st, "Neurologie"))
+        self.assertIn("ganglionul", harta.text_slabe(st, "Neurologie"))
+        self.assertNotIn("nucleu", harta.text_slabe(st, "Genetică"))
+
+    def test_rezolvat_doar_in_alta_materie_e_eroare(self):
+        blocuri, _ = harta.citeste_blocuri(
+            "### 2026-12-01 — Tyto — Neurologie — nuclei\nGREȘIT | nucleu | cu ganglionul\n"
+            "### 2026-12-03 — Tyto — Genetică — celula\nREZOLVAT | nucleu\n")
+        st = harta.Stare()
+        st.aplica(blocuri[0])
+        erori = st.aplica(blocuri[1], strict=True)
+        self.assertTrue(any("Neurologie" in e for e in erori), erori)
+
+    def test_concepte_omonime_din_domenii_diferite_raman_separate(self):
+        st, probleme = stare_harta(
+            "### 2026-12-01 — Corvus — Genetică — celula\nDOMENIU NOU | Celula\n"
+            "CONCEPT | Celula | Nucleul | [✓] | STANDARD | ține cromozomii\n"
+            "### 2026-12-02 — Corvus — Neurologie — trunchiul\nDOMENIU NOU | Sistemul nervos\n"
+            "CONCEPT | Sistemul nervos | Nucleul | [✗] | STANDARD | grup de neuroni | nu știu care\n")
+        self.assertEqual([], probleme)
+        self.assertEqual({("Celula", "[✓]"), ("Sistemul nervos", "[✗]")},
+                         {(c["domeniu"], c["stare"]) for c in st.concepte.values()})
+
+    def test_acelasi_concept_in_acelasi_domeniu_se_actualizeaza(self):
+        st, _ = stare_harta(
+            "### 2026-12-01 — Corvus — Genetică — celula\nDOMENIU NOU | Celula\n"
+            "CONCEPT | Celula | Nucleul | [~] | STANDARD | ține cromozomii | lipsește membrana\n"
+            "### 2026-12-02 — Corvus — Biologie — celula\nCONCEPT | Celula | nucleul | [✓] | STANDARD | ține cromozomii\n")
+        self.assertEqual(1, len(st.concepte))
+        c = next(iter(st.concepte.values()))
+        self.assertEqual(("[✓]", {"Genetică", "Biologie"}), (c["stare"], c["materii"]))
+
+
+class ProbePartiOmonime(unittest.TestCase):
+    def test_partea_omonima_se_leaga_de_materia_termenului(self):
+        reg = [
+            {"id": "p:dis- (dys-)", "element": "dis- (dys-)", "tip": "parte", "materie": "Farmacologie", "sens": "dificil"},
+            {"id": "p:dis-", "element": "dis-", "tip": "parte", "materie": "Genetică medicală", "sens": "separat"},
+            {"id": "t:disjunctie", "element": "disjuncție", "tip": "termen", "materie": "Genetică medicală",
+             "descompunere": "dis- „separat” + junct- „unit” → separare"},
+            {"id": "t:dispepsie", "element": "dispepsie", "tip": "termen", "materie": "Farmacologie",
+             "descompunere": "dis- „dificil” + peps- „digestie” → digestie dificilă"},
+        ]
+        forme = tyto.index_forme(reg)
+        self.assertIn("p:dis-", tyto.parti_termen(reg[2], forme))
+        self.assertNotIn("p:dis- (dys-)", tyto.parti_termen(reg[2], forme))
+        self.assertIn("p:dis- (dys-)", tyto.parti_termen(reg[3], forme))
 
 
 if __name__ == "__main__":

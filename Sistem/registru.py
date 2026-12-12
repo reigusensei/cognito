@@ -397,8 +397,21 @@ def _inchide_conexiunile():
 
 
 def conecteaza(cale, doar_citire=False):
-    adresa = cale.resolve().as_uri() + "?mode=ro" if doar_citire else str(cale)
-    con = sqlite3.connect(adresa, uri=doar_citire, isolation_level=None, timeout=ASTEPTARE_MS / 1000)
+    if doar_citire:
+        con = None
+        try:
+            con = sqlite3.connect(cale.resolve().as_uri() + "?mode=ro", uri=True, isolation_level=None,
+                                  timeout=ASTEPTARE_MS / 1000)
+            con.execute("SELECT 1 FROM sqlite_master LIMIT 1")
+        except sqlite3.OperationalError:
+            if con is not None:
+                con.close()
+            # O bază WAL fără -wal și -shm (restaurată sau copiată curat) nu se deschide cu mode=ro:
+            # o deschidem obișnuit, dar fără drept de scriere pe conexiune.
+            con = sqlite3.connect(str(cale), isolation_level=None, timeout=ASTEPTARE_MS / 1000)
+            con.execute("PRAGMA query_only = ON")
+    else:
+        con = sqlite3.connect(str(cale), isolation_level=None, timeout=ASTEPTARE_MS / 1000)
     _CONEXIUNI.append(con)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
@@ -435,13 +448,22 @@ def copie_de_siguranta(dosar):
     copii = dosar / "Sistem" / ".copii"
     copii.mkdir(exist_ok=True)
     tinta = copii / ("cognito-" + _dt.datetime.now().strftime("%Y-%m-%dT%H-%M-%S-%f") + ".db")
-    src = conecteaza(c)
-    dst = sqlite3.connect(str(tinta))
+    # copia se face într-un temporar și primește numele „cognito-*.db” doar întreagă: o copie ratată nu rămâne
+    # pe disc și nu scoate la rotație o copie bună
+    temporar = tinta.with_name("." + tinta.name + ".tmp")
     try:
-        src.backup(dst)
+        src = conecteaza(c)
+        try:
+            dst = sqlite3.connect(str(temporar))
+            try:
+                src.backup(dst)
+            finally:
+                dst.close()
+        finally:
+            src.close()
+        os.replace(temporar, tinta)
     finally:
-        dst.close()
-        src.close()
+        temporar.unlink(missing_ok=True)
     vechi = sorted(copii.glob("cognito-*.db"))
     for f in vechi[:-COPII_PASTRATE]:
         f.unlink()
@@ -477,7 +499,8 @@ def init(dosar):
                 con.execute("INSERT OR REPLACE INTO meta (cheie, valoare) VALUES ('migrare_' || ?, ?)", (str(nr), acum()))
                 con.execute("COMMIT")
             except Exception:
-                con.execute("ROLLBACK")
+                if con.in_transaction:   # altfel ROLLBACK ar ascunde eroarea adevărată
+                    con.execute("ROLLBACK")
                 raise
             aplicate.append(nr)
     finally:
@@ -517,7 +540,7 @@ class Scriere:
         try:
             if tip is None:
                 self.con.execute("COMMIT")
-            else:
+            elif self.con.in_transaction:   # SQLite poate anula singur tranzacția; ROLLBACK ar ascunde eroarea
                 self.con.execute("ROLLBACK")
         finally:
             self.con.close()
@@ -630,12 +653,16 @@ def scrie_sectiune(con, o, corectare=False):
         con.execute("UPDATE sectiuni SET sursa=?, parinte=?, titlu=?, pagina_de=?, pagina_la=?, decalaj_pdf=?, ordine=?, modificat=? WHERE id=?",
                     vals + (acum(), i))
         # paginile noi trebuie să cuprindă în continuare subsecțiunile, cerințele și paginile variantelor
-        for c in con.execute("SELECT id, pagina_de, pagina_la FROM sectiuni WHERE parinte = ?", (i,)).fetchall():
+        for c in con.execute("SELECT id, sursa, pagina_de, pagina_la FROM sectiuni WHERE parinte = ?", (i,)).fetchall():
+            if c["sursa"] != sursa:
+                raise Eroare(f"{unde}: subsecțiunea {c['id']} e din sursa {c['sursa']}; mută-le întâi pe ea sau lasă sursa {c['sursa']}.")
             if c["pagina_de"] < de or c["pagina_la"] > la:
                 raise Eroare(f"{unde}: subsecțiunea {c['id']} ({c['pagina_de']}–{c['pagina_la']}) ar ieși din paginile noi {de}–{la}.")
         for c in con.execute("SELECT id, pagina FROM cerinte WHERE sectiune = ?", (i,)).fetchall():
             if not de <= c["pagina"] <= la:
                 raise Eroare(f"{unde}: cerința {c['id']} (p. {c['pagina']}) ar ieși din paginile noi {de}–{la}.")
+        for (profil, s) in con.execute("SELECT profil, sursa FROM profil_continut WHERE sectiune = ? AND sursa != ?", (i, sursa)).fetchall():
+            raise Eroare(f"{unde}: profilul {profil} o cuprinde ca secțiune a sursei {s}; corectează întâi profilul.")
         for (it,) in con.execute("SELECT DISTINCT ic.item FROM item_cerinte ic JOIN cerinte c ON c.id = ic.cerinta WHERE c.sectiune = ?", (i,)).fetchall():
             erori = verifica_item(con, it)
             if erori:
@@ -1218,8 +1245,15 @@ def citeste_json(fisier):
         t = sys.stdin.read() if fisier == "-" else Path(fisier).expanduser().read_text(encoding="utf-8")
     except OSError as e:
         raise Eroare(f"Nu pot citi {fisier}: {e}")
+    def obiect(perechi):
+        rezultat = {}
+        for cheie, valoare in perechi:
+            if cheie in rezultat:
+                raise Eroare(f"{fisier}: câmpul {cheie!r} apare de două ori în același obiect.")
+            rezultat[cheie] = valoare
+        return rezultat
     try:
-        return json.loads(t)
+        return json.loads(t, object_pairs_hook=obiect)
     except json.JSONDecodeError as e:
         raise Eroare(f"{fisier} nu e JSON valid: {e}")
 

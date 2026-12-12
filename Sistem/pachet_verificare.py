@@ -6,7 +6,6 @@ from contextlib import closing
 import csv
 from datetime import date
 import json
-import os
 from pathlib import Path
 import re
 import shutil
@@ -507,7 +506,7 @@ def actiune_verdict(dosar, i, v, model):
         raise registru.Eroare("intrarea trebuie să asocieze ID-ul grilei cu un obiect de verdict.")
     verdict = v.get("verdict")
     if verdict is None:
-        return None, None, "necompletat"
+        return None, "necompletat"
     if verdict not in ("ok", "corectura", "respinsa"):
         raise registru.Eroare("verdictul trebuie să fie ok, corectura sau respinsa.")
     if verdict != "corectura" and v.get("variante_corectate"):
@@ -523,54 +522,76 @@ def actiune_verdict(dosar, i, v, model):
     if not isinstance(amprenta, str) or not re.fullmatch(r"[a-f0-9]{64}", amprenta):
         raise registru.Eroare("amprenta grilei lipsește sau are format invalid.")
 
-    prefix = [sys.executable, str(Path(registru.__file__).resolve()), "--dosar", str(dosar), "item"]
     nota = f"Verificare în pachet de {model}, p. {pagina}, cheia din sursă {cheie or 'fără răspuns'}: {motiv}"
     with closing(registru.deschide(dosar, doar_citire=True)) as con:
         con.execute("BEGIN")
         grila = registru.verifica_amprenta_grilei(con, i, amprenta)
         refuza_acelasi_furnizor(grila, model)
         if verdict == "respinsa":
-            return None, None, f"respinsă în raport, p. {pagina} — {motiv}"
+            return None, f"respinsă în raport, p. {pagina} — {motiv}"
         if verdict == "corectura":
             doc = corectura_grila(grila, v.get("variante_corectate"), cheie, nota)
-            return (prefix + ["corecteaza", "-", f"--amprenta={amprenta}"],
-                    json.dumps(doc, ensure_ascii=False), "corectură, rămâne nesigură")
+
+            def corecteaza(con):   # ca `registru.py item corecteaza - --amprenta=…`, în tranzacția lotului
+                registru.verifica_amprenta_grilei(con, i, amprenta)
+                registru.scrie_item(con, doc, corectare=True)
+            return corecteaza, "corectură, rămâne nesigură"
         if not 1 <= len(cheie) <= 4 or cheie != cheie_variante(grila["variante"]):
             raise registru.Eroare("verdictul ok contrazice cheia din sursă.")
         erori = registru.verifica_item(con, i)
         if erori:
             raise registru.Eroare("registrul refuză grila: " + ", ".join(erori))
-    return (prefix + ["verifica", i, f"--amprenta={amprenta}", f"--de={model}", f"--nota={nota}"],
-            None, "verificare ok")
+
+    def verifica(con):   # ca `registru.py item verifica ID --amprenta=… --de=… --nota=…`, în tranzacția lotului
+        registru.verifica_amprenta_grilei(con, i, amprenta)
+        registru.verifica_de_celalalt(con, i, model, nota)
+    return verifica, "verificare ok"
 
 
 def aplica(dosar, a):
+    """Toate verdictele valide ale lotului se scriu într-o singură tranzacție (o singură copie a bazei): o eroare
+    la scriere sau o oprire la mijloc nu lasă lotul pe jumătate. Verdictele refuzate la verificare nu opresc lotul."""
     model = a.de.strip()
     if not model:
         raise registru.Eroare("--de cere numele modelului care a verificat grilele.")
     verdicte = json_citeste(a.verdicte)
     if not isinstance(verdicte, dict):
         raise registru.Eroare("verdicte.json trebuie să fie un obiect indexat după ID-ul grilei.")
-    refuzate, scrieri = 0, 0
-    mediu = None                  # un lot face o singură copie a bazei, înaintea primei scrieri
+    randuri, scrieri, refuzate = [], [], 0
     for i, v in verdicte.items():
         try:
-            comanda, intrare, mesaj = actiune_verdict(dosar, i, v, model)
-            if comanda and not a.proba:
-                if mediu is None:
-                    registru.copie_de_siguranta(Path(dosar))
-                    mediu = dict(os.environ, COGNITO_COPIE_FACUTA="1")
-                rezultat = subprocess.run(comanda, input=intrare, capture_output=True, text=True, env=mediu)
-                if rezultat.returncode != 0:
-                    raise registru.Eroare(rezultat.stderr.strip() or rezultat.stdout.strip() or "registrul a refuzat scrierea")
-            if comanda:
-                scrieri += 1
-            prefix = "PROBĂ" if a.proba and comanda else "OK" if comanda else "RAPORT"
-            print(f"{prefix} {i}: {mesaj}")
+            scrie, mesaj = actiune_verdict(dosar, i, v, model)
         except registru.Eroare as e:
-            print(f"REFUZAT {i}: {e}")
+            randuri.append(f"REFUZAT {i}: {e}")
             refuzate += 1
-    print(f"{scrieri} {'scrieri propuse' if a.proba else 'scrieri efectuate'}, {refuzate} refuzate.")
+            continue
+        if scrie:
+            scrieri.append((i, scrie, mesaj))
+            randuri.append((i, mesaj))
+        else:
+            randuri.append(f"RAPORT {i}: {mesaj}")
+    anulat = None
+    if scrieri and not a.proba:
+        curenta = None
+        try:
+            with registru.Scriere(dosar) as con:
+                for curenta, scrie, _ in scrieri:
+                    scrie(con)
+        except (registru.Eroare, registru.sqlite3.Error) as e:
+            anulat = (f"lotul s-a oprit la {curenta}: {e}" if curenta else f"lotul nu a pornit: {e}") + \
+                " Nimic din lot nu s-a scris."
+    for r in randuri:
+        if isinstance(r, str):
+            print(r, flush=True)
+        elif anulat:
+            print(f"REFUZAT {r[0]}: {anulat}", flush=True)
+        else:
+            print(f"{'PROBĂ' if a.proba else 'OK'} {r[0]}: {r[1]}", flush=True)
+    if anulat:
+        refuzate += len(scrieri)
+        print(f"0 scrieri efectuate, {refuzate} refuzate (lotul anulat).")
+    else:
+        print(f"{len(scrieri)} {'scrieri propuse' if a.proba else 'scrieri efectuate'}, {refuzate} refuzate.")
     return int(refuzate > 0)
 
 

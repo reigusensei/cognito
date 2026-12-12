@@ -171,6 +171,13 @@ def dosar_chei(dosar):
     return d
 
 
+def scrie_cheie(cale, d):
+    """O cheie din Sistem/chei: copia celei vechi în chei/.copii, apoi scriere atomică (temporar unic, fsync)."""
+    apis = _apis()
+    apis.copie_de_siguranta(cale)   # o copie ratată oprește scrierea
+    apis.scrie_atomic(cale, json.dumps(d, ensure_ascii=False, indent=2))
+
+
 def gaseste_cheie(dosar, cheie):
     if cheie == "ultima":
         fisiere = sorted(dosar_chei(dosar).glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
@@ -424,7 +431,7 @@ def cmd_corecteaza(dosar, args):
     incercari = d.setdefault("incercari", [])
     incercari.append({"moment": _dt.datetime.now().isoformat(timespec="seconds"),
                       "raspunsuri": {str(k): sorted(v) for k, v in sorted(rasp.items())}, "scor": s})
-    cale.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+    scrie_cheie(cale, d)
 
     print(f"Scor: {s}/{n}")
     if len(incercari) > 1:
@@ -470,7 +477,7 @@ def cmd_contest(dosar, args):
     for inc in d.get("incercari", []):
         rasp = {int(k): set(v) for k, v in inc["raspunsuri"].items()}
         inc["scor"] = scor(corecteaza(d, rasp))
-    cale.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+    scrie_cheie(cale, d)
     print(f"Grila {args.nr}: cheia schimbată din {fmt(vechi)} în {fmt(noi)}. Motiv păstrat în fișier.")
     if d.get("incercari"):
         n = len(d["grile"])
@@ -682,8 +689,10 @@ def parti_termen(e, forme):
     for tok in TOK_PARTE.findall(d.split("→")[0]):
         t = tok.lstrip("(").rstrip(")")
         for c in ([re.sub(r"[()]", "", t), re.sub(r"\([^)]*\)", "", t)] if "(" in t else [t]):
-            p = forme.get(norm(c))
-            if p:
+            parti = forme.get(norm(c))
+            if parti:
+                # o formă comună mai multor părți (omonime): întâi partea din materia termenului
+                p = next((x for x in parti if x.get("materie") == e.get("materie")), parti[0])
                 ids.add(p["id"])
                 break
     return ids
@@ -695,7 +704,7 @@ def index_forme(reg):
     for e in reg:
         if e["tip"] == "parte":
             for x in ap.forme_parte(e["element"]):
-                f.setdefault(x, e)
+                f.setdefault(x, []).append(e)   # toate părțile cu forma; parti_termen alege după materie
     return f
 
 
@@ -704,7 +713,9 @@ def potriveste_materie(reg_tot, q):
     exact = [m for m in materii if norm(m) == norm(q)]
     if exact:
         return exact[0]
-    part = [m for m in materii if norm(q) in norm(m)]
+    # potrivire parțială doar pe cuvinte întregi: „Biologie” prinde „Biologie celulară”, nu și „Microbiologie”
+    vorbe = re.findall(r"\w+", norm(q))
+    part = [m for m in materii if vorbe and all(re.search(rf"(?<!\w){re.escape(v)}(?!\w)", norm(m)) for v in vorbe)]
     if len(part) > 1:
         sys.exit(f"EROARE: „{q}” se potrivește cu mai multe materii: {', '.join(part)}")
     return part[0] if part else None
@@ -881,6 +892,11 @@ def cmd_rezultat(dosar, args):
         if rez and not args.inlocuieste:
             sys.exit("EROARE: cheia are deja un rezultat. După `contest`, rulează din nou cu --inlocuieste.")
         if rez and args.inlocuieste:
+            schimbate = sorted(k for k in rez[-1]["inainte"]
+                               if (lex["elemente"].get(k) or {}).get("ultima") != rez[-1]["moment"])
+            if schimbate:
+                sys.exit(f"EROARE: după rezultatul din {rez[-1]['moment']}, progresul s-a schimbat (o rundă din aplicație "
+                         f"sau din altă cheie) la: {', '.join(schimbate)}. --inlocuieste l-ar șterge; nu am schimbat nimic.")
             for k, intr in rez[-1]["inainte"].items():
                 if intr is None:
                     lex["elemente"].pop(k, None)
@@ -894,7 +910,7 @@ def cmd_rezultat(dosar, args):
         for it in d["itemi"]:
             k = cheie_item(d, it)
             intr = lex["elemente"].get(k)
-            inainte[k] = dict(intr) if intr else None
+            inainte.setdefault(k, dict(intr) if intr else None)   # un termen repetat păstrează starea de dinaintea cheii
             tr, ok = it["treapta"], ev[it["nr"]]
             nou = dict(intr) if intr else {"element": it["termen"], "treapta": 1, "stapanit": None, "greseli_t3": 0}
             if tr == 3:
@@ -920,8 +936,14 @@ def cmd_rezultat(dosar, args):
                                "t3_total": t3_total, "t3_corecte": t3_cor, "t3_gresiti": t3_gresiti})
         rez.append({"moment": acum, "evaluare": {str(k): v for k, v in sorted(ev.items())}, "inainte": inainte})
         d["rezultate"] = rez
-        cale.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
-        scrie_lexic(dosar, lex)
+        cheia_veche = cale.read_bytes()
+        scrie_cheie(cale, d)
+        try:
+            scrie_lexic(dosar, lex)
+        except BaseException:
+            # lexicul nu s-a scris: cheia revine la forma dinainte, ca rezultatul să poată fi dat din nou
+            _apis().scrie_atomic(cale, cheia_veche)
+            raise
 
     print(f"Rezultat înregistrat: {sum(ev.values())}/{len(ev)} corecte" + (" (reluare)" if d.get("reluare") else ""))
     if t3_total and not d.get("reluare"):
@@ -1056,9 +1078,22 @@ def cmd_salveaza(dosar, args):
     acum = _dt.datetime.now()
     d["rang"] = str(d["rang"]).upper()
     d["salvata"] = acum.isoformat(timespec="seconds")
-    nume = f"{acum:%Y-%m-%d_%H%M%S}_{d['mod']}_{d['rang'].replace('!', 'plus')}_{slug(d.get('intindere') or d.get('material') or d['materie'])}.json"
-    tinta = dosar_chei(dosar) / nume
-    tinta.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+    baza = f"{acum:%Y-%m-%d_%H%M%S}_{d['mod']}_{d['rang'].replace('!', 'plus')}_{slug(d.get('intindere') or d.get('material') or d['materie'])}"
+    for n in range(1, 1000):   # două salvări în aceeași secundă primesc nume diferite; nicio cheie nu se suprascrie
+        nume = f"{baza}.json" if n == 1 else f"{baza}-{n}.json"
+        tinta = dosar_chei(dosar) / nume
+        try:
+            os.close(os.open(tinta, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644))
+            break
+        except FileExistsError:
+            continue
+    else:
+        sys.exit("EROARE: nu găsesc un nume liber pentru cheie. Nu am salvat nimic.")
+    try:
+        _apis().scrie_atomic(tinta, json.dumps(d, ensure_ascii=False, indent=2))
+    except BaseException:
+        tinta.unlink(missing_ok=True)
+        raise
     n = {"grile": lambda: len(d["grile"]), "lexic": lambda: len(d["itemi"]), "date": lambda: len(d["itemi"]),
          "redactare": lambda: 3, "oracol": lambda: 1}[d["mod"]]()
     print(f"Cheie salvată: {nume} ({d['mod']} {d['rang']}, {n} itemi). Conținutul nu se afișează.")
@@ -1249,7 +1284,13 @@ def uneste_itemii_bancii(d, exist, materie_de, *, capitol=False):
         for y in exist:
             by = {_nd(y["raspuns"])} | {_nd(a) for a in y.get("accepta", [])}
             if _nd(y["intrebare"]) == q:
-                if bune & by:
+                if bune & by and x.get("leg") != y.get("leg"):
+                    # aceeași formă, dar legată de alt termen (de obicei din altă materie): nu se unesc singure
+                    posibile.append(f"„{x['intrebare']}” ({x['id']}, legată de {x.get('leg')}) are aceeași întrebare și "
+                                    f"același răspuns ca {y['id']} ({materie_de.get(y['id'], d['materie'])}, modulul "
+                                    f"{y['modul']}, legată de {y.get('leg')}); rămân separate. Dacă e aceeași dată, "
+                                    f"pune „ref”: \"{y['id']}\"; altfel spune în întrebare la ce se referă")
+                elif bune & by:
                     gasit = y
                 else:
                     conflicte.append(f"„{x['intrebare']}”: aici „{x['raspuns']}”, la {materie_de.get(y['id'], d['materie'])}, modulul {y['modul']}: „{y['raspuns']}” ({y['id']})")

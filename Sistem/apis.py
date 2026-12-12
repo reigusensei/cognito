@@ -274,7 +274,9 @@ def potriveste_materie(reg, q):
     exact = [m for m in materii if norm(m) == norm(q)]
     if exact:
         return exact[0]
-    part = [m for m in materii if norm(q) in norm(m)]
+    # potrivire parțială doar pe cuvinte întregi: „Biologie” prinde „Biologie celulară”, nu și „Microbiologie”
+    vorbe = re.findall(r"\w+", norm(q))
+    part = [m for m in materii if vorbe and all(re.search(rf"(?<!\w){re.escape(v)}(?!\w)", norm(m)) for v in vorbe)]
     if len(part) > 1:
         sys.exit(f"EROARE: „{q}” se potrivește cu mai multe materii: {', '.join(part)}")
     return part[0] if part else None
@@ -540,6 +542,10 @@ def adauga_elemente(reg, d, *, doar_verifica=False, salveaza=None):
                     erori.append(f"{eticheta}: o completare spune ce aduce sursa nouă, în „sens”")
                 elif any(a.get("lot") == L for a in sursa.get("aparitii", [])) or sursa.get("lot") == L:
                     erori.append(f"{eticheta}: e deja în acest lot")
+                elif deja := next((a for a in sursa.get("aparitii", []) if norm(str(a.get("adaos", "")).split("] ", 1)[-1])
+                                   == norm(x["sens"])), None):
+                    erori.append(f"{eticheta}: completarea „{x['sens'].strip()}” e deja adăugată (lotul "
+                                 f"{str(deja.get('lot', '-')).rsplit('#', 1)[-1]}); scoate-o din bucată")
                 else:
                     completari.append((sursa, x["sens"].strip(), baza + i, x.get("sursa")))
                 continue
@@ -842,6 +848,32 @@ def cmd_lot(dosar, args):
             refacere=dosar if args.reface else None, salveaza=lambda reg: scrie_registru(dosar, reg))
 
 
+def referinte_externe(dosar, ids):
+    """Cine trimite la aceste id-uri Apis: datele din banca (date.json, „leg”) și cerințele din cognito.db („element”)."""
+    if not ids:
+        return []
+    sistem = Path(dosar) / "Sistem"
+    rez = []
+    banca = sistem / "date.json"
+    if banca.is_file():
+        for b in json.loads(banca.read_text(encoding="utf-8")).get("banci", []):
+            rez += [f"data {x.get('id')} → {x['leg']}" for x in b.get("itemi", []) if x.get("leg") in ids]
+    if (sistem / "cognito.db").is_file():
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import registru
+        try:
+            con = registru.deschide(Path(dosar), doar_citire=True)
+            try:
+                semne = ",".join("?" * len(ids))
+                rez += [f"cerința {r[0]} → {r[1]}" for r in
+                        con.execute(f"SELECT id, element FROM cerinte WHERE element IN ({semne}) ORDER BY id", sorted(ids))]
+            finally:
+                con.close()
+        except (registru.Eroare, registru.sqlite3.Error) as ex:
+            sys.exit(f"EROARE: nu pot citi cognito.db ca să văd ce trimite la elementele lotului ({ex}). Nu am schimbat nimic.")
+    return rez
+
+
 def lot_nou(reg, materie, surse, presupune, *, refacere=None, salveaza=None):
     reg.setdefault("loturi", {})
     materie = materie.strip()
@@ -859,6 +891,11 @@ def lot_nou(reg, materie, surse, presupune, *, refacere=None, salveaza=None):
             sys.exit(f"EROARE: materia „{materie}” n-are încă niciun lot.")
         L = lot_id(materie, cur["nr"])
         scoase = [e for e in reg["elemente"] if e.get("lot") == L]
+        legate = referinte_externe(refacere, {e["id"] for e in scoase})
+        if legate:
+            sys.exit(f"EROARE: lotul {cur['nr']} al materiei „{materie}” nu se golește: alte date trimit la elementele lui "
+                     f"({'; '.join(legate[:8])}{' …' if len(legate) > 8 else ''}). Dacă le scot, legăturile se rup. "
+                     "Corectează elementele cu `adauga` (completare) sau `completeaza`, fără să refaci lotul.")
         ramase = [e for e in reg["elemente"] if e.get("lot") != L]
         for e in ramase:
             ap = [a for a in e.get("aparitii", []) if a.get("lot") == L]
@@ -929,7 +966,12 @@ def cmd_loturi(dosar, args):
 
 
 def _cu_categorie(reg, materie=None):
-    return [e for e in reg["elemente"] if e["tip"] in ("termen", "notiune") and (not materie or norm(materie) in norm(e["materie"]))]
+    if materie:
+        m = potriveste_materie(reg, materie)
+        if not m:
+            sys.exit(f"EROARE: materia „{materie}” nu e în registru. Vezi `apis.py loturi`.")
+        materie = m
+    return [e for e in reg["elemente"] if e["tip"] in ("termen", "notiune") and (not materie or e["materie"] == materie)]
 
 
 def arata_categorii(el):
