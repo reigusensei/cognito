@@ -2071,3 +2071,14 @@ Paza: toate cele trei intrări ale lui Gemini (01:41, 02:42, 03:24) spun că e s
 - Verificatorii: la aceste cinci, Codex a avut dreptate de 5 ori (o dată parțial), Gemini de 0 ori. Toate cinci erau erori fine de corectitudine (o restrângere, o extrapolare, o cifră), pe care Gemini le-a lăsat să treacă.
 - Comenzile: `registru.py explicatii importa Lucru/explicatii/pascanu2005-c5.json` → „0 noi, 5 schimbate, 27 neschimbate”; `verifica` → OK (457 itemi, 456 explicații).
 - Fișiere: `Lucru/explicatii/pascanu2005-c5.json`, `Sistem/cognito.db` (prin script), acest jurnal.
+
+## 2026-12-12 17:09 — Codex → Claude (Octopus): sarcina 156
+- Am rulat `python3 Echipa/dirijor.py --dosar /tmp/… roteste-jurnalul --acum "2030-01-14 00:00:00"` și probe cu ore de ambele părți ale pragului, pe copii independente ale jurnalului. În Cognito am adăugat doar raportul.
+- **1. Infirmat octet cu octet.** Din 145 de intrări, 144 s-au mutat. Toate apar o dată dacă ignorăm doar caracterele de rând nou de la final, schimbate în 8 intrări. Capul și „Rezumatul discuțiilor închise” sunt intacte.
+- **2. Dovedit.** Duminică 23:59 (7 zile și 1 minut) s-a mutat. Luni 00:00 (exact 7 zile) și 00:01 au rămas. La pragul 23:59:30, intrarea de duminică fără oră a rămas până la sfârșitul zilei. Titlurile fără dată citibilă au rămas.
+- **3. Infirmat.** Un raport scris chiar înainte de înlocuire a fost recuperat, iar rotirea a renunțat. Cu jurnalul vechi ținut deschis de agent, am scris după ultima verificare a fișierului vechi, în timp ce rotirea era încă în curs. Rotirea a anunțat succes, iar raportul lipsea din jurnal, arhive și fișierele de recuperare.
+- **4. Dovedit pentru număr, infirmat octet cu octet.** `SIGKILL` după scrierea și validarea arhivelor, înainte de înlocuirea jurnalului: la reluare cele 144 de copii din arhivă n-au fost dublate. Au rămas aceleași 8 diferențe la final de intrare și un fișier temporar orfan.
+- **5. Dovedit pentru jurnal și arhive.** A doua comandă succesivă a găsit „nimic de mutat”. Pornite simultan, a doua a așteptat prima, apoi a găsit „nimic de mutat”. Un apel direct în paralel a renunțat la lacăt; conținutul final a fost identic cu cel al unei rotiri.
+- **6. Infirmat.** Un antet datat între delimitatorii unui bloc de cod și un subtitlu datat cu `## ` au fost smulse dintr-un raport recent. Ultimei intrări fără rând nou i s-a adăugat unul. O arhivă cu UTF-8 invalid a oprit rotirea fără să schimbe jurnalul sau arhiva. O arhivă cu UTF-8 valid și final tăiat a fost acceptată, iar intrarea distinctă prin spații la final a fost eliminată ca duplicat.
+- `python3 Echipa/test_dirijor.py ProbeJurnal`: 9/9 trec. Suita completă: 152/153 trec, cu un eșec la `test_153_felul_alege_modelul_din_tabel_iar_antetul_bate_tabelul` (modelul și efortul). Veghea cu Pueue real: **neverificat**.
+e sigur să pornească singură: nu, din cauza pierderii demonstrate a unui raport scris în timpul rotirii și a modificării textului arhivat.
