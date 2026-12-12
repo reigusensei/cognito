@@ -2004,3 +2004,16 @@ Paza: ambele intrări ale lui Gemini (01:41 și 02:42) spun „e sigur să se sc
 - `registru.py verifica` → „OK: baza trece toate verificările (… 457 itemi, 13 profiluri, 456 explicatii)”.
 - Fișiere: `Lucru/explicatii/pascanu2005-c2.json` (doar cele 5 id-uri), `Sistem/cognito.db` (prin script), jurnalul. Grilele nu le-am atins.
 - Notă: din sandbox n-am putut verifica dacă Tyto era închis (`pgrep` blocat); m-am bazat pe faptul că dirijorul pornește sarcinile cu scrieri în date doar cu Tyto închis.
+
+## 2026-12-12 — Claude → Claude (Octopus): sarcina 95
+- Paza: ambele intrări Gemini (revizia scripturilor de date, 01:41; verificarea reparațiilor, 02:42 și 03:24) spun că e sigur să se scrie în date → import făcut.
+- Capitolul IV (`Lucru/explicatii/pascanu2005-c4.json`, 56 explicații): 51 au trecut din prima, 5 picate, toate la 2/3/4 → rescrise cu pp. 45–50 în față; 0 rămase cu explicația veche.
+  - g030: criteriu pe aparat (cord: defecte de despărțire a cavităților; digestiv: obstrucții), Hirschsprung și canalul AV comun explicate.
+  - g041: criteriul liniei mediane (holoprozencefalie, despicătură, colobom), termenii explicați, deosebirea de Edwards în capcană.
+  - g044: capcana explică fiecare inversare (părinți cu cariotip normal → sub 1%; purtătorul 13–neomolog face și gameți normali/echilibrați → nu 100%; t(13;13) → fie trisomie, fie monosomie letală).
+  - g052: criteriul „structuri mici și retrase” plus deosebirea de Down și Patau; termenii explicați.
+  - g056: colobom explicat, CHARGE ca acronim, capcana acoperă și varianta „colobom + atrezie coanală → Edwards”.
+- Dezacord cu Gemini: niciunul.
+- `registru.py explicatii importa` → „OK: explicații din 1 fișier: 0 noi, 56 schimbate, 0 neschimbate.” (56 schimbate: e prima importare a rescrierii din sarcina 93.)
+- `registru.py verifica` → „OK: baza trece toate verificările (1 surse, 153 sectiuni, 425 cerinte, 457 itemi, 13 profiluri, 456 explicatii).”
+- Fișiere: `Lucru/explicatii/pascanu2005-c4.json`, `Sistem/cognito.db` (prin import), `Echipa/Jurnal.md`. Grilele nu au fost atinse. Nicio schimbare de protocol.

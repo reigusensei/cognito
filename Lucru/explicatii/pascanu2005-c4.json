@@ -146,8 +146,8 @@
 },
 {
 "id": "pascanu2005:c4:g030",
-"de_ce": "Cartea grupează malformațiile viscerale din Down pe aparate. Cardiovascular: defect septal atrial sau ventricular (orificiu în peretele dintre cavități), canal atrioventricular comun, persistența canalului arterial. Digestiv: atrezie (lumen absent) sau stenoză (îngustare) duodenală, boala Hirschsprung (megacolon), imperforație anală. Reproductiv: bărbații sunt sterili, femeile au fertilitate redusă.",
-"capcana": "Varianta reproductivă greșită inversează sexele: sterilitatea e la bărbați, fertilitatea redusă la femei."
+"de_ce": "Malformațiile viscerale din Down se țin minte după un criteriu pe aparat. La cord sunt defecte de despărțire a cavităților: defectul septal atrial sau ventricular (un orificiu în peretele dintre două cavități), canalul atrioventricular comun (lipsește centrul cordului, unde se întâlnesc pereții dintre atrii și dintre ventricule și unde stau valvele dintre atrii și ventricule) și persistența canalului arterial (vasul fetal dintre aortă și artera pulmonară rămâne deschis după naștere). La tubul digestiv sunt obstrucții: atrezia duodenală (duodenul fără lumen), stenoza duodenală (duodenul îngustat), imperforația anală (anusul închis) și boala Hirschsprung, în care unui segment de colon îi lipsesc celulele nervoase din perete, segmentul nu împinge conținutul mai departe, iar colonul de deasupra se dilată (megacolon). La aparatul reproducător, cartea spune că bărbații sunt sterili, iar femeile au fertilitate redusă.",
+"capcana": "Varianta reproductivă greșită inversează sexele. Femeile cu sindrom Down pot rămâne însărcinate, de aceea cartea vorbește la ele doar de fertilitate redusă; sterilitatea este a bărbaților."
 },
 {
 "id": "pascanu2005:c4:g031",
@@ -201,8 +201,8 @@
 },
 {
 "id": "pascanu2005:c4:g041",
-"de_ce": "Tabloul Patau din carte cuprinde: microcefalie cu defecte ale scalpului și suturi larg deschise; față cu microftalmie, colobom al irisului (o porțiune lipsă din iris) și despicătură labio-palatină; polidactilie postaxială, unghii înguste și convexe, călcâi proeminent „în piolet”; holoprozencefalie; malformații viscerale, între care displazie chistică renală și pancreatică și splină accesorie.",
-"capcana": "Hipoplazia sternală și dolicocefalia (craniu alungit) cu occiput proeminent sunt din Edwards; în Patau capul e mic (microcefalie), cu defecte ale scalpului."
+"de_ce": "Tabloul Patau se ține minte după defectele de linie mediană ale capului și feței, adică ale structurilor care se formează prin unirea celor două jumătăți ale embrionului pe mijloc. Holoprozencefalia înseamnă că creierul anterior nu se împarte în două emisfere. Despicătura labio-palatină este buza și cerul gurii rămase despicate. Colobomul irisului este o porțiune lipsă din iris, iar microftalmia înseamnă un glob ocular prea mic. La acestea se adaugă microcefalia (cap mic) cu defecte ale scalpului (zone fără piele) și suturi larg deschise. La membre apare polidactilia postaxială, un deget în plus pe marginea degetului mic, cu unghii înguste și convexe și călcâi proeminent. Între malformațiile viscerale sunt displazia chistică renală și pancreatică (chisturi multiple în locul țesutului normal al rinichiului și pancreasului) și splina accesorie (o a doua splină mică, în plus).",
+"capcana": "Hipoplazia sternală (stern mic, scurt) și dolicocefalia (craniu alungit) cu occiput proeminent sunt semnele de cap și torace ale sindromului Edwards. În Patau capul este mic, cu defecte ale scalpului, nu alungit."
 },
 {
 "id": "pascanu2005:c4:g042",
@@ -216,8 +216,8 @@
 },
 {
 "id": "pascanu2005:c4:g044",
-"de_ce": "Riscul de recurență depinde de cum a apărut trisomia 13. Trisomia liberă vine dintr-o eroare întâmplătoare la formarea unui gamet, deci riscul e sub 1%. Dacă un părinte poartă o translocație între 13 și un alt acrocentric, neomolog, riscul este de aproximativ 10%. Dacă poartă t(13;13), ambele brațe 13q stau pe același cromozom: fiecare gamet are fie ambele copii, fie niciuna, deci orice copil născut este trisomic (100%).",
-"capcana": "Variantele greșite schimbă între ele cele trei cifre. 100% ține doar de translocația între omologi, t(13;13), nu de cea cu un cromozom neomolog."
+"de_ce": "Riscul de recurență depinde de cariotipul părinților. Trisomia liberă vine dintr-o nondisjuncție întâmplătoare la formarea unui gamet, adică o pereche de cromozomi care nu se separă; părinții au cariotip normal, deci riscul pentru alt copil rămâne sub 1%. Dacă un părinte poartă o translocație între cromozomul 13 și un alt acrocentric, neomolog, el poate forma gameți normali, echilibrați sau dezechilibrați; numai o parte dintre ei dă un copil trisomic născut viu, de aceea riscul este de aproximativ 10%. Dacă poartă t(13;13), ambele brațe lungi ale cromozomului 13 stau pe același cromozom: fiecare gamet le are fie pe amândouă, fie pe niciunul, deci zigotul este trisomic sau monosomic, iar monosomia se pierde prin avort. De aceea orice copil născut este trisomic (100%).",
+"capcana": "Riscul de 10% este al unui părinte purtător, nu al trisomiei libere, unde părinții au cariotip normal și riscul rămâne sub 1%. Translocația 13–neomolog nu ajunge la 100%, pentru că purtătorul formează și gameți normali sau echilibrați. Nici t(13;13) nu are 10% sau sub 1%: între cromozomi omologi nu se poate forma un gamet normal."
 },
 {
 "id": "pascanu2005:c4:g045",
@@ -256,8 +256,8 @@
 },
 {
 "id": "pascanu2005:c4:g052",
-"de_ce": "Cartea descrie în Edwards o față cu microretrognatism (mandibulă mică și retrasă), urechi de faun, microftalmie, hipertelorism, ptoză palpebrală congenitală și cataractă. Malformațiile congenitale sunt cardiace, gastrointestinale, renale și criptorhidie (testicul necoborât în scrot), la care se adaugă herniile.",
-"capcana": "Macroglosia și petele Brushfield sunt din Down; la Edwards maxilarul inferior e mic (microretrognatism), nu limba mare."
+"de_ce": "La Edwards, cartea descrie o față cu structuri mici și retrase: microretrognatism (mandibulă mică și împinsă înapoi), microftalmie (glob ocular prea mic) și cataractă (cristalin opac). Se adaugă urechi de faun (urechi malformate, jos implantate, ascuțite în partea de sus), hipertelorism (ochi prea depărtați) și ptoză palpebrală congenitală (pleoapa superioară căzută de la naștere). Malformațiile viscerale sunt date pe organe, fără detaliu: cardiace, gastrointestinale, renale, criptorhidie (testicul necoborât în scrot) și hernii. Ce deosebește Edwards de celelalte trisomii sunt craniul alungit cu occiput proeminent și pumnul încleștat cu degetele încălecate, nu defectele de linie mediană din Patau.",
+"capcana": "Macroglosia (limba mare, care iese din gură) și petele Brushfield (pete albicioase pe marginea irisului) sunt semne de sindrom Down. La Edwards gura și mandibula sunt mici și retrase, nu limba mare."
 },
 {
 "id": "pascanu2005:c4:g053",
@@ -276,7 +276,7 @@
 },
 {
 "id": "pascanu2005:c4:g056",
-"de_ce": "Cartea dă două diagnostice diferențiale pentru Edwards. Artrogripoza are contracturi articulare multiple (articulații fixate, cu mișcări limitate) și degete încălecate, deci mâna seamănă cu cea din Edwards, dar restul malformațiilor lipsește. Asociația CHARGE are alt ansamblu: coloboame, malformații cardiace, atrezia coanelor (orificiile posterioare ale nasului închise), malformații ale urechilor și genito-urinare, retard de creștere.",
-"capcana": "Contracturile cu degete încălecate nu dovedesc singure Edwards, pentru că apar și în artrogripoză. Colobomul și atrezia coanelor țin de CHARGE, nu de artrogripoză."
+"de_ce": "Cartea dă două diagnostice diferențiale pentru Edwards. Artrogripoza are contracturi articulare multiple, adică articulații fixate în flexie, cu mișcare limitată, și degete încălecate: mâna seamănă cu cea din Edwards, dar restul malformațiilor lipsește. Asociația CHARGE are un alt ansamblu, pe care îl dau chiar literele numelui în engleză: coloboame (o porțiune lipsă dintr-o structură a ochiului, de exemplu din iris sau retină), malformații cardiace, atrezia coanelor (orificiile din spate ale nasului, spre faringe, sunt închise), retard de creștere, malformații genito-urinare și ale urechilor. Colobomul cu atrezia coanelor orientează deci spre CHARGE, iar contracturile fără alte malformații spre artrogripoză.",
+"capcana": "Colobomul și atrezia coanelor nu fac parte din tabloul Edwards descris în carte (acolo ochiul are microftalmie, cataractă și ptoză), deci nu susțin Edwards. Contracturile cu degete încălecate nu dovedesc singure Edwards, pentru că apar și în artrogripoză. Variantele care leagă colobomul de artrogripoză și contracturile izolate de CHARGE inversează cele două tablouri."
 }
 ]
