@@ -2795,8 +2795,9 @@ class Dirijor:
             sys.modules.setdefault("dirijor", sys.modules[__name__])   # mcp_cognito folosește acest modul
             sys.path.insert(0, str(SCRIPT.parent))
             import mcp_cognito
-            opreste = mcp_cognito.porneste_punte(panou)
-        except (OSError, ImportError, SyntaxError) as e:
+            # Sarcina 118: panoul ține panou.lock, deci un socket găsit la mcp.sock e străin și se înlocuiește.
+            opreste = mcp_cognito.porneste_punte(panou, inlocuieste=True)
+        except (OSError, ImportError, SyntaxError, ValueError) as e:      # ValueError: UTF-8 stricat în ~/.cognito/
             print(f"Panou: puntea MCP pentru Claude Desktop nu pornește: {e}", flush=True)
             return None
         print(f"Panou: puntea MCP ascultă în {mcp_cognito.dosar_punte_implicit()}", flush=True)

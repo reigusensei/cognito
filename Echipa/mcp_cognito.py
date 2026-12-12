@@ -26,6 +26,7 @@ import argparse
 from datetime import datetime
 import hmac
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -75,6 +76,8 @@ DOSAR_PUNTE = "~/.cognito"                  # sau COGNITO_PUNTE, citit la fiecar
 SCURGERE_CERERE_PUNTE = 16 * 1024 * 1024     # cât citește și aruncă din restul unei cereri prea mari
 LIMITA_CERERE_PUNTE = 1024 * 1024          # octeți; o ciornă are cel mult 100000 de caractere
 TIMP_CERERE_PUNTE = 30                      # secunde pentru citirea cererii
+LIMITA_APELURI = 8                          # sarcina 118: apeluri de unelte simultane prin stdio
+LIMITA_CONEXIUNI_PUNTE = 16                 # sarcina 118: conexiuni simultane la socketul punții
 # Sarcina 66 (revizia GPT): un mesaj stricat primește o eroare JSON-RPC, iar serverul continuă.
 LIMITA_MESAJ = 4 * 1024 * 1024              # octeți pe linie (o ciornă: 100000 de caractere, oricum escapate)
 ADANCIME_MAXIMA = 32                        # imbricarea obiectelor și listelor dintr-un mesaj
@@ -102,8 +105,19 @@ def problema_json(valoare):
 
 
 def id_valid(id_):
-    """JSON-RPC: identificatorul e șir, număr sau null."""
-    return id_ is None or isinstance(id_, str) or (isinstance(id_, (int, float)) and not isinstance(id_, bool))
+    """JSON-RPC: identificatorul e șir, număr finit sau null (sarcina 118: 1e999 ajunge inf)."""
+    if isinstance(id_, float):
+        return math.isfinite(id_)
+    return id_ is None or isinstance(id_, str) or (isinstance(id_, int) and not isinstance(id_, bool))
+
+
+def constanta_nefinita(nume):
+    """Sarcina 118: NaN și Infinity nu sunt JSON (RFC 8259); json.loads le-ar primi."""
+    raise ValueError(f"constantă nepermisă: {nume}")
+
+
+def json_strict(text):
+    return json.loads(text, parse_constant=constanta_nefinita)
 
 
 def linii_limitate(intrare, limita=LIMITA_MESAJ):
@@ -127,7 +141,7 @@ def decodeaza(linie):
     if linie is None:
         return None, Server.eroare(None, -32600, f"Mesaj prea mare (peste {LIMITA_MESAJ} octeți).")
     try:
-        mesaj = json.loads(linie)
+        mesaj = json_strict(linie)
     except (ValueError, RecursionError):            # UnicodeDecodeError e tot ValueError
         return None, Server.eroare(None, -32700, "JSON nevalid.")
     motiv = problema_json(mesaj)
@@ -512,9 +526,11 @@ class Server:
 
     def trimite(self, mesaj):
         try:
-            date = (json.dumps(mesaj, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+            date = (json.dumps(mesaj, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+                    + "\n").encode("utf-8")
         except UnicodeEncodeError:                  # surogat izolat într-un rezultat: escapat, tot JSON valid
-            date = (json.dumps(mesaj, ensure_ascii=True, separators=(",", ":")) + "\n").encode("ascii")
+            date = (json.dumps(mesaj, ensure_ascii=True, separators=(",", ":"), allow_nan=False)
+                    + "\n").encode("ascii")
         with self.scriere:
             self.iesire.write(date)
             self.iesire.flush()
@@ -528,7 +544,8 @@ class Server:
         unealta_ = DUPA_NUME.get(nume) if isinstance(nume, str) else None
         if unealta_ is None:
             return None
-        argumente = params.get("arguments") or {}
+        argumente = params.get("arguments")
+        argumente = {} if argumente is None else argumente   # sarcina 118: [], "", 0, false sunt tipuri greșite
         try:
             verifica_argumente(unealta_["inputSchema"], argumente)
             rezultat = self.c.apeleaza(nume, argumente)
@@ -549,7 +566,8 @@ class Server:
             return self.eroare(id_ if id_valid(id_) else None, -32600, "Cerere nevalidă.")
         if "id" not in mesaj:
             return None                             # notificare (initialized, cancelled…)
-        id_, metoda, params = mesaj["id"], mesaj["method"], mesaj.get("params") or {}
+        id_, metoda, params = mesaj["id"], mesaj["method"], mesaj.get("params")
+        params = {} if params is None else params
         if not id_valid(id_):
             return self.eroare(None, -32600, "id trebuie să fie șir, număr sau null.")
         if not isinstance(params, dict):
@@ -591,8 +609,15 @@ class Server:
         if r is not None:
             self.trimite(r)
 
+    def apel_in_fir(self, mesaj):
+        try:
+            self.trateaza(mesaj)
+        finally:
+            self.locuri.release()
+
     def ruleaza(self):
         fire = []
+        self.locuri = threading.BoundedSemaphore(LIMITA_APELURI)
         for linie in linii_limitate(self.intrare):
             if linie is not None and not linie.strip():
                 continue
@@ -602,7 +627,14 @@ class Server:
                 continue
             # Apelurile de unelte (o acțiune poate dura minute) rulează separat; restul, pe loc.
             if isinstance(mesaj, dict) and mesaj.get("method") == "tools/call":
-                fir = threading.Thread(target=self.trateaza, args=(mesaj,))
+                if not self.locuri.acquire(blocking=False):     # sarcina 118: fire limitate
+                    id_ = mesaj.get("id")
+                    if "id" in mesaj:
+                        self.trimite(self.eroare(id_ if id_valid(id_) else None, -32000,
+                                                 f"Prea multe apeluri deodată ({LIMITA_APELURI}); "
+                                                 "încearcă după ce se termină unul."))
+                    continue
+                fir = threading.Thread(target=self.apel_in_fir, args=(mesaj,))
                 fir.start()
                 fire.append(fir)
                 fire = [f for f in fire if f.is_alive()]
@@ -646,26 +678,51 @@ def dosar_punte(dosar=None):
     return dosar
 
 
-def instaleaza_punte(dosar=None):
-    """Pune (sau aduce la zi) copia punții, lista uneltelor și codul de acces; întoarce folderul."""
+def citeste_privat(cale, limita=16 * 1024 * 1024):
+    """Sarcina 118: conținutul lui `cale` dacă e un fișier obișnuit al tău, cu o singură legătură fizică și 0600;
+    altfel None. Nu urmează legături simbolice și nu se blochează pe un FIFO."""
+    try:
+        fd = os.open(cale, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except OSError:
+        return None
+    try:
+        st = os.fstat(fd)
+        if (not stat.S_ISREG(st.st_mode) or st.st_uid != os.getuid() or st.st_nlink != 1
+                or stat.S_IMODE(st.st_mode) != 0o600 or st.st_size > limita):
+            return None
+        bucati = []
+        while True:
+            bucata = os.read(fd, 1024 * 1024)
+            if not bucata:
+                return b"".join(bucati)
+            bucati.append(bucata)
+    except OSError:
+        return None
+    finally:
+        os.close(fd)
+
+
+def instaleaza_punte(dosar=None, cod=None):
+    """Pune (sau aduce la zi) copia punții, lista uneltelor și codul de acces; întoarce folderul. Un fișier care nu
+    e al tău, 0600, cu o singură legătură (legătură simbolică, FIFO, drepturi slăbite) se rescrie atomic. Cu `cod`,
+    acesta e scris ca nou cod de acces; fără, codul bun de pe disc rămâne."""
     dosar = dosar_punte(dosar)
     for nume, continut in (
             ("punte_mcp.py", PUNTE.read_bytes()),
             ("unelte.json", json.dumps({"versiuni": list(VERSIUNI), "serverInfo": SERVER_INFO,
                                         "instructions": INSTRUCTIUNI, "tools": UNELTE},
                                        ensure_ascii=False, indent=1).encode("utf-8"))):
-        try:
-            la_zi = (dosar / nume).read_bytes() == continut
-        except OSError:
-            la_zi = False
-        if not la_zi:
+        if citeste_privat(dosar / nume) != continut:
             scrie_privat(dosar / nume, continut)
-    try:
-        cod = (dosar / "cod").read_text(encoding="utf-8").strip()
-    except OSError:
-        cod = ""
-    if len(cod) < 32:
-        scrie_privat(dosar / "cod", (secrets.token_urlsafe(32) + "\n").encode())
+    if cod is None:
+        try:
+            cod = (citeste_privat(dosar / "cod", 4096) or b"").decode("utf-8").strip()
+        except ValueError:                          # UTF-8 stricat: cod nou
+            cod = ""
+        if len(cod) >= 32:
+            return dosar
+        cod = secrets.token_urlsafe(32)
+    scrie_privat(dosar / "cod", (cod + "\n").encode())
     return dosar
 
 
@@ -683,7 +740,11 @@ class CererePunte(socketserver.StreamRequestHandler):
             raspuns = self.server.raspunde(linie)
         except Exception as e:                      # o cerere stricată nu oprește firul cu o excepție nefinisată
             raspuns = {"eroare": f"Eroare internă: {type(e).__name__}."}
-        self.wfile.write((json.dumps(raspuns, ensure_ascii=True) + "\n").encode("ascii"))
+        try:
+            text = json.dumps(raspuns, ensure_ascii=True, allow_nan=False)
+        except ValueError:                          # sarcina 118: un rezultat cu NaN nu iese ca JSON nevalid
+            text = json.dumps({"eroare": "Rezultat cu număr nefinit."})
+        self.wfile.write((text + "\n").encode("ascii"))
         if len(linie) > LIMITA_CERERE_PUNTE:
             self.scurge()
 
@@ -706,28 +767,49 @@ class CererePunte(socketserver.StreamRequestHandler):
 
 
 class ServerPunte(socketserver.ThreadingUnixStreamServer):
+    """Sarcina 118: codul de acces stă în memorie (cel scris de porneste_punte la pornire), nu se recitește de pe
+    disc; conexiunile simultane sunt cel mult LIMITA_CONEXIUNI_PUNTE, peste ea refuz pe loc."""
     daemon_threads = True
 
-    def __init__(self, cale, cognito, cod_fisier, leaga=True):
+    def __init__(self, cale, cognito, cod, leaga=True):
         self.mcp = Server(cognito, None, None)
-        self.cod_fisier = Path(cod_fisier)
+        self.cod = cod
+        self.locuri = threading.BoundedSemaphore(LIMITA_CONEXIUNI_PUNTE)
         super().__init__(str(cale), CererePunte, bind_and_activate=leaga)
+
+    def process_request(self, request, client_address):
+        if not self.locuri.acquire(blocking=False):
+            try:
+                request.settimeout(1)
+                request.sendall(b'{"eroare": "Prea multe cereri deodat\\u0103."}\n')
+            except OSError:
+                pass
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self.locuri.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.locuri.release()
 
     def raspunde(self, linie):
         if len(linie) > LIMITA_CERERE_PUNTE:
             return {"eroare": "Cerere prea mare."}
         try:
-            cerere = json.loads(linie.decode("utf-8", errors="replace"))
+            cerere = json_strict(linie.decode("utf-8"))      # sarcina 118: UTF-8 stricat se refuză
         except (ValueError, RecursionError):
             cerere = {}
         if not isinstance(cerere, dict):
             cerere = {}
         if problema_json(cerere):
             return {"eroare": "Cerere nevalidă."}
-        try:
-            cod = self.cod_fisier.read_text(encoding="utf-8").strip()
-        except OSError:
-            cod = ""
+        cod = self.cod if isinstance(self.cod, str) and len(self.cod) >= 32 else ""
         trimis = cerere.get("cod")
         if not cod or not isinstance(trimis, str) or not hmac.compare_digest(trimis.encode(), cod.encode()):
             return {"eroare": "Cod lipsă sau greșit."}
@@ -738,26 +820,38 @@ class ServerPunte(socketserver.ThreadingUnixStreamServer):
         return {"rezultat": rezultat}
 
 
-def porneste_punte(panou, dosar=None):
+def porneste_punte(panou, dosar=None, inlocuieste=False):
     """În procesul panoului: instalează puntea și ascultă pe socketul ei, într-un fir separat. Întoarce o funcție
     de oprire (închide serverul și șterge socketul, dacă e tot al lui). Un socket rămas de la un panou oprit se
-    șterge; unul la care răspunde alt proces se lasă în pace (OSError)."""
-    dosar = instaleaza_punte(dosar)
+    șterge; unul la care răspunde alt proces se lasă în pace (OSError), afară de `inlocuieste`: panoul care ține
+    panou.lock e singurul legitim, deci orice socket găsit acolo e străin și se înlocuiește (sarcina 118).
+    Sarcina 118: fiecare pornire scrie un cod de acces nou, ținut în memoria serverului; puntea îl recitește la
+    fiecare apel, deci rămâne legată."""
+    cod = secrets.token_urlsafe(32)
+    dosar = instaleaza_punte(dosar, cod=cod)
     cale = dosar / "mcp.sock"
     if cale.exists() or cale.is_symlink():
         if not stat.S_ISSOCK(os.lstat(cale).st_mode):
             raise OSError(f"{cale} există și nu e un socket; nu-l ating.")
-        proba = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        try:
-            proba.settimeout(2)
-            proba.connect(str(cale))
-            raise OSError(f"Pe {cale} ascultă deja alt panou.")
-        except (ConnectionRefusedError, FileNotFoundError):
-            cale.unlink(missing_ok=True)
-        finally:
-            proba.close()
-    server = ServerPunte(cale, Cognito(panou.d.radacina, panou), dosar / "cod")
-    # Drepturile finale nu depind de umask; între bind și chmod, socketul e oricum în dosarul 0700.
+        if inlocuieste:
+            cale.unlink()
+        else:
+            proba = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            try:
+                proba.settimeout(2)
+                proba.connect(str(cale))
+                raise OSError(f"Pe {cale} ascultă deja alt panou.")
+            except (ConnectionRefusedError, FileNotFoundError):
+                cale.unlink(missing_ok=True)
+            finally:
+                proba.close()
+    # Sarcina 118: socketul se naște 0600 (umask 0177 la bind), nu doar după chmod. Panoul pornește puntea
+    # înaintea firelor lui, deci umask-ul (al întregului proces) nu atinge alte scrieri.
+    umask = os.umask(0o177)
+    try:
+        server = ServerPunte(cale, Cognito(panou.d.radacina, panou), cod)
+    finally:
+        os.umask(umask)
     os.chmod(cale, 0o600)
     inod = os.lstat(cale).st_ino
     threading.Thread(target=server.serve_forever, daemon=True).start()

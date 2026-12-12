@@ -5,7 +5,9 @@ servind apelurile cu codul din mcp_cognito.py.
 
 Unde sandboxul refuză ascultarea pe un socket (EPERM), proba cap-la-cap se sare, iar legătura punte–panou trece
 printr-un socketpair, cu aceeași cerere și același server."""
+import errno
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -87,6 +89,8 @@ class ProbePunte(unittest.TestCase):
             (binare / nume).chmod(0o700)
         # Sarcina 69: HOME de probă pe toată proba și fără COGNITO_PUNTE moștenit, ca nimic să nu ajungă în
         # ~/.cognito/ real, nici dintr-o scăpare.
+        self.binare = binare
+        self.cale_fara_claude = f"{binare}:/usr/bin:/bin"          # pgrep de probă: Claude Desktop e închis
         mediu = patch.dict(os.environ, {"PATH": f"{binare}:{os.environ['PATH']}", "COGNITO_FARA_ANUNT": "1",
                                         "COGNITO_FARA_PANOU": "1", "COGNITO_CODEXBAR": "", "HOME": str(self.home)})
         mediu.start()
@@ -104,11 +108,11 @@ class ProbePunte(unittest.TestCase):
         self.paza.write_text(PAZA, encoding="utf-8")
 
     # --- puntea ca proces --------------------------------------------------------------------
-    def porneste_puntea(self, *argumente):
+    def porneste_puntea(self, *argumente, script=None, cale="/usr/bin:/bin"):
         interzise = os.pathsep.join((str(self.dosar), str(ECHIPA), str(ECHIPA.parent)))
-        p = subprocess.Popen([PYTHON, "-I", str(self.paza), interzise, str(self.punte / "punte_mcp.py"),
+        p = subprocess.Popen([PYTHON, "-I", str(self.paza), interzise, str(script or self.punte / "punte_mcp.py"),
                               *argumente], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                             cwd=self.home, env={"HOME": str(self.home), "PATH": "/usr/bin:/bin"})
+                             cwd=self.home, env={"HOME": str(self.home), "PATH": cale})
 
         def opreste():
             p.stdin.close()
@@ -230,7 +234,9 @@ class ProbePunte(unittest.TestCase):
     def server_punte(self):
         cognito = mcp_cognito.Cognito(self.dosar, self.panou)
         self.assertIs(self.panou, cognito.panou)                              # același lacăt ca pagina
-        server = mcp_cognito.ServerPunte(self.punte / "mcp.sock", cognito, self.punte / "cod", leaga=False)
+        # Sarcina 118: codul stă în memoria serverului (cel scris de porneste_punte în cod).
+        cod = (self.punte / "cod").read_text().strip()
+        server = mcp_cognito.ServerPunte(self.punte / "mcp.sock", cognito, cod, leaga=False)
         self.addCleanup(server.server_close)
         return server
 
@@ -243,7 +249,13 @@ class ProbePunte(unittest.TestCase):
         # închidă, deci scrierea se termină și răspunsul vine fără ECONNRESET (pe Linux, un socket Unix închis
         # cu date necitite îi dă clientului ECONNRESET după răspuns).
         client.sendall(date)
-        client.shutdown(socket.SHUT_WR)
+        try:
+            client.shutdown(socket.SHUT_WR)
+        except OSError as e:
+            # Sarcina 118: cu codul în memorie, serverul răspunde și închide uneori înaintea acestui rând; pe
+            # macOS, shutdown dă atunci ENOTCONN. Răspunsul e deja în socket și se citește mai jos.
+            if e.errno != errno.ENOTCONN:
+                raise
         raspuns = b""
         while True:
             bucata = client.recv(65536)
@@ -276,7 +288,8 @@ class ProbePunte(unittest.TestCase):
             def __getattr__(self, nume):
                 return getattr(self.s, nume)
 
-        with patch.object(punte, "socket_nou", Client):
+        # Socketul nu există pe disc (sandboxul nu lasă ascultarea): verificarea lui se sare aici.
+        with patch.object(punte, "socket_nou", Client), patch.object(punte, "problema_socket", lambda: None):
             r = punte.apel_panou("stare", {"reimprospateaza": False})
             self.assertFalse(r["isError"], r)
             self.assertEqual("8", json.loads(r["content"][0]["text"])["de_decis"][0]["sarcina"])
@@ -302,6 +315,7 @@ class ProbePunte(unittest.TestCase):
             self.assertIn("Unealtă necunoscută", r["content"][0]["text"])
             # Cod greșit în punte: panoul refuză, nu execută.
             (self.tmp / "cod-gresit").write_text("x" * 43)
+            (self.tmp / "cod-gresit").chmod(0o600)
             with patch.object(punte, "COD", str(self.tmp / "cod-gresit")):
                 r = punte.apel_panou("opreste_coada", {})
             self.assertTrue(r["isError"])
@@ -319,11 +333,12 @@ class ProbePunte(unittest.TestCase):
         self.assertEqual({"eroare": "Cod lipsă sau greșit."}, self.trimite_brut(server, b"nu e json\n"))
         mare = json.dumps({"cod": cod, "unealta": "jurnal", "argumente": {"x": "a" * (2 * 1024 * 1024)}})
         self.assertEqual({"eroare": "Cerere prea mare."}, self.trimite_brut(server, mare.encode() + b"\n"))
-        (self.punte / "cod").unlink()                                          # fără fișier: nimic nu trece
+        # Sarcina 118: codul e cel din memorie; un cod pus între timp pe disc nu trece.
+        (self.punte / "cod").write_text("y" * 43 + "\n")
         self.assertEqual({"eroare": "Cod lipsă sau greșit."},
-                         self.trimite_brut(server, json.dumps({**actiune, "cod": ""}).encode() + b"\n"))
+                         self.trimite_brut(server, json.dumps({**actiune, "cod": "y" * 43}).encode() + b"\n"))
+        (self.punte / "cod").unlink()
         self.assertIsNone(self.panou.ultima)
-        (self.punte / "cod").write_text(cod + "\n")
         r = self.trimite_brut(server, json.dumps({"cod": cod, "unealta": "jurnal", "argumente": {"n": 1}}).encode()
                               + b"\n")
         self.assertFalse(r["rezultat"]["isError"], r)
@@ -338,7 +353,7 @@ class ProbePunte(unittest.TestCase):
                                             "env": {"PATH": "/usr/bin"}}}}
         config.write_text(json.dumps(vechi), encoding="utf-8")
         config.chmod(0o644)
-        p = self.porneste_puntea("--leaga")
+        p = self.porneste_puntea("--leaga", cale=self.cale_fara_claude)
         self.assertEqual(0, p.wait(timeout=30), p.stderr.read().decode())
         nou = json.loads(config.read_text(encoding="utf-8"))
         self.assertEqual({"command": PYTHON if PYTHON == "/usr/bin/python3" else nou["mcpServers"]["cognito"]
@@ -348,11 +363,11 @@ class ProbePunte(unittest.TestCase):
         self.assertEqual(vechi, json.loads(Path(f"{config}.inainte-de-punte").read_text()))
         self.assertEqual(0o644, stat.S_IMODE(config.stat().st_mode))
         config.write_text("{ stricat")
-        p = self.porneste_puntea("--leaga")
+        p = self.porneste_puntea("--leaga", cale=self.cale_fara_claude)
         self.assertEqual(1, p.wait(timeout=30))
         self.assertEqual("{ stricat", config.read_text())
         config.unlink()
-        p = self.porneste_puntea("--leaga")
+        p = self.porneste_puntea("--leaga", cale=self.cale_fara_claude)
         self.assertEqual(0, p.wait(timeout=30))
         self.assertEqual(["cognito"], list(json.loads(config.read_text())["mcpServers"]))
 
@@ -432,6 +447,323 @@ class ProbePunte(unittest.TestCase):
         eroare, text = self.unealta(p, "stare")
         self.assertTrue(eroare)
         self.assertTrue(text.startswith("Coada e oprită"), text)
+
+    # --- sarcina 118: revizia punții (observațiile lui Gemini) ---------------------------------
+    def test_118_2_instalarea_repara_fisierele_inlocuite(self):
+        """Fișierele din dosarul punții: legătură simbolică, drepturi slăbite, a doua legătură fizică, FIFO, cod
+        cu UTF-8 stricat. Toate se rescriu ca fișiere 0600 ale tale, fără să se atingă ținta și fără blocare."""
+        strain = self.tmp / "strain.json"
+        strain.write_bytes((self.punte / "unelte.json").read_bytes())          # conținut „la zi”, dar străin
+        (self.punte / "unelte.json").unlink()
+        (self.punte / "unelte.json").symlink_to(strain)
+        (self.punte / "punte_mcp.py").chmod(0o644)
+        os.link(self.punte / "cod", self.tmp / "cod-dublu")                      # a doua legătură fizică
+        def ruleaza():
+            mcp_cognito.instaleaza_punte(self.punte)
+        for pregateste in (lambda: None,
+                           lambda: ((self.punte / "cod").unlink(), (self.punte / "cod").write_bytes(b"\xff" * 40),
+                                    (self.punte / "cod").chmod(0o600)),
+                           lambda: ((self.punte / "cod").unlink(), (self.tmp / "cod-tinta").write_text("z" * 40),
+                                    (self.punte / "cod").symlink_to(self.tmp / "cod-tinta")),
+                           lambda: ((self.punte / "unelte.json").unlink(), os.mkfifo(self.punte / "unelte.json"))):
+            pregateste()
+            fir = threading.Thread(target=ruleaza, daemon=True)
+            fir.start()
+            fir.join(10)
+            self.assertFalse(fir.is_alive(), "instaleaza_punte s-a blocat")
+            for nume in ("punte_mcp.py", "unelte.json", "cod"):
+                st = os.lstat(self.punte / nume)
+                self.assertTrue(stat.S_ISREG(st.st_mode), nume)
+                self.assertEqual((0o600, 1), (stat.S_IMODE(st.st_mode), st.st_nlink), nume)
+            cod = (self.punte / "cod").read_text(encoding="utf-8").strip()
+            self.assertGreaterEqual(len(cod), 32)
+        self.assertEqual("z" * 40, (self.tmp / "cod-tinta").read_text())
+        self.assertNotEqual((self.tmp / "cod-dublu").read_text().strip(), (self.punte / "cod").read_text().strip())
+
+    def test_118_2_panoul_nu_cade_la_cod_stricat(self):
+        (self.punte / "cod").write_bytes(b"\xff" * 40)
+        with patch.object(mcp_cognito, "porneste_punte", side_effect=UnicodeDecodeError("utf-8", b"", 0, 1, "x")), \
+                patch.dict(os.environ, {"COGNITO_PUNTE": str(self.punte)}):
+            self.assertIsNone(self.d.porneste_punte(self.panou))                  # panoul merge mai departe
+
+    def apeluri_socket(self, punte):
+        """Clientul de probă: ține minte unde s-ar fi conectat puntea și ce ar fi trimis."""
+        apeluri = []
+
+        class Client:
+            def __init__(self, *a, **k):
+                pass
+
+            def settimeout(self, t):
+                pass
+
+            def connect(self, adresa):
+                apeluri.append(adresa)
+                raise ConnectionRefusedError(61, "refuzat")
+
+            def close(self):
+                pass
+        return apeluri, patch.object(punte, "socket_nou", Client)
+
+    def test_118_3_puntea_verifica_dosarul_codul_si_socketul(self):
+        punte = self.modul_punte()
+        apeluri, client = self.apeluri_socket(punte)
+        sock = self.punte / "mcp.sock"
+        cazuri = (
+            ("socket legătură simbolică", lambda: sock.symlink_to(self.tmp / "alt.sock")),
+            ("socket fișier obișnuit", lambda: sock.write_text("")),
+            ("dosar 0755", lambda: (sock.write_text(""), os.chmod(self.punte, 0o755))),
+            ("cod legătură simbolică", lambda: ((self.punte / "cod").rename(self.tmp / "cod-mutat"),
+                                               (self.punte / "cod").symlink_to(self.tmp / "cod-mutat"))),
+            ("cod 0644", lambda: (self.punte / "cod").chmod(0o644)))
+        for caz, strica in cazuri:
+            mcp_cognito.instaleaza_punte(self.punte)                              # pornește de la starea bună
+            for f in (sock, self.tmp / "cod-mutat"):
+                if f.is_symlink() or f.exists():
+                    f.unlink()
+            strica()
+            with client:
+                r = punte.apel_panou("stare", {})
+            self.assertTrue(r["isError"], caz)
+            self.assertIn("Puntea refuză", r["content"][0]["text"], caz)
+            self.assertEqual([], apeluri, caz)                                    # nimic trimis
+            os.chmod(self.punte, 0o700)
+        # Fără socket: panoul e oprit, mesajul obișnuit.
+        mcp_cognito.instaleaza_punte(self.punte)
+        sock.unlink(missing_ok=True)
+        with client:
+            self.assertTrue(punte.apel_panou("stare", {})["content"][0]["text"].startswith("Coada e oprită"))
+
+    def test_118_3_si_4_porneste_punte_cod_nou_si_umask(self):
+        """Fiecare pornire scrie un cod nou (0600) și îl dă serverului; socketul se leagă cu umask 0177."""
+        create = []
+
+        class ServerFals:
+            def __init__(self, cale, cognito, cod, leaga=True):
+                self.cod = cod
+                create.append((cod, os.umask(0o022)))
+                os.umask(create[-1][1])
+                Path(cale).write_text("")
+
+            def serve_forever(self):
+                pass
+
+            def shutdown(self):
+                pass
+
+            def server_close(self):
+                pass
+        with patch.object(mcp_cognito, "ServerPunte", ServerFals):
+            for _ in range(2):
+                opreste = mcp_cognito.porneste_punte(self.panou, self.punte)
+                cod = (self.punte / "cod").read_text().strip()
+                self.assertEqual(cod, create[-1][0])
+                self.assertGreaterEqual(len(cod), 32)
+                self.assertEqual(0o600, stat.S_IMODE((self.punte / "cod").stat().st_mode))
+                self.assertEqual(0o177, create[-1][1])
+                opreste()
+        self.assertNotEqual(create[0][0], create[1][0])
+
+    def test_118_3_socket_strain_inlocuit_de_panoul_cu_lacat(self):
+        if not poate_asculta(self.tmp):
+            self.skipTest("sandboxul refuză ascultarea pe un socket Unix (EPERM)")
+        strain = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        strain.bind(str(self.punte / "mcp.sock"))
+        strain.listen(1)
+        self.addCleanup(strain.close)
+        with self.assertRaises(OSError):
+            mcp_cognito.porneste_punte(self.panou, self.punte)
+        opreste = mcp_cognito.porneste_punte(self.panou, self.punte, inlocuieste=True)
+        self.addCleanup(opreste)
+        self.assertEqual(0o600, stat.S_IMODE(os.lstat(self.punte / "mcp.sock").st_mode))
+        p = self.porneste_puntea()
+        self.assertFalse(self.unealta(p, "jurnal", n=1)[0])
+
+    def test_118_5_copia_de_siguranta_privata_si_neatinsa(self):
+        config = self.home / "Library/Application Support/Claude/claude_desktop_config.json"
+        config.parent.mkdir(parents=True)
+        original = json.dumps({"mcpServers": {"altul": {"command": "node", "env": {"CHEIE": "secret"}}}})
+        config.write_text(original)
+        config.chmod(0o600)
+        copie = Path(f"{config}.inainte-de-punte")
+        for _ in range(2):
+            p = self.porneste_puntea("--leaga", cale=self.cale_fara_claude)
+            self.assertEqual(0, p.wait(timeout=30), p.stderr.read().decode())
+            self.assertEqual(original, copie.read_text())                        # a doua rulare n-o suprascrie
+            self.assertEqual(0o600, stat.S_IMODE(copie.stat().st_mode))
+        copie.unlink()
+        (self.tmp / "tinta").write_text("neatins")
+        copie.symlink_to(self.tmp / "tinta")
+        p = self.porneste_puntea("--leaga", cale=self.cale_fara_claude)
+        p.wait(timeout=30)
+        self.assertEqual("neatins", (self.tmp / "tinta").read_text())
+
+    def test_118_6_leaga_refuza_ce_poate_strica_configuratia(self):
+        config = self.home / "Library/Application Support/Claude/claude_desktop_config.json"
+        config.parent.mkdir(parents=True)
+        config.write_text('{"mcpServers": {}}')
+        # Din Desktop (copia din Echipa/, fără unelte.json): calea scrisă n-ar merge în Claude Desktop.
+        echipa = self.home / "Desktop/Cognito/Echipa"
+        echipa.mkdir(parents=True)
+        shutil.copy(self.punte / "punte_mcp.py", echipa / "punte_mcp.py")
+        p = self.porneste_puntea("--leaga", script=echipa / "punte_mcp.py", cale=self.cale_fara_claude)
+        self.assertEqual(1, p.wait(timeout=30))
+        self.assertEqual('{"mcpServers": {}}', config.read_text())
+        # Claude Desktop deschis (pgrep de probă îl găsește).
+        (self.tmp / "bin-deschis").mkdir()
+        (self.tmp / "bin-deschis/pgrep").write_text(f"#!{sys.executable}\nraise SystemExit(0)\n")
+        (self.tmp / "bin-deschis/pgrep").chmod(0o700)
+        p = self.porneste_puntea("--leaga", cale=f"{self.tmp / 'bin-deschis'}:/usr/bin:/bin")
+        self.assertEqual(1, p.wait(timeout=30))
+        self.assertIn("Claude Desktop", p.stderr.read().decode())
+        self.assertEqual('{"mcpServers": {}}', config.read_text())
+        # Configurația e legătură simbolică (și ruptă): rămâne legătură, ținta neatinsă.
+        tinta = self.tmp / "config-real.json"
+        tinta.write_text('{"mcpServers": {}}')
+        config.unlink()
+        config.symlink_to(tinta)
+        for _ in range(2):
+            p = self.porneste_puntea("--leaga", cale=self.cale_fara_claude)
+            self.assertEqual(1, p.wait(timeout=30))
+            self.assertTrue(config.is_symlink())
+            tinta.unlink(missing_ok=True)
+        config.unlink()
+        # Schimbată între citire și scriere (salvarea aplicației): nu se suprascrie.
+        config.write_text('{"mcpServers": {}}')
+        punte = self.modul_punte()
+        mkstemp = tempfile.mkstemp
+
+        def mkstemp_cu_salvare(*a, **k):
+            config.write_text('{"mcpServers": {}, "salvat": 1}')
+            return mkstemp(*a, **k)
+        with patch.object(punte, "claude_desktop_deschis", lambda: False), \
+                patch.object(punte.tempfile, "mkstemp", mkstemp_cu_salvare):
+            self.assertEqual(1, punte.leaga())
+        self.assertEqual('{"mcpServers": {}, "salvat": 1}', config.read_text())
+        self.assertEqual([config.name, f"{config.name}.inainte-de-punte"],
+                         sorted(x.name for x in config.parent.iterdir()))
+
+    def test_118_7_nan_si_infinity(self):
+        p = self.porneste_puntea()
+        def strict(text):
+            return json.loads(text, parse_constant=lambda c: self.fail(f"constantă {c} în ieșire"))
+        for date, cod in ((b'{"jsonrpc":"2.0","id":NaN,"method":"ping"}', -32700),
+                          (b'{"jsonrpc":"2.0","id":Infinity,"method":"ping"}', -32700),
+                          (b'{"jsonrpc":"2.0","id":1e999,"method":"ping"}', -32600),
+                          (b'{"jsonrpc":"2.0","id":1,"method":"ping","params":{"x":-Infinity}}', -32700)):
+            p.stdin.write(date + b"\n")
+            p.stdin.flush()
+            r = strict(p.stdout.readline())
+            self.assertEqual((cod, None), (r["error"]["code"], r["id"]), date)
+        self.assertFalse(self.modul_punte().id_valid(float("nan")))
+        self.assertFalse(mcp_cognito.id_valid(float("inf")))
+        server = self.server_punte()
+        cod = (self.punte / "cod").read_text().strip()
+        self.assertEqual({"eroare": "Cod lipsă sau greșit."}, self.trimite_brut(
+            server, ('{"cod": "%s", "unealta": "jurnal", "argumente": {"n": NaN}}\n' % cod).encode()))
+
+    def test_118_8_params_si_arguments_de_tip_gresit(self):
+        p = self.porneste_puntea()
+        for params in ([], "", 0, False):
+            r = self.cere(p, "ping", params)
+            self.assertEqual(-32602, r["error"]["code"], params)
+            self.assertIn("params", r["error"]["message"])
+        server = self.server_punte()
+        cod = (self.punte / "cod").read_text().strip()
+        for argumente in ([], "", 0, False):
+            r = self.trimite_brut(server, json.dumps({"cod": cod, "unealta": "jurnal", "argumente": argumente})
+                                  .encode() + b"\n")
+            self.assertTrue(r["rezultat"]["isError"], argumente)
+        r = mcp_cognito.Server(mcp_cognito.Cognito(self.dosar, self.panou), None, None).raspuns(
+            {"jsonrpc": "2.0", "id": 1, "method": "ping", "params": []})
+        self.assertEqual(-32602, r["error"]["code"])
+
+    def test_118_9_limitele(self):
+        punte = self.modul_punte()
+        apeluri, client = self.apeluri_socket(punte)
+        with client:                                                              # peste 1 MB: nici nu pleacă
+            r = punte.apel_panou("jurnal", {"x": "a" * (1024 * 1024 + 10)})
+        self.assertIn("Cerere prea mare", r["content"][0]["text"])
+        self.assertEqual([], apeluri)
+        # UTF-8 stricat în cererea către panou: refuzată, nu „reparată”.
+        server = self.server_punte()
+        cod = (self.punte / "cod").read_text().strip()
+        r = self.trimite_brut(server, b'{"cod": "' + cod.encode() + b'", "unealta": "jurnal", '
+                              b'"argumente": {"n": 1}, "x": "\xff"}\n')
+        self.assertNotIn("rezultat", r)
+        # Apeluri simultane în punte: peste limită, refuz pe loc, restul se termină.
+        poarta = threading.Event()
+        punte.LIMITA_APELURI = 2
+
+        def apel_lent(nume, argumente):
+            poarta.wait(10)
+            return {"content": [{"type": "text", "text": "gata"}], "isError": False}
+        iesire = IesireLinii()
+        mesaje = b"".join(json.dumps({"jsonrpc": "2.0", "id": i, "method": "tools/call",
+                                      "params": {"name": "stare", "arguments": {}}}).encode() + b"\n"
+                          for i in range(5))
+        with patch.object(punte, "apel_panou", apel_lent):
+            fir = threading.Thread(target=punte.Punte(io.BytesIO(mesaje), iesire).ruleaza)
+            fir.start()
+            iesire.asteapta(3)
+            poarta.set()
+            fir.join(10)
+        raspunsuri = {r["id"]: r for r in iesire.mesaje()}
+        self.assertEqual(5, len(raspunsuri))
+        self.assertEqual(3, sum("error" in r for r in raspunsuri.values()))
+        # La fel în serverul MCP din Echipa/.
+        poarta.clear()
+        iesire = IesireLinii()
+        srv = mcp_cognito.Server(mcp_cognito.Cognito(self.dosar, self.panou), io.BytesIO(mesaje), iesire)
+        with patch.object(mcp_cognito, "LIMITA_APELURI", 2), \
+                patch.object(srv, "apel_unealta", lambda params: apel_lent(None, None)):
+            fir = threading.Thread(target=srv.ruleaza)
+            fir.start()
+            iesire.asteapta(3)
+            poarta.set()
+            fir.join(10)
+        self.assertEqual(3, sum("error" in r for r in iesire.mesaje()))
+        # Conexiuni simultane la panou: peste limită, refuz pe loc.
+        poarta.clear()
+        server.locuri = threading.BoundedSemaphore(1)
+        clienti = []
+        with patch.object(server.mcp, "apel_unealta", lambda params: apel_lent(None, None)):
+            for _ in range(2):
+                client_, capat = socket.socketpair()
+                client_.sendall(json.dumps({"cod": cod, "unealta": "jurnal", "argumente": {}}).encode() + b"\n")
+                client_.shutdown(socket.SHUT_WR)
+                server.process_request(capat, "")
+                clienti.append(client_)
+            client_.settimeout(5)
+            self.assertIn(b"Prea multe", client_.recv(65536))
+            poarta.set()
+            clienti[0].settimeout(10)
+            self.assertIn(b"rezultat", clienti[0].recv(65536))
+        for c in clienti:
+            c.close()
+
+
+class IesireLinii:
+    """Ieșire de probă pentru Punte/Server: adună liniile scrise."""
+
+    def __init__(self):
+        self.date = b""
+        self.cond = threading.Condition()
+
+    def write(self, b):
+        with self.cond:
+            self.date += b
+            self.cond.notify_all()
+
+    def flush(self):
+        pass
+
+    def mesaje(self):
+        return [json.loads(x) for x in self.date.splitlines() if x.strip()]
+
+    def asteapta(self, n):
+        with self.cond:
+            assert self.cond.wait_for(lambda: self.date.count(b"\n") >= n, 10), self.date
 
 
 if __name__ == "__main__":
