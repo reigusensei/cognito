@@ -11,7 +11,7 @@
 },
 {
 "id": "pascanu2005:c2:g003",
-"de_ce": "Metodele indirecte obțin mitozele cultivând celulele în laborator. Cartea dă doar liste, iar criteriul de ținut minte este originea celulelor: celulele din sânge și din măduva hematogenă merg în cultură de scurtă durată, iar celulele din țesuturi (fibroblaste din biopsie de piele, fascii sau embrioni) și celulele fetale (din lichidul amniotic sau din vilozitățile coriale) merg în cultură de lungă durată.",
+"de_ce": "Metodele indirecte obțin mitozele cultivând celulele în laborator. Cartea dă doar liste, iar criteriul de ținut minte este sursa probei: limfocitele din sângele periferic și măduva osoasă hematogenă merg în cultură de scurtă durată, iar fibroblastele din țesut conjunctiv (obținute prin biopsie de piele, din fascii sau din embrioni) și celulele fetale (celulele epiteliale din lichidul amniotic, vilozitățile coriale) merg în cultură de lungă durată.",
 "capcana": "Măduva hematogenă stă la culturile scurte, împreună cu limfocitele din sânge, nu la cele lungi. Vârfurile de creștere ale plantelor (meristemele) au deja mitoze intense, deci se prelucrează direct, fără cultură."
 },
 {
@@ -31,7 +31,7 @@
 },
 {
 "id": "pascanu2005:c2:g007",
-"de_ce": "Colchicina, pe lângă blocarea mitozei, contractă cromozomii și accentuează separarea pe lungime a celor două cromatide, de aceea contururile devin clare: acesta e primul preparat. În concentrație mare și la expunere prelungită (durata obișnuită e de 2 ore), contracția devine extremă și cromozomii nu se mai pot recunoaște: acesta e al doilea preparat. Alte statmokinetice sunt Colcemidul, analog sintetic al colchicinei, și citostaticele vincristină și vinblastină.",
+"de_ce": "Colchicina, pe lângă blocarea mitozei, contractă cromozomii și accentuează separarea pe lungime a celor două cromatide, de aceea contururile devin clare: acesta e primul preparat. În concentrație mare și la expunere prelungită (durata obișnuită e de 2 ore), contracția devine extremă și cromozomii devin greu de recunoscut: acesta e al doilea preparat. Alte statmokinetice sunt Colcemidul, analog sintetic al colchicinei, și citostaticele vincristină și vinblastină.",
 "capcana": "Cromozomii foarte scurtați țin de colchicină, nu de soluția hipotonă. Hipotonizarea prea lungă dă alt tablou: celule rupte, cromozomi pierduți, cu aspect scămos și colorați greu."
 },
 {
@@ -66,7 +66,7 @@
 },
 {
 "id": "pascanu2005:c2:g014",
-"de_ce": "Trebuie despărțite două operații: numărarea cromozomilor, făcută în multe metafaze, și cariotiparea, adică așezarea în ordine a cromozomilor unei metafaze, făcută în câteva. Fără anomalii se numără 16–20 de metafaze și se cariotipează 2–3. La un mozaic (două linii celulare cu cariotip diferit în același individ) linia anormală poate fi rară, de aceea se numără minimum 30 de metafaze; când sunt mai multe clone, se fac cel puțin două cariotipuri pentru fiecare linie celulară.",
+"de_ce": "Trebuie despărțite două operații: numărarea cromozomilor, făcută în multe metafaze, și cariotiparea, adică așezarea în ordine a cromozomilor unei metafaze, făcută în câteva. Fără anomalii se numără 16–20 de metafaze și se cariotipează 2–3. Când se suspectează un mozaic (două linii celulare cu cariotip diferit în același individ), linia anormală poate fi rară, de aceea se numără minimum 30 de metafaze; când sunt mai multe clone, se fac cel puțin două cariotipuri pentru fiecare linie celulară.",
 "capcana": "Când există o anomalie de număr sau de structură se analizează mai multe metafaze anormale, nu normale: anomalia se descrie pe celulele care o poartă."
 },
 {
@@ -117,7 +117,7 @@
 {
 "id": "pascanu2005:c2:g024",
 "de_ce": "Cultura trebuie să hrănească limfocitele și să le țină sterile până la recoltarea mitozelor. Mediul de cultură, cel mai folosit fiind RPMI-1640, conține aminoacizi, vitamine și săruri minerale; se adaugă ser (fetal de vițel sau uman) și un antibiotic în concentrație bacteriostatică, adică una care oprește înmulțirea germenilor. pH-ul se menține între 6,8 și 7,2.",
-"capcana": "Intervalul 7,2–7,8 se alege dacă te gândești la pH-ul sângelui, ușor alcalin (în jur de 7,4). Cartea cere pentru cultura de limfocite intervalul 6,8–7,2, adică neutru spre ușor acid; 7,2 e limita de sus a acestui interval, nu cea de jos."
+"capcana": "Intervalul 7,2–7,8 se alege dacă te gândești la pH-ul sângelui, ușor alcalin (în jur de 7,4). Cartea cere pentru cultura de limfocite intervalul 6,8–7,2, adică în jurul neutralității (7), puțin sub și puțin peste; 7,2 e limita de sus a acestui interval, nu cea de jos."
 },
 {
 "id": "pascanu2005:c2:g025",
@@ -182,7 +182,7 @@
 {
 "id": "pascanu2005:c2:g037",
 "de_ce": "O sondă centromerică pentru cromozomul 21 dă câte un semnal pentru fiecare cromozom 21 din nucleu, deci numărul semnalelor e numărul de copii ale acestui cromozom. Normal sunt două; trei semnale susțin trisomia 21, adică un cromozom 21 în plus. Fiindcă FISH merge și pe nuclei interfazici, care nu se divid, rezultatul vine rapid, fără să mai fie nevoie de cariotip.",
-"capcana": "Sonda vede doar cromozomul 21, nu numără toți cromozomii nucleului. O sondă centromerică arată un cromozom întreg; microduplicația unui locus de pe braț se caută cu o sondă locus-specifică."
+"capcana": "Sonda vede doar cromozomul 21, nu numără toți cromozomii nucleului. O sondă centromerică marchează centromerul unui cromozom, deci dă câte un semnal pentru fiecare copie a cromozomului întreg; ea nu arată un segment de pe braț. Microduplicația unui locus se caută cu o sondă locus-specifică, la care două semnale pe același cromozom indică duplicația."
 },
 {
 "id": "pascanu2005:c2:g038",
@@ -201,7 +201,7 @@
 },
 {
 "id": "pascanu2005:c2:g041",
-"de_ce": "Cariotiparea spectrală (SKY) combină cinci sonde fluorescente diferite, iar un program de prelucrare a imaginilor dă fiecărui cromozom o culoare unică. Cinci fluorocromi, folosiți singuri sau în combinații, dau 31 de combinații posibile, destule pentru cele 24 de tipuri de cromozomi umani (22 de autozomi, X și Y).",
+"de_ce": "Cariotiparea spectrală (SKY) combină, după carte, cinci sonde fluorescente diferite, iar un program de prelucrare a imaginilor dă fiecărui cromozom o culoare unică. Cinci, folosite singure sau în combinații, dau 31 de combinații posibile, destule pentru cele 24 de tipuri de cromozomi umani (22 de autozomi, X și Y). Pentru examen rămâne forma cărții, „cinci sonde fluorescente”; în literatură, cei cinci sunt fluorocromii (coloranții fluorescenți) cu ale căror combinații se marchează sondele specifice fiecărui cromozom.",
 "capcana": "Două e numărul probelor de ADN comparate în CGH (pacient și martor), nu numărul sondelor din SKY. Trei sau patru fluorocromi ar da doar 7, respectiv 15 combinații, prea puține pentru 24 de cromozomi."
 },
 {
@@ -212,7 +212,7 @@
 {
 "id": "pascanu2005:c2:g043",
 "de_ce": "În CGH, ADN-ul pacientului (verde) și ADN-ul martor normal (roșu) se amestecă în cantități egale și concurează pentru aceleași regiuni de pe cromozomi normali. Unde pacientul are o regiune duplicată, ADN-ul lui e în plus și domină verdele. Unde pacientul are o deleție, ADN-ul martor e în plus și domină roșul.",
-"capcana": "Verdele apare peste tot, pentru că pacientul are ADN la fiecare locus; contează doar excesul față de roșu. Excesul de verde înseamnă câștig, nu deleție, iar excesul de roșu înseamnă pierdere, nu duplicație."
+"capcana": "Semnalul verde singur nu spune nimic: el apare pe toate regiunile pe care pacientul le are, iar concluzia vine doar din excesul față de roșu. Excesul de verde înseamnă câștig, nu deleție, iar excesul de roșu înseamnă pierdere, nu duplicație."
 },
 {
 "id": "pascanu2005:c2:g044",
@@ -231,12 +231,12 @@
 },
 {
 "id": "pascanu2005:c2:g047",
-"de_ce": "Lamele se compară după trei criterii separate: numărul de metafaze, dispersia cromozomilor și claritatea lor. Ele sunt independente pentru că depind de etape diferite ale preparării: numărul de metafaze ține de cât de bine s-au divizat celulele în cultură și de oprirea lor cu colchicină, dispersia (cât de departe stau cromozomii unii de alții) ține de hipotonizare și etalare, iar claritatea (cât de net se văd conturul și structura cromozomilor) ține de fixare și colorare. De aceea o lamă poate avea multe metafaze cu cromozomi neclari, iar alta puține metafaze, dar bine dispersate, în care cromozomii se deosebesc ușor.",
-"capcana": "Dispersia mai mare nu înseamnă claritate mai bună: dispersia spune doar cât de despărțiți sunt cromozomii, nu cât de net se văd, iar cromozomii împrăștiați pe o suprafață prea mare pot proveni din celule diferite, deci strică analiza. Nici claritatea bună a unui câmp nu spune câte metafaze are lama: numărul vine din cultură, claritatea din fixare și colorare."
+"de_ce": "Lamele se compară după trei criterii, evaluate separat: numărul de metafaze, dispersia cromozomilor (cât de departe stau unii de alții) și claritatea lor (cât de net se văd conturul și structura). Unul nu se deduce din altul, pentru că fiecare atârnă mai ales de alte etape ale preparării: numărul de metafaze, de diviziunea celulelor în cultură și de oprirea lor cu colchicină; dispersia, de hipotonizare și etalare; claritatea, de mai multe etape, de la colchicină (o contracție moderată clarifică conturul, una extremă îl strică) și hipotonizare (prelungită, dă cromozomi scămoși, greu colorabili) până la fixare și colorare. De aceea o lamă poate avea multe metafaze cu cromozomi neclari, iar alta puține metafaze, dar bine dispersate, în care cromozomii se deosebesc ușor.",
+"capcana": "Dispersia mai mare nu înseamnă claritate mai bună: dispersia spune doar cât de despărțiți sunt cromozomii, nu cât de net se văd, iar cromozomii împrăștiați pe o suprafață prea mare pot proveni din celule diferite, deci strică analiza. Nici claritatea bună a unui câmp nu spune câte metafaze are lama: numărul de metafaze se apreciază separat."
 },
 {
 "id": "pascanu2005:c2:g048",
-"de_ce": "Câmpul bun de analizat îndeplinește toate condițiile odată: grup coerent, adică cromozomi adunați, ca să fie sigur că vin din aceeași celulă; fără suprapuneri, ca fiecare cromozom să se vadă separat; și contururi clare, ca să i se poată aprecia forma.",
-"capcana": "Un avantaj nu compensează un defect: un câmp clar, dar împrăștiat între două grupuri, poate amesteca două celule; un grup compact cu mai mulți cromozomi suprapuși nu permite analiza fiecăruia; un grup bine dispersat, dar cu margini neclare, nu permite aprecierea formei. Un câmp cu multe structuri nu e mai bun dacă e neclar și are suprapuneri."
+"de_ce": "Câmpul bun de analizat îndeplinește toate condițiile odată: grup coerent, adică cromozomi strânși pe o suprafață mică, pentru că cei împrăștiați pe o suprafață prea mare pot proveni din două sau mai multe celule; suprapuneri absente sau cât mai puține, care să nu prindă mai mult de 2 cromozomi, ca fiecare cromozom să se vadă separat; și contururi clare, ca să i se poată aprecia forma.",
+"capcana": "Un avantaj nu compensează un defect: un câmp clar, dar împrăștiat între două grupuri, poate amesteca două celule; un grup compact cu mai mulți cromozomi suprapuși depășește suprapunerea tolerată și nu permite analiza fiecăruia; un grup bine dispersat, dar cu margini neclare, nu permite aprecierea formei. Un câmp cu multe structuri nu e mai bun dacă e neclar și are suprapuneri."
 }
 ]
