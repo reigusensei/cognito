@@ -1,282 +1,282 @@
 [
 {
 "id": "pascanu2005:c4:g001",
-"de_ce": "Mutația este o schimbare permanentă a ADN-ului, transmisă celulelor descendente: fie a secvenței de nucleotide, fie a aranjării unor segmente.",
-"capcana": "Schimbările temporare (condensarea cromatinei, cantitatea de ARN sau de proteină) nu modifică ADN-ul."
+"de_ce": "Cartea definește mutația ca o modificare permanentă a secvenței sau a aranjării moleculei de ADN, întâmplătoare și ereditară. Secvența este ordinea nucleotidelor; aranjarea este ordinea și poziția unor segmente mai mari de ADN. Ambele schimbă molecula de ADN însăși, de aceea se copiază la replicare și trec în celulele descendente.",
+"capcana": "Condensarea cromatinei și cantitatea de ARN sau de proteină arată cât și când se exprimă o genă, nu ce scrie în ADN. Sunt stări temporare, care lasă secvența ADN neschimbată, iar definiția cere o schimbare permanentă a ADN-ului."
 },
 {
 "id": "pascanu2005:c4:g002",
-"de_ce": "După compartimentul afectat, mutațiile sunt nucleare sau mitocondriale.",
-"capcana": "Ceilalți termeni răspund la alte criterii: genic după mărimea materialului afectat, genomial după numărul de cromozomi, omogen după distribuția în celule."
+"de_ce": "Criteriul este compartimentul celulei în care se află ADN-ul modificat. ADN-ul nuclear este cel din cromozomii nucleului; ADN-ul mitocondrial este molecula mică, circulară, din mitocondrii. Pe acest criteriu există doar două clase: mutații nucleare și mutații mitocondriale.",
+"capcana": "Genic, genomial și omogen sunt clase reale, dar din alte clasificări: genic după cât material e afectat (o genă), genomial după numărul de cromozomi, omogen după câte celule poartă mutația. Niciuna nu spune în ce compartiment se află ADN-ul."
 },
 {
 "id": "pascanu2005:c4:g003",
-"de_ce": "Criteriul este cât material e afectat. O pereche de nucleotide: mutație genică punctiformă. Un segment de cromozom: mutație cromozomială structurală. Un cromozom întreg în plus: mutație genomială. Ultimele două formează anomaliile cromozomiale.",
-"capcana": "Un cromozom întreg în plus este mutație genomială, chiar dacă genele lui sunt normale."
+"de_ce": "Criteriul este cât de mare e materialul nuclear afectat. O genă sau doar o pereche de nucleotide: mutație genică (cea de o singură pereche se numește punctiformă). Un segment de cromozom pierdut, câștigat sau rearanjat: mutație cromozomială, numită și anomalie structurală. Numărul de cromozomi schimbat (un cromozom întreg sau seturi întregi): mutație genomială. Mutațiile cromozomiale și genomiale se numesc împreună anomalii cromozomiale.",
+"capcana": "Un cromozom întreg în plus rămâne mutație genomială chiar dacă genele de pe el sunt normale: clasa se stabilește după numărul de cromozomi, nu după secvența lor. Structural înseamnă un segment rearanjat, nu un cromozom întreg în plus."
 },
 {
 "id": "pascanu2005:c4:g004",
-"de_ce": "Mutațiile genice apar cu frecvența de 10⁻⁶ pe locus pe generație, iar cele cromozomiale (structurale) cu 10⁻⁴ pe diviziune.",
-"capcana": "Atenție la unitate: pe locus și generație la cele genice, pe diviziune la cele cromozomiale. Pentru mutațiile genomiale valoarea este 10⁻²."
+"de_ce": "Cartea dă trei frecvențe, iar ordinea lor urmează mărimea materialului afectat: genomiale 10⁻² pe diviziune, cromozomiale (structurale) 10⁻⁴ pe diviziune, genice 10⁻⁶ pe locus pe generație. Locusul este locul unei gene pe cromozom, de aceea frecvența genică se raportează la o genă anume, transmisă de la o generație la alta, nu la o diviziune celulară.",
+"capcana": "10⁻⁴ este frecvența mutațiilor cromozomiale, nu a celor genomiale (10⁻²). 10⁻⁶ aparține mutațiilor genice și merge doar cu unitatea „pe locus pe generație”: „10⁻⁶ pe diviziune” sau „cromozomiale 10⁻⁶” amestecă două rânduri ale clasificării."
 },
 {
 "id": "pascanu2005:c4:g005",
-"de_ce": "Se răspunde pe două axe. Ce s-a schimbat: numărul de cromozomi întregi, deci mutație genomială. Unde: doar într-o linie celulară, deci mozaic.",
-"capcana": "Omogen înseamnă toate celulele organismului, nu toate celulele unei linii."
+"de_ce": "Grila cere două clasificări diferite. După mărimea materialului: o copie în plus a unui cromozom întreg schimbă numărul de cromozomi, deci e mutație genomială (o aneuploidie). După numărul de celule afectate: dacă o linie celulară are cromozomul în plus și alta e normală, diploidă, mutația e în mozaic; omogenă ar fi dacă toate celulele organismului l-ar avea.",
+"capcana": "Omogenitatea se judecă pe tot organismul: faptul că linia anormală e uniformă nu face mutația omogenă. Un cromozom întreg în plus nu e mutație genică (nu s-a schimbat secvența unei gene) și nici structurală (niciun segment nu e rearanjat); proporția inegală a liniilor nu spune nimic despre structura cromozomilor."
 },
 {
 "id": "pascanu2005:c4:g006",
-"de_ce": "Setul haploid are 23 de cromozomi, cel diploid 46. Un set în plus dă triploidie (69), două seturi în plus dau tetraploidie (92).",
-"capcana": "69 înseamnă un singur set în plus, nu două."
+"de_ce": "Un set haploid (n) conține câte un exemplar din fiecare cromozom: 23. Celula normală e diploidă (2n = 46), adică are două seturi. Poliploidia adaugă seturi întregi: un set în plus dă triploidie (3n = 69), două seturi în plus dau tetraploidie (4n = 92).",
+"capcana": "69 = 46 + 23, adică un singur set în plus; două seturi în plus duc la 92."
 },
 {
 "id": "pascanu2005:c4:g007",
-"de_ce": "Triploidia apare când un părinte aduce două seturi. Două seturi paterne (diandrie): un spermatozoid diploid sau doi spermatozoizi haploizi. Două seturi materne (diginie): un ovul diploid.",
-"capcana": "Gametul diploid este cel care aduce setul în plus: ovulul diploid dă seturi materne, nu paterne."
+"de_ce": "Triploidia (3n = 69) cere ca zigotul să primească trei seturi, deci unul dintre părinți contribuie cu două. Două seturi paterne apar fie când un ovul e fecundat de doi spermatozoizi (dispermie, cauza cea mai frecventă după carte), fie printr-un spermatozoid diploid, rezultat dintr-o eroare meiotică (diandrie). Două seturi materne apar printr-un ovul diploid fecundat de un spermatozoid normal (diginie).",
+"capcana": "Setul în plus vine de la gametul diploid: ovulul diploid aduce două seturi materne, spermatozoidul diploid aduce două seturi paterne. Variantele greșite atribuie seturile celuilalt părinte."
 },
 {
 "id": "pascanu2005:c4:g008",
-"de_ce": "Tetraploidia apare de obicei prin dublarea întregului complement la prima mitoză a zigotului: 46 devine 92.",
-"capcana": "Un gamet diploid plus unul haploid, sau doi spermatozoizi, dau trei seturi, nu patru. Nondisjuncția unui cromozom schimbă o pereche, nu seturi întregi."
+"de_ce": "Tetraploidia (4n = 92) apare de obicei prin endoreduplicare la prima diviziune a zigotului: cromozomii se dublează, dar celula nu se divide, așa că cei 46 de cromozomi devin 92. Atât de mult material în plus produce anomalii letale, de aceea sarcina se pierde foarte precoce, în primele săptămâni.",
+"capcana": "Un gamet diploid cu unul haploid, sau doi spermatozoizi cu un ovul, dau 2 + 1 sau 1 + 1 + 1 seturi, adică triploidie, nu tetraploidie. Nondisjuncția sau pierderea anafazică a unui singur cromozom schimbă o singură pereche (aneuploidie), nu adaugă seturi întregi."
 },
 {
 "id": "pascanu2005:c4:g009",
-"de_ce": "Se numără copiile dintr-o singură pereche: una este monosomie (2n−1), trei trisomie (2n+1), patru tetrasomie (2n+2), cinci pentasomie (2n+3).",
-"capcana": "Patru copii ale unui singur cromozom înseamnă tetrasomie. Tetraploidia înseamnă patru seturi complete."
+"de_ce": "Aneuploidia schimbă numărul de copii dintr-o singură pereche, celelalte perechi rămânând cu câte două. Numele spune câte copii are perechea: monosomie 1 (2n−1), trisomie 3 (2n+1), tetrasomie 4 (2n+2), pentasomie 5 (2n+3). Formula adaugă la 2n doar diferența față de cele două copii normale.",
+"capcana": "Tetrasomia (patru copii ale unui singur cromozom, 2n+2 = 48) nu e tetraploidie (patru seturi întregi, 4n = 92). Terminația „-somie” privește un cromozom, „-ploidie” privește seturi întregi."
 },
 {
 "id": "pascanu2005:c4:g010",
-"de_ce": "Trisomiile complete viabile sunt cele autozomale 21, 18, 13 și 8 și cele gonozomiale XXX, XXY și XYY.",
-"capcana": "Monosomia X este viabilă, dar este monosomie, nu trisomie."
+"de_ce": "Cartea spune că majoritatea trisomiilor complete (un cromozom întreg în plus) sunt letale și dă excepțiile: autozomale 21, 18, 13 și 8; gonozomiale (ale cromozomilor sexuali) XXX, XXY și XYY. Trisomiile gonozomiale sunt tolerate mai bine pentru că X-urile în plus se inactivează, iar Y are puține gene. Pentru examen, lista cărții include trisomia 8; în literatură, trisomia 8 compatibilă cu viața este aproape întotdeauna în mozaic.",
+"capcana": "Monosomia X este într-adevăr viabilă, dar este o monosomie (o copie lipsă), nu o trisomie, deci nu intră în această listă."
 },
 {
 "id": "pascanu2005:c4:g011",
-"de_ce": "În meioza I se separă omologii; dacă merg la același pol, este nondisjuncție cromozomială. În meioza II se separă cromatidele surori; dacă merg la același pol, este nondisjuncție cromatidiană. Întârzierea anafazică poate apărea în oricare diviziune.",
-"capcana": "În meioza I este normal ca surorile să rămână împreună. Omologii nu se mai separă în meioza II."
+"de_ce": "În meioza I se separă cromozomii omologi (cei doi ai unei perechi, unul de la fiecare părinte); dacă merg la același pol, e nondisjuncție cromozomială. În meioza II se separă cromatidele surori (cele două copii identice ale aceluiași cromozom, unite la centromer); dacă merg la același pol, e nondisjuncție cromatidiană. Întârzierea anafazică înseamnă că un cromozom rămâne în urmă și se pierde; poate apărea în ambele diviziuni. Toate dau gameți cu un cromozom în minus sau în plus, deci, după fecundare, o aneuploidie în toate celulele.",
+"capcana": "În meioza I e normal ca cromatidele surori să rămână împreună, deci nu e o eroare. În meioza II omologii sunt deja separați, așa că acolo nu mai poate apărea nondisjuncție cromozomială."
 },
 {
 "id": "pascanu2005:c4:g012",
-"de_ce": "Gametul normal aduce o copie. Cu un gamet n+1 rezultă trei copii: trisomie (2n+1). Cu un gamet n−1 rezultă una: monosomie (2n−1).",
-"capcana": "Nu rezultă nici nulisomie, nici tetrasomie. Un cromozom în plus nu este un set în plus, deci nu e triploidie."
+"de_ce": "Eroarea meiotică produce un gamet cu un cromozom în minus (n−1) sau în plus (n+1). Gametul normal aduce o singură copie a acelui cromozom, iar copiile se adună. 0 + 1 = 1 copie: monosomie (2n−1). 2 + 1 = 3 copii: trisomie (2n+1).",
+"capcana": "Nulisomia (2n−2, nicio copie) ar cere ca ambii gameți să nu aibă cromozomul, iar tetrasomia (2n+2) ar cere două copii în plus. Triploidia înseamnă un set întreg de 23 în plus, nu un singur cromozom."
 },
 {
 "id": "pascanu2005:c4:g013",
-"de_ce": "În trisomiile viabile, originea este maternă în 90–95% din cazuri. Excepții: XYY este întotdeauna paternă, iar monosomia X este paternă în peste 50% din cazuri. În trisomia 21, aproape 75% din cazuri vin din meioza I.",
-"capcana": "Cele 75% țin de meioza I, nu de meioza II."
+"de_ce": "Procentele răspund la două întrebări diferite. Care părinte: în trisomiile viabile eroarea e maternă în 90–95% din cazuri, cu două excepții. XYY e 100% paternă, pentru că mama nu are cromozom Y, deci ambii Y vin de la tată; monosomia X e de origine paternă în peste 50% din cazuri. Care diviziune: cel mai des e afectată meioza I, în aproape 75% din cazurile de trisomie 21.",
+"capcana": "Cele 75% țin de meioza I, nu de meioza II. Nu amesteca cifrele: 90–95% răspunde la „care părinte”, 75% la „care diviziune”."
 },
 {
 "id": "pascanu2005:c4:g014",
-"de_ce": "Zigotul pornește trisomic. Într-o ramură se pierde copia în plus din perechea trisomică, iar acea ramură revine la 2n. Cealaltă ramură păstrează copia. Rezultă mozaicul 2n+1/2n.",
-"capcana": "Trebuie să se piardă chiar cromozomul în plus și doar într-o ramură. Dacă se pierde peste tot înainte de separare, nu mai e mozaic."
+"de_ce": "Salvarea trisomiei înseamnă că organismul încearcă să corecteze trisomia pierzând cromozomul în plus. Zigotul e 2n+1; dacă într-o ramură de celule se pierde o copie chiar din perechea trisomică, acea ramură revine la 2n, iar cealaltă rămâne 2n+1. Corecția incompletă dă mozaicul 2n+1/2n.",
+"capcana": "Dacă cromozomul în plus se pierde din toate celulele înainte de separarea ramurilor, nu mai rămâne o linie trisomică, deci nu e mozaic; dacă nu se pierde nicăieri, toate celulele rămân trisomice. Un cromozom în plus din altă pereche creează un nou surplus, nu readuce perechea afectată la două copii."
 },
 {
 "id": "pascanu2005:c4:g015",
-"de_ce": "Singura monosomie viabilă este cea a cromozomului X. Tetrasomiile și pentasomiile descrise sunt ale cromozomilor sexuali.",
-"capcana": "XXX este trisomie, nu tetrasomie. Tetrasomie nu înseamnă tetraploidie."
+"de_ce": "Cartea dă două reguli separate. Monosomiile sunt mai grave decât trisomiile, iar singura monosomie viabilă la om este cea a cromozomului X. Tetrasomiile și pentasomiile (patru sau cinci copii ale unui cromozom) se descriu numai la cromozomii sexuali, unde X-urile în plus se inactivează.",
+"capcana": "XXX are trei X, deci e trisomie, nu tetrasomie. O tetrasomie (o pereche cu patru copii) nu devine tetraploidie (patru seturi întregi) indiferent de totalul cromozomilor. Faptul că trisomia unui autozom e viabilă nu face viabilă și monosomia lui."
 },
 {
 "id": "pascanu2005:c4:g016",
-"de_ce": "Mozaicul apare după fecundare, prin erori ale mitozei: nondisjuncție cromatidiană, întârziere anafazică sau pierderea cromozomului în plus doar în unele linii ale unui embrion trisomic.",
-"capcana": "O eroare din meioza părintelui dă un gamet anormal, deci la început o formă omogenă, nu mozaic."
+"de_ce": "Mozaicul înseamnă două linii celulare diferite în același organism, deci eroarea apare după fecundare, într-o mitoză, și ajunge doar în celulele care descind din celula greșită. Cartea dă trei căi: nondisjuncția cromatidiană în mitoză, întârzierea anafazică în mitoză și pierderea cromozomului în plus doar în unele celule ale unui embrion trisomic.",
+"capcana": "O nondisjuncție în meioza unui părinte (I sau II) produce un gamet anormal înainte de fecundare: zigotul pornește anormal și toate celulele moștenesc anomalia, adică forma omogenă. Singură, ea nu explică mozaicul."
 },
 {
 "id": "pascanu2005:c4:g017",
-"de_ce": "Se pornește de la 1:240. De zece ori mai rar: 1:2400 pentru trisomia 18. De două ori mai rar decât atât: 1:4800 pentru trisomia 13.",
-"capcana": "Mai rar înseamnă numitor mai mare. Celelalte triplete sunt din alte grupe de vârstă sau au coloanele inversate."
+"de_ce": "Prevalența 1:x înseamnă un caz la x nașteri, deci „de zece ori mai rar” înseamnă un numitor de zece ori mai mare. Pornind de la 1:240 pentru trisomia 21, trisomia 18 este 1:2400, iar trisomia 13, de două ori mai rară decât ea, este 1:4800. Este rândul 35–39 de ani din tabelul 2.",
+"capcana": "Mai rar înseamnă numitor mai mare, nu mai mic. 1:240, 1:4800, 1:2400 inversează trisomiile 18 și 13; celelalte triplete sunt din alte rânduri ale tabelului (30–34 sau 40–44 de ani), iar 1:1600 este trisomia 13 la 40–44 de ani."
 },
 {
 "id": "pascanu2005:c4:g018",
-"de_ce": "La 1:x, x mai mic înseamnă prevalență mai mare. În fiecare grupă de vârstă, trisomia 21 este mai frecventă decât 18, iar 18 mai frecventă decât 13. Toate trei cresc cu vârsta mamei.",
-"capcana": "Ordinea dintre cele trei nu se schimbă cu vârsta."
+"de_ce": "La 1:x, cu cât x e mai mic, cu atât boala e mai frecventă. În fiecare rând al tabelului 2, trisomia 21 are numitorul cel mai mic și trisomia 13 pe cel mai mare (de exemplu 1:240, 1:2400, 1:4800 la 35–39 de ani), deci ordinea 21 > 18 > 13 se păstrează. În fiecare coloană numitorii scad de la grupa 15–19 la grupa 45–49 de ani, deci toate trei cresc cu vârsta mamei.",
+"capcana": "Vârsta crește toate trei prevalențele, dar nu schimbă ordinea dintre ele. Cine citește un numitor mare ca frecvență mare ajunge să creadă că trisomia 13 o întrece pe 21."
 },
 {
 "id": "pascanu2005:c4:g019",
-"de_ce": "Se compară numitorii. Trisomia 21: 240/70. Trisomia 18: 2400/700, același raport (circa 3,4). Trisomia 13: 4800/1600 = 3, adică se triplează.",
-"capcana": "Același factor de creștere nu înseamnă aceeași prevalență. Factorul trisomiei 13 este cel mai mic, nu cel mai mare."
+"de_ce": "De câte ori crește prevalența se află împărțind numitorul vechi la cel nou. Trisomia 21: 240/70 ≈ 3,4. Trisomia 18: 2400/700 ≈ 3,4, același factor, pentru că ambii numitori sunt de zece ori mai mari decât la 21. Trisomia 13: 4800/1600 = 3, adică se triplează.",
+"capcana": "Același factor de creștere nu înseamnă aceeași prevalență: la 40–44 de ani trisomia 21 e 1:70, iar trisomia 18 e 1:700, de zece ori mai rară. Factorul trisomiei 13 (3) e cel mai mic dintre cele trei, nu cel mai mare, iar factorul trisomiei 18 e egal cu al trisomiei 21, nu de zece ori mai mare."
 },
 {
 "id": "pascanu2005:c4:g020",
-"de_ce": "Contează cantitatea de material, nu doar numărul de cromozomi. Un cromozom liber în plus dă 47 de cromozomi. Materialul în plus atașat prin translocație dă trisomie la 46 de cromozomi. Un segment în plus dă trisomie parțială și poate veni dintr-o remaniere a unui părinte.",
-"capcana": "46 de cromozomi nu exclude trisomia. Un cromozom 18 întreg în plus este formă liberă, nu parțială."
+"de_ce": "Sindromul depinde de cantitatea de material în plus, nu de numărul total de cromozomi. Un cromozom liber (separat) în plus dă 47: 47,XX,+13 este trisomia 13 liberă. Dacă materialul în plus al cromozomului 21 e lipit de alt cromozom printr-o translocație, totalul rămâne 46, dar trisomia există. Dacă doar un segment din 18 e în plus, e o trisomie parțială, care poate veni de la un părinte cu o inversie sau o translocație.",
+"capcana": "Un total de 46 nu exclude trisomia, pentru că materialul în plus poate fi atașat de alt cromozom. Un cromozom 18 întreg, liber, în plus (47) e trisomie liberă completă, nu parțială: parțial înseamnă doar un segment."
 },
 {
 "id": "pascanu2005:c4:g021",
-"de_ce": "Sindromul Down apare la aproximativ 1/650–1/800 de născuți vii, cu raport masculin:feminin de 3:2. La concepție este mai frecvent, pentru că multe sarcini se pierd.",
-"capcana": "Raportul 3:2 este în favoarea sexului masculin. 1/3000–1/8000 este incidența trisomiei 18."
+"de_ce": "Cartea dă sindromului Down o incidență de 1/650–1/800 la nou-născuții vii, cu predominanță masculină 3:2 (trei băieți la două fete). La produșii de concepție trisomia 21 e mult mai frecventă, pentru că mulți dintre ei sunt avortați spontan și nu ajung să fie numărați printre nou-născuți.",
+"capcana": "3:2 este masculin:feminin, nu invers; predominanța feminină (4 fete la 1 băiat) este a sindromului Edwards. 1/3000–1/8000 este incidența trisomiei 18, nu a trisomiei 21."
 },
 {
 "id": "pascanu2005:c4:g022",
-"de_ce": "Formele sindromului Down: liberă 92%, mozaic 3%, translocație 5%.",
-"capcana": "Mozaicul (3%) este mai rar decât translocația (5%); nu le inversa."
+"de_ce": "Cariotipul arată trei forme de sindrom Down: liberă 92% (un cromozom 21 separat în plus, prin nondisjuncție meiotică), mozaic 3% (o linie normală și una trisomică, prin eroare mitotică după fecundare) și translocație 5% (materialul 21 în plus lipit de alt cromozom, de obicei moștenit de la un părinte purtător). În ordinea cerută: 92%, 3%, 5%.",
+"capcana": "Mozaicul e forma cea mai rară (3%), mai rară decât translocația (5%); 92%, 5%, 3% le inversează. 90% și 95% nu sunt ponderea formei libere din carte."
 },
 {
 "id": "pascanu2005:c4:g023",
-"de_ce": "47,XX,+21: o singură linie, cu un cromozom 21 liber în plus, adică forma liberă. 46,XY/47,XY,+21: bara separă două linii, deci mozaic, apărut printr-o eroare mitotică după fecundare.",
-"capcana": "Semnul +21 înseamnă cromozom liber, nu translocație. Bara înseamnă două linii celulare."
+"de_ce": "În formula cromozomială, „+21” înseamnă un cromozom 21 liber în plus, iar bara (/) separă două linii celulare. 47,XX,+21 are o singură linie, toată trisomică: forma liberă. 46,XY/47,XY,+21 are o linie normală și una trisomică: mozaic, apărut printr-o nondisjuncție în mitoză după fecundare.",
+"capcana": "„+21” nu descrie o translocație; translocația se scrie cu t(…) și are total 46. O singură eroare meiotică dă trisomie în toate celulele, fără linie normală alături. O formulă fără bară descrie o singură linie, deci nu poate fi mozaic."
 },
 {
 "id": "pascanu2005:c4:g024",
-"de_ce": "În translocația 14;21, materialul 21q în plus stă atașat de alt cromozom. De aceea copilul are sindrom Down cu 46 de cromozomi. Translocația vine de obicei de la un părinte purtător sănătos, care are cantitatea normală de material 21.",
-"capcana": "46 de cromozomi nu înseamnă doză normală. Nu este trisomie liberă."
+"de_ce": "În translocația robertsoniană brațele lungi a doi cromozomi acrocentrici (cu centromerul aproape de un capăt, cum sunt 14 și 21) se unesc într-un singur cromozom. Copilul cu 46,XX,t(14q;21q) are doi cromozomi 21 liberi plus 21q lipit de 14, deci trei copii de 21q: sindrom Down cu numai 46 de cromozomi. Părintele purtător are un singur 21 liber plus translocația, deci două copii de 21q (în literatură, 45 de cromozomi): e sănătos, dar poate transmite dezechilibrul. Decide numărul de copii de 21q, nu totalul.",
+"capcana": "Totalul de 46 nu garantează doza normală de 21, pentru că materialul în plus poate sta pe cromozomul 14 translocat. Un cromozom care conține 21q atașat nu înseamnă trisomie liberă: forma liberă are cromozomul 21 suplimentar separat și 47 de cromozomi."
 },
 {
 "id": "pascanu2005:c4:g025",
-"de_ce": "Regiunea critică pentru sindromul Down (DSCR) este în 21q22.",
-"capcana": "Fiecare variantă greșită schimbă un element: cromozomul, brațul sau banda."
+"de_ce": "DSCR (regiunea critică pentru sindromul Down) este porțiunea din cromozomul 21 a cărei prezență în trei copii pare să producă simptomele. Cartea o localizează în 21q22: cromozomul 21, brațul lung q, banda 22.",
+"capcana": "Notația se citește cromozom, braț, bandă. 21p22 greșește brațul (p este brațul scurt), 21q21 greșește banda, iar 18q22 și 22q21 greșesc cromozomul: sindromul Down ține de cromozomul 21."
 },
 {
 "id": "pascanu2005:c4:g026",
-"de_ce": "Forma liberă apare prin non-segregare în meioza maternă. Pentru creșterea riscului cu vârsta mamei sunt propuse două ipoteze: recombinare redusă și fus de diviziune anormal.",
-"capcana": "Sunt ipoteze, nu dovezi pentru fiecare caz. Vârsta mamei nu explică translocația moștenită."
+"de_ce": "Forma liberă a sindromului Down apare cel mai des prin non-segregare (nondisjuncție) în meioza mamei, iar riscul ei crește cu vârsta mamei. Pentru legătura cu vârsta cartea propune două ipoteze: scăderea ratei recombinărilor (schimburile dintre omologi, care îi țin legați până la separare) și formarea unui fus de diviziune anormal. Sunt ipoteze despre mecanism; tabelul arată doar că prevalența crește cu vârsta.",
+"capcana": "Prevalența mai mare nu dovedește un fus anormal în fiecare caz. Vârsta mamei explică nondisjuncția din forma liberă, nu translocația, care e de obicei moștenită de la un părinte purtător, indiferent de vârstă."
 },
 {
 "id": "pascanu2005:c4:g027",
-"de_ce": "Nou-născutul cu sindrom Down are brahicefalie cu occiput turtit, facies rotund cu profil plat, hipotonie cu reflexe diminuate și hiperlaxitate articulară.",
-"capcana": "Tonusul este scăzut, nu crescut. Hipertonia apare în sindromul Edwards."
+"de_ce": "Tabloul neonatal din sindromul Down are o direcție comună: tonus și reflexe scăzute. Hipotonia (tonus muscular scăzut), hiporeflexia și hiperlaxitatea articulară și ligamentară (articulații prea mobile) merg împreună. Capul e brahicefal (scurt din față în spate), cu occiputul turtit, iar faciesul e rotund, cu profil plat.",
+"capcana": "Hipertonia și hiperreflexia sunt opusul tabloului Down; hipertonia este semn al sindromului Edwards."
 },
 {
 "id": "pascanu2005:c4:g028",
-"de_ce": "Fiecare semn are regiunea lui. Ochi: epicantus și pete Brushfield. Urechi: mici și jos inserate. Gură: macroglosie și hipodonție.",
-"capcana": "Epicantusul este la ochi, nu la nas. Diastemele sunt la dinți, nu la urechi."
+"de_ce": "Cartea grupează semnele faciale din Down pe regiuni. Ochi: epicantus (pliu de piele care acoperă unghiul intern al ochiului), fante palpebrale oblice, pete Brushfield (pete albicioase pe iris). Nas: rădăcina turtită, narine mici. Gură: macroglosie (limbă mare), diasteme (spații între dinți), hipodonție (dinți mai puțini). Urechi: pavilioane mici, rotunde, jos inserate.",
+"capcana": "Semnele există, dar sunt puse la altă regiune: epicantusul e un semn ocular, nu nazal; diastemele sunt între dinți, deci țin de gură, nu de urechi."
 },
 {
 "id": "pascanu2005:c4:g029",
-"de_ce": "La mână: clinodactilia degetului mic și plica palmară unică. La picior: spațiul mărit dintre haluce și degetul II (spațiul de sandală).",
-"capcana": "Clinodactilia privește axul degetului, plica este pe palmă. Spațiul de sandală se caută la picior."
+"de_ce": "La mână: clinodactilia este degetul mic curbat spre degetele vecine (cu axul deviat), iar plica simiană este un singur pliu transversal pe palmă, în locul celor două obișnuite; figura 10b o arată. La picior: spațiul de sandală este distanța mărită dintre haluce (degetul mare) și degetul II.",
+"capcana": "Clinodactilia privește axul degetului, nu pliurile palmei. Spațiul de sandală e la picior, lângă haluce, nu la mână, lângă degetul mic."
 },
 {
 "id": "pascanu2005:c4:g030",
-"de_ce": "În sindromul Down apar malformații cardiace (defecte septale, canal atrioventricular comun) și digestive (atrezie sau stenoză duodenală, boala Hirschsprung, imperforație anală). Bărbații sunt sterili, femeile au fertilitate redusă.",
-"capcana": "Nu inversa sexele: sterilitatea este la bărbați."
+"de_ce": "Cartea grupează malformațiile viscerale din Down pe aparate. Cardiovascular: defect septal atrial sau ventricular (orificiu în peretele dintre cavități), canal atrioventricular comun, persistența canalului arterial. Digestiv: atrezie (lumen absent) sau stenoză (îngustare) duodenală, boala Hirschsprung (megacolon), imperforație anală. Reproductiv: bărbații sunt sterili, femeile au fertilitate redusă.",
+"capcana": "Varianta reproductivă greșită inversează sexele: sterilitatea e la bărbați, fertilitatea redusă la femei."
 },
 {
 "id": "pascanu2005:c4:g031",
-"de_ce": "Somatic: statură mică și tendință la obezitate. Predispoziții: tiroidită cronică și hipotiroidism. Prognostic: leucemie în copilărie și boala Alzheimer la adult.",
-"capcana": "Ordinea vârstelor: leucemia la copil, Alzheimer la adult. Infecțiile respiratorii țin de prognostic, nu de statură."
+"de_ce": "Cartea pune fiecare informație la alt capitol. Dezvoltarea somatică: statură mică și predispoziție la obezitate. Predispoziții: tiroidite cronice, hipotiroidism și leucemii acute. Prognostic: speranța de viață, în jur de 60 de ani, e limitată de malformațiile viscerale, infecțiile respiratorii frecvente, leucemia la copil și boala Alzheimer la adult; în literatură, Alzheimer apare devreme pentru că gena precursorului amiloidului (APP) se află pe cromozomul 21.",
+"capcana": "Ordinea vârstelor este leucemia la copil, Alzheimer la adult, nu invers. Infecțiile respiratorii repetate țin de prognostic, nu de dezvoltarea staturii."
 },
 {
 "id": "pascanu2005:c4:g032",
-"de_ce": "Screeningul (triplul test, ecografia) doar ridică suspiciunea. Confirmarea este citogenetică, pe amniocite sau pe celule din vilozitățile coriale.",
-"capcana": "Ecografia și triplul test nu arată formula cromozomială."
+"de_ce": "Screeningul (triplul test din sângele mamei și ecografia) estimează doar riscul ca fătul să fie afectat; nu arată cromozomii. Confirmarea cere examenul citogenetic, adică analiza cromozomilor din celule fetale: amniocite (celule fetale din lichidul amniotic) sau celule din vilozitățile coriale (țesut placentar de origine fetală).",
+"capcana": "Ecografia și triplul test nu pot confirma formula cromozomială. Invers, examenul citogenetic al amniocitelor nu este screening, ci confirmare."
 },
 {
 "id": "pascanu2005:c4:g033",
-"de_ce": "După o trisomie 21 liberă omogenă, riscul la sarcina următoare este în medie 1%, pentru că un părinte poate avea mozaicism germinal. După un mozaic apărut în primele mitoze ale zigotului, riscul este sub 0,1%.",
-"capcana": "Părinții clinic sănătoși nu exclud mozaicismul germinal. Mozaicul apare în zigot, nu în meioza părintelui."
+"de_ce": "Riscul de recurență depinde de momentul erorii. În trisomia liberă omogenă eroarea a apărut la formarea unui gamet; riscul la sarcina următoare e în medie 1%, iar cartea recomandă diagnostic prenatal pentru că un părinte poate avea mozaicism germinal (o linie de celule trisomice doar în gonade, care nu se vede clinic). În mozaic eroarea s-a produs în primele diviziuni ale zigotului, nu la părinți, de aceea riscul e sub 0,1%.",
+"capcana": "Părinții clinic sănătoși nu exclud mozaicismul germinal, deci după forma liberă riscul rămâne 1%, nu sub 0,1%. Mozaicul nu vine din meioza unui părinte, ci din mitozele zigotului, de aceea nu are riscul de 1%."
 },
 {
 "id": "pascanu2005:c4:g034",
-"de_ce": "La translocația între acrocentrici neomologi (de exemplu 14;21), riscul este de aproximativ 10% dacă purtătoare este mama și 1% dacă purtător este tatăl. La 21;21, orice copil născut va fi afectat (100%), iar monosomia 21 explică avorturile repetate.",
-"capcana": "100% este valabil doar pentru 21;21; nu se transferă la 14;21."
+"de_ce": "Translocația robertsoniană unește brațele lungi a doi cromozomi acrocentrici. Între acrocentrici neomologi, ca 14;21, purtătorul poate forma și gameți normali sau echilibrați, iar riscul depinde de părinte: aproximativ 10% dacă mama e purtătoare, 1% dacă e tatăl. În t(21;21) ambele brațe 21q stau pe același cromozom, deci fiecare gamet are fie ambele copii, fie niciuna: după fecundare rezultă trisomie 21 sau monosomie 21, care e letală și explică avorturile repetate. De aceea orice copil născut este afectat (100%).",
+"capcana": "100% e valabil numai pentru t(21;21), unde nu există gameți normali. La o mamă purtătoare 14;21 riscul este de aproximativ 10%, nu 100%."
 },
 {
 "id": "pascanu2005:c4:g035",
-"de_ce": "Diagnosticul diferențial al sindromului Down: hipotiroidismul congenital, sindromul Beckwith-Wiedemann și sindromul Zellweger.",
-"capcana": "Boala Hirschsprung este o asociere digestivă a sindromului Down. CHARGE și artrogripoza țin de diferențialul sindromului Edwards."
+"de_ce": "Cartea numește trei boli în care fenotipul poate semăna cu cel din Down: hipotiroidia congenitală, sindromul Beckwith-Wiedemann și sindromul Zellweger. Le leagă asemănarea clinică (de exemplu hipotonia sau limba mare), de aceea diagnosticul îl lămurește cariotipul.",
+"capcana": "Boala Hirschsprung e o malformație asociată sindromului Down, nu un diagnostic diferențial. CHARGE și artrogripoza sunt diagnosticul diferențial al sindromului Edwards. Sindromul Patau nu apare în această listă."
 },
 {
 "id": "pascanu2005:c4:g036",
-"de_ce": "În descrierea cărții: întârziere psihomotorie de 2–3 ani, IQ în general sub 50, speranță de viață în jur de 60 de ani; vârsta maternă peste 35 de ani este reper pentru diagnosticul prenatal.",
-"capcana": "50 este valoarea pentru IQ, 60 pentru speranța de viață."
+"de_ce": "Cartea dă câteva repere numerice: întârziere psihomotorie de 2–3 ani față de dezvoltarea normală, retard mental moderat sau sever cu IQ în general sub 50 și speranță de viață în jur de 60 de ani. Vârsta mamei peste 35 de ani este, în ediția 2005, una dintre indicațiile diagnosticului prenatal, alături de un copil afectat anterior și de o translocație cu cromozomul 21 în familie. Pentru examen, cifrele cărții; în literatura actuală dizabilitatea intelectuală e mai des ușoară sau moderată, iar screeningul se oferă tuturor gravidelor, indiferent de vârstă.",
+"capcana": "50 este pragul IQ, iar 60 speranța de viață; „speranță de viață în jur de 50 de ani” le amestecă."
 },
 {
 "id": "pascanu2005:c4:g037",
-"de_ce": "Trisomia 13 apare la 1/5000–1/20000 de născuți vii; 99% dintre produșii de concepție afectați se pierd.",
-"capcana": "1/650–1/800 este pentru Down, 1/3000–1/8000 pentru Edwards. La Edwards pierderile sunt de 95%."
+"de_ce": "Pentru trisomia 13 cartea dă două cifre, pentru două populații: incidența la nou-născuții vii este 1/5000–1/20000, iar dintre produșii de concepție afectați 99% se pierd prin avort spontan. Dintre cele trei trisomii autozomale viabile, Patau e cea mai rară la naștere și are cele mai multe pierderi.",
+"capcana": "1/650–1/800 este incidența sindromului Down, 1/3000–1/8000 a trisomiei 18. 95% sunt pierderile din trisomia 18; la trisomia 13 sunt 99%, nu 95% sau 90%."
 },
 {
 "id": "pascanu2005:c4:g038",
-"de_ce": "Două linii la o fată se scriu 46,XX/47,XX,+13. Mozaicul reprezintă circa 5% din cazurile de sindrom Patau.",
-"capcana": "20% este ponderea translocației, nu a mozaicului. O formulă cu o singură linie nu arată mozaicul."
+"de_ce": "Mozaicul are două linii, scrise despărțite de bară: linia normală 46,XX și linia trisomică 47,XX,+13. Sexul cromozomial e același în ambele linii, iar la o fată este XX. Cartea dă mozaicului circa 5% din cazurile de Patau; translocația are aproximativ 20%, restul fiind forma liberă.",
+"capcana": "20% este ponderea translocației, nu a mozaicului. 47,XX,+13 descrie o singură linie, deci nu e mozaic; XY este formula unui băiat."
 },
 {
 "id": "pascanu2005:c4:g039",
-"de_ce": "Forma liberă omogenă vine din nondisjuncție meiotică, al cărei risc crește cu vârsta mamei. Mozaicul (46/47,+13) vine din nondisjuncție mitotică, după fecundare. Translocația, de obicei pe alt cromozom din grupa D, este o formă structurală, separată.",
-"capcana": "Vârsta mamei ține de forma liberă, nu de translocația moștenită."
+"de_ce": "Trisomia 13 liberă omogenă vine dintr-o nondisjuncție în meioză: gametul era deja anormal, deci toate celulele au +13; vârsta mamei favorizează această eroare. Formula 46/47,+13 arată două populații de celule, cea cu +13 având un cromozom 13 liber în plus, și vine dintr-o nondisjuncție mitotică după fecundare. Forma prin translocație e a treia, structurală: materialul 13 în plus e atașat de obicei de alt cromozom din grupa D (acrocentricii mari 13, 14, 15).",
+"capcana": "Vârsta mamei ține de nondisjuncția meiotică din forma liberă, nu de moștenirea unei translocații de la un părinte purtător."
 },
 {
 "id": "pascanu2005:c4:g040",
-"de_ce": "Microftalmia și defectul septal apar în mai multe sindroame. Spre Patau orientează polidactilia postaxială și holoprozencefalia.",
-"capcana": "Degetele încălecate și occiputul proeminent sunt din Edwards. Brahicefalia și spațiul de sandală sunt din Down."
+"de_ce": "Microftalmia (ochi mic) și defectele septale apar în mai multe sindroame, deci nu fac diferența. Spre Patau orientează două semne din tabloul lui: polidactilia postaxială (deget în plus pe marginea degetului mic) și holoprozencefalia (creierul anterior nu se împarte în două emisfere).",
+"capcana": "Pumnul cu degete încălecate, occiputul proeminent, hipoplazia sternală și piciorul var-equin sunt semne din Edwards. Hipotonia, hiperlaxitatea, brahicefalia și spațiul de sandală sunt semne din Down."
 },
 {
 "id": "pascanu2005:c4:g041",
-"de_ce": "Tabloul Patau: microcefalie cu defecte ale scalpului și suturi largi, colobom irian, despicătură labio-palatină, unghii înguste și convexe, călcâi proeminent, displazie chistică renală și pancreatică.",
-"capcana": "Hipoplazia sternală și dolicocefalia cu occiput proeminent sunt din Edwards."
+"de_ce": "Tabloul Patau din carte cuprinde: microcefalie cu defecte ale scalpului și suturi larg deschise; față cu microftalmie, colobom al irisului (o porțiune lipsă din iris) și despicătură labio-palatină; polidactilie postaxială, unghii înguste și convexe, călcâi proeminent „în piolet”; holoprozencefalie; malformații viscerale, între care displazie chistică renală și pancreatică și splină accesorie.",
+"capcana": "Hipoplazia sternală și dolicocefalia (craniu alungit) cu occiput proeminent sunt din Edwards; în Patau capul e mic (microcefalie), cu defecte ale scalpului."
 },
 {
 "id": "pascanu2005:c4:g042",
-"de_ce": "În sindromul Patau persistă hemoglobina fetală și crește numărul apendicilor nucleari de tip C ai polimorfonuclearelor.",
-"capcana": "Amândouă merg în sus: hemoglobina fetală persistă, apendicii cresc."
+"de_ce": "Cartea dă două modificări hematologice în Patau. Hemoglobina fetală, care în mod normal este înlocuită de cea adultă după naștere, persistă. La polimorfonucleare crește numărul apendicilor nucleari de tip C (mici proeminențe ale nucleului).",
+"capcana": "Ambele modificări merg în sus: hemoglobina fetală persistă (nu dispare precoce), iar apendicii cresc (nu scad). Sunt două constatări separate; cartea nu spune că una o explică pe cealaltă."
 },
 {
 "id": "pascanu2005:c4:g043",
-"de_ce": "Ecografia ridică suspiciunea, iar examenul citogenetic confirmă.",
-"capcana": "Ecografia vede malformații, nu cromozomi: nu poate confirma cariotipul și nici forma citogenetică."
+"de_ce": "Ecografia vede forma fătului, deci malformațiile, și poate ridica suspiciunea de trisomie 13. Cromozomii se văd însă doar prin analiza citogenetică a celulelor fetale, care confirmă diagnosticul. Ordinea este: ecografie pentru suspiciune, apoi analiză citogenetică pentru confirmare.",
+"capcana": "Nicio ecografie, nici a doua, nu confirmă cariotipul, iar analiza citogenetică nu estimează gravitatea malformațiilor. Confirmarea citogenetică se face la orice formă suspectată, nu doar la translocație."
 },
 {
 "id": "pascanu2005:c4:g044",
-"de_ce": "Riscul depinde de forma citogenetică: sub 1% după o trisomie 13 liberă, aproximativ 10% când un părinte poartă o translocație între 13 și un cromozom neomolog, 100% când poartă t(13;13).",
-"capcana": "Variantele greșite schimbă valorile între ele. 100% este doar pentru translocația între omologi."
+"de_ce": "Riscul de recurență depinde de cum a apărut trisomia 13. Trisomia liberă vine dintr-o eroare întâmplătoare la formarea unui gamet, deci riscul e sub 1%. Dacă un părinte poartă o translocație între 13 și un alt acrocentric, neomolog, riscul este de aproximativ 10%. Dacă poartă t(13;13), ambele brațe 13q stau pe același cromozom: fiecare gamet are fie ambele copii, fie niciuna, deci orice copil născut este trisomic (100%).",
+"capcana": "Variantele greșite schimbă între ele cele trei cifre. 100% ține doar de translocația între omologi, t(13;13), nu de cea cu un cromozom neomolog."
 },
 {
 "id": "pascanu2005:c4:g045",
-"de_ce": "Din 100 de nou-născuți, aproximativ 50 mor în perioada neonatală și 10 ajung la un an. Deci circa 40 mor între perioada neonatală și un an, iar dintre cei 50 care trec de perioada neonatală ajunge la un an o cincime (10 din 50).",
-"capcana": "Cei 10% se raportează la toți cei 100, nu la supraviețuitorii neonatali."
+"de_ce": "Cartea dă două procente, ambele raportate la toți copiii afectați: 50% mor în perioada neonatală, 10% supraviețuiesc până la un an. Din 100 de nou-născuți, 50 mor neonatal și 50 trec de perioada neonatală; 10 ajung la un an, deci 40 mor între perioada neonatală și un an. Dintre cei 50 care trec de perioada neonatală, ajung la un an 10, adică o cincime.",
+"capcana": "10% se raportează la toți cei 100, nu la cei 50 de supraviețuitori neonatali; față de supraviețuitori, aceiași 10 copii reprezintă o cincime, nu o zecime."
 },
 {
 "id": "pascanu2005:c4:g046",
-"de_ce": "În trisomia 13 dezvoltarea este sever întârziată, iar prognosticul grav se explică prin afectarea neurologică și viscerală.",
-"capcana": "O fotografie arată fenotipul. Forma citogenetică și liniile celulare se stabilesc doar prin cariotip."
+"de_ce": "Cartea leagă evoluția trisomiei 13 de afectarea organelor: dezvoltarea e sever întârziată, iar modificările neurologice și viscerale (malformațiile creierului și ale organelor interne) fac prognosticul grav, cu deces la majoritatea copiilor în primul an. Figura 11 arată doar aspectul fenotipic.",
+"capcana": "O fotografie nu poate arăta liniile celulare sau dacă trisomia e liberă ori prin translocație; acestea se văd doar pe cariotip. Unghiile și călcâiul sunt semne de recunoaștere, nu cauza prognosticului grav."
 },
 {
 "id": "pascanu2005:c4:g047",
-"de_ce": "Trisomia 18 apare la 1/3000–1/8000 de născuți vii.",
-"capcana": "1/650–1/800 este pentru Down, 1/5000–1/20000 pentru Patau. Două variante amestecă limitele celor două intervale."
+"de_ce": "Cartea dă trisomiei 18 o incidență de 1/3000–1/8000 la nou-născuții vii. Ca reper, la naștere ordinea celor trei trisomii viabile este: Down (1/650–1/800), Edwards (1/3000–1/8000), Patau (1/5000–1/20000).",
+"capcana": "1/650–1/800 este incidența sindromului Down, 1/5000–1/20000 a sindromului Patau. 1/5000–1/8000 și 1/3000–1/20000 combină o limită de la Edwards cu una de la Patau."
 },
 {
 "id": "pascanu2005:c4:g048",
-"de_ce": "În trisomia 18, 95% dintre produșii de concepție afectați sunt avortați spontan. Printre copiii afectați sunt patru fete la un băiat.",
-"capcana": "95% se referă la avorturi, nu la decesele neonatale. 99% este valoarea de la Patau."
+"de_ce": "Fiecare cifră are populația ei. Dintre produșii de concepție cu trisomie 18, 95% se pierd prin avort spontan, înainte de naștere. Dintre copiii afectați, raportul sexelor este de 4 fete la 1 băiat.",
+"capcana": "95% nu este mortalitatea neonatală, ci pierderea prin avort. 99% este valoarea din trisomia 13. Edwards are predominanță feminină (4:1), spre deosebire de Down, unde predomină băieții."
 },
 {
 "id": "pascanu2005:c4:g049",
-"de_ce": "47,XY,+18 este forma liberă, prin nondisjuncție meiotică maternă. 46,XX/47,XX,+18 este mozaicul, prin eroare mitotică după fecundare, care se poate asocia cu trisomia 21. Un segment 18 în plus este o trisomie parțială, care poate veni dintr-o inversie sau translocație a unui părinte.",
-"capcana": "Un segment în plus rămâne trisomie parțială, chiar dacă îl au toate celulele."
+"de_ce": "Forma trisomiei 18 se stabilește pe două criterii: cât material e în plus și câte linii celulare există. 47,XY,+18: un cromozom 18 întreg, liber, în plus în toate celulele, adică forma liberă, prin nondisjuncție meiotică la mamă. 46,XX/47,XX,+18: două linii, deci mozaic, prin nondisjuncție mitotică după fecundare; cartea notează că se poate asocia cu trisomia 21. Un segment din 18 în plus: trisomie parțială, prin dezechilibrul unei inversii sau translocații a unui părinte.",
+"capcana": "Un segment în plus rămâne trisomie parțială chiar dacă îl au toate celulele: omogenitatea arată câte celule sunt afectate, nu cât material e în plus."
 },
 {
 "id": "pascanu2005:c4:g050",
-"de_ce": "În sindromul Edwards pumnul este încleștat, cu degetele 2 și 5 peste degetele 3 și 4.",
-"capcana": "Degetele de la margine (2 și 5) le acoperă pe cele din mijloc, nu invers. Un deget suplimentar este polidactilie, semn din Patau."
+"de_ce": "În sindromul Edwards mâna stă în pumn încleștat, iar degetele de la margini, 2 (arătătorul) și 5 (degetul mic), le acoperă pe cele din mijloc, 3 și 4. Figura 12b arată această poziție.",
+"capcana": "Degetele din mijloc sunt cele acoperite, nu cele care acoperă; celelalte împerecheri nu sunt cele din carte. Un deget în plus lângă degetul mic este polidactilie postaxială, semn din Patau."
 },
 {
 "id": "pascanu2005:c4:g051",
-"de_ce": "Tabloul Edwards: hipotrofie staturo-ponderală, hipertonie, dolicocefalie cu occiput proeminent și profil de pasăre, hipoplazie sternală, picior var-equin.",
-"capcana": "Hipotonia, hiperlaxitatea, brahicefalia și profilul plat sunt din Down: opusul."
+"de_ce": "Tabloul Edwards are câteva repere care îl deosebesc de Down: copilul e mic (hipotrofie staturo-ponderală), tonusul e crescut (hipertonie), craniul e alungit (dolicocefalie), cu occiput proeminent și profil de pasăre. Scheletul arată hipoplazie sternală (stern mic) și picior var-equin (picior strâmb, întors înăuntru și în jos).",
+"capcana": "Hipotonia cu hiperlaxitate articulară și brahicefalia cu occiput turtit și profil plat sunt semne din Down, opuse celor din Edwards."
 },
 {
 "id": "pascanu2005:c4:g052",
-"de_ce": "În Edwards apar microretrognatism, urechi de faun, microftalmie, ptoză palpebrală, malformații cardiace și renale, hernii și criptorhidie.",
-"capcana": "Macroglosia și petele Brushfield sunt din Down."
+"de_ce": "Cartea descrie în Edwards o față cu microretrognatism (mandibulă mică și retrasă), urechi de faun, microftalmie, hipertelorism, ptoză palpebrală congenitală și cataractă. Malformațiile congenitale sunt cardiace, gastrointestinale, renale și criptorhidie (testicul necoborât în scrot), la care se adaugă herniile.",
+"capcana": "Macroglosia și petele Brushfield sunt din Down; la Edwards maxilarul inferior e mic (microretrognatism), nu limba mare."
 },
 {
 "id": "pascanu2005:c4:g053",
-"de_ce": "Doar 5–10% dintre copiii cu sindrom Edwards ajung la un an, iar aceștia au întârziere psihomotorie severă.",
-"capcana": "5–10% este supraviețuirea, nu mortalitatea. 95% se referă la avorturile spontane."
+"de_ce": "Cartea spune că doar 5–10% dintre copiii cu sindrom Edwards supraviețuiesc până la un an, iar cei care supraviețuiesc au întârziere severă a dezvoltării psihomotorii. Numitorul sunt copiii afectați, nu produșii de concepție.",
+"capcana": "5–10% este supraviețuirea la un an, nu mortalitatea. 95% este procentul avorturilor spontane la produșii de concepție. Supraviețuitorii nu au dezvoltare tipică, ci întârziere severă."
 },
 {
 "id": "pascanu2005:c4:g054",
-"de_ce": "Ecografia și triplul test sunt screening. Diagnosticul îl confirmă cariotipul.",
-"capcana": "Screeningul nu arată formula cromozomială și nu poate clasifica forma."
+"de_ce": "Ecografia și triplul test sunt screening: estimează riscul ca fătul să aibă trisomia 18, fără să arate cromozomii. Diagnosticul se confirmă întotdeauna prin analiza citogenetică, adică prin cariotip pe celule fetale, singurul care arată formula și forma trisomiei.",
+"capcana": "Rolurile nu se inversează: cariotipul nu e screening, iar ecografia nu confirmă. Un rezultat sugestiv la screening nu demonstrează o linie +18 și nu poate clasifica o formă parțială."
 },
 {
 "id": "pascanu2005:c4:g055",
-"de_ce": "După o trisomie 18 liberă, riscul de recurență este 1%. Dacă forma este parțială și vine dintr-o anomalie structurală a unui părinte, riscul este mai mare.",
-"capcana": "Sub 0,1% nu apare aici. Cei 1% nu se aplică formei parțiale cu părinte purtător."
+"de_ce": "Riscul de recurență depinde de originea trisomiei 18. Forma liberă e o eroare întâmplătoare la formarea gametului, iar cartea dă un risc de 1%. Forma parțială vine dintr-o anomalie structurală (inversie sau translocație) a unui părinte, care poate forma din nou gameți dezechilibrați; de aceea riscul e mai mare, fără un procent unic în carte.",
+"capcana": "Sub 0,1% este riscul după mozaicul din sindromul Down, nu valoarea pentru trisomia 18 liberă. Cifra de 1% nu se aplică formei parțiale cu părinte purtător, al cărei risc e mai mare, nu mai mic."
 },
 {
 "id": "pascanu2005:c4:g056",
-"de_ce": "Mâna cu contracturi și degete încălecate seamănă cu cea din artrogripoză; dacă lipsește restul tabloului Edwards, orientarea este spre artrogripoză. Colobomul cu atrezia coanelor orientează spre CHARGE.",
-"capcana": "Contracturile singure nu dovedesc Edwards. Colobomul și atrezia coanelor țin de CHARGE, nu de artrogripoză."
+"de_ce": "Cartea dă două diagnostice diferențiale pentru Edwards. Artrogripoza are contracturi articulare multiple (articulații fixate, cu mișcări limitate) și degete încălecate, deci mâna seamănă cu cea din Edwards, dar restul malformațiilor lipsește. Asociația CHARGE are alt ansamblu: coloboame, malformații cardiace, atrezia coanelor (orificiile posterioare ale nasului închise), malformații ale urechilor și genito-urinare, retard de creștere.",
+"capcana": "Contracturile cu degete încălecate nu dovedesc singure Edwards, pentru că apar și în artrogripoză. Colobomul și atrezia coanelor țin de CHARGE, nu de artrogripoză."
 }
 ]
