@@ -1,242 +1,242 @@
 [
 {
 "id": "pascanu2005:c2:g001",
-"de_ce": "Citogenetica clasică urmărește numărul, forma și mărimea cromozomilor. Pentru asta se obțin celule în diviziune, se blochează în metafază, se face preparatul și se examinează la microscop.",
-"capcana": "Ordinea nucleotidelor ține de secvențiere. Aici se privește morfologia cromozomilor, nu secvența."
+"de_ce": "Citogenetica clasică studiază cromozomii ca obiecte vizibile la microscop: câți sunt, ce formă și ce mărime au. Din ele se alcătuiește cariotipul, adică setul de cromozomi ai unei celule, ordonat după mărime și formă. Cromozomii se văd separat doar în diviziune, de aceea etapele sunt: obții celule care se divid, blochezi diviziunea în metafază (stadiul în care cromozomii sunt cel mai bine individualizați), faci preparatul pe lamă și îl examinezi la microscop.",
+"capcana": "Ordinea nucleotidelor nu se vede la microscop; ea se află prin secvențiere, o metodă moleculară. Citogenetica clasică vede numărul și morfologia cromozomilor, nu secvența lor."
 },
 {
 "id": "pascanu2005:c2:g002",
-"de_ce": "Metoda directă folosește țesuturi care au deja mitoze, cum sunt tumorile solide și trofoblastul. Tot direct se studiază cromozomii meiotici, mai ales pe spermatocite.",
-"capcana": "Limfocitele din sânge cer cultură scurtă, iar fibroblastele din biopsie cultură lungă: amândouă sunt metode indirecte."
+"de_ce": "Metoda directă nu folosește cultură: ia un țesut în care celulele se divid deja intens în organism și blochează mitozele pe loc, cu rezultat în 3–12 ore. De aceea se aplică la tumori solide, trofoblast, măduvă osoasă în leucemii și noduli limfatici. Tot fără cultură se studiază cromozomii meiotici, mai ales în spermatocite, la bărbat.",
+"capcana": "Limfocitele din sânge și fibroblastele din biopsia de piele nu au destule celule în diviziune la recoltare, deci trebuie întâi cultivate: limfocitele în cultură scurtă, fibroblastele în cultură lungă. Amândouă țin de metoda indirectă."
 },
 {
 "id": "pascanu2005:c2:g003",
-"de_ce": "Culturile de lungă durată pornesc de la fibroblaste din biopsia de piele și de la celule fetale din lichidul amniotic.",
-"capcana": "Limfocitele din sânge și măduva osoasă merg în culturi scurte. Vârfurile de creștere vegetale se prepară direct."
+"de_ce": "Metodele indirecte obțin mitozele cultivând celulele în laborator. Cartea dă doar liste, iar criteriul de ținut minte este originea celulelor: celulele din sânge și din măduva hematogenă merg în cultură de scurtă durată, iar celulele din țesuturi (fibroblaste din biopsie de piele, fascii sau embrioni) și celulele fetale (din lichidul amniotic sau din vilozitățile coriale) merg în cultură de lungă durată.",
+"capcana": "Măduva hematogenă stă la culturile scurte, împreună cu limfocitele din sânge, nu la cele lungi. Vârfurile de creștere ale plantelor (meristemele) au deja mitoze intense, deci se prelucrează direct, fără cultură."
 },
 {
 "id": "pascanu2005:c2:g004",
-"de_ce": "Stimularea crește indicele mitotic, adică proporția celulelor aflate în diviziune. Mai multe mitoze înseamnă mai multe metafaze de analizat.",
-"capcana": "Stimularea acționează în cultură, după recoltare. Dispersarea prin umflarea celulelor ține de hipotonizare."
+"de_ce": "Indicele mitotic este proporția celulelor care se află în diviziune la un moment dat. Limfocitele T recoltate din sânge nu se divid, dar în cultură pot fi stimulate să intre în mitoză; cu cât indicele mitotic e mai mare, cu atât lama are mai multe metafaze de numărat și de cariotipat. De aceea cultura de limfocite e metoda de rutină: sângele se recoltează ușor, cultura durează doar 3 zile, indicele mitotic crește prin stimulare și nu trebuie dotări speciale.",
+"capcana": "Stimularea se face în cultură, după recoltare, și nu schimbă numărul limfocitelor din sânge. Ea crește diviziunile, nu le reduce; umflarea celulelor, care dispersează cromozomii, e efectul soluției hipotone. Nucleii interfazici nu se pot cariotipa: cariotipul cere cromozomi în metafază."
 },
 {
 "id": "pascanu2005:c2:g005",
-"de_ce": "Ordinea urmează logica lucrului: oprești mitoza (colchicinizare), umfli celula ca să se disperseze cromozomii (hipotonizare), conservi (fixare), întinzi pe lamă (etalare) și dai contrast (colorare).",
-"capcana": "Variantele greșite mută o singură etapă: fixarea înaintea hipotonizării sau etalarea înaintea fixării."
+"de_ce": "Ordinea decurge din ce face fiecare etapă. Colchicinizarea blochează celulele vii în metafază, deci vine prima. Hipotonizarea umflă celula prin intrarea apei, ceea ce se poate doar cât celula nu e încă fixată. Fixarea omoară celula și îi păstrează structura; abia apoi suspensia se etalează pe lamă și se colorează, ca să capete contrast.",
+"capcana": "Fixarea înaintea hipotonizării ar opri celula înainte să se umfle, deci cromozomii n-ar mai avea loc să se disperseze. Etalarea se face din suspensia deja fixată, deci fixarea nu poate veni după ea; iar hipotonizarea înaintea colchicinei n-ar avea metafaze de dispersat."
 },
 {
 "id": "pascanu2005:c2:g006",
-"de_ce": "Statmokineticele inhibă formarea fusului, deci mitoza nu trece de metafază și metafazele se adună. Metafaza e utilă pentru că acolo cromozomii sunt bine individualizați și așezați în același plan.",
-"capcana": "Fusul e inhibat, nu stimulat. Oprirea e înaintea separării cromatidelor. Hipotonizarea nu adună mitoze."
+"de_ce": "Statmokineticele (colchicina și derivații ei) sunt substanțe care inhibă formarea fusului de diviziune, aparatul care trage cromatidele spre polii celulei. Fără fus, celula nu poate trece în anafază și rămâne blocată în metafază, prometafază sau la sfârșitul profazei, așa că în timpul tratamentului metafazele se adună. Metafaza e stadiul optim de studiu pentru că atunci cromozomii sunt bine individualizați și așezați în același plan.",
+"capcana": "Blocarea are loc înainte ca cromatidele să se separe spre poli, nu după. Fusul e inhibat, nu stimulat. Umflarea celulei ține de soluția hipotonă, care nu adună mitoze, ci doar dispersează cromozomii."
 },
 {
 "id": "pascanu2005:c2:g007",
-"de_ce": "Colchicina contractă cromozomii și le accentuează conturul, ceea ce ajută. La expunere prea lungă și concentrație mare, contracția devine extremă și cromozomii nu mai pot fi recunoscuți. Colcemidul e analogul ei sintetic, iar vincristina și vinblastina sunt alte statmokinetice.",
-"capcana": "Hipotonizarea prea lungă arată altfel: celule rupte, cromozomi pierduți și scămoși, nu cromozomi foarte scurți."
+"de_ce": "Colchicina, pe lângă blocarea mitozei, contractă cromozomii și accentuează separarea pe lungime a celor două cromatide, de aceea contururile devin clare: acesta e primul preparat. În concentrație mare și la expunere prelungită (durata obișnuită e de 2 ore), contracția devine extremă și cromozomii nu se mai pot recunoaște: acesta e al doilea preparat. Alte statmokinetice sunt Colcemidul, analog sintetic al colchicinei, și citostaticele vincristină și vinblastină.",
+"capcana": "Cromozomii foarte scurtați țin de colchicină, nu de soluția hipotonă. Hipotonizarea prea lungă dă alt tablou: celule rupte, cromozomi pierduți, cu aspect scămos și colorați greu."
 },
 {
 "id": "pascanu2005:c2:g008",
-"de_ce": "Soluția hipotonă umflă celula și îi fluidifică citoplasma, așa că cromozomii au loc să se disperseze.",
-"capcana": "Contracția cromozomilor e efectul colchicinei, conservarea e rolul fixării, iar contrastul vine de la colorare."
+"de_ce": "O soluție hipotonă are mai puține particule dizolvate decât interiorul celulei, așa că apa intră în celulă prin osmoză. Celula se umflă (distensie) și citoplasma se fluidifică; cromozomii au mai mult loc și se pot depărta unii de alții, adică se dispersează.",
+"capcana": "Contracția cromozomilor prin blocarea fusului e efectul colchicinei, conservarea structurii e rolul fixării, iar contrastul vine din colorare. Niciuna dintre ele nu face loc între cromozomi."
 },
 {
 "id": "pascanu2005:c2:g009",
-"de_ce": "Hipotonizarea obișnuită folosește o soluție cu tonicitatea de aproximativ un sfert din cea fiziologică, de exemplu citrat de sodiu 1% sau KCl 0,56% (0,075 M), timp de 10–30 de minute.",
-"capcana": "Două ore e durata dată pentru colchicină, nu pentru hipotonizare."
+"de_ce": "Soluția hipotonă are aproximativ un sfert din tonicitatea fiziologică, adică mult mai puține particule dizolvate decât celula, ca apa să intre și s-o umfle. Soluțiile obișnuite din carte sunt citratul de sodiu 1% și clorura de potasiu (KCl) 0,56%, adică 0,075 M. Celulele din cultură stau în ea cam 10–30 de minute, pentru că expunerea prelungită le rupe. Pentru examen rămâne „un sfert”, cum scrie cartea; calculat, KCl 0,075 M are cam jumătate din osmolaritatea plasmei.",
+"capcana": "Două ore e durata expunerii la colchicină, nu la soluția hipotonă."
 },
 {
 "id": "pascanu2005:c2:g010",
-"de_ce": "Cromozomii scămoși și slab colorați după umflare arată o hipotonizare prea lungă: celulele se rup și se pierd cromozomi. Fixarea (alcool și acid acetic glacial, 3:1) păstrează doar structura pe care proba o are deja.",
-"capcana": "Fixarea nu reface ce s-a pierdut. Contracția extremă de la colchicină dă cromozomi foarte scurți, nu scămoși."
+"de_ce": "Cromozomii scămoși și greu colorabili după o umflare lungă sunt tabloul descris pentru hipotonizarea prelungită: celulele se rup, cromozomii se pierd și își alterează structura. Fixarea, făcută cu alcool etilic sau metilic și acid acetic glacial în raport 3:1, oprește brusc activitatea vitală și păstrează structura pe care proba o are în acel moment. Defectul vine deci din etapa de umflare, iar fixarea doar l-a conservat.",
+"capcana": "Fixarea conservă, nu repară: o nouă fixare nu aduce înapoi cromozomii pierduți. Contracția extremă dată de colchicină scurtează cromozomii, dar nu îi face scămoși; aspectul scămos ține de hipotonizarea excesivă."
 },
 {
 "id": "pascanu2005:c2:g011",
-"de_ce": "Felul probei hotărăște tehnica. Un fragment de țesut se strivește: celulele se pot rupe, iar cromozomii pot rămâne în mai multe planuri. O suspensie fixată se picură pe lamă și se usucă la aer.",
-"capcana": "Presarea se face la fragmente, nu la suspensii. La uscarea la aer, lama se usucă după picurare, iar colorarea vine după prepararea lamei; la strivire, colorarea e de obicei înainte."
+"de_ce": "Etalarea înseamnă întinderea cromozomilor pe lamă, în același plan, iar tehnica se alege după felul probei. Strivirea (squash) se folosește pentru fragmente de țesut, mai ales vegetal: fragmentul se presează sub lamelă, multe celule se sparg și cromozomii pot rămâne în mai multe planuri. Uscarea la aer se folosește pentru celulele aduse în suspensie în fixator: suspensia se picură pe lama rece și umedă, apoi lama se lasă să se usuce.",
+"capcana": "Suspensia fixată nu se presează; presarea e pentru fragmente de țesut, iar strivirea nu e descrisă pentru culturile de limfocite. La uscarea la aer, întâi picuri suspensia, apoi lași lama să se usuce. Colorarea vine de obicei înainte de preparare la strivire și după preparare la uscarea la aer."
 },
 {
 "id": "pascanu2005:c2:g012",
-"de_ce": "Suspensia în fixator se picură pe lamă, apoi lama se lasă să se usuce. Etalarea așază cromozomii în același plan și accentuează dispersia obținută prin hipotonizare. Colorarea vine de obicei după.",
-"capcana": "Presarea sub lamelă aparține strivirii. Colorarea dă contrast, nu dispersie."
+"de_ce": "La uscarea la aer, suspensia de celule din fixator se picură pe o lamă degresată, ținută rece și umedă, apoi lama se lasă să se usuce 10–20 de minute. Pe măsură ce fixatorul se evaporă, cromozomii rămân pe lamă în același plan; etalarea accentuează astfel dispersia pregătită de hipotonizare. Colorarea, care dă contrastul, se face de obicei după ce lama e gata.",
+"capcana": "Presarea sub lamelă aparține strivirii, folosită la fragmente de țesut, nu la suspensii. Colorarea nu înlocuiește dispersarea: face cromozomii vizibili, dar nu îi depărtează unii de alții."
 },
 {
 "id": "pascanu2005:c2:g013",
-"de_ce": "Colorarea dă contrastul necesar la microscop. Poate fi uniformă, de exemplu cu Giemsa, sau specială, prin tehnici de bandare.",
-"capcana": "La uscarea la aer, colorarea vine după prepararea lamei, nu înainte. Centrifugarea separă fracțiile probei și nu dă contrast."
+"de_ce": "Cromozomii nu se văd bine necolorați; colorantul le dă contrastul necesar la microscop. Colorarea uniformă se face cu coloranți bazici, cum e soluția Giemsa, care colorează la fel tot cromozomul. Colorațiile speciale, numite tehnici de bandare, produc pe cromozomi benzi transversale caracteristice fiecăruia.",
+"capcana": "Colorarea înainte de preparare e regula la strivire; la uscarea la aer, colorarea vine după prepararea lamei. Centrifugarea separă celulele (sedimentul) de lichid (supernatantul) și nu dă niciun contrast."
 },
 {
 "id": "pascanu2005:c2:g014",
-"de_ce": "Câte metafaze se numără și câte se cariotipează sunt lucruri diferite. Fără anomalii se numără 16–20 și se cariotipează 2–3. La suspiciune de mozaic se numără cel puțin 30. La mai multe clone se fac cel puțin două cariotipuri pentru fiecare linie.",
-"capcana": "Când există o anomalie de structură se analizează mai multe metafaze anormale, nu normale."
+"de_ce": "Trebuie despărțite două operații: numărarea cromozomilor, făcută în multe metafaze, și cariotiparea, adică așezarea în ordine a cromozomilor unei metafaze, făcută în câteva. Fără anomalii se numără 16–20 de metafaze și se cariotipează 2–3. La un mozaic (două linii celulare cu cariotip diferit în același individ) linia anormală poate fi rară, de aceea se numără minimum 30 de metafaze; când sunt mai multe clone, se fac cel puțin două cariotipuri pentru fiecare linie celulară.",
+"capcana": "Când există o anomalie de număr sau de structură se analizează mai multe metafaze anormale, nu normale: anomalia se descrie pe celulele care o poartă."
 },
 {
 "id": "pascanu2005:c2:g015",
-"de_ce": "Un cariotip se alcătuiește din cromozomii unei singure metafaze. Dacă există mai multe clone, fiecare linie celulară se documentează separat, cu metafazele ei.",
-"capcana": "Nu se amestecă cromozomi din linii diferite și nu se înlocuiește morfologia cu o medie a numerelor."
+"de_ce": "O clonă este o linie celulară, adică un grup de celule cu același cariotip, provenite din aceeași celulă. Când preparatul arată mai multe clone, fiecare are alt set de cromozomi, deci fiecare se documentează separat: cartea recomandă cel puțin două cariotipuri pentru fiecare linie celulară, din metafazele fotografiate ale acelei linii. Un cariotip se alcătuiește din cromozomii unei singure metafaze.",
+"capcana": "Un cariotip comun, din cromozomi amestecați din linii diferite, sau o singură metafază pentru toate clonele ar ascunde tocmai diferența dintre linii. O medie a numerelor nu înlocuiește analiza morfologiei, iar liniile anormale sunt cele care trebuie documentate, nu doar cele normale."
 },
 {
 "id": "pascanu2005:c2:g016",
-"de_ce": "Metoda directă din măduva osoasă caută anomalii cromozomiale în celulele hematopoietice.",
-"capcana": "Celelalte variante schimbă fie proba (limfocite din sânge, fibroblaste, celule amniotice), fie obiectul analizei (secvența genelor în loc de cromozomi)."
+"de_ce": "Măduva osoasă hematogenă este locul unde se formează celulele sângelui (celulele hematopoietice), care se divid intens fără să fie stimulate. De aceea poate fi prelucrată direct, fără cultură, iar scopul metodei e să găsească anomalii cromozomiale chiar în aceste celule, de exemplu în leucemii.",
+"capcana": "Limfocitele din sânge, fibroblastele din biopsie și celulele amniotice cer cultură, deci țin de metoda indirectă, nu de cea directă din măduvă. Metoda privește cromozomii la microscop, nu citește secvența genelor."
 },
 {
 "id": "pascanu2005:c2:g017",
-"de_ce": "Măduva e semifluidă, deci se recoltează prin aspirație: 1 ml, în seringă heparinată. Locul depinde de vârstă: corpul sternal sau creasta iliacă la adult, platoul tibial sau calcaneul la copilul sub doi ani.",
-"capcana": "10 ml e volumul soluției Hanks, nu al măduvei aspirate."
+"de_ce": "Măduva osoasă e semifluidă, de aceea se poate extrage prin puncție aspirativă, cu trocar cu mandren, aspirând 1 ml în seringă heparinată (heparina împiedică coagularea). Locul puncției depinde de vârstă: la adult corpul sternal sau creasta iliacă, la copil osul iliac, iar sub 2 ani platoul tibial sau calcaneul.",
+"capcana": "Cei 10 ml sunt volumul soluției Hanks din tubul de colchicinizare, în care se pune măduva; din pacient se aspiră doar 1 ml."
 },
 {
 "id": "pascanu2005:c2:g018",
-"de_ce": "Pentru colchicinizarea măduvei se folosesc 10 ml de soluție Hanks și 0,1–0,2 ml de colchicină 0,002%, cu incubare de 1–2 ore la 37 °C.",
-"capcana": "0,075 M e concentrația KCl de la hipotonizare, 4 ml e volumul fixatorului, iar 10–30 de minute e durata hipotonizării generale."
+"de_ce": "Colchicinizarea măduvei se face într-un tub steril cu 10 ml soluție salină Hanks, în care se adaugă măduva și 0,1–0,2 ml de colchicină 0,002%. Tubul stă 1–2 ore la 37 °C, cât să se adune metafaze. Fiecare cifră din protocol aparține unei etape, așa că se ține minte legată de etapă: 10 ml Hanks la colchicinizare, KCl 0,075 M la hipotonizare, 4 ml de fixator la fixare.",
+"capcana": "0,075 M e concentrația KCl de la hipotonizare, iar 4 ml e volumul fixatorului. Intervalul de 10–30 de minute e durata hipotonizării generale; la măduvă colchicina acționează 1–2 ore."
 },
 {
 "id": "pascanu2005:c2:g019",
-"de_ce": "Celulele sunt în sediment. După prima centrifugare se aruncă supernatantul și peste sediment se pune KCl. După centrifugarea de după hipotonizare se lasă 0,5 ml de supernatant. După fixări, celulele se resuspendă în fixator, din care se face lama.",
-"capcana": "Nu se aruncă sedimentul. Hipotonizarea se face în tub, înainte de fixare și de etalare."
+"de_ce": "Centrifugarea separă proba în două fracții: sedimentul de la fundul tubului, unde se adună celulele, și supernatantul, lichidul de deasupra. Celulele se păstrează mereu în sediment: după prima centrifugare supernatantul se aruncă și peste sediment se pune KCl; după centrifugarea de după hipotonizare se înlătură supernatantul, lăsând doar 0,5 ml. După fixările repetate, celulele se resuspendă în 0,5 ml de fixator, din care se face etalarea.",
+"capcana": "Sedimentul nu se aruncă, fiindcă acolo sunt celulele; lichidul de deasupra nu are ce fixa. Hipotonizarea se face în tub, înainte de fixare și de etalare, nu pe preparatul deja etalat."
 },
 {
 "id": "pascanu2005:c2:g020",
-"de_ce": "Viteza e aceeași (800–1000 rpm), timpii diferă: prima centrifugare 10 minute, incubarea în KCl 0,075 M la 37 °C 15 minute, a doua centrifugare 5–8 minute, după care se păstrează 0,5 ml de supernatant.",
-"capcana": "15 minute e durata incubării în KCl, nu a primei centrifugări."
+"de_ce": "Toate centrifugările se fac la aceeași viteză, 800–1000 rpm (rotații pe minut); diferă doar durata. Ordinea este: prima centrifugare 10 minute, apoi incubarea sedimentului în KCl 0,075 M preîncălzit, la 37 °C, 15 minute, apoi a doua centrifugare 5–8 minute, după care se înlătură supernatantul, lăsând 0,5 ml.",
+"capcana": "15 minute e durata incubării în KCl, nu a primei centrifugări, care durează 10 minute."
 },
 {
 "id": "pascanu2005:c2:g021",
-"de_ce": "Momentul spune rolul volumului. Cei 4 ml de fixator proaspăt se pun peste sediment la începutul fixării. Cei 0,5 ml de fixator servesc la resuspendarea de la sfârșit, înainte de etalare. Lamele uscate la aer se colorează cu Giemsa 5% sau se bandează.",
-"capcana": "Rolurile celor două volume nu se inversează, iar cei 4 ml nu sunt colorant."
+"de_ce": "Cele două volume de fixator se deosebesc după momentul folosirii. Cei 4 ml de fixator proaspăt se adaugă peste sediment la începutul fixării, iar proba stă 20–30 de minute la frigider; fixarea se repetă de 2–3 ori, cu centrifugări între ele. Cei 0,5 ml de fixator servesc la resuspendarea finală, din care se face etalarea prin uscare la aer; lama se colorează apoi cu Giemsa 5% sau printr-o tehnică de bandare.",
+"capcana": "Volumul mare fixează sedimentul, iar volumul mic aduce celulele în suspensie pentru lamă; inversate, nu corespund etapelor. Cei 4 ml sunt fixator, nu colorant, iar xilolul servește la clarificarea preparatului deja colorat, înainte de montarea în balsam de Canada."
 },
 {
 "id": "pascanu2005:c2:g022",
-"de_ce": "Limfocitul din sângele normal e în G0: nu se divide. Cariotiparea cere celule în mitoză, deci limfocitul trebuie activat în cultură.",
-"capcana": "Hipotonizarea nu pornește mitoza; e o etapă de preparare a cromozomilor. Limfocitul recoltat nu e în metafază."
+"de_ce": "G0 este starea de repaus a celulei, în afara ciclului de diviziune: celula trăiește, dar nu se divide. Limfocitul din sângele periferic normal e în G0, iar cariotipul cere cromozomi în metafază, deci celule care se divid. De aceea limfocitul trebuie activat în cultură cu o substanță mitogenă (care declanșează diviziunea), ca să furnizeze mitoze.",
+"capcana": "Nucleii în G0 nu au cromozomi condensați, deci nu se pot cariotipa direct. Limfocitul recoltat nu e în metafază, iar hipotonizarea doar umflă celulele deja blocate în diviziune; nu pornește mitoza și nu înlocuiește stimularea."
 },
 {
 "id": "pascanu2005:c2:g023",
-"de_ce": "Fitohemaglutinina e un mitogen: pornește activitatea mitotică a limfocitelor. Limfocitele mici devin celule blastice mari, capabile să se dividă.",
-"capcana": "Fusul îl blochează colchicina, nu fitohemaglutinina. Dispersarea cromozomilor vine din hipotonizare."
+"de_ce": "Fitohemaglutinina este un mitogen, o glicoproteină extrasă din boabele de fasole (Phaseolus vulgaris), care inițiază activitatea mitotică a limfocitelor din cultură. Sub acțiunea ei, limfocitele mici, în repaus, se transformă în celule mari, blastice, capabile de diviziune; această transformare blastică începe la aproximativ o oră după adăugare. Astfel cultura ajunge să aibă multe mitoze, care apoi pot fi blocate și analizate.",
+"capcana": "Fitohemaglutinina pornește diviziunea; cea care blochează fusul și adună metafazele e colchicina, adăugată spre final. Ea nu ține limfocitele în repaus și nu le umflă: dispersarea prin umflare e efectul soluției hipotone."
 },
 {
 "id": "pascanu2005:c2:g024",
-"de_ce": "Cultura de limfocite folosește mediu RPMI-1640, ser fetal de vițel sau ser uman și un antibiotic cu rol bacteriostatic, la pH 6,8–7,2.",
-"capcana": "Intervalul 7,2–7,8 e deplasat în sus: 7,2 e limita de sus, nu cea de jos."
+"de_ce": "Cultura trebuie să hrănească limfocitele și să le țină sterile până la recoltarea mitozelor. Mediul de cultură, cel mai folosit fiind RPMI-1640, conține aminoacizi, vitamine și săruri minerale; se adaugă ser (fetal de vițel sau uman) și un antibiotic în concentrație bacteriostatică, adică una care oprește înmulțirea germenilor. pH-ul se menține între 6,8 și 7,2.",
+"capcana": "Intervalul 7,2–7,8 e deplasat în sus: 7,2 e limita de sus din carte, nu cea de jos."
 },
 {
 "id": "pascanu2005:c2:g025",
-"de_ce": "Pentru macrocultură se recoltează 5 ml de sânge venos.",
-"capcana": "6 ml e volumul mediului, 2 ml al serului și al plasmei, 1 ml e recoltarea pentru microcultură, iar 0,5 ml e ce intră în tubul de microcultură."
+"de_ce": "Macrocultura se face când există sânge suficient: se recoltează 5 ml de sânge venos într-o eprubetă sterilă cu 0,2 ml heparină, care împiedică coagularea. Celelalte cifre din protocol sunt volume ale altor componente sau ale microculturii, nu ale sângelui recoltat pentru macrocultură.",
+"capcana": "6 ml e mediul de cultură, iar 2 ml sunt serul de vițel și, separat, plasma bolnavului. 1 ml e sângele recoltat pentru microcultură, iar 0,5 ml e cât din el se pune în tubul de microcultură."
 },
 {
 "id": "pascanu2005:c2:g026",
-"de_ce": "Cantitatea de sânge disponibilă hotărăște. Microcultura cere puțin (se recoltează 1 ml, în tub intră 0,5 ml de sânge heparinat) și se folosește mai ales la copii și nou-născuți. Macrocultura cere 5 ml de sânge și include 2 ml din plasma bolnavului.",
-"capcana": "Plasma apare doar în schema de macrocultură. 1 ml nu e volumul recoltat pentru macrocultură."
+"de_ce": "Alegerea o hotărăște cantitatea de sânge: microcultura cere puțin și se folosește mai ales la copii și nou-născuți, iar macrocultura cere o probă venoasă mai mare. La microcultură se recoltează 1 ml, iar în tub intră 0,5 ml de sânge heparinat, 6 ml mediu, 1–2 ml ser uman sau de vițel și 0,1 ml fitohemaglutinină. La macrocultură se recoltează 5 ml, iar în tub intră 6 ml mediu, 2 ml ser de vițel, 2 ml din plasma bolnavului și 0,1 ml fitohemaglutinină.",
+"capcana": "Plasma bolnavului apare doar în schema de macrocultură; în microcultură se pune sânge heparinat, nu plasmă. 1 ml e recoltarea pentru microcultură; macrocultura cere 5 ml."
 },
 {
 "id": "pascanu2005:c2:g027",
-"de_ce": "Întâi mitogenul are timp să acționeze, apoi diviziunile se blochează: colchicina se adaugă la 70 de ore și rămâne încă două, până la 72. Abia după aceea vin hipotonizarea și fixarea.",
-"capcana": "Colchicina nu se pune la început, odată cu mitogenul, și nici după fixare."
+"de_ce": "Colchicina blochează în metafază celulele care ajung în diviziune, deci se adaugă abia după ce fitohemaglutinina a avut timp să ducă limfocitele în mitoză. De aceea cultura se incubează 72 de ore la 37 °C, iar colchicina se adaugă la 70 de ore și acționează ultimele 2 ore. Abia apoi celulele trec la hipotonizare și fixare, după tehnica generală.",
+"capcana": "Mitogenul și colchicina nu se pun împreună la început: mitogenul trebuie întâi să pornească diviziunile. Colchicina se pune înainte de fixare, nu după, pentru că fixarea omoară celulele, iar hipotonizarea vine după incubare, nu între adăugarea mitogenului și incubare."
 },
 {
 "id": "pascanu2005:c2:g028",
-"de_ce": "Se lucrează în doi pași: mitozele bine etalate se caută cu obiectivele mici (10× sau 20×), apoi cele alese se examinează cu 90× sau 100×, la imersie.",
-"capcana": "Imersia ține de obiectivele puternice. Ordinea celor doi pași nu se inversează."
+"de_ce": "Examinarea se face în doi pași. Obiectivele mici (10× și 20×) cuprind un câmp mare, deci servesc la căutarea pe lamă a mitozelor bine etalate. Mitozele găsite se examinează apoi cu obiectivele puternice (90× sau 100×), cu imersie, adică cu o picătură de ulei între lamă și obiectiv, necesară la aceste măriri.",
+"capcana": "Imersia ține de obiectivele puternice, nu de 10× și 20×. Ordinea nu se inversează: la mărire mare câmpul e prea mic ca să cauți pe toată lama, iar 90× este un obiectiv puternic, nu unul mic."
 },
 {
 "id": "pascanu2005:c2:g029",
-"de_ce": "Un câmp bun îndeplinește două condiții deodată: cât mai puține suprapuneri, cu cel mult doi cromozomi implicați, și un grup compact. Cromozomii prea împrăștiați pot proveni din două sau mai multe celule.",
-"capcana": "Lipsa suprapunerilor nu salvează un câmp prea dispersat, iar un grup compact nu scuză trei cromozomi suprapuși."
+"de_ce": "Un câmp se alege doar dacă trece două criterii deodată. Primul: suprapunerile lipsesc sau sunt cât mai puține și nu implică mai mult de doi cromozomi, ca fiecare cromozom să poată fi văzut separat. Al doilea: cromozomii nu sunt împrăștiați pe o suprafață prea mare, pentru că atunci ar putea proveni din două sau mai multe celule, iar numărătoarea ar fi falsă.",
+"capcana": "Un criteriu îndeplinit nu îl compensează pe celălalt: un grup compact cu trei cromozomi suprapuși depășește limita, iar un câmp fără suprapuneri, dar foarte împrăștiat, poate amesteca celule diferite."
 },
 {
 "id": "pascanu2005:c2:g030",
-"de_ce": "FISH se bazează pe complementaritate. ADN-ul cromozomial e denaturat termic, deci ținta devine monocatenară; sonda monocatenară complementară se împerechează cu ea, iar fluorocromul arată locul unde s-a fixat.",
-"capcana": "Culoarea doar face vizibilă sonda. Ce regiune e marcată hotărăște secvența sondei."
+"de_ce": "FISH (hibridizarea fluorescentă in situ) găsește o secvență de ADN chiar pe cromozom sau în nucleu prin hibridizare, adică împerecherea a două catene de ADN complementare (A cu T, G cu C). ADN-ul cromozomial e denaturat termic: dublul helix se desface și ținta devine monocatenară. Sonda, un fragment de ADN monocatenar cu secvența complementară regiunii căutate, se împerechează doar acolo, iar fluorocromul ei, o moleculă care emite lumină colorată, arată locul la microscopul cu fluorescență.",
+"capcana": "Culoarea doar face vizibilă sonda; regiunea marcată o hotărăște secvența sondei, prin complementaritate. Aceeași sondă marcată cu alt fluorocrom ar arăta același loc, în altă culoare."
 },
 {
 "id": "pascanu2005:c2:g031",
-"de_ce": "Ordinea este: ADN-ul se denaturează (dublul helix se desface), sonda complementară se împerechează cu catena expusă, apoi semnalul arată locul.",
-"capcana": "Sonda nu se fixează pe duplexul intact. Împerecherea e cu secvența complementară, nu cu una identică."
+"de_ce": "Figura 5 a cărții arată pașii în ordine. Din cromozom se ia dublul helix de ADN, care prin denaturare se desface în două catene; sonda marcată cu fluorocrom e și ea monocatenară. Sonda se împerechează cu catena țintă a cărei secvență îi este complementară (hibridizarea probei), iar la final semnalul fluorescent arată pe cromozom locul unde s-a fixat.",
+"capcana": "Sonda nu se poate împerechea cu un dublu helix intact: catenele trebuie întâi desfăcute. Împerecherea se face între secvențe complementare, nu identice, iar sonda se leagă de catena expusă a țintei, nu de un duplex refăcut între cele două catene ale țintei. Semnalul se citește abia după hibridizare."
 },
 {
 "id": "pascanu2005:c2:g032",
-"de_ce": "Sonda specifică are aproximativ 40 kb.",
-"capcana": "Variantele greșite schimbă ordinul de mărime (4 sau 400 kb) ori înjumătățesc sau dublează valoarea."
+"de_ce": "Cartea dă pentru sonda specifică un ADN monocatenar de circa 40 kb (kilobaze, adică mii de nucleotide). Valoarea se reține ca atare; ajută să știi că e mult sub mărimea unei benzi cromozomiale vizibile la microscop, care are milioane de nucleotide, de aceea FISH poate arăta deleții submicroscopice.",
+"capcana": "Variantele greșite schimbă ordinul de mărime (4 sau 400 kb) ori înjumătățesc sau dublează valoarea din carte (20 sau 80 kb)."
 },
 {
 "id": "pascanu2005:c2:g033",
-"de_ce": "Întrebarea e unde stă fluorocromul. În marcarea directă, sonda încorporează un nucleotid fluorescent. În cea indirectă, sonda poartă un reporter, de exemplu biotină, recunoscut apoi de un partener care poartă fluorocromul.",
-"capcana": "Biotina detectată printr-un partener e marcare indirectă, nu directă. Fluorocromul nu se pune pe ADN-ul țintă."
+"de_ce": "Diferența este unde se află fluorocromul. În marcarea directă, în sondă se încorporează un nucleotid fluorescent, deci sonda emite singură semnalul. În marcarea indirectă, se încorporează un nucleotid modificat care poartă un reporter, adică o moleculă-etichetă nefluorescentă (biotină sau digoxigenină); reporterul e recunoscut apoi de un ligant specific (streptavidină sau anticorpi) cuplat cu un fluorocrom.",
+"capcana": "Biotina detectată printr-un partener fluorescent e exemplul de marcare indirectă, nu directă; nucleotidul fluorescent încorporat e marcarea directă. Marcajul se pune pe sondă, nu pe ADN-ul țintă."
 },
 {
 "id": "pascanu2005:c2:g034",
-"de_ce": "Fiecare reporter are partenerul lui: biotina e recunoscută de streptavidină, iar digoxigenina de anticorpi specifici, ambele cuplate la un fluorocrom. Dacă partenerul nu se potrivește, sonda rămâne fixată, dar nu se vede.",
-"capcana": "Reporterul schimbă doar detecția. Secvența sondei, deci ținta, rămâne aceeași."
+"de_ce": "În marcarea indirectă, semnalul apare numai dacă reporterul de pe sondă e recunoscut de partenerul lui, care poartă fluorocromul. Perechile sunt fixe: biotina e recunoscută de streptavidină, iar digoxigenina de anticorpi specifici împotriva ei. Dacă partenerul nu se potrivește reporterului, sonda rămâne hibridizată la țintă, dar nu se vede.",
+"capcana": "Anticorpii pentru digoxigenină nu recunosc biotina. Reporterul ține doar de detecție: schimbarea lui nu schimbă secvența sondei, deci nici ținta la care se fixează."
 },
 {
 "id": "pascanu2005:c2:g035",
-"de_ce": "Tipurile de sonde diferă prin cât acoperă: un cromozom întreg sau un braț (chromosome painting), un singur locus (locus-specifică), mai mulți loci (multi-locus) sau centromerul (alfoidă).",
-"capcana": "Sonda telomerică vizează capătul cromozomului, nu centromerul."
+"de_ce": "Sondele FISH se deosebesc după cât din cromozom acoperă. Sondele pentru un cromozom întreg sau un braț colorează distinct acel cromozom (chromosome painting); sondele locus-specifice țintesc un singur locus, adică o poziție anume pe cromozom, iar cele multi-locus mai mulți loci. Sondele centromerice, numite alfoide după ADN-ul satelit alfa repetat la centromer, țintesc centromerul unui anumit cromozom, iar sondele telomerice țintesc telomerele, capetele cromozomului.",
+"capcana": "Centromerul e ținta sondelor alfoide; sonda telomerică țintește capetele cromozomului, nu centromerul."
 },
 {
 "id": "pascanu2005:c2:g036",
-"de_ce": "Semnalele se numără pe locusul urmărit, pe fiecare omolog. Lipsa semnalului pe un omolog arată deleția locusului; două semnale pe același omolog arată o microduplicație.",
-"capcana": "Câte un semnal pe fiecare omolog nu arată o duplicație. Trisomia unui cromozom întreg se vede altfel: trei semnale centromerice în nucleu."
+"de_ce": "O sondă locus-specifică se fixează doar pe locusul a cărui secvență o recunoaște, deci pe fiecare omolog normal (fiecare dintre cei doi cromozomi ai unei perechi) dă un semnal. Dacă pe un omolog semnalul lipsește, secvența țintă lipsește: e o deleție a locusului. Dacă pe același omolog apar două semnale, locusul e prezent de două ori: e o microduplicație.",
+"capcana": "Câte un semnal pe fiecare dintre cei doi omologi e situația normală, nu o duplicație. Lipsa semnalului înseamnă pierdere, nu adiție. Două semnale pe un omolog arată o copie în plus a locusului, nu un cromozom întreg în plus; trisomia se arată cu sonda centromerică, prin trei semnale în nucleu."
 },
 {
 "id": "pascanu2005:c2:g037",
-"de_ce": "Sonda centromerică pentru 21 numără copiile cromozomului 21. Trei semnale într-un nucleu interfazic susțin trisomia 21, iar rezultatul vine repede, fără cariotip.",
-"capcana": "Sonda spune ceva doar despre cromozomul 21, nu despre toți cromozomii. O microduplicație se caută cu o sondă locus-specifică."
+"de_ce": "O sondă centromerică pentru cromozomul 21 dă câte un semnal pentru fiecare cromozom 21 din nucleu, deci numărul semnalelor e numărul de copii ale acestui cromozom. Normal sunt două; trei semnale susțin trisomia 21, adică un cromozom 21 în plus. Fiindcă FISH merge și pe nuclei interfazici, care nu se divid, rezultatul vine rapid, fără să mai fie nevoie de cariotip.",
+"capcana": "Sonda vede doar cromozomul 21, nu numără toți cromozomii nucleului. O sondă centromerică arată un cromozom întreg; microduplicația unui locus de pe braț se caută cu o sondă locus-specifică."
 },
 {
 "id": "pascanu2005:c2:g038",
-"de_ce": "Ținta FISH e ADN-ul care poartă secvența căutată: un cromozom întreg, un cromozom metafazic, nuclei interfazici (de exemplu din celule fetale) sau fibre de cromatină decondensată.",
-"capcana": "Fluorocromul e marcajul, nu ținta."
+"de_ce": "Ținta în FISH este ADN-ul care conține secvența căutată, oriunde s-ar afla, pentru că sonda se fixează prin complementaritate. Cartea enumeră ca ținte ADN-ul dintr-un cromozom metafazic, un cromozom întreg, fibre de cromatină decondensată (ADN desfăcut, nestrâns în cromozom) și ADN din nucleii interfazici ai celulelor fetale.",
+"capcana": "Fluorocromul face parte din marcarea sondei, direct sau prin partenerul de detecție; el arată unde s-a fixat sonda, nu este ținta."
 },
 {
 "id": "pascanu2005:c2:g039",
-"de_ce": "FISH se poate face și pe nuclei interfazici, nu doar pe celule în diviziune. De aceea, în diagnosticul prenatal se obține rapid un rezultat țintit, pe nuclei fetali, fără cariotip.",
-"capcana": "Celulele nu trebuie aduse întâi în metafază. Sonda specifică rămâne necesară."
+"de_ce": "Cariotipul clasic are nevoie de celule în diviziune, oprite în metafază. FISH nu are nevoie de cromozomi condensați: sonda își găsește secvența și în nucleii interfazici, care nu se divid, prin aceeași hibridizare ca pe cromozomii metafazici. Astfel, pe nuclei fetali se poate pune rapid diagnosticul țintit al unei anomalii de număr, fără să se mai facă un cariotip.",
+"capcana": "Celulele nu trebuie aduse întâi în metafază; tocmai acesta e avantajul. Sonda specifică rămâne necesară, pentru că ea hotărăște ce se detectează. Celulele fetale sunt doar una dintre sursele posibile, alături de celule somatice adulte, tumorale și gameți; metoda nu se reduce la gameți."
 },
 {
 "id": "pascanu2005:c2:g040",
-"de_ce": "M-FISH folosește sonde din fiecare cromozom, marcate cu combinații de fluorocromi, astfel încât cromozomii se colorează diferit. Imaginile, luate cu o cameră CCD, sunt analizate digital.",
-"capcana": "Codul de culori nu vine din colorarea uniformă Giemsa și nici dintr-o singură sondă centromerică."
+"de_ce": "M-FISH (FISH multiplex) colorează diferit fiecare cromozom din aceeași metafază. Folosește sonde cu secvențe din fiecare cromozom, marcate cu combinații diferite de fluorocromi, astfel încât fiecare cromozom primește combinația lui. Imaginile se captează cu o cameră CCD și se analizează digital, automat, iar programul atribuie fiecărui cromozom culoarea lui.",
+"capcana": "Giemsa dă o colorare uniformă, care nu spune ce cromozom este fiecare. O singură sondă centromerică marchează un singur cromozom; diferențierea tuturor cere sonde din fiecare cromozom."
 },
 {
 "id": "pascanu2005:c2:g041",
-"de_ce": "Cariotiparea spectrală combină cinci sonde fluorescente diferite.",
-"capcana": "Două e numărul probelor de ADN comparate în CGH, nu al sondelor din SKY."
+"de_ce": "Cariotiparea spectrală (SKY) combină cinci sonde fluorescente diferite, iar un program de prelucrare a imaginilor dă fiecărui cromozom o culoare unică. Cinci fluorocromi, folosiți singuri sau în combinații, dau 31 de combinații posibile, destule pentru cele 24 de tipuri de cromozomi umani (22 de autozomi, X și Y).",
+"capcana": "Două e numărul probelor de ADN comparate în CGH (pacient și martor), nu numărul sondelor din SKY. Trei sau patru fluorocromi ar da doar 7, respectiv 15 combinații, prea puține pentru 24 de cromozomi."
 },
 {
 "id": "pascanu2005:c2:g042",
-"de_ce": "În CGH clasică, ADN-ul pacientului (marcat verde) și ADN-ul martor normal (marcat roșu) se amestecă și se hibridizează împreună pe cromozomi metafazici normali.",
-"capcana": "Pacientul dă ADN-ul de test, nu cromozomii pe care se face hibridizarea."
+"de_ce": "CGH (hibridizarea genomică comparativă) compară cantitatea de ADN a pacientului cu a unui ADN normal. ADN-ul pacientului se marchează verde, ADN-ul martor normal roșu; cele două probe se amestecă și se hibridizează împreună pe cromozomi metafazici normali, concurând pentru aceleași regiuni. Unde pacientul are mai mult sau mai puțin ADN, raportul dintre verde și roșu se schimbă.",
+"capcana": "Pacientul dă doar ADN-ul de comparat, extras din celulele lui; suportul pe care se face hibridizarea sunt cromozomi metafazici normali, nu cromozomii pacientului."
 },
 {
 "id": "pascanu2005:c2:g043",
-"de_ce": "Culoarea arată de la cine vine ADN-ul, iar excesul arată dezechilibrul. Mai mult verde într-o regiune: pacientul are material în plus. Mai mult roșu: pacientului îi lipsește material.",
-"capcana": "Simpla prezență a verdelui nu arată nimic; contează excesul față de roșu."
+"de_ce": "În CGH, ADN-ul pacientului (verde) și ADN-ul martor normal (roșu) se amestecă în cantități egale și concurează pentru aceleași regiuni de pe cromozomi normali. Unde pacientul are o regiune duplicată, ADN-ul lui e în plus și domină verdele. Unde pacientul are o deleție, ADN-ul martor e în plus și domină roșul.",
+"capcana": "Verdele apare peste tot, pentru că pacientul are ADN la fiecare locus; contează doar excesul față de roșu. Excesul de verde înseamnă câștig, nu deleție, iar excesul de roșu înseamnă pierdere, nu duplicație."
 },
 {
 "id": "pascanu2005:c2:g044",
-"de_ce": "Un fragment mutat fără câștig sau pierdere nu schimbă cantitatea de ADN, deci raportul CGH rămâne echilibrat. SKY îl poate arăta, pentru că fragmentul păstrează culoarea cromozomului de origine, pe alt cromozom.",
-"capcana": "CGH măsoară doza, nu poziția: un raport echilibrat nu exclude o schimbare de poziție."
+"de_ce": "CGH măsoară doza, adică cât ADN are pacientul dintr-o regiune, nu unde se află acel ADN. Un fragment mutat pe alt cromozom fără câștig sau pierdere (o rearanjare echilibrată) păstrează aceeași cantitate de ADN, deci raportul verde–roșu rămâne normal. SKY dă fiecărui cromozom culoarea lui, așa că fragmentul mutat apare cu culoarea cromozomului de origine, pe cromozomul pe care a ajuns.",
+"capcana": "Rolurile nu se inversează: SKY dă culorile de origine, CGH dă raportul verde–roșu. CGH nu vede poziția, deci un raport echilibrat nu exclude mutarea fragmentului și nici nu arată unde a ajuns; o mutare fără schimbare de doză nu dă nici exces, nici pierdere de ADN."
 },
 {
 "id": "pascanu2005:c2:g045",
-"de_ce": "Fiecare defect trimite la etapa lui. Lamă palidă, cu câmpuri bine etalate: problema e la colorare, care dă contrastul. Metafaze puține: problema e la obținerea sau la oprirea mitozelor.",
-"capcana": "Contrastul mai bun nu face să apară mitoze care nu există. Paloarea nu spune nimic despre volumul de sânge recoltat."
+"de_ce": "Fiecare defect al lamei se leagă de etapa care produce acea calitate. Contrastul îl dă colorarea: dacă metafazele sunt bine etalate, dar palide, de verificat e colorarea. Numărul de metafaze depinde de etapele de la început, obținerea celulelor în diviziune și blocarea lor în metafază; puține metafaze trimit la acestea.",
+"capcana": "Colorarea face vizibil ce există pe lamă, dar nu creează mitoze. Paloarea nu spune nimic despre volumul de sânge recoltat, iar puține metafaze nu arată că cromozomii au rămas în mai multe planuri: numărul, dispersia și claritatea se judecă separat."
 },
 {
 "id": "pascanu2005:c2:g046",
-"de_ce": "Lanțul este: limfocitele sunt stimulate în cultură și intră în mitoză, diviziunile sunt oprite, celulele sunt prelucrate și etalate pe lamă. Ce se examinează la final e lama, nu cultura vie.",
-"capcana": "Colorantul servește la examinarea lamei; nu înlocuiește stimularea."
+"de_ce": "Lucrarea practică urmărește lanțul complet. Limfocitele din sânge sunt în repaus, așa că în cultură sunt stimulate cu fitohemaglutinină și intră în mitoză; abia după ce au avut timp să se dividă, colchicina le blochează în metafază. Celulele sunt apoi hipotonizate, fixate și etalate pe lamă, iar ce se examinează la final e acest preparat colorat, nu cultura vie.",
+"capcana": "Colorantul se aplică la final, pe lamă, ca să dea contrast; el nu poate porni diviziunea limfocitelor, care e rolul mitogenului de la începutul culturii."
 },
 {
 "id": "pascanu2005:c2:g047",
-"de_ce": "O lamă se judecă separat după trei lucruri: câte metafaze are, cât de bine sunt dispersate și cât de clari sunt cromozomii. Multe metafaze pot fi neclare, iar câmpuri puține pot fi foarte bune.",
-"capcana": "Dispersia prea mare nu e un avantaj: cromozomii pot proveni din celule diferite. Claritatea nu spune câte metafaze sunt."
+"de_ce": "Lamele se compară după trei criterii separate: numărul de metafaze, dispersia cromozomilor și claritatea lor. Criteriile nu depind unul de altul: o lamă poate avea multe metafaze cu cromozomi neclari, iar alta puține metafaze, dar bine dispersate, în care cromozomii se deosebesc ușor.",
+"capcana": "Dispersia mai mare nu e mereu mai bună: cromozomii împrăștiați pe o suprafață prea mare pot proveni din celule diferite. Claritatea unui câmp nu spune câte metafaze are lama."
 },
 {
 "id": "pascanu2005:c2:g048",
-"de_ce": "Câmpul cel mai bun le are pe toate: grup coerent, cromozomi clari, fără suprapuneri.",
-"capcana": "Un singur avantaj nu ajunge: un câmp clar, dar prea împrăștiat, sau compact, dar cu suprapuneri, nu e bun de analizat."
+"de_ce": "Câmpul bun de analizat îndeplinește toate condițiile odată: grup coerent, adică cromozomi adunați, ca să fie sigur că vin din aceeași celulă; fără suprapuneri, ca fiecare cromozom să se vadă separat; și contururi clare, ca să i se poată aprecia forma.",
+"capcana": "Un avantaj nu compensează un defect: un câmp clar, dar împrăștiat între două grupuri, poate amesteca două celule; un grup compact cu mai mulți cromozomi suprapuși nu permite analiza fiecăruia; un grup bine dispersat, dar cu margini neclare, nu permite aprecierea formei. Un câmp cu multe structuri nu e mai bun dacă e neclar și are suprapuneri."
 }
 ]
