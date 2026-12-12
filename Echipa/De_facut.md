@@ -115,6 +115,8 @@ Rămân în afara închiderii, pentru după aplicație, dacă Andrei e de acord:
 
 **12.12, 18:14 (Andrei: „da”).** Jurnalul: fără rotire automată; arhivare doar la cerere, din buton (panou și MCP), când coada e goală și nimeni nu scrie. Sarcina 160 (nepornită) e schimbată: butonul de arhivare se construiește oricum, veghea nu mai rotește singură, rotirea refuză și când jurnalul s-a schimbat în ultimele 2 minute; în plus, serverul MCP Cognito primește modul „doar citire” pentru Codex și pentru sesiunile Claude Code din coadă, ca regula „Pornirile” să fie ținută și de unealtă. După ea, Octopus aplică rândurile de protocol (capul jurnalului: arhiva la cerere, titlul după un rând gol, subtitlurile din corp cu `###`; excepția din `AGENTS.md`).
 
+**12.12, 18:20.** Corectitudinea, verificarea lui Codex încheiată: 121 de explicații semnalate din 424 (28,5%): capitolul 1, 18 din 90; 2–3, 25 din 96; 4 și 6, 16 din 97; 7–9, 21 din 58; 10–11, 19 din 46; 12–13, 22 din 37. Arbitrajele (167–172, Claude) așteaptă: întâi Tyto deschis (văzut de dirijor la 18:18), apoi lucrarea 160. Lucrarea 159 e publicată: `Doar citire: da` există; de folosit la toate verificările viitoare ale lui Codex și Gemini. `Sistem_echipa.md` și Changelogul sunt la zi.
+
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
 
@@ -162,6 +164,7 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 - Din inventarul lui Tyto nou (114), pentru mai târziu: pagina sursei și la Lexic (B1); ce pornește „Toată bibliografia”; ce sunt „vecinii de sens” (B8) și „de importat” (B9).
 
 ## Mărunte de sistem, pentru următoarea sarcină de cod
+- Văzut pe 12.12, 18:14–18:19, trei opriri false la „De decis”, toate reluate de Octopus fără apel nou la agent: (1) commitul unei lucrări Codex e refuzat când altă lucrare (Claude, prin fast-forward) schimbă între timp fișiere pe `main` (158 și 165, din cauza lui 159): paza ar trebui să nu pună în seama lucrării fișierele schimbate de un commit al altcuiva; (2) un proces de dirijor pornit pe codul vechi pică la `Consum.tsv` când codul nou i-a schimbat antetul (159); (3) „unele fișiere erau deja modificate” pentru `Jurnal.md`, când rapoartele altor lucrări Codex stau necomise (166).
 - Văzut pe 12.12, 14:30: o sarcină oprită la reluare („Rularea a fost întreruptă”, 102) își ține locul din banda agentului cât așteaptă banda de date pentru paza datelor; dacă banda de date e ținută de o lucrare lungă (147, Codex), agentul (Claude) stă degeaba, iar `reia --forteaza` răspunde „rulează acum”. De reparat: paza nu ține locul agentului, sau sarcina iese și paza se face separat. Tot aici: lucrările Codex și Gemini intră în banda de date (scrierile lor nu se pot îngrădi), deci o lucrare lungă de cod a lui Codex oprește verificările și importurile.
 - Aplicația leagă termenul de prima parte găsită; scripturile, după sarcina 117, de partea din materia lui („nondisjuncție” → `p:dis-` din Genetică medicală). De aliniat în aplicație (firul 2).
 - Cele două probe ale punții sărite în sandbox (`test_cap_la_cap`, socketul străin): o rulare pe Mac, `python3 Echipa/test_punte_mcp.py`.
