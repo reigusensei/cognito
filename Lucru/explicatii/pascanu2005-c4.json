@@ -32,7 +32,7 @@
 {
 "id": "pascanu2005:c4:g007",
 "de_ce": "Triploidia (3n = 69) cere ca zigotul să primească trei seturi, deci unul dintre părinți contribuie cu două. Două seturi paterne apar fie când un ovul e fecundat de doi spermatozoizi (dispermie, cauza cea mai frecventă după carte), fie printr-un spermatozoid diploid, rezultat dintr-o eroare meiotică (diandrie). Două seturi materne apar printr-un ovul diploid fecundat de un spermatozoid normal (diginie).",
-"capcana": "Setul în plus vine de la gametul diploid: ovulul diploid aduce două seturi materne, spermatozoidul diploid aduce două seturi paterne. Variantele greșite atribuie seturile celuilalt părinte."
+"capcana": "Când zigotul se formează dintr-un gamet diploid și unul haploid, setul în plus vine de la gametul diploid: ovulul diploid aduce două seturi materne, spermatozoidul diploid aduce două seturi paterne. Variantele greșite atribuie seturile celuilalt părinte. În dispermie nu există gamet diploid: al doilea set patern vine de la al doilea spermatozoid, haploid."
 },
 {
 "id": "pascanu2005:c4:g008",
@@ -41,7 +41,7 @@
 },
 {
 "id": "pascanu2005:c4:g009",
-"de_ce": "Aneuploidia schimbă numărul de copii dintr-o singură pereche, celelalte perechi rămânând cu câte două. Numele spune câte copii are perechea: monosomie 1 (2n−1), trisomie 3 (2n+1), tetrasomie 4 (2n+2), pentasomie 5 (2n+3). Formula adaugă la 2n doar diferența față de cele două copii normale.",
+"de_ce": "Aneuploidia schimbă numărul doar pentru unul sau doi cromozomi, nu pentru seturi întregi; în grilă e afectată o singură pereche, celelalte rămânând cu câte două copii. Numele spune câte copii are perechea: monosomie 1 (2n−1), trisomie 3 (2n+1), tetrasomie 4 (2n+2), pentasomie 5 (2n+3). Formula adaugă la 2n doar diferența față de cele două copii normale.",
 "capcana": "Tetrasomia (patru copii ale unui singur cromozom, 2n+2 = 48) nu e tetraploidie (patru seturi întregi, 4n = 92). Terminația „-somie” privește un cromozom, „-ploidie” privește seturi întregi."
 },
 {
@@ -51,7 +51,7 @@
 },
 {
 "id": "pascanu2005:c4:g011",
-"de_ce": "În meioza I se separă cromozomii omologi (cei doi ai unei perechi, unul de la fiecare părinte); dacă merg la același pol, e nondisjuncție cromozomială. În meioza II se separă cromatidele surori (cele două copii identice ale aceluiași cromozom, unite la centromer); dacă merg la același pol, e nondisjuncție cromatidiană. Întârzierea anafazică înseamnă că un cromozom rămâne în urmă și se pierde; poate apărea în ambele diviziuni. Toate dau gameți cu un cromozom în minus sau în plus, deci, după fecundare, o aneuploidie în toate celulele.",
+"de_ce": "În meioza I se separă cromozomii omologi (cei doi ai unei perechi, unul de la fiecare părinte); dacă merg la același pol, e nondisjuncție cromozomială. În meioza II se separă cromatidele surori (cele două copii ale aceluiași cromozom, rezultate prin replicare și unite la centromer); dacă merg la același pol, e nondisjuncție cromatidiană. Întârzierea anafazică înseamnă că un cromozom rămâne în urmă și se pierde; poate apărea în ambele diviziuni. Toate dau gameți cu un cromozom în minus sau în plus, deci, după fecundare, o aneuploidie în toate celulele.",
 "capcana": "În meioza I e normal ca cromatidele surori să rămână împreună, deci nu e o eroare. În meioza II omologii sunt deja separați, așa că acolo nu mai poate apărea nondisjuncție cromozomială."
 },
 {
@@ -76,13 +76,13 @@
 },
 {
 "id": "pascanu2005:c4:g016",
-"de_ce": "Mozaicul înseamnă două linii celulare diferite în același organism, deci eroarea apare după fecundare, într-o mitoză, și ajunge doar în celulele care descind din celula greșită. Cartea dă trei căi: nondisjuncția cromatidiană în mitoză, întârzierea anafazică în mitoză și pierderea cromozomului în plus doar în unele celule ale unui embrion trisomic.",
+"de_ce": "Mozaicul înseamnă două sau mai multe linii celulare diferite în același organism, deci eroarea apare după fecundare, într-o mitoză, și ajunge doar în celulele care descind din celula greșită. Cartea dă trei căi: nondisjuncția cromatidiană în mitoză, întârzierea anafazică în mitoză și pierderea cromozomului în plus doar în unele celule ale unui embrion trisomic.",
 "capcana": "O nondisjuncție în meioza unui părinte (I sau II) produce un gamet anormal înainte de fecundare: zigotul pornește anormal și toate celulele moștenesc anomalia, adică forma omogenă. Singură, ea nu explică mozaicul."
 },
 {
 "id": "pascanu2005:c4:g017",
 "de_ce": "Prevalența 1:x înseamnă un caz la x nașteri, deci „de zece ori mai rar” înseamnă un numitor de zece ori mai mare. Pornind de la 1:240 pentru trisomia 21, trisomia 18 este 1:2400, iar trisomia 13, de două ori mai rară decât ea, este 1:4800. Este rândul 35–39 de ani din tabelul 2.",
-"capcana": "Mai rar înseamnă numitor mai mare, nu mai mic. 1:240, 1:4800, 1:2400 inversează trisomiile 18 și 13; celelalte triplete sunt din alte rânduri ale tabelului (30–34 sau 40–44 de ani), iar 1:1600 este trisomia 13 la 40–44 de ani."
+"capcana": "Mai rar înseamnă numitor mai mare, nu mai mic. 1:240, 1:4800, 1:2400 inversează trisomiile 18 și 13. 1:700, 1:7100, 1:14000 este tot rândul 30–34 de ani, iar 1:70, 1:700, 1:1600 tot rândul 40–44 de ani. 1:240, 1:2400, 1:1600 pornește corect, dar pune la trisomia 13 valoarea de la 40–44 de ani (1:1600) în loc de 1:4800."
 },
 {
 "id": "pascanu2005:c4:g018",
@@ -112,7 +112,7 @@
 {
 "id": "pascanu2005:c4:g023",
 "de_ce": "În formula cromozomială, „+21” înseamnă un cromozom 21 liber în plus, iar bara (/) separă două linii celulare. 47,XX,+21 are o singură linie, toată trisomică: forma liberă. 46,XY/47,XY,+21 are o linie normală și una trisomică: mozaic, apărut printr-o nondisjuncție în mitoză după fecundare.",
-"capcana": "„+21” nu descrie o translocație; translocația se scrie cu t(…) și are total 46. O singură eroare meiotică dă trisomie în toate celulele, fără linie normală alături. O formulă fără bară descrie o singură linie, deci nu poate fi mozaic."
+"capcana": "„+21” nu descrie o translocație; în sindromul Down prin translocație formula se scrie cu t(…) și are total 46 (de exemplu 46,XX,t(14q;21q)), iar purtătorul sănătos al unei translocații robertsoniene are 45. O singură eroare meiotică dă trisomie în toate celulele, fără linie normală alături. O formulă fără bară descrie o singură linie, deci nu poate fi mozaic."
 },
 {
 "id": "pascanu2005:c4:g024",
@@ -146,7 +146,7 @@
 },
 {
 "id": "pascanu2005:c4:g030",
-"de_ce": "Malformațiile viscerale din Down se țin minte după un criteriu pe aparat. La cord sunt defecte de despărțire a cavităților: defectul septal atrial sau ventricular (un orificiu în peretele dintre două cavități), canalul atrioventricular comun (lipsește centrul cordului, unde se întâlnesc pereții dintre atrii și dintre ventricule și unde stau valvele dintre atrii și ventricule) și persistența canalului arterial (vasul fetal dintre aortă și artera pulmonară rămâne deschis după naștere). La tubul digestiv sunt obstrucții: atrezia duodenală (duodenul fără lumen), stenoza duodenală (duodenul îngustat), imperforația anală (anusul închis) și boala Hirschsprung, în care unui segment de colon îi lipsesc celulele nervoase din perete, segmentul nu împinge conținutul mai departe, iar colonul de deasupra se dilată (megacolon). La aparatul reproducător, cartea spune că bărbații sunt sterili, iar femeile au fertilitate redusă.",
+"de_ce": "Malformațiile viscerale din Down se țin minte după un criteriu pe aparat. La cord sunt defecte de despărțire a cavităților: defectul septal atrial sau ventricular (un orificiu în peretele dintre două cavități), canalul atrioventricular comun (în centrul cordului, unde se întâlnesc peretele dintre atrii și cel dintre ventricule, pereții sunt incompleți, iar între atrii și ventricule rămâne o singură trecere comună în loc de două separate) și persistența canalului arterial (vasul fetal dintre aortă și artera pulmonară rămâne deschis după naștere). La tubul digestiv sunt obstrucții: atrezia duodenală (duodenul fără lumen), stenoza duodenală (duodenul îngustat), imperforația anală (anusul închis) și boala Hirschsprung, în care unui segment de colon îi lipsesc celulele nervoase din perete, segmentul nu împinge conținutul mai departe, iar colonul de deasupra se dilată (megacolon). La aparatul reproducător, cartea spune că bărbații sunt sterili, iar femeile au fertilitate redusă.",
 "capcana": "Varianta reproductivă greșită inversează sexele. Femeile cu sindrom Down pot rămâne însărcinate, de aceea cartea vorbește la ele doar de fertilitate redusă; sterilitatea este a bărbaților."
 },
 {
@@ -202,7 +202,7 @@
 {
 "id": "pascanu2005:c4:g041",
 "de_ce": "Tabloul Patau se ține minte după defectele de linie mediană ale capului și feței, adică ale structurilor care se formează prin unirea celor două jumătăți ale embrionului pe mijloc. Holoprozencefalia înseamnă că creierul anterior nu se împarte în două emisfere. Despicătura labio-palatină este buza și cerul gurii rămase despicate. Colobomul irisului este o porțiune lipsă din iris, iar microftalmia înseamnă un glob ocular prea mic. La acestea se adaugă microcefalia (cap mic) cu defecte ale scalpului (zone fără piele) și suturi larg deschise. La membre apare polidactilia postaxială, un deget în plus pe marginea degetului mic, cu unghii înguste și convexe și călcâi proeminent. Între malformațiile viscerale sunt displazia chistică renală și pancreatică (chisturi multiple în locul țesutului normal al rinichiului și pancreasului) și splina accesorie (o a doua splină mică, în plus).",
-"capcana": "Hipoplazia sternală (stern mic, scurt) și dolicocefalia (craniu alungit) cu occiput proeminent sunt semnele de cap și torace ale sindromului Edwards. În Patau capul este mic, cu defecte ale scalpului, nu alungit."
+"capcana": "Hipoplazia sternală (stern mic, scurt) și dolicocefalia (craniu alungit) cu occiput proeminent sunt semnele de cap și torace ale sindromului Edwards. La cap, cartea descrie în Patau microcefalie cu defecte ale scalpului și suturi larg deschise; dolicocefalia și hipoplazia sternală nu apar în lista lui."
 },
 {
 "id": "pascanu2005:c4:g042",
@@ -257,7 +257,7 @@
 {
 "id": "pascanu2005:c4:g052",
 "de_ce": "La Edwards, cartea descrie o față cu structuri mici și retrase: microretrognatism (mandibulă mică și împinsă înapoi), microftalmie (glob ocular prea mic) și cataractă (cristalin opac). Se adaugă urechi de faun (urechi malformate, jos implantate, ascuțite în partea de sus), hipertelorism (ochi prea depărtați) și ptoză palpebrală congenitală (pleoapa superioară căzută de la naștere). Malformațiile viscerale sunt date pe organe, fără detaliu: cardiace, gastrointestinale, renale, criptorhidie (testicul necoborât în scrot) și hernii. Ce deosebește Edwards de celelalte trisomii sunt craniul alungit cu occiput proeminent și pumnul încleștat cu degetele încălecate, nu defectele de linie mediană din Patau.",
-"capcana": "Macroglosia (limba mare, care iese din gură) și petele Brushfield (pete albicioase pe marginea irisului) sunt semne de sindrom Down. La Edwards gura și mandibula sunt mici și retrase, nu limba mare."
+"capcana": "Macroglosia (limba mare, care iese din gură) și petele Brushfield (pete albicioase pe marginea irisului) sunt semne de sindrom Down. La Edwards cartea descrie mandibula mică și retrasă (microretrognatism), nu limba mare."
 },
 {
 "id": "pascanu2005:c4:g053",
@@ -276,7 +276,7 @@
 },
 {
 "id": "pascanu2005:c4:g056",
-"de_ce": "Cartea dă două diagnostice diferențiale pentru Edwards. Artrogripoza are contracturi articulare multiple, adică articulații fixate în flexie, cu mișcare limitată, și degete încălecate: mâna seamănă cu cea din Edwards, dar restul malformațiilor lipsește. Asociația CHARGE are un alt ansamblu, pe care îl dau chiar literele numelui în engleză: coloboame (o porțiune lipsă dintr-o structură a ochiului, de exemplu din iris sau retină), malformații cardiace, atrezia coanelor (orificiile din spate ale nasului, spre faringe, sunt închise), retard de creștere, malformații genito-urinare și ale urechilor. Colobomul cu atrezia coanelor orientează deci spre CHARGE, iar contracturile fără alte malformații spre artrogripoză.",
+"de_ce": "Cartea dă două diagnostice diferențiale pentru Edwards. Artrogripoza are contracturi articulare multiple, adică articulații înțepenite, cu mișcare limitată, și degete încălecate: mâna seamănă cu cea din Edwards, dar restul malformațiilor lipsește. Asociația CHARGE are un alt ansamblu, pe care îl dau chiar literele numelui în engleză: coloboame (o porțiune lipsă dintr-o structură a ochiului, de exemplu din iris sau retină), malformații cardiace, atrezia coanelor (orificiile din spate ale nasului, spre faringe, sunt închise), retard de creștere, malformații genito-urinare și ale urechilor. Colobomul cu atrezia coanelor orientează deci spre CHARGE, iar contracturile fără alte malformații spre artrogripoză.",
 "capcana": "Colobomul și atrezia coanelor nu fac parte din tabloul Edwards descris în carte (acolo ochiul are microftalmie, cataractă și ptoză), deci nu susțin Edwards. Contracturile cu degete încălecate nu dovedesc singure Edwards, pentru că apar și în artrogripoză. Variantele care leagă colobomul de artrogripoză și contracturile izolate de CHARGE inversează cele două tablouri."
 }
 ]

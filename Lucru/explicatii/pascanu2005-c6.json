@@ -26,7 +26,7 @@
 },
 {
 "id": "pascanu2005-c6-grila-metoda-del",
-"de_ce": "Delețiile microscopice au peste 5 Mb (megabaze, milioane de perechi de baze); una de 2 Mb este submicroscopică și nu se vede pe cromozomii colorați. Se caută prin FISH: o sondă de ADN marcată fluorescent se leagă numai de secvența ei complementară, deci semnalul apare doar unde secvența există. Cu o sondă plasată chiar în regiunea suspectată, cromozomul cu deleție nu are semnal, iar omologul intact are, servind drept control.",
+"de_ce": "Delețiile microscopice au cel puțin 5 Mb (megabaze, milioane de perechi de baze); una de 2 Mb este submicroscopică și nu se vede pe cromozomii colorați. Se caută prin FISH: o sondă de ADN marcată fluorescent se leagă numai de secvența ei complementară, deci semnalul apare doar unde secvența există. Cu o sondă plasată chiar în regiunea suspectată, cromozomul cu deleție nu are semnal, iar omologul intact are, servind drept control.",
 "capcana": "O sondă centromerică sau una pe un segment vecin păstrat dă semnal normal și când regiunea lipsește, deci nu spune nimic despre ea. Numărul de cromozomi rămâne 46 la o deleție, iar bandarea C colorează doar heterocromatina din jurul centromerelor, nu segmentul suspectat."
 },
 {
@@ -46,7 +46,7 @@
 },
 {
 "id": "pascanu2005-c6-grila-inv-efect",
-"de_ce": "De regulă inversia nu schimbă fenotipul, pentru că schimbă doar ordinea genelor, nu numărul lor de copii. Când un punct de ruptură cade în interiorul unei gene, gena poate fi afectată în două feluri: secvența codantă (porțiunea care se traduce în proteină) este întreruptă, sau porțiunea centrală a genei este depărtată de regiunea reglatoare care îi controlează expresia. Ambele schimbă funcția genei fără să schimbe doza.",
+"de_ce": "De regulă inversia nu schimbă fenotipul, pentru că schimbă doar ordinea genelor, nu numărul lor de copii. Când un punct de ruptură cade în interiorul unei gene, gena poate fi afectată în două feluri: secvența codantă (porțiunea care se traduce în proteină) este întreruptă, sau se schimbă distanța dintre porțiunea centrală a genei și regiunea reglatoare care îi controlează expresia. Ambele schimbă funcția genei fără să schimbe doza.",
 "capcana": "Măsurătorile arată același număr de copii, deci explicația nu poate fi un câștig de material. Scăderea la 45 de cromozomi și pierderea brațelor scurte ale acrocentricilor țin de translocația robertsoniană, nu de inversie, care rămâne pe un singur cromozom."
 },
 {
@@ -141,7 +141,7 @@
 },
 {
 "id": "pascanu2005-c6-grila-microclinic",
-"de_ce": "Criteriul de ținut minte: Williams este pe 7q11.23 și afectează aorta și crește calciul; DiGeorge este pe 22q11.2 și afectează structuri formate din arcurile și pungile faringiene (paratiroide, timus, tractul de ieșire al inimii, palat), deci scade calciul și imunitatea. În Williams apare stenoza aortică supravalvulară (îngustarea aortei chiar deasupra valvei aortice) și hipercalcemia. În DiGeorge, hipoparatiroidismul congenital (paratiroide absente sau prea mici, deci prea puțin parathormon) dă hipocalcemie neonatală, uneori singurul semn la sugar, iar hipoplazia timică (timus subdezvoltat) dă imunodeficiență.",
+"de_ce": "Criteriul de ținut minte: Williams este pe 7q11.23 și afectează aorta și crește calciul; DiGeorge este, în majoritatea cazurilor (85%), pe 22q11.2 (mai rar, 15%, pe 10p13) și afectează structuri formate din arcurile și pungile faringiene (paratiroide, timus, tractul de ieșire al inimii, palat), deci scade calciul și imunitatea. În Williams apare stenoza aortică supravalvulară (îngustarea aortei chiar deasupra valvei aortice) și hipercalcemia. În DiGeorge, hipoparatiroidismul congenital (paratiroide absente sau prea mici, deci prea puțin parathormon) dă hipocalcemie neonatală, uneori singurul semn la sugar, iar hipoplazia timică (timus subdezvoltat) dă imunodeficiență.",
 "capcana": "Varianta „Williams — 22q11.2 și hipoplazie timică” lipește regiunea și semnul imun ale lui DiGeorge de numele Williams; timusul și calciul scăzut țin de 22q11.2. Mișcările ataxice (mers nesigur, necoordonat) cu deleție maternă 15q11–q13 țin de Angelman, nu de Williams. Malformațiile cardiace din DiGeorge sunt frecvente (75–80%) și adesea primul semn, dar nu obligatorii."
 },
 {
@@ -181,12 +181,12 @@
 },
 {
 "id": "pascanu2005-c6-grila-smd",
-"de_ce": "Sindroamele mielodisplazice sunt boli clonale ale măduvei în care celulele sanguine se formează anormal. Formele primare (de novo) apar fără o cauză cunoscută; cele secundare apar după chimioterapie sau radioterapie pentru alt cancer. În SMD primare, cele mai comune modificări sunt, în ordinea frecvenței: del(5q) la adulți, −7, +8, del(20q), −Y și del(7q); aproape toate sunt pierderi, singurul câștig fiind +8. În SMD secundare, cele mai frecvente anomalii privesc cromozomii 5 și 7, prin monosomie totală sau deleție: −7, −5, del(5q), del(7q).",
-"capcana": "Varianta cu anomalii mai rare postterapie inversează comparația: chimioterapia și radioterapia lezează ADN-ul celulelor din măduvă, deci formele secundare au anomalii cromozomiale mai des decât cele de novo. Trisomia din lista SMD primare este +8, nu +12; +12 este anomalia frecventă de la debutul leucemiei limfoide cronice."
+"de_ce": "Sindroamele mielodisplazice sunt boli clonale ale măduvei în care celulele sanguine se formează anormal. Formele primare (de novo) apar fără o cauză cunoscută; cele secundare (postterapie) apar după un tratament anterior. În SMD primare, cele mai comune modificări sunt, în ordinea frecvenței: del(5q) la adulți, −7, +8, del(20q), −Y și del(7q); aproape toate sunt pierderi, singurul câștig fiind +8. În SMD secundare, cele mai frecvente anomalii privesc cromozomii 5 și 7, prin monosomie totală sau deleție: −7, −5, del(5q), del(7q).",
+"capcana": "Varianta cu anomalii mai rare postterapie inversează comparația: cartea spune că anomaliile cromozomiale sunt mai frecvente în SMD secundare decât în cele de novo. Trisomia din lista SMD primare este +8, nu +12; +12 este anomalia frecventă de la debutul leucemiei limfoide cronice."
 },
 {
 "id": "pascanu2005-c6-grila-benign",
-"de_ce": "Multe tumori benigne au anomalii clonale, adică aceleași în toate celulele care descind din celula inițială a tumorii, iar fiecare tip are anomalia lui. Criteriul: fiecare tumoră are alt fel de modificare. Meningiomul pierde material: cromozomul 22 întreg sau o deleție 22q. Leiomiomul uterin schimbă material: translocația t(12;14), cea mai frecventă anomalie a lui. Adenomul polipozic al colonului câștigă material: trisomiile 7 și 13, în jumătate din cazuri.",
+"de_ce": "Multe tumori benigne au anomalii clonale, adică aceleași în toate celulele care descind din celula inițială a tumorii, iar anomaliile nu sunt întâmplătoare, ci asociate cu tipul de tumoră. Criteriul pentru cele trei din grilă: fiecare are alt fel de modificare. Meningiomul pierde material: cromozomul 22 întreg sau o deleție 22q. Leiomiomul uterin schimbă material: translocația t(12;14), cea mai frecventă anomalie la cele 20% dintre leiomioame care au anomalii cromozomiale. Adenomul polipozic al colonului câștigă material: trisomiile 7 și 13, în jumătate din cazuri.",
 "capcana": "Grila mută cele două tumori care au anomalii opuse ca sens: perechea de trisomii 7 și 13 (câștig) este a adenomului de colon, iar pierderea lui 22 este a meningiomului. Dacă le-ai inversat, leagă pierderea de meningiom (22) și câștigul de colon (7 și 13)."
 },
 {
