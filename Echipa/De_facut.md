@@ -69,6 +69,8 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 
 **12.12, 13:45 (Andrei: „acum lucrăm la chat și după începem cu restul”).** Greșeala lui Octopus: a repornit și explicațiile, iar chatul (148) a așteptat 8 minute banda de date după o verificare a lui Gemini. Îndreptat: 148 lucrează din 13:50 (Codex); explicațiile neterminate (86–113, fără 97 și 105, care au apucat să se termine) au primit `Depinde de: 149`, deci nu pornesc până nu e chatul făcut și verificat. Regulă pentru Octopus: când Andrei spune „întâi X”, în coadă intră doar X.
 
+**12.12, 13:57 (Andrei: „terminăm chatul și după vedem”).** Explicațiile neterminate (100, 101, 102, 103, 104, 106, 107, 108, 109, 110, 111, 112, 113, 86, 89, 92, 94, 95, 98) și Bănescu (115) sunt în `Coada/ciorne/`: nu pornesc singure după chat. Ce pornește apoi hotărăște Andrei. Explicațiile au rămas cu `Depinde de: 149` în antet (fără efect după ce 149 trece).
+
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
 
