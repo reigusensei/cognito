@@ -1,0 +1,110 @@
+[
+  {
+    "id": "pascanu2005-c8-g1",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c8-g2",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c8-g3",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c8-g4",
+    "trece": false,
+    "pica": [1, 2],
+    "motiv": "„De ce” pune toate cele trei cauze pe seama „citirii, nu a biologiei”, deși la p. 87 a treia cauză (decondensarea cromozomului X sub acțiunea unor factori celulari) este biologică, și repetă excluderea corpusculilor centrali fără a aminti motivul (confuzia cu nucleolul)."
+  },
+  {
+    "id": "pascanu2005-c8-g5",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c8-g6",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c8-g18",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c8-g7",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c8-g8",
+    "trece": false,
+    "pica": [2, 3, 6],
+    "motiv": "„De ce” repetă aproape identic cele patru variante corecte (tip A, tip B, 1 la 38 și lobularea) fără să lege colorația intensă de heterocromatina condensată și fără să explice abrevierea „PMN” (polimorfonucleare neutrofile), lăsând studentul care a omis o variantă corectă doar cu cheia reformulată."
+  },
+  {
+    "id": "pascanu2005-c8-g10",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c8-g9",
+    "trece": false,
+    "pica": [2, 3, 4, 6],
+    "motiv": "„De ce” repetă varianta corectă fără să explice de ce trebuie numărate 300–500 / cel puțin 500 PMN (frecvența rară și variabilă, până la 1 la 98 PMN), nu explică abrevierea „PMN” și nici reperele tipurilor A și B (~1,5 microni, mai intens colorați) față de care compară formațiunile false în „Capcana”, iar la 100 PMN spune mecanic că „nu ajung”."
+  },
+  {
+    "id": "pascanu2005-c8-g11",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c8-g12",
+    "trece": false,
+    "pica": [2, 3],
+    "motiv": "După prima propoziție generală, „De ce” doar înșiră cele patru indicații corecte cu aceleași cuvinte ca variantele (fără să lege riscul de 50% la băieți sau anomaliile structurale de mecanismul testului) și nu explică termeni clinici precum „disgenezii gonadice” (definit la p. 94), „hipospadias” și „criptorhidie”."
+  },
+  {
+    "id": "pascanu2005-c8-g13",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c8-g14",
+    "trece": false,
+    "pica": [2, 3],
+    "motiv": "„De ce” înșiră pașii și cifrele protocolului din variantele corecte (explicând doar ordinea alcool–xilol) fără rolul celorlalte etape și fără să explice pe înțeles termenii „lame rodate”, „hidroliză acidă”, „diferențiere” și „clarificare”."
+  },
+  {
+    "id": "pascanu2005-c8-g15",
+    "trece": false,
+    "pica": [2, 3],
+    "motiv": "„De ce” repetă aproape cuvânt cu cuvânt cele trei variante corecte și nu explică logica pragurilor (de ce 5–15% sugerează un mozaicism, fiind intermediar între 0–5% negativ și media de 25–35% la femeia normală), nici termenii „obiectiv de imersie” și „mozaicism”."
+  },
+  {
+    "id": "pascanu2005-c8-g16",
+    "trece": false,
+    "pica": [2, 3, 6],
+    "motiv": "„De ce” reproduce aproape literal toate cele patru variante corecte fără a arăta de ce concentratul leucocitar este mai bun sau de ce se dublează PMN pe lame diferite, și nu explică pe înțeles „PMN”, „apendici de tip A sau B” și „concentrat leucocitar”, astfel încât un student care a omis o variantă corectă nu înțelege de ce e adevărată."
+  },
+  {
+    "id": "pascanu2005-c8-g17",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  }
+]

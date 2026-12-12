@@ -1,0 +1,98 @@
+[
+  {
+    "id": "pascanu2005-c7-g1",
+    "trece": false,
+    "pica": [2],
+    "motiv": "„De ce” repetă aproape cuvânt cu cuvânt cele două variante corecte și negarea celor greșite, fără să dea un criteriu de grupare sau de reținere a cronologiei (pasul de trei ani apare abia în „Capcana”)."
+  },
+  {
+    "id": "pascanu2005-c7-g2",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c7-g3",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c7-g4",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c7-g5",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c7-g6",
+    "trece": false,
+    "pica": [1, 6],
+    "motiv": "Regula din „De ce” numește greșit simbolul : „un punct” și :: „două puncte” (la p. 80, : este chiar „două puncte”, iar :: este dublu două puncte), ceea ce induce exact confuzia dintre ruptură simplă și ruptură cu reunire."
+  },
+  {
+    "id": "pascanu2005-c7-g15",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c7-g7",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c7-g8",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c7-g10",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c7-g9",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c7-g11",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c7-g12",
+    "trece": false,
+    "pica": [2, 3, 6],
+    "motiv": "„De ce” repetă aproape literal cele patru variante corecte fără un exemplu sau criteriu care să arate cum diferă a doua paranteză și de ce se inversează sensul fără pter, și nu explică pe înțeles termenii „cromozom receptor”, „pter” și „qter”."
+  },
+  {
+    "id": "pascanu2005-c7-g13",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005-c7-g14",
+    "trece": false,
+    "pica": [1],
+    "motiv": "„De ce” restrânge greșit semnificația lui :: la „unde s-a lipit un segment venit de pe alt cromozom”, deși la p. 80 simbolul înseamnă general „ruptură urmată de reunirea segmentelor” și chiar în inserția din grilă (12pter→12q13::12q23→12qter, p. 85) unește două capete ale aceluiași cromozom 12."
+  },
+  {
+    "id": "pascanu2005-c7-g16",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  }
+]
