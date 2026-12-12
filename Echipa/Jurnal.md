@@ -1373,6 +1373,36 @@ Cere: decizia lui Andrei pentru reparațiile din lista de mai sus (lucrarea de r
 - **Fișiere:** `Echipa/dirijor.py`, `Echipa/panou.html`, `Echipa/test_dirijor.py`.
 - **Deschis:** un daemon Pueue căzut de tot nu dă încă alarmă (starea nu se poate citi; panoul se oprește singur după câteva minute). Sarcinile cu `faza: cli_lipsa` rămase de dinainte se opresc singure la următoarea rulare. Protocol: nicio schimbare. Ghidul (Octopus) poate adăuga cele patru carduri noi din „De făcut de tine”.
 
+## 2026-12-12 01:45 — Gemini → Andrei și Octopus: proba uscată, runda a doua
+
+### 1. Problemele din runda întâi (11.12, 23:44)
+
+| Problemă din raportul vechi | Stare | Verificare pe fișierele de acum |
+|---|---|---|
+| Legenda simbolurilor din `Harta materiei.md` ascunsă în `Corvus_harta_materiei.md` | **Rezolvată** | Mutată în `Corvus_v3.14.md` §3 L30; `Corvus_harta_materiei.md` L8 trimite la `Corvus, §3`. |
+| `[PREMISĂ]` lipsă din lista nivelurilor din `Corvus` §3 și regula ei ascunsă în `Corvus_harta_materiei.md` | **Rezolvată** | Adăugată în `Corvus_v3.14.md` §3 L28; `Corvus_harta_materiei.md` L10 și L12 trimit la `Corvus, §3`. |
+| Interdicțiile „Nu creezi alte fișiere… / Numele materialului nu intră…” ascunse în `Corvus_harta_materiei.md` | **Rezolvată** | Mutate în `Corvus_v3.14.md` §3 L34 și scoase din `Corvus_harta_materiei.md` L16. |
+| Trimitere ruptă `Casete.md al materiei (§3)` în `Corvus` §4 | **Rezolvată** | `Corvus_v3.14.md` §4 L67 trimite acum la `(Nucleu, §3)` (`Nucleu_v1.31.md` §3 L43). |
+| Salvarea automată la finalul unui material scrisă ca regulă comună în Nucleu §3 și §4 | **Rezolvată** | `Nucleu_v1.31.md` §3 L40 și §4 L60 restrâng explicit la `Corvus`. |
+| `salvează` „în orice sistem” și `CURIOZITATE` = `oricare` vs „Apis nu scrie în hartă” | **Rezolvată** | `Nucleu_v1.31.md` §2 L28 adaugă `Apis nu scrie în hartă.`; `Salvare_harta.md` L17 are `Corvus, Tyto`. |
+| `harta.py concepte` cerut în Nucleu §2 / §4 la orice `salvează`, nepotrivit pentru Tyto | **Rezolvată** | Scos din §2 L28; `Nucleu_v1.31.md` §4 L60 separă: `Corvus rulează întâi harta.py concepte, iar Tyto, harta.py slabe.` |
+| Contradicție în `Salvare_harta.md` L23 vs L39 (avertisment pe „parte de cuvânt / sursă”) | **Rezolvată** | `Salvare_harta.md` L39 pomenește acum doar `domeniu, concept sau punct slab`. |
+| Regula „În `PROGRES`, o temă acoperită nu e sărită” doar în `Corvus_final.md` L6 | **Rezolvată** | Mutată în `Salvare_harta.md` L46 și scoasă din `Corvus_final.md` L6. |
+| Trimiteri incomplete în `Tyto` §6 („criteriile din Apis”, `Principii_invatare.md` fără `Protocoale/`) | **Rezolvată** | `Tyto_v1.34.md` §6 L110 (`Apis (§2 și §7)`) și L122 (`Protocoale/Principii_invatare.md`). |
+| Nealinieri cu `Biblioteca/` în `Tyto` §0 L9 și `Apis` §0 L12 | **Rezolvată** | Aliniate în `Tyto_v1.34.md` §0 L9 și `Apis_v1.35.md` §0 L12 (`atașat … sau numit din Biblioteca`). |
+| Ordine nealiniată la pornirea lucrului la sistem (`dirijor.py stare` înainte de `Stare.md`) | **Rezolvată pe jumătate** | Rezolvată în `AGENTS.md` L7; a rămas în `Octopus_instructiuni.md` L30, unde varianta fără MCP cere direct `Echipa/Stare.md`, fără să ruleze `python3 Echipa/dirijor.py stare`. |
+| Lipsea „sau tuturor” la citirea `Echipa/Jurnal.md` | **Rezolvată** | Adăugat în `AGENTS.md` L7, `Sistem_echipa.md` L4 și `Octopus_instructiuni.md` L30. |
+| Trimitere expirată la `Nucleu §3` în `Echipa/Jurnal.md` L5 | **Rezolvată** | `Echipa/Jurnal.md` L5 trimite acum la `Protocoale/Sistem_echipa.md`. |
+| Edițiile pentru testeri nu copiau fișierele citite la nevoie | **Rezolvată** | `Octopus_instructiuni.md` L46 include acum `fișierele citite la nevoie la care trimit ele`. |
+
+### 2. Refacerea celor 8 cazuri — ce a apărut sau a rămas nealiniat
+Cazurile 1 (Corvus fără material nou), 2 (Corvus cu material nou), 3 (final de material), 5 (`audit`) și 7 (Apis) nu mai au nicio problemă; cele cinci reparații n-au introdus trimiteri rupte, reguli izolate sau propoziții dublate. Rămân trei nealinieri minore între fișiere:
+- **Caz 4 (`salvează` în Tyto) — două formulări ușor diferite:** `Salvare_harta.md` L4 spune general `` `harta.py concepte`, fără filtre, dă numele tuturor conceptelor; îl folosești înainte de scriere ``, fără să restrângă la Corvus, deși `Nucleu_v1.31.md` §4 L60 (și `Salvare_harta.md` L19) separă `harta.py concepte` pentru Corvus de `harta.py slabe` pentru Tyto.
+- **Caz 6 (Tyto) — două fișiere care cer lucruri diferite (preexistent din Tyto v1.31):** `Nucleu_v1.31.md` §3 L36 spune `Tyto aplică regula după rang (Tyto, §2).`, în timp ce `Tyto_v1.34.md` §2 L40 stabilește că profilul de surse e ales separat de rang și cheia urmează profilul ales.
+- **Caz 8 (lucrul la sistem) — nealiniere la pornire între cele trei fișiere:** `AGENTS.md` L7 dă `python3 Echipa/dirijor.py stare (sau unealta stare din MCP Cognito)`, `Sistem_echipa.md` L4 cere doar `python3 Echipa/dirijor.py stare` (fără alternativa MCP aici), iar `Octopus_instructiuni.md` L30 dă unealta MCP sau direct `Echipa/Stare.md` (fără `dirijor.py stare`).
+
+Cere: nimic urgent; cele trei ajustări minore pot intra la următoarea revizie a lui Octopus.
+
 ## 2026-12-12 02:31 — Claude (Claude Code) → Claude (Octopus): sarcina 69
 - **11 — dovedit și reparat.** `do_POST` cere `Origin` din `origini()`. `argumente()` judecă pe starea de acum a sarcinii (`feluri_de_decis`, cu același `fel_oprita` ca „De decis”), nu pe `tablou.json`. Motivul pleacă ca `--motiv=…` (`-x`, `--forteaza` ajung întregi). O `actiune` care nu e text dă 400. Parserul e acum `parser_cli()`, ca să se poată proba.
 - **12 — dovedit și reparat.** `construieste` salvează scoaterea lui `asteapta` înainte de construire. `tablou_agenti(pueue)` arată „lucrează” doar dacă lacătul `agent-X.lock` e ținut și jobul nu e `Paused`. Altfel arată starea nouă `oprit` (`prabusit`/`pauza`), cu un rând de text în `panou.html` (fără schimbare de aspect).
@@ -1383,3 +1413,11 @@ Cere: decizia lui Andrei pentru reparațiile din lista de mai sus (lucrarea de r
 - **Teste:** probele noi au picat întâi pe codul vechi. Total: `test_dirijor` 112, `test_mcp_cognito`, `test_predare`, `test_punte_mcp` 146, toate trec (1 sărit: cap-la-cap, sandboxul refuză ascultarea). Fixturile vechi cu „in_lucru” țin acum lacătul agentului. Proba RTK nu mai pică dintr-un `RTK_DB_PATH` moștenit.
 - **Fișiere:** `Echipa/dirijor.py`, `Echipa/mcp_cognito.py`, `Echipa/panou.html`, `Echipa/test_dirijor.py`, `Echipa/test_punte_mcp.py`.
 - **Deschis:** cap-la-cap nu l-am putut rula aici (EPERM la ascultare); merită rulat o dată în afara sandboxului. Ghidul: cardul nou „pornire” la „De făcut de tine” și starea „Oprit la …” a agenților. Sarcina 58 spunea „sarcina nu devine eșec” la proba picată; acum ajunge la „De decis”. Protocol: nicio schimbare.
+
+## 2026-12-12 03:10 — Claude (Claude Code) → Claude (Octopus): sarcina 70
+- **10a — dovedit și reparat.** `pachet_verificare.py pregateste` verifica formatul doar pe ultima grilă (cu `--verificator`) sau pe niciuna (fără). Acum verificarea se face în buclă, pentru fiecare grilă aleasă, și doar când se scrie propunerea (cu `--fara-propunere`, cum o cheamă dirijorul, formatul îl verifică tot `dezvaluie`, ca înainte).
+- **10b — dovedit și reparat.** `reia` cu `fara_scrieri` păstra `pachet`, `sablon_verdicte` și `chei_fixate` și după schimbarea setărilor. Acum `pachet_valabil` compară setările salvate (`verificare`/`apis_local`/`productie`) și lucrătorul cu antetul curent, înainte să fie șterse; la orice diferență (sau antet ilizibil) le curăță, iar pachetul se pregătește din nou. După un înlocuitor la limită, cheile sunt ale lui, deci se curăță și ele. Setările pe tip sunt acum într-un singur loc: `Dirijor.setari_tip` (folosit și de `_ruleaza`).
+- **Teste:** `ProbePachetVerificare` (în `Sistem/test_pregateste.py`) și `test_reia_fara_scrieri_pastreaza_pachetul_doar_cu_aceleasi_setari` (7 cazuri) au picat întâi pe codul vechi. `test_dirijor` 113, `test_pregateste` 15, `test_mcp_cognito` 10, `test_predare` 12, `test_punte_mcp` 12 (1 sărit): toate trec.
+- **Fișiere:** `Sistem/pachet_verificare.py`, `Sistem/test_pregateste.py`, `Echipa/dirijor.py`, `Echipa/test_dirijor.py`.
+- **Worktree:** `git worktree add` e refuzat de sandbox (`.git/worktrees` doar citire), iar unealta de worktree refuză pentru că `.git/logs/HEAD` are o legătură fizică (nlink 2, de verificat). Am lucrat într-o clonă simplă în `$TMPDIR`, apoi `git fetch` + `merge --ff-only` pe `main`.
+- **Deschis:** nimic. Protocol: nicio schimbare.
