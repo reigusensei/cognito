@@ -1,82 +1,82 @@
 [
 {
 "id": "pascanu2005-c7-g1",
-"de_ce": "Simbolurile au fost stabilite la conferințele de la Denver (1960), Londra (1963), Chicago (1966) și Paris (1971); Paris a fost suplimentată la Lake Placid (1974) și de Mitelman (1995). ISCN (1995) are la bază Conferința de la Paris și descrie atât cariotipul normal, cât și pe cel anormal.",
-"capcana": "Ordinea este Denver, Londra, Chicago, Paris. Baza ISCN este Paris, nu prima conferință."
+"de_ce": "Simbolurile nomenclaturii cromozomiale s-au stabilit în etape, la patru conferințe internaționale: Denver (1960), Londra (1963), Chicago (1966) și Paris (1971). Nomenclatura de la Paris a fost apoi completată la Lake Placid (1974) și de Mitelman (1995). ISCN (1995), sistemul internațional de nomenclatură citogenetică umană, pornește de la Conferința de la Paris și dă simboluri pentru orice cariotip, normal sau anormal.",
+"capcana": "Londra și Chicago se inversează ușor: anii cresc în ordinea Denver, Londra, Chicago, Paris, din trei în trei ani până la Chicago. Baza ISCN este ultima dintre cele patru conferințe, Paris, nu prima, Denver. ISCN nu e rezervat anomaliilor: tot cu el se scriu 46,XX și 46,XY."
 },
 {
 "id": "pascanu2005-c7-g2",
-"de_ce": "Formula începe cu numărul total de cromozomi, apoi o virgulă, apoi cromozomii sexuali: 46,XX și 46,XY sunt normale. 47,XXY are un X în plus la o persoană de sex masculin.",
-"capcana": "45,X este o persoană de sex feminin căreia îi lipsește un X. Punctul și virgula se folosesc doar între cromozomii implicați într-o anomalie structurală."
+"de_ce": "Formula unui cariotip are două părți despărțite prin virgulă: întâi numărul total de cromozomi din celulă, apoi cromozomii sexuali (X și Y). 46,XX și 46,XY sunt cariotipurile normale. Sexul genetic se citește după prezența lui Y: cu Y este masculin, fără Y feminin; de aceea 47,XXY este o persoană de sex masculin cu un X în plus.",
+"capcana": "45,X nu are Y, deci persoana este de sex feminin, iar cromozomul care lipsește este al doilea X, nu Y. Punctul și virgula nu apare într-o formulă numerică simplă: el desparte cromozomii implicați în aceeași rearanjare structurală, de exemplu t(3p−;12q+)."
 },
 {
 "id": "pascanu2005-c7-g3",
-"de_ce": "Liniile unui mozaic se separă prin diagonală (/). Prima se scrie linia cu cel mai mic număr de cromozomi, apoi celelalte în ordine crescătoare: 45,X/46,XX/47,XXX.",
-"capcana": "Linia normală nu are prioritate; contează doar numărul de cromozomi. Semnul :: înseamnă ruptură urmată de reunire, iar ; separă cromozomi, nu linii celulare."
+"de_ce": "Un mozaic cromozomic este o persoană cu două sau mai multe linii de celule cu cariotip diferit. În formulă, cariotipurile liniilor se despart prin diagonală (/) și se ordonează după numărul de cromozomi, crescător: întâi linia cu cei mai puțini, apoi celelalte. Aici, 45, 46, 47, adică 45,X/46,XX/47,XXX.",
+"capcana": "Criteriul de ordine este numărul de cromozomi, nu normalitatea liniei: linia normală 46,XX ajunge la mijloc, între 45 și 47. Semnul ; desparte cromozomii implicați într-o rearanjare, iar :: înseamnă ruptură urmată de reunire în descrierea detaliată; niciunul nu desparte linii celulare."
 },
 {
 "id": "pascanu2005-c7-g4",
-"de_ce": "p (petit) este brațul scurt, q (queue) brațul lung; pter și qter sunt telomerele lor. A–G sunt grupele, 1–22 perechile de autozomi. cen este centromerul, h heteromorfismul sau constricția secundară. Mozaicismul se notează cu / sau mos.",
-"capcana": "Sunt două inversări: p cu q și cen cu h."
+"de_ce": "Literele brațelor vin din franceză: p de la petit (mic) este brațul scurt, q de la queue (coadă) este brațul lung. ter înseamnă terminal, deci pter și qter sunt telomerele, adică capetele, brațului scurt și ale celui lung. A–G sunt grupele în care se împart cromozomii, iar 1–22 sunt perechile de autozomi (cromozomii care nu sunt sexuali). Mozaicismul se notează cu / sau cu mos.",
+"capcana": "Două corespondențe sunt inversate. p este brațul scurt, pentru că petit înseamnă mic. cen este centromerul, iar h înseamnă heteromorfism sau constricție secundară, o îngustare a cromozomului în afara centromerului, cum este cea de pe brațul lung al lui 9."
 },
 {
 "id": "pascanu2005-c7-g5",
-"de_ce": "der: cromozom derivat (rearanjament). fra: situs fragil. mar: cromozom marker. rob: translocație robertsoniană. rcp: translocație reciprocă. mat și pat: matern și patern. dic: dicentric.",
-"capcana": "dup și upd au aceleași litere: dup este duplicația, upd este disomia uniparentală."
+"de_ce": "Abrevierile ISCN prescurtează numele anomaliei. der: cromozom derivat, adică rearanjat. fra: situs fragil, un punct în care cromozomul se rupe ușor. mar: cromozom marker, un cromozom în plus pe care analiza nu l-a putut identifica. rob: translocație robertsoniană, unirea a doi cromozomi la nivelul centromerului (fuziune centrică). rcp: translocație reciprocă, schimb de segmente între doi cromozomi. mat și pat: origine maternă și paternă. dic: cromozom cu doi centromeri.",
+"capcana": "dup și upd au aceleași litere. dup (duplicație) este un segment prezent de două ori pe cromozom. upd (disomie uniparentală) înseamnă că ambele exemplare ale unui cromozom provin de la același părinte."
 },
 {
 "id": "pascanu2005-c7-g6",
-"de_ce": "Săgeata (→) arată o porțiune nemodificată între două repere. Un singur : înseamnă ruptură. Două (::) înseamnă ruptură urmată de reunirea segmentelor. Semnul ; separă cromozomii implicați.",
-"capcana": "Variantele greșite schimbă între ele : cu :: sau :: cu ;. Liniile de mozaic se separă prin /, nu prin ;."
+"de_ce": "Semnele servesc la descrierea detaliată, în care cromozomul modificat se parcurge de la un capăt la altul. → leagă două repere între care segmentul este nemodificat, ca un „de la… până la”. Un singur : marchează o ruptură după care nu urmează nimic, iar :: marchează o ruptură urmată de lipirea altui segment. ; desparte cromozomii implicați în aceeași rearanjare. Regula de ținut minte: un punct înseamnă doar ruptură, două puncte înseamnă ruptură și reunire.",
+"capcana": "Confuziile obișnuite sunt între : și ::, unde contează numărul de puncte, și între :: și ;, care nu e semn de ruptură, ci separator de cromozomi. → nu arată sensul unei translocații. Liniile unui mozaic se despart prin /, nu prin ;."
 },
 {
 "id": "pascanu2005-c7-g15",
-"de_ce": "Litera t arată o translocație, iar ; separă cei doi cromozomi implicați. După p sau q, semnul − înseamnă material în minus, iar + material în plus: brațul scurt al lui 3 este scurtat, brațul lung al lui 12 este alungit.",
-"capcana": "Nu sunt două anomalii independente și nu este mozaic (acela s-ar scrie cu /). Translocația robertsoniană se notează rob și are 45 de cromozomi."
+"de_ce": "t înseamnă translocație, adică mutarea unui segment de pe un cromozom pe altul. În paranteză, ; desparte cei doi cromozomi implicați, deci este un singur eveniment care îi leagă. Semnul pus după braț arată ce s-a întâmplat cu lungimea lui: 3p− este brațul scurt al lui 3, care a pierdut material și e scurtat, iar 12q+ este brațul lung al lui 12, care a primit material și e alungit. Totalul rămâne 46, pentru că niciun cromozom întreg nu lipsește și niciunul nu e în plus.",
+"capcana": "Fără t și fără paranteza comună, 3p− și 12q+ ar fi două modificări separate. Translocația robertsoniană se notează rob, unește doi cromozomi la centromer și lasă 45 de cromozomi. Un mozaic s-ar scrie ca două formule complete despărțite prin /. Semnul − înseamnă scurtat, iar + alungit, nu invers."
 },
 {
 "id": "pascanu2005-c7-g7",
-"de_ce": "Înaintea numărului cromozomului, + sau − înseamnă un cromozom întreg în plus sau în minus: 47,XX,+21 este trisomie 21. După p sau q, înseamnă material în plus sau în minus pe acel braț. Autozomii apar în formulă doar când au o anomalie, după cromozomii sexuali.",
-"capcana": "10q+ și 21q− lasă totalul la 46: se schimbă lungimea unui braț, nu numărul de cromozomi. Monosomia 21 s-ar scrie 45,XX,−21."
+"de_ce": "Semnul + sau − își schimbă sensul după poziție. Pus înaintea numărului unui cromozom, se referă la un cromozom întreg și schimbă totalul: 47,XX,+21 are trei cromozomi 21, adică trisomie 21. Pus după p sau q, se referă la material de pe acel braț, iar totalul rămâne 46: 10q+ are brațul lung al lui 10 mai lung, iar 21q− are o deleție, adică o porțiune pierdută, pe brațul lung al lui 21. Autozomii apar în formulă doar când au o anomalie și se scriu după cromozomii sexuali.",
+"capcana": "Cine citește + ca „un cromozom în plus” indiferent de poziție greșește la 10q+ și la 21q−. Verificarea este numărul total: rămâne 46, deci niciun cromozom întreg nu e în plus și niciunul nu lipsește. Monosomia 21 s-ar scrie 45,XX,−21."
 },
 {
 "id": "pascanu2005-c7-g8",
-"de_ce": "inv(5p+q−): inversie pericentrică a cromozomului 5, cu brațul scurt mărit și cel lung redus. +mar: un cromozom marker în plus (extra-cromozom neidentificat), deci 47 în total.",
-"capcana": "În 46,X,… al doilea cromozom sexual este cel din paranteză: i(Xq) este un X, deci sex feminin, și este izocromozom de braț lung; dic(Y) este un Y, deci sex masculin. Litera r înseamnă inel; translocația reciprocă se notează rcp."
+"de_ce": "inv înseamnă inversie: un segment rupt în două puncte se reinserează întors. Inversia este pericentrică atunci când segmentul cuprinde centromerul, deci rupturile sunt pe ambele brațe și lungimea brațelor se poate schimba: în 5p+q− brațul scurt devine mai lung, iar cel lung mai scurt. +mar este un cromozom marker în plus, adică un cromozom suplimentar pe care analiza nu l-a putut identifica, de aceea totalul este 47.",
+"capcana": "În 46,X,… al doilea cromozom sexual este cel scris în paranteză. i(Xq) este un X modificat, deci sexul este feminin; i înseamnă izocromozom, un cromozom alcătuit din două brațe identice, aici două brațe lungi. dic(Y) este un Y cu doi centromeri: Y există, deci sexul este masculin, iar X-ul nu e afectat. r înseamnă cromozom inelar, cu capetele unite în cerc; translocația reciprocă se notează rcp."
 },
 {
 "id": "pascanu2005-c7-g10",
-"de_ce": "Banda este o parte a cromozomului colorată mai intens sau mai palid decât segmentele vecine. Reperele (centromerul, unele benzi importante, telomerele) împart fiecare braț în regiuni. În prometafază o bandă se împarte în sub-benzi; la cromozomii profazici pot apărea sub-sub-benzi.",
-"capcana": "Subdiviziunile mai fine se văd pe cromozomi mai puțin condensați: prometafază pentru sub-benzi, profază pentru sub-sub-benzi. Fără marcaj în benzi, identificarea precisă nu este posibilă."
+"de_ce": "O bandă este un segment de cromozom care, după colorare, apare mai intens sau mai palid decât segmentele vecine. Fiecare cromozom are propria succesiune de benzi, de aceea identificarea precisă nu este posibilă fără marcaj în benzi. Reperele (centromerul, unele benzi mai importante, telomerele) sunt trăsături constante care împart fiecare braț în regiuni. Cu cât cromozomul este mai puțin condensat, cu atât se văd mai multe subdiviziuni: în prometafază o bandă se împarte în sub-benzi, iar la cromozomii profazici pot apărea și sub-sub-benzi.",
+"capcana": "Sub-benzile nu țin de metafază, faza în care cromozomii sunt cei mai condensați: subdiviziunile fine se văd pe cromozomii mai lungi, din prometafază și profază. Lungimea brațelor nu ajunge pentru identificare, pentru că unii cromozomi au mărime și formă apropiate și se deosebesc doar prin benzi."
 },
 {
 "id": "pascanu2005-c7-g9",
-"de_ce": "Litera h notează constricția secundară și se scrie după simbolul brațului; + arată că este mai lungă. 46,XY,9qh+ este un cariotip normal, de sex masculin, cu constricția secundară de pe brațul lung al lui 9 alungită.",
-"capcana": "Aici + nu înseamnă material patologic în plus: h îl leagă de constricția secundară, o variantă normală. Situsul fragil se notează fra."
+"de_ce": "h notează constricția secundară, o regiune îngustată a cromozomului în afara centromerului. Se scrie după brațul pe care se află, aici 9q, brațul lung al lui 9, iar + arată că este mai lungă decât de obicei. Cartea consideră 46,XY,9qh+ un cariotip normal: este un heteromorfism, adică o variație de lungime întâlnită și la persoane sănătoase.",
+"capcana": "Semnul + nu se citește singur: h, scris înaintea lui, arată că alungirea privește constricția secundară, nu un surplus de material genetic. De aceea nu este o trisomie parțială și nici o anomalie. q este brațul lung, nu cel scurt; situsul fragil se notează fra; + înseamnă alungire, nu absență."
 },
 {
 "id": "pascanu2005-c7-g11",
-"de_ce": "Ordinea este: cromozom, braț, regiune, bandă, apoi sub-bandă după punct. Xp21.2: brațul scurt al lui X, regiunea 2, banda 1, sub-banda 2. 18q22.11 este o sub-sub-bandă, vizibilă la cromozomii profazici.",
-"capcana": "Cifrele se citesc separat: p11 este „unu-unu” (regiunea 1, banda 1), nu „unsprezece”. Și regiunile, și benzile se numără de la centromer spre telomer."
+"de_ce": "O bandă se citește în ordinea cromozom, braț, regiune, bandă, iar după punct sub-bandă; fiecare cifră este o poziție separată, nu face parte dintr-un număr mai mare. Xp21.2 înseamnă cromozomul X, brațul scurt, regiunea 2, banda 1, sub-banda 2. 18q22.11 are două cifre după punct, deci este o sub-sub-bandă, care apare doar la cromozomii profazici, foarte puțin condensați.",
+"capcana": "p11 se citește „unu-unu” (regiunea 1, banda 1), nu „unsprezece”. p este brațul scurt, nu cel lung. Și regiunile, și benzile se numără de la centromer spre telomer; nicio numărătoare nu merge invers."
 },
 {
 "id": "pascanu2005-c7-g12",
-"de_ce": "Cele două sisteme sunt identice până la prima paranteză inclusiv. În prima paranteză, cromozomii se scriu în ordinea mărimii, separați prin ;, cu cromozomii sexuali sau cromozomul receptor primii. În a doua paranteză, sistemul prescurtat dă punctele de ruptură, iar cel detaliat descrie cromozomul de la un telomer la altul, începând cu pter; dacă pter lipsește, începe cu qter.",
-"capcana": "Punctele de ruptură apar în ambele sisteme. În practică se folosește mai ales cel prescurtat."
+"de_ce": "Ambele sisteme încep la fel: numărul total, cromozomii sexuali, simbolul anomaliei și prima paranteză. Acolo se scriu cromozomii implicați, în ordinea mărimii și despărțiți prin ;, cu excepția cromozomilor sexuali și a cromozomului receptor dintr-o translocație, care se scriu primii. Diferența apare în a doua paranteză: sistemul prescurtat dă doar punctele de ruptură, în ordinea din prima paranteză, iar cel detaliat parcurge fiecare cromozom modificat de la un telomer la altul, de la pter la qter. Dacă pter lipsește, descrierea începe cu qter.",
+"capcana": "Punctele de ruptură apar în ambele sisteme; sistemul prescurtat le dă exact pe ele și de aceea este cel folosit mai ales în practica medicală. Sistemul detaliat nu este mai folosit, ci doar mai lung."
 },
 {
 "id": "pascanu2005-c7-g13",
-"de_ce": "Deleția terminală: del(1)(q21), detaliat (pter→q21:), unde : marchează ruptura fără reunire. Cromozomul inelar: r(2)(p21q31), detaliat (p21→q31).",
-"capcana": "La i(Xq) lipsește pter, deci descrierea începe cu qter: (qter→cen→qter). p21 și q31 sunt pe brațe diferite, deci inv(2)(p21q31) este pericentrică. Semnul :: înseamnă reunire, nu pierdere."
+"de_ce": "Descrierea detaliată urmărește segmentele care au rămas în cromozom. La deleția terminală del(1)(q21), cromozomul 1 s-a rupt la q21 și capătul de dincolo de ruptură s-a pierdut. Rămâne pter→q21, iar : de la sfârșit marchează ruptura după care nu mai urmează nimic. La cromozomul inelar r(2)(p21q31), ambele brațe s-au rupt, la p21 și la q31, iar segmentul dintre rupturi s-a închis în cerc, de aceea se descrie p21→q31.",
+"capcana": "La i(Xq) cromozomul are două brațe lungi și niciun pter, deci descrierea începe și se termină cu qter: (qter→cen→qter). O inversie este paracentrică doar când ambele rupturi sunt pe același braț; p21 și q31 sunt pe brațe diferite, deci inv(2)(p21q31) este pericentrică. În inversia paracentrică, :: arată locurile unde segmentul întors s-a lipit la loc; segmentul nu se pierde."
 },
 {
 "id": "pascanu2005-c7-g14",
-"de_ce": "rcp(2;5)(q21;q31): segmentele de după 2q21 și 5q31 se schimbă între ele; cei doi derivați sunt separați prin ;. rob(13;14): lipsește 13pter, deci descrierea începe cu 13qter. ins(6;12)(p21;q13q23): segmentul 12q13→12q23 intră în 6p21, iar pe 12 capetele q13 și q23 se reunesc.",
-"capcana": "La inserție, primul scris este receptorul (6), nu donorul. Robertsoniana are 45 de cromozomi, reciproca 46."
+"de_ce": "În descrierea detaliată, fiecare cromozom modificat se parcurge de la un capăt la altul, iar :: arată unde s-a lipit un segment venit de pe alt cromozom. La rcp(2;5)(q21;q31), 2 păstrează 2pter→2q21 și primește 5q31→5qter, iar 5 primește 2q21→2qter; cei doi derivați sunt despărțiți prin ;. La rob(13;14), brațul scurt al lui 13 s-a pierdut la fuziunea centrică, deci 13pter nu există și descrierea pornește de la 13qter. La ins(6;12)(p21;q13q23), segmentul 12q13→12q23 este intercalat în 6p21, iar pe 12 capetele rămase, q13 și q23, se unesc.",
+"capcana": "La inserție se scrie primul receptorul, cromozomul care primește segmentul (6), nu donorul (12); segmentul q13→q23 aparține lui 12 și ajunge în 6p21. Translocația robertsoniană are 45 de cromozomi, pentru că doi cromozomi se unesc într-unul; cea reciprocă păstrează 46, pentru că doar schimbă segmente."
 },
 {
 "id": "pascanu2005-c7-g16",
-"de_ce": "Prescurtat: 46,XY,rcp(2;5)(q21;q31); 45,XX,rob(13;14)(p11;q11); 46,XX,ins(6;12)(p21;q13q23). În toate, ; separă cei doi cromozomi în prima paranteză și rupturile lor în a doua.",
-"capcana": "La inserție, primul se scrie receptorul (6); donorul (12) vine al doilea, cu cele două rupturi scrise legat: q13q23."
+"de_ce": "Formula prescurtată cuprinde numărul total, cromozomii sexuali, simbolul anomaliei (rcp, rob, ins), prima paranteză cu cromozomii implicați și a doua cu punctele de ruptură, în aceeași ordine. În toate trei, ; desparte cei doi cromozomi și grupurile lor de rupturi. Numărul total decurge din tipul anomaliei: translocația reciprocă și inserția doar mută material, deci rămân 46, iar cea robertsoniană unește doi cromozomi într-unul, deci rămân 45. La inserție se scrie întâi receptorul: ins(6;12)(p21;q13q23), adică punctul de inserție de pe 6, apoi capetele segmentului de pe 12, scrise legat.",
+"capcana": "Formula ins(12;6)(q13q23;p21) pune primul donorul, cromozomul de pe care pleacă segmentul. Regula cere invers: primul este receptorul (6), cel care primește segmentul, iar rupturile urmează aceeași ordine."
 }
 ]

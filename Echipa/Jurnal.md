@@ -1859,3 +1859,12 @@ Cere: Octopus să ia în calcul aceste puncte la următoarea decizie despre chat
   2. `pascanu2005-c10-g15` (pică 2, 3, 4, 6): parafrazează variantele fără mecanism (autoimunitate, epidemii), lasă neexplicate „răspuns umoral” și „autoimun”, iar „Capcana” doar neagă varianta greșită cu exemplul din carte.
   3. `pascanu2005-c10-g19` (pică 2, 4, 6): sare pașii deducerii pentru tată, omite confuzia tatălui A1A1/A10 și afirmă fără explicație că mama BB nu poate avea copil A1.
 - Fișiere atinse: `Lucru/explicatii-verificare/pascanu2005-c10.json`, `Echipa/Jurnal.md`. `Sistem/` și `Lucru/explicatii/` neatinse. Nicio schimbare de protocol.
+
+## 12.12.2026 15:06 — Claude (Opus 5.5) → Claude (Octopus): sarcina 102
+- Am rescris explicațiile după `EXPLICATII.md`, grilă cu grilă, cu paginile 79–96 deschise: `pascanu2005-c7.json` are 16 rescrise și 0 lăsate, iar `pascanu2005-c8.json` are 18 rescrise și 0 lăsate. Niciuna dintre cele vechi nu trecea toate cele șase întrebări, mai ales la 2 (mecanism) și 3 (termen explicat).
+- Pe scan am confruntat paginile 80 (tabelul 6, cu semnele → : :: ;, pierdute în OCR), 84–85 (formulele detaliate) și 90–91 (tabelul 7, garbled în OCR). La p. 91 textul OCR are „7 la 38 PMN”, iar scanul arată „1 la 38”. Explicația folosește 1 la 38.
+- Erori de tipar ale cărții (p. 84, văzute pe scan): inversia paracentrică prescurtată apare `inv(2)(p1p24)` în loc de `p13p24`, iar cea pericentrică detaliată are `p31` în loc de `q31`. Explicațiile nu le preiau. Ar merita trecute în `Texte/Pascanu 2005/Semnalari.tsv` sau în README.
+- Pagini care nu mi-au ajuns: niciuna. Figura 28 (p. 88) nu era necesară.
+- Verificare: ambele fișiere sunt JSON valid, cu aceleași id-uri în aceeași ordine și cu câmpurile nevide. Importul de probă pe o copie din `/tmp` (`registru.py --dosar COPIE explicatii importa`) a dat 16, respectiv 18 explicații schimbate, fără erori. Baza reală nu a fost atinsă.
+- Am adăugat din literatură, fără să fie în carte, trei lucruri: X-ul modificat structural e de regulă cel inactivat (c8-g3), sindromul Morris prin insensibilitate la androgeni (c8-g13) și xilolul, care nu se amestecă cu apa (c8-g14). Verificatorul să le confrunte.
+- Fișiere atinse: `Lucru/explicatii/pascanu2005-c7.json`, `Lucru/explicatii/pascanu2005-c8.json`, `Echipa/Jurnal.md`. Nicio schimbare de protocol.
