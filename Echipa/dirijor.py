@@ -2823,6 +2823,7 @@ class Dirijor:
             self.salveaza_stare_jurnal(st)
             return r
         st.pop("esuat", None)
+        st["pornita"] = True                 # de aici, și veghea (vezi `roteste_la_veghe`)
         st["zi"] = acum.date().isoformat()
         if r["rezultat"] == "rotit":
             st["ultima_rotire"] = {"la": acum.isoformat(timespec="seconds"), "mutate": r["mutate"],
@@ -3115,13 +3116,14 @@ class Dirijor:
         return gata("făcut")
 
     def roteste_la_veghe(self, acum=None):
-        """Trecerea veghei: commitul rămas al unei rotiri și cel mult o rotire reușită pe zi. După o rotire
-        oprită (numărătoarea), nimic până o reia cineva de mână."""
+        """Trecerea veghei: commitul rămas al unei rotiri și cel mult o rotire reușită pe zi. Veghea nu rotește
+        până la prima rotire reușită de mână (`roteste-jurnalul`, pornită de Octopus după ce vede Andrei raportul).
+        După o rotire oprită (numărătoarea), nimic până o reia cineva de mână."""
         if not (self.echipa / "Jurnal.md").is_file():
             return None
         acum = acum or datetime.now()
         st = self.stare_jurnal()
-        if st.get("esuat"):
+        if st.get("esuat") or not st.get("pornita"):
             return None
         if st.get("commit_restant"):
             print(f"Jurnal: commitul rotirii: {self.comite_jurnalul()}.", flush=True)

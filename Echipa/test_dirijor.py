@@ -2904,7 +2904,7 @@ Path(tinta, "1-start.png").write_bytes(b"png")
             for lucrator in ("claude", "codex", "agy"):
                 s = self.sarcina_fel("7", f"Lucrător: {lucrator}\nFel: {fel}\n")
                 self.assertEqual((s.model, s.efort), ("", "medium"))
-        self.assertEqual(self.d.praguri_liber(), {"minute": 5, "sesiune": 50, "saptamana": 30})
+        self.assertEqual(self.d.praguri_liber(), {"minute": 5, "sesiune": 15, "saptamana": 10})   # Andrei, 12.12, 16:06
 
     def test_153_rularea_foloseste_tabelul_si_starea_arata_de_unde(self):
         self.tabel_modele({"claude": {"explicatii": {"model": "sonnet", "efort": "low"}},
@@ -4410,6 +4410,7 @@ class ProbeJurnal(unittest.TestCase):
         self.assertEqual(head, self.git("rev-parse", "HEAD"))
         decizii = self.d.de_decis()
         self.assertTrue(any("Rotirea jurnalului s-a oprit" in x for x in decizii), decizii)
+        self.d.salveaza_stare_jurnal({**self.d.stare_jurnal(), "pornita": True})
         self.assertIsNone(self.d.roteste_la_veghe(datetime(2026, 12, 9, 1, 0)))   # veghea nu reia singură
         self.assertEqual(original, self.jurnal.read_bytes())
         # Un defect la scriere (arhiva de pe disc pierde o intrare): arhiva veche e pusă înapoi, nimic publicat.
@@ -4437,6 +4438,12 @@ class ProbeJurnal(unittest.TestCase):
 
     def test_154_veghea_roteste_o_data_pe_zi_si_face_commitul(self):
         self.depozit()
+        # Până la prima rotire de mână (Octopus), veghea nu rotește deloc.
+        original = self.jurnal.read_bytes()
+        self.assertIsNone(self.d.roteste_la_veghe(datetime(2026, 12, 9, 0, 0, 30)))
+        self.assertEqual(original, self.jurnal.read_bytes())
+        self.assertEqual("nimic", self.d.roteste_jurnalul(datetime(2026, 11, 1))["rezultat"])   # prima, de mână
+        self.assertTrue(self.d.stare_jurnal()["pornita"])
         (self.dosar / "altceva.md").write_text("schimbare a altcuiva, necomisă\n")
         # O sarcină rulează (lacătul agentului ținut): veghea renunță, fără nicio urmă.
         with dirijor.lacat(self.d.stari / "agent-codex.lock"):
@@ -4444,7 +4451,7 @@ class ProbeJurnal(unittest.TestCase):
         self.assertEqual("renuntat", r["rezultat"])
         self.assertIn("codex", r["motiv"])
         self.assertEqual("", self.git("status", "--porcelain", "--", "Echipa"))
-        self.assertNotIn("zi", self.d.stare_jurnal())
+        self.assertEqual("2026-11-01", self.d.stare_jurnal()["zi"])          # renunțarea nu schimbă ziua
         # Depozitul în mijlocul unui merge: rotirea se face, commitul așteaptă trecerea următoare.
         merge = self.dosar / ".git/MERGE_HEAD"
         merge.write_text(self.git("rev-parse", "HEAD"))
