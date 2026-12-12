@@ -4,12 +4,18 @@
 Server MCP prin stdio (JSON-RPC 2.0, un mesaj JSON pe linie), doar cu biblioteca standard.
 - Unelte de citit: `stare`, `sarcina`, `jurnal`.
 - Unelte de acțiune: aceleași ca butoanele panoului, prin aceeași listă fixă (`Panou.argumente` din dirijor.py,
-  care rulează doar `dirijor.py porneste|opreste|ciorna N|reia N [--forteaza]|inchide N --motiv …`), plus
-  `sarcina_noua`, singura scriere proprie: o ciornă nouă în Echipa/Coada/ciorne/, numai dacă dirijorul o poate citi
-  ca sarcină, fără suprascriere; nu o pornește.
+  care rulează doar `dirijor.py porneste|opreste|ciorna N|reia N [--forteaza]|inchide N --motiv …|
+  opreste-lucrarea N|roteste-jurnalul [--proba]`), plus `sarcina_noua`, singura scriere proprie: o ciornă nouă în
+  Echipa/Coada/ciorne/, numai dacă dirijorul o poate citi ca sarcină, fără suprascriere; nu o pornește.
 Nicio unealtă nu rulează comenzi libere și nu atinge Sistem/.
 
-    python3 Echipa/mcp_cognito.py [--dosar CALE_COGNITO]
+Modul „doar citire” (sarcina 160, regula „Pornirile”: doar Octopus pornește și oprește lucrări): cu `--doar-citire`
+sau cu variabila COGNITO_MCP_DOAR_CITIRE=1, serverul oferă doar `stare`, `sarcina`, `jurnal` și refuză orice altă
+unealtă, chiar chemată. Sesiunile Codex din coadă îl primesc așa de la dirijor (`-c`, dacă Codex are serverul
+legat); Codex de mână se leagă cu `--doar-citire` în ~/.codex/config.toml. Sesiunile Claude Code din coadă pornesc
+fără niciun server MCP (`--strict-mcp-config`). Întregi rămân puntea (Octopus, din Claude Desktop) și panoul.
+
+    python3 Echipa/mcp_cognito.py [--dosar CALE_COGNITO] [--doar-citire]
 
 Legarea (merge din Claude Desktop și Claude Code de pe Mac; din browser, claude.ai, nu: acolo nu există stdio).
 Claude Code, o dată, pentru toate proiectele:
@@ -68,8 +74,11 @@ CHEI_ORA = ("inceput", "terminat", "publicat_la", "reluare", "la", "de_la")
 ACTIUNE = "ACȚIUNE (schimbă starea cozii; cere acordul lui Andrei la fiecare apel). "
 SERVER_INFO = {"name": "cognito", "title": "MCP Cognito", "version": "1.0"}
 INSTRUCTIUNI = ("Coada Cognito: citești cu stare, sarcina, jurnal; acțiunile (porneste_coada, opreste_coada, "
-                "porneste_ciorna, reia, reia_dupa_control, inchide, sarcina_noua) schimbă starea și cer acordul lui "
-                "Andrei.")
+                "porneste_ciorna, reia, reia_dupa_control, inchide, aproba, opreste_sarcina, roteste_jurnalul, "
+                "sarcina_noua) schimbă starea și cer acordul lui Andrei.")
+INSTRUCTIUNI_CITIRE = ("Coada Cognito, doar citire: stare, sarcina, jurnal. Pornirile, opririle, reluările și ciornele "
+                       "le face doar Octopus (regula „Pornirile”); cere-i-le lui sau lui Andrei.")
+VARIABILA_CITIRE = "COGNITO_MCP_DOAR_CITIRE"
 # Puntea pentru Claude Desktop (sarcina 60): folderul ei, în afara Desktopului, doar pentru utilizator.
 PUNTE = Path(__file__).resolve().with_name("punte_mcp.py")
 DOSAR_PUNTE = "~/.cognito"                  # sau COGNITO_PUNTE, citit la fiecare apel (dosar_punte_implicit)
@@ -225,6 +234,17 @@ UNELTE = [
             "Închide fără rezultat din coadă o sarcină care așteaptă decizia (`dirijor.py inchide N --motiv …`).",
             {"sarcina": NR, "motiv": {"type": "string", "maxLength": dirijor.LIMITA_MOTIV}},
             ("sarcina", "motiv"), citire=False, distructiva=True),
+    unealta("opreste_sarcina", "Oprește o lucrare",
+            "Oprește doar lucrarea N care rulează acum (`dirijor.py opreste-lucrarea N`, butonul „Oprește” din panou): "
+            "jobul ei și procesele agentului; restul cozii merge mai departe, iar agentul se eliberează. Lucrarea "
+            "ajunge la „De decis” ca oprită de Andrei (cu „poate avea scrieri” dacă apucase să lucreze). Veghea și "
+            "paza datelor nu se opresc așa.", {"sarcina": NR}, ("sarcina",), citire=False, distructiva=True),
+    unealta("roteste_jurnalul", "Arhivează jurnalul",
+            "Mută în Echipa/Jurnal_arhiva/ intrările din Jurnal.md mai vechi de 7 zile (`dirijor.py roteste-jurnalul`, "
+            "butonul „Arhivează jurnalul acum” din panou). Implicit doar proba (`--proba`: ce ar muta, fără să scrie "
+            "nimic); cu proba=false rotește. Refuză, cu motivul, dacă rulează o sarcină, dacă una e gata să "
+            "pornească sau dacă Jurnal.md s-a schimbat în ultimele 2 minute.",
+            {"proba": {"type": "boolean", "description": "Implicit true: doar arată ce ar muta."}}, citire=False),
     unealta("sarcina_noua", "Ciornă nouă",
             "Scrie o ciornă nouă, Echipa/Coada/ciorne/<numar>-<nume>.md, din antet și text, doar dacă dirijorul o "
             "poate citi ca sarcină; nu suprascrie nimic și nu o pornește (pentru asta: porneste_ciorna). Antetul "
@@ -240,7 +260,11 @@ UNELTE = [
 ]
 DUPA_NUME = {u["name"]: u for u in UNELTE}
 ACTIUNI = {"porneste_coada": "porneste", "opreste_coada": "opreste", "porneste_ciorna": "ciorna",
-           "reia": "reia", "reia_dupa_control": "reia_forteaza", "inchide": "inchide", "aproba": "aproba"}
+           "reia": "reia", "reia_dupa_control": "reia_forteaza", "inchide": "inchide", "aproba": "aproba",
+           "opreste_sarcina": "opreste_lucrarea", "roteste_jurnalul": "roteste_jurnalul"}
+CITIRI = tuple(dirijor.UNELTE_MCP_CITIRE)          # singurele unelte ale modului „doar citire” (sarcina 160)
+UNELTE_CITIRE = [u for u in UNELTE if u["name"] in CITIRI]
+assert all(u["annotations"]["readOnlyHint"] == (u["name"] in CITIRI) for u in UNELTE)
 TIPURI = {"string": str, "boolean": bool, "object": dict}
 
 
@@ -266,11 +290,22 @@ def verifica_argumente(schema, argumente):
 class Cognito:
     """Uneltele, fără protocol (ca să se poată proba direct)."""
 
-    def __init__(self, radacina, panou=None):
-        """`panou`: în procesul panoului, chiar obiectul lui (același lacăt pentru acțiuni ca pagina)."""
+    def __init__(self, radacina, panou=None, doar_citire=False):
+        """`panou`: în procesul panoului, chiar obiectul lui (același lacăt pentru acțiuni ca pagina).
+        `doar_citire` (sarcina 160): doar uneltele care nu schimbă nimic; restul se refuză."""
         self.d = panou.d if panou is not None else dirijor.Dirijor(radacina)
         self.panou = panou if panou is not None else dirijor.Panou(self.d, "", 0)
         self.reimprospatare = threading.Lock()
+        self.doar_citire = bool(doar_citire)
+
+    def unelte(self):
+        return UNELTE_CITIRE if self.doar_citire else UNELTE
+
+    def instructiuni(self):
+        return INSTRUCTIUNI_CITIRE if self.doar_citire else INSTRUCTIUNI
+
+    def permisa(self, nume):
+        return not self.doar_citire or nume in CITIRI
 
     # --- citire ------------------------------------------------------------------------------
     def vechime_tablou(self):
@@ -416,6 +451,8 @@ class Cognito:
             cerere["sarcina"] = numar(argumente["sarcina"])
         if "motiv" in argumente:
             cerere["motiv"] = argumente["motiv"]
+        if nume == "roteste_jurnalul":
+            cerere["proba"] = argumente.get("proba", True)
         if nume in ("reia", "reia_dupa_control", "inchide", "aproba"):
             self.reimprospateaza()           # decizia se caută în tablou.json, ca la panou: să fie la zi
         try:
@@ -524,6 +561,11 @@ class Cognito:
         return fd
 
     def apeleaza(self, nume, argumente):
+        if not self.permisa(nume):
+            # Sarcina 160: refuzul e și aici, nu doar în lista oferită (un client poate chema orice nume).
+            raise EroareUnealta(f"Unealta {nume} schimbă starea cozii, iar legătura asta e doar pentru citire: "
+                                "pornirile, opririle și reluările le face doar Octopus (regula „Pornirile”). "
+                                "Nu am făcut nimic.")
         if nume == "stare":
             return self.stare(argumente.get("reimprospateaza", True))
         if nume == "sarcina":
@@ -570,6 +612,8 @@ class Server:
         argumente = params.get("arguments")
         argumente = {} if argumente is None else argumente   # sarcina 118: [], "", 0, false sunt tipuri greșite
         try:
+            if not self.c.permisa(nume):
+                self.c.apeleaza(nume, argumente)          # refuzul (sarcina 160), înaintea oricărei verificări
             verifica_argumente(unealta_["inputSchema"], argumente)
             rezultat = self.c.apeleaza(nume, argumente)
         except EroareUnealta as e:
@@ -599,11 +643,11 @@ class Server:
             cerut = params.get("protocolVersion")
             rezultat = {"protocolVersion": cerut if cerut in VERSIUNI else VERSIUNI[0],
                         "capabilities": {"tools": {"listChanged": False}},
-                        "serverInfo": SERVER_INFO, "instructions": INSTRUCTIUNI}
+                        "serverInfo": SERVER_INFO, "instructions": self.c.instructiuni()}
         elif metoda == "ping":
             rezultat = {}
         elif metoda == "tools/list":
-            rezultat = {"tools": UNELTE}
+            rezultat = {"tools": self.c.unelte()}
         elif metoda == "tools/call":
             rezultat = self.apel_unealta(params)
             if rezultat is None:
@@ -893,7 +937,10 @@ def porneste_punte(panou, dosar=None, inlocuieste=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dosar", type=Path, default=dirijor.COGNITO)
+    parser.add_argument("--doar-citire", action="store_true",
+                        help="doar stare, sarcina, jurnal; restul uneltelor se refuză (sarcina 160)")
     a = parser.parse_args()
+    doar_citire = a.doar_citire or os.environ.get(VARIABILA_CITIRE, "").strip().lower() in ("1", "da", "true", "yes")
     radacina = a.dosar.expanduser().resolve()
     if not (radacina / "Echipa").is_dir():
         parser.error(f"{radacina} nu are Echipa/.")
@@ -904,7 +951,7 @@ def main():
     os.close(nul)
     os.dup2(2, 1)
     sys.stdout = sys.stderr
-    Server(Cognito(radacina), intrare, iesire).ruleaza()
+    Server(Cognito(radacina, doar_citire=doar_citire), intrare, iesire).ruleaza()
     return 0
 
 

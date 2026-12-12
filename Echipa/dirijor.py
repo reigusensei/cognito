@@ -20,8 +20,10 @@ import re
 import secrets
 import shlex
 import shutil
+import signal
 import socket
 import stat
+import struct
 import sqlite3
 import subprocess
 import sys
@@ -170,6 +172,27 @@ def setari_agy_doar_citire(interzise):
     """Sarcina 159: agy nu scrie în dosarele interzise, nici cu unealta de scriere, nici din comenzi (regulile
     write_file intră și în sandboxul terminalului). Aceeași formă de regulă ca la verificare (`write_file(**)`)."""
     return json.dumps({"permissions": {"deny": [f"write_file({cale}/**)" for cale in interzise]}})
+
+
+# Sarcina 160: uneltele MCP Cognito care nu schimbă nimic (restul sunt doar ale lui Octopus, prin punte).
+UNELTE_MCP_CITIRE = ("stare", "sarcina", "jurnal")
+RE_MCP_COGNITO_CODEX = re.compile(r'^[ \t]*(?:\[[ \t]*mcp_servers[ \t]*\.[ \t]*"?cognito"?[ \t]*[\].]'
+                                  r'|mcp_servers[ \t]*\.[ \t]*"?cognito"?[ \t]*=)', re.M)
+
+
+def mcp_codex_doar_citire():
+    """Sarcina 160: opțiunile `-c` care fac serverul MCP Cognito „doar citire” într-o sesiune Codex din coadă
+    (variabila citită de mcp_cognito.py, plus filtrul de unelte al lui Codex), doar dacă e legat în configurarea
+    lui Codex: altfel `-c` ar face o intrare fără comandă și Codex n-ar mai porni („invalid transport”)."""
+    cale = Path(os.environ.get("CODEX_HOME") or "~/.codex").expanduser() / "config.toml"
+    try:
+        text = cale.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return []
+    if not RE_MCP_COGNITO_CODEX.search(text):
+        return []
+    return ["-c", 'mcp_servers.cognito.env.COGNITO_MCP_DOAR_CITIRE="1"',
+            "-c", "mcp_servers.cognito.enabled_tools=" + json.dumps(list(UNELTE_MCP_CITIRE))]
 
 
 def in_dosar(cale, dosar):
@@ -593,10 +616,12 @@ TITLURI_FIXE = ("## Rezumat",)          # secțiuni care nu se mută niciodată,
 JURNAL_URMARIRE = float(os.environ.get("COGNITO_JURNAL_URMARIRE", "1"))
 # Sarcina 157: jurnalul scos de la cale la rotire nu se șterge: rămâne, cu același inode, în
 # Coada/stare/jurnal-vechi/. Ce scrie în el un agent care îl ținea deschis (oricât de târziu) se pune înapoi în
-# Jurnal.md la trecerea următoare a veghei sau la rotirea următoare. Se șterge după JURNAL_PASTRARE secunde
-# în care nu s-a mai schimbat.
+# Jurnal.md la trecerea următoare a veghei sau la rotirea următoare. Sarcina 160: nu se mai șterge după 24 h, ci
+# doar la următoarea rotire reușită, după ce aceasta a recuperat din el.
 JURNAL_VECHI = "jurnal-vechi"
-JURNAL_PASTRARE = 24 * 3600
+# Sarcina 160: rotirea e doar la cerere și refuză dacă Jurnal.md s-a schimbat în ultimele JURNAL_LINISTE secunde
+# (un agent poate fi chiar în mijlocul scrierii raportului).
+JURNAL_LINISTE = float(os.environ.get("COGNITO_JURNAL_LINISTE", "120"))
 # Blocurile de cod îngrădite (CommonMark): ``` sau ~~~, cel mult trei spații în față.
 GARD = re.compile(r" {0,3}(`{3,}|~{3,})(.*)")
 GARD_INCHIS = re.compile(r" {0,3}(`{3,}|~{3,})[ \t]*")
@@ -889,6 +914,116 @@ def proces_viu(pid):
     return True
 
 
+# --- Oprirea unei singure lucrări (sarcina 160) -----------------------------------------------
+class OpritaDeAndrei(BaseException):
+    """Jobul unei lucrări a primit SIGTERM (de la `opreste-lucrarea` sau din afară). BaseException, ca niciun
+    `except Exception` din drum (pregătiri, citiri) să n-o înghită: ajunge la `ruleaza`, care o oprește la
+    „De decis” și face paza datelor înainte să elibereze banda de date."""
+
+    def __init__(self, text, de_andrei):
+        super().__init__(text)
+        self.de_andrei = de_andrei
+
+
+OPRIRE_RAGAZ = 5                 # secunde între SIGTERM și SIGKILL pentru procesele agentului
+OPRIRE_ASTEPTARE = 120           # cât așteaptă `opreste-lucrarea` să se încheie jobul (cu paza datelor)
+
+
+_LIBPROC = []
+
+
+def libproc():
+    """libproc (macOS), pentru copiii și starea proceselor fără `ps` (pe care sandboxul nu-l lasă să ruleze);
+    None în altă parte."""
+    if not _LIBPROC:
+        try:
+            lib = ctypes.CDLL("/usr/lib/libproc.dylib", use_errno=True)
+            lib.proc_listchildpids.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_int]
+            lib.proc_pidinfo.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_uint64, ctypes.c_void_p, ctypes.c_int]
+            _LIBPROC.append(lib)
+        except (OSError, AttributeError):
+            _LIBPROC.append(None)
+    return _LIBPROC[0]
+
+
+def tabel_procese():
+    """{pid: (ppid, stare)} pentru procesele văzute de `ps` (stare: Z = zombi); rezerva fără libproc."""
+    r = comanda("/bin/ps", "-axo", "pid=,ppid=,stat=", timeout=15)
+    tabel = {}
+    for linie in r.stdout.splitlines():
+        p = linie.split()
+        if len(p) >= 2 and p[0].isdigit() and p[1].isdigit():
+            tabel[int(p[0])] = (int(p[1]), p[2] if len(p) > 2 else "")
+    return tabel
+
+
+def info_proces(pid):
+    """(ppid, pornit) pentru un proces viu (nu zombi), cu `pornit` = ora pornirii (secunde, microsecunde);
+    None dacă nu (mai) există. Fără libproc: ora pornirii None."""
+    lib = libproc()
+    if lib is None:
+        try:
+            rand = tabel_procese().get(pid)
+        except (OSError, subprocess.SubprocessError):
+            return (None, None) if proces_viu(pid) else None
+        return None if rand is None or rand[1].startswith("Z") else (rand[0], None)
+    info = ctypes.create_string_buffer(136)                     # struct proc_bsdinfo
+    if lib.proc_pidinfo(pid, 3, 0, info, 136) != 136:           # PROC_PIDTBSDINFO; 0 la zombi sau mort
+        return None
+    return struct.unpack_from("I", info.raw, 16)[0], list(struct.unpack_from("QQ", info.raw, 120))
+
+
+def copii_directi(pid):
+    lib = libproc()
+    if lib is None:
+        return [p for p, (pp, _) in tabel_procese().items() if pp == pid]
+    loc = 256
+    while True:
+        buf = (ctypes.c_int * loc)()
+        n = lib.proc_listchildpids(pid, buf, ctypes.sizeof(buf))
+        if n < loc or loc >= 65536:
+            return [x for x in buf[:max(0, min(n, loc))] if x > 0]
+        loc *= 4
+
+
+def descendenti(pid):
+    """Toți urmașii procesului `pid` (copii, nepoți…), în ordinea găsirii."""
+    gasiti, stiva = [], [pid]
+    while stiva:
+        for c in copii_directi(stiva.pop()):
+            if c not in gasiti and c != pid:
+                gasiti.append(c)
+                stiva.append(c)
+    return gasiti
+
+
+def opreste_procesele(pids, ragaz=None):
+    """SIGTERM (și SIGCONT, dacă erau pe pauză) fiecăruia, apoi SIGKILL celor încă vii după `ragaz` secunde.
+    Zombii (morți, neculeși încă de părinte) nu mai contează. Întoarce câte procese au primit SIGKILL."""
+    ragaz = OPRIRE_RAGAZ if ragaz is None else ragaz
+    pids = [p for p in pids if p > 1 and p != os.getpid()]
+    for semnal in (signal.SIGTERM, signal.SIGCONT):
+        for p in pids:
+            try:
+                os.kill(p, semnal)
+            except (ProcessLookupError, PermissionError):
+                pass
+
+    def vii():
+        return [p for p in pids if info_proces(p) is not None]
+    termen = time.monotonic() + ragaz
+    ramasi = vii()
+    while ramasi and time.monotonic() < termen:
+        time.sleep(0.1)
+        ramasi = vii()
+    for p in ramasi:
+        try:
+            os.kill(p, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+    return len(ramasi)
+
+
 def verdict_lucrator(text):
     """(True, "") la „REZULTAT: făcut” pe ultima linie nevidă; altfel (False, motivul)."""
     linii = [x.strip().strip("*`_ ") for x in (text or "").splitlines() if x.strip()]
@@ -961,7 +1096,8 @@ class Sarcina:
                     "--registru", str(self.dosar / "Sistem/registru_apis.json")]
         if self.lucrator == "codex":
             opt = ["--json", "--skip-git-repo-check", "-c", 'approval_policy="never"',
-                   "-c", f'model_reasoning_effort="{self.efort}"'] + (["-m", self.model] if self.model else [])
+                   "-c", f'model_reasoning_effort="{self.efort}"', *mcp_codex_doar_citire()] + (
+                       ["-m", self.model] if self.model else [])
             if sesiune:
                 return ["codex", "exec", "--sandbox", "workspace-write", "-C", str(self.dosar),
                         "resume", *opt, sesiune, RELUA]
@@ -1013,7 +1149,8 @@ class Sarcina:
             return argv + (["--resume", sesiune] if sesiune else []), intrare + "\n"
         if self.lucrator == "codex":
             opt = ["--json", "--skip-git-repo-check", "-c", 'approval_policy="never"',
-                   "-c", f'model_reasoning_effort="{self.efort}"', "--output-schema", str(schema)]
+                   "-c", f'model_reasoning_effort="{self.efort}"', *mcp_codex_doar_citire(),
+                   "--output-schema", str(schema)]
             opt += ["-m", self.model] if self.model else []
             if sesiune:
                 return ["codex", "exec", "resume", "-c", 'sandbox_mode="read-only"', *opt, sesiune, prompt], None
@@ -1764,6 +1901,9 @@ class Dirijor:
         self._date_tinut = False
         self._paza = None                    # paza datelor a rulării curente (`ruleaza`, sarcina 67)
         self._rulare_nr = None               # lucrarea care încă așteaptă să pornească în procesul ăsta (sarcina 159)
+        self._lucrare = None                 # lucrarea jobului `_ruleaza` din procesul ăsta (sarcina 160)
+        self._oprire = None                  # ora SIGTERM-ului primit (sarcina 160)
+        self._fara_intrerupere = 0           # >0 cât rulează paza datelor: SIGTERM-ul n-o întrerupe
 
     # --- Benzile -------------------------------------------------------------------------------
     @contextmanager
@@ -2874,13 +3014,18 @@ class Dirijor:
 
     def pazeste_datele(self, s, inainte, necunoscut):
         """False dacă datele au picat verificarea (coada e oprită); altfel True."""
-        dupa = instantaneu_date(s.dosar)
-        if not necunoscut and dupa == inainte:
-            return True
-        # Sub lacătul benzii de date: verificarea nu vede o scriere pe jumătate a altei sarcini. Cu benzile în
-        # paralel, schimbarea poate veni și de la o scriere din banda de date; verificarea o acoperă oricum.
-        with self.banda_date(s.fisier.stem, "verificarea datelor"):
-            return self._pazeste_datele(s, inainte, instantaneu_date(s.dosar))
+        # Sarcina 160: un SIGTERM venit acum (oprirea lucrării) nu întrerupe paza; se ține minte și atât.
+        self._fara_intrerupere += 1
+        try:
+            dupa = instantaneu_date(s.dosar)
+            if not necunoscut and dupa == inainte:
+                return True
+            # Sub lacătul benzii de date: verificarea nu vede o scriere pe jumătate a altei sarcini. Cu benzile în
+            # paralel, schimbarea poate veni și de la o scriere din banda de date; verificarea o acoperă oricum.
+            with self.banda_date(s.fisier.stem, "verificarea datelor"):
+                return self._pazeste_datele(s, inainte, instantaneu_date(s.dosar))
+        finally:
+            self._fara_intrerupere -= 1
 
     def _pazeste_datele(self, s, inainte, dupa):
         trecut, mesaj = self.verifica_datele(s.dosar)
@@ -3155,10 +3300,11 @@ class Dirijor:
         while (self.stari / "automat").exists():
             try:
                 with lacat(self.stari / "veghe.lock"):
-                    # Sarcina 154: rotirea jurnalului, înaintea planificării (doar când nu rulează nimic).
+                    # Sarcina 160: veghea nu mai rotește jurnalul (doar la cerere); face doar commitul rămas al
+                    # unei rotiri și pune înapoi ce s-a scris într-un jurnal vechi.
                     try:
                         self.roteste_la_veghe()
-                    except Exception as e:          # rotirea nu oprește trecerea
+                    except Exception as e:          # nu oprește trecerea
                         print(f"Veghe (jurnal): {type(e).__name__}: {e}", flush=True)
                     self.planifica()
                     if self.config.is_file():
@@ -3238,19 +3384,30 @@ class Dirijor:
         urmă dacă rulează o sarcină sau dacă jurnalul se schimbă cât lucrează. Jurnalul vechi nu se șterge: rămâne
         în Coada/stare/jurnal-vechi/, iar ce scrie cineva în el după înlocuire se pune înapoi (sarcina 157).
         `proba`: doar spune ce ar muta. Întoarce {rezultat: rotit/nimic/renuntat/esuat/proba, motiv, mutate,
-        dubluri, luni, recuperate}."""
+        dubluri, luni, recuperate}.
+        Sarcina 160: rotirea e doar la cerere (panoul, MCP, Terminal) și refuză și când Jurnal.md s-a schimbat în
+        ultimele JURNAL_LINISTE secunde. Jurnalele vechi rămase de la rotirile dinainte se șterg doar după o rotire
+        reușită, care întâi a recuperat din ele."""
         acum = acum or datetime.now()
         self.stari.mkdir(mode=0o700, parents=True, exist_ok=True)
         with lacat_liber(self.stari / "jurnal.lock") as liber:
             if not liber:
                 return {"rezultat": "renuntat", "motiv": "altă rotire a jurnalului rulează"}
             recuperate, problema = [], None
+            vechi = []
             if not proba:
+                motiv = self.jurnal_schimbat_de_curand()
+                if motiv:
+                    return {"rezultat": "renuntat", "motiv": motiv}
+                dosar_vechi = self.stari / JURNAL_VECHI
+                vechi = sorted(p.stem for p in dosar_vechi.glob("*.json")) if dosar_vechi.is_dir() else []
                 problema = self._recupereaza_jurnalele_vechi(recuperate)
             r = self._roteste_jurnalul(acum, proba, recuperate)
             r["recuperate"] = recuperate
             if problema and r["rezultat"] != "esuat":
                 r["problema"] = problema
+            if r["rezultat"] == "rotit" and vechi:
+                r["sterse"] = self._sterge_jurnalele_vechi(vechi)
         if proba:
             return r
         st = self.stare_jurnal()
@@ -3263,7 +3420,6 @@ class Dirijor:
             return r
         if not r.get("problema"):
             st.pop("esuat", None)
-        st["pornita"] = True                 # de aici, și veghea (vezi `roteste_la_veghe`)
         st["zi"] = acum.date().isoformat()
         if r["rezultat"] == "rotit":
             st["ultima_rotire"] = {"la": la, "mutate": r["mutate"], "dubluri": r["dubluri"], "luni": r["luni"],
@@ -3342,10 +3498,7 @@ class Dirijor:
                 meta_cale.unlink(missing_ok=True)
                 continue
             if a == meta.get("amprenta"):
-                if not meta.get("pastreaza") and time.time() - meta.get("vazut", 0) >= JURNAL_PASTRARE:
-                    md.unlink()
-                    meta_cale.unlink(missing_ok=True)
-                continue
+                continue                             # sarcina 160: se șterge doar la următoarea rotire reușită
             rel = md.relative_to(self.radacina)
             text = brut.decode("utf-8", errors="surrogateescape")
             cap, intrari = bucati_jurnal(text)
@@ -3373,6 +3526,39 @@ class Dirijor:
             meta.update(cunoscute=sorted(cunoscute), amprenta=a, vazut=time.time())
             scrie(meta_cale, json.dumps(meta, ensure_ascii=False) + "\n")
         return "; ".join(probleme) or None
+
+    def jurnal_schimbat_de_curand(self):
+        """Sarcina 160: motivul refuzului dacă Jurnal.md s-a schimbat în ultimele JURNAL_LINISTE secunde (un agent
+        poate fi chiar în mijlocul raportului), altfel None."""
+        try:
+            vechime = time.time() - (self.echipa / "Jurnal.md").stat().st_mtime
+        except OSError:
+            return None
+        if vechime >= JURNAL_LINISTE:
+            return None
+        return (f"Jurnal.md s-a schimbat acum {max(0, round(vechime))} s; un agent poate scrie încă în el. "
+                f"Încearcă după {round(JURNAL_LINISTE / 60) or 1} minute de liniște")
+
+    def _sterge_jurnalele_vechi(self, ids):
+        """După o rotire reușită (sarcina 160): șterge jurnalele vechi `ids` (cele de dinaintea ei), din care
+        tocmai s-a recuperat. Rămân cele marcate de păstrat și cele scrise între timp (le ia recuperarea
+        următoare). Întoarce câte s-au șters."""
+        dosar = self.stari / JURNAL_VECHI
+        sterse = 0
+        for ident in ids:
+            meta_cale, md = dosar / f"{ident}.json", dosar / f"{ident}.md"
+            try:
+                meta = obiect(meta_cale.read_text(encoding="utf-8"))
+                if meta.get("pastreaza"):
+                    continue
+                if md.is_file() and amprenta_text(md.read_bytes()) != meta.get("amprenta"):
+                    continue
+                md.unlink(missing_ok=True)
+                meta_cale.unlink(missing_ok=True)
+                sterse += 1
+            except (OSError, ValueError):
+                continue
+        return sterse
 
     def jurnale_vechi_neprivite(self, dupa=900):
         """Jurnalele vechi schimbate de cel puțin `dupa` secunde, pe care încă nu le-a recuperat nimeni (veghea
@@ -3704,10 +3890,10 @@ class Dirijor:
         return gata("făcut")
 
     def roteste_la_veghe(self, acum=None):
-        """Trecerea veghei: commitul rămas al unei rotiri și cel mult o rotire reușită pe zi. Veghea nu rotește
-        până la prima rotire reușită de mână (`roteste-jurnalul`, pornită de Octopus după ce vede Andrei raportul).
-        După o rotire oprită (numărătoarea), nimic până o reia cineva de mână. La fiecare trecere însă (sarcina 157),
-        ce a scris cineva într-un jurnal vechi după înlocuire se pune înapoi în Jurnal.md."""
+        """Trecerea veghei. Sarcina 160 (decizia lui Andrei, 12.12, 18:14): veghea nu rotește niciodată jurnalul,
+        nici după o rotire de mână reușită; rotirea e doar la cerere (`roteste-jurnalul`, panoul, MCP). Veghea face
+        doar commitul rămas al unei rotiri de mână și, la fiecare trecere (sarcina 157), pune înapoi în Jurnal.md
+        ce a scris cineva într-un jurnal vechi după înlocuire. Întoarce mereu None."""
         if not (self.echipa / "Jurnal.md").is_file():
             return None
         acum = acum or datetime.now()
@@ -3719,16 +3905,11 @@ class Dirijor:
                 st["esuat"] = {"motiv": problema, "la": acum.isoformat(timespec="seconds")}
                 self.salveaza_stare_jurnal(st)
         st = self.stare_jurnal()
-        if st.get("esuat") or not st.get("pornita"):
+        if st.get("esuat"):
             return None
         if st.get("commit_restant"):
             print(f"Jurnal: commitul rotirii: {self.comite_jurnalul()}.", flush=True)
-        if st.get("zi") == acum.date().isoformat():
-            return None
-        r = self.roteste_jurnalul(acum)
-        if r["rezultat"] != "nimic":
-            print("Jurnal: " + self.text_rotire(r), flush=True)
-        return r
+        return None
 
     @staticmethod
     def text_rotire(r):
@@ -3738,6 +3919,7 @@ class Dirijor:
                     + (f"; {r['dubluri']} erau deja în arhivă și n-au fost dublate" if r["dubluri"] else "")
                     + (f"; {scrise_puse(len(r['recuperate']))} între timp în jurnalul vechi, acum în Jurnal.md"
                        if r.get("recuperate") else "")
+                    + (f"; {r['sterse']} jurnale vechi șterse după recuperare" if r.get("sterse") else "")
                     + f"). Commit: {r.get('commit', '?')}."
                     + (f" De controlat: {r['problema']}." if r.get("problema") else ""))
         if r["rezultat"] == "proba":
@@ -3747,7 +3929,7 @@ class Dirijor:
             return "nimic de mutat." + (f" ({scrise_puse(len(r['recuperate']))} în jurnalul vechi, acum în "
                                         "Jurnal.md.)" if r.get("recuperate") else "")
         if r["rezultat"] == "renuntat":
-            return f"renunțat ({r['motiv']}); încerc la trecerea următoare."
+            return f"nu s-a rotit acum: {r['motiv']}. Se poate încerca din nou mai târziu."
         return f"oprit, fără commit: {r['motiv']}"
 
     def arhiva_jurnalului(self):
@@ -4174,9 +4356,11 @@ class Dirijor:
                 self.salveaza(nr, stare)
                 print(f"Sarcina {nr}: se publică fără o nouă scriere în date.")
                 faza = "produs"
-            if faza == "neconfirmat" and forteaza and stare.get("eroare", {}).get("faza") == "produs":
+            if faza == "neconfirmat" and forteaza and "produs" in (stare.get("eroare", {}).get("faza"),
+                                                                   stare.get("oprita_de_andrei", {}).get("faza")):
                 # Sarcina 68: lucrul era gata când a picat publicarea; după control se reia doar publicarea.
-                for camp in ("motiv", "fara_scrieri", "amanare", "eroare"):
+                # Sarcina 160: la fel când Andrei a oprit-o în timpul publicării.
+                for camp in ("motiv", "fara_scrieri", "amanare", "eroare", "oprita_de_andrei"):
                     stare.pop(camp, None)
                 stare["faza"] = "produs"
                 self.salveaza(nr, stare)
@@ -4190,7 +4374,7 @@ class Dirijor:
                         f"datele, apoi `dirijor.py reia {nr} --forteaza` (continuă sesiunea) sau "
                         f"`dirijor.py inchide {nr} --motiv \"…\"`.")
                 for camp in ("faza", "motiv", "retrimiteri", "corectie", "fara_scrieri", "amanare", "reluare",
-                             "eroare"):
+                             "eroare", "oprita_de_andrei"):
                     stare.pop(camp, None)
                 if fara_scrieri and "comparatie" in stare and (
                         stare["comparatie"].get("setari") != setari_comparatie(self.sarcina(nr))):
@@ -5155,31 +5339,61 @@ class Dirijor:
         # O sarcină care își declară scrierile în Sistem/ ține banda de date de la început până după paza datelor.
         banda = self.banda_date(s.fisier.stem, "sarcina") if self.scrie_in_date(s) else nullcontext()
         self._rulare_nr = nr                         # a cui e așteptarea la bandă (sarcina 159)
-        with lacat(dosar / "lucru.lock"), banda:
-            # O rulare întreruptă poate fi scris orice: verificarea datelor se face oricum.
-            # Sarcina 67 (defectul 6): pasul de scriere (promovarea, aplicarea) face paza el însuși, cu banda de
-            # date ținută și înainte de „publicat”; aici rămâne doar dacă n-a făcut-o.
-            self._paza = {"inainte": instantaneu_date(s.dosar),
-                          "necunoscut": self.citeste_stare(nr).get("faza") == "in_lucru", "facuta": False}
+        with lacat(dosar / "lucru.lock"):
+            # Sarcina 160: cine lucrează la sarcină (pentru `opreste-lucrarea`), din clipa în care ține lucru.lock.
+            proces = dosar / "proces.json"
             try:
-                # Lacătul agentului se eliberează înainte de paza datelor (care cere banda de date):
-                # ordinea e mereu banda de date → agent, deci fără blocaj între procese.
-                with ExitStack() as agent:
-                    return self._ruleaza(s, dosar, amana, agent)
-            except Exception as e:
-                # Sarcina 68 (defectul 5): în coadă, o eroare ieșea din job fără fază oprită, iar callbackul o
-                # repunea la rând la nesfârșit. Acum sarcina se oprește la „De decis”; pauza nu e o eroare.
-                if amana and not isinstance(e, Pauza):
+                if amana:
+                    self._lucrare = nr
+                    eu = info_proces(os.getpid())
+                    scrie(proces, json.dumps({"pid": os.getpid(), "pornit": eu[1] if eu else None,
+                                              "inceput": time.time()}) + "\n")
+                with banda:
+                    # O rulare întreruptă poate fi scris orice: verificarea datelor se face oricum.
+                    # Sarcina 67 (defectul 6): pasul de scriere (promovarea, aplicarea) face paza el însuși, cu
+                    # banda de date ținută și înainte de „publicat”; aici rămâne doar dacă n-a făcut-o.
+                    self._paza = {"inainte": instantaneu_date(s.dosar),
+                                  "necunoscut": self.citeste_stare(nr).get("faza") == "in_lucru", "facuta": False}
                     try:
-                        self.opreste_la_eroare(nr, e)
-                    except Exception as alta:            # eroarea inițială rămâne cea raportată
-                        print(f"Sarcina {nr}: oprirea la „De decis” a eșuat: {alta}", flush=True)
+                        # Lacătul agentului se eliberează înainte de paza datelor (care cere banda de date):
+                        # ordinea e mereu banda de date → agent, deci fără blocaj între procese.
+                        with ExitStack() as agent:
+                            return self._ruleaza(s, dosar, amana, agent)
+                    except BaseException as e:
+                        # Sarcina 68 (defectul 5): în coadă, o eroare ieșea din job fără fază oprită, iar callbackul
+                        # o repunea la rând la nesfârșit. Acum sarcina se oprește la „De decis”; pauza nu e o
+                        # eroare. Sarcina 160: oprirea lucrării, la fel, dar ca oprită de Andrei.
+                        if amana and (isinstance(e, OpritaDeAndrei)
+                                      or isinstance(e, Exception) and not isinstance(e, Pauza)):
+                            try:
+                                if isinstance(e, OpritaDeAndrei):
+                                    self.opreste_de_andrei(nr, e)
+                                else:
+                                    self.opreste_la_eroare(nr, e)
+                            except Exception as alta:        # eroarea inițială rămâne cea raportată
+                                print(f"Sarcina {nr}: oprirea la „De decis” a eșuat: {alta}", flush=True)
+                        raise
+                    finally:
+                        # Paza, înainte ca banda de date (dacă e ținută) să fie dată altcuiva; un SIGTERM venit
+                        # acum n-o mai întrerupe (sarcina 160).
+                        self._fara_intrerupere += 1
+                        try:
+                            self._rulare_nr = None
+                            paza, self._paza = self._paza, None
+                            if not paza["facuta"] and not self.amana_paza(s, paza):
+                                self.pazeste_datele(s, paza["inainte"], paza["necunoscut"])
+                        finally:
+                            self._fara_intrerupere -= 1
+            except OpritaDeAndrei as e:
+                # Oprită cât aștepta banda de date (înainte de orice lucru).
+                if amana:
+                    self.opreste_de_andrei(nr, e)
                 raise
             finally:
-                self._rulare_nr = None
-                paza, self._paza = self._paza, None
-                if not paza["facuta"] and not self.amana_paza(s, paza):
-                    self.pazeste_datele(s, paza["inainte"], paza["necunoscut"])
+                self._lucrare = None
+                if amana:
+                    proces.unlink(missing_ok=True)
+                    (dosar / "oprire.json").unlink(missing_ok=True)
 
     def amana_paza(self, s, paza):
         """Sarcina 150: în banda de lucru, cu banda de date ținută de altă sarcină, paza nu mai ține locul
@@ -5228,13 +5442,120 @@ class Dirijor:
         text = " ".join(str(e).split()) or type(e).__name__
         stare.update(faza="neconfirmat", motiv=f"Eroare în dirijor: {text}", eroare={
             "faza": faza, "text": text[:400], "ora": time.time()})
-        # Fără scrieri doar dacă agentul n-a apucat să lucreze și nicio scriere a dirijorului n-a pornit.
-        # Sarcina 120: comparația lucrează doar în dosare temporare și nu scrie în date.
-        stare["fara_scrieri"] = "comparatie" in stare or (
-            not stare.get("incercari") and faza not in ("in_lucru", "produs")
-            and not stare.get("promovare_pornita") and not stare.get("aplicare_pornita"))
+        stare["fara_scrieri"] = self.fara_scrieri_la_cadere(stare, faza)
         self.salveaza(nr, stare)
         print(f"Sarcina {nr} oprită: {stare['motiv']}", flush=True)
+
+    @staticmethod
+    def fara_scrieri_la_cadere(stare, faza):
+        """Fără scrieri doar dacă agentul n-a apucat să lucreze și nicio scriere a dirijorului n-a pornit.
+        Sarcina 120: comparația lucrează doar în dosare temporare și nu scrie în date."""
+        return "comparatie" in stare or (
+            not stare.get("incercari") and faza not in ("in_lucru", "produs")
+            and not stare.get("promovare_pornita") and not stare.get("aplicare_pornita"))
+
+    # --- Oprirea unei singure lucrări (sarcina 160) -----------------------------------------------
+    def opreste_de_andrei(self, nr, e):
+        """Lucrarea `nr`, oprită (SIGTERM) cât rula în coadă, ajunge la „De decis”, cu „poate avea scrieri” după
+        aceleași reguli ca o cădere (`opreste_la_eroare`). Faza dinainte rămâne în `oprita_de_andrei`: dacă era
+        „produs” (lucrul gata), `reia --forteaza` reia doar publicarea."""
+        stare = self.citeste_stare(nr)
+        faza = stare.get("faza")
+        if faza in ("neconfirmat", "publicat"):
+            return
+        stare.update(faza="neconfirmat", motiv=str(e), fara_scrieri=self.fara_scrieri_la_cadere(stare, faza),
+                     oprita_de_andrei={"faza": faza, "ora": time.time(), "de_andrei": bool(e.de_andrei)})
+        stare.pop("amanare", None)
+        self.salveaza(nr, stare)
+        self.renunta_la_asteptare(nr)
+        print(f"Sarcina {nr} oprită: {stare['motiv']}", flush=True)
+
+    def la_semnal(self, semnal, cadru):
+        """SIGTERM în jobul `_ruleaza`: oprește procesele agentului (copiii și urmașii lor) și ridică
+        OpritaDeAndrei, ca `ruleaza` să lase sarcina la „De decis” și să facă paza datelor. Doar prima dată;
+        în timpul pazei datelor nu întrerupe nimic (jobul se încheie oricum imediat după ea)."""
+        if self._oprire is not None:
+            return
+        self._oprire = time.time()
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        nr = self._lucrare
+        de_andrei = False
+        if nr:
+            try:
+                info = obiect_sigur((self.marcaj(nr).parent / "oprire.json").read_text(encoding="utf-8"))
+                de_andrei = info.get("pid") == os.getpid()
+            except OSError:
+                pass
+        if self._fara_intrerupere:
+            print("Oprire cerută în timpul pazei datelor: paza se termină întâi, apoi jobul se încheie.", flush=True)
+            return
+        try:
+            opriti = opreste_procesele(descendenti(os.getpid()))
+        except (OSError, subprocess.SubprocessError) as e:
+            print(f"Procesele agentului n-au putut fi oprite toate: {e}", flush=True)
+            opriti = 0
+        if opriti:
+            print(f"{opriti} procese ale agentului n-au răspuns la SIGTERM și au fost oprite cu SIGKILL.", flush=True)
+        ora = datetime.now().strftime("%H:%M")
+        raise OpritaDeAndrei(f"Oprită de Andrei la {ora} (din panou sau din MCP), cât rula." if de_andrei else
+                             f"Oprită la {ora} de un semnal de oprire (SIGTERM) venit din afara dirijorului.",
+                             de_andrei)
+
+    def pid_lucrare(self, nr):
+        """Procesul jobului `_ruleaza` care lucrează acum la `nr` (din proces.json, cu lucru.lock ținut și ora
+        pornirii procesului aceeași ca la scriere, ca un pid refolosit să nu fie luat drept el), sau None."""
+        cale = self.marcaj(nr).parent / "proces.json"
+        if not cale.is_file() or not self.lucru_tinut(nr):
+            return None
+        try:
+            info = obiect_sigur(cale.read_text(encoding="utf-8"))
+        except OSError:
+            return None
+        pid = info.get("pid")
+        if type(pid) is not int or pid <= 1 or pid == os.getpid():
+            return None
+        acum = info_proces(pid)
+        if acum is None or acum[1] != info.get("pornit"):
+            return None
+        return pid
+
+    def opreste_lucrarea(self, nr, asteapta=None):
+        """„Oprește lucrarea” (panoul, MCP `opreste_sarcina`): SIGTERM doar jobului care lucrează la `nr`; jobul
+        își oprește agentul (cu urmașii lui), lasă sarcina la „De decis”, face paza datelor dacă ținea banda de
+        date și eliberează agentul. Restul cozii nu se atinge. Veghea și paza amânată nu se opresc de aici."""
+        if not isinstance(nr, str) or not NUMAR.fullmatch(nr):
+            raise ValueError(f"Număr de sarcină nevalid: {nr}")
+        asteapta = OPRIRE_ASTEPTARE if asteapta is None else asteapta
+        pid = self.pid_lucrare(nr)
+        if pid is None:
+            raise ValueError(f"Lucrarea {nr} nu rulează acum (veghea și paza datelor nu se opresc de aici).")
+        scrie(self.marcaj(nr).parent / "oprire.json",
+              json.dumps({"pid": pid, "ora": time.time()}) + "\n")
+        for semnal in (signal.SIGTERM, signal.SIGCONT):       # SIGCONT: jobul poate fi pe pauză (`opreste`)
+            try:
+                os.kill(pid, semnal)
+            except ProcessLookupError:
+                break
+        termen = time.monotonic() + asteapta
+        while proces_viu(pid) and self.lucru_tinut(nr) and time.monotonic() < termen:
+            time.sleep(0.2)
+        stare = self.citeste_stare(nr)
+        if proces_viu(pid) and self.lucru_tinut(nr):
+            print(f"Lucrarea {nr} se oprește încă (paza datelor poate dura); starea ei apare în panou când jobul "
+                  "se încheie.")
+            return
+        if stare.get("faza") == "publicat":
+            print(f"Lucrarea {nr} se terminase deja: e publicată.")
+        elif stare.get("faza") == "neconfirmat":
+            print(f"Lucrarea {nr} e oprită. " + (
+                "Nu apucase să schimbe nimic: o poți relua („Reia”)." if stare.get("fara_scrieri") else
+                "Poate avea scrieri: uită-te în jurnal, apoi „Reia după control” sau „Închide…”."))
+        else:
+            print(f"Jobul lucrării {nr} s-a încheiat (faza: {stare.get('faza') or 'nepornită'}).")
+        try:
+            self.stare()
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as e:
+            print(f"Starea nu s-a putut rescrie: {e}", file=sys.stderr)
 
     def pazeste_scrierea(self, s):
         """Paza datelor după pasul de scriere, cu banda de date ținută (o singură dată pe rulare).
@@ -6257,8 +6578,9 @@ class Dirijor:
         jurnal = self.stare_jurnal().get("esuat") if self.stari.is_dir() else None
         if isinstance(jurnal, dict):
             punct("jurnal", None, f"- **Rotirea jurnalului s-a oprit, fără commit** ({jurnal.get('la', '?')}): "
-                  f"{jurnal.get('motiv', '?')} Până la control nu se mai rotește singură; după control, "
-                  "`python3 Echipa/dirijor.py roteste-jurnalul` o reia (`--proba` arată doar ce ar muta).")
+                  f"{jurnal.get('motiv', '?')} Rotirea e doar la cerere: după control, „Arhivează jurnalul acum” "
+                  "din panou sau `python3 Echipa/dirijor.py roteste-jurnalul` o reia (`--proba` arată doar ce ar "
+                  "muta).")
         vechi = self.jurnale_vechi_neprivite() if self.stari.is_dir() else []
         if vechi:
             punct("jurnal_vechi", None, "- **Cineva a scris într-un jurnal vechi, scos la rotire** ("
@@ -6362,6 +6684,9 @@ class Dirijor:
                       + ("Nu a apucat să schimbe nimic. " if st.get("fara_scrieri") else
                          "Poate avea scrieri: uită-te întâi în jurnal. ")
                       + f"După ce rezolvi: din panou „Reia” (`reia {nr} --forteaza`) sau „Închide…”.")
+            elif fel == "reia" and (st.get("oprita_de_andrei") or {}).get("de_andrei"):
+                punct("reia", nr, f"- `{self.eticheta(nr)}` a fost oprită de tine înainte să apuce să lucreze. "
+                      f"Se reia cu `python3 Echipa/dirijor.py reia {nr}`.", de_andrei=True)
             elif fel == "reia":
                 punct("reia", nr, f"- `{self.eticheta(nr)}` a eșuat fără scrieri ({motiv}). "
                       f"Se reia cu `python3 Echipa/dirijor.py reia {nr}`.")
@@ -6374,6 +6699,11 @@ class Dirijor:
                 punct("oprita", nr, f"- `{self.eticheta(nr)}` e o lucrare „doar citire”, dar a schimbat "
                       + "; ".join(ce) + ". Nu s-a publicat. După control: `reia " + nr + " --forteaza` (publică fără "
                       f"un nou apel al agentului) sau `inchide {nr} --motiv \"…\"`.")
+            elif (st.get("oprita_de_andrei") or {}).get("de_andrei"):
+                # Sarcina 160: Andrei a oprit-o din panou sau din MCP cât lucra.
+                punct("oprita", nr, f"- `{self.eticheta(nr)}` a fost oprită de tine cât lucra și poate avea "
+                      f"scrieri. După control: `reia {nr} --forteaza` (continuă de unde a rămas) sau "
+                      f"`inchide {nr} --motiv \"…\"`.", de_andrei=True)
             else:
                 punct("oprita", nr, f"- `{self.eticheta(nr)}` e oprită și poate avea scrieri: {motiv}"
                       f"{'' if motiv.endswith('…') else '.'} "
@@ -7078,6 +7408,9 @@ ACTIUNI_PANOU = {
     "reia_forteaza": {"fel": ("oprita", "commit", "eroare", "pornire")},
     "fara_commit": {"fel": ("commit",)},
     "inchide": {"fel": ("reia", "construire", "oprita", "eroare", "antet", "pornire")},
+    # Sarcina 160: oprirea unei singure lucrări care rulează și rotirea jurnalului la cerere (implicit proba).
+    "opreste_lucrarea": {"fel": None},
+    "roteste_jurnalul": {"fel": None},
 }
 LIMITA_MOTIV = 300
 FONTURI_PANOU = re.compile(r"(?:manrope|cormorant-garamond)-latin(?:-ext)?-[0-9]{3}-normal\.woff2")
@@ -7154,6 +7487,11 @@ class Panou:
             raise ValueError("Acțiune necunoscută.")
         if actiune in ("porneste", "opreste"):
             return [actiune]
+        if actiune == "roteste_jurnalul":
+            proba = cerere.get("proba", True)
+            if not isinstance(proba, bool):
+                raise ValueError("proba e adevărat sau fals.")
+            return ["roteste-jurnalul", "--proba"] if proba else ["roteste-jurnalul"]
         nr = cerere.get("sarcina")
         if not isinstance(nr, str) or not NUMAR.fullmatch(nr):
             raise ValueError("Număr de sarcină nevalid.")
@@ -7161,6 +7499,11 @@ class Panou:
             if nr not in {c["sarcina"] for c in self.d.ciorne()}:
                 raise ValueError(f"Nu există ciorna {nr}.")
             return ["ciorna", nr]
+        if actiune == "opreste_lucrarea":
+            # Pe starea de acum: lucrarea trebuie să ruleze chiar acum (jobul ei ține lucru.lock).
+            if self.d.pid_lucrare(nr) is None:
+                raise ValueError(f"Lucrarea {nr} nu rulează acum (veghea și paza datelor nu se opresc de aici).")
+            return ["opreste-lucrarea", nr]
         # Sarcina 69: pe starea de acum a sarcinii, nu pe tablou.json (vechi de până la 30 s: sarcina poate fi
         # reluată din Terminal între timp).
         if not self.d.feluri_de_decis(nr) & set(ACTIUNI_PANOU[actiune]["fel"]):
@@ -7297,9 +7640,10 @@ def parser_cli():
     parser.add_argument("--dosar", type=Path, default=COGNITO)
     parser.add_argument("comanda", choices=("adauga", "porneste", "reia", "inchide", "stare", "opreste",
                                             "ciorna", "panou", "aproba", "consum-modele", "roteste-jurnalul",
-                                            "_ruleaza", "_pazeste", "_stare", "_veghe", "_panou"),
-                        metavar="{porneste,adauga,reia,aproba,inchide,stare,opreste,ciorna,panou,consum-modele,"
-                                "roteste-jurnalul}")
+                                            "opreste-lucrarea", "_ruleaza", "_pazeste", "_stare", "_veghe",
+                                            "_panou"),
+                        metavar="{porneste,adauga,reia,aproba,inchide,stare,opreste,opreste-lucrarea,ciorna,panou,"
+                                "consum-modele,roteste-jurnalul}")
     parser.add_argument("numere", nargs="*")
     parser.add_argument("--forteaza", action="store_true",
                         help="reia: după controlul tău, și o sarcină care poate avea scrieri")
@@ -7330,7 +7674,11 @@ def main():
         elif a.comanda == "inchide" and len(a.numere) == 1:
             d.inchide(a.numere[0], a.motiv)
         elif a.comanda == "_ruleaza" and len(a.numere) == 1 and NUMAR.fullmatch(a.numere[0]):
+            # Sarcina 160: SIGTERM (`opreste-lucrarea`) oprește doar lucrarea asta, cu paza datelor.
+            signal.signal(signal.SIGTERM, d.la_semnal)
             return d.ruleaza(a.numere[0], amana=True)
+        elif a.comanda == "opreste-lucrarea" and len(a.numere) == 1:
+            d.opreste_lucrarea(a.numere[0])
         elif a.comanda == "_pazeste" and len(a.numere) == 1 and NUMAR.fullmatch(a.numere[0]):
             return d.pazeste_amanat(a.numere[0])
         elif a.comanda == "_veghe" and not a.numere:
@@ -7351,7 +7699,7 @@ def main():
             with (nullcontext() if a.proba else lacat(d.stari / "veghe.lock")):
                 r = d.roteste_jurnalul(acum, proba=a.proba)
             print("Jurnal: " + d.text_rotire(r))
-            return 1 if r["rezultat"] == "esuat" else 0
+            return 1 if r["rezultat"] in ("esuat", "renuntat") else 0
         elif a.comanda == "consum-modele" and not a.numere:
             print(d.text_consum_modele(d.consum_pe_modele()))
         elif a.comanda in ("stare", "_stare", "opreste") and not a.numere:
@@ -7377,8 +7725,9 @@ def main():
                             print(punct["motiv"], file=sys.stderr)
                 print(cale.read_text(encoding="utf-8"), end="")
         else:
-            parser.error("adauga cere numere de sarcini. reia, aproba, inchide și ciorna cer un singur număr.")
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as e:
+            parser.error("adauga cere numere de sarcini. reia, aproba, inchide, opreste-lucrarea și ciorna cer un "
+                         "singur număr.")
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, OpritaDeAndrei) as e:
         print(f"Dirijor: {e}", file=sys.stderr)
         return 1
     return 0

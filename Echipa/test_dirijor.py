@@ -50,6 +50,15 @@ limited = mode in ("ora", "fara_ora") and len(calls.read_text().splitlines()) ==
 if not verificare and os.environ.get("COGNITO_PROBA_LUCRU"):
     # Ce „lucrează” agentul în probă (sarcina 58: schimbă fișiere în depozitul aplicației).
     exec(Path(os.environ["COGNITO_PROBA_LUCRU"]).read_text())
+if not verificare and mode in ("agatat", "agatat_scrie"):
+    # Sarcina 160: o lucrare blocată, cu un proces-nepot (ca uneltele pornite de agent).
+    import subprocess
+    if mode == "agatat_scrie":
+        Path("Sistem/cognito.db").write_text("scrisă de lucrarea oprită")
+    nepot = subprocess.Popen(["sleep", "300"])
+    Path(f"nepot-{worker}.pid").write_text(str(nepot.pid))
+    Path(f"pornit-{worker}").touch()
+    time.sleep(300)
 if mode == "lent":
     # Fereastra de lucru a fiecărui apel, ca probele benzilor să vadă ce a rulat deodată.
     inceput = time.time()
@@ -1590,6 +1599,186 @@ else:
         self.assertIn("| Gemini/agy | lucrează la „Probă” (`2-lunga`)", tablou)
         self.assertIn("| Model local | liber | — | 0 · 0 (doar coada) | locală, fără cotă |", tablou)
         self.assertIn("17 · 17 (doar coada)", tablou)
+
+    # --- Oprirea unei singure lucrări (sarcina 160) --------------------------------------------------
+    def asteapta_fisier(self, nume, termen=30):
+        sfarsit = time.monotonic() + termen
+        while not (self.dosar / nume).exists():
+            self.assertLess(time.monotonic(), sfarsit, f"{nume} n-a apărut")
+            time.sleep(0.05)
+
+    def asteapta_mort(self, pid, termen=15):
+        sfarsit = time.monotonic() + termen
+        while dirijor.proces_viu(pid):
+            self.assertLess(time.monotonic(), sfarsit, f"procesul {pid} trăiește încă")
+            time.sleep(0.05)
+
+    def opreste_la_final(self, proc):
+        def opreste():
+            if proc.poll() is None:
+                for p in dirijor.descendenti(proc.pid):
+                    with contextlib.suppress(OSError):
+                        os.kill(p, signal.SIGKILL)
+                proc.kill()
+            proc.wait()
+        self.addCleanup(opreste)
+
+    def test_160_opreste_doar_lucrarea_asta_si_elibereaza_agentul(self):
+        os.environ["COGNITO_PROBA"] = "agatat"
+        self.sarcina("1", "claude")
+        self.sarcina("2", "codex")
+        unu, doi = self.jobul("1", "lucru"), self.jobul("2", "lucru")
+        for proc in (unu, doi):
+            self.opreste_la_final(proc)
+        self.asteapta_fisier("pornit-claude")
+        self.asteapta_fisier("pornit-codex")
+        nepot_claude = int((self.dosar / "nepot-claude.pid").read_text())
+        nepot_codex = int((self.dosar / "nepot-codex.pid").read_text())
+        self.assertTrue(self.d.agent_ocupat("claude"))
+        self.assertEqual(unu.pid, self.d.pid_lucrare("1"))
+        panou = dirijor.Panou(self.d, "cod", 0)
+        self.assertEqual(["opreste-lucrarea", "1"], panou.argumente({"actiune": "opreste_lucrarea", "sarcina": "1"}))
+        inceput = time.monotonic()
+        with patch.object(self.d, "stare"), contextlib.redirect_stdout(io.StringIO()) as iesire:
+            self.d.opreste_lucrarea("1")
+        self.assertLess(time.monotonic() - inceput, 30)
+        self.assertIn("Lucrarea 1 e oprită. Poate avea scrieri", iesire.getvalue())
+        self.assertEqual(1, unu.wait(timeout=30))
+        self.asteapta_mort(nepot_claude)                       # și urmașii agentului
+        # Restul cozii, neatins: jobul lui 2, agentul lui și nepotul lui merg mai departe.
+        self.assertIsNone(doi.poll())
+        self.assertTrue(dirijor.proces_viu(nepot_codex))
+        self.assertTrue(self.d.agent_ocupat("codex"))
+        self.assertEqual("in_lucru", self.d.citeste_stare("2")["faza"])
+        # Agentul lui 1 e liber; 1 e la „De decis”, oprită de Andrei, cu „poate avea scrieri” (lucra deja).
+        self.assertFalse(self.d.agent_ocupat("claude"))
+        self.assertFalse((self.d.marcaj("1").parent / "proces.json").exists())
+        stare = self.d.citeste_stare("1")
+        self.assertEqual(("neconfirmat", False), (stare["faza"], stare["fara_scrieri"]))
+        self.assertTrue(stare["motiv"].startswith("Oprită de Andrei la "), stare["motiv"])
+        self.assertEqual(("in_lucru", True), (stare["oprita_de_andrei"]["faza"], stare["oprita_de_andrei"]["de_andrei"]))
+        self.assertEqual("oprita", self.d.fel_oprita(stare))
+        self.assertTrue(any("a fost oprită de tine cât lucra" in x for x in self.d.de_decis()))
+        with self.assertRaisesRegex(ValueError, "nu rulează acum"):
+            self.d.opreste_lucrarea("1")
+        with self.assertRaisesRegex(ValueError, "nu rulează acum"):
+            panou.argumente({"actiune": "opreste_lucrarea", "sarcina": "1"})
+        # `reia` după oprire: fără control refuză, după control continuă și se publică.
+        with self.assertRaisesRegex(RuntimeError, "poate avea scrieri"):
+            self.d.reia("1")
+        self.assertEqual(["reia", "1", "--forteaza"],
+                         panou.argumente({"actiune": "reia_forteaza", "sarcina": "1"}))
+        with patch.object(self.d, "adauga"):
+            self.d.reia("1", forteaza=True)
+        self.assertNotIn("oprita_de_andrei", self.d.citeste_stare("1"))
+        os.environ["COGNITO_PROBA"] = "succes"
+        self.assertEqual(0, self.d.ruleaza("1"))
+        self.assertEqual("publicat", self.d.citeste_stare("1")["faza"])
+        # Și a doua lucrare se oprește la fel; abia acum se eliberează codex.
+        with patch.object(self.d, "stare"), contextlib.redirect_stdout(io.StringIO()):
+            self.d.opreste_lucrarea("2")
+        self.assertEqual(1, doi.wait(timeout=30))
+        self.asteapta_mort(nepot_codex)
+        self.assertFalse(self.d.agent_ocupat("codex"))
+
+    def test_160_oprita_cat_tinea_banda_de_date_e_pazita_inainte_de_eliberare(self):
+        sistem = self.dosar / "Sistem"
+        (sistem / ".copii").mkdir(parents=True)
+        (sistem / "cognito.db").write_text("bună")
+        # Verificarea datelor notează dacă banda de date era încă ținută (de jobul oprit) când a rulat.
+        (sistem / "registru.py").write_text(
+            "import fcntl, pathlib, sys, time\n"
+            "d = pathlib.Path(sys.argv[sys.argv.index('--dosar') + 1])\n"
+            "f = open(d / 'Echipa/Coada/stare/date.lock', 'a')\n"
+            "try:\n"
+            "    fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)\n"
+            "    tinuta = 'liberă'\n"
+            "except BlockingIOError:\n"
+            "    tinuta = 'ținută'\n"
+            "open(d / 'paza.txt', 'a').write(f'{time.time()} {tinuta}\\n')\n"
+            "print('OK: baza trece')\n")
+        self.sarcina("3", "claude", extra="Scrie în Sistem: da\n")
+        os.environ["COGNITO_PROBA"] = "agatat_scrie"
+        job = self.jobul("3", "date")
+        self.opreste_la_final(job)
+        self.asteapta_fisier("pornit-claude")
+        self.assertEqual("3-proba", self.d.ocupant_date()["sarcina"])
+        # Cine așteaptă banda (altă scriere) o primește abia după paza celei oprite.
+        asteapta = subprocess.Popen([sys.executable, "-c", "import fcntl, sys, time\nf = open(sys.argv[1], 'a')\n"
+                                     "fcntl.flock(f, fcntl.LOCK_EX)\nprint(time.time(), flush=True)",
+                                     str(self.d.stari / "date.lock")], stdout=subprocess.PIPE, text=True)
+        self.addCleanup(lambda: (asteapta.kill(), asteapta.wait(), asteapta.stdout.close()))
+        time.sleep(0.3)
+        self.assertIsNone(asteapta.poll())
+        with patch.object(self.d, "stare"), contextlib.redirect_stdout(io.StringIO()):
+            self.d.opreste_lucrarea("3")
+        self.assertEqual(1, job.wait(timeout=30))
+        primita = float(asteapta.stdout.readline())
+        moment, tinuta = (self.dosar / "paza.txt").read_text().split()
+        self.assertEqual("ținută", tinuta)                     # paza, cu banda încă a celei oprite
+        self.assertLess(float(moment), primita)                # și înainte ca banda să treacă la altcineva
+        stare = self.d.citeste_stare("3")
+        self.assertEqual(("neconfirmat", False), (stare["faza"], stare["fara_scrieri"]))
+        self.assertTrue((self.d.stari / "date_ok.json").is_file())
+        self.assertFalse((self.d.echipa / "PAUZA").exists())
+        asteapta.wait(timeout=10)
+        self.assertIsNone(self.d.ocupant_date())
+
+    def test_160_oprita_inainte_sa_lucreze_se_reia_fara_control(self):
+        # Jobul așteaptă banda de date, ținută de altă lucrare: oprit acum, n-a apucat nimic.
+        self.sarcina("4", "claude", extra="Scrie în Sistem: da\n")
+        self.tine_lacat(self.d.stari / "date.lock")
+        job = self.jobul("4", "date")
+        self.opreste_la_final(job)
+        sfarsit = time.monotonic() + 30
+        while self.d.pid_lucrare("4") is None:
+            self.assertLess(time.monotonic(), sfarsit)
+            time.sleep(0.05)
+        with patch.object(self.d, "stare"), contextlib.redirect_stdout(io.StringIO()) as iesire:
+            self.d.opreste_lucrarea("4")
+        self.assertEqual(1, job.wait(timeout=30))
+        self.assertIn("Nu apucase să schimbe nimic", iesire.getvalue())
+        stare = self.d.citeste_stare("4")
+        self.assertEqual(("neconfirmat", True, "reia"), (stare["faza"], stare["fara_scrieri"], self.d.fel_oprita(stare)))
+        self.assertTrue(any("înainte să apuce să lucreze" in x for x in self.d.de_decis()))
+        with patch.object(self.d, "adauga"):
+            self.d.reia("4")                                      # fără --forteaza
+        self.assertNotIn("faza", self.d.citeste_stare("4"))
+
+    def test_160_sesiunile_codex_din_coada_au_mcp_cognito_doar_citire(self):
+        acasa = self.dosar / "codex-acasa"
+        acasa.mkdir()
+        self.sarcina("6", "codex")
+        with patch.dict(os.environ, {"CODEX_HOME": str(acasa)}):
+            s = self.d.sarcina("6")
+            argv = s.cli("Fă ceva.", None)                       # fără cognito în configurare: nimic adăugat
+            self.assertFalse([x for x in argv if x.startswith("mcp_servers.")], argv)
+            (acasa / "config.toml").write_text('[mcp_servers.cognito]\ncommand = "/usr/bin/python3"\n'
+                                               'args = ["mcp_cognito.py"]\n')
+            for argv in (s.cli("Fă ceva.", None), s.cli("Fă ceva.", "sesiune-1")):
+                optiuni = [argv[i + 1] for i, x in enumerate(argv) if x == "-c"]
+                self.assertIn('mcp_servers.cognito.env.COGNITO_MCP_DOAR_CITIRE="1"', optiuni)
+                self.assertIn('mcp_servers.cognito.enabled_tools=["stare", "sarcina", "jurnal"]', optiuni)
+        # Sesiunile Claude din coadă pornesc fără niciun server MCP.
+        self.sarcina("7", "claude")
+        argv = self.d.sarcina("7").cli("Fă ceva.", None)
+        self.assertIn("--strict-mcp-config", argv)
+        self.assertNotIn("--mcp-config", argv)
+
+    def test_160_sigterm_din_afara_nu_e_pus_pe_seama_lui_andrei(self):
+        os.environ["COGNITO_PROBA"] = "agatat"
+        self.sarcina("5", "codex")
+        job = self.jobul("5", "lucru")
+        self.opreste_la_final(job)
+        self.asteapta_fisier("pornit-codex")
+        nepot = int((self.dosar / "nepot-codex.pid").read_text())
+        job.send_signal(signal.SIGTERM)
+        self.assertEqual(1, job.wait(timeout=30))
+        self.asteapta_mort(nepot)
+        stare = self.d.citeste_stare("5")
+        self.assertIn("venit din afara dirijorului", stare["motiv"])
+        self.assertFalse(stare["oprita_de_andrei"]["de_andrei"])
+        self.assertFalse(self.d.agent_ocupat("codex"))
 
     # --- Două benzi (sarcina 44) -----------------------------------------------------------------
     def jobul(self, nr, banda):
@@ -4114,6 +4303,35 @@ class ProbePanou(unittest.TestCase):
                 self.assertIn("eroare", raspuns)
         self.assertEqual([], self.rulate())
 
+    def test_160_opreste_lucrarea_si_arhiveaza_jurnalul(self):
+        p = self.panou
+        self.assertEqual(["roteste-jurnalul", "--proba"], p.argumente({"actiune": "roteste_jurnalul"}))
+        self.assertEqual(["roteste-jurnalul", "--proba"], p.argumente({"actiune": "roteste_jurnalul", "proba": True}))
+        self.assertEqual(["roteste-jurnalul"], p.argumente({"actiune": "roteste_jurnalul", "proba": False}))
+        for proba in ("false", 0, None, [], {}):
+            with self.subTest(proba=proba), self.assertRaises(ValueError):
+                p.argumente({"actiune": "roteste_jurnalul", "proba": proba})
+        with self.assertRaisesRegex(ValueError, "nu rulează acum"):
+            p.argumente({"actiune": "opreste_lucrarea", "sarcina": "7"})
+        for nr in ("../7", "7; rm -rf ~", None, 7, "veghe"):
+            with self.subTest(nr=nr), self.assertRaises(ValueError):
+                p.argumente({"actiune": "opreste_lucrarea", "sarcina": nr})
+        with patch.object(self.d, "pid_lucrare", return_value=4242):
+            self.assertEqual(["opreste-lucrarea", "7"], p.argumente({"actiune": "opreste_lucrarea", "sarcina": "7"}))
+            # Aceleași paze ca la celelalte acțiuni: codul paginii și originea.
+            self.assertEqual(403, self.actiune({"actiune": "opreste_lucrarea", "sarcina": "7"}, cod="gresit")[0])
+            self.assertEqual(403, self.actiune({"actiune": "opreste_lucrarea", "sarcina": "7"},
+                                               Origin="http://rau.example")[0])
+            self.assertEqual([], self.rulate())
+            status, r = self.actiune({"actiune": "opreste_lucrarea", "sarcina": "7"})
+            self.assertEqual((200, True), (status, r["ok"]), r)
+        self.assertEqual(403, self.actiune({"actiune": "roteste_jurnalul", "proba": False}, cod=None)[0])
+        self.assertEqual(200, self.actiune({"actiune": "roteste_jurnalul"})[0])
+        self.assertEqual([["opreste-lucrarea", "7"], ["roteste-jurnalul", "--proba"]], self.rulate())
+        # Comenzile pe care le dă panoul sunt cele pe care le înțelege dirijorul.
+        a = self.m.parser_cli().parse_args(["--dosar", str(self.dosar), "opreste-lucrarea", "7"])
+        self.assertEqual(("opreste-lucrarea", ["7"]), (a.comanda, a.numere))
+
     def test_cererea_fara_cod_e_refuzata(self):
         cazuri = [
             dict(cod=None),
@@ -4481,6 +4699,10 @@ class ProbeJurnal(unittest.TestCase):
         urmarire = patch.object(dirijor, "JURNAL_URMARIRE", 0)
         urmarire.start()
         self.addCleanup(urmarire.stop)
+        # Sarcina 160: jurnalul de probă e scris chiar acum; refuzul „schimbat în ultimele 2 minute” are proba lui.
+        liniste = patch.object(dirijor, "JURNAL_LINISTE", 0)
+        liniste.start()
+        self.addCleanup(liniste.stop)
 
     def intrari(self, cale):
         """Intrările exacte ale jurnalului sau ale unei arhive (verificată întreagă)."""
@@ -4641,7 +4863,6 @@ class ProbeJurnal(unittest.TestCase):
         self.assertEqual(head, self.git("rev-parse", "HEAD"))
         decizii = self.d.de_decis()
         self.assertTrue(any("Rotirea jurnalului s-a oprit" in x for x in decizii), decizii)
-        self.d.salveaza_stare_jurnal({**self.d.stare_jurnal(), "pornita": True})
         self.assertIsNone(self.d.roteste_la_veghe(datetime(2026, 12, 9, 1, 0)))   # veghea nu reia singură
         self.assertEqual(original, self.jurnal.read_bytes())
         # Un defect la scriere (arhiva de pe disc pierde o intrare): arhiva veche e pusă înapoi, nimic publicat.
@@ -4668,31 +4889,32 @@ class ProbeJurnal(unittest.TestCase):
         self.assertNotIn("esuat", self.d.stare_jurnal())
         self.assertFalse(any("Rotirea jurnalului" in x for x in self.d.de_decis()))
 
-    def test_154_veghea_roteste_o_data_pe_zi_si_face_commitul(self):
+    def test_160_veghea_nu_roteste_niciodata_dar_face_commitul_ramas(self):
+        # Sarcina 160 (decizia lui Andrei, 12.12, 18:14): rotirea e doar la cerere; veghea nu rotește nici înainte,
+        # nici după o rotire de mână reușită. Face doar commitul rămas al unei rotiri de mână.
         self.depozit()
-        # Până la prima rotire de mână (Octopus), veghea nu rotește deloc.
         original = self.jurnal.read_bytes()
         self.assertIsNone(self.d.roteste_la_veghe(datetime(2026, 12, 9, 0, 0, 30)))
         self.assertEqual(original, self.jurnal.read_bytes())
-        self.assertEqual("nimic", self.d.roteste_jurnalul(datetime(2026, 11, 1))["rezultat"])   # prima, de mână
-        self.assertTrue(self.d.stare_jurnal()["pornita"])
+        self.assertEqual("nimic", self.d.roteste_jurnalul(datetime(2026, 11, 1))["rezultat"])   # de mână, reușită
+        self.assertIsNone(self.d.roteste_la_veghe(datetime(2026, 12, 9, 0, 0, 30)))
+        self.assertEqual(original, self.jurnal.read_bytes())                 # tot nimic de la veghe
         (self.dosar / "altceva.md").write_text("schimbare a altcuiva, necomisă\n")
-        # O sarcină rulează (lacătul agentului ținut): veghea renunță, fără nicio urmă.
+        # O sarcină rulează (lacătul agentului ținut): rotirea la cerere renunță, fără nicio urmă.
         with dirijor.lacat(self.d.stari / "agent-codex.lock"):
-            r = self.d.roteste_la_veghe(datetime(2026, 12, 9, 0, 0, 30))
+            r = self.d.roteste_jurnalul(datetime(2026, 12, 9, 0, 0, 30))
         self.assertEqual("renuntat", r["rezultat"])
         self.assertIn("codex", r["motiv"])
+        self.assertIn("nu s-a rotit acum", self.d.text_rotire(r))
         self.assertEqual("", self.git("status", "--porcelain", "--", "Echipa"))
-        self.assertEqual("2026-11-01", self.d.stare_jurnal()["zi"])          # renunțarea nu schimbă ziua
-        # Depozitul în mijlocul unui merge: rotirea se face, commitul așteaptă trecerea următoare.
+        # Depozitul în mijlocul unui merge: rotirea de mână se face, commitul rămâne pentru veghe.
         merge = self.dosar / ".git/MERGE_HEAD"
         merge.write_text(self.git("rev-parse", "HEAD"))
-        r = self.d.roteste_la_veghe(datetime(2026, 12, 9, 0, 0, 30))
+        r = self.d.roteste_jurnalul(datetime(2026, 12, 9, 0, 0, 30))
         self.assertEqual("rotit", r["rezultat"])
         self.assertIn("amânat", r["commit"])
         self.assertEqual(6, self.d.stare_jurnal()["commit_restant"])
         merge.unlink()
-        # Aceeași zi: nicio altă rotire, dar commitul rămas se face.
         self.jurnal.write_text(self.jurnal.read_text(encoding="utf-8")
                                + "\n## 2026-11-15 10:00 — A → B: scrisă târziu\nX.\n", encoding="utf-8")
         self.git("add", "Echipa/Jurnal.md")
@@ -4703,10 +4925,37 @@ class ProbeJurnal(unittest.TestCase):
         self.assertEqual("Rotirea jurnalului: 6 intrări mai vechi de 7 zile, mutate în Echipa/Jurnal_arhiva/",
                          self.git("log", "-1", "--format=%s").strip())
         self.assertIn("altceva.md", self.git("status", "--porcelain"))          # al altcuiva: necomis
-        # A doua zi: intrarea scrisă târziu (veche) trece și ea.
-        r = self.d.roteste_la_veghe(datetime(2026, 12, 10, 0, 1))
+        # A doua zi, și peste o lună: veghea nu mută intrarea scrisă târziu; doar cererea o mută.
+        for zi in (datetime(2026, 12, 10, 0, 1), datetime(2027, 1, 20)):
+            jurnal = self.jurnal.read_bytes()
+            self.assertIsNone(self.d.roteste_la_veghe(zi))
+            self.assertEqual(jurnal, self.jurnal.read_bytes())
+        r = self.d.roteste_jurnalul(datetime(2026, 12, 10, 0, 1))
         self.assertEqual(("rotit", 1, "făcut"), (r["rezultat"], r["mutate"], r["commit"]))
         self.assertEqual("", self.git("status", "--porcelain", "--", "Echipa"))
+
+    def test_160_rotirea_la_cerere_refuza_cu_jurnalul_schimbat_acum_un_minut(self):
+        original = self.jurnal.read_bytes()
+        acum = time.time()
+        os.utime(self.jurnal, (acum - 60, acum - 60))
+        with patch.object(dirijor, "JURNAL_LINISTE", 120):
+            r = self.d.roteste_jurnalul(datetime(2026, 12, 9, 0, 0, 30))
+            self.assertEqual("renuntat", r["rezultat"], r)
+            self.assertIn("Jurnal.md s-a schimbat acum 60 s", r["motiv"])
+            self.assertEqual(original, self.jurnal.read_bytes())
+            self.assertFalse(self.arhiva.exists())
+            # Proba arată totuși ce s-ar muta (nu scrie nimic).
+            self.assertEqual(("proba", 6), (lambda x: (x["rezultat"], x["mutate"]))(
+                self.d.roteste_jurnalul(datetime(2026, 12, 9, 0, 0, 30), proba=True)))
+            # Din Terminal (și deci din panou și MCP): refuzul iese cu cod 1 și motivul spus.
+            c = subprocess.run([sys.executable, str(SCRIPT), "--dosar", str(self.dosar), "roteste-jurnalul",
+                                "--acum", "2026-12-09 00:00:30"], capture_output=True, text=True)
+            self.assertEqual(1, c.returncode, c.stdout + c.stderr)
+            self.assertIn("nu s-a rotit acum: Jurnal.md s-a schimbat acum", c.stdout)
+            self.assertEqual(original, self.jurnal.read_bytes())
+            # După 2 minute de liniște, merge.
+            os.utime(self.jurnal, (acum - 121, acum - 121))
+            self.assertEqual("rotit", self.d.roteste_jurnalul(datetime(2026, 12, 9, 0, 0, 30))["rezultat"])
 
     def test_154_arhiva_nu_e_scrierea_unei_sarcini(self):
         self.assertTrue("Echipa/Jurnal_arhiva/2026-11.md".startswith(dirijor.FARA_AMPRENTA))
@@ -4724,7 +4973,7 @@ class ProbeJurnal(unittest.TestCase):
         self.assertFalse(self.arhiva.exists())
         r = subprocess.run([sys.executable, str(SCRIPT), "--dosar", str(self.dosar), "roteste-jurnalul",
                             "--acum", "2026-12-09 00:00:30"], capture_output=True, text=True,
-                           env={**os.environ, "COGNITO_JURNAL_URMARIRE": "0"})
+                           env={**os.environ, "COGNITO_JURNAL_URMARIRE": "0", "COGNITO_JURNAL_LINISTE": "0"})
         self.assertEqual(0, r.returncode, r.stderr)
         self.assertIn("rotit: 6 intrări scoase din jurnal", r.stdout)
 
@@ -4751,8 +5000,8 @@ class ProbeJurnal(unittest.TestCase):
 
     def test_157_scriitorul_cu_jurnalul_vechi_deschis_scrie_oricat_de_tarziu(self):
         """Agentul ține fișierul vechi deschis (O_APPEND) și scrie după ce rotirea s-a încheiat: intrarea lui stă
-        în jurnalul vechi păstrat și intră în Jurnal.md la trecerea următoare a veghei (chiar cu rotirea
-        automată oprită), apoi și a doua scriere întârziată. Fișierul vechi se șterge abia după o zi liniștită."""
+        în jurnalul vechi păstrat și intră în Jurnal.md la trecerea următoare a veghei (care nu rotește), apoi și a
+        doua scriere întârziată. Sarcina 160: fișierul vechi se șterge abia la următoarea rotire reușită."""
         inainte = self.toate()
         agent = open(self.jurnal, "ab", buffering=0)
         self.addCleanup(agent.close)
@@ -4762,7 +5011,6 @@ class ProbeJurnal(unittest.TestCase):
         self.assertEqual(os.fstat(agent.fileno()).st_ino, self.vechi()[0].stat().st_ino)   # același fișier
         agent.write(("\n" + self.NOUA).encode())                     # după ultima urmărire, oricât de târziu
         self.assertNotIn(self.NOUA, self.jurnal.read_text(encoding="utf-8"))
-        self.d.salveaza_stare_jurnal({**self.d.stare_jurnal(), "pornita": False})   # rotirea automată oprită
         self.assertIsNone(self.d.roteste_la_veghe(self.ACUM))
         self.assertEqual(self.NOUA, self.intrari(self.jurnal)[-1])
         self.assertEqual(self.chei(inainte + dirijor.Counter([self.NOUA])), self.chei(self.toate()))
@@ -4781,11 +5029,23 @@ class ProbeJurnal(unittest.TestCase):
         agent.write(b"\n")                                               # fișierul vechi se schimbă iar
         self.d.roteste_la_veghe(self.ACUM)
         self.assertNotIn("Nu se pierde.", self.jurnal.read_text(encoding="utf-8"))
-        # O zi fără schimbări: fișierul vechi se șterge (tot ce avea e în jurnal sau în arhive).
+        # Sarcina 160: nici după 10 zile fără schimbări fișierul vechi nu se șterge; rămâne până la următoarea
+        # rotire reușită, care întâi recuperează din el.
         self.assertEqual(1, len(self.vechi()))
-        with patch.object(dirijor.time, "time", return_value=time.time() + dirijor.JURNAL_PASTRARE + 1):
+        with patch.object(dirijor.time, "time", return_value=time.time() + 10 * 24 * 3600):
             self.d.roteste_la_veghe(self.ACUM)
-        self.assertEqual([], self.vechi())
+        self.assertEqual(1, len(self.vechi()))
+        ultima = "## 2026-12-08 22:10 — Agent → Octopus: chiar înaintea rotirii următoare\nRecuperată întâi.\n"
+        agent.write(("\n" + ultima).encode())
+        self.jurnal.write_text(self.jurnal.read_text(encoding="utf-8")
+                               + "\n## 2026-11-20 10:00 — A → B: veche\nV.\n", encoding="utf-8")
+        r = self.d.roteste_jurnalul(datetime(2026, 12, 20))
+        self.assertEqual("rotit", r["rezultat"], r)
+        self.assertEqual([ultima.split("\n", 1)[0]], r["recuperate"])
+        self.assertEqual(1, r["sterse"])
+        self.assertIn("1 jurnale vechi șterse după recuperare", self.d.text_rotire(r))
+        self.assertEqual(1, len(self.vechi()))                         # doar cel al rotirii de acum
+        self.assertIn(dirijor.cheie_intrare(ultima), self.chei(self.toate()))
 
     def test_157_scrierea_prin_inlocuire_chiar_inainte_de_schimb(self):
         """Ca unealta Edit a lui Claude: citește, scrie un fișier nou și îl pune la cale, între ultima verificare
@@ -4970,13 +5230,18 @@ class ProbeJurnal(unittest.TestCase):
         self.addCleanup(agent.close)
         self.assertEqual("rotit", self.d.roteste_jurnalul(self.ACUM)["rezultat"])
         agent.write(b"# Jurnalul echipei COGNITO")
-        self.d.salveaza_stare_jurnal({**self.d.stare_jurnal(), "pornita": True})
         self.d.roteste_la_veghe(self.ACUM)
         self.assertIn("capul jurnalului", self.d.stare_jurnal()["esuat"]["motiv"])
         self.assertTrue(any("capul jurnalului" in x for x in self.d.de_decis()))
-        with patch.object(dirijor.time, "time", return_value=time.time() + 10 * dirijor.JURNAL_PASTRARE):
+        with patch.object(dirijor.time, "time", return_value=time.time() + 10 * 24 * 3600):
             self.d.roteste_la_veghe(self.ACUM)
         self.assertEqual(1, len(self.vechi()))                            # păstrat până îl vede cineva
+        # Sarcina 160: nici rotirea reușită următoare nu-l șterge (e marcat de păstrat).
+        self.jurnal.write_text(self.jurnal.read_text(encoding="utf-8")
+                               + "\n## 2026-11-20 10:00 — A → B: veche\nV.\n", encoding="utf-8")
+        r = self.d.roteste_jurnalul(self.ACUM)
+        self.assertEqual(("rotit", 0), (r["rezultat"], r.get("sterse", 0)), r)
+        self.assertEqual(2, len(self.vechi()))
 
     def test_157_jurnalul_vechi_nepus_inapoi_apare_la_de_decis(self):
         agent = open(self.jurnal, "ab", buffering=0)

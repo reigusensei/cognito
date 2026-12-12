@@ -50,11 +50,20 @@ class ProbeMcp(unittest.TestCase):
             (binare / nume).chmod(0o700)
         env = dict(os.environ, PATH=f"{binare}:{os.environ['PATH']}", COGNITO_FARA_ANUNT="1",
                    COGNITO_FARA_PANOU="1", COGNITO_CODEXBAR="")
+        env.pop("COGNITO_MCP_DOAR_CITIRE", None)
+        self.env = env
         self.proces = subprocess.Popen([sys.executable, str(SERVER), "--dosar", str(self.dosar)],
                                        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                        env=env, cwd=self.dosar)
         self.addCleanup(self.opreste)
         self.id = 0
+
+    def inlocuieste(self, *argumente, **mediu):
+        """Sarcina 160: serverul pornit din nou, pe aceeași copie, cu alte opțiuni sau alt mediu."""
+        self.opreste()
+        self.proces = subprocess.Popen([sys.executable, str(SERVER), "--dosar", str(self.dosar), *argumente],
+                                       stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                       env={**self.env, **mediu}, cwd=self.dosar)
 
     def opreste(self):
         if self.proces.poll() is None:
@@ -103,7 +112,7 @@ class ProbeMcp(unittest.TestCase):
         unelte = {u["name"]: u for u in self.cere("tools/list")["result"]["tools"]}
         citiri = {"stare", "sarcina", "jurnal"}
         actiuni = {"porneste_coada", "opreste_coada", "porneste_ciorna", "reia", "reia_dupa_control", "inchide",
-                   "sarcina_noua", "aproba"}
+                   "sarcina_noua", "aproba", "opreste_sarcina", "roteste_jurnalul"}
         self.assertEqual(citiri | actiuni, set(unelte))
         for nume, u in unelte.items():
             self.assertEqual(nume in citiri, u["annotations"]["readOnlyHint"], nume)
@@ -191,6 +200,66 @@ class ProbeMcp(unittest.TestCase):
         self.assertTrue(self.unealta("porneste_ciorna", sarcina="12; rm -rf ~")[0])
         self.assertTrue(self.unealta("porneste_coada", sarcina="8")[0])
         self.assertTrue(self.unealta("porneste_ciorna", sarcina="99")[0])
+
+    def test_160_doar_citire_nu_ofera_si_refuza_actiunile(self):
+        jurnal = (self.dosar / "Echipa/Jurnal.md").read_bytes()
+        tablou = (self.coada / "stare/tablou.json").read_bytes()
+        stare8 = (self.coada / "stare/8/stare.json").read_bytes()
+        cereri = {
+            "porneste_coada": {}, "opreste_coada": {}, "porneste_ciorna": {"sarcina": "12"},
+            "reia": {"sarcina": "8"}, "reia_dupa_control": {"sarcina": "8"},
+            "inchide": {"sarcina": "8", "motiv": "m"}, "aproba": {"sarcina": "8", "motiv": "m"},
+            "opreste_sarcina": {"sarcina": "8"}, "roteste_jurnalul": {"proba": False}, "roteste_jurnalul ": {},
+            "sarcina_noua": {"numar": "58", "nume": "x", "antet": {"Lucrător": "claude"}, "titlu": "X", "text": "Y"},
+            "reia  ": {},                                    # și fără argumente: refuzul, nu verificarea lor
+        }
+        for argumente, mediu in ((["--doar-citire"], {}), ([], {"COGNITO_MCP_DOAR_CITIRE": "1"})):
+            with self.subTest(argumente=argumente, mediu=mediu):
+                self.inlocuieste(*argumente, **mediu)
+                r = self.initializeaza()
+                self.assertIn("doar citire", r["instructions"])
+                unelte = self.cere("tools/list")["result"]["tools"]
+                self.assertEqual({"stare", "sarcina", "jurnal"}, {u["name"] for u in unelte})
+                self.assertTrue(all(u["annotations"]["readOnlyHint"] for u in unelte))
+                self.assertFalse(self.unealta("sarcina", numar="8")[0])
+                self.assertFalse(self.unealta("jurnal", n=1)[0])
+                for nume, arg in cereri.items():
+                    eroare, text = self.unealta(nume.strip(), **arg)
+                    self.assertTrue(eroare, nume)
+                    self.assertIn("doar pentru citire", text, nume)
+                self.assertEqual(-32602, self.cere("tools/call", {"name": "bash", "arguments": {}})["error"]["code"])
+        # Nimic schimbat: ciorna e tot ciornă, jurnalul și starea neatinse, nicio arhivă, nicio ciornă nouă.
+        self.assertTrue((self.coada / "ciorne/12-o-ciorna.md").is_file())
+        self.assertEqual({"12-o-ciorna.md"}, {x.name for x in (self.coada / "ciorne").iterdir()})
+        self.assertEqual(jurnal, (self.dosar / "Echipa/Jurnal.md").read_bytes())
+        self.assertEqual(stare8, (self.coada / "stare/8/stare.json").read_bytes())
+        self.assertFalse((self.dosar / "Echipa/Jurnal_arhiva").exists())
+        self.assertFalse((self.coada / "stare/automat").exists())
+        self.assertNotEqual(b"", tablou)
+        # Fără mod: toate uneltele (puntea lui Octopus le are mereu pe toate).
+        self.inlocuieste(COGNITO_MCP_DOAR_CITIRE="0")
+        self.initializeaza()
+        self.assertEqual(13, len(self.cere("tools/list")["result"]["tools"]))
+
+    def test_160_opreste_sarcina_si_roteste_jurnalul(self):
+        self.initializeaza()
+        jurnal = (self.dosar / "Echipa/Jurnal.md").read_bytes()
+        eroare, text = self.unealta("opreste_sarcina", sarcina="8")
+        self.assertTrue(eroare)
+        self.assertIn("nu rulează acum", text)
+        self.assertTrue(self.unealta("opreste_sarcina", sarcina="8; kill -9 1")[0])
+        self.assertTrue(self.unealta("opreste_sarcina")[0])
+        # Implicit proba: ce ar muta, fără să scrie.
+        eroare, r = self.unealta("roteste_jurnalul")
+        self.assertFalse(eroare, r)
+        self.assertIn("Jurnal: nimic de mutat", r["text"])
+        self.assertTrue(self.unealta("roteste_jurnalul", proba="nu")[0])
+        # De-adevăratelea: jurnalul abia scris (în setUp) e refuzat, cu motivul.
+        eroare, text = self.unealta("roteste_jurnalul", proba=False)
+        self.assertTrue(eroare)
+        self.assertIn("Jurnal.md s-a schimbat acum", text)
+        self.assertEqual(jurnal, (self.dosar / "Echipa/Jurnal.md").read_bytes())
+        self.assertFalse((self.dosar / "Echipa/Jurnal_arhiva").exists())
 
     def test_sarcina_noua(self):
         self.initializeaza()
