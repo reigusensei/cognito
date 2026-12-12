@@ -1649,3 +1649,11 @@ Verdict: **128 nu trebuie să pornească așa** (greșeli în tabelul pagină �
 - **3c — reparat în probe** (`Echipa/test_punte_mcp.py`, `poate_asculta`): face `bind` + `listen` + `connect`. Aici sandboxul refuză deja `bind()`, deci căderea nu se vedea; proba `test_144_3c_…` simulează `bind` reușit și `connect` cu EPERM și pica înainte. Cele două probe cu socket real rămân sărite aici; de rulat o dată în afara sandboxului.
 - **Teste:** `test_punte_mcp` 25 OK (2 sărite), `test_mcp_cognito` 10, `test_dirijor` 128, `test_predare` 12, `test_scripturi_date` 74, `test_pregateste` 15: toate OK.
 - **Fișiere:** `Sistem/tyto.py`, `Sistem/test_scripturi_date.py`, `Echipa/mcp_cognito.py`, `Echipa/punte_mcp.py`, `Echipa/test_punte_mcp.py`. Date neatinse. Lucrat direct în Cognito (sarcină cu scriere în `Sistem/`), commit doar pe aceste fișiere și jurnal. Protocol: nicio schimbare. Panoul trebuie repornit ca să ia noul `mcp_cognito.py`/`punte_mcp.py`.
+
+## 2026-12-12 04:35 — Claude (sarcina 82) → Claude (Octopus): sarcina 82
+- Pilot c3+c9: 54/72 explicații trec (75%, prag 80%), 0 pică la întrebarea 1 sau 5. **Sub prag:** capitolele 84–113 nu pornesc; hotărăște Andrei.
+- Consum: Claude 80+83 = 2,67 M ×10 ≈ 26,7 M (cu verificarea agy 81: 5,36 M ×10 ≈ 53,6 M); cota rămasă Claude ≈ 42% × 362,4 M ≈ 152 M. Pragul de consum ar trece.
+- Niciun fișier schimbat în afară de jurnal. Am presupus că „săpt.: 58%” din Stare.md e procentul folosit.
+
+## 12.12.2026 — Claude → Claude (Octopus): sarcina 145
+`pascanu2005-c11-d23` (ΔF508, 47 vs 50 bp) mutat din modulul 50 (nu 73: rămăsese pe vechiul modul) la 69, cu `tyto.py banca adauga --inlocuieste "50, 69"` (109 itemi, doar `modul` schimbat), întâi pe copie, apoi pe date reale; `banca verifica` trece, 620 itemi și aceleași id-uri înainte și după, restul itemilor identici, `lexic.json` neatins; `c10-d1` și `c11-d24` neatinse.

@@ -5254,1812 +5254,6 @@
      ]
     },
     {
-     "id": "gen-pascanu-c4-001",
-     "modul": "50",
-     "tip": "lista",
-     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
-     "leg": "t:mutatie nucleara",
-     "intrebare": "Care sunt cele două categorii după compartimentul materialului genetic, în clasificarea Pașcanu?",
-     "raspuns": "nucleare, mitocondriale",
-     "variante": [
-      "genice, genomiale",
-      "omogene, în mozaic",
-      "autozomale, gonozomale"
-     ],
-     "context": "Clasificarea după locul materialului genetic distinge nucleul de mitocondrii."
-    },
-    {
-     "id": "gen-pascanu-c4-002",
-     "modul": "50",
-     "tip": "lista",
-     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
-     "leg": "t:mutatie",
-     "intrebare": "Care sunt cele trei clase după întinderea modificării materialului genetic nuclear, la Pașcanu?",
-     "raspuns": "genice, cromozomiale, genomiale",
-     "variante": [
-      "nucleare, mitocondriale, cromozomiale",
-      "omogene, în mozaic, genomiale",
-      "punctiforme, structurale, mitocondriale"
-     ],
-     "context": "Scara modificării separă gena, structura cromozomului și numărul cromozomilor."
-    },
-    {
-     "id": "gen-pascanu-c4-003",
-     "modul": "50",
-     "tip": "lista",
-     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
-     "leg": "t:anomalii cromozomiale",
-     "intrebare": "Ce două clase de mutații reunește cartea sub denumirea de anomalii cromozomiale?",
-     "raspuns": "cromozomiale, genomiale",
-     "variante": [
-      "genice, cromozomiale",
-      "genice, genomiale",
-      "nucleare, mitocondriale"
-     ],
-     "context": "Denumirea generală reunește anomaliile structurale și de număr."
-    },
-    {
-     "id": "gen-pascanu-c4-004",
-     "modul": "50",
-     "tip": "lista",
-     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
-     "leg": "t:mutatie omogena",
-     "intrebare": "Care sunt cele două categorii de mutații după distribuția în celulele organismului, în carte?",
-     "raspuns": "omogene, în mozaic",
-     "variante": [
-      "genice, cromozomiale",
-      "autozomale, gonozomale",
-      "nucleare, mitocondriale"
-     ],
-     "context": "Distribuția diferențiază afectarea tuturor celulelor de afectarea anumitor linii.",
-     "accepta": [
-      "omogene, mozaicate"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-005",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
-     "leg": "t:mutatie genomiala",
-     "intrebare": "La cât estimează Pașcanu 2005 frecvența mutațiilor genomiale pe diviziune?",
-     "raspuns": "10⁻²/diviziune",
-     "variante": [
-      "10⁻⁴/diviziune",
-      "10⁻⁵/diviziune",
-      "10⁻⁶/diviziune"
-     ],
-     "context": "Cartea indică 10 la puterea −2 pe diviziune pentru clasa genomială.",
-     "accepta": [
-      "10^-2/diviziune",
-      "10^-2 pe diviziune",
-      "10⁻² pe diviziune"
-     ],
-     "nota": "Ordin de mărime citat din ediția 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-006",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
-     "leg": "t:mutatie cromozomiala",
-     "intrebare": "La cât estimează Pașcanu 2005 frecvența mutațiilor cromozomiale structurale pe diviziune?",
-     "raspuns": "10⁻⁴/diviziune",
-     "variante": [
-      "10⁻²/diviziune",
-      "10⁻⁵/diviziune",
-      "10⁻⁶/diviziune"
-     ],
-     "context": "Cartea indică 10 la puterea −4 pe diviziune pentru clasa cromozomială structurală.",
-     "accepta": [
-      "10^-4/diviziune",
-      "10^-4 pe diviziune",
-      "10⁻⁴ pe diviziune"
-     ],
-     "nota": "Ordin de mărime citat din ediția 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-007",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
-     "leg": "t:mutatie genica",
-     "intrebare": "La cât estimează Pașcanu 2005 frecvența mutațiilor genice pe locus și pe generație?",
-     "raspuns": "10⁻⁶/locus/generație",
-     "variante": [
-      "10⁻²/locus/generație",
-      "10⁻⁴/locus/generație",
-      "10⁻⁵/locus/generație"
-     ],
-     "context": "Cartea indică 10 la puterea −6 pe locus pe generație.",
-     "accepta": [
-      "10^-6/locus/generație",
-      "10^-6 pe locus pe generație",
-      "10⁻⁶ pe locus pe generație"
-     ],
-     "nota": "Ordin de mărime citat din ediția 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-008",
-     "modul": "50",
-     "tip": "lista",
-     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
-     "leg": "t:poliploidie",
-     "intrebare": "Care sunt cele două poliploidii umane identificate în descrierea Pașcanu 2005?",
-     "raspuns": "triploidie, tetraploidie",
-     "variante": [
-      "diploidie, triploidie",
-      "trisomie, tetrasomie",
-      "tetraploidie, pentaploidie"
-     ],
-     "context": "Cartea menționează triploidia și tetraploidia în specia umană."
-    },
-    {
-     "id": "gen-pascanu-c4-009",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
-     "leg": "t:triploidie",
-     "intrebare": "Câți cromozomi are complementul triploid uman?",
-     "raspuns": "69 cromozomi",
-     "variante": [
-      "46 cromozomi",
-      "70 cromozomi",
-      "92 cromozomi"
-     ],
-     "context": "Triploidia are 3n = 69 de cromozomi.",
-     "accepta": [
-      "69 de cromozomi"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-010",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
-     "leg": "t:tetraploidie",
-     "intrebare": "Câți cromozomi are complementul tetraploid uman?",
-     "raspuns": "92 cromozomi",
-     "variante": [
-      "69 cromozomi",
-      "90 cromozomi",
-      "94 cromozomi"
-     ],
-     "context": "Tetraploidia are 4n = 92 de cromozomi.",
-     "accepta": [
-      "92 de cromozomi"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-011",
-     "modul": "50",
-     "tip": "nume",
-     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
-     "leg": "t:triploidie",
-     "intrebare": "Care este eroarea de fecundare dată de Pașcanu drept cauza cea mai frecventă a triploidiei?",
-     "raspuns": "dispermie",
-     "variante": [
-      "diginie",
-      "endoreduplicare",
-      "nondisjuncție mitotică"
-     ],
-     "context": "În schema cărții două contribuții spermatice și un complement ovular dau trei seturi."
-    },
-    {
-     "id": "gen-pascanu-c4-012",
-     "modul": "50",
-     "tip": "nume",
-     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
-     "leg": "t:tetraploidie",
-     "intrebare": "Ce eroare a primei mitoze zigotice este asociată în carte cu tetraploidia?",
-     "raspuns": "endoreduplicare",
-     "variante": [
-      "întârziere anafazică",
-      "nondisjuncție cromatidiană",
-      "mitoză multipolară"
-     ],
-     "context": "Cartea atribuie de obicei tetraploidia endoreduplicării la prima diviziune."
-    },
-    {
-     "id": "gen-pascanu-c4-013",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
-     "leg": "t:monosomie",
-     "intrebare": "Care este formula numerică a complementului somatic cu un cromozom lipsă, în clasificarea Pașcanu?",
-     "raspuns": "2n−1",
-     "variante": [
-      "n−1",
-      "2n−2",
-      "2n+1"
-     ],
-     "context": "Cartea scrie monosomia 2n−1. N−1 este formula gametului cu un cromozom lipsă."
-    },
-    {
-     "id": "gen-pascanu-c4-014",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
-     "leg": "t:trisomie",
-     "intrebare": "Care este formula numerică a complementului somatic cu un singur cromozom suplimentar?",
-     "raspuns": "2n+1",
-     "variante": [
-      "n+1",
-      "2n+2",
-      "3n"
-     ],
-     "context": "Cartea scrie trisomia 2n+1; 3n adaugă un set complet."
-    },
-    {
-     "id": "gen-pascanu-c4-015",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
-     "leg": "t:tetrasomie",
-     "intrebare": "Care este formula numerică generală pentru tetrasomie în clasificarea Pașcanu?",
-     "raspuns": "2n+2",
-     "variante": [
-      "2n+1",
-      "4n",
-      "2n+3"
-     ],
-     "context": "Două copii suplimentare ale cromozomului disting tetrasomia de tetraploidie."
-    },
-    {
-     "id": "gen-pascanu-c4-016",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
-     "leg": "t:pentasomie",
-     "intrebare": "Care este formula numerică generală pentru pentasomie în clasificarea Pașcanu?",
-     "raspuns": "2n+3",
-     "variante": [
-      "2n+2",
-      "3n",
-      "5n"
-     ],
-     "context": "Trei copii suplimentare față de numărul diploid dau formula tipărită."
-    },
-    {
-     "id": "gen-pascanu-c4-017",
-     "modul": "50",
-     "tip": "nume",
-     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
-     "leg": "t:monosomie",
-     "intrebare": "Care cromozom poate prezenta monosomie viabilă la om, conform capitolului?",
-     "raspuns": "X",
-     "variante": [
-      "Y",
-      "21",
-      "18"
-     ],
-     "context": "Monosomia X este exemplul viabil enumerat la p. 42.",
-     "accepta": [
-      "cromozomul X"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-018",
-     "modul": "50",
-     "tip": "lista",
-     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
-     "leg": "t:trisomie",
-     "intrebare": "Ce patru autozomi apar ca excepții în lista tipărită a trisomiilor complete, Pașcanu 2005?",
-     "raspuns": "21, 18, 13, 8",
-     "variante": [
-      "21, 18, 13, 9",
-      "21, 18, 16, 8",
-      "21, 13, 14, 8"
-     ],
-     "context": "Lista ediției 2005 include cromozomii 21, 18, 13 și 8.",
-     "nota": "Pentru cromozomul 8, forma completă omogenă este neviabilă, iar forma în mozaic poate fi viabilă. Încredere ridicată: MedlinePlus Genetics, Chromosome 8, https://medlineplus.gov/genetics/chromosome/8/."
-    },
-    {
-     "id": "gen-pascanu-c4-019",
-     "modul": "50",
-     "tip": "lista",
-     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
-     "leg": "t:trisomie",
-     "intrebare": "Care sunt cele trei trisomii gonozomiale enumerate între excepțiile de viabilitate din carte?",
-     "raspuns": "XXX, XXY, XYY",
-     "variante": [
-      "XXX, XXYY, XXXY",
-      "XXX, XYY, XXXX",
-      "XXY, XYY, XXXY"
-     ],
-     "context": "Cele trei formule tipărite pentru trisomiile cromozomilor sexuali sunt XXX, XXY și XYY."
-    },
-    {
-     "id": "gen-pascanu-c4-020",
-     "modul": "50",
-     "tip": "nume",
-     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
-     "leg": "t:pentasomie",
-     "intrebare": "În ce grup de cromozomi sunt descrise tetrasomiile și pentasomiile umane în ediția 2005?",
-     "raspuns": "cromozomii sexuali",
-     "variante": [
-      "autozomii acrocentrici",
-      "autozomii din grupa D",
-      "autozomii din grupa E"
-     ],
-     "context": "Cartea limitează aceste două clase la cromozomii sexuali.",
-     "accepta": [
-      "gonozomii",
-      "heterozomii",
-      "cromozomii gonozomali"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-021",
-     "modul": "50",
-     "tip": "lista",
-     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
-     "leg": "t:intarziere anafazica (in meioza)",
-     "intrebare": "În care două diviziuni meiotice poate apărea întârzierea anafazică? Scrie numeralele romane.",
-     "raspuns": "I, II",
-     "variante": [
-      "I, mitoza postzigotică",
-      "II, mitoza postzigotică",
-      "I, prima mitoză zigotică"
-     ],
-     "context": "Întârzierea anafazică este menționată pentru ambele diviziuni meiotice."
-    },
-    {
-     "id": "gen-pascanu-c4-022",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
-     "leg": "t:nondisjunctie cromozomiala",
-     "intrebare": "Ce proporție din cazurile de trisomie 21 este atribuită meiozei I la p. 42?",
-     "raspuns": "aproape 75%",
-     "variante": [
-      "aproape 50%",
-      "aproape 90%",
-      "aproape 95%"
-     ],
-     "context": "Cifra pentru prima diviziune este aproape 75% dintre cazurile de trisomie 21.",
-     "accepta": [
-      "75%",
-      "≈75%",
-      "aproximativ 75%"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-023",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
-     "leg": "t:aneuploidie",
-     "intrebare": "Ce proporție dintre trisomiile viabile are origine maternă în estimarea ediției 2005?",
-     "raspuns": "90–95%",
-     "variante": [
-      "75–80%",
-      "80–85%",
-      "95–99%"
-     ],
-     "context": "Intervalul de 90–95% se aplică originii materne a trisomiilor viabile în pasaj."
-    },
-    {
-     "id": "gen-pascanu-c4-024",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
-     "leg": "t:monosomie",
-     "intrebare": "Ce proporție de origine paternă este indicată în carte pentru monosomia X?",
-     "raspuns": "peste 50%",
-     "variante": [
-      "sub 50%",
-      "75–90%",
-      "100%"
-     ],
-     "context": "Monosomia X este excepția pentru care textul menționează peste jumătate cazuri de origine paternă.",
-     "accepta": [
-      ">50%"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-025",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
-     "leg": "t:trisomie",
-     "intrebare": "Ce proporție de origine paternă atribuie Pașcanu trisomiei XYY?",
-     "raspuns": "100%",
-     "variante": [
-      "50%",
-      "75%",
-      "95%"
-     ],
-     "context": "În pasaj, trisomia XYY este 100% de origine paternă."
-    },
-    {
-     "id": "gen-pascanu-c4-026",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
-     "leg": "t:salvarea trisomiei",
-     "intrebare": "Ce formulă numerică are mozaicul după pierderea cromozomului suplimentar dintr-o parte a unei populații 2n+1?",
-     "raspuns": "2n+1/2n",
-     "variante": [
-      "2n−1/2n",
-      "2n+1/2n−1",
-      "2n+2/2n+1"
-     ],
-     "context": "Linia corectată revine la 2n, iar cealaltă păstrează trisomia.",
-     "accepta": [
-      "2n/2n+1"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-027",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
-     "leg": "t:sindromul down",
-     "intrebare": "Care este intervalul incidenței Down la născuții vii în ediția 2005?",
-     "raspuns": "1/650–1/800",
-     "variante": [
-      "1/3000–1/8000",
-      "1/5000–1/20000",
-      "1/450–1/650"
-     ],
-     "context": "Cartea oferă 1/650–1/800 la nou-născuții vii.",
-     "accepta": [
-      "1:650–1:800"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-028",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
-     "leg": "t:sindromul down",
-     "intrebare": "Care este raportul masculin:feminin pentru sindromul Down, în carte?",
-     "raspuns": "3:2",
-     "variante": [
-      "2:3",
-      "4:1",
-      "1:4"
-     ],
-     "context": "Cartea indică predominanță masculină și raportul 3:2."
-    },
-    {
-     "id": "gen-pascanu-c4-029",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
-     "leg": "t:sindromul down",
-     "intrebare": "Ce procent dintre cazurile Down este atribuit formei libere la p. 43?",
-     "raspuns": "92%",
-     "variante": [
-      "90%",
-      "95%",
-      "97%"
-     ],
-     "context": "Forma liberă are 92% în distribuția Pașcanu 2005.",
-     "nota": "Estimarea ține de ediție. Ghidul AAP 2022 indică aproximativ 96% pentru forma liberă: https://doi.org/10.1542/peds.2022-057010."
-    },
-    {
-     "id": "gen-pascanu-c4-030",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
-     "leg": "t:sindromul down",
-     "intrebare": "Ce procent dintre cazurile Down este atribuit mozaicismului la p. 43?",
-     "raspuns": "3%",
-     "variante": [
-      "1%",
-      "5%",
-      "8%"
-     ],
-     "context": "Mozaicul are 3% în distribuția Pașcanu 2005.",
-     "nota": "Ghidul AAP 2022 indică aproximativ 1–2% pentru mozaic: https://doi.org/10.1542/peds.2022-057010."
-    },
-    {
-     "id": "gen-pascanu-c4-031",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
-     "leg": "t:sindromul down",
-     "intrebare": "Ce procent dintre cazurile Down este atribuit translocației robertsoniene la p. 43?",
-     "raspuns": "5%",
-     "variante": [
-      "2%",
-      "3%",
-      "8%"
-     ],
-     "context": "Forma prin translocație are 5% în distribuția Pașcanu 2005.",
-     "nota": "Ghidul AAP 2022 descrie circa 3–4% pentru translocație dezechilibrată, aproximativ trei sferturi dintre translocații fiind de novo: https://doi.org/10.1542/peds.2022-057010."
-    },
-    {
-     "id": "gen-pascanu-c4-032",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
-     "leg": "t:sindromul down",
-     "intrebare": "Care este formula cariotipului feminin cu trisomie 21 liberă în carte?",
-     "raspuns": "47,XX,+21",
-     "variante": [
-      "47,XY,+21",
-      "46,XX,+21",
-      "47,XX,+18"
-     ],
-     "context": "Un cromozom 21 liber suplimentar duce la 47,XX,+21.",
-     "accepta": [
-      "47XX+21"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-033",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
-     "leg": "t:sindromul down",
-     "intrebare": "Care este formula cariotipului feminin în mozaic Down cu o linie normală și una cu o copie 21 liberă?",
-     "raspuns": "46,XX/47,XX,+21",
-     "variante": [
-      "46,XY/47,XY,+21",
-      "46,XX/47,XX,+18",
-      "45,X/47,XX,+21"
-     ],
-     "context": "În carte cele două linii feminine sunt 46,XX și 47,XX,+21.",
-     "accepta": [
-      "47,XX,+21/46,XX"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-034",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
-     "leg": "t:sindromul down",
-     "intrebare": "Care este formula cariotipului masculin în mozaic Down cu o linie normală și una cu o copie 21 liberă?",
-     "raspuns": "46,XY/47,XY,+21",
-     "variante": [
-      "46,XX/47,XX,+21",
-      "46,XY/47,XY,+13",
-      "46,XY/47,XY,+18"
-     ],
-     "context": "În carte cele două linii masculine sunt 46,XY și 47,XY,+21.",
-     "accepta": [
-      "47,XY,+21/46,XY"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-035",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
-     "leg": "t:translocatie robertsoniana",
-     "intrebare": "Cum notează ediția 2005 exemplul de cariotip feminin Down prin translocație robertsoniană între 14q și 21q?",
-     "raspuns": "46,XX,t(14q;21q)",
-     "variante": [
-      "46,XY,t(14q;21q)",
-      "47,XX,t(14q;21q)",
-      "46,XX,t(13q;21q)"
-     ],
-     "context": "Exemplul cu materialul 21 pe un cromozom derivat are totalul tipărit 46 și notația istorică t(14q;21q).",
-     "nota": "Se cere notația exactă a ediției 2005. Nomenclatura raportului clinic actual poate fi diferită."
-    },
-    {
-     "id": "gen-pascanu-c4-036",
-     "modul": "50",
-     "tip": "nume",
-     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
-     "leg": "t:dscr",
-     "intrebare": "În ce bandă localizează Pașcanu 2005 regiunea critică din sindromul Down?",
-     "raspuns": "21q22",
-     "variante": [
-      "21q21",
-      "21p22",
-      "22q21"
-     ],
-     "context": "Cartea localizează DSCR în banda 21q22.",
-     "nota": "Corelațiile genotip–fenotip la pacienți cu trisomie segmentară susțin contribuția mai multor regiuni: https://pmc.ncbi.nlm.nih.gov/articles/PMC2986205/."
-    },
-    {
-     "id": "gen-pascanu-c4-037",
-     "modul": "50",
-     "tip": "lista",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul down",
-     "intrebare": "Ce trei semne de la mână sunt enumerate ca modificări ale degetelor și palmei în tabloul Down?",
-     "raspuns": "brahidactilie, clinodactilie, plică palmară transversală unică",
-     "variante": [
-      "brahidactilie, polidactilie postaxială, plică palmară transversală unică",
-      "brahidactilie, polidactilie postaxială, hipoplazie unghială",
-      "clinodactilie, polidactilie postaxială, hipoplazie unghială"
-     ],
-     "context": "Lista cărții identifică brahidactilia, clinodactilia degetului mic și plica numită istoric simiană.",
-     "accepta": [
-      "brahidactilie, clinodactilie, plică simiană"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-038",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 45 (PDF 48)",
-     "leg": "t:sindromul down",
-     "intrebare": "Ce decalaj de dezvoltare psihomotorie este descris pentru Down în ediția 2005?",
-     "raspuns": "2–3 ani",
-     "variante": [
-      "1–2 ani",
-      "3–4 ani",
-      "4–5 ani"
-     ],
-     "context": "Cartea descrie o întârziere de 2–3 ani în pasajul de dezvoltare.",
-     "nota": "Descriere din ediția 2005. Evoluția individuală este variabilă."
-    },
-    {
-     "id": "gen-pascanu-c4-039",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 45 (PDF 48)",
-     "leg": "t:sindromul down",
-     "intrebare": "Ce prag de IQ general menționează ediția 2005 în descrierea Down?",
-     "raspuns": "sub 50",
-     "variante": [
-      "sub 40",
-      "sub 60",
-      "sub 70"
-     ],
-     "context": "P. 45 spune că IQ-ul este în general sub 50 în descrierea istorică.",
-     "accepta": [
-      "<50"
-     ],
-     "nota": "Caracterizare a ediției 2005. Nu este criteriu de diagnostic."
-    },
-    {
-     "id": "gen-pascanu-c4-040",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 45 (PDF 48)",
-     "leg": "t:sindromul down",
-     "intrebare": "În jurul cărei vârste estimează Pașcanu 2005 speranța de viață în sindromul Down?",
-     "raspuns": "60 de ani",
-     "variante": [
-      "40 de ani",
-      "50 de ani",
-      "70 de ani"
-     ],
-     "context": "Cartea estimează speranța de viață în jurul a 60 de ani.",
-     "accepta": [
-      "60 ani",
-      "aproximativ 60 de ani"
-     ],
-     "nota": "Estimare istorică a ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-041",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 45 (PDF 48)",
-     "leg": "t:diagnostic prenatal",
-     "intrebare": "Care este pragul vârstei materne citat de ediția 2005 la indicația de diagnostic prenatal pentru Down?",
-     "raspuns": "peste 35 de ani",
-     "variante": [
-      "peste 30 de ani",
-      "peste 40 de ani",
-      "peste 45 de ani"
-     ],
-     "context": "Textul folosește pragul istoric strict de peste 35 de ani.",
-     "accepta": [
-      ">35 de ani",
-      ">35 ani",
-      "peste 35 ani"
-     ],
-     "nota": "Ghidul SMFM #74 susține disponibilitatea de rutină a screeningului cfDNA pentru toate gravidele: https://doi.org/10.1002/pmf2.70139."
-    },
-    {
-     "id": "gen-pascanu-c4-042",
-     "modul": "50",
-     "tip": "lista",
-     "sursa": "Pascanu 2005, p. 46 (PDF 49)",
-     "leg": "t:diagnostic prenatal",
-     "intrebare": "Care sunt cele două metode de screening prenatal pentru Down din schema ediției 2005?",
-     "raspuns": "triplu test, ecografie",
-     "variante": [
-      "triplu test, analiza amniocitelor",
-      "ecografie, cariotip din vilozități coriale",
-      "analiza amniocitelor, analiza vilozităților coriale"
-     ],
-     "context": "Schema cărții separă triplul test și ecografia de confirmarea citogenetică.",
-     "accepta": [
-      "triplul test, ecografia"
-     ],
-     "nota": "Schema urmărește cartea din 2005. Ghidul SMFM #74 identifică cfDNA drept screeningul cel mai sensibil și specific pentru aneuploidiile comune: https://doi.org/10.1002/pmf2.70139."
-    },
-    {
-     "id": "gen-pascanu-c4-043",
-     "modul": "50",
-     "tip": "lista",
-     "sursa": "Pascanu 2005, p. 46 (PDF 49)",
-     "leg": "t:diagnostic prenatal",
-     "intrebare": "Ce două surse de celule indică textul pentru confirmarea citogenetică prenatală a Down?",
-     "raspuns": "amniocite, vilozități coriale",
-     "variante": [
-      "amniocite, limfocite materne",
-      "amniocite, celule bucale",
-      "vilozități coriale, limfocite materne"
-     ],
-     "context": "Cartea indică amniocitele ori celulele obținute din vilozitățile coriale.",
-     "accepta": [
-      "amniocite, celule din vilozități coriale"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-044",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 46 (PDF 49)",
-     "leg": "t:sindromul down",
-     "intrebare": "Ce risc mediu de recurență estimează cartea după un copil cu trisomie 21 liberă omogenă?",
-     "raspuns": "1%",
-     "variante": [
-      "0,1%",
-      "5%",
-      "10%"
-     ],
-     "context": "Cartea dă o estimare medie de 1% pentru forma liberă omogenă.",
-     "nota": "Estimare didactică din 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-045",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 46 (PDF 49)",
-     "leg": "t:mozaicism",
-     "intrebare": "Ce risc de recurență dă cartea pentru un copil cu Down în mozaic produs prin nondisjuncție postzigotică?",
-     "raspuns": "sub 0,1%",
-     "variante": [
-      "sub 1%",
-      "1%",
-      "10%"
-     ],
-     "context": "În scenariul cărții nondisjuncția postzigotică are un risc raportat sub 0,1%.",
-     "accepta": [
-      "<0,1%",
-      "<0.1%",
-      "sub 0.1%"
-     ],
-     "nota": "Estimare didactică din 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-046",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 46 (PDF 49)",
-     "leg": "t:translocatie robertsoniana",
-     "intrebare": "Ce risc de recurență a Down estimează cartea când mama poartă o translocație între acrocentrici neomologi?",
-     "raspuns": "aproximativ 10%",
-     "variante": [
-      "aproximativ 1%",
-      "aproximativ 5%",
-      "aproximativ 25%"
-     ],
-     "context": "Valoarea tipărită pentru mama purtătoare în acest scenariu este de aproximativ 10%.",
-     "accepta": [
-      "10%",
-      "circa 10%",
-      "≈10%"
-     ],
-     "nota": "Pentru translocația 14;21, AAP 2022 dă 10–15% când mama este purtătoare: https://doi.org/10.1542/peds.2022-057010."
-    },
-    {
-     "id": "gen-pascanu-c4-047",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 46 (PDF 49)",
-     "leg": "t:translocatie robertsoniana",
-     "intrebare": "Ce risc de recurență a Down estimează cartea când tatăl poartă o translocație între acrocentrici neomologi?",
-     "raspuns": "1%",
-     "variante": [
-      "0,1%",
-      "5%",
-      "10%"
-     ],
-     "context": "Valoarea tipărită pentru tatăl purtător în acest scenariu este 1%.",
-     "nota": "Pentru translocația 14;21, AAP 2022 dă 2–5% când tatăl este purtător: https://doi.org/10.1542/peds.2022-057010."
-    },
-    {
-     "id": "gen-pascanu-c4-048",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 46 (PDF 49)",
-     "leg": "t:translocatie robertsoniana",
-     "intrebare": "Ce risc de a avea un copil născut cu Down indică Pașcanu pentru un părinte cu t(21;21)?",
-     "raspuns": "100%",
-     "variante": [
-      "50%",
-      "25%",
-      "10%"
-     ],
-     "context": "În acest model, copilul născut viu este afectat. Monosomia 21 explică pierderile prenatale.",
-     "nota": "Procentul se referă la nașterea unui copil afectat, iar textul discută separat pierderile de sarcină."
-    },
-    {
-     "id": "gen-pascanu-c4-049",
-     "modul": "50",
-     "tip": "lista",
-     "sursa": "Pascanu 2005, p. 46 (PDF 49)",
-     "leg": "t:sindromul down",
-     "intrebare": "Ce trei entități apar ca exemple de diagnostic diferențial în secțiunea despre Down?",
-     "raspuns": "hipotiroidism congenital, sindromul Beckwith-Wiedemann, sindromul Zellweger",
-     "variante": [
-      "hipotiroidism congenital, sindromul Beckwith-Wiedemann, CHARGE",
-      "hipotiroidism congenital, artrogripoză, sindromul Zellweger",
-      "sindromul Beckwith-Wiedemann, sindromul Zellweger, sindromul Patau"
-     ],
-     "context": "Cele trei entități preced mențiunea că efectuarea cariotipului clarifică diagnosticul.",
-     "accepta": [
-      "hipotiroidie congenitală, sindrom Beckwith-Wiedemann, sindrom Zellweger"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-050",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Care este intervalul incidenței Patau la născuții vii în ediția 2005?",
-     "raspuns": "1/5000–1/20000",
-     "variante": [
-      "1/3000–1/8000",
-      "1/650–1/800",
-      "1/5000–1/8000"
-     ],
-     "context": "Cartea oferă 1/5000–1/20000 la nou-născuții vii.",
-     "accepta": [
-      "1:5000–1:20000"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-051",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Ce procent dintre produșii de concepție cu trisomie 13 sunt pierduți prin avort spontan, în carte?",
-     "raspuns": "99%",
-     "variante": [
-      "95%",
-      "90%",
-      "75%"
-     ],
-     "context": "P. 47 indică 99% pierderi prenatale spontane dintre produșii afectați.",
-     "nota": "Estimare didactică din 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-052",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Ce proporție a formelor Patau este atribuită translocației în carte?",
-     "raspuns": "aproximativ 20%",
-     "variante": [
-      "aproximativ 5%",
-      "aproximativ 10%",
-      "aproximativ 25%"
-     ],
-     "context": "Translocația reprezintă aproximativ 20% în distribuția tipărită.",
-     "accepta": [
-      "20%",
-      "circa 20%",
-      "≈20%"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-053",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Ce proporție a formelor Patau este atribuită mozaicismului în carte?",
-     "raspuns": "aproximativ 5%",
-     "variante": [
-      "aproximativ 3%",
-      "aproximativ 10%",
-      "aproximativ 20%"
-     ],
-     "context": "Mozaicismul este indicat în aproximativ 5% dintre cazuri.",
-     "accepta": [
-      "5%",
-      "circa 5%",
-      "≈5%"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-054",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Care este formula pentru cariotipul feminin cu trisomie 13 liberă?",
-     "raspuns": "47,XX,+13",
-     "variante": [
-      "47,XY,+13",
-      "46,XX,+13",
-      "47,XX,+18"
-     ],
-     "context": "Forma feminină liberă are trei copii 13 și 47 cromozomi în total.",
-     "accepta": [
-      "47XX+13"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-055",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Care este formula pentru cariotipul masculin cu trisomie 13 liberă?",
-     "raspuns": "47,XY,+13",
-     "variante": [
-      "47,XX,+13",
-      "46,XY,+13",
-      "47,XY,+18"
-     ],
-     "context": "Forma masculină liberă are formula 47,XY,+13.",
-     "accepta": [
-      "47XY+13"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-056",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Care este formula pentru cariotipul feminin în mozaic Patau cu o linie normală și una cu +13 liber?",
-     "raspuns": "46,XX/47,XX,+13",
-     "variante": [
-      "46,XY/47,XY,+13",
-      "46,XX/47,XX,+18",
-      "46,XX/47,XX,+21"
-     ],
-     "context": "Bara separă linia feminină diploidă de linia feminină trisomică 13.",
-     "accepta": [
-      "47,XX,+13/46,XX"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-057",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Care este formula pentru cariotipul masculin în mozaic Patau cu o linie normală și una cu +13 liber?",
-     "raspuns": "46,XY/47,XY,+13",
-     "variante": [
-      "46,XX/47,XX,+13",
-      "46,XY/47,XY,+18",
-      "46,XY/47,XY,+21"
-     ],
-     "context": "Bara separă linia masculină diploidă de linia masculină trisomică 13.",
-     "accepta": [
-      "47,XY,+13/46,XY"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-058",
-     "modul": "50",
-     "tip": "nume",
-     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Spre ce grup cromozomial arată cartea că se face în general translocația cromozomului 13 în Patau?",
-     "raspuns": "grupa D",
-     "variante": [
-      "grupa B",
-      "grupa E",
-      "grupa G"
-     ],
-     "context": "Textul indică în general un alt cromozom din grupa D.",
-     "accepta": [
-      "D",
-      "grupul D"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-059",
-     "modul": "50",
-     "tip": "lista",
-     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Ce două modificări hematologice sunt enumerate în sindromul Patau?",
-     "raspuns": "hemoglobină fetală persistentă, apendici nucleari de tip C mai numeroși",
-     "variante": [
-      "hemoglobină fetală persistentă, apendici nucleari de tip C mai puțini",
-      "hemoglobină fetală dispărută precoce, apendici nucleari de tip C mai numeroși",
-      "hemoglobină fetală dispărută precoce, apendici nucleari de tip C mai puțini"
-     ],
-     "context": "Textul indică persistența hemoglobinei fetale și creșterea numărului de apendici nucleari ai polimorfonuclearelor de tip C.",
-     "accepta": [
-      "persistența hemoglobinei fetale, creșterea apendicilor nucleari de tip C"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-060",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 48 (PDF 51)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Ce risc de recurență descrie ediția 2005 pentru trisomia 13 liberă apărută prin nondisjuncție?",
-     "raspuns": "sub 1%",
-     "variante": [
-      "1%",
-      "10%",
-      "25%"
-     ],
-     "context": "Forma liberă este asociată în carte cu risc sub 1%.",
-     "accepta": [
-      "<1%"
-     ],
-     "nota": "Estimare didactică din 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-061",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 48 (PDF 51)",
-     "leg": "t:translocatie robertsoniana",
-     "intrebare": "Ce risc de recurență Patau estimează cartea pentru o translocație între 13 și un acrocentric neomolog?",
-     "raspuns": "10%",
-     "variante": [
-      "1%",
-      "5%",
-      "25%"
-     ],
-     "context": "În această categorie de translocații cartea pornește de la 10%.",
-     "accepta": [
-      "aproximativ 10%"
-     ],
-     "nota": "Estimare didactică din 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-062",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 48 (PDF 51)",
-     "leg": "t:translocatie robertsoniana",
-     "intrebare": "La ce valoare duce în carte estimarea recurenței Patau pentru un părinte purtător de t(13;13)?",
-     "raspuns": "100%",
-     "variante": [
-      "10%",
-      "25%",
-      "50%"
-     ],
-     "context": "Textul indică o estimare de până la 100% în cazul purtătorului t(13;13).",
-     "accepta": [
-      "până la 100%"
-     ],
-     "nota": "Estimare didactică din 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-063",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 48 (PDF 51)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Ce mortalitate neonatală raportează cartea pentru copiii cu sindrom Patau?",
-     "raspuns": "50%",
-     "variante": [
-      "10%",
-      "25%",
-      "75%"
-     ],
-     "context": "P. 48 indică deces în perioada neonatală la 50% dintre copiii afectați.",
-     "accepta": [
-      "aproximativ 50%"
-     ],
-     "nota": "Estimare didactică din 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-064",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 48 (PDF 51)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Ce proporție dintre copiii cu sindrom Patau supraviețuiește până la vârsta de un an, după carte?",
-     "raspuns": "10%",
-     "variante": [
-      "5%",
-      "20%",
-      "50%"
-     ],
-     "context": "P. 48 indică supraviețuire până la un an la 10%.",
-     "accepta": [
-      "aproximativ 10%"
-     ],
-     "nota": "Estimare didactică din 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-065",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Care este intervalul incidenței Edwards la născuții vii în ediția 2005?",
-     "raspuns": "1/3000–1/8000",
-     "variante": [
-      "1/5000–1/20000",
-      "1/650–1/800",
-      "1/3000–1/20000"
-     ],
-     "context": "Cartea oferă 1/3000–1/8000 la nou-născuții vii.",
-     "accepta": [
-      "1:3000–1:8000"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-066",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Care este raportul fete:băieți între copiii cu sindrom Edwards, după ediția 2005?",
-     "raspuns": "4:1",
-     "variante": [
-      "1:4",
-      "3:2",
-      "2:3"
-     ],
-     "context": "Cartea indică patru fete la un băiat.",
-     "accepta": [
-      "4 fete:1 băiat",
-      "4 fete la 1 băiat"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-067",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Ce procent dintre sarcinile cu produși de concepție cu trisomie 18 se pierd spontan, în estimarea cărții?",
-     "raspuns": "95%",
-     "variante": [
-      "99%",
-      "90%",
-      "75%"
-     ],
-     "context": "P. 49 indică 95% pierderi prenatale spontane dintre produșii afectați.",
-     "nota": "Estimare didactică din 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-068",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Care este formula pentru cariotipul feminin cu trisomie 18 liberă?",
-     "raspuns": "47,XX,+18",
-     "variante": [
-      "47,XY,+18",
-      "46,XX,+18",
-      "47,XX,+13"
-     ],
-     "context": "Forma feminină liberă are formula 47,XX,+18.",
-     "accepta": [
-      "47XX+18"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-069",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Care este formula pentru cariotipul masculin cu trisomie 18 liberă?",
-     "raspuns": "47,XY,+18",
-     "variante": [
-      "47,XX,+18",
-      "46,XY,+18",
-      "47,XY,+21"
-     ],
-     "context": "Forma masculină liberă are formula 47,XY,+18.",
-     "accepta": [
-      "47XY+18"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-070",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Care este formula cariotipului feminin în mozaic Edwards cu o linie normală și una cu +18 liber?",
-     "raspuns": "46,XX/47,XX,+18",
-     "variante": [
-      "46,XY/47,XY,+18",
-      "46,XX/47,XX,+13",
-      "46,XX/47,XX,+21"
-     ],
-     "context": "Cele două linii feminine tipărite sunt 46,XX și 47,XX,+18.",
-     "accepta": [
-      "47,XX,+18/46,XX"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-071",
-     "modul": "50",
-     "tip": "formula",
-     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Care este formula cariotipului masculin în mozaic Edwards cu o linie normală și una cu +18 liber?",
-     "raspuns": "46,XY/47,XY,+18",
-     "variante": [
-      "46,XX/47,XX,+18",
-      "46,XY/47,XY,+13",
-      "46,XY/47,XY,+21"
-     ],
-     "context": "Cele două linii masculine tipărite sunt 46,XY și 47,XY,+18.",
-     "accepta": [
-      "47,XY,+18/46,XY"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-072",
-     "modul": "50",
-     "tip": "lista",
-     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
-     "leg": "t:trisomie partiala",
-     "intrebare": "Ce două tipuri de remanieri sunt asociate în text cu trisomia 18 parțială moștenită?",
-     "raspuns": "inversie, translocație",
-     "variante": [
-      "inversie, deleție",
-      "translocație, izocromozom",
-      "deleție, izocromozom"
-     ],
-     "context": "Textul enumeră inversia și translocația ca anomalii structurale parentale."
-    },
-    {
-     "id": "gen-pascanu-c4-073",
-     "modul": "50",
-     "tip": "lista",
-     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Care sunt cele două degete care le acoperă pe celelalte în poziția caracteristică a mâinii în Edwards?",
-     "raspuns": "2, 5",
-     "variante": [
-      "3, 4",
-      "2, 4",
-      "3, 5"
-     ],
-     "context": "În pumnul încleștat, degetele 2 și 5 trec peste 3 și 4.",
-     "accepta": [
-      "II, V",
-      "degetele 2 și 5"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-074",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 50 (PDF 53)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Ce proporție dintre copiii cu Edwards supraviețuiește până la un an, în ediția 2005?",
-     "raspuns": "5–10%",
-     "variante": [
-      "1–5%",
-      "10–15%",
-      "15–20%"
-     ],
-     "context": "P. 50 dă 5–10% supraviețuire până la un an.",
-     "nota": "Estimare didactică din 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-075",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 50 (PDF 53)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Ce risc de recurență atribuie cartea trisomiei 18 libere?",
-     "raspuns": "1%",
-     "variante": [
-      "0,1%",
-      "5%",
-      "10%"
-     ],
-     "context": "Secțiunea Edwards menționează 1% pentru forma liberă și un risc crescut în unele forme parțiale.",
-     "nota": "Estimare didactică din 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-076",
-     "modul": "50",
-     "tip": "lista",
-     "sursa": "Pascanu 2005, p. 50 (PDF 53)",
-     "leg": "t:diagnostic prenatal",
-     "intrebare": "Care sunt cele două metode de screening prenatal pentru Edwards menționate în carte?",
-     "raspuns": "ecografie, triplu test",
-     "variante": [
-      "ecografie, cariotip",
-      "triplu test, cariotip",
-      "triplu test, amniocenteză"
-     ],
-     "context": "Ecografia sau triplul test fac screeningul, iar confirmarea merge prin citogenetică.",
-     "accepta": [
-      "ecografia, triplul test"
-     ],
-     "nota": "Ghidul SMFM #74 identifică cfDNA drept screeningul cel mai sensibil și specific pentru aneuploidiile comune: https://doi.org/10.1002/pmf2.70139."
-    },
-    {
-     "id": "gen-pascanu-c4-077",
-     "modul": "50",
-     "tip": "lista",
-     "sursa": "Pascanu 2005, p. 50 (PDF 53)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Ce două entități enumeră cartea în diagnosticul diferențial pentru Edwards?",
-     "raspuns": "CHARGE, artrogripoză",
-     "variante": [
-      "CHARGE, sindromul Zellweger",
-      "artrogripoză, sindromul Patau",
-      "sindromul Beckwith-Wiedemann, sindromul Zellweger"
-     ],
-     "context": "Diagnosticul diferențial numește asocierea CHARGE și artrogripoza.",
-     "accepta": [
-      "asociația CHARGE, artrogripoză",
-      "sindromul CHARGE, artrogripoză"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-078",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
-     "leg": "t:haploid",
-     "intrebare": "Câți cromozomi cuprinde setul haploid la om, la p. 41?",
-     "raspuns": "23 cromozomi",
-     "variante": [
-      "22 cromozomi",
-      "24 cromozomi",
-      "46 cromozomi"
-     ],
-     "context": "Cartea indică n = 23 pentru un set complet.",
-     "accepta": [
-      "23 de cromozomi"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-079",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
-     "leg": "t:diploid",
-     "intrebare": "Câți cromozomi cuprinde complementul diploid uman normal, la p. 41?",
-     "raspuns": "46 cromozomi",
-     "variante": [
-      "44 cromozomi",
-      "45 cromozomi",
-      "47 cromozomi"
-     ],
-     "context": "Cartea indică 2n = 46 pentru complementul diploid.",
-     "accepta": [
-      "46 de cromozomi"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c4-080",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul down",
-     "intrebare": "Ce prevalență are trisomia 21 la vârsta maternă de 15–19 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:1600",
-     "variante": [
-      "1:1400",
-      "1:17000",
-      "1:33000"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 15–19 de ani: trisomie 21 — 1:1600, trisomie 18 — 1:17000, trisomie 13 — 1:33000.",
-     "accepta": [
-      "1/1600",
-      "1 la 1600"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-081",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Ce prevalență are trisomia 18 la vârsta maternă de 15–19 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:17000",
-     "variante": [
-      "1:14000",
-      "1:33000",
-      "1:1600"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 15–19 de ani: trisomie 21 — 1:1600, trisomie 18 — 1:17000, trisomie 13 — 1:33000.",
-     "accepta": [
-      "1/17000",
-      "1 la 17000"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-082",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Ce prevalență are trisomia 13 la vârsta maternă de 15–19 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:33000",
-     "variante": [
-      "1:25000",
-      "1:1600",
-      "1:17000"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 15–19 de ani: trisomie 21 — 1:1600, trisomie 18 — 1:17000, trisomie 13 — 1:33000.",
-     "accepta": [
-      "1/33000",
-      "1 la 33000"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-083",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul down",
-     "intrebare": "Ce prevalență are trisomia 21 la vârsta maternă de 20–24 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:1400",
-     "variante": [
-      "1:1600",
-      "1:14000",
-      "1:25000"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 20–24 de ani: trisomie 21 — 1:1400, trisomie 18 — 1:14000, trisomie 13 — 1:25000.",
-     "accepta": [
-      "1/1400",
-      "1 la 1400"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-084",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Ce prevalență are trisomia 18 la vârsta maternă de 20–24 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:14000",
-     "variante": [
-      "1:17000",
-      "1:25000",
-      "1:1400"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 20–24 de ani: trisomie 21 — 1:1400, trisomie 18 — 1:14000, trisomie 13 — 1:25000.",
-     "accepta": [
-      "1/14000",
-      "1 la 14000"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-085",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Ce prevalență are trisomia 13 la vârsta maternă de 20–24 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:25000",
-     "variante": [
-      "1:33000",
-      "1:1400",
-      "1:14000"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 20–24 de ani: trisomie 21 — 1:1400, trisomie 18 — 1:14000, trisomie 13 — 1:25000.",
-     "accepta": [
-      "1/25000",
-      "1 la 25000"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-086",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul down",
-     "intrebare": "Ce prevalență are trisomia 21 la vârsta maternă de 25–29 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:1100",
-     "variante": [
-      "1:1400",
-      "1:11000",
-      "1:20000"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 25–29 de ani: trisomie 21 — 1:1100, trisomie 18 — 1:11000, trisomie 13 — 1:20000.",
-     "accepta": [
-      "1/1100",
-      "1 la 1100"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-087",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Ce prevalență are trisomia 18 la vârsta maternă de 25–29 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:11000",
-     "variante": [
-      "1:14000",
-      "1:20000",
-      "1:1100"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 25–29 de ani: trisomie 21 — 1:1100, trisomie 18 — 1:11000, trisomie 13 — 1:20000.",
-     "accepta": [
-      "1/11000",
-      "1 la 11000"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-088",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Ce prevalență are trisomia 13 la vârsta maternă de 25–29 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:20000",
-     "variante": [
-      "1:25000",
-      "1:1100",
-      "1:11000"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 25–29 de ani: trisomie 21 — 1:1100, trisomie 18 — 1:11000, trisomie 13 — 1:20000.",
-     "accepta": [
-      "1/20000",
-      "1 la 20000"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-089",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul down",
-     "intrebare": "Ce prevalență are trisomia 21 la vârsta maternă de 30–34 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:700",
-     "variante": [
-      "1:1100",
-      "1:7100",
-      "1:14000"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 30–34 de ani: trisomie 21 — 1:700, trisomie 18 — 1:7100, trisomie 13 — 1:14000.",
-     "accepta": [
-      "1/700",
-      "1 la 700"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-090",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Ce prevalență are trisomia 18 la vârsta maternă de 30–34 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:7100",
-     "variante": [
-      "1:11000",
-      "1:14000",
-      "1:700"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 30–34 de ani: trisomie 21 — 1:700, trisomie 18 — 1:7100, trisomie 13 — 1:14000.",
-     "accepta": [
-      "1/7100",
-      "1 la 7100"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-091",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Ce prevalență are trisomia 13 la vârsta maternă de 30–34 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:14000",
-     "variante": [
-      "1:20000",
-      "1:700",
-      "1:7100"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 30–34 de ani: trisomie 21 — 1:700, trisomie 18 — 1:7100, trisomie 13 — 1:14000.",
-     "accepta": [
-      "1/14000",
-      "1 la 14000"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-092",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul down",
-     "intrebare": "Ce prevalență are trisomia 21 la vârsta maternă de 35–39 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:240",
-     "variante": [
-      "1:700",
-      "1:2400",
-      "1:4800"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 35–39 de ani: trisomie 21 — 1:240, trisomie 18 — 1:2400, trisomie 13 — 1:4800.",
-     "accepta": [
-      "1/240",
-      "1 la 240"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-093",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Ce prevalență are trisomia 18 la vârsta maternă de 35–39 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:2400",
-     "variante": [
-      "1:7100",
-      "1:4800",
-      "1:240"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 35–39 de ani: trisomie 21 — 1:240, trisomie 18 — 1:2400, trisomie 13 — 1:4800.",
-     "accepta": [
-      "1/2400",
-      "1 la 2400"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-094",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Ce prevalență are trisomia 13 la vârsta maternă de 35–39 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:4800",
-     "variante": [
-      "1:14000",
-      "1:240",
-      "1:2400"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 35–39 de ani: trisomie 21 — 1:240, trisomie 18 — 1:2400, trisomie 13 — 1:4800.",
-     "accepta": [
-      "1/4800",
-      "1 la 4800"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-095",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul down",
-     "intrebare": "Ce prevalență are trisomia 21 la vârsta maternă de 40–44 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:70",
-     "variante": [
-      "1:240",
-      "1:700",
-      "1:1600"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 40–44 de ani: trisomie 21 — 1:70, trisomie 18 — 1:700, trisomie 13 — 1:1600.",
-     "accepta": [
-      "1/70",
-      "1 la 70"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-096",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Ce prevalență are trisomia 18 la vârsta maternă de 40–44 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:700",
-     "variante": [
-      "1:2400",
-      "1:1600",
-      "1:70"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 40–44 de ani: trisomie 21 — 1:70, trisomie 18 — 1:700, trisomie 13 — 1:1600.",
-     "accepta": [
-      "1/700",
-      "1 la 700"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-097",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Ce prevalență are trisomia 13 la vârsta maternă de 40–44 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:1600",
-     "variante": [
-      "1:4800",
-      "1:70",
-      "1:700"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 40–44 de ani: trisomie 21 — 1:70, trisomie 18 — 1:700, trisomie 13 — 1:1600.",
-     "accepta": [
-      "1/1600",
-      "1 la 1600"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-098",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul down",
-     "intrebare": "Ce prevalență are trisomia 21 la vârsta maternă de 45–49 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:20",
-     "variante": [
-      "1:70",
-      "1:650",
-      "1:1500"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 45–49 de ani: trisomie 21 — 1:20, trisomie 18 — 1:650, trisomie 13 — 1:1500.",
-     "accepta": [
-      "1/20",
-      "1 la 20"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-099",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul edwards",
-     "intrebare": "Ce prevalență are trisomia 18 la vârsta maternă de 45–49 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:650",
-     "variante": [
-      "1:700",
-      "1:1500",
-      "1:20"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 45–49 de ani: trisomie 21 — 1:20, trisomie 18 — 1:650, trisomie 13 — 1:1500.",
-     "accepta": [
-      "1/650",
-      "1 la 650"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
-     "id": "gen-pascanu-c4-100",
-     "modul": "50",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
-     "leg": "t:sindromul patau",
-     "intrebare": "Ce prevalență are trisomia 13 la vârsta maternă de 45–49 de ani, în tabelul 2 din Pașcanu 2005?",
-     "raspuns": "1:1500",
-     "variante": [
-      "1:1600",
-      "1:20",
-      "1:650"
-     ],
-     "context": "Tabelul 2 dă la vârsta de 45–49 de ani: trisomie 21 — 1:20, trisomie 18 — 1:650, trisomie 13 — 1:1500.",
-     "accepta": [
-      "1/1500",
-      "1 la 1500"
-     ],
-     "nota": "Valoare istorică din tabelul ediției 2005."
-    },
-    {
      "id": "pascanu2005-turner-incidenta",
      "modul": "51",
      "tip": "valoare",
@@ -9567,111 +7761,6 @@
      "sursa": "Pașcanu 2005, p. 127"
     },
     {
-     "id": "pascanu2005-c11-d1",
-     "modul": "69",
-     "tip": "valoare",
-     "intrebare": "Ce lungime au situsurile de restricție recunoscute de enzimele de restricție?",
-     "raspuns": "4–8 bp",
-     "variante": [
-      "15–25 bp",
-      "100–500 bp",
-      "1–2 bp"
-     ],
-     "leg": "t:situs de restrictie",
-     "context": "Enzimele de restricție recunosc specific secvențe scurte de nucleotide denumite situsuri de restricție (4–8 bp).",
-     "sursa": "Pașcanu 2005, p. 130"
-    },
-    {
-     "id": "pascanu2005-c11-d2",
-     "modul": "69",
-     "tip": "formula",
-     "intrebare": "Care este secvența situsului de restricție recunoscut și tăiat de enzima Eco RI?",
-     "raspuns": "5'-G|AATTC-3'",
-     "variante": [
-      "5'-GGA|TCC-3'",
-      "5'-AAG|CTT-3'",
-      "5'-CTGCA|G-3'"
-     ],
-     "leg": "t:enzima de restrictie",
-     "context": "Eco RI secționează decalat secvența 5'-G|AATTC-3' / 3'-CTTAA|G-5'.",
-     "sursa": "Pașcanu 2005, p. 131"
-    },
-    {
-     "id": "pascanu2005-c11-d3",
-     "modul": "69",
-     "tip": "valoare",
-     "intrebare": "Ce lungime au amorsele (primerii) utilizate în metoda PCR?",
-     "raspuns": "15–25 pb",
-     "variante": [
-      "4–8 pb",
-      "50–60 pb",
-      "100–200 pb"
-     ],
-     "leg": "t:amorsa",
-     "context": "Amorsele (primerii) sunt oligonucleotide de 15–25 pb complementare cu cele două capete 3' ale secvenței de amplificat.",
-     "sursa": "Pașcanu 2005, p. 131"
-    },
-    {
-     "id": "pascanu2005-c11-d4",
-     "modul": "69",
-     "tip": "nume",
-     "intrebare": "Din ce bacterie termofilă este obținută Taq polimeraza utilizată în PCR?",
-     "raspuns": "Thermus aquaticus",
-     "variante": [
-      "Escherichia coli",
-      "Bacillus subtilis",
-      "Streptomyces albus"
-     ],
-     "leg": "t:taq polimeraza",
-     "context": "Taq polimeraza este o ADN-polimerază termorezistentă obținută din bacteria termofilă Thermus aquaticus.",
-     "sursa": "Pașcanu 2005, p. 131"
-    },
-    {
-     "id": "pascanu2005-c11-d5",
-     "modul": "69",
-     "tip": "valoare",
-     "intrebare": "La ce temperatură are loc denaturarea termică într-un ciclu PCR?",
-     "raspuns": "95 °C",
-     "variante": [
-      "50–60 °C",
-      "72 °C",
-      "37 °C"
-     ],
-     "leg": "t:pcr",
-     "context": "Prima etapă a unui ciclu PCR este denaturarea termică la 95 °C a moleculelor de ADN.",
-     "sursa": "Pașcanu 2005, p. 133"
-    },
-    {
-     "id": "pascanu2005-c11-d6",
-     "modul": "69",
-     "tip": "valoare",
-     "intrebare": "În ce interval de temperatură are loc hibridizarea amorselor într-un ciclu PCR?",
-     "raspuns": "50–60 °C",
-     "variante": [
-      "72 °C",
-      "95 °C",
-      "35–42 °C"
-     ],
-     "leg": "t:pcr",
-     "context": "Hibridizarea amorselor aflate în exces cu capetele 3' ale lanțurilor monocatenare se produce la 50–60 °C.",
-     "sursa": "Pașcanu 2005, p. 133"
-    },
-    {
-     "id": "pascanu2005-c11-d7",
-     "modul": "69",
-     "tip": "valoare",
-     "intrebare": "La ce temperatură are loc polimerizarea nucleotidelor într-un ciclu PCR?",
-     "raspuns": "72 °C",
-     "variante": [
-      "50–60 °C",
-      "95 °C",
-      "65 °C"
-     ],
-     "leg": "t:pcr",
-     "context": "Polimerizarea nucleotidelor în ciclul PCR are loc la 72 °C.",
-     "sursa": "Pașcanu 2005, p. 133"
-    },
-    {
      "id": "pascanu2005-c11-d8",
      "modul": "70",
      "tip": "valoare",
@@ -9895,36 +7984,6 @@
      "leg": "t:northern blotting",
      "context": "Studiul direct al ARNm folosește RT-PCR și Northern blotting, fiind mult mai dificil deoarece ARN-ul este foarte sensibil la acțiunea ARN-azelor.",
      "sursa": "Pașcanu 2005, p. 144"
-    },
-    {
-     "id": "pascanu2005-c11-d23",
-     "modul": "50",
-     "tip": "valoare",
-     "intrebare": "Ce dimensiuni au fragmentul normal și cel cu deleția ΔF508 din exonul 10 al genei CFTR?",
-     "raspuns": "50 bp vs 47 bp",
-     "variante": [
-      "100 bp vs 90 bp",
-      "50 bp vs 44 bp",
-      "47 bp vs 50 bp"
-     ],
-     "leg": "t:deletie",
-     "context": "Deleția ΔF508 din exonul 10 al genei CFTR scurtează fragmentul normal de 50 bp la 47 bp.",
-     "sursa": "Pașcanu 2005, p. 146"
-    },
-    {
-     "id": "pascanu2005-c11-d24",
-     "modul": "50",
-     "tip": "valoare",
-     "intrebare": "Ce proporție din cazurile de fibroză chistică este cauzată de deleția ΔF508 în exonul 10 al genei CFTR?",
-     "raspuns": "peste 70%",
-     "variante": [
-      "aproximativ 25%",
-      "aproximativ 50%",
-      "peste 95%"
-     ],
-     "leg": "t:deletie",
-     "context": "Fibroza chistică este cauzată în peste 70% din cazuri de o deleție în exonul 10 al genei CFTR care determină apariția ΔF508.",
-     "sursa": "Pașcanu 2005, p. 146"
     },
     {
      "id": "pascanu2005-c12-d1",
@@ -10570,6 +8629,1947 @@
      "leg": "t:boala scheie",
      "context": "Boala Scheie, forma mai puțin severă a MPZ I fără afectare a sistemului nervos central, are prevalența de 1:500 000.",
      "sursa": "Pașcanu 2005, p. 164"
+    },
+    {
+     "id": "gen-pascanu-c4-001",
+     "modul": "50",
+     "tip": "lista",
+     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+     "leg": "t:mutatie nucleara",
+     "intrebare": "Care sunt cele două categorii după compartimentul materialului genetic, în clasificarea Pașcanu?",
+     "raspuns": "nucleare, mitocondriale",
+     "variante": [
+      "genice, genomiale",
+      "omogene, în mozaic",
+      "autozomale, gonozomale"
+     ],
+     "context": "Clasificarea după locul materialului genetic distinge nucleul de mitocondrii."
+    },
+    {
+     "id": "gen-pascanu-c4-002",
+     "modul": "50",
+     "tip": "lista",
+     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+     "leg": "t:mutatie",
+     "intrebare": "Care sunt cele trei clase după întinderea modificării materialului genetic nuclear, la Pașcanu?",
+     "raspuns": "genice, cromozomiale, genomiale",
+     "variante": [
+      "nucleare, mitocondriale, cromozomiale",
+      "omogene, în mozaic, genomiale",
+      "punctiforme, structurale, mitocondriale"
+     ],
+     "context": "Scara modificării separă gena, structura cromozomului și numărul cromozomilor."
+    },
+    {
+     "id": "gen-pascanu-c4-003",
+     "modul": "50",
+     "tip": "lista",
+     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+     "leg": "t:anomalii cromozomiale",
+     "intrebare": "Ce două clase de mutații reunește cartea sub denumirea de anomalii cromozomiale?",
+     "raspuns": "cromozomiale, genomiale",
+     "variante": [
+      "genice, cromozomiale",
+      "genice, genomiale",
+      "nucleare, mitocondriale"
+     ],
+     "context": "Denumirea generală reunește anomaliile structurale și de număr."
+    },
+    {
+     "id": "gen-pascanu-c4-004",
+     "modul": "50",
+     "tip": "lista",
+     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+     "leg": "t:mutatie omogena",
+     "intrebare": "Care sunt cele două categorii de mutații după distribuția în celulele organismului, în carte?",
+     "raspuns": "omogene, în mozaic",
+     "variante": [
+      "genice, cromozomiale",
+      "autozomale, gonozomale",
+      "nucleare, mitocondriale"
+     ],
+     "context": "Distribuția diferențiază afectarea tuturor celulelor de afectarea anumitor linii.",
+     "accepta": [
+      "omogene, mozaicate"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-005",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+     "leg": "t:mutatie genomiala",
+     "intrebare": "La cât estimează Pașcanu 2005 frecvența mutațiilor genomiale pe diviziune?",
+     "raspuns": "10⁻²/diviziune",
+     "variante": [
+      "10⁻⁴/diviziune",
+      "10⁻⁵/diviziune",
+      "10⁻⁶/diviziune"
+     ],
+     "context": "Cartea indică 10 la puterea −2 pe diviziune pentru clasa genomială.",
+     "accepta": [
+      "10^-2/diviziune",
+      "10^-2 pe diviziune",
+      "10⁻² pe diviziune"
+     ],
+     "nota": "Ordin de mărime citat din ediția 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-006",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+     "leg": "t:mutatie cromozomiala",
+     "intrebare": "La cât estimează Pașcanu 2005 frecvența mutațiilor cromozomiale structurale pe diviziune?",
+     "raspuns": "10⁻⁴/diviziune",
+     "variante": [
+      "10⁻²/diviziune",
+      "10⁻⁵/diviziune",
+      "10⁻⁶/diviziune"
+     ],
+     "context": "Cartea indică 10 la puterea −4 pe diviziune pentru clasa cromozomială structurală.",
+     "accepta": [
+      "10^-4/diviziune",
+      "10^-4 pe diviziune",
+      "10⁻⁴ pe diviziune"
+     ],
+     "nota": "Ordin de mărime citat din ediția 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-007",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+     "leg": "t:mutatie genica",
+     "intrebare": "La cât estimează Pașcanu 2005 frecvența mutațiilor genice pe locus și pe generație?",
+     "raspuns": "10⁻⁶/locus/generație",
+     "variante": [
+      "10⁻²/locus/generație",
+      "10⁻⁴/locus/generație",
+      "10⁻⁵/locus/generație"
+     ],
+     "context": "Cartea indică 10 la puterea −6 pe locus pe generație.",
+     "accepta": [
+      "10^-6/locus/generație",
+      "10^-6 pe locus pe generație",
+      "10⁻⁶ pe locus pe generație"
+     ],
+     "nota": "Ordin de mărime citat din ediția 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-008",
+     "modul": "50",
+     "tip": "lista",
+     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+     "leg": "t:poliploidie",
+     "intrebare": "Care sunt cele două poliploidii umane identificate în descrierea Pașcanu 2005?",
+     "raspuns": "triploidie, tetraploidie",
+     "variante": [
+      "diploidie, triploidie",
+      "trisomie, tetrasomie",
+      "tetraploidie, pentaploidie"
+     ],
+     "context": "Cartea menționează triploidia și tetraploidia în specia umană."
+    },
+    {
+     "id": "gen-pascanu-c4-009",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+     "leg": "t:triploidie",
+     "intrebare": "Câți cromozomi are complementul triploid uman?",
+     "raspuns": "69 cromozomi",
+     "variante": [
+      "46 cromozomi",
+      "70 cromozomi",
+      "92 cromozomi"
+     ],
+     "context": "Triploidia are 3n = 69 de cromozomi.",
+     "accepta": [
+      "69 de cromozomi"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-010",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+     "leg": "t:tetraploidie",
+     "intrebare": "Câți cromozomi are complementul tetraploid uman?",
+     "raspuns": "92 cromozomi",
+     "variante": [
+      "69 cromozomi",
+      "90 cromozomi",
+      "94 cromozomi"
+     ],
+     "context": "Tetraploidia are 4n = 92 de cromozomi.",
+     "accepta": [
+      "92 de cromozomi"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-011",
+     "modul": "50",
+     "tip": "nume",
+     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+     "leg": "t:triploidie",
+     "intrebare": "Care este eroarea de fecundare dată de Pașcanu drept cauza cea mai frecventă a triploidiei?",
+     "raspuns": "dispermie",
+     "variante": [
+      "diginie",
+      "endoreduplicare",
+      "nondisjuncție mitotică"
+     ],
+     "context": "În schema cărții două contribuții spermatice și un complement ovular dau trei seturi."
+    },
+    {
+     "id": "gen-pascanu-c4-012",
+     "modul": "50",
+     "tip": "nume",
+     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
+     "leg": "t:tetraploidie",
+     "intrebare": "Ce eroare a primei mitoze zigotice este asociată în carte cu tetraploidia?",
+     "raspuns": "endoreduplicare",
+     "variante": [
+      "întârziere anafazică",
+      "nondisjuncție cromatidiană",
+      "mitoză multipolară"
+     ],
+     "context": "Cartea atribuie de obicei tetraploidia endoreduplicării la prima diviziune."
+    },
+    {
+     "id": "gen-pascanu-c4-013",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
+     "leg": "t:monosomie",
+     "intrebare": "Care este formula numerică a complementului somatic cu un cromozom lipsă, în clasificarea Pașcanu?",
+     "raspuns": "2n−1",
+     "variante": [
+      "n−1",
+      "2n−2",
+      "2n+1"
+     ],
+     "context": "Cartea scrie monosomia 2n−1. N−1 este formula gametului cu un cromozom lipsă."
+    },
+    {
+     "id": "gen-pascanu-c4-014",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
+     "leg": "t:trisomie",
+     "intrebare": "Care este formula numerică a complementului somatic cu un singur cromozom suplimentar?",
+     "raspuns": "2n+1",
+     "variante": [
+      "n+1",
+      "2n+2",
+      "3n"
+     ],
+     "context": "Cartea scrie trisomia 2n+1; 3n adaugă un set complet."
+    },
+    {
+     "id": "gen-pascanu-c4-015",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
+     "leg": "t:tetrasomie",
+     "intrebare": "Care este formula numerică generală pentru tetrasomie în clasificarea Pașcanu?",
+     "raspuns": "2n+2",
+     "variante": [
+      "2n+1",
+      "4n",
+      "2n+3"
+     ],
+     "context": "Două copii suplimentare ale cromozomului disting tetrasomia de tetraploidie."
+    },
+    {
+     "id": "gen-pascanu-c4-016",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
+     "leg": "t:pentasomie",
+     "intrebare": "Care este formula numerică generală pentru pentasomie în clasificarea Pașcanu?",
+     "raspuns": "2n+3",
+     "variante": [
+      "2n+2",
+      "3n",
+      "5n"
+     ],
+     "context": "Trei copii suplimentare față de numărul diploid dau formula tipărită."
+    },
+    {
+     "id": "gen-pascanu-c4-017",
+     "modul": "50",
+     "tip": "nume",
+     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
+     "leg": "t:monosomie",
+     "intrebare": "Care cromozom poate prezenta monosomie viabilă la om, conform capitolului?",
+     "raspuns": "X",
+     "variante": [
+      "Y",
+      "21",
+      "18"
+     ],
+     "context": "Monosomia X este exemplul viabil enumerat la p. 42.",
+     "accepta": [
+      "cromozomul X"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-018",
+     "modul": "50",
+     "tip": "lista",
+     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
+     "leg": "t:trisomie",
+     "intrebare": "Ce patru autozomi apar ca excepții în lista tipărită a trisomiilor complete, Pașcanu 2005?",
+     "raspuns": "21, 18, 13, 8",
+     "variante": [
+      "21, 18, 13, 9",
+      "21, 18, 16, 8",
+      "21, 13, 14, 8"
+     ],
+     "context": "Lista ediției 2005 include cromozomii 21, 18, 13 și 8.",
+     "nota": "Pentru cromozomul 8, forma completă omogenă este neviabilă, iar forma în mozaic poate fi viabilă. Încredere ridicată: MedlinePlus Genetics, Chromosome 8, https://medlineplus.gov/genetics/chromosome/8/."
+    },
+    {
+     "id": "gen-pascanu-c4-019",
+     "modul": "50",
+     "tip": "lista",
+     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
+     "leg": "t:trisomie",
+     "intrebare": "Care sunt cele trei trisomii gonozomiale enumerate între excepțiile de viabilitate din carte?",
+     "raspuns": "XXX, XXY, XYY",
+     "variante": [
+      "XXX, XXYY, XXXY",
+      "XXX, XYY, XXXX",
+      "XXY, XYY, XXXY"
+     ],
+     "context": "Cele trei formule tipărite pentru trisomiile cromozomilor sexuali sunt XXX, XXY și XYY."
+    },
+    {
+     "id": "gen-pascanu-c4-020",
+     "modul": "50",
+     "tip": "nume",
+     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
+     "leg": "t:pentasomie",
+     "intrebare": "În ce grup de cromozomi sunt descrise tetrasomiile și pentasomiile umane în ediția 2005?",
+     "raspuns": "cromozomii sexuali",
+     "variante": [
+      "autozomii acrocentrici",
+      "autozomii din grupa D",
+      "autozomii din grupa E"
+     ],
+     "context": "Cartea limitează aceste două clase la cromozomii sexuali.",
+     "accepta": [
+      "gonozomii",
+      "heterozomii",
+      "cromozomii gonozomali"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-021",
+     "modul": "50",
+     "tip": "lista",
+     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
+     "leg": "t:intarziere anafazica (in meioza)",
+     "intrebare": "În care două diviziuni meiotice poate apărea întârzierea anafazică? Scrie numeralele romane.",
+     "raspuns": "I, II",
+     "variante": [
+      "I, mitoza postzigotică",
+      "II, mitoza postzigotică",
+      "I, prima mitoză zigotică"
+     ],
+     "context": "Întârzierea anafazică este menționată pentru ambele diviziuni meiotice."
+    },
+    {
+     "id": "gen-pascanu-c4-022",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
+     "leg": "t:nondisjunctie cromozomiala",
+     "intrebare": "Ce proporție din cazurile de trisomie 21 este atribuită meiozei I la p. 42?",
+     "raspuns": "aproape 75%",
+     "variante": [
+      "aproape 50%",
+      "aproape 90%",
+      "aproape 95%"
+     ],
+     "context": "Cifra pentru prima diviziune este aproape 75% dintre cazurile de trisomie 21.",
+     "accepta": [
+      "75%",
+      "≈75%",
+      "aproximativ 75%"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-023",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
+     "leg": "t:aneuploidie",
+     "intrebare": "Ce proporție dintre trisomiile viabile are origine maternă în estimarea ediției 2005?",
+     "raspuns": "90–95%",
+     "variante": [
+      "75–80%",
+      "80–85%",
+      "95–99%"
+     ],
+     "context": "Intervalul de 90–95% se aplică originii materne a trisomiilor viabile în pasaj."
+    },
+    {
+     "id": "gen-pascanu-c4-024",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
+     "leg": "t:monosomie",
+     "intrebare": "Ce proporție de origine paternă este indicată în carte pentru monosomia X?",
+     "raspuns": "peste 50%",
+     "variante": [
+      "sub 50%",
+      "75–90%",
+      "100%"
+     ],
+     "context": "Monosomia X este excepția pentru care textul menționează peste jumătate cazuri de origine paternă.",
+     "accepta": [
+      ">50%"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-025",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
+     "leg": "t:trisomie",
+     "intrebare": "Ce proporție de origine paternă atribuie Pașcanu trisomiei XYY?",
+     "raspuns": "100%",
+     "variante": [
+      "50%",
+      "75%",
+      "95%"
+     ],
+     "context": "În pasaj, trisomia XYY este 100% de origine paternă."
+    },
+    {
+     "id": "gen-pascanu-c4-026",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 42 (PDF 45)",
+     "leg": "t:salvarea trisomiei",
+     "intrebare": "Ce formulă numerică are mozaicul după pierderea cromozomului suplimentar dintr-o parte a unei populații 2n+1?",
+     "raspuns": "2n+1/2n",
+     "variante": [
+      "2n−1/2n",
+      "2n+1/2n−1",
+      "2n+2/2n+1"
+     ],
+     "context": "Linia corectată revine la 2n, iar cealaltă păstrează trisomia.",
+     "accepta": [
+      "2n/2n+1"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-027",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
+     "leg": "t:sindromul down",
+     "intrebare": "Care este intervalul incidenței Down la născuții vii în ediția 2005?",
+     "raspuns": "1/650–1/800",
+     "variante": [
+      "1/3000–1/8000",
+      "1/5000–1/20000",
+      "1/450–1/650"
+     ],
+     "context": "Cartea oferă 1/650–1/800 la nou-născuții vii.",
+     "accepta": [
+      "1:650–1:800"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-028",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
+     "leg": "t:sindromul down",
+     "intrebare": "Care este raportul masculin:feminin pentru sindromul Down, în carte?",
+     "raspuns": "3:2",
+     "variante": [
+      "2:3",
+      "4:1",
+      "1:4"
+     ],
+     "context": "Cartea indică predominanță masculină și raportul 3:2."
+    },
+    {
+     "id": "gen-pascanu-c4-029",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
+     "leg": "t:sindromul down",
+     "intrebare": "Ce procent dintre cazurile Down este atribuit formei libere la p. 43?",
+     "raspuns": "92%",
+     "variante": [
+      "90%",
+      "95%",
+      "97%"
+     ],
+     "context": "Forma liberă are 92% în distribuția Pașcanu 2005.",
+     "nota": "Estimarea ține de ediție. Ghidul AAP 2022 indică aproximativ 96% pentru forma liberă: https://doi.org/10.1542/peds.2022-057010."
+    },
+    {
+     "id": "gen-pascanu-c4-030",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
+     "leg": "t:sindromul down",
+     "intrebare": "Ce procent dintre cazurile Down este atribuit mozaicismului la p. 43?",
+     "raspuns": "3%",
+     "variante": [
+      "1%",
+      "5%",
+      "8%"
+     ],
+     "context": "Mozaicul are 3% în distribuția Pașcanu 2005.",
+     "nota": "Ghidul AAP 2022 indică aproximativ 1–2% pentru mozaic: https://doi.org/10.1542/peds.2022-057010."
+    },
+    {
+     "id": "gen-pascanu-c4-031",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
+     "leg": "t:sindromul down",
+     "intrebare": "Ce procent dintre cazurile Down este atribuit translocației robertsoniene la p. 43?",
+     "raspuns": "5%",
+     "variante": [
+      "2%",
+      "3%",
+      "8%"
+     ],
+     "context": "Forma prin translocație are 5% în distribuția Pașcanu 2005.",
+     "nota": "Ghidul AAP 2022 descrie circa 3–4% pentru translocație dezechilibrată, aproximativ trei sferturi dintre translocații fiind de novo: https://doi.org/10.1542/peds.2022-057010."
+    },
+    {
+     "id": "gen-pascanu-c4-032",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
+     "leg": "t:sindromul down",
+     "intrebare": "Care este formula cariotipului feminin cu trisomie 21 liberă în carte?",
+     "raspuns": "47,XX,+21",
+     "variante": [
+      "47,XY,+21",
+      "46,XX,+21",
+      "47,XX,+18"
+     ],
+     "context": "Un cromozom 21 liber suplimentar duce la 47,XX,+21.",
+     "accepta": [
+      "47XX+21"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-033",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
+     "leg": "t:sindromul down",
+     "intrebare": "Care este formula cariotipului feminin în mozaic Down cu o linie normală și una cu o copie 21 liberă?",
+     "raspuns": "46,XX/47,XX,+21",
+     "variante": [
+      "46,XY/47,XY,+21",
+      "46,XX/47,XX,+18",
+      "45,X/47,XX,+21"
+     ],
+     "context": "În carte cele două linii feminine sunt 46,XX și 47,XX,+21.",
+     "accepta": [
+      "47,XX,+21/46,XX"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-034",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
+     "leg": "t:sindromul down",
+     "intrebare": "Care este formula cariotipului masculin în mozaic Down cu o linie normală și una cu o copie 21 liberă?",
+     "raspuns": "46,XY/47,XY,+21",
+     "variante": [
+      "46,XX/47,XX,+21",
+      "46,XY/47,XY,+13",
+      "46,XY/47,XY,+18"
+     ],
+     "context": "În carte cele două linii masculine sunt 46,XY și 47,XY,+21.",
+     "accepta": [
+      "47,XY,+21/46,XY"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-035",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
+     "leg": "t:translocatie robertsoniana",
+     "intrebare": "Cum notează ediția 2005 exemplul de cariotip feminin Down prin translocație robertsoniană între 14q și 21q?",
+     "raspuns": "46,XX,t(14q;21q)",
+     "variante": [
+      "46,XY,t(14q;21q)",
+      "47,XX,t(14q;21q)",
+      "46,XX,t(13q;21q)"
+     ],
+     "context": "Exemplul cu materialul 21 pe un cromozom derivat are totalul tipărit 46 și notația istorică t(14q;21q).",
+     "nota": "Se cere notația exactă a ediției 2005. Nomenclatura raportului clinic actual poate fi diferită."
+    },
+    {
+     "id": "gen-pascanu-c4-036",
+     "modul": "50",
+     "tip": "nume",
+     "sursa": "Pascanu 2005, p. 43 (PDF 46)",
+     "leg": "t:dscr",
+     "intrebare": "În ce bandă localizează Pașcanu 2005 regiunea critică din sindromul Down?",
+     "raspuns": "21q22",
+     "variante": [
+      "21q21",
+      "21p22",
+      "22q21"
+     ],
+     "context": "Cartea localizează DSCR în banda 21q22.",
+     "nota": "Corelațiile genotip–fenotip la pacienți cu trisomie segmentară susțin contribuția mai multor regiuni: https://pmc.ncbi.nlm.nih.gov/articles/PMC2986205/."
+    },
+    {
+     "id": "gen-pascanu-c4-037",
+     "modul": "50",
+     "tip": "lista",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul down",
+     "intrebare": "Ce trei semne de la mână sunt enumerate ca modificări ale degetelor și palmei în tabloul Down?",
+     "raspuns": "brahidactilie, clinodactilie, plică palmară transversală unică",
+     "variante": [
+      "brahidactilie, polidactilie postaxială, plică palmară transversală unică",
+      "brahidactilie, polidactilie postaxială, hipoplazie unghială",
+      "clinodactilie, polidactilie postaxială, hipoplazie unghială"
+     ],
+     "context": "Lista cărții identifică brahidactilia, clinodactilia degetului mic și plica numită istoric simiană.",
+     "accepta": [
+      "brahidactilie, clinodactilie, plică simiană"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-038",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 45 (PDF 48)",
+     "leg": "t:sindromul down",
+     "intrebare": "Ce decalaj de dezvoltare psihomotorie este descris pentru Down în ediția 2005?",
+     "raspuns": "2–3 ani",
+     "variante": [
+      "1–2 ani",
+      "3–4 ani",
+      "4–5 ani"
+     ],
+     "context": "Cartea descrie o întârziere de 2–3 ani în pasajul de dezvoltare.",
+     "nota": "Descriere din ediția 2005. Evoluția individuală este variabilă."
+    },
+    {
+     "id": "gen-pascanu-c4-039",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 45 (PDF 48)",
+     "leg": "t:sindromul down",
+     "intrebare": "Ce prag de IQ general menționează ediția 2005 în descrierea Down?",
+     "raspuns": "sub 50",
+     "variante": [
+      "sub 40",
+      "sub 60",
+      "sub 70"
+     ],
+     "context": "P. 45 spune că IQ-ul este în general sub 50 în descrierea istorică.",
+     "accepta": [
+      "<50"
+     ],
+     "nota": "Caracterizare a ediției 2005. Nu este criteriu de diagnostic."
+    },
+    {
+     "id": "gen-pascanu-c4-040",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 45 (PDF 48)",
+     "leg": "t:sindromul down",
+     "intrebare": "În jurul cărei vârste estimează Pașcanu 2005 speranța de viață în sindromul Down?",
+     "raspuns": "60 de ani",
+     "variante": [
+      "40 de ani",
+      "50 de ani",
+      "70 de ani"
+     ],
+     "context": "Cartea estimează speranța de viață în jurul a 60 de ani.",
+     "accepta": [
+      "60 ani",
+      "aproximativ 60 de ani"
+     ],
+     "nota": "Estimare istorică a ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-041",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 45 (PDF 48)",
+     "leg": "t:diagnostic prenatal",
+     "intrebare": "Care este pragul vârstei materne citat de ediția 2005 la indicația de diagnostic prenatal pentru Down?",
+     "raspuns": "peste 35 de ani",
+     "variante": [
+      "peste 30 de ani",
+      "peste 40 de ani",
+      "peste 45 de ani"
+     ],
+     "context": "Textul folosește pragul istoric strict de peste 35 de ani.",
+     "accepta": [
+      ">35 de ani",
+      ">35 ani",
+      "peste 35 ani"
+     ],
+     "nota": "Ghidul SMFM #74 susține disponibilitatea de rutină a screeningului cfDNA pentru toate gravidele: https://doi.org/10.1002/pmf2.70139."
+    },
+    {
+     "id": "gen-pascanu-c4-042",
+     "modul": "50",
+     "tip": "lista",
+     "sursa": "Pascanu 2005, p. 46 (PDF 49)",
+     "leg": "t:diagnostic prenatal",
+     "intrebare": "Care sunt cele două metode de screening prenatal pentru Down din schema ediției 2005?",
+     "raspuns": "triplu test, ecografie",
+     "variante": [
+      "triplu test, analiza amniocitelor",
+      "ecografie, cariotip din vilozități coriale",
+      "analiza amniocitelor, analiza vilozităților coriale"
+     ],
+     "context": "Schema cărții separă triplul test și ecografia de confirmarea citogenetică.",
+     "accepta": [
+      "triplul test, ecografia"
+     ],
+     "nota": "Schema urmărește cartea din 2005. Ghidul SMFM #74 identifică cfDNA drept screeningul cel mai sensibil și specific pentru aneuploidiile comune: https://doi.org/10.1002/pmf2.70139."
+    },
+    {
+     "id": "gen-pascanu-c4-043",
+     "modul": "50",
+     "tip": "lista",
+     "sursa": "Pascanu 2005, p. 46 (PDF 49)",
+     "leg": "t:diagnostic prenatal",
+     "intrebare": "Ce două surse de celule indică textul pentru confirmarea citogenetică prenatală a Down?",
+     "raspuns": "amniocite, vilozități coriale",
+     "variante": [
+      "amniocite, limfocite materne",
+      "amniocite, celule bucale",
+      "vilozități coriale, limfocite materne"
+     ],
+     "context": "Cartea indică amniocitele ori celulele obținute din vilozitățile coriale.",
+     "accepta": [
+      "amniocite, celule din vilozități coriale"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-044",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 46 (PDF 49)",
+     "leg": "t:sindromul down",
+     "intrebare": "Ce risc mediu de recurență estimează cartea după un copil cu trisomie 21 liberă omogenă?",
+     "raspuns": "1%",
+     "variante": [
+      "0,1%",
+      "5%",
+      "10%"
+     ],
+     "context": "Cartea dă o estimare medie de 1% pentru forma liberă omogenă.",
+     "nota": "Estimare didactică din 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-045",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 46 (PDF 49)",
+     "leg": "t:mozaicism",
+     "intrebare": "Ce risc de recurență dă cartea pentru un copil cu Down în mozaic produs prin nondisjuncție postzigotică?",
+     "raspuns": "sub 0,1%",
+     "variante": [
+      "sub 1%",
+      "1%",
+      "10%"
+     ],
+     "context": "În scenariul cărții nondisjuncția postzigotică are un risc raportat sub 0,1%.",
+     "accepta": [
+      "<0,1%",
+      "<0.1%",
+      "sub 0.1%"
+     ],
+     "nota": "Estimare didactică din 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-046",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 46 (PDF 49)",
+     "leg": "t:translocatie robertsoniana",
+     "intrebare": "Ce risc de recurență a Down estimează cartea când mama poartă o translocație între acrocentrici neomologi?",
+     "raspuns": "aproximativ 10%",
+     "variante": [
+      "aproximativ 1%",
+      "aproximativ 5%",
+      "aproximativ 25%"
+     ],
+     "context": "Valoarea tipărită pentru mama purtătoare în acest scenariu este de aproximativ 10%.",
+     "accepta": [
+      "10%",
+      "circa 10%",
+      "≈10%"
+     ],
+     "nota": "Pentru translocația 14;21, AAP 2022 dă 10–15% când mama este purtătoare: https://doi.org/10.1542/peds.2022-057010."
+    },
+    {
+     "id": "gen-pascanu-c4-047",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 46 (PDF 49)",
+     "leg": "t:translocatie robertsoniana",
+     "intrebare": "Ce risc de recurență a Down estimează cartea când tatăl poartă o translocație între acrocentrici neomologi?",
+     "raspuns": "1%",
+     "variante": [
+      "0,1%",
+      "5%",
+      "10%"
+     ],
+     "context": "Valoarea tipărită pentru tatăl purtător în acest scenariu este 1%.",
+     "nota": "Pentru translocația 14;21, AAP 2022 dă 2–5% când tatăl este purtător: https://doi.org/10.1542/peds.2022-057010."
+    },
+    {
+     "id": "gen-pascanu-c4-048",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 46 (PDF 49)",
+     "leg": "t:translocatie robertsoniana",
+     "intrebare": "Ce risc de a avea un copil născut cu Down indică Pașcanu pentru un părinte cu t(21;21)?",
+     "raspuns": "100%",
+     "variante": [
+      "50%",
+      "25%",
+      "10%"
+     ],
+     "context": "În acest model, copilul născut viu este afectat. Monosomia 21 explică pierderile prenatale.",
+     "nota": "Procentul se referă la nașterea unui copil afectat, iar textul discută separat pierderile de sarcină."
+    },
+    {
+     "id": "gen-pascanu-c4-049",
+     "modul": "50",
+     "tip": "lista",
+     "sursa": "Pascanu 2005, p. 46 (PDF 49)",
+     "leg": "t:sindromul down",
+     "intrebare": "Ce trei entități apar ca exemple de diagnostic diferențial în secțiunea despre Down?",
+     "raspuns": "hipotiroidism congenital, sindromul Beckwith-Wiedemann, sindromul Zellweger",
+     "variante": [
+      "hipotiroidism congenital, sindromul Beckwith-Wiedemann, CHARGE",
+      "hipotiroidism congenital, artrogripoză, sindromul Zellweger",
+      "sindromul Beckwith-Wiedemann, sindromul Zellweger, sindromul Patau"
+     ],
+     "context": "Cele trei entități preced mențiunea că efectuarea cariotipului clarifică diagnosticul.",
+     "accepta": [
+      "hipotiroidie congenitală, sindrom Beckwith-Wiedemann, sindrom Zellweger"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-050",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Care este intervalul incidenței Patau la născuții vii în ediția 2005?",
+     "raspuns": "1/5000–1/20000",
+     "variante": [
+      "1/3000–1/8000",
+      "1/650–1/800",
+      "1/5000–1/8000"
+     ],
+     "context": "Cartea oferă 1/5000–1/20000 la nou-născuții vii.",
+     "accepta": [
+      "1:5000–1:20000"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-051",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Ce procent dintre produșii de concepție cu trisomie 13 sunt pierduți prin avort spontan, în carte?",
+     "raspuns": "99%",
+     "variante": [
+      "95%",
+      "90%",
+      "75%"
+     ],
+     "context": "P. 47 indică 99% pierderi prenatale spontane dintre produșii afectați.",
+     "nota": "Estimare didactică din 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-052",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Ce proporție a formelor Patau este atribuită translocației în carte?",
+     "raspuns": "aproximativ 20%",
+     "variante": [
+      "aproximativ 5%",
+      "aproximativ 10%",
+      "aproximativ 25%"
+     ],
+     "context": "Translocația reprezintă aproximativ 20% în distribuția tipărită.",
+     "accepta": [
+      "20%",
+      "circa 20%",
+      "≈20%"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-053",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Ce proporție a formelor Patau este atribuită mozaicismului în carte?",
+     "raspuns": "aproximativ 5%",
+     "variante": [
+      "aproximativ 3%",
+      "aproximativ 10%",
+      "aproximativ 20%"
+     ],
+     "context": "Mozaicismul este indicat în aproximativ 5% dintre cazuri.",
+     "accepta": [
+      "5%",
+      "circa 5%",
+      "≈5%"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-054",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Care este formula pentru cariotipul feminin cu trisomie 13 liberă?",
+     "raspuns": "47,XX,+13",
+     "variante": [
+      "47,XY,+13",
+      "46,XX,+13",
+      "47,XX,+18"
+     ],
+     "context": "Forma feminină liberă are trei copii 13 și 47 cromozomi în total.",
+     "accepta": [
+      "47XX+13"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-055",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Care este formula pentru cariotipul masculin cu trisomie 13 liberă?",
+     "raspuns": "47,XY,+13",
+     "variante": [
+      "47,XX,+13",
+      "46,XY,+13",
+      "47,XY,+18"
+     ],
+     "context": "Forma masculină liberă are formula 47,XY,+13.",
+     "accepta": [
+      "47XY+13"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-056",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Care este formula pentru cariotipul feminin în mozaic Patau cu o linie normală și una cu +13 liber?",
+     "raspuns": "46,XX/47,XX,+13",
+     "variante": [
+      "46,XY/47,XY,+13",
+      "46,XX/47,XX,+18",
+      "46,XX/47,XX,+21"
+     ],
+     "context": "Bara separă linia feminină diploidă de linia feminină trisomică 13.",
+     "accepta": [
+      "47,XX,+13/46,XX"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-057",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Care este formula pentru cariotipul masculin în mozaic Patau cu o linie normală și una cu +13 liber?",
+     "raspuns": "46,XY/47,XY,+13",
+     "variante": [
+      "46,XX/47,XX,+13",
+      "46,XY/47,XY,+18",
+      "46,XY/47,XY,+21"
+     ],
+     "context": "Bara separă linia masculină diploidă de linia masculină trisomică 13.",
+     "accepta": [
+      "47,XY,+13/46,XY"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-058",
+     "modul": "50",
+     "tip": "nume",
+     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Spre ce grup cromozomial arată cartea că se face în general translocația cromozomului 13 în Patau?",
+     "raspuns": "grupa D",
+     "variante": [
+      "grupa B",
+      "grupa E",
+      "grupa G"
+     ],
+     "context": "Textul indică în general un alt cromozom din grupa D.",
+     "accepta": [
+      "D",
+      "grupul D"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-059",
+     "modul": "50",
+     "tip": "lista",
+     "sursa": "Pascanu 2005, p. 47 (PDF 50)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Ce două modificări hematologice sunt enumerate în sindromul Patau?",
+     "raspuns": "hemoglobină fetală persistentă, apendici nucleari de tip C mai numeroși",
+     "variante": [
+      "hemoglobină fetală persistentă, apendici nucleari de tip C mai puțini",
+      "hemoglobină fetală dispărută precoce, apendici nucleari de tip C mai numeroși",
+      "hemoglobină fetală dispărută precoce, apendici nucleari de tip C mai puțini"
+     ],
+     "context": "Textul indică persistența hemoglobinei fetale și creșterea numărului de apendici nucleari ai polimorfonuclearelor de tip C.",
+     "accepta": [
+      "persistența hemoglobinei fetale, creșterea apendicilor nucleari de tip C"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-060",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 48 (PDF 51)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Ce risc de recurență descrie ediția 2005 pentru trisomia 13 liberă apărută prin nondisjuncție?",
+     "raspuns": "sub 1%",
+     "variante": [
+      "1%",
+      "10%",
+      "25%"
+     ],
+     "context": "Forma liberă este asociată în carte cu risc sub 1%.",
+     "accepta": [
+      "<1%"
+     ],
+     "nota": "Estimare didactică din 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-061",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 48 (PDF 51)",
+     "leg": "t:translocatie robertsoniana",
+     "intrebare": "Ce risc de recurență Patau estimează cartea pentru o translocație între 13 și un acrocentric neomolog?",
+     "raspuns": "10%",
+     "variante": [
+      "1%",
+      "5%",
+      "25%"
+     ],
+     "context": "În această categorie de translocații cartea pornește de la 10%.",
+     "accepta": [
+      "aproximativ 10%"
+     ],
+     "nota": "Estimare didactică din 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-062",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 48 (PDF 51)",
+     "leg": "t:translocatie robertsoniana",
+     "intrebare": "La ce valoare duce în carte estimarea recurenței Patau pentru un părinte purtător de t(13;13)?",
+     "raspuns": "100%",
+     "variante": [
+      "10%",
+      "25%",
+      "50%"
+     ],
+     "context": "Textul indică o estimare de până la 100% în cazul purtătorului t(13;13).",
+     "accepta": [
+      "până la 100%"
+     ],
+     "nota": "Estimare didactică din 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-063",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 48 (PDF 51)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Ce mortalitate neonatală raportează cartea pentru copiii cu sindrom Patau?",
+     "raspuns": "50%",
+     "variante": [
+      "10%",
+      "25%",
+      "75%"
+     ],
+     "context": "P. 48 indică deces în perioada neonatală la 50% dintre copiii afectați.",
+     "accepta": [
+      "aproximativ 50%"
+     ],
+     "nota": "Estimare didactică din 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-064",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 48 (PDF 51)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Ce proporție dintre copiii cu sindrom Patau supraviețuiește până la vârsta de un an, după carte?",
+     "raspuns": "10%",
+     "variante": [
+      "5%",
+      "20%",
+      "50%"
+     ],
+     "context": "P. 48 indică supraviețuire până la un an la 10%.",
+     "accepta": [
+      "aproximativ 10%"
+     ],
+     "nota": "Estimare didactică din 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-065",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Care este intervalul incidenței Edwards la născuții vii în ediția 2005?",
+     "raspuns": "1/3000–1/8000",
+     "variante": [
+      "1/5000–1/20000",
+      "1/650–1/800",
+      "1/3000–1/20000"
+     ],
+     "context": "Cartea oferă 1/3000–1/8000 la nou-născuții vii.",
+     "accepta": [
+      "1:3000–1:8000"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-066",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Care este raportul fete:băieți între copiii cu sindrom Edwards, după ediția 2005?",
+     "raspuns": "4:1",
+     "variante": [
+      "1:4",
+      "3:2",
+      "2:3"
+     ],
+     "context": "Cartea indică patru fete la un băiat.",
+     "accepta": [
+      "4 fete:1 băiat",
+      "4 fete la 1 băiat"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-067",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Ce procent dintre sarcinile cu produși de concepție cu trisomie 18 se pierd spontan, în estimarea cărții?",
+     "raspuns": "95%",
+     "variante": [
+      "99%",
+      "90%",
+      "75%"
+     ],
+     "context": "P. 49 indică 95% pierderi prenatale spontane dintre produșii afectați.",
+     "nota": "Estimare didactică din 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-068",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Care este formula pentru cariotipul feminin cu trisomie 18 liberă?",
+     "raspuns": "47,XX,+18",
+     "variante": [
+      "47,XY,+18",
+      "46,XX,+18",
+      "47,XX,+13"
+     ],
+     "context": "Forma feminină liberă are formula 47,XX,+18.",
+     "accepta": [
+      "47XX+18"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-069",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Care este formula pentru cariotipul masculin cu trisomie 18 liberă?",
+     "raspuns": "47,XY,+18",
+     "variante": [
+      "47,XX,+18",
+      "46,XY,+18",
+      "47,XY,+21"
+     ],
+     "context": "Forma masculină liberă are formula 47,XY,+18.",
+     "accepta": [
+      "47XY+18"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-070",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Care este formula cariotipului feminin în mozaic Edwards cu o linie normală și una cu +18 liber?",
+     "raspuns": "46,XX/47,XX,+18",
+     "variante": [
+      "46,XY/47,XY,+18",
+      "46,XX/47,XX,+13",
+      "46,XX/47,XX,+21"
+     ],
+     "context": "Cele două linii feminine tipărite sunt 46,XX și 47,XX,+18.",
+     "accepta": [
+      "47,XX,+18/46,XX"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-071",
+     "modul": "50",
+     "tip": "formula",
+     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Care este formula cariotipului masculin în mozaic Edwards cu o linie normală și una cu +18 liber?",
+     "raspuns": "46,XY/47,XY,+18",
+     "variante": [
+      "46,XX/47,XX,+18",
+      "46,XY/47,XY,+13",
+      "46,XY/47,XY,+21"
+     ],
+     "context": "Cele două linii masculine tipărite sunt 46,XY și 47,XY,+18.",
+     "accepta": [
+      "47,XY,+18/46,XY"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-072",
+     "modul": "50",
+     "tip": "lista",
+     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
+     "leg": "t:trisomie partiala",
+     "intrebare": "Ce două tipuri de remanieri sunt asociate în text cu trisomia 18 parțială moștenită?",
+     "raspuns": "inversie, translocație",
+     "variante": [
+      "inversie, deleție",
+      "translocație, izocromozom",
+      "deleție, izocromozom"
+     ],
+     "context": "Textul enumeră inversia și translocația ca anomalii structurale parentale."
+    },
+    {
+     "id": "gen-pascanu-c4-073",
+     "modul": "50",
+     "tip": "lista",
+     "sursa": "Pascanu 2005, p. 49 (PDF 52)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Care sunt cele două degete care le acoperă pe celelalte în poziția caracteristică a mâinii în Edwards?",
+     "raspuns": "2, 5",
+     "variante": [
+      "3, 4",
+      "2, 4",
+      "3, 5"
+     ],
+     "context": "În pumnul încleștat, degetele 2 și 5 trec peste 3 și 4.",
+     "accepta": [
+      "II, V",
+      "degetele 2 și 5"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-074",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 50 (PDF 53)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Ce proporție dintre copiii cu Edwards supraviețuiește până la un an, în ediția 2005?",
+     "raspuns": "5–10%",
+     "variante": [
+      "1–5%",
+      "10–15%",
+      "15–20%"
+     ],
+     "context": "P. 50 dă 5–10% supraviețuire până la un an.",
+     "nota": "Estimare didactică din 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-075",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 50 (PDF 53)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Ce risc de recurență atribuie cartea trisomiei 18 libere?",
+     "raspuns": "1%",
+     "variante": [
+      "0,1%",
+      "5%",
+      "10%"
+     ],
+     "context": "Secțiunea Edwards menționează 1% pentru forma liberă și un risc crescut în unele forme parțiale.",
+     "nota": "Estimare didactică din 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-076",
+     "modul": "50",
+     "tip": "lista",
+     "sursa": "Pascanu 2005, p. 50 (PDF 53)",
+     "leg": "t:diagnostic prenatal",
+     "intrebare": "Care sunt cele două metode de screening prenatal pentru Edwards menționate în carte?",
+     "raspuns": "ecografie, triplu test",
+     "variante": [
+      "ecografie, cariotip",
+      "triplu test, cariotip",
+      "triplu test, amniocenteză"
+     ],
+     "context": "Ecografia sau triplul test fac screeningul, iar confirmarea merge prin citogenetică.",
+     "accepta": [
+      "ecografia, triplul test"
+     ],
+     "nota": "Ghidul SMFM #74 identifică cfDNA drept screeningul cel mai sensibil și specific pentru aneuploidiile comune: https://doi.org/10.1002/pmf2.70139."
+    },
+    {
+     "id": "gen-pascanu-c4-077",
+     "modul": "50",
+     "tip": "lista",
+     "sursa": "Pascanu 2005, p. 50 (PDF 53)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Ce două entități enumeră cartea în diagnosticul diferențial pentru Edwards?",
+     "raspuns": "CHARGE, artrogripoză",
+     "variante": [
+      "CHARGE, sindromul Zellweger",
+      "artrogripoză, sindromul Patau",
+      "sindromul Beckwith-Wiedemann, sindromul Zellweger"
+     ],
+     "context": "Diagnosticul diferențial numește asocierea CHARGE și artrogripoza.",
+     "accepta": [
+      "asociația CHARGE, artrogripoză",
+      "sindromul CHARGE, artrogripoză"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-078",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+     "leg": "t:haploid",
+     "intrebare": "Câți cromozomi cuprinde setul haploid la om, la p. 41?",
+     "raspuns": "23 cromozomi",
+     "variante": [
+      "22 cromozomi",
+      "24 cromozomi",
+      "46 cromozomi"
+     ],
+     "context": "Cartea indică n = 23 pentru un set complet.",
+     "accepta": [
+      "23 de cromozomi"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-079",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+     "leg": "t:diploid",
+     "intrebare": "Câți cromozomi cuprinde complementul diploid uman normal, la p. 41?",
+     "raspuns": "46 cromozomi",
+     "variante": [
+      "44 cromozomi",
+      "45 cromozomi",
+      "47 cromozomi"
+     ],
+     "context": "Cartea indică 2n = 46 pentru complementul diploid.",
+     "accepta": [
+      "46 de cromozomi"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c4-080",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul down",
+     "intrebare": "Ce prevalență are trisomia 21 la vârsta maternă de 15–19 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:1600",
+     "variante": [
+      "1:1400",
+      "1:17000",
+      "1:33000"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 15–19 de ani: trisomie 21 — 1:1600, trisomie 18 — 1:17000, trisomie 13 — 1:33000.",
+     "accepta": [
+      "1/1600",
+      "1 la 1600"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-081",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Ce prevalență are trisomia 18 la vârsta maternă de 15–19 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:17000",
+     "variante": [
+      "1:14000",
+      "1:33000",
+      "1:1600"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 15–19 de ani: trisomie 21 — 1:1600, trisomie 18 — 1:17000, trisomie 13 — 1:33000.",
+     "accepta": [
+      "1/17000",
+      "1 la 17000"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-082",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Ce prevalență are trisomia 13 la vârsta maternă de 15–19 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:33000",
+     "variante": [
+      "1:25000",
+      "1:1600",
+      "1:17000"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 15–19 de ani: trisomie 21 — 1:1600, trisomie 18 — 1:17000, trisomie 13 — 1:33000.",
+     "accepta": [
+      "1/33000",
+      "1 la 33000"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-083",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul down",
+     "intrebare": "Ce prevalență are trisomia 21 la vârsta maternă de 20–24 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:1400",
+     "variante": [
+      "1:1600",
+      "1:14000",
+      "1:25000"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 20–24 de ani: trisomie 21 — 1:1400, trisomie 18 — 1:14000, trisomie 13 — 1:25000.",
+     "accepta": [
+      "1/1400",
+      "1 la 1400"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-084",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Ce prevalență are trisomia 18 la vârsta maternă de 20–24 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:14000",
+     "variante": [
+      "1:17000",
+      "1:25000",
+      "1:1400"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 20–24 de ani: trisomie 21 — 1:1400, trisomie 18 — 1:14000, trisomie 13 — 1:25000.",
+     "accepta": [
+      "1/14000",
+      "1 la 14000"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-085",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Ce prevalență are trisomia 13 la vârsta maternă de 20–24 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:25000",
+     "variante": [
+      "1:33000",
+      "1:1400",
+      "1:14000"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 20–24 de ani: trisomie 21 — 1:1400, trisomie 18 — 1:14000, trisomie 13 — 1:25000.",
+     "accepta": [
+      "1/25000",
+      "1 la 25000"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-086",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul down",
+     "intrebare": "Ce prevalență are trisomia 21 la vârsta maternă de 25–29 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:1100",
+     "variante": [
+      "1:1400",
+      "1:11000",
+      "1:20000"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 25–29 de ani: trisomie 21 — 1:1100, trisomie 18 — 1:11000, trisomie 13 — 1:20000.",
+     "accepta": [
+      "1/1100",
+      "1 la 1100"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-087",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Ce prevalență are trisomia 18 la vârsta maternă de 25–29 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:11000",
+     "variante": [
+      "1:14000",
+      "1:20000",
+      "1:1100"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 25–29 de ani: trisomie 21 — 1:1100, trisomie 18 — 1:11000, trisomie 13 — 1:20000.",
+     "accepta": [
+      "1/11000",
+      "1 la 11000"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-088",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Ce prevalență are trisomia 13 la vârsta maternă de 25–29 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:20000",
+     "variante": [
+      "1:25000",
+      "1:1100",
+      "1:11000"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 25–29 de ani: trisomie 21 — 1:1100, trisomie 18 — 1:11000, trisomie 13 — 1:20000.",
+     "accepta": [
+      "1/20000",
+      "1 la 20000"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-089",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul down",
+     "intrebare": "Ce prevalență are trisomia 21 la vârsta maternă de 30–34 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:700",
+     "variante": [
+      "1:1100",
+      "1:7100",
+      "1:14000"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 30–34 de ani: trisomie 21 — 1:700, trisomie 18 — 1:7100, trisomie 13 — 1:14000.",
+     "accepta": [
+      "1/700",
+      "1 la 700"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-090",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Ce prevalență are trisomia 18 la vârsta maternă de 30–34 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:7100",
+     "variante": [
+      "1:11000",
+      "1:14000",
+      "1:700"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 30–34 de ani: trisomie 21 — 1:700, trisomie 18 — 1:7100, trisomie 13 — 1:14000.",
+     "accepta": [
+      "1/7100",
+      "1 la 7100"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-091",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Ce prevalență are trisomia 13 la vârsta maternă de 30–34 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:14000",
+     "variante": [
+      "1:20000",
+      "1:700",
+      "1:7100"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 30–34 de ani: trisomie 21 — 1:700, trisomie 18 — 1:7100, trisomie 13 — 1:14000.",
+     "accepta": [
+      "1/14000",
+      "1 la 14000"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-092",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul down",
+     "intrebare": "Ce prevalență are trisomia 21 la vârsta maternă de 35–39 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:240",
+     "variante": [
+      "1:700",
+      "1:2400",
+      "1:4800"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 35–39 de ani: trisomie 21 — 1:240, trisomie 18 — 1:2400, trisomie 13 — 1:4800.",
+     "accepta": [
+      "1/240",
+      "1 la 240"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-093",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Ce prevalență are trisomia 18 la vârsta maternă de 35–39 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:2400",
+     "variante": [
+      "1:7100",
+      "1:4800",
+      "1:240"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 35–39 de ani: trisomie 21 — 1:240, trisomie 18 — 1:2400, trisomie 13 — 1:4800.",
+     "accepta": [
+      "1/2400",
+      "1 la 2400"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-094",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Ce prevalență are trisomia 13 la vârsta maternă de 35–39 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:4800",
+     "variante": [
+      "1:14000",
+      "1:240",
+      "1:2400"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 35–39 de ani: trisomie 21 — 1:240, trisomie 18 — 1:2400, trisomie 13 — 1:4800.",
+     "accepta": [
+      "1/4800",
+      "1 la 4800"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-095",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul down",
+     "intrebare": "Ce prevalență are trisomia 21 la vârsta maternă de 40–44 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:70",
+     "variante": [
+      "1:240",
+      "1:700",
+      "1:1600"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 40–44 de ani: trisomie 21 — 1:70, trisomie 18 — 1:700, trisomie 13 — 1:1600.",
+     "accepta": [
+      "1/70",
+      "1 la 70"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-096",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Ce prevalență are trisomia 18 la vârsta maternă de 40–44 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:700",
+     "variante": [
+      "1:2400",
+      "1:1600",
+      "1:70"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 40–44 de ani: trisomie 21 — 1:70, trisomie 18 — 1:700, trisomie 13 — 1:1600.",
+     "accepta": [
+      "1/700",
+      "1 la 700"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-097",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Ce prevalență are trisomia 13 la vârsta maternă de 40–44 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:1600",
+     "variante": [
+      "1:4800",
+      "1:70",
+      "1:700"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 40–44 de ani: trisomie 21 — 1:70, trisomie 18 — 1:700, trisomie 13 — 1:1600.",
+     "accepta": [
+      "1/1600",
+      "1 la 1600"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-098",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul down",
+     "intrebare": "Ce prevalență are trisomia 21 la vârsta maternă de 45–49 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:20",
+     "variante": [
+      "1:70",
+      "1:650",
+      "1:1500"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 45–49 de ani: trisomie 21 — 1:20, trisomie 18 — 1:650, trisomie 13 — 1:1500.",
+     "accepta": [
+      "1/20",
+      "1 la 20"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-099",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul edwards",
+     "intrebare": "Ce prevalență are trisomia 18 la vârsta maternă de 45–49 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:650",
+     "variante": [
+      "1:700",
+      "1:1500",
+      "1:20"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 45–49 de ani: trisomie 21 — 1:20, trisomie 18 — 1:650, trisomie 13 — 1:1500.",
+     "accepta": [
+      "1/650",
+      "1 la 650"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "gen-pascanu-c4-100",
+     "modul": "50",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 44 (PDF 47)",
+     "leg": "t:sindromul patau",
+     "intrebare": "Ce prevalență are trisomia 13 la vârsta maternă de 45–49 de ani, în tabelul 2 din Pașcanu 2005?",
+     "raspuns": "1:1500",
+     "variante": [
+      "1:1600",
+      "1:20",
+      "1:650"
+     ],
+     "context": "Tabelul 2 dă la vârsta de 45–49 de ani: trisomie 21 — 1:20, trisomie 18 — 1:650, trisomie 13 — 1:1500.",
+     "accepta": [
+      "1/1500",
+      "1 la 1500"
+     ],
+     "nota": "Valoare istorică din tabelul ediției 2005."
+    },
+    {
+     "id": "pascanu2005-c11-d1",
+     "modul": "69",
+     "tip": "valoare",
+     "intrebare": "Ce lungime au situsurile de restricție recunoscute de enzimele de restricție?",
+     "raspuns": "4–8 bp",
+     "variante": [
+      "15–25 bp",
+      "100–500 bp",
+      "1–2 bp"
+     ],
+     "leg": "t:situs de restrictie",
+     "context": "Enzimele de restricție recunosc specific secvențe scurte de nucleotide denumite situsuri de restricție (4–8 bp).",
+     "sursa": "Pașcanu 2005, p. 130"
+    },
+    {
+     "id": "pascanu2005-c11-d2",
+     "modul": "69",
+     "tip": "formula",
+     "intrebare": "Care este secvența situsului de restricție recunoscut și tăiat de enzima Eco RI?",
+     "raspuns": "5'-G|AATTC-3'",
+     "variante": [
+      "5'-GGA|TCC-3'",
+      "5'-AAG|CTT-3'",
+      "5'-CTGCA|G-3'"
+     ],
+     "leg": "t:enzima de restrictie",
+     "context": "Eco RI secționează decalat secvența 5'-G|AATTC-3' / 3'-CTTAA|G-5'.",
+     "sursa": "Pașcanu 2005, p. 131"
+    },
+    {
+     "id": "pascanu2005-c11-d3",
+     "modul": "69",
+     "tip": "valoare",
+     "intrebare": "Ce lungime au amorsele (primerii) utilizate în metoda PCR?",
+     "raspuns": "15–25 pb",
+     "variante": [
+      "4–8 pb",
+      "50–60 pb",
+      "100–200 pb"
+     ],
+     "leg": "t:amorsa",
+     "context": "Amorsele (primerii) sunt oligonucleotide de 15–25 pb complementare cu cele două capete 3' ale secvenței de amplificat.",
+     "sursa": "Pașcanu 2005, p. 131"
+    },
+    {
+     "id": "pascanu2005-c11-d4",
+     "modul": "69",
+     "tip": "nume",
+     "intrebare": "Din ce bacterie termofilă este obținută Taq polimeraza utilizată în PCR?",
+     "raspuns": "Thermus aquaticus",
+     "variante": [
+      "Escherichia coli",
+      "Bacillus subtilis",
+      "Streptomyces albus"
+     ],
+     "leg": "t:taq polimeraza",
+     "context": "Taq polimeraza este o ADN-polimerază termorezistentă obținută din bacteria termofilă Thermus aquaticus.",
+     "sursa": "Pașcanu 2005, p. 131"
+    },
+    {
+     "id": "pascanu2005-c11-d5",
+     "modul": "69",
+     "tip": "valoare",
+     "intrebare": "La ce temperatură are loc denaturarea termică într-un ciclu PCR?",
+     "raspuns": "95 °C",
+     "variante": [
+      "50–60 °C",
+      "72 °C",
+      "37 °C"
+     ],
+     "leg": "t:pcr",
+     "context": "Prima etapă a unui ciclu PCR este denaturarea termică la 95 °C a moleculelor de ADN.",
+     "sursa": "Pașcanu 2005, p. 133"
+    },
+    {
+     "id": "pascanu2005-c11-d6",
+     "modul": "69",
+     "tip": "valoare",
+     "intrebare": "În ce interval de temperatură are loc hibridizarea amorselor într-un ciclu PCR?",
+     "raspuns": "50–60 °C",
+     "variante": [
+      "72 °C",
+      "95 °C",
+      "35–42 °C"
+     ],
+     "leg": "t:pcr",
+     "context": "Hibridizarea amorselor aflate în exces cu capetele 3' ale lanțurilor monocatenare se produce la 50–60 °C.",
+     "sursa": "Pașcanu 2005, p. 133"
+    },
+    {
+     "id": "pascanu2005-c11-d7",
+     "modul": "69",
+     "tip": "valoare",
+     "intrebare": "La ce temperatură are loc polimerizarea nucleotidelor într-un ciclu PCR?",
+     "raspuns": "72 °C",
+     "variante": [
+      "50–60 °C",
+      "95 °C",
+      "65 °C"
+     ],
+     "leg": "t:pcr",
+     "context": "Polimerizarea nucleotidelor în ciclul PCR are loc la 72 °C.",
+     "sursa": "Pașcanu 2005, p. 133"
+    },
+    {
+     "id": "pascanu2005-c11-d23",
+     "modul": "69",
+     "tip": "valoare",
+     "intrebare": "Ce dimensiuni au fragmentul normal și cel cu deleția ΔF508 din exonul 10 al genei CFTR?",
+     "raspuns": "50 bp vs 47 bp",
+     "variante": [
+      "100 bp vs 90 bp",
+      "50 bp vs 44 bp",
+      "47 bp vs 50 bp"
+     ],
+     "leg": "t:deletie",
+     "context": "Deleția ΔF508 din exonul 10 al genei CFTR scurtează fragmentul normal de 50 bp la 47 bp.",
+     "sursa": "Pașcanu 2005, p. 146"
+    },
+    {
+     "id": "pascanu2005-c11-d24",
+     "modul": "50",
+     "tip": "valoare",
+     "intrebare": "Ce proporție din cazurile de fibroză chistică este cauzată de deleția ΔF508 în exonul 10 al genei CFTR?",
+     "raspuns": "peste 70%",
+     "variante": [
+      "aproximativ 25%",
+      "aproximativ 50%",
+      "peste 95%"
+     ],
+     "leg": "t:deletie",
+     "context": "Fibroza chistică este cauzată în peste 70% din cazuri de o deleție în exonul 10 al genei CFTR care determină apariția ΔF508.",
+     "sursa": "Pașcanu 2005, p. 146"
     }
    ],
    "casete": {
