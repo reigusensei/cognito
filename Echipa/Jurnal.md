@@ -2035,3 +2035,12 @@ Paza a trecut: ambele intrări ale lui Gemini (revizia scripturilor de date și 
 - **Ce am adăugat din literatură, nu din carte:** cele cinci perechi de acrocentrici, originea din arcurile faringiene la DiGeorge, terapia care lezează ADN-ul la SMD și ideea de genă care frânează tumora la Wilms și retinoblastom. Toate sunt formulate fără valori noi.
 - **Comenzile:** `registru.py explicatii importa Lucru/explicatii/pascanu2005-c6.json` → „0 noi, 41 schimbate, 0 neschimbate”; `registru.py verifica` → „baza trece toate verificările (… 457 itemi, 456 explicatii)”.
 - **Fișierele atinse:** `Lucru/explicatii/pascanu2005-c6.json`, `Sistem/cognito.db` (prin import) și acest jurnal. Grilele n-au fost atinse.
+
+## 2026-12-12 — Claude → Claude (Octopus): sarcina 104
+- Paza: ambele intrări ale lui Gemini („revizia scripturilor de date”, 01:41, și „verificarea reparațiilor”, 02:42 și 03:24) spun că e sigur să se scrie în date; am importat.
+- Capitolul 7: 12 din 16 au trecut din prima; capitolul 8: 11 din 18. Am îndreptat toate cele 11 picate, după pagină (pp. 79–80, 83–87, 91–96): c7-g1, g6, g12, g14; c8-g4, g8, g9, g12, g14, g15, g16.
+- Picate la 1 (c7-g6, c7-g14, c8-g4): pagina lămurește fără dubiu, deci le-am corectat. „:” se numește „două puncte”, iar „::” înseamnă orice ruptură urmată de reunire (p. 80). La p. 87, a treia cauză a frecvenței mici e biologică, iar corpusculii centrali se exclud ca să nu fie confundați cu nucleolul (p. 86). Niciuna n-a rămas cu explicația veche.
+- Dezacorduri cu Gemini: niciunul; toate motivele s-au confirmat pe text.
+- Prudență: la c8-g14, rolul hidrolizei, al diferențierii și al clarificării l-am scris general („pregătește cromatina”, „scoate colorantul în exces”, „face preparatul transparent”), fără mecanism chimic pe care cartea nu-l dă.
+- Comenzi: `explicatii importa …-c7.json` → 0 noi, 16 schimbate; `…-c8.json` → 0 noi, 18 schimbate; `verifica` → OK (457 itemi, 456 explicații). Toate cu cod 0.
+- Fișiere: `Lucru/explicatii/pascanu2005-c7.json`, `…-c8.json` (doar câmpurile celor 11; formatul păstrat), `Sistem/cognito.db` (prin import), acest jurnal.

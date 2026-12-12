@@ -1,8 +1,8 @@
 [
 {
 "id": "pascanu2005-c7-g1",
-"de_ce": "Simbolurile nomenclaturii cromozomiale s-au stabilit în etape, la patru conferințe internaționale: Denver (1960), Londra (1963), Chicago (1966) și Paris (1971). Nomenclatura de la Paris a fost apoi completată la Lake Placid (1974) și de Mitelman (1995). ISCN (1995), sistemul internațional de nomenclatură citogenetică umană, pornește de la Conferința de la Paris și dă simboluri pentru orice cariotip, normal sau anormal.",
-"capcana": "Londra și Chicago se inversează ușor: anii cresc în ordinea Denver, Londra, Chicago, Paris, din trei în trei ani până la Chicago. Baza ISCN este ultima dintre cele patru conferințe, Paris, nu prima, Denver. ISCN nu e rezervat anomaliilor: tot cu el se scriu 46,XX și 46,XY."
+"de_ce": "Grila cere două lucruri: cronologia conferințelor și ce este ISCN. Cronologia se ține minte ca un șir cu pas de trei ani până la Chicago: Denver 1960, Londra 1963, Chicago 1966, apoi Paris 1971; tot ce a urmat (Lake Placid 1974, Mitelman 1995) sunt completări ale nomenclaturii de la Paris, nu conferințe de bază. ISCN (1995), sistemul internațional de nomenclatură citogenetică umană, adică setul oficial de simboluri și abrevieri pentru scrierea cariotipului, pornește de la Paris, ultima conferință de bază, pentru că atunci nomenclatura a primit forma pe care completările ulterioare doar au extins-o. Un sistem de notare servește oricărui cariotip, deci și celui normal.",
+"capcana": "Londra și Chicago se inversează ușor: Londra vine prima (1963), Chicago după (1966). Denver (1960) este începutul șirului, nu baza ISCN; baza este Paris. ISCN nu e rezervat anomaliilor: tot cu el se scriu 46,XX și 46,XY."
 },
 {
 "id": "pascanu2005-c7-g2",
@@ -26,8 +26,8 @@
 },
 {
 "id": "pascanu2005-c7-g6",
-"de_ce": "Semnele servesc la descrierea detaliată, în care cromozomul modificat se parcurge de la un capăt la altul. → leagă două repere între care segmentul este nemodificat, ca un „de la… până la”. Un singur : marchează o ruptură după care nu urmează nimic, iar :: marchează o ruptură urmată de lipirea altui segment. ; desparte cromozomii implicați în aceeași rearanjare. Regula de ținut minte: un punct înseamnă doar ruptură, două puncte înseamnă ruptură și reunire.",
-"capcana": "Confuziile obișnuite sunt între : și ::, unde contează numărul de puncte, și între :: și ;, care nu e semn de ruptură, ci separator de cromozomi. → nu arată sensul unei translocații. Liniile unui mozaic se despart prin /, nu prin ;."
+"de_ce": "Semnele servesc la descrierea detaliată, în care cromozomul modificat se parcurge de la un capăt la altul. Săgeata → leagă două repere între care segmentul este nemodificat, ca un „de la… până la”. Semnul „două puncte” (:) marchează o ruptură simplă, după care segmentul se termină, ca la o deleție terminală. Semnul dublat (::) marchează o ruptură urmată de reunirea segmentelor, adică locul unde capătul rupt se lipește de alt segment. Punctul și virgula (;) desparte cromozomii implicați în aceeași rearanjare. Regula de ținut minte: semnul simplu înseamnă doar ruptură, semnul dublat înseamnă ruptură și reunire.",
+"capcana": "Confuziile obișnuite sunt între : și ::, unde contează dacă semnul e simplu sau dublat, și între :: și ;, care nu e semn de ruptură, ci separator de cromozomi. Săgeata nu arată sensul unei translocații, ci o porțiune păstrată. Liniile unui mozaic se despart prin bară oblică (/), nu prin ;."
 },
 {
 "id": "pascanu2005-c7-g15",
@@ -61,7 +61,7 @@
 },
 {
 "id": "pascanu2005-c7-g12",
-"de_ce": "Ambele sisteme încep la fel: numărul total, cromozomii sexuali, simbolul anomaliei și prima paranteză. Acolo se scriu cromozomii implicați, în ordinea mărimii și despărțiți prin ;, cu excepția cromozomilor sexuali și a cromozomului receptor dintr-o translocație, care se scriu primii. Diferența apare în a doua paranteză: sistemul prescurtat dă doar punctele de ruptură, în ordinea din prima paranteză, iar cel detaliat parcurge fiecare cromozom modificat de la un telomer la altul, de la pter la qter. Dacă pter lipsește, descrierea începe cu qter.",
+"de_ce": "Ambele sisteme încep la fel, până la prima paranteză inclusiv: numărul total de cromozomi, cromozomii sexuali, simbolul anomaliei și prima paranteză, cu cromozomii implicați. Aceștia se scriu în ordinea mărimii, despărțiți prin ;, cu excepția cromozomilor sexuali și a cromozomului receptor dintr-o translocație (cel care primește segmentul), care se scriu primii. Diferența apare în a doua paranteză. Sistemul prescurtat dă doar punctele de ruptură: la o inversie pericentrică, inv(2)(p21q31). Sistemul detaliat parcurge cromozomul modificat de la un telomer la altul, adică de la pter (capătul brațului scurt) la qter (capătul brațului lung): pter→p21::q31→p21::q31→qter. Dacă pter lipsește, ca după fuziunea centrică a unei translocații robertsoniene, nu există capăt de la care să pornească, deci descrierea începe de la qter.",
 "capcana": "Punctele de ruptură apar în ambele sisteme; sistemul prescurtat le dă exact pe ele și de aceea este cel folosit mai ales în practica medicală. Sistemul detaliat nu este mai folosit, ci doar mai lung."
 },
 {
@@ -71,7 +71,7 @@
 },
 {
 "id": "pascanu2005-c7-g14",
-"de_ce": "În descrierea detaliată, fiecare cromozom modificat se parcurge de la un capăt la altul, iar :: arată unde s-a lipit un segment venit de pe alt cromozom. La rcp(2;5)(q21;q31), 2 păstrează 2pter→2q21 și primește 5q31→5qter, iar 5 primește 2q21→2qter; cei doi derivați sunt despărțiți prin ;. La rob(13;14), brațul scurt al lui 13 s-a pierdut la fuziunea centrică, deci 13pter nu există și descrierea pornește de la 13qter. La ins(6;12)(p21;q13q23), segmentul 12q13→12q23 este intercalat în 6p21, iar pe 12 capetele rămase, q13 și q23, se unesc.",
+"de_ce": "În descrierea detaliată, fiecare cromozom modificat se parcurge de la un capăt la altul, iar :: arată o ruptură urmată de reunirea segmentelor, indiferent dacă segmentele vin de pe același cromozom sau de pe cromozomi diferiți. La rcp(2;5)(q21;q31), 2 păstrează 2pter→2q21 și primește 5q31→5qter, iar 5 primește 2q21→2qter; cei doi derivați sunt despărțiți prin ;. La rob(13;14), brațul scurt al lui 13 s-a pierdut la fuziunea centrică, deci 13pter nu există și descrierea pornește de la 13qter. La ins(6;12)(p21;q13q23), segmentul 12q13→12q23 este intercalat în 6p21, iar pe 12 capetele rămase, q13 și q23, se reunesc între ele: 12pter→12q13::12q23→12qter.",
 "capcana": "La inserție se scrie primul receptorul, cromozomul care primește segmentul (6), nu donorul (12); segmentul q13→q23 aparține lui 12 și ajunge în 6p21. Translocația robertsoniană are 45 de cromozomi, pentru că doi cromozomi se unesc într-unul; cea reciprocă păstrează 46, pentru că doar schimbă segmente."
 },
 {
