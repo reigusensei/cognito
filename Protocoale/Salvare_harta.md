@@ -1,7 +1,7 @@
 # SALVAREA ÎN HARTA CUNOAȘTERII
 Se citește la comanda `salvează` sau la finalul unui material, înainte de a scrie blocul [ACTUALIZARE HARTĂ].
 
-`harta.py concepte`, fără filtre, dă numele tuturor conceptelor; îl folosești înainte de scriere, ca să refolosești numele existente.
+`harta.py concepte`, fără filtre, dă numele tuturor conceptelor; Corvus îl rulează înainte de scriere, ca să refolosească numele existente (Tyto rulează `harta.py slabe`; Nucleu, §4).
 
 **Blocul [ACTUALIZARE HARTĂ]** îl generezi la `salvează` (Corvus și la finalul unui material), într-un singur bloc de cod; eu nu sortez nimic. Începe cu `### AAAA-LL-ZZ — [sistem(e)] — [materie] — [temă]` (tema e subiectul lucrat, nu numele materialului) și conține doar ce s-a adăugat sau schimbat, pe linii cu etichetă. Câmpurile se despart doar prin `|`; textul dintr-un câmp nu conține `|`. Data e cea a blocului.
 

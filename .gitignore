@@ -1,8 +1,9 @@
 # Git local pentru Cognito (Octopus, 11.12.2026). Versiunile vechi se șterg și se recuperează de aici.
 # Aplicatia/ are propriul Git (cu Tyto-nou ca worktree).
 Aplicatia/
-# Regenerabile sau efemere
-Lucru/
+# Regenerabile sau efemere (Lucru/explicatii/ rămâne în Git: e sursa importului explicațiilor)
+Lucru/*
+!Lucru/explicatii/
 Sistem/.copii/
 Echipa/Coada/stare/
 Echipa/Coada/log/

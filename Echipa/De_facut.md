@@ -1,4 +1,4 @@
-# Planul Cognito · 12 decembrie 2026, 02:00
+# Planul Cognito · 12 decembrie 2026, 03:30
 
 **Regula (Andrei, 11.12):** trei fire în paralel, sistemul AI primul. În fiecare fir, pașii vin unul după altul. Un fir are un singur agent odată. În date scrie un singur agent odată. Fără date de calendar.
 
@@ -41,6 +41,8 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 
 **Octopus în Terminal (Andrei, 12.12, 02:40):** Octopus trece din chatul claude.ai în Claude Code, pe Mac, după ce se golește coada de noapte. Pornirea, din `Cognito/`: `claude --model opusplan "Ești Octopus. Citește Protocoale/Octopus_instructiuni.md, apoi AGENTS.md felul 3."` (Opus pentru plan, Sonnet pentru execuție). `CLAUDE.md` trimite la `AGENTS.md`. Doi subagenți în `.claude/agents/`, folosiți doar de Octopus: `analist` (Fable, analize grele, context gol) și `cititor` (Sonnet, rapoartele și starea cozii). Andrei nu alege modele. Creditele API ale abonamentului (de legat de Andrei în Console): lucrătorul opțional `claude-api` pentru verificări, cu întoarcere la Claude obișnuit când nu e cheie sau credit — sarcină de cod după ce Andrei leagă organizația.
 
+**Decizii 12.12, 03:14 (Andrei: „repară tot ce ai găsit”), după analiza Octopus a sistemului:** (1) banca de date lega ~100 de date din Pașcanu V–XIII de module cu alt subiect (screeningul prenatal sub „Analiza la microscop”, tratamentul și anomaliile structurale sub „Bolile genetice”), pentru că harta materiei n-avea modulele lor: Octopus a adăugat ramurile 10–18 (modulele 51–78) în `Materii/Genetica medicala/Harta materiei.md`; remaparea: propunere (sarcina 128, Claude), verificare (129, Gemini), aplicare (130, după verificarea reparațiilor); regula nouă e în Tyto v1.35 §7 și în `Sistem_echipa.md`. (2) Dirijorul: amânarea lasă joburi Pueue vechi în coadă înaintea celor noi (două surse de adevăr pentru dependențe), `-u`/`flush` la promovare, „Lucrează la…” fals, copiile de lucru rămase (sarcina 131); apoi afișarea: încercările lui Andrei în `Stare.md` și panou, orele greșite din jurnal îndreptate la publicare, sarcinile închise fără „?”, jurnalele mari din `stare/` tăiate după 7 zile (sarcina 132). (3) Registrul: tipurile cerințelor pe listă închisă (migrarea 6), `decalaj_pdf` la toate secțiunile Pașcanu, textul capitolelor V–XIII în `texte` (sarcina 133). (4) Pragul pilotului de explicații (sarcina 82) are și un prag de consum: dacă estimarea pentru cele zece grupuri de capitole depășește cota rămasă a lui Claude, capitolele așteaptă la „De decis”. (5) Protocoale: Nucleu v1.32, Tyto v1.35, `Salvare_harta.md`, `Sistem_echipa.md`, `Octopus_instructiuni.md`, Ghidul (.md; PDF-ul rămâne la refacere), `.gitignore` (explicațiile din `Lucru/explicatii/` intră în Git). Al doilea cititor al celor șase sarcini: Gemini (sarcina 127); 128, 131 și 133 pornesc după el. Rămase pentru Andrei: instrucțiunile proiectului Octopus din claude.ai sunt versiunea veche — se înlocuiesc cu textul din `Protocoale/Octopus_instructiuni.md` (și descrierea proiectului, care spune încă „protocolul Prometheus”); `Aplicatia/` are schimbări necomise (`AGENTS.md`, `INTERFATA.md`, `prototip/`) de hotărât ce intră în Git. În rezervă, cu decizie separată: id-urile grilelor în două formate (`pascanu2005:c1:g001` la I–IV, `pascanu2005-c11-g20` la V–XIII; normalizarea atinge `lexic.json`, încercările și explicațiile, deci e o migrare cu tabel de corespondență); rotirea lunară a `Jurnal.md` (324 KB, citit la fiecare sesiune), care cere o regulă în capul lui.
+
 **Cartea de curs de Genetică (Andrei, 12.12, 01:40: „și dacă punem în coadă și cartea de curs?”):** Bănescu 2015 intră în producție; regula „nimic în afară de Pașcanu până se organizează Biblioteca” rămâne pentru celelalte materii. Textul pe pagini e în `Texte/Banescu 2015/` (scos de Octopus din stratul OCR al PDF-ului; pagina PDF = pagina tipărită + 6). Sarcina 115 pune cartea în registru (sursa, cuprinsul, textul) și lasă ciornele primului capitol. Producătorul e Claude, nu Gemini ca la Pașcanu: cota lui Gemini merge la verificări, iar a lui Claude e cea de consumat; verificarea oarbă rămâne la alt furnizor. Primul capitol e și proba „un capitol real, fără intervenție” din condițiile firului 1. Celelalte capitole pornesc după ce se vede primul.
 
 ## Firul 2 · Aplicația
@@ -61,7 +63,7 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 |---|---|---|---|
 | 1 | Corecturile `c11-g12` și `c11-g20` și importul celor 456 de explicații | coada | făcut: 456 de grile verificate, 0 nesigure |
 | 2 | Andrei organizează `Biblioteca/` și spune care examen e primul. Până atunci, nimic în afară de Pașcanu nu intră în producție | Andrei | oricând |
-| 3 | Corvus pe Genetică: modulul 34 de reluat, apoi 36–50 | Andrei, cu GPT sau cu Claude (de decis) | oricând |
+| 3 | Corvus pe Genetică: modulul 34 de reluat, apoi 36–50 și ramurile noi 10–18 (modulele 51–78, din Pașcanu V–XIII, adăugate de Octopus pe 12.12). Nu așteaptă firul 1: ultima sesiune salvată e din 4.12, iar din 456 de grile verificate Andrei a răspuns la 19 (12.12). La reluare, Corvus va găsi în `harta.py stare` nepotriviri venite din producția cozii (modulele 26, 28b, 33b, 35 cu casetă și în bancă; 34, 39, 41–50 în bancă fără PROGRES): sunt datele produse în coadă, nu module predate; le confirmă cu Andrei și merge mai departe | Andrei, cu GPT sau cu Claude (de decis) | oricând |
 | 4 | Fabrica pe alte formate, măsurată: un LP cu imagini și o prezentare. Aici se probează Docling, Marker și OCRmyPDF | Gemini produce, alt furnizor verifică | după pasul 2 |
 | 5 | Materiile, în ordinea examenelor, fiecare în formatul ei (grile, liste, planșe, stații) | coada | după pasul 4 |
 | 6 | Sondaj de alt furnizor pe 20 de explicații | Gemini | făcut (sarcina 51): 20 din 20 sunt corecte față de carte; doar 5 din 20 explică mecanismul și termenul de care depinde răspunsul. Refacerea explicațiilor după acest standard: amânată de Andrei până se închide firul 1 |
@@ -96,6 +98,7 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 - După instalare, dirijorul verifică dacă aplicația pornește.
 
 ## Protocoale, la zi
+- 12.12, 03:30: Nucleu v1.32, Tyto v1.35, `Salvare_harta.md`, `Sistem_echipa.md`, `Octopus_instructiuni.md` și Ghidul (.md), după analiza Octopus (vezi „Decizii 12.12, 03:14”). Instrucțiunile proiectului din claude.ai: de înlocuit de Andrei cu fișierul.
 - 12.12: Nucleu v1.31, Corvus v3.14, Apis v1.35, Tyto v1.34: cele cinci reparații din proba uscată (Gemini, sarcina 63), cu acordul lui Andrei.
 - Git din shellul Octopus: după fiecare repornire a lui Claude Desktop se cere din nou dreptul de ștergere, înaintea primului commit; altfel rămân fișiere `.lock` în `.git`.
 - Regulă pentru sarcinile scrise de Octopus: o sarcină care schimbă un script din `Sistem/` are în antet `Scrie în Sistem: da`; fără el, agentul nu-și poate aduce munca pe `main` (sarcina 56, 11.12).
@@ -105,6 +108,7 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 - Ghidul `.md` e la zi; PDF-ul Ghidului rămâne cel din 10.12 până la refacerea Ghidului („După cele trei fire”).
 
 ## Schimbări de ordine
+- 12.12, 03:14: „repară tot ce ai găsit” (Andrei): sarcinile 127–133 intră în coadă; firul 3, pasul 3 (Corvus) nu mai așteaptă închiderea firului 1.
 - 11.12: sistemul AI trece primul, înaintea aplicației și a conținutului (Andrei).
 - 11.12, seara: în firul 1 intră afișarea, controlul și uneltele din comunitate, cerute de Andrei.
 - 11.12, 20:12: în firul 1 intră tot ce ține de AI, inclusiv legăturile externe (MCP), skill-ul comun și Promptfoo (Andrei, peste a doua părere a lui Gemini). MCP iese de la „În afara lunii”. Proiectele din afara Cognito nu intră în acest plan (Andrei).

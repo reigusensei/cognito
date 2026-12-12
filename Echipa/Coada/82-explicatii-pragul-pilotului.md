@@ -5,7 +5,7 @@ Dosar: ~/Desktop/Medicina/Cognito
 
 # Sarcina 82: pragul pilotului de explicații — merită rescrise și celelalte capitole?
 
-Citești doar: `Lucru/explicatii-verificare/pascanu2005-c3.json` și `Lucru/explicatii-verificare/pascanu2005-c9.json`.
+Citești doar: `Lucru/explicatii-verificare/pascanu2005-c3.json` și `Lucru/explicatii-verificare/pascanu2005-c9.json`; `Echipa/Consum.tsv` (rândurile sarcinilor 80, 81 și 83, dacă există) și din `Echipa/Stare.md` rândul lui Claude (cota rămasă).
 
 **De ce.** Înainte ca rescrierea să pornească pe celelalte unsprezece capitole, se vede pe două dacă standardul nou ține. Hotărârea e mecanică, nu de gust.
 
@@ -13,5 +13,7 @@ Numeri, pe cele două fișiere la un loc: câte explicații au `"trece": true` �
 
 - Dacă cel puțin 80% trec și cel mult două pică la 1 sau 5: `REZULTAT: făcut`.
 - Altfel: `REZULTAT: nefăcut — pilotul sub prag: [cifrele]`. Celelalte capitole nu pornesc; hotărăște Andrei.
+
+**Al doilea prag, consumul.** Din `Consum.tsv` iei tokenii sarcinilor pilotului care au rulat (scrierea 80, verificarea 81, îndreptarea și importul 83, dacă e gata) și înmulțești cu 10 (celelalte capitole: 84–113, câte trei sarcini pe capitol, zece grupuri). Dacă estimarea pentru Claude depășește ce arată `Stare.md` ca rămas din cota lui săptămânală (procentul, aplicat la consumul ultimelor 7 zile din același rând), rezultatul e `REZULTAT: nefăcut — pilotul trece, dar consumul estimat ([cifra]) depășește cota rămasă ([cifra])`: capitolele așteaptă la „De decis”, iar Andrei alege câte pornesc. Scrii amândouă cifrele în raport și în `PENTRU ANDREI:`, chiar când pragul trece.
 
 Nu modifici niciun fișier în afară de jurnal. Raportul în jurnal, în trei rânduri, cu cifrele. `PENTRU ANDREI:` spune câte explicații din câte au trecut verificarea și dacă celelalte capitole au pornit.

@@ -94,3 +94,69 @@ Gena e segmentul de ADN care se transcrie; variantele ei (alelele) și mutațiil
 49. Istoric, Proiectul Genomului Uman, omica — memorare
 50. Mutațiile: definiție și clasificare
 Citogenetica în laborator din curs (obținerea cromozomilor, bandarea, FISH, cariotipul, indicațiile) e acoperită de modulele 2–3 și 12–17.
+
+Ramurile 10–18 (modulele 51–78) le-a adăugat Octopus pe 12.12, din cuprinsul cărții Pașcanu (capitolele V–XIII, registrul SQLite), ca să aibă banca de date și grilele produse în coadă modulele lor; până atunci datele acestor capitole stăteau sub module cu alt subiect. Corvus le predă după regulile obișnuite; titlurile se pot preciza la predare, numerele nu se schimbă.
+
+### 10. Sindroamele heterozomale (51–53)
+Un heterozom în plus sau un X în minus schimbă fenotipul mai puțin decât un autozom, pentru că inactivarea X (modulul 33b) compensează doza; de aceea aceste sindroame sunt compatibile cu viața și se recunosc clinic după un set mic de semne.
+51. Sindromul Turner: cariotipurile, mecanismul și semnele
+52. Trisomia X și celelalte polisomii X; sindromul Klinefelter
+53. Sindromul XYY; corelația dintre numărul heterozomilor și fenotip
+Sursa: Pașcanu 2005, cap. V, p. 51–57 (PDF 54–60).
+
+### 11. Anomaliile cromozomiale structurale (54–59)
+O rupere urmată de o refacere greșită lasă un cromozom cu material pierdut, dublat, întors sau mutat; dacă anomalia e echilibrată sau nu decide fenotipul purtătorului și riscul la urmași, iar în cancer aceleași rearanjări activează oncogene.
+54. Ruperea și refacerea: anomaliile echilibrate și neechilibrate
+55. Anomaliile unui singur cromozom: delețiile, cromozomii inelari, duplicațiile, inversiile, izocromozomii, cromozomii marker
+56. Translocațiile reciproce și robertsoniene; inserțiile; segregarea la purtător
+57. Anomaliile cromatidice și cromozomii dicentrici
+58. Sindroamele prin deleție și microdeleție: Cri du chat, anti-Down, Wolf-Hirschhorn, sindroamele cu microdeleții — memorare
+59. Modificările citogenetice în cancer: leucemiile, limfoamele, tumorile solide — memorare
+Sursa: Pașcanu 2005, cap. VI, p. 58–78 (PDF 61–81).
+
+### 12. Nomenclatura cromozomilor (60)
+Formula cariotipului scrie, într-o ordine fixă, numărul de cromozomi, heterozomii și anomaliile, iar regiunile și benzile dau adresa unui punct pe cromozom.
+60. Nomenclatura: formula cariotipului, regiunile și benzile, scrierea anomaliilor
+Sursa: Pașcanu 2005, cap. VII, p. 79–85 (PDF 82–88). Cariograma și cariotipul: = modulul 15.
+
+### 13. Cromatina sexuală în laborator (61)
+Corpusculul Barr și cromatina Y se văd pe frotiu; numărul lor spune câți cromozomi X sau Y are celula, de aceea testul servește la orientare, cu limitele lui.
+61. Evidențierea cromatinei X și Y: tehnicile pe frotiu bucal și pe neutrofile, relația dintre numărul cromozomilor X și corpusculii Barr, indicațiile și limitele testului
+Sursa: Pașcanu 2005, cap. VIII, p. 86–96 (PDF 89–99). Originea cromatinei X și compensarea de doză: = modulul 33b; cromatina X și cromatina Y: = modulul 34.
+
+### 14. Arborele genealogic și ereditatea monogenică (62–65)
+Ancheta familială se desenează cu simboluri standard; din felul în care caracterul se repetă pe generații se deduce modul de transmitere și riscul de recurență.
+62. Ancheta familială și reprezentarea grafică a arborelui
+63. Transmiterea autozomal dominantă și autozomal recesivă
+64. Ereditatea legată de X, dominantă și recesivă; transmiterea holandrică
+65. Citirea arborelui și calculul riscului (aplicațiile)
+Sursa: Pașcanu 2005, cap. IX, p. 97–114 (PDF 100–117). Genotipul, dominanța și recesivitatea: = modulul 42.
+
+### 15. Caracterele fiziologice determinate monogenic (66–68)
+Un caracter normal cu determinism monogenic (grupele sanguine, tisulare, serice, enzimatice, gustul) urmează aceleași reguli de transmitere ca bolile și servește la transfuzie, transplant și expertiza filiației.
+66. Sistemele de grup sanguin AB0 și Rh: alelele, genotipurile, incompatibilitățile
+67. Sistemele MNSs și Xg; grupele din secreții, serice și enzimatice; sensibilitatea gustativă — memorare
+68. Grupele tisulare: sistemul HLA
+Sursa: Pașcanu 2005, cap. X, p. 115–129 (PDF 118–132). Ereditatea, genotipul și fenotipul: = modulele 42 și 46.
+
+### 16. Analiza moleculară a materialului genetic (69–73)
+ADN-ul se multiplică, se taie, se separă și se recunoaște prin hibridizare (modulul 28b); din aceste operații se compun toate metodele, de la PCR la secvențiere, iar alegerea metodei depinde de ce se știe despre genă.
+69. PCR și Southern blotting
+70. Sondele ASO, microarray și RFLP
+71. Analiza mutațiilor în gene necunoscute: SSCP și clivarea chimică
+72. Diagnosticul ADN indirect: analiza de înlănțuire
+73. Secvențierea (enzimatică și chimică), cartografierea, identificarea genelor, studiul ARN-ului
+Sursa: Pașcanu 2005, cap. XI, p. 130–148 (PDF 133–151). Denaturarea, renaturarea și hibridizarea: = modulul 28b.
+
+### 17. Screeningul, diagnosticul prenatal și sfatul genetic (74–76)
+Screeningul (triplul test, ecografia) alege sarcinile cu risc; diagnosticul (amniocenteza, biopsia corială, cordocenteza) confirmă pe celule fetale; sfatul genetic traduce rezultatul în risc de recurență.
+74. Screeningul prenatal: triplul test, alfa-fetoproteina, ecografia de rutină
+75. Tehnicile de diagnostic prenatal: ecografia de nivelul II, amniocenteza, biopsia vilozităților coriale, cordocenteza, fetoscopia, diagnosticul preimplantatoriu, celulele fetale din sângele matern
+76. Sfatul genetic și riscul de recurență
+Sursa: Pașcanu 2005, cap. XII, p. 149–158 (PDF 152–161).
+
+### 18. Tratamentul etiopatogenic al bolilor genetice (77–78)
+Când defectul e o enzimă lipsă, tratamentul țintește cauza: substituție, inducție, dietă, transplant, terapie genică; bolile lizozomale sunt modelul.
+77. Strategiile tratamentului etiopatogenic
+78. Tratamentul bolilor lizozomale: Gaucher, Fabry, mucopolizaharidoza I, Pompe — memorare
+Sursa: Pașcanu 2005, cap. XIII, p. 159–165 (PDF 162–168).
