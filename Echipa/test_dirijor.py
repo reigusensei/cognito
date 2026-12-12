@@ -379,7 +379,8 @@ print(json.dumps(dict(model='apis-local-v2:latest', pagini=[{{'pagina': 7}}], se
                 self.assertEqual(self.d.citeste_stare(nr)["faza"], "publicat")
                 self.assertEqual(self.randuri_consum()[-1]["tokeni"], asteptat)
                 self.assertEqual(self.randuri_consum()[-1]["rezultat"], "produs")
-        self.assertEqual(self.consum()[1], vechi + "\t" * 10)      # + coloana model (46b) și ocoliri_rtk (62)
+        # + coloana model (46b), ocoliri_rtk (62), asteptare_min și motiv_asteptare (159)
+        self.assertEqual(self.consum()[1], vechi + "\t" * 12)
         codex = self.randuri_consum()[1]
         self.assertEqual([codex[k] for k in ("intrare_fara_cache", "cache", "iesire", "rationament")],
                          ["7", "3", "3", "2"])
@@ -2052,6 +2053,213 @@ else:
         self.assertEqual(self.d.ruleaza("1"), 0)
         self.assertEqual(git("rev-parse", "HEAD"), inceput)
 
+    # --- Lucrările „doar citire” și așteptarea (sarcina 159) ---------------------------------------------
+    def test_159_antetul_doar_citire(self):
+        (self.dosar / "Sistem").mkdir()
+        for valoare in ("Sistem/raport.md", "Harta/", "Materii/Genetica/x.md", "sistem/a.json", ".", "Lucru/../Sistem/x"):
+            with self.subTest(schimba=valoare):
+                self.sarcina("1", "codex", extra=f"Doar citire: da\nSchimbă: Lucru/raport.md, {valoare}\n")
+                with self.assertRaisesRegex(ValueError, "Doar citire|Schimbă"):
+                    self.d.sarcina("1")
+        for extra in ("Doar citire: poate\n", "Doar citire: da\nScrie în Sistem: da\n",
+                      "Doar citire: da\nConstruiește: tyto\n", "Doar citire: da\nTip: verificare\nProfil: p\n"):
+            with self.subTest(extra=extra):
+                self.sarcina("1", "codex", extra=extra)
+                with self.assertRaisesRegex(ValueError, "Doar citire"):
+                    self.d.sarcina("1")
+        self.sarcina("1", "codex", extra="Doar citire: da\nSchimbă: Lucru/raport.md, Echipa/Imagini/\n")
+        s = self.d.sarcina("1")
+        self.assertTrue(s.doar_citire)
+        self.assertEqual(s.fisiere, ("Lucru/raport.md", "Echipa/Imagini/"))
+        self.assertFalse(self.d.scrie_in_date(s))
+        # Fără câmp, nimic nu se schimbă: codex în dosarul datelor ține banda de date, ca până acum.
+        self.sarcina("1", "codex", extra="Schimbă: Sistem/x.py\n")
+        s = self.d.sarcina("1")
+        self.assertFalse(s.doar_citire)
+        self.assertTrue(self.d.scrie_in_date(s))
+
+    def test_159_codex_doar_citire_ruleaza_cat_banda_de_date_e_tinuta(self):
+        (self.dosar / "Sistem").mkdir()
+        self.sarcina("1", "codex", extra="Doar citire: da\n")
+        self.sarcina("2", "codex")                                  # fără câmp: banda de date, ca până acum
+        comenzi, pueue = self.pueue_simulat()
+        with patch.object(self.d, "porneste_daemon", return_value={"groups": {}, "tasks": {}}), \
+                patch.object(self.d, "pueue", side_effect=pueue), patch.object(self.d, "stare"):
+            self.d.adauga(["1", "2"])
+        grupuri = {c[c.index("--label") + 1]: c[c.index("--group") + 1] for c in comenzi if c[0] == "add"}
+        self.assertEqual(grupuri, {"1-proba": "lucru-codex", "2-proba": "date"})
+        # Banda de date e ținută de altă lucrare (ca 152 pe 12.12), iar Tyto e deschis: lucrarea „doar citire” nu
+        # așteaptă nici una, nici alta.
+        (self.d.stari / "banda_date.json").write_text(json.dumps({"sarcina": "152-verificare", "pas": "sarcina",
+                                                                  "inceput": time.time()}))
+        tinut = self.tine_lacat(self.d.stari / "date.lock", 3)
+        inceput = time.monotonic()
+        with patch("dirijor.tyto_deschis", return_value=True):
+            self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertLess(time.monotonic() - inceput, 2.5)
+        self.assertIsNone(tinut.poll())                             # banda era încă ținută
+        stare = self.d.citeste_stare("1")
+        self.assertEqual((stare["faza"], stare["incercari"][-1]["rezultat"]), ("publicat", "produs"))
+        self.assertEqual(stare["banda"], "lucru")
+        self.assertIn("Dirijorul: lucrarea are „Doar citire: da”", self.apeluri()[0][-1])
+        self.assertIn("workspace-write", self.apeluri()[0])         # codex: scrierea nu se poate îngrădi, paza rămâne
+
+    def test_159_doar_citire_care_atinge_datele_ajunge_la_de_decis(self):
+        (self.dosar / "Sistem").mkdir()
+        (self.dosar / "Sistem/cognito.db").write_text("bună")
+        os.environ["COGNITO_PROBA"] = "scrie_date"
+        self.sarcina("1", "codex", extra="Doar citire: da\n")
+        self.sarcina("2", "codex", dupa="1", extra="Doar citire: da\n")
+        self.assertEqual(self.d.ruleaza("1"), 1)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual(stare["faza"], "neconfirmat")
+        self.assertFalse(stare["fara_scrieri"])
+        self.assertIn("Lucrarea „doar citire” a schimbat datele: Sistem/cognito.db (schimbat la", stare["motiv"])
+        self.assertIn("Sistem/.copii/cognito-2026-01-01T00-00-00-000000.db", stare["motiv"])
+        self.assertFalse((self.d.marcaj("1").parent / "rezultat.md").exists())
+        decis = "\n".join(self.d.de_decis())
+        self.assertIn("`1-proba` e o lucrare „doar citire”, dar a schimbat datele: `Sistem/cognito.db (schimbat la",
+                      decis)
+        self.assertIn("`Sistem/.copii/cognito-2026-01-01T00-00-00-000000.db (schimbat la", decis)
+        self.assertEqual(self.d.ruleaza("2"), 1)                    # cea dependentă nu pornește
+        self.assertEqual(len(self.apeluri()), 1)
+        # `reia` simplu refuză (poate avea scrieri); `reia --forteaza` publică fără un nou apel al agentului.
+        with patch.object(self.d, "adauga"):
+            with self.assertRaisesRegex(RuntimeError, "poate avea scrieri"):
+                self.d.reia("1")
+            self.d.reia("1", forteaza=True)
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertEqual(self.d.citeste_stare("1")["faza"], "publicat")
+        self.assertEqual(len(self.apeluri()), 1)
+
+    def test_159_doar_citire_cu_fisiere_nepermise_in_sistem(self):
+        git = self.depozit_cognito('Path("Echipa/Jurnal.md").write_text("# Jurnal\\n\\n## raport\\n")\n'
+                                   'Path("Lucru").mkdir(exist_ok=True)\n'
+                                   'Path("Lucru/raport.md").write_text("raport\\n")\n'
+                                   'Path("Sistem").mkdir(exist_ok=True)\n'
+                                   'Path("Sistem/idei.jsonl").write_text("{}\\n")\n')
+        self.sarcina("1", "codex", extra="Doar citire: da\nSchimbă: Lucru/raport.md\n")
+        inceput = git("rev-parse", "HEAD")
+        self.assertEqual(self.d.ruleaza("1"), 1)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual(stare["doar_citire_picata"], {"date": [], "fisiere": ["Sistem/idei.jsonl"]})
+        self.assertIn("fișiere nepermise: Sistem/idei.jsonl", stare["motiv"])
+        self.assertEqual(git("rev-parse", "HEAD"), inceput)          # nimic comis
+        # Fără scrierea din Sistem/: se publică, iar commitul lui Codex ia jurnalul și raportul.
+        (self.dosar / "lucru.py").write_text('Path("Echipa/Jurnal.md").write_text("# Jurnal\\n\\n## raport\\n")\n'
+                                             'Path("Lucru").mkdir(exist_ok=True)\n'
+                                             'Path("Lucru/raport.md").write_text("raport\\n")\n')
+        self.sarcina("2", "codex", extra="Doar citire: da\nSchimbă: Lucru/raport.md\n")
+        (self.dosar / "Sistem/idei.jsonl").unlink()
+        (self.dosar / "Lucru/raport.md").unlink()
+        git("checkout", "--", "Echipa/Jurnal.md")
+        self.assertEqual(self.d.ruleaza("2"), 0)
+        self.assertEqual(git("show", "--name-only", "--format=", "HEAD").split(), ["Echipa/Jurnal.md", "Lucru/raport.md"])
+
+    def test_159_scrierea_din_banda_de_date_nu_se_pune_in_seama_ei(self):
+        # Cât lucrează Codex („doar citire”), o scriere din banda de date (alt proces, prin dirijor) schimbă baza
+        # și face o copie: nu sunt ale lucrării, deci se publică. Fără banda ținută, aceeași scriere o oprește.
+        (self.dosar / "Sistem").mkdir()
+        (self.dosar / "Sistem/cognito.db").write_text("bună")
+        scriere = (f"import sys\nsys.path.insert(0, {str(SCRIPT.parent)!r})\nimport dirijor\n"
+                   f"d = dirijor.Dirijor(Path({str(self.dosar)!r}))\n"
+                   "def scrie_date():\n"
+                   "    Path('Sistem/.copii').mkdir(parents=True, exist_ok=True)\n"
+                   "    Path('Sistem/.copii/cognito-2026-01-02T00-00-00-000000.db').write_text('copie')\n"
+                   "    Path('Sistem/cognito.db').write_text('importată')\n")
+        (self.dosar / "lucru.py").write_text(scriere + "with d.banda_date('2-import', 'sarcina'):\n    scrie_date()\n")
+        os.environ["COGNITO_PROBA_LUCRU"] = str(self.dosar / "lucru.py")
+        self.addCleanup(os.environ.pop, "COGNITO_PROBA_LUCRU", None)
+        self.sarcina("1", "codex", extra="Doar citire: da\n")
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        stare = self.d.citeste_stare("1")
+        self.assertEqual(stare["faza"], "publicat")
+        self.assertEqual(stare["doar_citire"]["date_atinse"], [])
+        self.assertIn("Sistem/cognito.db (scris de 2-import, în banda de date)", stare["doar_citire"]["date_scuzate"])
+        istoric = [json.loads(x) for x in (self.d.stari / "banda_date_istoric.jsonl").read_text().splitlines()]
+        self.assertEqual([x["sarcina"] for x in istoric][:1], ["2-import"])
+        # Aceeași scriere, după ce banda s-a eliberat (deci fără ea): e a lucrării.
+        (self.dosar / "lucru.py").write_text(scriere + "import time\ntime.sleep(2.5)\nscrie_date()\n"
+                                             "Path('Sistem/cognito.db').write_text('a doua oară')\n")
+        self.sarcina("3", "codex", extra="Doar citire: da\n")
+        self.assertEqual(self.d.ruleaza("3"), 1)
+        self.assertIn("Sistem/cognito.db (schimbat la", self.d.citeste_stare("3")["motiv"])
+
+    def test_159_scrierea_restransa_la_agy_si_claude(self):
+        (self.dosar / "Sistem").mkdir()
+        self.sarcina("1", "agy", extra="Doar citire: da\n")
+        self.sarcina("2", "claude", extra="Doar citire: da\n")
+        self.sarcina("3", "agy")
+        for nr in ("1", "2", "3"):
+            self.assertEqual(self.d.ruleaza(nr), 0)
+            self.assertEqual(self.d.citeste_stare(nr)["faza"], "publicat")
+        agy, claude, agy_vechi = self.apeluri()
+        protejate = [str((self.dosar / x).resolve()) for x in ("Sistem", "Harta", "Materii")]
+        reguli = json.loads(agy[agy.index("--settings") + 1])["permissions"]["deny"]
+        self.assertEqual(reguli, [f"write_file({p}/**)" for p in protejate])
+        self.assertNotIn("--settings", agy_vechi)                    # fără câmp, agy pornește ca până acum
+        setari = json.loads(claude[claude.index("--settings") + 1])
+        self.assertEqual(setari["sandbox"]["filesystem"]["denyWrite"], protejate)
+        self.assertEqual(setari["permissions"]["deny"], [f"Edit(/{p}/**)" for p in protejate])
+
+    def test_159_asteptarea_in_consum_si_motivul(self):
+        tsv = self.d.echipa / "Consum.tsv"
+        vechi = "2026-01-01 17:00\t0-vechi\tcodex\thigh\t900\t6\t1\t2\t3\t4\tprodus\tabc\t1\t900\tgpt\t0"
+        tsv.write_text(dirijor.COLOANE_V5 + "\n" + vechi + "\n")
+        # Agentul codex lucrează la altă lucrare (alt proces îi ține lacătul) cât sarcina 1 vrea să pornească.
+        (self.d.stari / "agent-codex.json").write_text(json.dumps({"sarcina": "150-lunga"}))
+        self.tine_lacat(self.d.stari / "agent-codex.lock", 1.2)
+        self.sarcina("1", "codex")
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        # O lucrare care scrie în date așteaptă banda ținută de 152.
+        (self.d.stari / "banda_date.json").write_text(json.dumps({"sarcina": "152-verificare", "pas": "sarcina",
+                                                                  "inceput": time.time()}))
+        self.tine_lacat(self.d.stari / "date.lock", 1.2)
+        self.sarcina("2", "claude", extra="Scrie în Sistem: da\n")
+        self.assertEqual(self.d.ruleaza("2"), 0)
+        randuri = self.randuri_consum()
+        self.assertEqual(self.consum()[0], dirijor.COLOANE)
+        self.assertEqual((randuri[0]["sarcina"], randuri[0]["tokeni"], randuri[0]["ocoliri_rtk"],
+                          randuri[0]["asteptare_min"], randuri[0]["motiv_asteptare"]), ("0-vechi", "900", "0", "", ""))
+        unu, doi = randuri[1], randuri[2]
+        self.assertGreater(float(unu["asteptare_min"]), 0.015)
+        self.assertRegex(unu["motiv_asteptare"], r"^agentul codex lucrează la 150-lunga \(\d+ s\)$")
+        self.assertGreater(float(doi["asteptare_min"]), 0.015)
+        self.assertRegex(doi["motiv_asteptare"], r"^banda de date, ținută de 152-verificare \(sarcina\) \(\d+ s\)$")
+        self.assertFalse(list(self.d.stari.glob("*/asteptare.json")))          # evidența s-a închis la pornire
+        # O lucrare fără nicio așteptare: 0 și fără motiv.
+        self.sarcina("3", "claude")
+        self.assertEqual(self.d.ruleaza("3"), 0)
+        self.assertEqual((self.randuri_consum()[-1]["asteptare_min"], self.randuri_consum()[-1]["motiv_asteptare"]),
+                         ("0.0", ""))
+
+    def test_159_asteptarea_in_stare(self):
+        self.sarcina("1", "codex")
+        self.sarcina("2", "codex", dupa="1")
+        acum = time.time()
+        self.d.noteaza_asteptarea("1", "dependențe: 157", acum - 1500)
+        self.d.noteaza_asteptarea("1", "banda de date, ținută de 152-verificare", acum - 1200)
+        self.d.noteaza_asteptarea("2", "agentul codex lucrează la 1-proba", acum - 90)
+        self.d.salveaza("9", {"faza": "publicat"})
+        self.d.noteaza_asteptarea("9", "rămasă")                    # lucrare publicată: evidența se șterge
+        comenzi, pueue = self.pueue_simulat()
+        with patch.object(self.d, "pueue", side_effect=pueue):
+            pagina = self.d.stare().read_text()
+        sectiune = pagina.split("**Lucrări care așteaptă să pornească**")[1].strip().split("\n\n")[0].splitlines()
+        self.assertEqual(sectiune, [
+            "- `1-proba` așteaptă de 25 min: banda de date, ținută de 152-verificare (de 20 min); "
+            "înainte: dependențe: 157 (5 min).",
+            "- `2-proba` așteaptă de 1 min: agentul codex lucrează la 1-proba."])
+        tablou = json.loads((self.d.stari / "tablou.json").read_text())
+        self.assertEqual([a["sarcina"] for a in tablou["asteptari"]], ["1", "2"])
+        self.assertFalse((self.d.stari / "9/asteptare.json").exists())
+        # Planificarea notează de ce nu pornesc: dependența nepublicată.
+        (self.d.stari / "automat").touch()
+        self.d.renunta_la_asteptare("2")
+        with patch.object(self.d, "adauga"), patch.object(self.d, "scoate_joburi_moarte"):
+            self.d.planifica()
+        self.assertEqual(self.d.citeste_asteptarea("2")["curent"][0], "dependențe: 1")
+
     def test_campul_schimba(self):
         for valoare in ("../x", "/etc/passwd", "~/x", "Echipa/../../x", "a/./b"):
             self.sarcina("1", "codex", extra=f"Schimbă: {valoare}\n")
@@ -2421,7 +2629,7 @@ Path(tinta, "1-start.png").write_bytes(b"png")
         self.assertIn("| GPT/Codex | lucrează la „Panoul nou de control” (`8-proba`)", pagina)
         tablou = json.loads((self.d.stari / "tablou.json").read_text())
         self.assertEqual({"actualizat", "pauza", "de_decis", "agenti", "banda_date", "ultimele_lucrari", "coada",
-                          "incercari"}, set(tablou))
+                          "incercari", "asteptari"}, set(tablou))
         codex = next(a for a in tablou["agenti"] if a["agent"] == "codex")
         self.assertEqual((codex["acum"]["stare"], codex["acum"]["sarcina"], codex["acum"]["titlu"]),
                          ("lucreaza", "8", "Panoul nou de control"))
@@ -2828,7 +3036,7 @@ Path(tinta, "1-start.png").write_bytes(b"png")
         # Consum.tsv: modelul raportat de CLI (claude), altfel cel cerut, altfel „implicit”.
         self.assertEqual([r["model"] for r in self.randuri_consum()],
                          ["claude-sonnet-5-5", "claude-opus-5-5", "gpt-5.5", "implicit"])
-        self.assertEqual(self.consum()[0].split("\t")[-2:], ["model", "ocoliri_rtk"])
+        self.assertEqual(self.consum()[0].split("\t")[-4:], ["model", "ocoliri_rtk", "asteptare_min", "motiv_asteptare"])
         # tablou.json: modelul ultimei sarcini a fiecărui agent și al ultimelor lucrări.
         comenzi, pueue = self.pueue_simulat()
         with patch.object(self.d, "pueue", side_effect=pueue):
