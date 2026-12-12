@@ -357,6 +357,8 @@ def pregateste(dosar, a):
             grila = registru.versiune_grila(con, i)
             grila["amprenta"] = registru.amprenta_grilei(grila)
             grile.append(grila)
+            if not a.fara_propunere:  # fără propunere, formatul îl verifică `dezvaluie`
+                semnale_item +=[f"{i} · format · {e}" for e in registru.verifica_item(con, i)]
         if a.verificator:
             refuzate = []
             for grila in grile:
@@ -367,7 +369,6 @@ def pregateste(dosar, a):
             if refuzate:
                 raise registru.Eroare(f"verificatorul {a.verificator} are același furnizor ca producătorul: "
                                       + ", ".join(refuzate))
-            semnale_item += [f"{i} · format · {e}" for e in registru.verifica_item(con, i)]
     pagini = incarca_pagini(dosar, grile)
     lucru = dosar / "Lucru"
     lucru.mkdir(exist_ok=True)

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Probe izolate pentru dirijor. Toate scrierile merg în /tmp."""
+import contextlib
 import csv
 from datetime import datetime
+import io
 import json
 import os
 from pathlib import Path
@@ -1052,6 +1054,38 @@ else:
         self.assertEqual(self.d.ruleaza("1", amana=True), 0)
         self.assertEqual(self.d.citeste_stare("1")["faza"], "limita")
         self.assertFalse((self.dosar / "apeluri").exists())
+
+    # --- Revizia lui Gemini, defectul 10 (sarcina 70) ----------------------------------------------
+    def oprita_cu_pachet(self, antet):
+        """Sarcina 1 oprită fără scrieri, cu pachetul, șablonul și cheile fixate ale setărilor din `antet`."""
+        (self.d.coada / "1-proba.md").write_text(f"Dosar: {self.dosar}\nEfort: high\n{antet}\n# Probă\n")
+        s = self.d.sarcina("1")
+        pachet = self.dosar / "Lucru/pachet-vechi"
+        pachet.mkdir(parents=True, exist_ok=True)
+        stare = {"faza": "neconfirmat", "fara_scrieri": True, "motiv": "probă", "lucrator": s.lucrator,
+                 "efort": "high", "incercari": [{}], "pachet": str(pachet), "sablon_verdicte": {"a": {}},
+                 "chei_fixate": {"a": "AC"}}
+        stare.update({k: v for k, v in zip(("verificare", "apis_local", "productie"), self.d.setari_tip(s)) if v})
+        self.d.salveaza("1", stare)
+
+    def reluata(self, antet):
+        (self.d.coada / "1-proba.md").write_text(f"Dosar: {self.dosar}\nEfort: high\n{antet}\n# Probă\n")
+        with patch.object(self.d, "adauga"), contextlib.redirect_stdout(io.StringIO()):
+            self.d.reia("1")
+        return {k for k in ("pachet", "sablon_verdicte", "chei_fixate") if k in self.d.citeste_stare("1")}
+
+    def test_reia_fara_scrieri_pastreaza_pachetul_doar_cu_aceleasi_setari(self):
+        verif = "Tip: verificare\nLucrător: agy\nProfil: proba\n"
+        prod = "Tip: productie\nLucrător: agy\nSursa: src\nPagini: 1-2\nProfil: p\n"
+        cazuri = [(verif, verif, True), (verif, verif.replace("proba", "alta"), False),
+                  (verif, verif.replace("agy", "claude"), False), (verif, verif + "Număr: 3\n", False),
+                  (prod, prod, True), (prod, prod.replace("1-2", "3-4"), False),
+                  (prod, prod.replace("Profil: p", "Profil: q"), False)]
+        for vechi, nou, pastreaza in cazuri:
+            with self.subTest(vechi=vechi, nou=nou):
+                self.oprita_cu_pachet(vechi)
+                ramase = self.reluata(nou)
+                self.assertEqual(ramase, {"pachet", "sablon_verdicte", "chei_fixate"} if pastreaza else set())
 
     def test_esec_fara_scrieri_se_reia_iar_cel_cu_scrieri_ramane_oprit(self):
         self.sarcina("1", "codex")

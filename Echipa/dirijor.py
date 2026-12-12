@@ -2584,6 +2584,25 @@ class Dirijor:
                 raise RuntimeError(f"Sarcina {nr} rulează acum.") from None
             yield
 
+    @staticmethod
+    def setari_tip(s):
+        """Setările din antet de care depinde pachetul sarcinii: (verificare, apis_local, productie)."""
+        return ([s.profil, s.numar, str(s.dosar)] if s.tip == "verificare" else None,
+                [s.text_ocr, s.pagini, str(s.dosar)] if s.tip == "apis-local" else None,
+                [s.sursa, s.pagini, s.profil, s.impartire, str(s.dosar)] if s.tip == "productie" else None)
+
+    def pachet_valabil(self, nr, stare):
+        """Sarcina 70: pachetul, șablonul și cheile fixate se păstrează la reluare doar dacă antetul are încă
+        aceleași setări și același lucrător ca la pregătirea lor (altfel noul verificator ar primi cheile oarbe
+        ale celui vechi, fără controlul furnizorului)."""
+        try:
+            s = self.sarcina(nr)
+        except (OSError, ValueError):
+            return False
+        salvate = (stare.get("verificare"), stare.get("apis_local"), stare.get("productie"))
+        # Cu un înlocuitor, `lucrator` e cel care a lucrat; la reluare pornește iar cel numit în antet.
+        return salvate == self.setari_tip(s) and stare.get("lucrator") == s.lucrator
+
     def reia(self, nr, forteaza=False, fara_commit=False):
         self.verifica_pauza()
         if not NUMAR.fullmatch(nr):
@@ -2672,8 +2691,12 @@ class Dirijor:
                 for camp in ("faza", "motiv", "retrimiteri", "corectie", "fara_scrieri", "amanare", "reluare",
                              "eroare"):
                     stare.pop(camp, None)
+                if fara_scrieri and "pachet" in stare and not self.pachet_valabil(nr, stare):
+                    # Sarcina 70: setările sau lucrătorul s-au schimbat, deci pachetul se pregătește din nou.
+                    for camp in ("pachet", "sablon_verdicte", "chei_fixate"):
+                        stare.pop(camp, None)
                 if fara_scrieri:
-                    # Producția pornește din nou de la prima parte; pachetul rămâne.
+                    # Producția pornește din nou de la prima parte; pachetul rămâne (dacă e tot al ei).
                     for camp in ("productie", "parti_gata", "parte", "corecturi", "probe", "proba"):
                         stare.pop(camp, None)
                 if fara_scrieri:
@@ -3635,10 +3658,7 @@ class Dirijor:
                 s.lucrator = alt
         if stare.get("incercari") and (stare["lucrator"], stare["efort"]) != (s.lucrator, s.efort):
             raise ValueError("Lucrătorul și efortul s-au schimbat după începerea sarcinii.")
-        verificare = [s.profil, s.numar, str(s.dosar)] if s.tip == "verificare" else None
-        apis_local = [s.text_ocr, s.pagini, str(s.dosar)] if s.tip == "apis-local" else None
-        productie = ([s.sursa, s.pagini, s.profil, s.impartire, str(s.dosar)]
-                     if s.tip == "productie" else None)
+        verificare, apis_local, productie = self.setari_tip(s)
         if (stare.get("incercari") or faza == "in_lucru") and stare.get("verificare") != verificare:
             raise ValueError("Tipul sau setările verificării s-au schimbat după pornire.")
         if (stare.get("incercari") or faza == "in_lucru") and stare.get("apis_local") != apis_local:

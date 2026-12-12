@@ -428,5 +428,56 @@ class ProbeLinter(unittest.TestCase):
         self.assertEqual(importa.avertismente_grila(g), [])
 
 
+class ProbePachetVerificare(unittest.TestCase):
+    """`pachet_verificare.py pregateste` (sarcina 70, revizia lui Gemini, defectul 10)."""
+
+    def test_formatul_se_verifica_pe_fiecare_grila(self):
+        import pachet_verificare as pv
+        candidati = [{"id": f"g{n}", "sectiune": f"s{n}", "rang": "C"} for n in (1, 2, 3)]
+        verificate = []
+
+        def verifica_item(con, i):
+            verificate.append(i)
+            return [f"defect {i}"]
+
+        def versiune(con, i):
+            return {"id": i, "generat_de": "claude-opus"}
+
+        with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
+            dosar = Path(tmp)
+            for verificator in (None, "gpt-5"):
+                verificate.clear()
+                a = argparse_ns(profil="p", id_uri=None, numar=None, fara_propunere=False, verificator=verificator)
+                with patch.object(pv.registru, "deschide", return_value=_Con()), \
+                        patch.object(pv.registru, "grile_nesigure", return_value=candidati), \
+                        patch.object(pv.registru, "versiune_grila", side_effect=versiune), \
+                        patch.object(pv.registru, "amprenta_grilei", return_value="x"), \
+                        patch.object(pv.registru, "verifica_item", side_effect=verifica_item), \
+                        patch.object(pv, "incarca_pagini", return_value={}), \
+                        patch.object(pv, "scrie_pachet"), \
+                        patch.object(pv, "propunere", side_effect=lambda g, p, s: {"semnale_mecanice": s}), \
+                        patch.object(pv, "json_scrie") as scrie, \
+                        patch.object(pv.Path, "read_text", return_value=""), \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    pv.pregateste(dosar, a)
+                with self.subTest(verificator=verificator):
+                    self.assertEqual(sorted(verificate), ["g1", "g2", "g3"])
+                    self.assertEqual(sorted(scrie.call_args[0][1]["semnale_mecanice"]),
+                                     [f"g{n} · format · defect g{n}" for n in (1, 2, 3)])
+
+
+class _Con:
+    def execute(self, *a):
+        return None
+
+    def close(self):
+        pass
+
+
+def argparse_ns(**kw):
+    import argparse
+    return argparse.Namespace(**kw)
+
+
 if __name__ == "__main__":
     unittest.main()
