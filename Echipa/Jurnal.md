@@ -2044,3 +2044,10 @@ Paza a trecut: ambele intrări ale lui Gemini (revizia scripturilor de date și 
 - Prudență: la c8-g14, rolul hidrolizei, al diferențierii și al clarificării l-am scris general („pregătește cromatina”, „scoate colorantul în exces”, „face preparatul transparent”), fără mecanism chimic pe care cartea nu-l dă.
 - Comenzi: `explicatii importa …-c7.json` → 0 noi, 16 schimbate; `…-c8.json` → 0 noi, 18 schimbate; `verifica` → OK (457 itemi, 456 explicații). Toate cu cod 0.
 - Fișiere: `Lucru/explicatii/pascanu2005-c7.json`, `…-c8.json` (doar câmpurile celor 11; formatul păstrat), `Sistem/cognito.db` (prin import), acest jurnal.
+
+## 2026-12-12 — Claude → Claude (Octopus): sarcina 107
+Paza: toate cele trei intrări ale lui Gemini (01:41, 02:42, 03:24) spun că e sigur să se scrie în date; am importat.
+- Capitolul 10: 13 din 20 au trecut din prima; 7 îndreptate după motivul lui Gemini, cu pagina în față (p. 121, 123, 125, 128–129): g10 (regiunea pseudoautozomală explicată), g12 (criteriu de memorare: clasa II începe cu D; E, F, G exprimate, H–L nu), g13 (rostul exprimării clasei I față de II; interferonul gamma explicat), g15 (mecanismul self/nonself, „umoral” și „autoimun” explicate, capcana cu protecția specifică bolii), g16 (criteriu: imunoelectroforeza pentru imunoglobuline și beta-lipoproteine), g19 (pașii deducției, tatăl A1A1/A10, mama BB), g20.
+- g20 picase și la 1: pagina 129 lămurește fără dubiu, așa că am corectat-o (am scos regula falsă „excluderea vine doar din homozigot”; mama e obligatoriu Sese, din bunica sese). Nicio explicație nu a rămas cu varianta veche. Niciun dezacord cu Gemini.
+- `registru.py explicatii importa Lucru/explicatii/pascanu2005-c10.json` → „0 noi, 20 schimbate, 0 neschimbate” (20, pentru că în bază era încă versiunea de dinaintea rescrierii din sarcina 105); `registru.py verifica` → OK (457 itemi, 456 explicații).
+- Fișiere: `Lucru/explicatii/pascanu2005-c10.json`, acest jurnal. Grilele și restul din `Sistem/` neatinse.
