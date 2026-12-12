@@ -120,6 +120,7 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 - Din inventarul lui Tyto nou (114), pentru mai târziu: pagina sursei și la Lexic (B1); ce pornește „Toată bibliografia”; ce sunt „vecinii de sens” (B8) și „de importat” (B9).
 
 ## Mărunte de sistem, pentru următoarea sarcină de cod
+- Văzut pe 12.12, 14:30: o sarcină oprită la reluare („Rularea a fost întreruptă”, 102) își ține locul din banda agentului cât așteaptă banda de date pentru paza datelor; dacă banda de date e ținută de o lucrare lungă (147, Codex), agentul (Claude) stă degeaba, iar `reia --forteaza` răspunde „rulează acum”. De reparat: paza nu ține locul agentului, sau sarcina iese și paza se face separat. Tot aici: lucrările Codex și Gemini intră în banda de date (scrierile lor nu se pot îngrădi), deci o lucrare lungă de cod a lui Codex oprește verificările și importurile.
 - Aplicația leagă termenul de prima parte găsită; scripturile, după sarcina 117, de partea din materia lui („nondisjuncție” → `p:dis-` din Genetică medicală). De aliniat în aplicație (firul 2).
 - Cele două probe ale punții sărite în sandbox (`test_cap_la_cap`, socketul străin): o rulare pe Mac, `python3 Echipa/test_punte_mcp.py`.
 - `.git/logs/HEAD` are o a doua legătură fizică în afara `Medicina` (văzută de 116–118; de aceea worktree-ul e refuzat). De aflat unde.
