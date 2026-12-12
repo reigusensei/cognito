@@ -2898,13 +2898,28 @@ Path(tinta, "1-start.png").write_bytes(b"png")
         self.tabel_modele({"claude": {"cod": {"efort": "enorm"}}})
         with self.assertRaisesRegex(ValueError, "efortul trebuie să fie low, medium, high, xhigh"):
             self.sarcina_fel("6", "Lucrător: claude\nFel: cod\n")
-        # Fișierul din depozit pornește cu valorile de azi: nimic nu se schimbă la instalare.
-        shutil.copy(Path(dirijor.__file__).with_name("modele.json"), self.d.echipa / "modele.json")
+        # Un tabel cu „implicit” peste tot nu schimbă nimic față de rularea fără tabel (valorile de pornire).
+        # Sarcina 157: proba nu mai citește alegerile din producție (Echipa/modele.json le schimbă Andrei).
+        self.tabel_modele({lucrator: {fel: ({"model": "implicit"} if lucrator != "agy" else {}) | {"efort": "medium"}
+                                      for fel in dirijor.FELURI + dirijor.FELURI_TIP}
+                           for lucrator in ("claude", "codex", "agy")},
+                          agent_liber={"minute": 5, "sesiune": 15, "saptamana": 10})
         for fel in dirijor.FELURI:
             for lucrator in ("claude", "codex", "agy"):
                 s = self.sarcina_fel("7", f"Lucrător: {lucrator}\nFel: {fel}\n")
                 self.assertEqual((s.model, s.efort), ("", "medium"))
-        self.assertEqual(self.d.praguri_liber(), {"minute": 5, "sesiune": 15, "saptamana": 10})   # Andrei, 12.12, 16:06
+        self.assertEqual(self.d.praguri_liber(), {"minute": 5, "sesiune": 15, "saptamana": 10})
+
+    def test_157_tabelul_din_productie_se_citeste_oricare_ar_fi_alegerile(self):
+        """Echipa/modele.json din depozit e valid pentru fiecare lucrător și fel, fără să cerem anumite valori."""
+        shutil.copy(Path(dirijor.__file__).with_name("modele.json"), self.d.echipa / "modele.json")
+        for fel in dirijor.FELURI:
+            for lucrator in ("claude", "codex", "agy"):
+                s = self.sarcina_fel("7", f"Lucrător: {lucrator}\nFel: {fel}\n")
+                self.assertIn(s.efort, dirijor.EFORTURI)
+                self.assertTrue(lucrator != "agy" or s.model == "", (lucrator, fel, s.model))
+        praguri = self.d.praguri_liber()
+        self.assertEqual(set(dirijor.PRAGURI_LIBER), set(praguri))
 
     def test_153_rularea_foloseste_tabelul_si_starea_arata_de_unde(self):
         self.tabel_modele({"claude": {"explicatii": {"model": "sonnet", "efort": "low"}},
@@ -4259,21 +4274,27 @@ class ProbeJurnal(unittest.TestCase):
         urmarire.start()
         self.addCleanup(urmarire.stop)
 
-    def chei(self, *texte):
-        c = dirijor.Counter()
-        for t in texte:
-            c += dirijor.Counter(dirijor.cheie_intrare(x) for x in dirijor.bucati_jurnal(t)[1])
-        return c
+    def intrari(self, cale):
+        """Intrările exacte ale jurnalului sau ale unei arhive (verificată întreagă)."""
+        if cale.parent == self.arhiva:
+            return dirijor.citeste_arhiva(cale.read_bytes())[1]
+        return dirijor.bucati_jurnal(cale.read_bytes().decode("utf-8"))[1]
 
     def toate(self):
-        """Intrările din jurnal și din toate arhivele (ca multiset)."""
-        texte = [self.jurnal.read_text(encoding="utf-8")]
+        """Intrările din jurnal și din toate arhivele (ca multiset, octet cu octet)."""
+        c = dirijor.Counter(self.intrari(self.jurnal))
         if self.arhiva.is_dir():
-            texte += [p.read_text(encoding="utf-8") for p in sorted(self.arhiva.glob("*.md"))]
-        return self.chei(*texte)
+            for p in sorted(self.arhiva.glob("*.md")):
+                c += dirijor.Counter(self.intrari(p))
+        return c
 
     def titluri(self, cale):
-        return [x.split("\n", 1)[0] for x in dirijor.bucati_jurnal(cale.read_text(encoding="utf-8"))[1]]
+        return [x.split("\n", 1)[0] for x in self.intrari(cale)]
+
+    def chei(self, c):
+        """Multisetul cheilor (fără rândurile noi de la sfârșit: un agent care scrie după ultima intrare îi
+        adaugă unul)."""
+        return dirijor.Counter(dirijor.cheie_intrare(x) for x in c.elements())
 
     def git(self, *args):
         return subprocess.run(["git", "-C", str(self.dosar), *args], capture_output=True, text=True, check=True,
@@ -4364,20 +4385,22 @@ class ProbeJurnal(unittest.TestCase):
         self.assertEqual("## 2026-12-12 10:00 — Agent → Octopus: scrisă în timpul rotirii", self.titluri(self.jurnal)[-1])
 
     def test_154_agentul_scrie_in_fisierul_vechi_chiar_la_inlocuire(self):
-        """Un agent a deschis jurnalul înainte de înlocuire și scrie după ea: scrierea lui se pune înapoi."""
+        """Un agent a deschis jurnalul înainte de înlocuire și scrie după ea: scrierea lui se pune înapoi (157:
+        rotirea merge mai departe, intrarea agentului ajunge la sfârșitul jurnalului nou)."""
         agent = self.jurnal.open("a", encoding="utf-8")
         self.addCleanup(agent.close)
-        original = self.jurnal.read_bytes()
-        noua = "\n## 2026-12-12 10:01 — Agent → toți: în fișierul vechi\nTot aici.\n"
+        inainte = self.toate()
+        noua = "## 2026-12-12 10:01 — Agent → toți: în fișierul vechi\nTot aici.\n"
 
         def scrie_atunci(_):
-            agent.write(noua)
+            agent.write("\n" + noua)
             agent.flush()
         with patch.object(dirijor, "JURNAL_URMARIRE", 0.01), patch.object(dirijor.time, "sleep", scrie_atunci):
             r = self.d.roteste_jurnalul(datetime(2026, 12, 9, 0, 0, 30))
-        self.assertEqual("renuntat", r["rezultat"], r)
-        self.assertEqual(original + noua.encode(), self.jurnal.read_bytes())
-        self.assertFalse(self.arhiva.exists())
+        self.assertEqual(("rotit", ["## 2026-12-12 10:01 — Agent → toți: în fișierul vechi"]),
+                         (r["rezultat"], r["recuperate"]), r)
+        self.assertEqual(noua, self.intrari(self.jurnal)[-1])
+        self.assertEqual(self.chei(inainte + dirijor.Counter([noua])), self.chei(self.toate()))
 
     def test_154_oprire_intre_arhiva_si_jurnal_apoi_din_nou(self):
         inainte = self.toate()
@@ -4404,7 +4427,7 @@ class ProbeJurnal(unittest.TestCase):
         with patch.object(dirijor, "text_arhiva", side_effect=lambda cap, ix: pierde(cap, ix[:-1])):
             r = self.d.roteste_jurnalul(datetime(2026, 12, 9, 0, 0, 30))
         self.assertEqual("esuat", r["rezultat"], r)
-        self.assertIn("numărătoarea", r["motiv"])
+        self.assertIn("n-am scris nimic", r["motiv"])
         self.assertEqual(original, self.jurnal.read_bytes())
         self.assertFalse(self.arhiva.exists())
         self.assertEqual(head, self.git("rev-parse", "HEAD"))
@@ -4415,7 +4438,8 @@ class ProbeJurnal(unittest.TestCase):
         self.assertEqual(original, self.jurnal.read_bytes())
         # Un defect la scriere (arhiva de pe disc pierde o intrare): arhiva veche e pusă înapoi, nimic publicat.
         self.arhiva.mkdir()
-        veche = (dirijor.cap_arhiva("2026-11") + "## 2026-11-01 08:00 — A → B: deja arhivată\nVeche.\n").encode()
+        veche = dirijor.text_arhiva(dirijor.cap_arhiva("2026-11"),
+                                    ["## 2026-11-01 08:00 — A → B: deja arhivată\nVeche.\n"]).encode()
         (self.arhiva / "2026-11.md").write_bytes(veche)
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "arhivă veche")
@@ -4495,6 +4519,281 @@ class ProbeJurnal(unittest.TestCase):
                            env={**os.environ, "COGNITO_JURNAL_URMARIRE": "0"})
         self.assertEqual(0, r.returncode, r.stderr)
         self.assertIn("rotit: 6 intrări scoase din jurnal", r.stdout)
+
+    # --- Sarcina 157 ---------------------------------------------------------------------------------
+    ACUM = datetime(2026, 12, 9, 0, 0, 30)
+    NOUA = "## 2026-12-08 22:00 — Agent → Octopus: raportul scris la rotire\nNu se pierde.\n"
+
+    def vechi(self):
+        """Jurnalele vechi păstrate (Coada/stare/jurnal-vechi/*.md)."""
+        return sorted((self.d.stari / dirijor.JURNAL_VECHI).glob("*.md"))
+
+    def schimb_cu(self, inainte=None, dupa=None):
+        """Patch pe schimbul atomic: `inainte` rulează după ultima verificare, chiar înainte de schimb; `dupa`,
+        imediat după."""
+        real = dirijor.schimba_nume
+
+        def schimba(a, b):
+            if inainte:
+                inainte()
+            real(a, b)
+            if dupa:
+                dupa()
+        return patch.object(dirijor, "schimba_nume", side_effect=schimba)
+
+    def test_157_scriitorul_cu_jurnalul_vechi_deschis_scrie_oricat_de_tarziu(self):
+        """Agentul ține fișierul vechi deschis (O_APPEND) și scrie după ce rotirea s-a încheiat: intrarea lui stă
+        în jurnalul vechi păstrat și intră în Jurnal.md la trecerea următoare a veghei (chiar cu rotirea
+        automată oprită), apoi și a doua scriere întârziată. Fișierul vechi se șterge abia după o zi liniștită."""
+        inainte = self.toate()
+        agent = open(self.jurnal, "ab", buffering=0)
+        self.addCleanup(agent.close)
+        r = self.d.roteste_jurnalul(self.ACUM)
+        self.assertEqual(("rotit", []), (r["rezultat"], r["recuperate"]), r)
+        self.assertEqual(1, len(self.vechi()))
+        self.assertEqual(os.fstat(agent.fileno()).st_ino, self.vechi()[0].stat().st_ino)   # același fișier
+        agent.write(("\n" + self.NOUA).encode())                     # după ultima urmărire, oricât de târziu
+        self.assertNotIn(self.NOUA, self.jurnal.read_text(encoding="utf-8"))
+        self.d.salveaza_stare_jurnal({**self.d.stare_jurnal(), "pornita": False})   # rotirea automată oprită
+        self.assertIsNone(self.d.roteste_la_veghe(self.ACUM))
+        self.assertEqual(self.NOUA, self.intrari(self.jurnal)[-1])
+        self.assertEqual(self.chei(inainte + dirijor.Counter([self.NOUA])), self.chei(self.toate()))
+        # A doua trecere nu mai adaugă nimic; o a doua scriere întârziată se pune și ea înapoi.
+        jurnal = self.jurnal.read_bytes()
+        self.d.roteste_la_veghe(self.ACUM)
+        self.assertEqual(jurnal, self.jurnal.read_bytes())
+        a_doua = "## 2026-12-08 22:05 — Agent → Octopus: încă una\nTot în fișierul vechi.\n"
+        agent.write(("\n" + a_doua).encode())
+        self.d.roteste_la_veghe(self.ACUM)
+        self.assertEqual([self.NOUA.rstrip("\n"), a_doua], [dirijor.cheie_intrare(self.intrari(self.jurnal)[-2]),
+                                                           self.intrari(self.jurnal)[-1]])
+        # Octopus a îndreptat între timp intrarea recuperată: nu se mai adaugă vechea formă.
+        self.jurnal.write_text(self.jurnal.read_text(encoding="utf-8").replace("Nu se pierde.", "Îndreptat."),
+                               encoding="utf-8")
+        agent.write(b"\n")                                               # fișierul vechi se schimbă iar
+        self.d.roteste_la_veghe(self.ACUM)
+        self.assertNotIn("Nu se pierde.", self.jurnal.read_text(encoding="utf-8"))
+        # O zi fără schimbări: fișierul vechi se șterge (tot ce avea e în jurnal sau în arhive).
+        self.assertEqual(1, len(self.vechi()))
+        with patch.object(dirijor.time, "time", return_value=time.time() + dirijor.JURNAL_PASTRARE + 1):
+            self.d.roteste_la_veghe(self.ACUM)
+        self.assertEqual([], self.vechi())
+
+    def test_157_scrierea_prin_inlocuire_chiar_inainte_de_schimb(self):
+        """Ca unealta Edit a lui Claude: citește, scrie un fișier nou și îl pune la cale, între ultima verificare
+        și schimb. Fișierul agentului ajunge la jurnalul vechi, cu tot cu intrarea, care se pune înapoi."""
+        inainte = self.toate()
+
+        def agentul():
+            continut = self.jurnal.read_bytes() + ("\n" + self.NOUA).encode()
+            tmp = self.jurnal.with_name("Jurnal.md.agent")
+            tmp.write_bytes(continut)
+            os.replace(tmp, self.jurnal)
+        with self.schimb_cu(inainte=agentul):
+            r = self.d.roteste_jurnalul(self.ACUM)
+        self.assertEqual(("rotit", 6), (r["rezultat"], r["mutate"]), r)
+        self.assertEqual([self.NOUA.split("\n")[0]], r["recuperate"])
+        self.assertEqual(self.NOUA, self.intrari(self.jurnal)[-1])
+        self.assertEqual(self.chei(inainte + dirijor.Counter([self.NOUA])), self.chei(self.toate()))
+
+    def test_157_scrierea_pe_loc_deschisa_inainte_de_schimb_terminata_dupa(self):
+        """Ca fs.writeFileSync / std::fs::write: deschide calea cu trunchiere înainte de schimb și scrie tot textul
+        după. Totul ajunge în fișierul vechi; intrarea nouă se pune înapoi, nimic din jurnal nu lipsește."""
+        inainte = self.toate()
+        original = self.jurnal.read_bytes()
+        stare = {}
+
+        def deschide():
+            stare["f"] = open(self.jurnal, "wb", buffering=0)
+
+        def termina():
+            stare["f"].write(original + ("\n" + self.NOUA).encode())
+            stare["f"].close()
+        with self.schimb_cu(inainte=deschide, dupa=termina):
+            r = self.d.roteste_jurnalul(self.ACUM)
+        self.assertEqual("rotit", r["rezultat"], r)
+        self.assertEqual(self.NOUA, self.intrari(self.jurnal)[-1])
+        self.assertEqual(self.chei(inainte + dirijor.Counter([self.NOUA])), self.chei(self.toate()))
+
+    def test_157_scrierea_cu_textul_vechi_dupa_schimb_si_rotirea_urmatoare(self):
+        """Un agent care a citit jurnalul înainte de schimb și îl rescrie după (text vechi + intrarea lui): nu se
+        pierde nimic, iar rotirea următoare scoate copiile deja arhivate, fără să le dubleze."""
+        inainte = self.toate()
+        original = self.jurnal.read_bytes()
+
+        def agentul():
+            scrie = self.jurnal.with_name("Jurnal.md.agent")
+            scrie.write_bytes(original + ("\n" + self.NOUA).encode())
+            os.replace(scrie, self.jurnal)
+        with self.schimb_cu(dupa=agentul):
+            r = self.d.roteste_jurnalul(self.ACUM)
+        self.assertEqual("rotit", r["rezultat"], r)
+        arhive = {p.name: p.read_bytes() for p in self.arhiva.iterdir()}
+        r = self.d.roteste_jurnalul(self.ACUM)
+        self.assertEqual(("rotit", 6, 6, []), (r["rezultat"], r["mutate"], r["dubluri"], r["luni"]), r)
+        self.assertEqual(arhive, {p.name: p.read_bytes() for p in self.arhiva.iterdir()})
+        self.assertEqual(self.chei(inainte + dirijor.Counter([self.NOUA])), self.chei(self.toate()))
+
+    def test_157_fiecare_intrare_octet_cu_octet(self):
+        """Spații și rânduri goale la final, sfârșit fără rând nou, titluri datate în blocuri de cod, subtitluri
+        (datate sau nu) în corp, rânduri cu „\\r\\n”: totul ajunge în arhivă exact, în intrarea lui."""
+        intrari = [
+            "## 2026-11-20 10:00 — A → B: spații la final   \nText cu spații.  \n\n\n",
+            "## 2026-11-21 10:00 — A → B: cu cod\nÎnainte.\n```md\n## 2026-12-08 12:00 — exemplu → în cod\n```\n"
+            "~~~~\n## 01.11.2026 — tot cod\n~~~~\nSfârșit.\n## 06.01.2030 — subtitlu de nivel doi\nRămâne aici.\n"
+            "### Subtitlu de nivel trei\n\n## Detalii fără dată\nTot aici.\n\n",
+            "## 2026-11-22 10:00 — A → B: Windows\r\nRând cu CR.\r\n\r\n",
+            "## 2026-11-23 10:00 — A → B: un gard fără pereche\n```\nNu deschide nimic.\n\n",
+            "## 2026-12-08 23:00 — A → B: recentă, rămâne\nRecentă.\n\n",
+            "## 2026-11-24 10:00 — A → B: ultima, fără rând nou la final\nFără LF.",
+        ]
+        self.jurnal.write_text(self.CAP + "".join(intrari), encoding="utf-8", newline="")
+        cap, citite = dirijor.bucati_jurnal(self.jurnal.read_text(encoding="utf-8", newline=""))
+        self.assertEqual(intrari, citite[1:])
+        inainte = self.toate()
+        r = self.d.roteste_jurnalul(self.ACUM)
+        self.assertEqual(("rotit", 5), (r["rezultat"], r["mutate"]), r)
+        self.assertEqual([intrari[i] for i in (0, 1, 2, 3, 5)], self.intrari(self.arhiva / "2026-11.md"))
+        self.assertEqual(self.CAP.split("## Rezumat")[0], dirijor.bucati_jurnal(self.jurnal.read_text(
+            encoding="utf-8"))[0])
+        self.assertEqual(intrari[4], self.intrari(self.jurnal)[-1])
+        self.assertEqual(inainte, self.toate())                          # octet cu octet, fără cheie
+        self.assertEqual("nimic", self.d.roteste_jurnalul(self.ACUM)["rezultat"])
+
+    def test_157_titlurile_istorice_si_pragul_duminica_luni(self):
+        """Formele de titlu din jurnalul adevărat, una lângă alta, fiecare intrarea ei; pragul pe minute."""
+        forme = ["## 2026-12-09 — GPT → Claude\nA.\n\n",
+                 "## 2026-12-10 — GPT (Codex) → Claude (Octopus) — auditul verificării\nB.\n\n",
+                 "## 2026-12-10 22:19 — Gemini (Antigravity) → toți: protocoale\nC.\n\n",
+                 "## 11.12.2026 19:36 — Gemini → Andrei și Octopus: a doua părere\nD.\n\n",
+                 "## 2026-12-11 23:40 EET — GPT → Andrei și Octopus: revizia MCP\nE.\n\n",
+                 "## 12.12.2026 — Claude (lucrător) → Claude (Octopus): sarcina 128\nF.\n\n",
+                 "## [2026-12-12 14:46] — Claude → Claude (Octopus): sarcina 86\nG.\n\n",
+                 "## 2026-12-13 23:59 — A → B: duminică\nH.\n\n",
+                 "## 2026-12-14 00:00 — A → B: luni\nI.\n"]
+        self.jurnal.write_text(self.CAP + "".join(forme), encoding="utf-8")
+        self.assertEqual(forme, dirijor.bucati_jurnal(self.jurnal.read_text(encoding="utf-8"))[1][1:])
+        # 21.12 00:00 − 7 zile = 14.12 00:00: duminică 23:59 pleacă, luni 00:00 rămâne.
+        r = self.d.roteste_jurnalul(datetime(2026, 12, 21, 0, 0))
+        self.assertEqual(("rotit", 8), (r["rezultat"], r["mutate"]), r)
+        # În arhivă, în ordinea orei: „2026-12-10” fără oră e la sfârșitul zilei, după 22:19 (la fel 12.12, după 14:46).
+        self.assertEqual([forme[i] for i in (0, 2, 1, 3, 4, 6, 5, 7)], self.intrari(self.arhiva / "2026-12.md"))
+        self.assertEqual(forme[8], self.intrari(self.jurnal)[-1])
+        r = self.d.roteste_jurnalul(datetime(2026, 12, 21, 0, 1))
+        self.assertEqual(("rotit", 1), (r["rezultat"], r["mutate"]), r)
+        self.assertEqual([forme[i] for i in (0, 2, 1, 3, 4, 6, 5, 7, 8)], self.intrari(self.arhiva / "2026-12.md"))
+
+    def test_157_arhiva_trunchiata_schimbata_sau_veche_e_refuzata(self):
+        self.d.roteste_jurnalul(datetime(2026, 12, 6, 23, 59, 30))             # 2026-11.md, cu două intrări
+        buna = (self.arhiva / "2026-11.md").read_bytes()
+        stricari = {"trunchiată la final": buna[:-1], "trunchiată la jumătate": buna[:len(buna) // 2],
+                    "fără ultima intrare": buna[:buna.rindex(b"<!-- intrare:")],
+                    "un octet schimbat": buna.replace(b"Text duminic", b"Text Duminic"),
+                    "formatul din 154": buna.split(b"<!-- intrare:")[0] + "## 2026-11-29 23:59 — A → B: x\n".encode(),
+                    "UTF-8 nevalid": buna[:-1] + b"\xff"}
+        jurnal = self.jurnal.read_bytes()
+        for fel, stricata in stricari.items():
+            with self.subTest(fel):
+                (self.arhiva / "2026-11.md").write_bytes(stricata)
+                r = self.d.roteste_jurnalul(self.ACUM)
+                self.assertEqual("esuat", r["rezultat"], r)
+                self.assertIn("2026-11.md e stricată", r["motiv"])
+                self.assertEqual(stricata, (self.arhiva / "2026-11.md").read_bytes())
+                self.assertEqual(jurnal, self.jurnal.read_bytes())
+                self.assertFalse((self.arhiva / "2026-12.md").exists())
+                self.assertTrue(any("Rotirea jurnalului s-a oprit" in x for x in self.d.de_decis()))
+        (self.arhiva / "2026-11.md").write_bytes(buna)
+        self.assertEqual("rotit", self.d.roteste_jurnalul(self.ACUM)["rezultat"])
+
+    def test_157_intrarile_care_difera_prin_text_raman_distincte(self):
+        x = "## 2026-11-20 18:00 — A → B: intrare distinctă\nText."
+        self.arhiva.mkdir()
+        (self.arhiva / "2026-11.md").write_text(dirijor.text_arhiva(dirijor.cap_arhiva("2026-11"), [x + "\n"]),
+                                                 encoding="utf-8")
+        self.jurnal.write_text(self.CAP + x + "  \n\n" + x + " \n\n" + x + "\n\n", encoding="utf-8")
+        r = self.d.roteste_jurnalul(self.ACUM)
+        # A treia diferă de cea arhivată doar prin rândul gol de la sfârșit: e aceeași, nu se dublează.
+        self.assertEqual(("rotit", 3, 1), (r["rezultat"], r["mutate"], r["dubluri"]), r)
+        self.assertEqual(sorted([x + "\n", x + "  \n\n", x + " \n\n"]),
+                         sorted(self.intrari(self.arhiva / "2026-11.md")))
+
+    def test_157_oprit_inainte_de_schimb_si_dupa_schimb_apoi_reluat(self):
+        inainte = self.toate()
+        original = self.jurnal.read_bytes()
+
+        class Oprire(BaseException):
+            pass
+
+        def opreste():
+            raise Oprire()
+        # Oprit după ce a scris arhiva și jurnalul nou, chiar înainte de schimb.
+        with self.schimb_cu(inainte=opreste), self.assertRaises(Oprire):
+            self.d.roteste_jurnalul(self.ACUM)
+        self.assertEqual(original, self.jurnal.read_bytes())
+        self.assertEqual(1, len(self.vechi()))                            # jurnalul nou, nefolosit
+        r = self.d.roteste_jurnalul(self.ACUM)
+        self.assertEqual(("rotit", 6, 6, [], []), (r["rezultat"], r["mutate"], r["dubluri"], r["luni"],
+                                                   r["recuperate"]), r)
+        self.assertEqual(1, len(self.vechi()))                            # doar cel al rotirii reușite
+        self.assertEqual(inainte, self.toate())
+        # Oprit chiar după schimb (înainte de urmărire și de verificarea finală), apoi din nou: nimic de făcut.
+        self.setUp()
+        inainte = self.toate()
+        with self.schimb_cu(dupa=opreste), self.assertRaises(Oprire):
+            self.d.roteste_jurnalul(self.ACUM)
+        self.assertEqual(inainte, self.toate())
+        r = self.d.roteste_jurnalul(self.ACUM)
+        self.assertEqual(("nimic", []), (r["rezultat"], r["recuperate"]), r)
+        self.assertEqual(inainte, self.toate())
+        self.assertEqual([], [p.name for p in self.d.echipa.rglob(".*.tmp")])
+
+    def test_157_fara_schimb_atomic_nu_atinge_jurnalul(self):
+        original = self.jurnal.read_bytes()
+        with patch.object(dirijor, "schimba_nume", side_effect=OSError(45, "Operation not supported")):
+            r = self.d.roteste_jurnalul(self.ACUM)
+        self.assertEqual("esuat", r["rezultat"], r)
+        self.assertIn("atomic", r["motiv"])
+        self.assertEqual(original, self.jurnal.read_bytes())
+        self.assertFalse(self.arhiva.exists())
+        self.assertEqual([], self.vechi())
+
+    def test_157_capul_schimbat_in_jurnalul_vechi_ajunge_la_de_decis(self):
+        agent = open(self.jurnal, "r+b", buffering=0)
+        self.addCleanup(agent.close)
+        self.assertEqual("rotit", self.d.roteste_jurnalul(self.ACUM)["rezultat"])
+        agent.write(b"# Jurnalul echipei COGNITO")
+        self.d.salveaza_stare_jurnal({**self.d.stare_jurnal(), "pornita": True})
+        self.d.roteste_la_veghe(self.ACUM)
+        self.assertIn("capul jurnalului", self.d.stare_jurnal()["esuat"]["motiv"])
+        self.assertTrue(any("capul jurnalului" in x for x in self.d.de_decis()))
+        with patch.object(dirijor.time, "time", return_value=time.time() + 10 * dirijor.JURNAL_PASTRARE):
+            self.d.roteste_la_veghe(self.ACUM)
+        self.assertEqual(1, len(self.vechi()))                            # păstrat până îl vede cineva
+
+    def test_157_jurnalul_vechi_nepus_inapoi_apare_la_de_decis(self):
+        agent = open(self.jurnal, "ab", buffering=0)
+        self.addCleanup(agent.close)
+        self.d.roteste_jurnalul(self.ACUM)
+        agent.write(("\n" + self.NOUA).encode())
+        self.assertEqual([], self.d.jurnale_vechi_neprivite())
+        self.assertEqual(1, len(self.d.jurnale_vechi_neprivite(dupa=0)))
+        self.d.roteste_jurnalul(self.ACUM)                                # „nimic de mutat”, dar îl pune înapoi
+        self.assertEqual([], self.d.jurnale_vechi_neprivite(dupa=0))
+        self.assertEqual(self.NOUA, self.intrari(self.jurnal)[-1])
+
+    def test_157_corectarea_orei_din_titlu_asteapta_rotirea(self):
+        """indreapta_ora_jurnal rescrie jurnalul: ține același lacăt ca rotirea."""
+        intrat = threading.Event()
+        rezultat = {}
+        with dirijor.lacat(self.d.stari / "jurnal.lock"):
+            t = threading.Thread(target=lambda: (intrat.set(), rezultat.setdefault(
+                "nota", self.d.indreapta_ora_jurnal("1", {"incercari": []}))))
+            t.start()
+            intrat.wait(5)
+            time.sleep(0.1)
+            self.assertTrue(t.is_alive())
+        t.join(5)
+        self.assertFalse(t.is_alive())
 
 
 if __name__ == "__main__":

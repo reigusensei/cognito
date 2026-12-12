@@ -5,8 +5,10 @@ import base64
 from collections import Counter
 from contextlib import ExitStack, contextmanager, nullcontext
 import csv
+import ctypes
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
+import errno
 import fcntl
 import hashlib
 import hmac
@@ -19,6 +21,7 @@ import secrets
 import shlex
 import shutil
 import socket
+import stat
 import sqlite3
 import subprocess
 import sys
@@ -548,7 +551,7 @@ def ultimele_randuri(cale, n, bloc=1 << 16):
     return b"\n".join(parti[-n:]) + (b"\n" if final else b"") if text else b""
 
 
-# --- Rotirea jurnalului (sarcina 154) ------------------------------------------------------------
+# --- Rotirea jurnalului (sarcinile 154 și 157) ---------------------------------------------------
 # În Echipa/Jurnal.md rămân intrările din ultimele JURNAL_ZILE zile; cele mai vechi trec în
 # Echipa/Jurnal_arhiva/AAAA-LL.md (luna din titlul intrării), fără să se șteargă nimic.
 JURNAL_ZILE = 7
@@ -559,9 +562,29 @@ ARHIVA_LUNA = re.compile(r"(\d{4})-(\d{2})\.md")
 TITLU_DATA = re.compile(r"##[ \t]+\[?[ \t]*(?:(\d{4})-(\d{1,2})-(\d{1,2})|(\d{1,2})\.(\d{1,2})\.(\d{4}))"
                         r"(?:(?:[ \t]+|T|,[ \t]*)(\d{1,2}):(\d{2})(?::(\d{2}))?)?(?![\d.:-])")
 TITLURI_FIXE = ("## Rezumat",)          # secțiuni care nu se mută niciodată, chiar dacă ar avea o dată
-# După înlocuirea jurnalului, cât se mai urmărește fișierul vechi: un agent care l-a deschis chiar atunci
-# ar scrie în el, iar scrierea lui s-ar pierde dacă n-ar fi văzută și pusă înapoi.
+# După înlocuirea jurnalului, cât se mai urmărește pe loc fișierul vechi (restul îl fac trecerile veghei).
 JURNAL_URMARIRE = float(os.environ.get("COGNITO_JURNAL_URMARIRE", "1"))
+# Sarcina 157: jurnalul scos de la cale la rotire nu se șterge: rămâne, cu același inode, în
+# Coada/stare/jurnal-vechi/. Ce scrie în el un agent care îl ținea deschis (oricât de târziu) se pune înapoi în
+# Jurnal.md la trecerea următoare a veghei sau la rotirea următoare. Se șterge după JURNAL_PASTRARE secunde
+# în care nu s-a mai schimbat.
+JURNAL_VECHI = "jurnal-vechi"
+JURNAL_PASTRARE = 24 * 3600
+# Blocurile de cod îngrădite (CommonMark): ``` sau ~~~, cel mult trei spații în față.
+GARD = re.compile(r" {0,3}(`{3,}|~{3,})(.*)")
+GARD_INCHIS = re.compile(r" {0,3}(`{3,}|~{3,})[ \t]*")
+# Arhiva lunară (sarcina 157): fiecare intrare are în față lungimea ei în octeți, iar la sfârșit stă un rând cu
+# numărul intrărilor și amprenta a tot ce e deasupra. Așa se păstrează orice intrare octet cu octet (și fără rând
+# nou la final), iar o arhivă trunchiată sau scrisă de mână se recunoaște și se refuză.
+MARCAJ_INTRARE = "<!-- intrare: {} octeți -->\n"
+RE_MARCAJ = re.compile(r"<!-- intrare: (\d+) octeți -->\n".encode("utf-8"))
+SFARSIT_ARHIVA = "<!-- sfârșitul arhivei; intrări: {}; sha256: {} -->\n"
+INCEPUT_SFARSIT = "<!-- sfârșitul arhivei;".encode("utf-8")
+RE_SFARSIT = re.compile(r"<!-- sfârșitul arhivei; intrări: (\d+); sha256: ([0-9a-f]{64}) -->\n".encode("utf-8"))
+
+
+class ArhivaStricata(ValueError):
+    """O arhivă lunară care nu e întreagă (trunchiată, schimbată de mână, alt format): rotirea n-o atinge."""
 
 
 def moment_titlu(titlu):
@@ -579,12 +602,47 @@ def moment_titlu(titlu):
         return None
 
 
+def randuri(text):
+    """Rândurile textului, fiecare cu „\\n”-ul lui (doar „\\n” desparte; lipite, dau exact textul)."""
+    parti = text.split("\n")
+    return [p + "\n" for p in parti[:-1]] + ([parti[-1]] if parti[-1] else [])
+
+
+def randuri_de_cod(linii):
+    """Indicii rândurilor din blocurile de cod îngrădite, cu tot cu garduri. Un gard fără pereche mai jos nu
+    deschide niciun bloc (rămâne text)."""
+    cod, i, n = set(), 0, len(linii)
+    while i < n:
+        m = GARD.fullmatch(linii[i].rstrip("\r\n"))
+        if m and not (m[1][0] == "`" and "`" in m[2]):
+            semn, lungime = m[1][0], len(m[1])
+            for j in range(i + 1, n):
+                z = GARD_INCHIS.fullmatch(linii[j].rstrip("\r\n"))
+                if z and z[1][0] == semn and len(z[1]) >= lungime:
+                    cod.update(range(i, j + 1))
+                    i = j
+                    break
+        i += 1
+    return cod
+
+
+def e_titlu(linie, anterioara):
+    """Un rând „## …” e titlul unei intrări dacă vine după un rând gol (sau e primul) și începe cu o dată,
+    are „→” (De → Către) sau e o secțiune fixă. Altfel e un subtitlu din corpul intrării de deasupra."""
+    if not linie.startswith("## ") or (anterioara is not None and anterioara.strip()):
+        return False
+    return bool(linie.startswith(TITLURI_FIXE) or TITLU_DATA.match(linie) or "→" in linie or "->" in linie)
+
+
 def bucati_jurnal(text):
-    """(cap, [intrare]): o intrare ține de la un rând „## …” până la următorul (ca unealta MCP `jurnal`).
-    Fără pierderi: cap + toate intrările, lipite, dau exact textul."""
+    """(cap, [intrare]): o intrare ține de la titlul ei până la titlul următor. Rândurile „## …” din blocurile
+    de cod și subtitlurile (vezi `e_titlu`) rămân în intrarea lor. Fără pierderi: cap + intrările, lipite, dau
+    exact textul."""
+    linii = randuri(text)
+    cod = randuri_de_cod(linii)
     cap, intrari = [], []
-    for linie in text.splitlines(keepends=True):
-        if linie.startswith("## "):
+    for i, linie in enumerate(linii):
+        if i not in cod and e_titlu(linie, linii[i - 1] if i else None):
             intrari.append([linie])
         else:
             (intrari[-1] if intrari else cap).append(linie)
@@ -592,9 +650,15 @@ def bucati_jurnal(text):
 
 
 def cheie_intrare(intrare):
-    """Identitatea unei intrări (titlul și textul), fără spațiile de la sfârșit: așa se recunoaște o intrare
-    deja arhivată, ca o rotire repetată să nu dubleze nimic."""
-    return intrare.rstrip()
+    """Identitatea unei intrări: textul ei, fără rândurile noi de la sfârșit, și doar ele (sarcina 157). Cine
+    scrie o intrare după ultima lasă întâi un rând gol, care cade la sfârșitul intrării de deasupra: e aceeași
+    intrare. Spațiile de la sfârșit contează: două intrări care diferă prin ele sunt două intrări. Textul mutat
+    rămâne oricum octet cu octet; cheia servește doar la recunoaștere."""
+    return intrare.rstrip("\n")
+
+
+def amprenta_text(text):
+    return hashlib.sha256(text if isinstance(text, bytes) else text.encode("utf-8")).hexdigest()
 
 
 def cate_intrari(n):
@@ -602,6 +666,11 @@ def cate_intrari(n):
     if n == 1:
         return "o intrare"
     return f"{n} de intrări" if n % 100 >= 20 or (n and n % 100 == 0) else f"{n} intrări"
+
+
+def scrise_puse(n):
+    """„o intrare scrisă”, „3 intrări scrise”."""
+    return "o intrare scrisă" if n == 1 else f"{cate_intrari(n)} scrise"
 
 
 def mutabila(intrare, prag):
@@ -614,15 +683,72 @@ def mutabila(intrare, prag):
 
 
 def text_arhiva(cap, intrari):
-    """Textul unei arhive lunare: capul, apoi intrările, fiecare despărțită de următoarea printr-un rând gol."""
-    corp = "\n\n".join(x.rstrip("\n") for x in intrari)
-    return cap + (corp + "\n" if corp else "")
+    """Textul unei arhive lunare: capul, apoi fiecare intrare, exact, cu lungimea ei în față (și un rând nou
+    după ea dacă nu se termina cu unul), apoi rândul de sfârșit cu numărul intrărilor și amprenta."""
+    corp = "".join(MARCAJ_INTRARE.format(len(x.encode("utf-8"))) + x + ("" if x.endswith("\n") else "\n")
+                   for x in intrari)
+    continut = cap + corp
+    return continut + SFARSIT_ARHIVA.format(len(intrari), amprenta_text(continut))
+
+
+def citeste_arhiva(brut):
+    """(cap, [intrare]) dintr-o arhivă lunară (octeți), verificată întreagă: rândul de sfârșit, amprenta,
+    lungimile și numărul intrărilor. Altfel ArhivaStricata."""
+    poz_sfarsit = brut.rfind(INCEPUT_SFARSIT)
+    m = RE_SFARSIT.fullmatch(brut, poz_sfarsit) if poz_sfarsit >= 0 else None
+    if m is None or (poz_sfarsit and brut[poz_sfarsit - 1:poz_sfarsit] != b"\n"):
+        raise ArhivaStricata("nu se termină cu rândul de sfârșit al arhivei (trunchiată sau scrisă de mână)")
+    continut = brut[:poz_sfarsit]
+    if amprenta_text(continut) != m[2].decode():
+        raise ArhivaStricata("amprenta nu se potrivește (textul a fost schimbat)")
+    primul = re.search(rb"(?m)^<!-- intrare: ", continut)
+    poz = primul.start() if primul else len(continut)
+    cap, intrari = continut[:poz], []
+    while poz < len(continut):
+        mm = RE_MARCAJ.match(continut, poz)
+        if not mm or mm.end() + int(mm[1]) > len(continut):
+            raise ArhivaStricata(f"intrarea {len(intrari) + 1} nu are lungimea întreagă")
+        x = continut[mm.end():mm.end() + int(mm[1])]
+        poz = mm.end() + len(x)
+        if not x.endswith(b"\n"):
+            if continut[poz:poz + 1] != b"\n":
+                raise ArhivaStricata(f"după intrarea {len(intrari) + 1} lipsește rândul nou")
+            poz += 1
+        intrari.append(x)
+    if len(intrari) != int(m[1]):
+        raise ArhivaStricata(f"are {len(intrari)} intrări, iar rândul de sfârșit spune {int(m[1])}")
+    try:
+        return cap.decode("utf-8"), [x.decode("utf-8") for x in intrari]
+    except UnicodeDecodeError as e:
+        raise ArhivaStricata(f"nu e UTF-8 valid ({e})") from None
 
 
 def cap_arhiva(luna):
     return (f"# Jurnalul echipei Cognito — arhiva {luna}\n\n"
             "Intrările din `Echipa/Jurnal.md` mai vechi de 7 zile, mutate de `dirijor.py roteste-jurnalul`, "
-            "în ordinea orei din titlu. Nu se scrie de mână aici.\n\n")
+            "în ordinea orei din titlu. Nu se scrie de mână aici: fiecare intrare are în față lungimea ei, iar "
+            "rândul de la sfârșit verifică tot fișierul (o arhivă schimbată nu mai e primită de rotire).\n\n")
+
+
+def schimba_nume(a, b):
+    """Schimbă între ele, atomic, numele `a` și `b` (amândouă există): niciun fișier nu rămâne fără nume, deci
+    nimic din ce era la `b` (oricine l-ar fi pus acolo o clipă înainte) nu se pierde. macOS: renamex_np
+    (RENAME_SWAP); Linux: renameat2 (RENAME_EXCHANGE)."""
+    libc = ctypes.CDLL(None, use_errno=True)
+    x, y = os.fsencode(a), os.fsencode(b)
+    if sys.platform == "darwin" and hasattr(libc, "renamex_np"):
+        f = libc.renamex_np
+        f.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint]
+        r = f(x, y, 0x2)
+    elif hasattr(libc, "renameat2"):
+        f = libc.renameat2
+        f.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+        r = f(-100, x, -100, y, 0x2)
+    else:
+        raise OSError(errno.ENOTSUP, "schimbul atomic de nume nu e disponibil pe acest sistem", str(a))
+    if r != 0:
+        e = ctypes.get_errno()
+        raise OSError(e, os.strerror(e), str(a))
 
 
 def fsync_dosar(dosar):
@@ -2807,34 +2933,165 @@ class Dirijor:
         """Mută intrările din Echipa/Jurnal.md mai vechi de JURNAL_ZILE zile (după data și ora din titlu) în
         Echipa/Jurnal_arhiva/AAAA-LL.md. Întâi scrie și recitește arhiva, abia apoi scoate din jurnal: o oprire la
         mijloc lasă o intrare în ambele, niciodată în niciunul (rotirea următoare nu o dublează). Renunță fără
-        urmă dacă rulează o sarcină sau dacă jurnalul se schimbă cât lucrează. `proba`: doar spune ce ar muta.
-        Întoarce {rezultat: rotit/nimic/renuntat/esuat/proba, motiv, mutate, dubluri, luni}."""
+        urmă dacă rulează o sarcină sau dacă jurnalul se schimbă cât lucrează. Jurnalul vechi nu se șterge: rămâne
+        în Coada/stare/jurnal-vechi/, iar ce scrie cineva în el după înlocuire se pune înapoi (sarcina 157).
+        `proba`: doar spune ce ar muta. Întoarce {rezultat: rotit/nimic/renuntat/esuat/proba, motiv, mutate,
+        dubluri, luni, recuperate}."""
         acum = acum or datetime.now()
         self.stari.mkdir(mode=0o700, parents=True, exist_ok=True)
         with lacat_liber(self.stari / "jurnal.lock") as liber:
             if not liber:
                 return {"rezultat": "renuntat", "motiv": "altă rotire a jurnalului rulează"}
-            r = self._roteste_jurnalul(acum, proba)
-        if proba or r["rezultat"] == "renuntat":
+            recuperate, problema = [], None
+            if not proba:
+                problema = self._recupereaza_jurnalele_vechi(recuperate)
+            r = self._roteste_jurnalul(acum, proba, recuperate)
+            r["recuperate"] = recuperate
+            if problema and r["rezultat"] != "esuat":
+                r["problema"] = problema
+        if proba:
             return r
         st = self.stare_jurnal()
-        if r["rezultat"] == "esuat":
-            st["esuat"] = {"motiv": r["motiv"], "la": acum.isoformat(timespec="seconds")}
-            self.salveaza_stare_jurnal(st)
+        la = acum.isoformat(timespec="seconds")
+        if r["rezultat"] == "esuat" or r.get("problema"):
+            st["esuat"] = {"motiv": r["motiv"] if r["rezultat"] == "esuat" else r["problema"], "la": la}
+        if r["rezultat"] in ("esuat", "renuntat"):
+            if r["rezultat"] == "esuat" or r.get("problema"):
+                self.salveaza_stare_jurnal(st)
             return r
-        st.pop("esuat", None)
+        if not r.get("problema"):
+            st.pop("esuat", None)
         st["pornita"] = True                 # de aici, și veghea (vezi `roteste_la_veghe`)
         st["zi"] = acum.date().isoformat()
         if r["rezultat"] == "rotit":
-            st["ultima_rotire"] = {"la": acum.isoformat(timespec="seconds"), "mutate": r["mutate"],
-                                   "dubluri": r["dubluri"], "luni": r["luni"]}
+            st["ultima_rotire"] = {"la": la, "mutate": r["mutate"], "dubluri": r["dubluri"], "luni": r["luni"],
+                                   "recuperate": len(r["recuperate"])}
             st["commit_restant"] = r["mutate"]
         self.salveaza_stare_jurnal(st)
         if r["rezultat"] == "rotit":
             r["commit"] = self.comite_jurnalul()
         return r
 
-    def _roteste_jurnalul(self, acum, proba):
+    # Jurnalele vechi (sarcina 157). Fiecare rotire lasă în Coada/stare/jurnal-vechi/ două fișiere: <id>.md, chiar
+    # fișierul scos de la cale (același inode, deci și scrierile întârziate ale celor care îl țineau deschis), și
+    # <id>.json: amprenta capului, amprentele intrărilor cunoscute, amprenta textului văzut ultima dată.
+    def _intrari_de_acum(self):
+        """Mulțimea intrărilor (textul exact) din Jurnal.md și din arhivele care se pot citi."""
+        jurnal = self.echipa / "Jurnal.md"
+        gasite = set()
+        try:
+            gasite.update(bucati_jurnal(jurnal.read_bytes().decode("utf-8", errors="surrogateescape"))[1])
+        except OSError:
+            pass
+        dosar = self.echipa / JURNAL_ARHIVA
+        if dosar.is_dir():
+            for cale in dosar.iterdir():
+                if ARHIVA_LUNA.fullmatch(cale.name) and cale.is_file():
+                    try:
+                        gasite.update(citeste_arhiva(cale.read_bytes())[1])
+                    except (OSError, ArhivaStricata):
+                        pass
+        return gasite
+
+    def _adauga_in_jurnal(self, intrari):
+        """Pune intrările la sfârșitul Jurnal.md (O_APPEND, ca un agent), fiecare după un rând gol, ca titlul ei
+        să rămână titlu."""
+        jurnal = self.echipa / "Jurnal.md"
+        fd = os.open(jurnal, os.O_RDWR | os.O_APPEND | os.O_CREAT, 0o644)
+        try:
+            marime = os.fstat(fd).st_size
+            final = os.pread(fd, 2, max(0, marime - 2)) if marime else b""
+            bucati = []
+            for x in intrari:
+                b = x.encode("utf-8", errors="surrogateescape")
+                if final:
+                    bucati.append(b"" if final.endswith(b"\n\n") else b"\n" if final.endswith(b"\n") else b"\n\n")
+                bucati.append(b)
+                final = (final + b)[-2:]
+            os.write(fd, b"".join(bucati))
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
+    def _recupereaza_jurnalele_vechi(self, recuperate):
+        """Trecerea prin Coada/stare/jurnal-vechi/: intrările noi (necunoscute la rotire) scrise între timp într-un
+        jurnal vechi și care nu sunt nici în Jurnal.md, nici în arhive, se adaugă la sfârșitul Jurnal.md. Ce s-a
+        recuperat intră în `recuperate` (titlurile). Întoarce o problemă de arătat la „De decis” sau None.
+        Se cheamă doar cu lacătul jurnalului ținut."""
+        dosar = self.stari / JURNAL_VECHI
+        if not dosar.is_dir():
+            return None
+        probleme = []
+        for meta_cale in sorted(dosar.glob("*.json")):
+            md = meta_cale.with_suffix(".md")
+            try:
+                meta = obiect(meta_cale.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as e:
+                probleme.append(f"{meta_cale.name} nu se poate citi ({e}); jurnalul vechi de lângă el e păstrat")
+                continue
+            if not md.is_file():
+                meta_cale.unlink(missing_ok=True)       # rotirea s-a oprit înainte să scrie jurnalul nou
+                continue
+            brut = md.read_bytes()
+            a = amprenta_text(brut)
+            if not meta.get("schimbat") and a == meta.get("nou"):
+                # Rotirea s-a oprit înainte de schimbul numelor: e doar jurnalul nou, nefolosit.
+                md.unlink()
+                meta_cale.unlink(missing_ok=True)
+                continue
+            if a == meta.get("amprenta"):
+                if not meta.get("pastreaza") and time.time() - meta.get("vazut", 0) >= JURNAL_PASTRARE:
+                    md.unlink()
+                    meta_cale.unlink(missing_ok=True)
+                continue
+            rel = md.relative_to(self.radacina)
+            text = brut.decode("utf-8", errors="surrogateescape")
+            cap, intrari = bucati_jurnal(text)
+            if amprenta_text(cap.encode("utf-8", errors="surrogateescape")) != meta.get("cap") and not meta.get(
+                    "cap_semnalat"):
+                probleme.append(f"cineva a schimbat capul jurnalului în fișierul vechi (`{rel}`, păstrat); "
+                                "schimbarea nu e în Jurnal.md")
+                meta["cap_semnalat"] = meta["pastreaza"] = True
+            cunoscute = set(meta.get("cunoscute") or [])
+            def ch(x):
+                return amprenta_text(cheie_intrare(x).encode("utf-8", errors="surrogateescape"))
+            noi = [x for x in intrari if ch(x) not in cunoscute]
+            if noi:
+                de_acum = {cheie_intrare(x) for x in self._intrari_de_acum()}
+                de_pus = []
+                for x in noi:
+                    if cheie_intrare(x) not in de_acum and cheie_intrare(x) not in {cheie_intrare(y) for y in de_pus}:
+                        de_pus.append(x)
+                if de_pus:
+                    self._adauga_in_jurnal(de_pus)
+                    recuperate.extend(x.split("\n", 1)[0] for x in de_pus)
+                    print(f"Jurnal: {scrise_puse(len(de_pus))} în jurnalul vechi (`{rel}`) după înlocuire, "
+                          "acum în Jurnal.md.", flush=True)
+                cunoscute.update(ch(x) for x in noi)
+            meta.update(cunoscute=sorted(cunoscute), amprenta=a, vazut=time.time())
+            scrie(meta_cale, json.dumps(meta, ensure_ascii=False) + "\n")
+        return "; ".join(probleme) or None
+
+    def jurnale_vechi_neprivite(self, dupa=900):
+        """Jurnalele vechi schimbate de cel puțin `dupa` secunde, pe care încă nu le-a recuperat nimeni (veghea
+        oprită): pentru „De decis”."""
+        dosar = self.stari / JURNAL_VECHI
+        gasite = []
+        if not dosar.is_dir():
+            return gasite
+        for meta_cale in dosar.glob("*.json"):
+            md = meta_cale.with_suffix(".md")
+            try:
+                meta = obiect(meta_cale.read_text(encoding="utf-8"))
+                s = md.stat()
+                if (meta.get("schimbat") and time.time() - s.st_mtime >= dupa
+                        and amprenta_text(md.read_bytes()) != meta.get("amprenta")):
+                    gasite.append(md.relative_to(self.radacina).as_posix())
+            except (OSError, ValueError):
+                continue
+        return sorted(gasite)
+
+    def _roteste_jurnalul(self, acum, proba, recuperate):
         jurnal = self.echipa / "Jurnal.md"
         dosar_arhiva = self.echipa / JURNAL_ARHIVA
         prag = acum - timedelta(days=JURNAL_ZILE)
@@ -2849,6 +3106,10 @@ class Dirijor:
             motiv = self.ocupat_pentru_jurnal()
             if motiv:
                 return renuntat(motiv)
+            # Fișierele temporare ale unei arhive scrise de o rotire oprită (le scrie numai rotirea, sub lacăt).
+            if dosar_arhiva.is_dir():
+                for p in dosar_arhiva.glob(".*.tmp"):
+                    p.unlink(missing_ok=True)
         try:
             fd = os.open(jurnal, os.O_RDONLY)
         except FileNotFoundError:
@@ -2882,7 +3143,7 @@ class Dirijor:
             if not mutate:
                 return nimic
 
-            # Arhivele de acum, citite întregi (și păstrate, ca să se poată pune înapoi exact).
+            # Arhivele de acum, verificate întregi (și păstrate, ca să se poată pune înapoi exact).
             arhive = {}
             if dosar_arhiva.is_dir():
                 for cale in sorted(dosar_arhiva.iterdir()):
@@ -2890,30 +3151,26 @@ class Dirijor:
                         continue
                     vechi = cale.read_bytes()
                     try:
-                        cap_a, intrari_a = bucati_jurnal(vechi.decode("utf-8"))
-                    except UnicodeDecodeError as e:
-                        return esuat(f"arhiva {cale.name} nu e UTF-8 valid ({e}); n-am atins nimic.")
+                        cap_a, intrari_a = citeste_arhiva(vechi)
+                    except ArhivaStricata as e:
+                        return esuat(f"arhiva {cale.name} e stricată: {e}; n-am atins nimic.")
                     arhive[cale.stem] = {"cale": cale, "vechi": vechi, "cap": cap_a, "intrari": intrari_a}
 
-            def chei(lista):
-                return Counter(cheie_intrare(x) for x in lista)
-
-            inainte = chei(intrari)
+            inainte = Counter(intrari)
             for a in arhive.values():
-                inainte += chei(a["intrari"])
+                inainte += Counter(a["intrari"])
             total_inainte = len(intrari) + sum(len(a["intrari"]) for a in arhive.values())
 
-            # Planul: fiecare intrare mutată merge în arhiva lunii ei, dacă nu e deja acolo (rotire întreruptă).
+            # Planul: fiecare intrare mutată merge în arhiva lunii ei, dacă nu e deja acolo, exact (rotire oprită).
             dubluri, noi = Counter(), {}
             for i, moment in mutate.items():
                 luna = f"{moment:%Y-%m}"
                 a = arhive.setdefault(luna, {"cale": dosar_arhiva / f"{luna}.md", "vechi": None,
                                              "cap": cap_arhiva(luna), "intrari": []})
-                ramase = a.setdefault("ramase", chei(a["intrari"]))
-                k = cheie_intrare(intrari[i])
-                if ramase[k] > 0:
-                    ramase[k] -= 1
-                    dubluri[k] += 1
+                ramase = a.setdefault("ramase", Counter(cheie_intrare(x) for x in a["intrari"]))
+                if ramase[cheie_intrare(intrari[i])] > 0:
+                    ramase[cheie_intrare(intrari[i])] -= 1
+                    dubluri[intrari[i]] += 1
                 else:
                     noi.setdefault(luna, []).append((moment, intrari[i]))
             for luna, adaugate in noi.items():
@@ -2922,32 +3179,34 @@ class Dirijor:
                             for j, x in enumerate(a["intrari"])]
                 ordonate += [(moment, len(ordonate) + j, x) for j, (moment, x) in enumerate(adaugate)]
                 ordonate.sort(key=lambda t: (t[0], t[1]))
-                a["nou"] = text_arhiva(a["cap"], [x for _, _, x in ordonate]).encode("utf-8")
-            jurnal_nou = (cap + "".join(x for i, x in enumerate(intrari) if i not in mutate)).encode("utf-8")
+                a["lista"] = [x for _, _, x in ordonate]
+                a["nou"] = text_arhiva(a["cap"], a["lista"]).encode("utf-8")
+            ramase_jurnal = [x for i, x in enumerate(intrari) if i not in mutate]
+            jurnal_nou = (cap + "".join(ramase_jurnal)).encode("utf-8")
             luni = sorted(noi)
             rezumat = {"mutate": len(mutate), "dubluri": sum(dubluri.values()), "luni": luni}
 
-            # Numărătoarea, întâi pe plan: jurnalul nou plus arhivele noi au exact intrările de dinainte, fără
-            # copiile care erau deja și în jurnal, și în arhivă.
+            # Numărătoarea, întâi pe plan: fiecare text nou se recitește exact în intrările plănuite, iar jurnalul
+            # nou plus arhivele au exact intrările de dinainte, fără copiile care erau și în jurnal, și în arhivă.
             asteptat = inainte - dubluri
-            total_asteptat = total_inainte - sum(dubluri.values())
-
-            def numara(jurnal_bytes, arhive_bytes):
-                c = chei(bucati_jurnal(jurnal_bytes.decode("utf-8"))[1])
-                n = sum(c.values())
-                for b in arhive_bytes:
-                    ca = chei(bucati_jurnal(b.decode("utf-8"))[1])
-                    c += ca
-                    n += sum(ca.values())
-                return c, n
-
-            def text_final(a):
-                return a.get("nou", a["vechi"])
-
-            c, n = numara(jurnal_nou, [text_final(a) for a in arhive.values() if text_final(a) is not None])
-            if c != asteptat or n != total_asteptat:
+            if bucati_jurnal(jurnal_nou.decode("utf-8")) != (cap, ramase_jurnal):
+                return esuat("jurnalul nou nu se recitește în aceleași intrări; n-am scris nimic.")
+            dupa = Counter(ramase_jurnal)
+            for luna, a in arhive.items():
+                if "nou" in a:
+                    try:
+                        recitit = citeste_arhiva(a["nou"])
+                    except ArhivaStricata as e:
+                        recitit = e
+                    if recitit != (a["cap"], a["lista"]):
+                        return esuat(f"arhiva {luna}, plănuită, nu se recitește în aceleași intrări; n-am scris "
+                                     "nimic.")
+                    dupa += Counter(a["lista"])
+                else:
+                    dupa += Counter(a["intrari"])
+            if dupa != asteptat:
                 return esuat(f"numărătoarea planului nu iese (înainte {total_inainte} intrări, {rezumat['dubluri']} "
-                             f"dubluri, după ar fi {n}); n-am scris nimic.")
+                             f"dubluri, după ar fi {sum(dupa.values())}); n-am scris nimic.")
             if proba:
                 return {"rezultat": "proba", **rezumat, "titluri": [intrari[i].split("\n", 1)[0] for i in mutate]}
             if not neschimbat():
@@ -2979,6 +3238,17 @@ class Dirijor:
                 fsync_dosar(self.echipa)
                 return bune
 
+            def de_pe_disc():
+                """Intrările din arhivele de pe disc, fiecare arhivă verificată întreagă."""
+                c = Counter()
+                for p in sorted(dosar_arhiva.iterdir()):
+                    if ARHIVA_LUNA.fullmatch(p.name) and p.is_file():
+                        try:
+                            c += Counter(citeste_arhiva(p.read_bytes())[1])
+                        except ArhivaStricata as e:
+                            raise RuntimeError(f"arhiva {p.name}, recitită: {e}") from None
+                return c
+
             try:
                 dosar_arhiva.mkdir(exist_ok=True)
                 for luna in luni:
@@ -2992,92 +3262,108 @@ class Dirijor:
                 for luna, (cale, _, pe_disc) in zip(luni, scrise):
                     if pe_disc != arhive[luna]["nou"]:
                         raise RuntimeError(f"arhiva {cale.name}, recitită, nu e cea scrisă")
-                pe_disc = [p.read_bytes() for p in sorted(dosar_arhiva.iterdir())
-                           if ARHIVA_LUNA.fullmatch(p.name) and p.is_file()]
-                c, n = numara(jurnal_nou, pe_disc)
-                if c != asteptat or n != total_asteptat:
-                    raise RuntimeError(f"numărătoarea pe disc nu iese (înainte {total_inainte}, după {n})")
-            except (OSError, RuntimeError, UnicodeDecodeError) as e:
+                if Counter(ramase_jurnal) + de_pe_disc() != asteptat:
+                    raise RuntimeError(f"numărătoarea pe disc nu iese (înainte {total_inainte} intrări)")
+            except (OSError, RuntimeError) as e:
                 pus = inapoi_arhivele()
                 return esuat(f"{e}; arhivele " + ("sunt puse înapoi cum erau" if pus else
                                                   "n-au putut fi puse toate înapoi") + ", jurnalul e neatins.")
 
-            # 2. Jurnalul: doar dacă nu lucrează nimeni și fișierul e tot cel citit; altfel fără nicio urmă.
+            # 2. Jurnalul nou se scrie în Coada/stare/jurnal-vechi/<id>.md, apoi își schimbă numele, atomic, cu
+            # Jurnal.md: fișierul de la cale (cel citit sau cel pus de un agent chiar atunci) ajunge la <id>.md, cu
+            # tot cu ce mai scrie cineva în el, și nu se pierde nimic. Doar dacă nu lucrează nimeni și fișierul e tot
+            # cel citit; altfel fără nicio urmă.
+            vechi_dosar = self.stari / JURNAL_VECHI
+            ident = f"{acum:%Y%m%d-%H%M%S}-{uuid4().hex[:8]}"
+            md, meta_cale = vechi_dosar / f"{ident}.md", vechi_dosar / f"{ident}.json"
+            meta = {"la": time.time(), "vazut": time.time(), "cap": amprenta_text(cap),
+                    "cunoscute": sorted({amprenta_text(cheie_intrare(x)) for x in intrari}), "amprenta": amprenta_text(brut),
+                    "nou": amprenta_text(jurnal_nou), "inode": citit.st_ino}
+
+            def fara_urma(rezultat):
+                md.unlink(missing_ok=True)
+                meta_cale.unlink(missing_ok=True)
+                inapoi_arhivele()
+                return rezultat
+
             motiv = self.ocupat_pentru_jurnal()
             if motiv or not neschimbat():
                 inapoi_arhivele()
                 return renuntat(motiv or "jurnalul s-a schimbat cât lucram")
-            temporar = jurnal.with_name(f".{jurnal.name}.{uuid4().hex}.tmp")
             try:
-                with temporar.open("xb") as f:
+                vechi_dosar.mkdir(mode=0o700, parents=True, exist_ok=True)
+                scrie(meta_cale, json.dumps(meta, ensure_ascii=False) + "\n")
+                with md.open("xb") as f:
                     f.write(jurnal_nou)
                     f.flush()
                     os.fsync(f.fileno())
-                if not neschimbat():
-                    temporar.unlink()
-                    inapoi_arhivele()
-                    return renuntat("jurnalul s-a schimbat cât lucram")
-                temporar.replace(jurnal)
-                fsync_dosar(self.echipa)
+                os.chmod(md, stat.S_IMODE(citit.st_mode))
             except OSError as e:
-                temporar.unlink(missing_ok=True)
-                inapoi_arhivele()
-                return esuat(f"jurnalul nou nu s-a putut scrie ({e}); arhivele sunt puse înapoi.")
-
-            # 3. Cine a deschis jurnalul chiar înainte de înlocuire a scris în fișierul vechi: se pune înapoi.
-            def vechiul_atins():
-                s = os.fstat(fd)
-                return (s.st_size, s.st_mtime_ns) != (citit.st_size, citit.st_mtime_ns)
-
-            atins = vechiul_atins()
-            if not atins and JURNAL_URMARIRE > 0:
-                time.sleep(JURNAL_URMARIRE)
-                atins = vechiul_atins()
-            if atins:
-                vechi_atins = continut_fd(fd)
-                try:
-                    al_nostru = jurnal.read_bytes() == jurnal_nou
-                except OSError:
-                    al_nostru = False
-                if al_nostru:
-                    scrie_binar(jurnal, vechi_atins)
-                    fsync_dosar(self.echipa)
-                    inapoi_arhivele()
-                    return renuntat("un agent a scris în jurnal chiar la înlocuire; l-am pus înapoi, cu tot cu "
-                                    "intrarea lui")
-                salvat = self.stari / f"jurnal-recuperat-{acum:%Y%m%d-%H%M%S}.md"
-                scrie_binar(salvat, vechi_atins)
-                return esuat("doi agenți au scris în jurnal chiar la înlocuire; jurnalul de dinainte, cu scrierea "
-                             f"unuia dintre ei, e în `{salvat.relative_to(self.radacina)}`; arhivele au rămas.")
-
-            # 4. Verificarea finală, pe disc. Ce a adăugat un agent după înlocuire rămâne, nu se socotește.
+                return fara_urma(esuat(f"jurnalul nou nu s-a putut scrie ({e}); arhivele sunt puse înapoi."))
+            if not neschimbat():
+                return fara_urma(renuntat("jurnalul s-a schimbat cât lucram"))
             try:
-                pe_disc = jurnal.read_bytes()
-                arhive_disc = [p.read_bytes() for p in sorted(dosar_arhiva.iterdir())
-                               if ARHIVA_LUNA.fullmatch(p.name) and p.is_file()]
-                if pe_disc == jurnal_nou:
-                    c, n = numara(pe_disc, arhive_disc)
-                    bun = c == asteptat and n == total_asteptat
-                else:
-                    lipsa = chei(bucati_jurnal(jurnal_nou.decode("utf-8"))[1]) - chei(
-                        bucati_jurnal(pe_disc.decode("utf-8"))[1])
-                    c, n = numara(b"", arhive_disc)
-                    bun = not lipsa and c == asteptat - chei(bucati_jurnal(jurnal_nou.decode("utf-8"))[1])
-            except (OSError, UnicodeDecodeError) as e:
-                bun, n = False, f"necitibil ({e})"
-            if not bun:
-                pus = False
+                schimba_nume(md, jurnal)
+            except OSError as e:
+                if e.errno == errno.ENOENT:
+                    return fara_urma(renuntat("Jurnal.md a lipsit o clipă la înlocuire"))
+                return fara_urma(esuat(f"jurnalul nu s-a putut înlocui atomic ({e}); arhivele sunt puse înapoi, "
+                                       "jurnalul e neatins."))
+            fsync_dosar(self.echipa)
+            fsync_dosar(vechi_dosar)
+            try:
+                meta["schimbat"] = True
+                scrie(meta_cale, json.dumps(meta, ensure_ascii=False) + "\n")
+            except OSError:
+                pass                                 # amprenta „nou” diferă oricum: recuperarea îl tratează la fel
+
+            # 3. Urmărirea pe loc. Dacă între ultima verificare și schimb un agent a pus alt fișier la cale (scriere
+            # prin înlocuire), cel citit a rămas fără nume: ce are acum se păstrează ca alt jurnal vechi.
+            if JURNAL_URMARIRE > 0:
+                time.sleep(JURNAL_URMARIRE)
+            try:
+                s = os.stat(md)
+                if (s.st_dev, s.st_ino) != (citit.st_dev, citit.st_ino):
+                    al_citit = continut_fd(fd)
+                    if al_citit != brut:
+                        ident2 = f"{ident}-citit"
+                        scrie(vechi_dosar / f"{ident2}.json",
+                              json.dumps({**meta, "nou": None}, ensure_ascii=False) + "\n")
+                        scrie_binar(vechi_dosar / f"{ident2}.md", al_citit)
+            except OSError:
+                pass
+            problema = self._recupereaza_jurnalele_vechi(recuperate)
+
+            # 4. Verificarea finală, pe disc: fiecare intrare de dinainte e în jurnal sau într-o arhivă (ce au adăugat
+            # între timp agenții sau recuperarea e în plus și nu încurcă). Câteva încercări: un agent poate rescrie
+            # jurnalul chiar acum.
+            asteptat_chei = Counter()
+            for x, n in asteptat.items():
+                asteptat_chei[cheie_intrare(x)] += n
+            for incercare in range(3):
                 try:
-                    if jurnal.read_bytes() == jurnal_nou:
-                        scrie_binar(jurnal, brut)
-                        pus = inapoi_arhivele()
-                except OSError:
+                    c = Counter(cheie_intrare(x) for x in bucati_jurnal(jurnal.read_bytes().decode("utf-8"))[1])
+                    for x, n in de_pe_disc().items():
+                        c[cheie_intrare(x)] += n
+                    lipsa = asteptat_chei - c
+                except (OSError, UnicodeDecodeError, RuntimeError) as e:
+                    lipsa = e
+                if not lipsa:
+                    break
+                time.sleep(0.2)
+            if lipsa:
+                try:
+                    meta = {**obiect(meta_cale.read_text(encoding="utf-8")), "pastreaza": True}
+                    scrie(meta_cale, json.dumps(meta, ensure_ascii=False) + "\n")
+                except (OSError, ValueError):
                     pass
-                return esuat(f"numărătoarea de după rotire nu iese (înainte {total_inainte}, "
-                             f"{rezumat['dubluri']} dubluri, după {n}); "
-                             + ("jurnalul și arhivele sunt puse înapoi." if pus else
-                                "n-am putut pune totul înapoi: o intrare poate fi în ambele locuri."))
-            return {"rezultat": "rotit", **rezumat}
+                cate = (cate_intrari(sum(lipsa.values())) if isinstance(lipsa, Counter) else f"? ({lipsa})")
+                return esuat(f"după rotire lipsesc din jurnal și din arhive: {cate}; jurnalul de dinainte e păstrat "
+                             f"în `{md.relative_to(self.radacina)}`. Nu am pus nimic înapoi de la mine.")
+            r = {"rezultat": "rotit", **rezumat}
+            if problema:
+                r["problema"] = problema
+            return r
         finally:
             os.close(fd)
 
@@ -3118,10 +3404,18 @@ class Dirijor:
     def roteste_la_veghe(self, acum=None):
         """Trecerea veghei: commitul rămas al unei rotiri și cel mult o rotire reușită pe zi. Veghea nu rotește
         până la prima rotire reușită de mână (`roteste-jurnalul`, pornită de Octopus după ce vede Andrei raportul).
-        După o rotire oprită (numărătoarea), nimic până o reia cineva de mână."""
+        După o rotire oprită (numărătoarea), nimic până o reia cineva de mână. La fiecare trecere însă (sarcina 157),
+        ce a scris cineva într-un jurnal vechi după înlocuire se pune înapoi în Jurnal.md."""
         if not (self.echipa / "Jurnal.md").is_file():
             return None
         acum = acum or datetime.now()
+        if (self.stari / JURNAL_VECHI).is_dir():
+            with lacat_liber(self.stari / "jurnal.lock") as liber:
+                problema = self._recupereaza_jurnalele_vechi([]) if liber else None
+            if problema:
+                st = self.stare_jurnal()
+                st["esuat"] = {"motiv": problema, "la": acum.isoformat(timespec="seconds")}
+                self.salveaza_stare_jurnal(st)
         st = self.stare_jurnal()
         if st.get("esuat") or not st.get("pornita"):
             return None
@@ -3140,12 +3434,16 @@ class Dirijor:
             return (f"rotit: {cate_intrari(r['mutate'])} scoase din jurnal, în arhivă "
                     f"({', '.join(r['luni']) or 'erau deja acolo'}"
                     + (f"; {r['dubluri']} erau deja în arhivă și n-au fost dublate" if r["dubluri"] else "")
-                    + f"). Commit: {r.get('commit', '?')}.")
+                    + (f"; {scrise_puse(len(r['recuperate']))} între timp în jurnalul vechi, acum în Jurnal.md"
+                       if r.get("recuperate") else "")
+                    + f"). Commit: {r.get('commit', '?')}."
+                    + (f" De controlat: {r['problema']}." if r.get("problema") else ""))
         if r["rezultat"] == "proba":
             return (f"proba: s-ar muta {cate_intrari(r['mutate'])} ({r['dubluri']} deja în arhivă), în "
                     + (", ".join(r["luni"]) or "nicio arhivă nouă") + ":\n" + "\n".join(r["titluri"]))
         if r["rezultat"] == "nimic":
-            return "nimic de mutat."
+            return "nimic de mutat." + (f" ({scrise_puse(len(r['recuperate']))} în jurnalul vechi, acum în "
+                                        "Jurnal.md.)" if r.get("recuperate") else "")
         if r["rezultat"] == "renuntat":
             return f"renunțat ({r['motiv']}); încerc la trecerea următoare."
         return f"oprit, fără commit: {r['motiv']}"
@@ -3158,7 +3456,11 @@ class Dirijor:
             for cale in dosar.iterdir():
                 if ARHIVA_LUNA.fullmatch(cale.name) and cale.is_file():
                     fisiere += 1
-                    n += len(bucati_jurnal(cale.read_text(encoding="utf-8", errors="replace"))[1])
+                    brut = cale.read_bytes()
+                    try:
+                        n += len(citeste_arhiva(brut)[1])
+                    except ArhivaStricata:
+                        n += len(bucati_jurnal(brut.decode("utf-8", errors="replace"))[1])
         return n, fisiere
 
     # --- Copiile de lucru (sarcina 46) ---------------------------------------------------------
@@ -4287,7 +4589,13 @@ class Dirijor:
     def indreapta_ora_jurnal(self, nr, stare):
         """Sarcina 132: ultima intrare a sarcinii din Echipa/Jurnal.md („## AAAA-LL-ZZ HH:MM — … sarcina N”) are
         ora din titlu între începutul și sfârșitul ultimei încercări (la minut); altfel primește ora sfârșitului.
-        Întoarce nota pentru raport (sau None)."""
+        Întoarce nota pentru raport (sau None). Sarcina 157: sub lacătul jurnalului, ca să nu se încrucișeze
+        cu rotirea (amândouă rescriu fișierul)."""
+        self.stari.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with lacat(self.stari / "jurnal.lock"):
+            return self._indreapta_ora_jurnal(nr, stare)
+
+    def _indreapta_ora_jurnal(self, nr, stare):
         incercari = [x for x in stare.get("incercari", []) if isinstance(x.get("inceput"), (int, float))]
         jurnal = self.echipa / "Jurnal.md"
         if not incercari or not jurnal.is_file():
@@ -5440,6 +5748,11 @@ class Dirijor:
             punct("jurnal", None, f"- **Rotirea jurnalului s-a oprit, fără commit** ({jurnal.get('la', '?')}): "
                   f"{jurnal.get('motiv', '?')} Până la control nu se mai rotește singură; după control, "
                   "`python3 Echipa/dirijor.py roteste-jurnalul` o reia (`--proba` arată doar ce ar muta).")
+        vechi = self.jurnale_vechi_neprivite() if self.stari.is_dir() else []
+        if vechi:
+            punct("jurnal_vechi", None, "- **Cineva a scris într-un jurnal vechi, scos la rotire** ("
+                  + ", ".join(f"`{x}`" for x in vechi) + "), iar veghea nu l-a pus încă înapoi. "
+                  "`python3 Echipa/dirijor.py roteste-jurnalul` îl pune înapoi în Jurnal.md.")
         pornita = (self.stari / "automat").exists() and not pauza.is_file()
         motive = self.coada_blocata(pueue) if pornita and pueue is not None else []
         repaus = self.urmareste_repausul(pueue) if pueue is not None and self.stari.is_dir() else None
