@@ -2,7 +2,7 @@ Lucrător: claude
 Efort: high
 Dosar: ~/Desktop/Medicina/Cognito
 Scrie în Sistem: da
-Depinde de: 70
+Depinde de: 113
 
 # Sarcina 115: Bănescu 2015 (cartea de curs de Genetică) intră în registru, gata de producție
 

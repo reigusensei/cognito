@@ -51,7 +51,19 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 
 **12.12, 03:55 (Andrei: „modelul local stă liber”):** Ollama pornit ca serviciu (`brew services`, pornește și la login), modelul `apis-local-v2` creat din `Sistem/local/apis-local.Modelfile`. Sarcinile 134–138 (`Tip: apis-local`, tot Pașcanu, pp. 7–165, pe grupuri de capitole) rulează în grupul lui, în paralel cu restul cozii; nu scriu în date, rezultatul e `candidati.json` în `Coada/stare/`. Proba pe p. 120: 39 s pe pagină, 14 candidați, 13 fără potrivire în registru. Ce intră în Apis hotărăște Octopus, după verificare. La 04:05, Andrei: „dă-i de muncă până îi zic stop” → după Pașcanu, sarcinile 139–143: aceeași extragere pe Bănescu 2015, pp. 5–250 (cam 3 ore). Tot atunci, întrebarea lui: trimiterile la carte după autori („Pascanu 2005, p. 34”) sunt greu de citit; hotărât de Andrei (04:10): doar afișarea — aplicația arată titlul cărții din `surse.titlu` (de ex. „Aplicații practice în genetica umană, p. 34”), datele rămân neschimbate. Sarcina mică (Claude Code, în aplicație) o scrie Octopus.
 
+**Idei noi pentru firul 1 (Andrei, 12.12, 04:13; nu schimbă pasul în lucru, se ordonează după golirea cozii):**
+- *Consultarea Octopus–GPT, automată* [în lucru din 12.12, 13:35: sarcina 148] („tellhim”/„readit” fără copiat de mână; partea locală opțională): după mutarea lui Octopus în Claude Code, Octopus îl întreabă pe GPT direct (`codex exec`) la fiecare modificare de sistem. Frâna e cota Codex, nu nivelul modelului.
+- *O bază de date pentru coordonare* (SQLite): sarcinile, încercările, durata, consumul, cine a verificat pe cine și ce a găsit. Azi starea e împrăștiată între Pueue, `tablou.json`, `Consum.tsv`, jurnal și `stare/`.
+- *Panoul, fidel și cu statistici* (Andrei: „nu mă convinge, nu mi se pare fidel”): istoric, rata de reușită pe agent, consumul pe lucrare utilă, cât găsește verificatorul, uzura. Se sprijină pe baza de mai sus.
+- *Chatul în trei* [în lucru din 12.12, 13:35: sarcina 148]*:* un mesaj al lui Andrei ajunge la Octopus și la GPT, răspunsurile apar alături (cel al lui GPT întreg, nefiltrat de Octopus), opțional o rundă în care fiecare îl vede pe celălalt, apoi un singur răspuns al lui Andrei pentru amândoi. Decizia lui Andrei (04:21): o pagină în panou, nu terminalul.
+
 **Cartea de curs de Genetică (Andrei, 12.12, 01:40: „și dacă punem în coadă și cartea de curs?”):** Bănescu 2015 intră în producție; regula „nimic în afară de Pașcanu până se organizează Biblioteca” rămâne pentru celelalte materii. Textul pe pagini e în `Texte/Banescu 2015/` (scos de Octopus din stratul OCR al PDF-ului; pagina PDF = pagina tipărită + 6). Sarcina 115 pune cartea în registru (sursa, cuprinsul, textul) și lasă ciornele primului capitol. Producătorul e Claude, nu Gemini ca la Pașcanu: cota lui Gemini merge la verificări, iar a lui Claude e cea de consumat; verificarea oarbă rămâne la alt furnizor. Primul capitol e și proba „un capitol real, fără intervenție” din condițiile firului 1. Celelalte capitole pornesc după ce se vede primul.
+
+**12.12, 12:41 — coada a stat de la 05:05 la 12:40 (greșeala lui Octopus).** Cauze: (1) sarcina 82 a raportat „sub prag” deși decizia lui Andrei de la 04:26 (primul prag trecut) era scrisă în ea; Octopus n-a observat nici dimineața și i-a cerut din nou decizia. (2) Extragerile modelului local erau legate în lanț fără motiv (banda le rulează oricum una câte una); prima și-a pierdut rezultatul, celelalte nouă au căzut după ea. (3) În coadă nu era nimic independent de aceste două puncte; rotirea jurnalului și numărarea id-urilor grilelor, hotărâte la 03:34, nu erau scrise ca sarcini. Făcut la 12:41: 82 închisă (consumul estimat 53,6 M, sub ~152 M rămas), capitolele 84–113 pornite; legăturile dintre 135–143 scoase; 134 reluată; toate în coadă. De propus lui Andrei: regula „orice punct care poate opri coada are o variantă implicită scrisă și în coadă stă mereu o lucrare independentă”; anunț pe telefon când coada rămâne fără nimic de pornit.
+
+**12.12, 13:30 (Andrei: „ok”).** Coada s-a oprit din nou la 13:17: două porniri `pueued` deodată („Failed to save state on startup”), Claude și Gemini rămași fără proces, iar `Stare.md` cerea „Închide Tyto” deși Tyto era închis. Ipoteza lui Octopus, neverificată: `dirijor.py stare` rulat dintr-un sandbox (`pgrep` dă eroare → Tyto „deschis”; socketul nu se atinge → un al doilea daemon). Aprobate: sarcina 147 (Codex: Tyto fals, un singur daemon, aprobările aplicate de dirijor, anunțul după 5 minute fără lucru, Apis salvat pe pagină); Bănescu, primul capitol, ca proba de închidere a firului 1 (115 în coadă, după explicații, 113); GPT Pro se amână până când o lucrare gata de pornire chiar stă după cota Codex. Coada se repornește de Andrei, din Terminal: `python3 Echipa/dirijor.py panou`.
+
+**12.12, 13:35 (Andrei: „hai să rezolvăm prima dată comunicarea dintre voi”).** Cele două idei de la 04:13 („consultarea automată” și „chatul în trei”) trec primele în firul 1, ca o singură lucrare: sarcina 148 (Codex) — un mecanism de discuție (`Echipa/discutie.py`, firele în `Echipa/Discutii/`), pagina „Discuție” din panou (mesajul lui Andrei ajunge la Octopus și la GPT, răspunsurile întregi, alături; runda „citiți-vă unul pe altul”) și uneltele MCP `intreaba` și `discutie` (un asistent îl întreabă direct pe altul). În discuție agenții doar citesc; ce e de notat sau de pus în coadă propun în răspuns. Verificarea de la alt furnizor: sarcina 149 (Claude Code), după, în locul celui de-al doilea cititor dinainte (cota lui Gemini, 26%, rămâne pentru explicații). Sarcina 147 (coada nu mai stă) pornește după 148: același agent și același `dirijor.py`. După proba lui Andrei pe pagină, Octopus propune schimbarea regulilor „tellhim” și „readit” (capul jurnalului, `AGENTS.md`, `Sistem_echipa.md`, instrucțiunile Octopus). Starea cozii la 13:36: pornită, dar benzile de date și a lui Claude sunt pe pauză, iar veghea nu rulează; se repornește din panou („Repornește coada”).
 
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
@@ -63,6 +75,8 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 | 3 | Proba lui Andrei: 20 de grile; cele 10 semnalări din `Sistem/semnalari.jsonl` le închide el | Andrei | după pașii 1–2 |
 | 4 | Tyto nou ajunge la tot ce face Tyto vechi (revizia GPT, de marți); apoi Atlasul, Dicționarul, Biblioteca, Semnalările. Tyto vechi se retrage | Claude Code, GPT | după pasul 3 |
 | 5 | Direcția vizuală: interfață de program, minimalistă, cu influență de planșă tehnică și atlas de constelații; pe hărți, două degete și ciupire | Claude Code, cu variante din care alege Andrei | după pasul 4 |
+
+**Idee nouă pentru firul 2 (Andrei, 12.12, 04:13; după paritate):** Tyto cu login pentru alți utilizatori. Condiția lui Andrei, „foarte important”: nu văd codul aplicației, iar conținutul e apărat de copiere. Pe server codul rămâne ascuns; conținutul afișat se poate doar descuraja (filigran pe utilizator, fără export, limite de ritm). De lămurit înainte: grilele vin din Pașcanu și Bănescu, cărți cu drepturi de autor; și un server care stă pornit.
 
 ## Firul 3 · Studiul și conținutul
 **Se închide, pentru luna asta, când:** fiecare examen din semestru are în sistem bibliografia lui prioritară, în formatul potrivit materiei, iar Andrei studiază în aplicație fără tokeni.
@@ -116,6 +130,7 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 - Ghidul `.md` e la zi; PDF-ul Ghidului rămâne cel din 10.12 până la refacerea Ghidului („După cele trei fire”).
 
 ## Schimbări de ordine
+- 12.12, 13:35: comunicarea dintre asistenți (sarcina 148) trece prima în firul 1, înaintea reparației cozii (147) (Andrei).
 - 12.12, 03:14: „repară tot ce ai găsit” (Andrei): sarcinile 127–133 intră în coadă; firul 3, pasul 3 (Corvus) nu mai așteaptă închiderea firului 1.
 - 11.12: sistemul AI trece primul, înaintea aplicației și a conținutului (Andrei).
 - 11.12, seara: în firul 1 intră afișarea, controlul și uneltele din comunitate, cerute de Andrei.
@@ -123,6 +138,8 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 - 11.12, 22:44: rămânem la sistemul AI (Andrei). Până se închide firul 1, nicio sarcină a aplicației nu intră în coadă, nici dacă un agent stă liber. Lizibilitatea din Tyto nou (sarcina 42) a rulat pentru că Octopus a pus-o în coadă pe banda liberă a lui Claude Code, cu acordul de la 20:40; a întârziat MCP Cognito cu circa 25 de minute.
 
 ## Când se cumpără GPT Pro
+**Decizia lui Andrei (12.12, 04:23):** GPT Pro x5 se ia dimineața, pentru că ținta e „cât mai repede”, nu „într-o lună”. După activare, Octopus verifică în `stare` cota nouă a lui Codex și îl pune în coadă ca a treia bandă. Condițiile de mai jos rămân doar pentru trecerea la x20.
+
 - două sarcini de cod așteaptă în banda de lucru și Claude Code e ocupat sau la limită;
 - Claude ajunge la limita săptămânală înainte de duminică, 10:00;
 - Corvus cu GPT pornește zilnic înainte de marți.
