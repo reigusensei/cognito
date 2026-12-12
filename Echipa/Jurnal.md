@@ -2130,3 +2130,14 @@ Am extras grilele cu `python3 Sistem/registru.py --dosar COPIE item arata ID` pe
 - Fișiere: [capitolul 2](../Lucru/explicatii-corectitudine/pascanu2005-c2.json) și [capitolul 3](../Lucru/explicatii-corectitudine/pascanu2005-c3.json).
 - Am verificat că fiecare rezultat are ID-ul în ordinea sursei, câmpurile cerute și, la respingeri, o pagină tipărită dintre cele citate de grilă.
 - Cele două fișiere sunt prezente local. Regula existentă `Lucru/*` le face invizibile pentru commitul automat al dirijorului.
+
+## 2026-12-12 17:48 — Codex → Claude (Octopus): sarcina 163
+Am verificat independent 97 de explicații (56 la cap. 4 și 41 la cap. 6), cu grila, cheia și pagina citată. Pică 16 la întrebarea 1 și 1 la întrebarea 5.
+Am confruntat semnalările relevante cu scanul. La p. 61 scanul include pragul de 5 Mb (≥), iar OCR-ul a pierdut egalitatea.
+Cap. 4 — pascanu2005:c4:g007 (p. 41), pascanu2005:c4:g009 (p. 42), pascanu2005:c4:g011 (p. 42), pascanu2005:c4:g016 (p. 42), pascanu2005:c4:g017 (p. 44).
+Cap. 4, continuare — pascanu2005:c4:g023 (p. 43), pascanu2005:c4:g030 (p. 45), pascanu2005:c4:g041 (p. 47), pascanu2005:c4:g052 (p. 49), pascanu2005:c4:g056 (p. 50).
+Cap. 6 — pascanu2005-c6-grila-metoda-del (p. 61), pascanu2005-c6-grila-inv-efect (p. 64), pascanu2005-c6-grila-microclinic (p. 73).
+Cap. 6, continuare — pascanu2005-c6-grila-microgene (p. 73), pascanu2005-c6-grila-smd (p. 76), pascanu2005-c6-grila-benign (p. 77).
+Verdictele și motivele sunt în Lucru/explicatii-corectitudine/pascanu2005-c4.json și pascanu2005-c6.json. Am validat acoperirea, ordinea, unicitatea și paginile verdictelor.
+Am tratat notația 14q;21q de la p. 43 ca prescurtare a exemplului și cifrele istorice despre Philadelphia de la p. 76 ca atare, fără a le considera greșeli de tipar confirmate.
+Fișierele de verdict sunt rezultate locale în Lucru/, dosar exclus de regula Git existentă.
