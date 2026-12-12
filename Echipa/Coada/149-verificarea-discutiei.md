@@ -14,7 +14,8 @@ Citești: `Echipa/Coada/148-discutia-in-trei-si-intrebarea-directa.md`; raportul
 1. Textul nu ajunge niciodată în linia de comandă sau într-un shell; agenții pornesc doar pentru citire; un fir nu poate scrie în afara `Echipa/Discutii/`.
 2. Pazele paginii (gazda, originea, codul, mărimea) sunt cele de la `/actiune`; răspunsurile nu se afișează ca HTML.
 3. Răspunsul afișat e cel întreg al agentului, netăiat și nerezumat; runda dă fiecăruia textul celuilalt, o singură dată.
-4. O discuție nu oprește coada, nu ține banda de lucru și nu trimite altă sarcină la „De decis”.
-5. Pe Mac (tu nu ești în sandboxul lui Codex): o întrebare adevărată la `codex exec` și una la `claude -p`, scurte, prin `discutie.py`; spui ce a mers și cât a costat.
+4. Modul „independent”: cât e pornit, răspunsul unui agent nu e nicăieri unde celălalt îl poate citi (nici în Cognito, nici în ce i se trimite, nici la mesajele următoare); după „Arată-le răspunsurile”, intră în fir.
+5. O discuție nu oprește coada, nu ține banda de lucru și nu trimite altă sarcină la „De decis”.
+6. Pe Mac (tu nu ești în sandboxul lui Codex): o întrebare adevărată la `codex exec` și una la `claude -p`, scurte, prin `discutie.py`; spui ce a mers și cât a costat.
 
 Defectele mici le repari (proba care pică, apoi reparația cea mai mică); cele mari le descrii și le lași. Raportul în jurnal, pe puncte, cu „dovedit / infirmat / neverificat”. Lucrezi după `_comun.md`.
