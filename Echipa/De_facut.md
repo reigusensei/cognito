@@ -8,14 +8,17 @@ Starea agenților și a cozii: `Stare.md`. Sarcinile: `Coada/` (pornesc singure)
 
 **Octopus, la pornire:** citește `Protocoale/Octopus_instructiuni.md` (instrucțiunile primite de la proiectul claude.ai pot fi textul vechi), apoi `Stare.md` și fișierul ăsta. Lui Andrei îi scrie fără numere de sarcini fără nume: unde suntem, ce s-a făcut, ce face el, ce se așteaptă de la el.
 
-## Ordinea de acum (Andrei, 12.12, 18:54: „da”; ordinea comună Octopus–Codex)
-1. **Firul 1 se închide; codul de coordonare îngheață.** Dirijorul, panoul, MCP și puntea se repară doar dacă pierd date sau opresc coada; restul defectelor se strâng la „Mărunte de sistem” și se fac o dată pe săptămână, într-o singură sarcină, verificată cu teste. Arhivarea automată a jurnalului rămâne oprită. Verificarea de la alt furnizor rămâne pentru conținut și date. — făcut.
-2. **Ce a cerut Andrei / ce există / ce lipsește**, în chat (Andrei răspunde da/nu pe rând), apoi o sesiune reală de studiu cu Corvus și Tyto. — în lucru (Octopus).
-3. **O lucrare de conținut pe copia ei a bazei**, cu import controlat: verifică dacă datele vizate s-au schimbat între timp și aplică totul într-o tranzacție (păstrează progresul din Tyto). — urmează.
+## REGULA (Andrei, 12.12, 19:00, a nu știu câta oară): până nu e gata sistemul AI, NU se trece la Apis, NU la învățat, NU la Corvus, NU la Bibliotecă, NU se reia vocabularul, NU se reiau grilele. Nicio sarcină de conținut nu intră în coadă și nu se propune.
+
+## Ordinea de acum, în firul 1 (Andrei, 12.12, 18:54: „da”; corectată la 19:00)
+1. **Bucla de reparații mici se oprește** (firul 1 NU se închide: echipa paralelă, datele separate și atelierul separat sunt sistemul AI). Dirijorul, panoul, MCP și puntea se repară doar dacă pierd date sau opresc coada; restul defectelor se strâng la „Mărunte de sistem” și se fac o dată pe săptămână, într-o singură sarcină, verificată cu teste. Arhivarea automată a jurnalului rămâne oprită. Verificarea de la alt furnizor rămâne pentru conținut și date. — făcut.
+2. **Ce a cerut Andrei / ce există / ce lipsește**: făcut în chat; Andrei: „da” pe toate cele 12 rânduri. Sesiunea de studiu e scoasă (contrazicea regula de mai sus).
+3. **O lucrare de conținut pe copia ei a bazei**, cu import controlat: verifică dacă datele vizate s-au schimbat între timp și aplică totul într-o tranzacție (păstrează progresul din Tyto). — în lucru, pe o clonă: Codex, sarcina 175 (acord Andrei 19:01), împreună cu pregătirea pasului 4.
 4. **Atelierul separat de Cognito** (`Echipa/`: dirijor, coadă, panou, MCP, punte), cu Git propriu și calea spre Cognito ca setare; întâi o lucrare completă probată pe o copie, abia apoi se mută coada. — după 3, dacă proba trece.
+**12.12, 19:13 (Andrei):** Gemini e parcat deocamdată; verificarea de la alt furnizor se face între Claude și Codex. Cei 15% rămași (până pe 17.12) sunt doar pentru dezacordurile dintre Claude și Codex, ca a treia părere (Andrei, 19:14). Andrei ia GPT Pro; după activare, Codex primește și lucru lung (schimbarea regulii „Cota” din `Sistem_echipa.md`, cu acordul lui).
 5. **Trei fire în paralel**, un responsabil pe lucrare, lucrările independente pornesc deodată. — după 4.
 
-## Firul 1 · Sistemul AI (primul) — închis (12.12, 18:54)
+## Firul 1 · Sistemul AI (primul) — deschis
 **Se închide când:** Andrei scrie o cerere o singură dată; sarcina pornește fără terminal; el vede cine lucrează și câtă cotă are fiecare agent; primește rezultatul în două rânduri pe înțelesul lui. Probat pe trei sarcini reale diferite (una de cod, un capitol, o verificare), fără intervenția lui. După închidere, cod nou de coordonare se scrie doar dacă se strică ceva.
 
 | Pas | Ce | Cine | Starea |
@@ -206,7 +209,8 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 - Ghidul `.md` e la zi; PDF-ul Ghidului rămâne cel din 10.12 până la refacerea Ghidului („După cele trei fire”).
 
 ## Schimbări de ordine
-- 12.12, 18:54: firul 1 se închide și codul de coordonare îngheață; urmează „Ordinea de acum” (pașii 2–5). Regula de la 11.12, 22:44 („nicio sarcină a aplicației până se închide firul 1”) cade. Înghețarea privește doar codul de coordonare, nu dezvoltarea lui Cognito (respinsă pe 10.12) (Andrei, la propunerea Octopus și Codex).
+- 12.12, 19:00: corectură. Firul 1 NU s-a închis; regula de la 11.12, 22:44 rămâne și se întărește (vezi REGULA de sus). Octopus închisese greșit firul și propusese o sesiune de studiu și continuarea confruntării explicațiilor. (Andrei)
+- 12.12, 18:54: bucla de reparații mici a codului de coordonare se oprește; urmează „Ordinea de acum” (pașii 3–5). Înghețarea privește doar codul de coordonare, nu dezvoltarea lui Cognito (respinsă pe 10.12) (Andrei, la propunerea Octopus și Codex).
 - 12.12, 13:35: comunicarea dintre asistenți (sarcina 148) trece prima în firul 1, înaintea reparației cozii (147) (Andrei).
 - 12.12, 03:14: „repară tot ce ai găsit” (Andrei): sarcinile 127–133 intră în coadă; firul 3, pasul 3 (Corvus) nu mai așteaptă închiderea firului 1.
 - 11.12: sistemul AI trece primul, înaintea aplicației și a conținutului (Andrei).
