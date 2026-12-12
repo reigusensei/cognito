@@ -2,7 +2,7 @@
 {
 "id": "pascanu2005:c1:g046",
 "de_ce": "Gametogeneza feminină (formarea ovulelor prin meioză) începe în viața intrauterină: ovocitele intră în meioză încă din viața fetală, apoi meioza se oprește și se reia pentru câte un ovocit la fiecare ciclu menstrual. De aceea procesul e discontinuu și durează până la menopauză. În schema cărții, o meioză dusă la capăt dă un ovul și trei globuli polari, toți 23,X; globulii polari sunt celule mici, care primesc cromozomi, dar aproape fără citoplasmă, și nu pot fi fecundați. În literatură, primul globul polar adesea nu se mai divide, deci pot fi doar doi; pentru examen rămâne schema cărții, cu trei.",
-"capcana": "Patru produși funcționali dă meioza masculină: patru spermatide, care devin patru spermatozoizi. La femeie cei patru produși există, dar trei sunt globuli polari, nu ovule. Desfășurarea continuă după pubertate e tot trăsătura masculină; procesul feminin are pauze, de la un ciclu la altul."
+"capcana": "Patru produși funcționali dă meioza masculină: patru spermatide, care devin patru spermatozoizi. În schema cărții, la femeie produșii sunt tot patru, dar trei sunt globuli polari, nu ovule. Desfășurarea continuă după pubertate e tot trăsătura masculină; procesul feminin are pauze, de la un ciclu la altul."
 },
 {
 "id": "pascanu2005:c1:g047",
@@ -16,7 +16,7 @@
 },
 {
 "id": "pascanu2005:c1:g049",
-"de_ce": "Nondisjuncția cromatidiană din meioză e eroarea celei de-a doua diviziuni. În anafaza II centromerul se scindează longitudinal, iar cele două cromatide surori ale fiecărui cromozom (cele două copii identice formate la replicare) trebuie să plece spre poli opuși, deci în celule-fiice diferite. Dacă nu se despart, ambele ajung în același gamet.",
+"de_ce": "Nondisjuncția cromatidiană din meioză e eroarea celei de-a doua diviziuni. În anafaza II centromerul se scindează longitudinal, iar cele două cromatide surori ale fiecărui cromozom (cele două copii formate la replicare, care după crossing over-ul din meioza I pot purta segmente diferite) trebuie să plece spre poli opuși, deci în celule-fiice diferite. Dacă nu se despart, ambele ajung în același gamet.",
 "capcana": "Omologii, cu sau fără chiasme, se despart în meioza I; nesepararea lor e nondisjuncția cromozomială, nu cea cromatidiană. Cromatidele nesurori (una maternă, una paternă) sunt cele care schimbă segmente la crossing over, nu cele care se separă în anafaza II. Centrozomii organizează fusul de diviziune; nu sunt materialul genetic care se distribuie."
 },
 {
@@ -82,11 +82,11 @@
 {
 "id": "pascanu2005:c1:g062",
 "de_ce": "Nondisjuncția (nesepararea a doi cromozomi sau a două cromatide care trebuiau să meargă la poli opuși) dă o celulă rezultată cu o copie în plus și una cu o copie în minus, raportate la numărul normal al celulelor pe care le produce diviziunea respectivă. Mitoza unei celule diploide produce celule somatice diploide, deci rezultatul e 2n+1 (trisomie) și 2n−1 (monosomie). Meioza produce gameți haploizi, deci rezultatul se raportează la n: n+1 (diplosomie) și n−1 (nulisomie), fie că nu se despart omologii în meioza I, fie cromatidele surori în meioza II. Dacă eroarea apare în primele diviziuni ale zigotului, ea afectează doar urmașii acelei celule: rezultă mozaicism, adică linii celulare diferite în același organism (diploide, trisomice și monosomice).",
-"capcana": "Mitoza nu produce gameți, deci rezultatul ei se scrie 2n+1 și 2n−1, nu n+1 și n−1. O eroare de după fecundare nu ajunge în toate celulele: celulele provenite din diviziunile normale rămân diploide, de aceea rezultatul e un mozaic, nu o trisomie în tot organismul."
+"capcana": "Mitoza nu produce gameți, deci rezultatul ei se scrie 2n+1 și 2n−1, nu n+1 și n−1. Pentru o nondisjuncție în primele diviziuni ale zigotului, cartea descrie mozaicism: linii celulare diferite în același organism (diploide, trisomice și monosomice), nu o trisomie prezentă în toate celulele."
 },
 {
 "id": "pascanu2005:c1:g063",
-"de_ce": "Micronucleul e un nucleu mic, separat de cel principal, format dintr-un cromozom care n-a ajuns în nucleul nou. Apare la întârzierea anafazică: în anafaza mitozei un cromozom monocromatidic (o cromatidă deja despărțită de sora ei) migrează mai lent, rămâne în citoplasmă și formează micronucleul. Prezența micronucleilor arată deci că mitoza a fost perturbată; prin testul micronucleilor se poate evidenția efectul nociv al mutagenilor, în special al radiațiilor ionizante.",
+"de_ce": "Micronucleul e un nucleu mic, separat de cel principal. Cartea îl descrie la întârzierea anafazică: în anafaza mitozei un cromozom monocromatidic (o cromatidă deja despărțită de sora ei) migrează mai lent, rămâne în citoplasmă și formează micronucleul. Prezența micronucleilor arată deci că mitoza a fost perturbată; prin testul micronucleilor se poate evidenția efectul nociv al mutagenilor, în special al radiațiilor ionizante.",
 "capcana": "Nucleolii sunt structuri din interiorul nucleului, care reapar normal în telofază, nu cromozomi pierduți. Cromozomul întârziat e monocromatidic, pentru că anafaza a despărțit deja surorile; un cromozom bicromatidic nedespărțit ține de nondisjuncție. Testul privește erori de distribuție din mitoză, nu nesepararea omologilor în meioza I."
 },
 {
@@ -101,7 +101,7 @@
 },
 {
 "id": "pascanu2005:c1:g066",
-"de_ce": "În zigoten omologii autozomali se aliniază pe toată lungimea, pentru că au aceleași secvențe de la un capăt la altul. X și Y diferă ca mărime și conținut și au în comun doar o secvență scurtă omoloagă, numită regiune pseudoautozomală (se comportă ca o regiune de autozom, de unde numele). Se pot împerechea numai prin această regiune, de aceea se unesc cap la cap și formează vezicula sexuală.",
+"de_ce": "În zigoten omologii autozomali se aliniază pe toată lungimea, pentru că poartă aceleași gene, în aceeași ordine, de la un capăt la altul. X și Y diferă ca mărime și conținut, dar au o secvență scurtă omoloagă, numită regiune pseudoautozomală (se comportă ca o regiune de autozom, de unde numele). Prin această regiune se împerechează, de aceea se unesc cap la cap și formează vezicula sexuală.",
 "capcana": "În literatură regiunea pseudoautozomală se află la capetele lui X și Y, nu lângă centromer; de aceea unirea e cap la cap. Alinierea laterală, pe toată lungimea, e a autozomilor. Omologia ține de secvența ADN, deci există dinainte de orice separare a cromatidelor."
 },
 {
@@ -121,7 +121,7 @@
 },
 {
 "id": "pascanu2005:c1:g070",
-"de_ce": "Criteriul e câte seturi sunt materne și câte paterne. Primul zigot are trei seturi, unul matern și două paterne: e o triploidie prin diandrie (set haploid patern în plus), care după carte dă molă hidatiformă parțială, cu placentă mare, polichistică și embrion slab dezvoltat. Al doilea are două seturi, deci număr diploid, dar ambele paterne și niciunul matern: e izodisomie globală paternă, care dă molă completă, fără embrion. Embrionul apare doar când există și un set matern.",
+"de_ce": "Criteriul e câte seturi sunt materne și câte paterne. Primul zigot are trei seturi, unul matern și două paterne: e o triploidie prin diandrie (set haploid patern în plus), care după carte dă molă hidatiformă parțială, cu placentă mare, polichistică și embrion slab dezvoltat. Al doilea are două seturi, deci număr diploid, dar ambele paterne și niciunul matern. Cartea descrie această situație la izodisomia globală (ovul fără nucleu fecundat, apoi setul patern dedublat): când cromozomii provin exclusiv de la tată, rezultă molă completă, fără embrion. Embrionul apare doar când există și un set matern.",
 "capcana": "Placenta mică și fibrotică e a diginiei, unde setul în plus e matern, nu patern. Teratomul ovarian corespunde izodisomiei globale materne, nu paterne. Mola parțială cere și un set matern, deci nu se potrivește zigotului fără niciun set matern."
 },
 {
@@ -182,7 +182,7 @@
 {
 "id": "pascanu2005:c1:g082",
 "de_ce": "Mecanismul anafazei e același, scindarea centromerului și separarea surorilor, dar punctul de plecare diferă. Meioza II pornește de la celule haploide (n cromozomi bicromatidici), fără sinteză de ADN înainte, și se termină cu celule n; mitoza unei celule diploide păstrează 2n. În plus, crossing over-ul din meioza I a înlocuit segmente din unele cromatide cu segmente ale omologului, deci produșii meiozei II pot avea cromozomi recombinați.",
-"capcana": "Omologii s-au despărțit deja în meioza I, deci în meioza II nu mai sunt omologi de separat. Meioza II nu e precedată de replicare; tocmai de aceea rezultatul ei e haploid, cu cromozomi monocromatidici."
+"capcana": "Omologii s-au despărțit deja în meioza I, deci în meioza II nu mai sunt omologi de separat. Meioza II nu e precedată de replicare: pornește de la celulele deja haploide lăsate de meioza I, iar prin separarea surorilor fiecare produs primește n cromozomi monocromatidici."
 },
 {
 "id": "pascanu2005:c1:g083",
@@ -216,7 +216,7 @@
 },
 {
 "id": "pascanu2005:c1:g089",
-"de_ce": "Nucleul zigotului e format din doi gameți haploizi, unul de la fiecare părinte, deci ADN-ul nuclear e și matern, și patern. În fiecare pereche de autozomi un omolog vine din ovul, celălalt din spermatozoid. În perechea de gonozomi (cromozomii sexuali) XY, X vine din ovul, iar Y din androspermatozoid. Citoplasma vine însă doar din ovul, iar odată cu ea și ADN-ul mitocondrial.",
+"de_ce": "Zigotul se formează prin unirea a doi gameți haploizi, unul de la fiecare părinte, deci cromozomii din nucleul lui, și odată cu ei ADN-ul nuclear, sunt și materni, și paterni. În fiecare pereche de autozomi un omolog vine din ovul, celălalt din spermatozoid. În perechea de gonozomi (cromozomii sexuali) XY, X vine din ovul, iar Y din androspermatozoid. Citoplasma vine însă doar din ovul, iar odată cu ea și ADN-ul mitocondrial.",
 "capcana": "Originea de la ambii părinți e valabilă numai pentru nucleu. Citoplasma și ADN-ul mitocondrial din ea sunt doar materne (ereditate uniparentală maternă)."
 },
 {

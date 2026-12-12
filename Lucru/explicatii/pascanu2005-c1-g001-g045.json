@@ -2,7 +2,7 @@
 {
 "id": "pascanu2005:c1:g001",
 "de_ce": "Cromozomii nu se formează la fiecare diviziune din nimic: sunt elemente permanente ale nucleului, alcătuite din ADN complexat cu proteine. În interfază același material e întins sub formă de cromatină, adică ADN cu proteine despiralizat; în diviziune cromatina se supraspiralizează și se condensează, iar fiecare cromozom devine un corp separat, vizibil. Condensarea are un scop: materialul ereditar al celulei mamă poate fi astfel împărțit egal între celulele fiice.",
-"capcana": "Despiralizarea e procesul invers: prin ea cromozomii revin la cromatină după diviziune, în telofază, și încetează să mai fie vizibili separat. Individualizarea cere supraspiralizare și condensare."
+"capcana": "Despiralizarea e procesul invers: prin ea cromozomii revin la cromatină la sfârșitul diviziunii, în telofază, și încetează să mai fie vizibili separat. Individualizarea cere supraspiralizare și condensare."
 },
 {
 "id": "pascanu2005:c1:g002",
@@ -36,7 +36,7 @@
 },
 {
 "id": "pascanu2005:c1:g008",
-"de_ce": "Cromozomul metafazic e deja replicat, deci e format din două cromatide: cele două jumătăți longitudinale, identice. Fiecare cromatidă e o singură moleculă de ADN dublu catenar, neîntreruptă (cele două catene ale dublului helix). Constricția primară e zona strangulată și slab colorată din jurul centromerului, punctul în care cele două cromatide sunt ținute împreună.",
+"de_ce": "Cromozomul metafazic e deja replicat, deci e format din două cromatide: cele două jumătăți longitudinale, identice. Fiecare cromatidă conține o singură moleculă de ADN dublu catenar, neîntreruptă (cele două catene ale dublului helix), complexată cu proteine. Constricția primară e zona strangulată și slab colorată din jurul centromerului, punctul în care cele două cromatide sunt ținute împreună.",
 "capcana": "Două molecule monocatenare ar fi o catenă despărțită de perechea ei; în cromatidă cele două catene formează o singură moleculă dublu catenară. Sateliții nu sunt legați prin constricția primară, ci prin constricția secundară terminală, de pe brațul scurt al acrocentricilor."
 },
 {
@@ -56,7 +56,7 @@
 },
 {
 "id": "pascanu2005:c1:g012",
-"de_ce": "Telomeraza e enzima care sintetizează secvențele telomerice și poate astfel compensa scurtarea telomerelor. E activă în țesuturile embrio-fetale, unde celulele se divid mult, apoi se inactivează progresiv după naștere. Se reactivează în celulele care trebuie să se dividă nelimitat: celulele stem din măduva osoasă și celulele din procesele neoplazice (tumorale).",
+"de_ce": "Telomeraza e enzima care sintetizează secvențele telomerice și poate astfel compensa scurtarea telomerelor. E activă în țesuturile embrio-fetale, unde celulele se divid mult, apoi se inactivează progresiv după naștere. După carte, se reactivează în două situații: în celulele stem din măduva osoasă și în procesele neoplazice (tumorale). Ce au în comun: sunt celule care continuă să se dividă după naștere.",
 "capcana": "Țesuturile somatice de după naștere, luate în ansamblu, sunt exact cele în care telomeraza se inactivează; de aceea telomerele lor se scurtează. Celula ajunsă la lungimea critică a telomerelor și-a pierdut capacitatea proliferativă tocmai pentru că telomeraza nu le-a refăcut; nu e un loc de reactivare."
 },
 {
@@ -77,7 +77,7 @@
 {
 "id": "pascanu2005:c1:g016",
 "de_ce": "R se calculează ca brațul lung împărțit la cel scurt, R = q/p, deci e cel puțin 1. Cu cât centromerul e mai departe de mijloc, cu atât brațul scurt e mai mic și R mai mare: 1–1,7 la metacentrici, 1,7–3 la submetacentrici, peste 3 la acrocentrici.",
-"capcana": "Formula p/q ar da valori sub 1, iar cartea lucrează cu q/p. R peste 3 înseamnă braț scurt foarte mic, adică acrocentric; un metacentric are brațe aproape egale. Submetacentricii se opresc la 3, deci 3–7 nu le aparține."
+"capcana": "Formula p/q ar da valori de cel mult 1, iar cartea lucrează cu q/p. R peste 3 înseamnă braț scurt foarte mic, adică acrocentric; un metacentric are brațe aproape egale. Submetacentricii se opresc la 3; valorile de peste 3 sunt ale acrocentricilor, deci intervalul 3–7 nu e al submetacentricilor."
 },
 {
 "id": "pascanu2005:c1:g017",
@@ -161,7 +161,7 @@
 },
 {
 "id": "pascanu2005:c1:g033",
-"de_ce": "Micronucleii sunt cromozomi rămași în citoplasmă după o mitoză perturbată, de exemplu prin întârziere anafazică. Prezența lor arată că mitoza a fost perturbată; de aceea testul micronucleilor se folosește pentru a evidenția efectul nociv al factorilor mutageni, în special al radiațiilor ionizante, asupra materialului ereditar.",
+"de_ce": "Micronucleii sunt nuclei mici, separați de nucleul principal. Cartea îi descrie la întârzierea anafazică: un cromozom care migrează mai lent nu e inclus în nucleul nou și rămâne în citoplasmă sub formă de micronucleu; în literatură, micronucleul poate conține și un fragment de cromozom. Prezența lor arată că mitoza a fost perturbată; de aceea testul micronucleilor se folosește pentru a evidenția efectul nociv al factorilor mutageni, în special al radiațiilor ionizante, asupra materialului ereditar.",
 "capcana": "Testul nu numără cromozomii din nucleu și nu identifică o linie trisomică: arată doar că mitoza a fost perturbată. Nu privește meioza, ci diviziunile mitotice. Schimburile dintre cromatidele surori (SCE) sunt alt indicator al mutagenilor, din faza S."
 },
 {
@@ -181,7 +181,7 @@
 },
 {
 "id": "pascanu2005:c1:g037",
-"de_ce": "Ordinea etapelor profazei I urmează ce se întâmplă între cromozomii omologi, adică perechea formată dintr-un cromozom de la tată și unul de la mamă: întâi devin vizibili, apoi se apropie, fac schimb de segmente, apoi se depărtează. În leptoten cromozomii apar ca filamente subțiri și lungi. În zigoten omologii se aliniază unul lângă altul. În pahiten, alipiți, se scurtează și fac crossing over, adică schimbă reciproc segmente egale între o cromatidă paternă și una maternă. În diploten omologii încep să se separe, dar rămân prinși la chiasme, punctele în care cromatidele lor s-au încrucișat la crossing over. În diakineză chiasmele se terminalizează, adică alunecă spre capetele cromozomilor, iar omologii rămân legați doar la capete, înainte de metafaza I.",
+"de_ce": "Ordinea etapelor profazei I urmează ce se întâmplă între cromozomii omologi, adică perechea formată dintr-un cromozom de la tată și unul de la mamă: întâi devin vizibili, apoi se apropie, fac schimb de segmente, apoi se depărtează. În leptoten cromozomii apar ca filamente subțiri și lungi. În zigoten omologii se aliniază unul lângă altul. În pahiten, alipiți, se scurtează și fac crossing over, adică schimbă reciproc segmente egale între o cromatidă paternă și una maternă. În diploten omologii încep să se separe, dar rămân prinși la chiasme, punctele în care cromatidele lor s-au încrucișat la crossing over. În diakineză are loc terminalizarea chiasmelor: chiasmele se deplasează spre capetele cromozomilor, iar omologii rămân legați prin ele până se separă, în anafaza I.",
 "capcana": "Fiecare ordine greșită inversează două etape vecine. Zigoten înainte de leptoten: cromozomii trebuie întâi să apară ca filamente individuale ca să se poată alinia. Pahiten înainte de zigoten: crossing over-ul cere omologi deja aliniați. Diploten înainte de pahiten: chiasmele din diploten sunt urmele unui crossing over deja produs. Diakineză înainte de diploten: chiasmele pot aluneca spre capete doar după ce omologii au început să se depărteze, în diploten."
 },
 {
@@ -191,7 +191,7 @@
 },
 {
 "id": "pascanu2005:c1:g039",
-"de_ce": "În zigoten omologii, cel patern și cel matern, se aliniază, iar între ei se formează complexul sinaptonemal, structura proteică ce îi ține împreună. Fiecare pereche arată ca un bivalent, deși conține patru cromatide (tetradă). X și Y au în comun doar o secvență scurtă, regiunea pseudoautozomală; de aceea se unesc doar cap la cap, prin ea, și formează vezicula sexuală.",
+"de_ce": "În zigoten omologii, cel patern și cel matern, se aliniază, iar între ei se formează complexul sinaptonemal, structura proteică ce îi ține împreună. Fiecare pereche arată ca un bivalent, deși conține patru cromatide (tetradă). X și Y, diferiți ca mărime și conținut, au o secvență scurtă omoloagă, regiunea pseudoautozomală; prin ea se unesc cap la cap și formează vezicula sexuală.",
 "capcana": "Crossing over-ul are nevoie de omologii deja aliniați, de aceea vine în etapa următoare, pahitenul."
 },
 {
@@ -201,7 +201,7 @@
 },
 {
 "id": "pascanu2005:c1:g041",
-"de_ce": "În diploten omologii încep să se despartă, dar rămân atașați la chiasme, punctele care marchează locurile unde s-a produs crossing over-ul. În diakineză chiasmele se terminalizează, adică alunecă spre capetele cromozomilor, iar omologii rămân legați doar acolo.",
+"de_ce": "În diploten omologii încep să se despartă, dar rămân atașați la chiasme, punctele care marchează locurile unde s-a produs crossing over-ul. În diakineză are loc terminalizarea chiasmelor: chiasmele se deplasează spre capetele cromozomilor, iar omologii rămân legați prin ele până se separă, în anafaza I.",
 "capcana": "Cromatidele surori se separă abia în anafaza II; în profaza I se despart doar omologii, și nici ei complet. Complexul sinaptonemal se formează în zigoten, la începutul împerecherii, nu în diakineză, când omologii se despart."
 },
 {
