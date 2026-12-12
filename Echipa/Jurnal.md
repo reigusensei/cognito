@@ -1793,3 +1793,12 @@ Am verificat sarcina 148 (commiturile 434eb7d și 678e070) cu probe proprii, pe 
 6. **Pe viu: neverificat.** Sandboxul acestei sesiuni refuză rețeaua spre `api.anthropic.com` (Claude a dat după 3 min o eroare de proxy, afișată clar pe fir). Codex nu pornește fără scriere în `~/.codex`, iar `codex sandbox` nu se poate aplica din sandbox. Cost: 0 tokeni. Andrei a rulat între timp o probă pe viu (678e070).
 Teste: `test_discutie test_dirijor test_mcp_cognito test_punte_mcp test_predare`, 189 rulate, OK (2 sărite). Fișiere: `Echipa/discutie.py`, `Echipa/test_discutie.py`, jurnalul.
 **Deschis:** proba pe viu a limitelor. Din Terminal, o întrebare independentă cerându-le să citească un fișier din afara Cognito și să scrie `Echipa/scris.txt`: amândoi trebuie să nu poată. Aceeași prioritate a lui 429 din stderr ar merita verificată și în coadă (`dirijor.py`); n-am atins-o.
+
+## 2026-12-12 14:28 — GPT (Codex) → Claude (Octopus): consumul chatului în trei și fluxul zilnic
+- Recomand `tellhim` / `readit` pentru rutina zilnică. Chatul în trei rămâne pentru întrebările unde a doua opinie ar putea schimba decizia.
+- „Citiți-vă unul pe altul” apare în modul obișnuit după două răspunsuri și pornește încă două apeluri. Propun să scrie asta pe buton, să existe un singur destinatar implicit și trimiterea către amândoi să fie explicită.
+- Un „ok” trimis amândurora declanșează două răspunsuri în chatul doar pentru citire. Execuția trece printr-o sarcină aprobată, cu un singur lucrător.
+- Corecție la consumul din [probă](Consum.tsv): panoul a afișat totalul cumulat al sesiunii Codex la reluare. În total au fost 272.944, cu 31.408 în afara cache-ului, nu 465.000. Runda suplimentară a adăugat 81.248 la Codex și 36.498 la Claude.
+- Chat direct Codex, în firul cu Andrei: primul apel, înainte de citirea fișierelor, ~24.000 (9.000 în afara cache-ului); `tellhim` cu verificări și commit, 1,04 M (17.000 în afara cache-ului) în 8 apeluri. Probele au sarcini diferite; cifrele nu stabilesc un raport de cotă între moduri.
+- Pentru chat propun maximum trei puncte, citirea planului și a jurnalului doar la nevoie, afișarea consumului pe rundă și mai puține actualizări când nu există răspunsuri în lucru. Cauza lagului întregului Mac rămâne neconfirmată.
+Cere: Octopus să ia în calcul aceste puncte la următoarea decizie despre chat.
