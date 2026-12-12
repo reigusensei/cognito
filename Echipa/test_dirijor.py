@@ -467,19 +467,31 @@ print("71233 pgrep -l -f Tyto nou")
 """ % str(self.dosar / "pgrep.txt"))
         self.assertFalse(tyto_deschis())
         self.assertEqual((self.dosar / "pgrep.txt").read_text().splitlines(), ["-l -x Tyto", "-l -x Tyto nou"])
-        # Cu pgrep-ul real: un proces numit exact „Tyto nou” e găsit, cât timp rulează.
-        aplicatie = self.dosar / "Tyto nou"
-        aplicatie.symlink_to("/bin/sleep")        # o copie a binarului de sistem nu pornește
-        with patch.dict(os.environ, {"PATH": os.environ["PATH"].split(":", 1)[1]}):
-            proc = subprocess.Popen([str(aplicatie), "30"])
-            time.sleep(0.3)
-            try:
-                self.assertTrue(tyto_deschis())
-                self.assertIn("pgrep -x Tyto nou: cod 0", dirijor.TYTO_DETALIU)
-            finally:
-                proc.kill()
-                proc.wait()
-            self.assertFalse(tyto_deschis())
+        # Sarcina 69: fără lista reală de procese (în sandbox, pgrep-ul real nu vede nimic). Un pgrep simulat care
+        # găsește doar numele exact „Tyto nou”, cât timp „rulează” (fișierul-semn există).
+        semn = self.dosar / "tyto-nou-ruleaza"
+        self.executabil(self.dosar / "bin/pgrep", """import sys
+from pathlib import Path
+nume = sys.argv[-1]
+if sys.argv[1:3] != ["-l", "-x"]:
+    sys.exit(3)
+if nume == "Tyto nou" and Path(%r).exists():
+    print("4242 Tyto nou")
+    sys.exit(0)
+sys.exit(1)
+""" % str(semn))
+        self.assertFalse(tyto_deschis())
+        semn.touch()
+        self.assertTrue(tyto_deschis())
+        self.assertEqual("pgrep -x Tyto nou: cod 0; 4242 Tyto nou", dirijor.TYTO_DETALIU)
+        semn.unlink()
+        self.assertFalse(tyto_deschis())
+        # O eroare a lui pgrep (cod ≥ 2) se reîncearcă de 5 ori, apoi contează ca „deschis” (prudent).
+        self.executabil(self.dosar / "bin/pgrep", "import sys\nprint('pgrep: eroare', file=sys.stderr)\nsys.exit(3)\n")
+        with patch("dirijor.time.sleep") as somn:
+            self.assertTrue(tyto_deschis())
+        self.assertEqual(5, somn.call_count)
+        self.assertEqual("pgrep -x Tyto: cod 3; pgrep: eroare", dirijor.TYTO_DETALIU)
 
     def test_tyto_deschis_opreste_doar_scrierile_in_sistem(self):
         self.sarcina("1", "claude")
@@ -1107,6 +1119,7 @@ else:
         self.sarcina("1", "claude")
         self.assertEqual(self.d.ruleaza("1"), 0)
         self.d.salveaza("2", {"faza": "in_lucru", "lucrator": "agy", "inceput": time.time()})
+        self.tine_lacat(self.d.stari / "agent-agy.lock")         # sarcina 69: agentul chiar lucrează
         (self.d.coada / "2-lunga.md").write_text("Lucrător: agy\n\n# Probă\n")
         tablou = "\n".join(self.d.tablou_agenti())
         self.assertIn("| Claude | liber | `1-proba` · publicat", tablou)
@@ -1270,6 +1283,8 @@ else:
     def test_tabloul_arata_banda(self):
         self.d.salveaza("2", {"faza": "in_lucru", "lucrator": "claude", "inceput": time.time(), "banda": "date"})
         self.d.salveaza("3", {"faza": "in_lucru", "lucrator": "codex", "inceput": time.time(), "banda": "lucru"})
+        for agent in ("claude", "codex"):
+            self.tine_lacat(self.d.stari / f"agent-{agent}.lock")
         (self.d.coada / "2-cod.md").write_text("Lucrător: claude\n\n# Probă\n")
         (self.d.coada / "3-alta.md").write_text("Lucrător: codex\n\n# Probă\n")
         tablou = "\n".join(self.d.tablou_agenti())
@@ -1596,7 +1611,10 @@ else:
         self.assertEqual(git("rev-parse", "HEAD"), inceput)
         self.assertEqual((app / "nou.html").read_text(), "nou\n")
 
-    def test_proba_electron_face_capturi_pe_copie_si_cand_pica_nu_strica_sarcina(self):
+    def test_proba_electron_face_capturi_pe_copie_si_cand_pica_ajunge_la_de_decis(self):
+        """Sarcina 58, schimbată de sarcina 69: după instalare, proba Electron spune dacă aplicația pornește; dacă
+        pică, sarcina se oprește la „De decis” (fel „pornire”), cu ce a văzut. `reia` repetă doar proba,
+        `reia --forteaza` publică totuși."""
         app, git = self.depozit_aplicatie('(app / "nou.html").write_text(str(time.time()))\n')
         (app / PROBA_ELECTRON_NUME).write_text("// proba\n")
         git("add", "-A")
@@ -1627,13 +1645,32 @@ Path(tinta, "1-start.png").write_bytes(b"png")
         self.sarcina("1", "claude", extra="Construiește: tyto-nou\n")
         self.sarcina("2", "claude", extra="Construiește: tyto-nou\n")
         with patch("dirijor.tyto_deschis", return_value=False):
+            self.assertEqual(self.d.ruleaza("1"), 1)
+            stare = self.d.citeste_stare("1")
+            self.assertEqual((stare["faza"], stare["fara_scrieri"]), ("neconfirmat", True))
+            self.assertFalse(stare["capturi"][0]["ok"])
+            self.assertIn("FAIL fișa nu se deschide", stare["capturi"][0]["motiv"])
+            self.assertEqual(git("log", "-1", "--format=%s").strip(), "Probă (sarcina 1)")   # commitul, făcut
+            decizii = [d for d in self.de_decis_tablou() if d["sarcina"] == "1"]
+            self.assertEqual(["pornire"], [d["fel"] for d in decizii])
+            self.assertIn("FAIL fișa nu se deschide", decizii[0]["text"])
+            self.assertIn("capturi-Tyto-nou.log", decizii[0]["text"])
+            with patch.object(self.d, "adauga"):
+                self.assertNotIn("1", self.d.planifica(automat=False))   # nu se repune singură la rând
+            # „Reia”: doar proba, din nou (agentul, construirea și commitul nu se repetă); pică iar.
+            with patch.object(self.d, "adauga"):
+                self.d.reia("1")
+            self.assertEqual(self.d.ruleaza("1"), 1)
+            self.assertEqual(len(self.apeluri()), 1)
+            self.assertEqual(self.construiri(), ["tyto-nou"])
+            # „Publică totuși”: Andrei a văzut și acceptă.
+            with patch.object(self.d, "adauga"):
+                self.d.reia("1", forteaza=True)
             self.assertEqual(self.d.ruleaza("1"), 0)
             stare = self.d.citeste_stare("1")
             self.assertEqual(stare["faza"], "publicat")
-            self.assertFalse(stare["capturi"][0]["ok"])
-            self.assertIn("FAIL fișa nu se deschide", stare["capturi"][0]["motiv"])
             self.assertIn("Proba cu capturi de ecran n-a mers", stare["pentru_andrei"])
-            self.assertEqual(git("log", "-1", "--format=%s").strip(), "Probă (sarcina 1)")
+            self.assertEqual(self.construiri(), ["tyto-nou"])
             os.environ.pop("COGNITO_PROBA_ELECTRON_PICA")
             self.assertEqual(self.d.ruleaza("2"), 0)
         stare = self.d.citeste_stare("2")
@@ -1864,6 +1901,7 @@ Path(tinta, "1-start.png").write_bytes(b"png")
         self.assertEqual(self.d.ruleaza("7"), 0)
         self.assertEqual(self.d.citeste_stare("7")["pentru_andrei"], "(fără rând pentru Andrei)")
         self.d.salveaza("8", {"faza": "in_lucru", "lucrator": "codex", "inceput": time.time(), "banda": "lucru"})
+        self.tine_lacat(self.d.stari / "agent-codex.lock")
         (self.d.coada / "8-proba.md").write_text("Lucrător: codex\n\n# Sarcina 8: panoul `nou` de control\n")
         comenzi, pueue = self.pueue_simulat(tasks={"3": {"id": 3, "label": "8-proba", "status": {"Running": {}}}})
         with patch.object(self.d, "pueue", side_effect=pueue):
@@ -1994,6 +2032,65 @@ Path(tinta, "1-start.png").write_bytes(b"png")
         self.assertEqual(self.construiri(), ["tyto-nou", "tyto-nou"])
         self.assertEqual(len(self.apeluri()), 1)                      # agentul nu a fost chemat din nou
 
+    def test_69_cat_se_construieste_panoul_nu_mai_cere_inchide_tyto(self):
+        """Sarcina 69 (defectul 12): după ce Andrei a închis Tyto, „Închide Tyto” dispare din „De decis” cât
+        rulează construirea, nu abia după instalare."""
+        self.scripturi_construire()
+        original = os.environ["COGNITO_CONSTRUIESTE_TYTO_NOU"]
+        martor = self.dosar / "stare-in-construire.json"
+        invelis = self.dosar / "construieste-cu-martor.sh"
+        invelis.write_text(f"#!/bin/sh\ncp {shlex.quote(str(self.d.marcaj('1')))} {shlex.quote(str(martor))}\n"
+                           f"exec {shlex.quote(original)} \"$@\"\n")
+        invelis.chmod(0o700)
+        os.environ["COGNITO_CONSTRUIESTE_TYTO_NOU"] = str(invelis)
+        self.sarcina("1", "claude", extra="Construiește: tyto-nou\n")
+        with patch("dirijor.tyto_deschis", return_value=True):
+            self.assertEqual(self.d.ruleaza("1", amana=True), 75)
+        self.assertIn("inchide_tyto", [d["fel"] for d in self.de_decis_tablou()])
+        with patch("dirijor.tyto_deschis", return_value=False):
+            self.assertEqual(self.d.ruleaza("1", amana=True), 0)
+        in_construire = json.loads(martor.read_text())
+        self.assertNotIn("asteapta", in_construire["construire"])
+        self.assertFalse(self.d.asteapta_construirea(in_construire))
+
+    def de_decis_tablou(self):
+        self.d._tablou = {}
+        try:
+            self.d.de_decis()
+            return self.d._tablou["de_decis"]
+        finally:
+            del self.d._tablou
+
+    def test_69_agentul_oprit_sau_prabusit_nu_apare_ca_lucrand(self):
+        """Sarcina 69 (defectul 12): „lucrează la…” doar cât procesul ține lacătul agentului și jobul lui nu e pe
+        pauză în Pueue (după `opreste`)."""
+        self.d.salveaza("2", {"faza": "in_lucru", "lucrator": "agy", "inceput": time.time()})
+        (self.d.coada / "2-lunga.md").write_text("Lucrător: agy\n\n# Probă\n")
+
+        def agy(pueue=None):
+            self.d._tablou = {}
+            randuri = "\n".join(self.d.tablou_agenti(pueue))
+            agenti = self.d.__dict__.pop("_tablou")["agenti"]
+            return randuri, next(a for a in agenti if a["agent"] == "agy")["acum"]
+        # Prăbușită: faza a rămas „in_lucru”, dar nimeni nu ține lacătul.
+        randuri, acum = agy()
+        self.assertEqual(("oprit", "prabusit", "2"), (acum["stare"], acum["motiv"], acum["sarcina"]))
+        self.assertIn("| Gemini/agy | oprit la „Probă” (`2-lunga`): procesul nu mai rulează", randuri)
+        self.assertNotIn("lucrează la", randuri)
+        # Lucrează: lacătul e ținut, jobul rulează.
+        self.tine_lacat(self.d.stari / "agent-agy.lock")
+        merge = {"groups": {}, "tasks": {"7": {"id": 7, "label": "2-lunga", "status": {"Running": {}}}}}
+        randuri, acum = agy(merge)
+        self.assertEqual("lucreaza", acum["stare"])
+        # După `opreste` (pueue pause --all): procesul trăiește, dar stă pe loc.
+        pe_pauza = {"groups": {}, "tasks": {"7": {"id": 7, "label": "2-lunga", "status": "Paused"},
+                                            "8": {"id": 8, "label": "3-alta", "status": "Running"}}}
+        randuri, acum = agy(pe_pauza)
+        self.assertEqual(("oprit", "pauza"), (acum["stare"], acum["motiv"]))
+        self.assertIn("| Gemini/agy | oprit la „Probă” (`2-lunga`): coada e pe pauză", randuri)
+        pagina = (SCRIPT.parent / "panou.html").read_text(encoding="utf-8")
+        self.assertIn('x.stare === "oprit"', pagina)
+
     def test_scriptul_care_nu_spune_ce_a_construit_nu_instaleaza(self):
         self.scripturi_construire()
         fals = self.dosar / "fara-rand.sh"
@@ -2035,6 +2132,7 @@ Path(tinta, "1-start.png").write_bytes(b"png")
         self.assertEqual(agenti["codex"]["ultima"]["model"], "implicit")
         # O sarcină în lucru arată modelul cerut, până răspunde CLI-ul.
         self.d.salveaza("5", {"faza": "in_lucru", "lucrator": "claude", "inceput": time.time(), "model": "sonnet"})
+        self.tine_lacat(self.d.stari / "agent-claude.lock")
         (self.d.coada / "5-proba.md").write_text("Lucrător: claude\n\n# Probă\n")
         with patch.object(self.d, "pueue", side_effect=pueue):
             self.d.stare()
@@ -2459,6 +2557,8 @@ class ProbeRTK(unittest.TestCase):
             "    emit(type='assistant', session_id='s', message={'id': 'm1', 'content': [\n"
             "        {'type': 'tool_use', 'name': 'Bash', 'input': {'command': 'rtk  bypass  cat f'}}]})\n")
         with patch.dict(os.environ, {"COGNITO_PROBA_LUCRU": str(lucru)}):
+            # Sarcina 69: proba rulată dintr-o sesiune claude moștenește RTK_DB_PATH; codex nu trebuie să-l vadă.
+            os.environ.pop("RTK_DB_PATH", None)
             self.sarcina("1", "claude")
             self.assertEqual(self.d.ruleaza("1"), 0)
             self.assertEqual(self.d.ruleaza("1"), 0)
@@ -2722,6 +2822,10 @@ class ProbePanou(unittest.TestCase):
             "ultimele_lucrari": [{"sarcina": "6", "pentru_andrei": "Gata, nimic de făcut."}],
         }
         (self.d.stari / "tablou.json").write_text(json.dumps(self.tablou, ensure_ascii=False), encoding="utf-8")
+        # Sarcina 69: acțiunile se judecă pe starea de acum a sarcinilor, nu pe tablou.json.
+        self.d.salveaza("7", {"faza": "neconfirmat", "motiv": "oprită la jumătate"})
+        self.d.salveaza("8", {"faza": "neconfirmat", "motiv": "x", "fara_scrieri": True})
+        self.d.salveaza("9", {"faza": "produs", "construire": {"asteapta": 1797016000}})
         (self.d.coada / "ciorne/12-o-ciorna.md").write_text(
             f"Lucrător: codex\nEfort: high\nDosar: {self.dosar}\n\n# Sarcina 12: O ciornă\n", encoding="utf-8")
         self.panou = self.m.Panou(self.d, "cod-secret", 0)
@@ -2756,6 +2860,9 @@ class ProbePanou(unittest.TestCase):
     def actiune(self, corp, cod="cod-secret", **antete):
         if cod is not None:
             antete["X-Cod-Panou"] = cod
+        antete.setdefault("Origin", f"http://127.0.0.1:{self.panou.port}")      # ca browserul, la orice POST
+        if antete["Origin"] is None:
+            del antete["Origin"]
         status, text = self.cere("POST", "/actiune", corp, antete)
         return status, json.loads(text)
 
@@ -2787,7 +2894,7 @@ class ProbePanou(unittest.TestCase):
             ({"actiune": "reia", "sarcina": "8"}, ["reia", "8"]),
             ({"actiune": "reia_forteaza", "sarcina": "7"}, ["reia", "7", "--forteaza"]),
             ({"actiune": "inchide", "sarcina": "7", "motiv": "  am făcut-o\nîn chat; rm -rf /  "},
-             ["inchide", "7", "--motiv", "am făcut-o în chat; rm -rf /"]),
+             ["inchide", "7", "--motiv=am făcut-o în chat; rm -rf /"]),
         ]
         for i, (corp, argumente) in enumerate(asteptate, 1):
             with self.subTest(corp=corp):
@@ -2817,6 +2924,9 @@ class ProbePanou(unittest.TestCase):
     def test_68_butoanele_punctelor_noi(self):
         """Sarcina 68: „Reia”/„Închide” la o eroare de configurare, „Închide” la un fișier care nu pornește;
         nimic altceva. Pagina are textul fiecărui fel nou și arată coada blocată în antet."""
+        self.d.salveaza("3", {"faza": "neconfirmat", "motiv": "x", "fara_scrieri": True,
+                              "eroare": {"faza": None, "text": "CLI lipsă"}})
+        (self.d.coada / "4-stricata.md").write_text("Lucrător: nimeni\n\n# Stricată\n", encoding="utf-8")
         self.tablou["de_decis"] = [{"fel": "eroare", "sarcina": "3", "text": "x"},
                                    {"fel": "antet", "sarcina": "4", "text": "x"},
                                    {"fel": "tyto_scrie", "sarcina": "5", "text": "x"},
@@ -2824,8 +2934,8 @@ class ProbePanou(unittest.TestCase):
         (self.d.stari / "tablou.json").write_text(json.dumps(self.tablou, ensure_ascii=False), encoding="utf-8")
         p = self.panou
         self.assertEqual(p.argumente({"actiune": "reia_forteaza", "sarcina": "3"}), ["reia", "3", "--forteaza"])
-        self.assertEqual(p.argumente({"actiune": "inchide", "sarcina": "3", "motiv": "m"}), ["inchide", "3", "--motiv", "m"])
-        self.assertEqual(p.argumente({"actiune": "inchide", "sarcina": "4", "motiv": "m"}), ["inchide", "4", "--motiv", "m"])
+        self.assertEqual(p.argumente({"actiune": "inchide", "sarcina": "3", "motiv": "m"}), ["inchide", "3", "--motiv=m"])
+        self.assertEqual(p.argumente({"actiune": "inchide", "sarcina": "4", "motiv": "m"}), ["inchide", "4", "--motiv=m"])
         self.assertEqual(p.argumente({"actiune": "porneste"}), ["porneste"])
         for corp in ({"actiune": "reia", "sarcina": "3"}, {"actiune": "reia_forteaza", "sarcina": "4"},
                      {"actiune": "inchide", "sarcina": "5", "motiv": "m"}, {"actiune": "reia", "sarcina": "5"}):
@@ -2837,12 +2947,42 @@ class ProbePanou(unittest.TestCase):
         self.assertIn('["Repornește coada", "porneste", true]', pagina)
         self.assertIn("c.blocata", pagina)
 
+    def test_69_cererile_panoului(self):
+        """Sarcina 69 (defectul 11): decizia se judecă pe starea de acum, nu pe un tablou vechi; motivul care
+        începe cu „-” ajunge întreg la `inchide`; o acțiune care nu e text e refuzată curat."""
+        p = self.panou
+        # Tabloul (vechi de până la 30 s) încă arată 8 la „Reia”, dar între timp a fost reluată din Terminal.
+        self.d.salveaza("8", {"faza": "in_lucru", "lucrator": "codex"})
+        with self.assertRaisesRegex(ValueError, "nu așteaptă această decizie"):
+            p.argumente({"actiune": "reia", "sarcina": "8"})
+        self.assertEqual(400, self.actiune({"actiune": "inchide", "sarcina": "8", "motiv": "m"})[0])
+        # Invers: decizia nouă, încă neajunsă în tablou, e judecată tot pe starea de acum.
+        self.d.salveaza("10", {"faza": "neconfirmat", "motiv": "x", "fara_scrieri": True})
+        self.assertEqual(["reia", "10"], p.argumente({"actiune": "reia", "sarcina": "10"}))
+        # Motivul cu „-” în față nu mai e luat drept opțiune.
+        for motiv in ("-x", "--forteaza", "- făcută în chat"):
+            with self.subTest(motiv=motiv):
+                argumente = p.argumente({"actiune": "inchide", "sarcina": "7", "motiv": motiv})
+                a = self.m.parser_cli().parse_args(["--dosar", str(self.dosar), *argumente])
+                self.assertEqual(("inchide", ["7"], motiv, False), (a.comanda, a.numere, a.motiv, a.forteaza))
+        # „actiune” care nu e text: 400, nu o excepție în firul serverului.
+        for actiune in ([], {}, None, 1, ["porneste"]):
+            with self.subTest(actiune=actiune):
+                with self.assertRaises(ValueError):
+                    p.argumente({"actiune": actiune})
+                status, raspuns = self.actiune({"actiune": actiune})
+                self.assertEqual(400, status)
+                self.assertIn("eroare", raspuns)
+        self.assertEqual([], self.rulate())
+
     def test_cererea_fara_cod_e_refuzata(self):
         cazuri = [
             dict(cod=None),
             dict(cod=""),
             dict(cod="cod-gresit"),
             dict(Origin="http://rau.example"),                          # altă pagină, chiar cu codul
+            dict(Origin=None),                                          # sarcina 69: fără Origin, refuzată
+            dict(Origin="null"),
             {"Sec-Fetch-Site": "cross-site"},
             {"Host": "rau.example:8747"},
         ]
@@ -2853,7 +2993,8 @@ class ProbePanou(unittest.TestCase):
                 self.assertIn("eroare", raspuns)
         # Fără JSON (formularele simple ale altei pagini) nu trece nici cu codul.
         self.assertEqual(415, self.cere("POST", "/actiune", {"actiune": "porneste"},
-                                        {"X-Cod-Panou": "cod-secret", "Content-Type": "text/plain"})[0])
+                                        {"X-Cod-Panou": "cod-secret", "Content-Type": "text/plain",
+                                         "Origin": f"http://127.0.0.1:{self.panou.port}"})[0])
         self.assertEqual([], self.rulate())
         self.assertEqual(200, self.actiune({"actiune": "porneste"}, Origin=f"http://127.0.0.1:{self.panou.port}")[0])
 

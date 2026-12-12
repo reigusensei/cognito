@@ -85,11 +85,16 @@ class ProbePunte(unittest.TestCase):
                             ("ccusage", "print('{}')"), ("osascript", "pass"), ("pgrep", "raise SystemExit(1)")):
             (binare / nume).write_text(f"#!{sys.executable}\n{sursa}\n")
             (binare / nume).chmod(0o700)
+        # Sarcina 69: HOME de probă pe toată proba și fără COGNITO_PUNTE moștenit, ca nimic să nu ajungă în
+        # ~/.cognito/ real, nici dintr-o scăpare.
         mediu = patch.dict(os.environ, {"PATH": f"{binare}:{os.environ['PATH']}", "COGNITO_FARA_ANUNT": "1",
-                                        "COGNITO_FARA_PANOU": "1", "COGNITO_CODEXBAR": ""})
+                                        "COGNITO_FARA_PANOU": "1", "COGNITO_CODEXBAR": "", "HOME": str(self.home)})
         mediu.start()
         self.addCleanup(mediu.stop)
-        self.punte = mcp_cognito.instaleaza_punte(self.home / ".cognito")
+        os.environ.pop("COGNITO_PUNTE", None)
+        # Copia de probă a punții stă în afara HOME de probă: un ~/.cognito/ apărut acolo ar fi o scăpare.
+        self.punte = mcp_cognito.instaleaza_punte(self.tmp / "punte")
+        self.addCleanup(lambda: self.assertFalse((self.home / ".cognito").exists(), "proba a atins ~/.cognito/"))
         self.d = dirijor.Dirijor(self.dosar)
         self.panou = dirijor.Panou(self.d, "cod-pagina", 0)
         reimprospatare = patch.object(dirijor.Panou, "reimprospateaza")
@@ -234,11 +239,11 @@ class ProbePunte(unittest.TestCase):
         # Ca serverul adevărat (shutdown_request): după răspuns, capătul lui se închide.
         fir = threading.Thread(target=lambda: (server.finish_request(capat, ""), capat.close()))
         fir.start()
-        try:
-            client.sendall(date)
-            client.shutdown(socket.SHUT_WR)
-        except OSError:                          # cererea prea mare: serverul a închis înainte de sfârșitul ei
-            pass
+        # Sarcina 69: fără excepții înghițite. Și la cererea prea mare, serverul citește restul înainte să
+        # închidă, deci scrierea se termină și răspunsul vine fără ECONNRESET (pe Linux, un socket Unix închis
+        # cu date necitite îi dă clientului ECONNRESET după răspuns).
+        client.sendall(date)
+        client.shutdown(socket.SHUT_WR)
         raspuns = b""
         while True:
             bucata = client.recv(65536)
@@ -358,6 +363,37 @@ class ProbePunte(unittest.TestCase):
             self.assertIsNone(self.d.porneste_punte(self.panou))
         self.assertFalse((self.tmp / "alt-home").exists())
 
+    def test_dosarul_puntii_se_citeste_la_fiecare_pornire(self):
+        """Sarcina 69: COGNITO_PUNTE și HOME se citesc la apel, nu la importul modulului (altfel proba cap-la-cap
+        asculta în ~/.cognito/ real, iar pe Linux citea drepturile socketului ei rămas: 755)."""
+        self.assertEqual(self.home / ".cognito", mcp_cognito.dosar_punte_implicit())   # HOME de acum
+        with patch.dict(os.environ, {"COGNITO_PUNTE": str(self.tmp / "alta-punte")}):
+            self.assertEqual(self.tmp / "alta-punte", mcp_cognito.dosar_punte_implicit())
+            self.assertEqual(self.tmp / "alta-punte", mcp_cognito.instaleaza_punte())
+        self.assertFalse((self.home / ".cognito").exists())
+
+    def test_cererea_prea_mare_primeste_raspunsul_intreg(self):
+        """Sarcina 69: și prin clientul punții, o cerere peste limită primește „Cerere prea mare.”, nu o
+        legătură ruptă."""
+        server = self.server_punte()
+        punte = self.modul_punte()
+
+        class Client:
+            def __init__(self, *a, **k):
+                self.s, capat = socket.socketpair()
+                threading.Thread(target=lambda: (server.finish_request(capat, ""), capat.close())).start()
+
+            def connect(self, adresa):
+                pass
+
+            def __getattr__(self, nume):
+                return getattr(self.s, nume)
+
+        with patch.object(punte, "socket_nou", Client):
+            r = punte.apel_panou("jurnal", {"x": "a" * (2 * 1024 * 1024)})
+        self.assertTrue(r["isError"])
+        self.assertIn("Cerere prea mare", r["content"][0]["text"])
+
     def test_semnatura_panoului_urmareste_puntea(self):
         self.assertEqual(3, len(dirijor.FISIERE_PANOU))
         self.assertIn(ECHIPA / "punte_mcp.py", dirijor.FISIERE_PANOU)
@@ -371,10 +407,16 @@ class ProbePunte(unittest.TestCase):
         ramas = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)              # socket rămas de la un panou oprit
         ramas.bind(str(cale))
         ramas.close()
-        with patch.dict(os.environ, {"COGNITO_PUNTE": str(self.punte)}):
-            opreste = self.d.porneste_punte(self.panou)
+        vechi = os.umask(0)                                                    # drepturile nu depind de umask
+        try:
+            with patch.dict(os.environ, {"COGNITO_PUNTE": str(self.punte)}):
+                opreste = self.d.porneste_punte(self.panou)
+        finally:
+            os.umask(vechi)
         self.assertIsNotNone(opreste)
-        self.assertEqual(0o600, stat.S_IMODE(cale.stat().st_mode))
+        self.assertTrue(stat.S_ISSOCK(os.lstat(cale).st_mode))
+        self.assertEqual(0o600, stat.S_IMODE(os.lstat(cale).st_mode))
+        self.assertFalse((self.home / ".cognito").exists())
         with self.assertRaises(OSError):                                       # al doilea panou nu-l fură
             mcp_cognito.porneste_punte(self.panou, self.punte)
         p, q = self.porneste_puntea(), self.porneste_puntea()                  # două instanțe deodată

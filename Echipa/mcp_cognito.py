@@ -71,7 +71,8 @@ INSTRUCTIUNI = ("Coada Cognito: citești cu stare, sarcina, jurnal; acțiunile (
                 "Andrei.")
 # Puntea pentru Claude Desktop (sarcina 60): folderul ei, în afara Desktopului, doar pentru utilizator.
 PUNTE = Path(__file__).resolve().with_name("punte_mcp.py")
-DOSAR_PUNTE = os.environ.get("COGNITO_PUNTE", "~/.cognito")
+DOSAR_PUNTE = "~/.cognito"                  # sau COGNITO_PUNTE, citit la fiecare apel (dosar_punte_implicit)
+SCURGERE_CERERE_PUNTE = 16 * 1024 * 1024     # cât citește și aruncă din restul unei cereri prea mari
 LIMITA_CERERE_PUNTE = 1024 * 1024          # octeți; o ciornă are cel mult 100000 de caractere
 TIMP_CERERE_PUNTE = 30                      # secunde pentru citirea cererii
 # Sarcina 66 (revizia GPT): un mesaj stricat primește o eroare JSON-RPC, iar serverul continuă.
@@ -627,9 +628,15 @@ def scrie_privat(cale, continut):
         raise
 
 
+def dosar_punte_implicit():
+    """Sarcina 69: COGNITO_PUNTE și HOME se citesc acum, nu la importul modulului (o probă care le schimbă după
+    import nu mai ajunge în ~/.cognito/ real)."""
+    return Path(os.environ.get("COGNITO_PUNTE") or DOSAR_PUNTE).expanduser()
+
+
 def dosar_punte(dosar=None):
     """Folderul punții, creat cu 0700; refuză un link simbolic sau un folder al altui utilizator."""
-    dosar = Path(dosar or DOSAR_PUNTE).expanduser()
+    dosar = Path(dosar).expanduser() if dosar else dosar_punte_implicit()
     dosar.mkdir(mode=0o700, parents=True, exist_ok=True)
     st = os.lstat(dosar)
     if not stat.S_ISDIR(st.st_mode) or st.st_uid != os.getuid():
@@ -677,6 +684,25 @@ class CererePunte(socketserver.StreamRequestHandler):
         except Exception as e:                      # o cerere stricată nu oprește firul cu o excepție nefinisată
             raspuns = {"eroare": f"Eroare internă: {type(e).__name__}."}
         self.wfile.write((json.dumps(raspuns, ensure_ascii=True) + "\n").encode("ascii"))
+        if len(linie) > LIMITA_CERERE_PUNTE:
+            self.scurge()
+
+    def scurge(self):
+        """Sarcina 69: după răspunsul la o cerere prea mare, restul ei se citește și se aruncă (cel mult 16 MB, cu
+        limita de timp a cererii). Altfel clientul primește EPIPE la scriere, iar pe Linux și ECONNRESET după
+        răspuns (socket Unix închis cu date necitite), deci „legătura s-a rupt” în loc de „Cerere prea mare”."""
+        try:
+            self.wfile.flush()
+            self.connection.shutdown(socket.SHUT_WR)
+            self.connection.settimeout(TIMP_CERERE_PUNTE)
+            citit = 0
+            while citit < SCURGERE_CERERE_PUNTE:
+                bucata = self.rfile.read1(65536)
+                if not bucata:
+                    break
+                citit += len(bucata)
+        except OSError:
+            pass
 
 
 class ServerPunte(socketserver.ThreadingUnixStreamServer):
@@ -731,6 +757,7 @@ def porneste_punte(panou, dosar=None):
         finally:
             proba.close()
     server = ServerPunte(cale, Cognito(panou.d.radacina, panou), dosar / "cod")
+    # Drepturile finale nu depind de umask; între bind și chmod, socketul e oricum în dosarul 0700.
     os.chmod(cale, 0o600)
     inod = os.lstat(cale).st_ino
     threading.Thread(target=server.serve_forever, daemon=True).start()

@@ -2630,6 +2630,21 @@ class Dirijor:
                 self.salveaza(nr, stare)
                 print(f"Sarcina {nr}: reiau construirea.")
                 faza = "produs"
+            if faza == "neconfirmat" and stare.get("pornire_esuata") and "rezultat" in stare:
+                # Sarcina 69: lucrul, construirea și commitul sunt gata. `reia`: doar proba de pornire, din nou;
+                # `reia --forteaza`: Andrei a văzut și publică totuși.
+                stare.pop("pornire_esuata")
+                if forteaza:
+                    stare["pornire_acceptata"] = True
+                else:
+                    stare.pop("capturi", None)
+                for camp in ("motiv", "fara_scrieri", "amanare"):
+                    stare.pop(camp, None)
+                stare["faza"] = "produs"
+                self.salveaza(nr, stare)
+                print(f"Sarcina {nr}: " + ("se publică fără o probă de pornire reușită." if forteaza else
+                                           "reiau proba de pornire a aplicației."))
+                faza = "produs"
             if faza == "neconfirmat" and forteaza and ("promovare" in stare or "aplicare" in stare):
                 # Sarcina 67: pasul de scriere s-a oprit nepublicat (întrerupt, neîncheiat sau cu datele picate).
                 # După controlul lui Andrei, se publică fără o nouă promovare sau aplicare.
@@ -2761,7 +2776,7 @@ class Dirijor:
         except (OSError, ImportError, SyntaxError) as e:
             print(f"Panou: puntea MCP pentru Claude Desktop nu pornește: {e}", flush=True)
             return None
-        print(f"Panou: puntea MCP ascultă în {Path(mcp_cognito.DOSAR_PUNTE).expanduser()}", flush=True)
+        print(f"Panou: puntea MCP ascultă în {mcp_cognito.dosar_punte_implicit()}", flush=True)
         return opreste
 
     @staticmethod
@@ -2932,7 +2947,10 @@ class Dirijor:
             nume = APLICATII[aplicatie][0]
             if tyto_deschis():
                 return asteapta(nume)
-            construire.pop("asteapta", None)
+            if construire.pop("asteapta", None) is not None:
+                # Sarcina 69 (defectul 12): salvat acum, nu abia după instalare, ca panoul să nu mai ceară
+                # „Închide Tyto” cât se construiește.
+                self.salveaza(s.nr, stare)
             script = self.script_construire(aplicatie)
             log = dosar / f"construire-{aplicatie}.log"
             # 1. Construirea, cu --fara-instalare: durează minute și nu atinge datele, deci nu ține banda de date.
@@ -3210,6 +3228,21 @@ class Dirijor:
         stare["capturi"] = rezultate
         self.salveaza(s.nr, stare)
 
+    def pornirea(self, s, stare):
+        """Sarcina 69: după instalare, proba Electron spune dacă aplicația pornește. Dacă a picat (sau n-a putut
+        rula), sarcina se oprește la „De decis” (fel „pornire”), cu ce a văzut; nimic din date nu s-a schimbat.
+        None: trecută, fără probă în depozit, sau acceptată de Andrei (`reia N --forteaza`)."""
+        picate = [c for c in stare.get("capturi") or [] if not c.get("ok")]
+        if not picate or stare.get("pornire_acceptata"):
+            return None
+        stare["pornire_esuata"] = True
+        stare.update(faza="neconfirmat", fara_scrieri=True, motiv=(
+            "Aplicația e construită și instalată, dar proba ei de pornire a picat: "
+            + "; ".join(f"{c.get('motiv', '?')} (vezi {c.get('log', '?')})" for c in picate)))
+        self.salveaza(s.nr, stare)
+        print(stare["motiv"], flush=True)
+        return 1
+
     def asteapta_construirea(self, st):
         """Sarcina e gata de lucru, dar instalarea aplicațiilor așteaptă Tyto închis."""
         return st.get("faza") == "produs" and bool(st.get("construire", {}).get("asteapta"))
@@ -3314,6 +3347,9 @@ class Dirijor:
             if cod is not None:
                 return cod
             self.capturi(s, stare)
+            cod = self.pornirea(s, stare)
+            if cod is not None:
+                return cod
         if s.lucrator == "codex" and s.text_liber:
             cod = self.comite_codex(s, stare)
             if cod is not None:
@@ -4095,11 +4131,12 @@ class Dirijor:
             punct("copie_de_lucru", nr, f"- Copia de lucru a lui `{self.eticheta(nr)}` (`{cale}`) n-a fost ștearsă: "
                   f"{c.get('motiv', '?')}. O aduci pe `main` sau o arunci; până atunci rămâne.")
         for nr, st in sorted(stari.items(), key=lambda x: cheie_nr(x[0])):
-            if st.get("faza") != "neconfirmat":
+            fel = self.fel_oprita(st)
+            if fel is None:
                 continue
             motiv = " ".join(str(st.get("motiv", "")).split()).rstrip(".")
             motiv = motiv if len(motiv) <= 160 else motiv[:160].rsplit(" ", 1)[0] + "…"
-            if st.get("commit", {}).get("esuat"):
+            if fel == "commit":
                 e = st["commit"]["esuat"]
                 fisiere = e.get("fisiere") or []
                 punct("commit", nr, f"- `{self.eticheta(nr)}` e gata" + ("" if e.get("codex") else " și construită")
@@ -4109,12 +4146,19 @@ class Dirijor:
                          + ("…" if len(fisiere) > 8 else "") + "." if fisiere else "")
                       + f" Din panou: „Reia commitul” (după ce ai rezolvat; `reia {nr}`), „Commit cu tot” "
                       f"(`reia {nr} --forteaza`) sau „Fără commit” (`reia {nr} --fara-commit`).")
-            elif st.get("construire", {}).get("esuata"):
+            elif fel == "construire":
                 # Motivul are ultimele rânduri ale scriptului: nu se scurtează la 160 de caractere.
                 motiv = " ".join(str(st.get("motiv", "")).split()).rstrip(".")[:900]
                 punct("construire", nr, f"- `{self.eticheta(nr)}`: {motiv}. Se reia doar construirea cu "
                       f"`python3 Echipa/dirijor.py reia {nr}`.")
-            elif st.get("eroare"):
+            elif fel == "pornire":
+                # Sarcina 69: aplicația e instalată, dar proba ei de pornire a picat; ce a văzut, întreg.
+                vazut = "; ".join(f"{c.get('motiv', '?')} (jurnalul probei: `{c.get('log', '?')}`)"
+                                  for c in st.get("capturi") or [] if not c.get("ok"))
+                punct("pornire", nr, f"- `{self.eticheta(nr)}` e gata și instalată, dar proba de pornire a "
+                      f"aplicației a picat: {vazut[:900]}. Din panou: „Reia proba” (`reia {nr}`), „Publică "
+                      f"totuși” (`reia {nr} --forteaza`) sau „Închide…”.")
+            elif fel == "eroare":
                 # Sarcina 68 (defectul 5): o eroare de configurare sau a dirijorului, nu a agentului.
                 eroare = " ".join(str(st["eroare"].get("text") or motiv).split()).rstrip(".")
                 punct("eroare", nr, f"- `{self.eticheta(nr)}` s-a oprit dintr-o problemă de configurare, nu din "
@@ -4122,7 +4166,7 @@ class Dirijor:
                       + ("Nu a apucat să schimbe nimic. " if st.get("fara_scrieri") else
                          "Poate avea scrieri: uită-te întâi în jurnal. ")
                       + f"După ce rezolvi: din panou „Reia” (`reia {nr} --forteaza`) sau „Închide…”.")
-            elif st.get("fara_scrieri"):
+            elif fel == "reia":
                 punct("reia", nr, f"- `{self.eticheta(nr)}` a eșuat fără scrieri ({motiv}). "
                       f"Se reia cu `python3 Echipa/dirijor.py reia {nr}`.")
             else:
@@ -4132,6 +4176,32 @@ class Dirijor:
         self.tablou("de_decis", decizii)
         self.anunta_decizii(decizii)
         return ["**De decis de Andrei:** nimic."] if not puncte else ["**De decis de Andrei:**", "", *puncte]
+
+    @staticmethod
+    def fel_oprita(st):
+        """Felul deciziei pentru o sarcină oprită („neconfirmat”), sau None dacă nu e oprită. Același pentru
+        „De decis” și pentru panou (sarcina 69: panoul judecă pe starea de acum, nu pe tablou.json)."""
+        if st.get("faza") != "neconfirmat":
+            return None
+        if st.get("commit", {}).get("esuat"):
+            return "commit"
+        if st.get("construire", {}).get("esuata"):
+            return "construire"
+        if st.get("pornire_esuata"):
+            return "pornire"
+        if st.get("eroare"):
+            return "eroare"
+        return "reia" if st.get("fara_scrieri") else "oprita"
+
+    def feluri_de_decis(self, nr):
+        """Felurile de decizie pe care le așteaptă acum sarcina `nr`, citite din starea ei (pentru panou)."""
+        stari = self.stari_sarcini()
+        feluri = {self.fel_oprita(stari.get(nr, {}))} - {None}
+        if self.asteapta_construirea(stari.get(nr, {})):
+            feluri.add("inchide_tyto")
+        if nr in self.numere_coada() and any(n == nr for n, _ in self.probleme_coada(stari)):
+            feluri.add("antet")
+        return feluri
 
     def anunta_decizii(self, decizii):
         """Notificarea macOS pentru fiecare lucru nou de la „De făcut de tine”, o singură dată (sarcina 47).
@@ -4189,7 +4259,21 @@ class Dirijor:
             scrie(cale, json.dumps(date, ensure_ascii=False) + "\n")
         return date
 
-    def tablou_agenti(self):
+    def lucrul_agentului(self, agent, nr, pueue):
+        """Sarcina 69 (defectul 12): None dacă agentul chiar lucrează la `nr`; altfel de ce stă: „prabusit”
+        (nimeni nu ține lacătul agentului: procesul a murit cu faza „in_lucru”) sau „pauza” (jobul ei e pe pauză
+        în Pueue, după `opreste`). Fără starea Pueue de acum, doar lacătul."""
+        if not self.agent_ocupat(agent):
+            return "prabusit"
+        joburi = (pueue or {}).get("tasks") or {}
+        stari_job = [j.get("status") for j in joburi.values() if isinstance(j, dict)
+                     and str(j.get("label") or "").split("-", 1)[0] == nr and "Done" not in (j.get("status") or {})]
+        if stari_job and all("Paused" in (st or {}) for st in stari_job):
+            return "pauza"
+        return None
+
+    def tablou_agenti(self, pueue=None):
+        """`pueue`: starea Pueue citită acum (None dacă nu se știe)."""
         acum = time.time()
         stari = self.stari_sarcini()
         date = self.date_agenti()
@@ -4211,7 +4295,13 @@ class Dirijor:
         for agent, nume in AGENTI:
             lucru = [nr for nr, st in stari.items() if st.get("lucrator") == agent and st.get("faza") == "in_lucru"]
             limita = self.la_limita(agent)
-            if lucru:
+            oprit = self.lucrul_agentului(agent, lucru[0], pueue) if lucru else None
+            if oprit:
+                acum_face = f"oprit la „{self.titlu(lucru[0])}” (`{self.eticheta(lucru[0])}`): " + (
+                    "procesul nu mai rulează" if oprit == "prabusit" else "coada e pe pauză")
+                stare_agent = {"stare": "oprit", "motiv": oprit, "sarcina": lucru[0],
+                               "eticheta": self.eticheta(lucru[0]), "titlu": self.titlu(lucru[0])}
+            elif lucru:
                 inceput = stari[lucru[0]].get("inceput")
                 banda = stari[lucru[0]].get("banda", "lucru")
                 acum_face = f"lucrează la „{self.titlu(lucru[0])}” (`{self.eticheta(lucru[0])}`), în " \
@@ -4350,7 +4440,7 @@ class Dirijor:
         except (subprocess.SubprocessError, OSError, IndexError):
             randuri.append(f"- Loturi Apis (Tyto, {ora_sursa()}) — indisponibile.")
         randuri += self.rezumat_predari()
-        randuri += ["", *self.tablou_agenti()]
+        randuri += ["", *self.tablou_agenti(date_pueue if pueue_viu else None)]
         try:
             if date_pueue is None:
                 raise eroare_pueue
@@ -4445,10 +4535,10 @@ ACTIUNI_PANOU = {
     "porneste": {"fel": None},
     "opreste": {"fel": None},
     "ciorna": {"fel": None},
-    "reia": {"fel": ("reia", "construire", "commit")},
-    "reia_forteaza": {"fel": ("oprita", "commit", "eroare")},
+    "reia": {"fel": ("reia", "construire", "commit", "pornire")},
+    "reia_forteaza": {"fel": ("oprita", "commit", "eroare", "pornire")},
     "fara_commit": {"fel": ("commit",)},
-    "inchide": {"fel": ("reia", "construire", "oprita", "eroare", "antet")},
+    "inchide": {"fel": ("reia", "construire", "oprita", "eroare", "antet", "pornire")},
 }
 LIMITA_MOTIV = 300
 FONTURI_PANOU = re.compile(r"(?:manrope|cormorant-garamond)-latin(?:-ext)?-[0-9]{3}-normal\.woff2")
@@ -4509,7 +4599,7 @@ class Panou:
         if not isinstance(cerere, dict):
             raise ValueError("Cerere nevalidă.")
         actiune = cerere.get("actiune")
-        if actiune not in ACTIUNI_PANOU:
+        if not isinstance(actiune, str) or actiune not in ACTIUNI_PANOU:      # sarcina 69: [] nu e o cheie
             raise ValueError("Acțiune necunoscută.")
         if actiune in ("porneste", "opreste"):
             return [actiune]
@@ -4520,8 +4610,9 @@ class Panou:
             if nr not in {c["sarcina"] for c in self.d.ciorne()}:
                 raise ValueError(f"Nu există ciorna {nr}.")
             return ["ciorna", nr]
-        feluri = {d.get("fel") for d in self.tablou().get("de_decis") or [] if d.get("sarcina") == nr}
-        if not feluri & set(ACTIUNI_PANOU[actiune]["fel"]):
+        # Sarcina 69: pe starea de acum a sarcinii, nu pe tablou.json (vechi de până la 30 s: sarcina poate fi
+        # reluată din Terminal între timp).
+        if not self.d.feluri_de_decis(nr) & set(ACTIUNI_PANOU[actiune]["fel"]):
             raise ValueError(f"Sarcina {nr} nu așteaptă această decizie.")
         if actiune == "reia":
             return ["reia", nr]
@@ -4534,7 +4625,7 @@ class Panou:
             raise ValueError("Închiderea cere motivul.")
         if len(motiv) > LIMITA_MOTIV:
             raise ValueError(f"Motivul are peste {LIMITA_MOTIV} de caractere.")
-        return ["inchide", nr, "--motiv", motiv]
+        return ["inchide", nr, f"--motiv={motiv}"]        # un motiv cu „-” în față nu e luat drept opțiune
 
     def executa(self, argumente):
         """Rulează comanda dirijorului; întoarce (reușit, textul afișat)."""
@@ -4623,8 +4714,8 @@ class CererePanou(BaseHTTPRequestHandler):
         panou = self.server.panou
         if not self.gazda_buna():
             return self.raspunde(403, {"eroare": "Gazdă nepermisă."})
-        origine = self.headers.get("Origin")
-        if origine is not None and origine not in panou.origini():
+        # Sarcina 69: Origin e obligatoriu (browserul îl trimite la orice POST; pagina panoului, din origini()).
+        if self.headers.get("Origin") not in panou.origini():
             return self.raspunde(403, {"eroare": "Cerere din altă pagină."})
         if self.headers.get("Sec-Fetch-Site") not in (None, "same-origin"):
             return self.raspunde(403, {"eroare": "Cerere din altă pagină."})
@@ -4650,7 +4741,7 @@ class CererePanou(BaseHTTPRequestHandler):
         return self.raspunde(200, {"ok": ok, "text": text})
 
 
-def main():
+def parser_cli():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dosar", type=Path, default=COGNITO)
     parser.add_argument("comanda", choices=("adauga", "porneste", "reia", "inchide", "stare", "opreste",
@@ -4663,6 +4754,11 @@ def main():
                         help="reia: sarcina al cărei commit în aplicație n-a mers merge mai departe fără el")
     parser.add_argument("--motiv", default="", help="inchide: de ce se închide fără rezultat din coadă")
     parser.add_argument("--banda", choices=tuple(NUME_BANDA), help=argparse.SUPPRESS)   # pus de adauga
+    return parser
+
+
+def main():
+    parser = parser_cli()
     a = parser.parse_args()
     d = Dirijor(a.dosar.expanduser().resolve())
     d.banda_curenta = a.banda if a.comanda == "_ruleaza" else None

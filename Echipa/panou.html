@@ -483,6 +483,8 @@ const DECIZII = {
     butoane: [["Reia", "reia", true], ["Închide…", "inchide"]] }),
   construire: d => ({ text: "„" + titlu(d) + "” e gata, dar instalarea aplicației n-a mers. Se poate relua doar instalarea.",
     butoane: [["Reia instalarea", "reia", true], ["Închide…", "inchide"]] }),
+  pornire: d => ({ text: "„" + titlu(d) + "” e gata și instalată, dar proba care pornește aplicația a picat. Vezi la Detalii ce a văzut; poți repeta proba sau publica totuși.",
+    butoane: [["Reia proba", "reia", true], ["Publică totuși", "reia_forteaza"], ["Închide…", "inchide"]] }),
   commit: d => ({ text: "„" + titlu(d) + "” e gata și construită, dar salvarea schimbărilor aplicației (commitul) n-a mers singură. Vezi la Detalii ce fișiere sunt în joc.",
     butoane: [["Reia commitul", "reia", true], ["Commit cu tot", "reia_forteaza"], ["Fără commit", "fara_commit"]] }),
   oprita: d => ({ text: "„" + titlu(d) + "” s-a oprit la jumătate și poate fi schimbat deja ceva. Uită-te întâi în jurnal, apoi decide.",
@@ -519,6 +521,10 @@ function acumAgent(a) {
     const model = x.model && x.model !== "implicit" ? ", model " + x.model : "";
     return [el("p", { class: "acum" }, "Lucrează la „" + titlu(x) + "”"),
             el("p", { class: "sec mic" }, "de la " + ora(x.de_la) + (x.banda === "date" ? ", scrie în date" : "") + model)];
+  }
+  if (x.stare === "oprit") {
+    return [el("p", { class: "acum" }, "Oprit la „" + titlu(x) + "”"),
+            el("p", { class: "sec mic" }, x.motiv === "pauza" ? "coada e pe pauză" : "procesul nu mai rulează")];
   }
   if (x.stare === "limita") return [el("p", { class: "acum" }, "A atins limita; reia la " + ora(x.pana_la))];
   const u = a.ultima;
@@ -648,6 +654,8 @@ const INTREBARI = {
   reia: d => ["Reiei „" + titlu(d) + "”?", "Sarcina intră din nou la rând."],
   reia_forteaza: d => d.fel === "commit"
     ? ["Faci commitul „" + titlu(d) + "” cu tot?", "Intră în commit și fișierele de la Detalii, cu ce aveau modificat dinainte."]
+    : d.fel === "pornire"
+    ? ["Publici „" + titlu(d) + "” fără o probă de pornire reușită?", "Aplicația rămâne instalată așa cum e; deschide-o și uită-te tu."]
     : ["Reiei „" + titlu(d) + "” după control?", "Fă asta doar după ce ai văzut în jurnal că ce a apucat să schimbe nu strică nimic."],
   fara_commit: d => ["Mergi mai departe fără commit la „" + titlu(d) + "”?", "Schimbările aplicației rămân necomise; le salvezi tu când vrei."],
   inchide: d => ["Închizi „" + titlu(d) + "”?", "Nu se mai lucrează la ea. Scrie pe scurt de ce:"],
