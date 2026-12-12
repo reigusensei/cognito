@@ -1,207 +1,207 @@
 [
 {
 "id": "pascanu2005-c6-grila-faze",
-"de_ce": "O leziune apărută înaintea replicării (G0 sau G1) este copiată la replicare pe ambele cromatide: ruptură cromozomică. Același aspect apare dacă două rupturi separate ating cele două cromatide la același nivel (rupturi izocromatidice). O leziune apărută în S sau G2 atinge o singură cromatidă: ruptură cromatidică.",
-"capcana": "Aspectul pe ambele cromatide nu spune singur când a apărut leziunea: poate fi una prereplicativă sau două postreplicative la același nivel. O singură ruptură în G2 rămâne pe o singură cromatidă."
+"de_ce": "O cromatidă este una dintre cele două copii ale unui cromozom, făcute la replicarea ADN din faza S și unite la centromer. O leziune apărută înainte de replicare (în G0 sau G1) este copiată pe ambele cromatide, deci în metafază se vede la același nivel pe amândouă: ruptură cromozomică. Același aspect îl pot da și două rupturi independente care ating întâmplător ambele cromatide la același nivel (rupturi izocromatidice). O leziune apărută după replicare (în S sau G2) atinge o singură cromatidă: ruptură cromatidică.",
+"capcana": "Discontinuitatea pe ambele cromatide nu dovedește o singură leziune în G2: o ruptură de după replicare rămâne pe o singură cromatidă, iar două discontinuități cer fie o leziune dinainte de replicare, fie două rupturi. Invers, discontinuitatea pe o singură cromatidă nu poate veni dintr-o leziune prereplicativă, pentru că aceea s-ar fi copiat pe ambele."
 },
 {
 "id": "pascanu2005-c6-grila-echilibru",
-"de_ce": "Inversia schimbă doar ordinea genelor, deci cantitatea de material rămâne aceeași: este o anomalie echilibrată, cu fenotip de regulă normal. Excepția rară: ruptura cade într-o genă funcțională și o lezează.",
-"capcana": "Echilibrat se referă la doză, nu la integritatea genelor de la punctele de ruptură. Purtătorul echilibrat poate produce gameți dezechilibrați, deci fenotipul lui normal nu spune nimic despre descendenți."
+"de_ce": "Inversia este rotirea cu 180° a segmentului dintre două rupturi ale aceluiași cromozom: se schimbă ordinea genelor, nu cantitatea lor. De aceea este o anomalie echilibrată (fiecare genă rămâne în două copii) și fenotipul este de regulă normal. Excepția rară: un punct de ruptură cade în interiorul unei gene funcționale și o lezează, fără ca vreun segment să lipsească.",
+"capcana": "Echilibrul de doză spune doar că nu lipsește și nu e în plus material; nu garantează că genele tăiate la punctele de ruptură funcționează. Fenotipul normal al purtătorului nu exclude gameți cu exces sau lipsă de material, care apar la meioză. Monosomia parțială cere pierdere de segment, iar inversarea ordinii nu pierde nimic."
 },
 {
 "id": "pascanu2005-c6-grila-mecanisme",
-"de_ce": "Cu două rupturi pe același cromozom, segmentul dintre ele se poate pierde (deleție interstițială) sau se poate roti cu 180° și realipi (inversie). Dacă rupturile sunt pe brațe diferite și capetele se pierd, fragmentul cu centromer se închide în inel.",
-"capcana": "Translocația reciprocă și cea robertsoniană au tot două rupturi, dar câte una pe doi cromozomi diferiți."
+"de_ce": "Cu două rupturi pe același cromozom, produsul depinde de soarta segmentului dintre ele. Dacă segmentul se pierde și porțiunile rămase se reunesc, rezultă o deleție interstițială. Dacă segmentul se întoarce cu 180° și se realipește, rezultă o inversie. Dacă rupturile sunt pe brațe diferite și se pierd capetele, fragmentul cu centromer își unește capetele rupte și se închide într-un inel.",
+"capcana": "Translocația reciprocă și cea robertsoniană au tot două rupturi, dar câte una pe doi cromozomi diferiți: fără un al doilea cromozom nu există schimb de fragmente și nici fuziune de brațe lungi."
 },
 {
 "id": "pascanu2005-c6-grila-practic-benzi",
-"de_ce": "I: lipsește C dintre B și D, deci deleție interstițială. II: C și D și-au schimbat ordinea pe același braț, fără centromer în segment, deci inversie paracentrică. III: C–D apare de două ori la rând, în aceeași ordine, deci duplicație în tandem.",
-"capcana": "Felul inversiei îl decide centromerul: aici stă înaintea lui B, în afara segmentului rotit. La duplicație, tandemul inversat s-ar citi C–D–D–C."
+"de_ce": "Fiecare ordine se compară cu A–B–C–D–E: întâi câte copii are fiecare bandă, apoi în ce ordine sunt. În I lipsește C dintre B și D: s-a pierdut un segment intern, deci deleție interstițială. În II toate benzile apar o singură dată, dar C și D și-au schimbat locul: inversie; centromerul stă înaintea lui B, deci în afara segmentului C–D rotit, iar inversia este paracentrică (ambele rupturi pe același braț). În III, C–D apare de două ori la rând, în aceeași ordine: duplicație în tandem directă.",
+"capcana": "Inversia pericentrică ar cere ca segmentul rotit să conțină centromerul, cu rupturi de o parte și de alta a lui; aici ambele rupturi sunt pe același braț. Tandemul inversat ar avea a doua copie citită invers, C–D–D–C; în III a doua copie păstrează ordinea C–D."
 },
 {
 "id": "pascanu2005-c6-grila-tip-del",
-"de_ce": "Două rupturi pe același braț, cu pierderea segmentului dintre ele și reunirea restului, înseamnă deleție interstițială. Regiunea pierdută rămâne într-o singură copie, pe omologul intact: monosomie parțială.",
-"capcana": "Telomer nou cere doar deleția terminală, unde se pierde capătul. La cea interstițială capetele originale rămân, dar lipsește material din interior."
+"de_ce": "Deleția interstițială se produce prin două rupturi pe același braț: segmentul dintre ele se pierde, iar porțiunile rămase se reunesc. Capătul cromozomului, cu telomerul lui (secvența care protejează extremitatea), rămâne pe loc. Regiunea pierdută mai există doar pe omologul intact, deci într-o singură copie în loc de două: monosomie parțială.",
+"capcana": "O singură ruptură și un telomer nou are deleția terminală, unde se pierde tot capătul de la ruptură încolo; la cea interstițială joncțiunea este în interiorul brațului, iar extremitatea originală rămâne. Păstrarea extremității nu înseamnă că nu s-a pierdut nimic: lipsește material din interior."
 },
 {
 "id": "pascanu2005-c6-grila-metoda-del",
-"de_ce": "O deleție de 2 Mb este submicroscopică (cele microscopice au peste 5 Mb). Se caută prin FISH, cu o sondă pentru regiunea presupusă absentă: pe cromozomul cu deleție semnalul lipsește, pe omologul intact apare.",
-"capcana": "Sonda trebuie să fie chiar în regiunea suspectată. O sondă centromerică sau una pe segmentul vecin dă semnal normal și când regiunea lipsește. Numărul de cromozomi și bandarea C nu privesc acel segment."
+"de_ce": "Delețiile microscopice au peste 5 Mb (megabaze, milioane de perechi de baze); una de 2 Mb este submicroscopică și nu se vede pe cromozomii colorați. Se caută prin FISH: o sondă de ADN marcată fluorescent se leagă numai de secvența ei complementară, deci semnalul apare doar unde secvența există. Cu o sondă plasată chiar în regiunea suspectată, cromozomul cu deleție nu are semnal, iar omologul intact are, servind drept control.",
+"capcana": "O sondă centromerică sau una pe un segment vecin păstrat dă semnal normal și când regiunea lipsește, deci nu spune nimic despre ea. Numărul de cromozomi rămâne 46 la o deleție, iar bandarea C colorează doar heterocromatina din jurul centromerelor, nu segmentul suspectat."
 },
 {
 "id": "pascanu2005-c6-grila-dup",
-"de_ce": "Pe omologul modificat, B–C apare de două ori, iar a doua copie este așezată în ordine inversă (C–B): duplicație în tandem inversat. Împreună cu copia de pe omologul normal sunt trei copii: trisomie parțială.",
-"capcana": "Nu este inversie: la inversie nimic nu se repetă, aici B și C apar de două ori. Copia directă s-ar citi B–C–B–C."
+"de_ce": "Duplicația înseamnă că un segment apare de două ori pe același cromozom. Pe omologul modificat, B–C este urmat imediat de C–B: aceeași porțiune, a doua oară în ordine inversă, deci duplicație în tandem inversat. Pe pereche sunt trei copii ale lui B–C (două pe omologul modificat, una pe cel normal): trisomie parțială, adică doză crescută pentru acel segment.",
+"capcana": "Nu este o inversie: la inversie fiecare bandă apare o singură dată, doar în altă ordine, pe când aici B și C se repetă. Copia directă s-ar citi B–C–B–C. Monosomia parțială ar cere o copie lipsă, nu una în plus."
 },
 {
 "id": "pascanu2005-c6-grila-inel",
-"de_ce": "Rupturile sunt pe brațe diferite; fragmentele terminale, acentrice, se pierd, iar capetele fragmentului cu centromer se unesc: cromozom inelar. Segmentele terminale pierdute rămân într-o singură copie (monosomie parțială). Inelul este instabil și segregă greu în mitoză.",
-"capcana": "Inelul păstrează centromerul; acentrice sunt fragmentele care se pierd. Izocromozomul are alt mecanism și două brațe identice."
+"de_ce": "Cromozomul inelar apare prin două rupturi pe brațe diferite: capetele terminale, fără centromer (acentrice), se pierd, iar fragmentul central, care păstrează centromerul, își unește capetele rupte și devine circular. Segmentele terminale pierdute rămân doar pe omologul normal, într-o singură copie: monosomie parțială. Inelul este instabil și are dificultăți de segregare în mitoză, adică de repartizare corectă în celulele fiice.",
+"capcana": "Acentrice sunt fragmentele pierdute, nu inelul: inelul păstrează centromerul, altfel nu s-ar putea transmite la diviziune. Izocromozomul este altă anomalie, un cromozom cu două brațe identice, care nu se formează prin închidere în cerc."
 },
 {
 "id": "pascanu2005-c6-grila-inv-clasa",
-"de_ce": "Segmentul rotit este B–●–C–D și conține centromerul, deci rupturile au fost pe brațe diferite: inversie pericentrică. Ea poate schimba morfologia cromozomului, adică raportul dintre brațe.",
-"capcana": "Paracentrică ar fi dacă centromerul ar rămâne în afara segmentului rotit. Toate reperele apar o singură dată, deci nu s-a pierdut nimic și nu e nevoie de al doilea cromozom."
+"de_ce": "Toate reperele apar o singură dată, dar segmentul B–●–C–D s-a întors cu 180° și se citește D–C–●–B: este o inversie. Segmentul rotit conține centromerul, deci rupturile au fost pe brațe diferite: inversie pericentrică. Centromerul își schimbă poziția față de repere (înainte A–B erau pe un braț, acum A–D–C), așa că lungimea relativă a brațelor, adică forma cromozomului, se poate schimba.",
+"capcana": "Paracentrică ar fi doar dacă centromerul ar rămâne în afara segmentului rotit, cu ambele rupturi pe același braț. Nu lipsește niciun reper, deci nu e deleție, iar rearanjarea are loc pe un singur cromozom, fără un partener neomolog."
 },
 {
 "id": "pascanu2005-c6-grila-inv-efect",
-"de_ce": "De regulă inversia nu schimbă fenotipul, pentru că schimbă doar ordinea genelor. Excepția: un punct de ruptură cade într-o genă și îi întrerupe secvența codantă sau îi schimbă distanța dintre porțiunea centrală și cea reglatoare.",
-"capcana": "Numărul de copii a ieșit normal, deci explicația nu poate fi o schimbare de doză. Reducerea la 45 de cromozomi și pierderea brațelor scurte țin de translocația robertsoniană."
+"de_ce": "De regulă inversia nu schimbă fenotipul, pentru că schimbă doar ordinea genelor, nu numărul lor de copii. Când un punct de ruptură cade în interiorul unei gene, gena poate fi afectată în două feluri: secvența codantă (porțiunea care se traduce în proteină) este întreruptă, sau porțiunea centrală a genei este depărtată de regiunea reglatoare care îi controlează expresia. Ambele schimbă funcția genei fără să schimbe doza.",
+"capcana": "Măsurătorile arată același număr de copii, deci explicația nu poate fi un câștig de material. Scăderea la 45 de cromozomi și pierderea brațelor scurte ale acrocentricilor țin de translocația robertsoniană, nu de inversie, care rămâne pe un singur cromozom."
 },
 {
 "id": "pascanu2005-c6-grila-izo",
-"de_ce": "Izocromozomul de braț lung are două brațe q și niciun p. Împreună cu omologul normal rezultă trei copii q (trisomie parțială) și o singură copie p (monosomie parțială).",
-"capcana": "Brațul p nu lipsește cu totul: rămâne copia de pe omologul normal. Doza crește doar pentru q."
+"de_ce": "Izocromozomul are două brațe identice și niciunul de celălalt fel: aici două brațe q și niciun p. Brațele se numără pe toată perechea: q apare de două ori pe izocromozom și o dată pe omologul normal, deci trei copii (trisomie parțială q); p apare doar pe omologul normal, deci o copie (monosomie parțială p).",
+"capcana": "Brațul p nu lipsește cu totul, pentru că omologul normal îl păstrează. Doza crește doar pentru q: nu există câte două copii din fiecare braț și nici trisomie pe ambele brațe."
 },
 {
 "id": "pascanu2005-c6-grila-marker",
-"de_ce": "Cromozomul marker este un cromozom în plus față de cariotipul de bază, cu origine greu de stabilit pe preparat. Apare cel mai des în mozaic. Poate fi un inel mic sau poate conține secvențe pericentromerice ale cromozomilor 15 sau X.",
-"capcana": "Nu este o variantă a unui cromozom normal și nu este un cromozom 21 întreg: este un element supranumerar."
+"de_ce": "Cromozomul marker este un cromozom în plus față de cariotipul de bază, a cărui origine este greu de stabilit pe preparat. Apare cel mai des în mozaic, adică doar într-o parte din celule. Poate fi un cromozom inelar mic sau poate conține secvențe pericentromerice (din jurul centromerului) ale unui cromozom, 15 sau X.",
+"capcana": "Markerul nu este o variantă a unui cromozom normal cu origine cunoscută: îl definesc tocmai elementul în plus și originea neclară. Nu este nici obligatoriu un cromozom 21 întreg; un 21 întreg în plus s-ar recunoaște și s-ar numi trisomie 21."
 },
 {
 "id": "pascanu2005-c6-grila-recip",
-"de_ce": "Doi cromozomi neomologi se rup fiecare într-un punct și își schimbă fragmentele acentrice: rezultă doi cromozomi derivativi și un complement echilibrat. Când fragmentele au lungimi aproape egale, colorarea uniformă nu vede schimbul; îl arată marcajul de înaltă rezoluție, cariotiparea spectrală sau FISH.",
-"capcana": "Nimic nu se pierde: segmentele doar își schimbă locul. Trei rupturi are inserția, nu translocația reciprocă."
+"de_ce": "În translocația reciprocă, doi cromozomi neomologi se rup fiecare într-un punct și își schimbă fragmentele terminale, fără centromer. Rezultă doi cromozomi derivativi (der), adică rearanjați, fiecare numit după centromerul pe care îl poartă. Nu se pierde nimic, deci complementul rămâne echilibrat. Dacă fragmentele au lungimi aproape egale, cromozomii își păstrează forma și colorarea uniformă nu vede schimbul; îl arată benzile din marcajul de înaltă rezoluție, cariotiparea spectrală (fiecare pereche în altă culoare) sau FISH.",
+"capcana": "Segmentele nu dispar, doar își schimbă cromozomul. Trei rupturi, două pe donator și una pe receptor, are inserția; translocația reciprocă are câte o singură ruptură pe fiecare cromozom."
 },
 {
 "id": "pascanu2005-c6-grila-philadelphia",
-"de_ce": "Cromozomul Philadelphia vine din translocația reciprocă t(9;22): 9 se rupe la q34, lângă oncogena abl, iar 22 la q11, lângă gena bcr. Numele Ph îl poartă derivatul 22.",
-"capcana": "Ph este der(22), nu der(9). Ruptura de pe 9 este pe brațul lung. Fuziunea brațelor lungi (robertsoniană) are loc doar între acrocentrici."
+"de_ce": "Cromozomul Philadelphia (Ph) vine din translocația reciprocă t(9;22): cromozomul 9 se rupe la q34, lângă oncogena abl, iar 22 la q11, lângă gena bcr, și cei doi își schimbă capetele brațelor lungi. Cromozomul 22 pierde o porțiune mare din brațul lung și primește doar un capăt mic de 9q, deci devine un 22 vizibil scurtat: acesta este Ph, adică der(22), derivatul care poartă centromerul lui 22.",
+"capcana": "Der(9) este celălalt produs, alungit; numele Ph îl poartă doar der(22). Ambele rupturi sunt pe brațele lungi (q34 și q11), nu pe brațul scurt al lui 9. Fuziunea brațelor lungi este translocația robertsoniană, posibilă doar între doi acrocentrici, iar 9 nu este acrocentric."
 },
 {
 "id": "pascanu2005-c6-grila-recip-segregare",
-"de_ce": "Purtătorul are fenotip normal, pentru că are tot materialul. În meioza I, derivativii pot segrega inegal și apar gameți dezechilibrați. Riscul teoretic este 50%, dar riscul practic al unui copil cu anomalie neechilibrată este 1–10%, pentru că majoritatea embrionilor dezechilibrați nu sunt viabili.",
-"capcana": "Fenotipul normal al purtătorului nu garantează gameți normali. Dezechilibrul apare la segregare; nu trebuie să existe deja în celulele lui somatice."
+"de_ce": "Purtătorul are tot materialul, doar așezat altfel, deci fenotipul lui este normal. În meioza I, cei doi derivați și cei doi cromozomi normali corespunzători se împerechează împreună și se pot repartiza inegal: un gamet care primește, de exemplu, un derivat și cromozomul normal al celuilalt partener are un segment în plus și altul lipsă. Riscul teoretic de anomalii la descendenți este de 50%, dar riscul practic al unui copil născut cu anomalie neechilibrată este de 1–10%, pentru că majoritatea embrionilor dezechilibrați nu sunt viabili.",
+"capcana": "Fenotipul normal al purtătorului descrie celulele lui, nu gameții. Dezechilibrul apare la segregarea din meioză și nu trebuie să existe dinainte în celulele lui somatice. Nu toate concepțiile dezechilibrate ajung la naștere, de aceea frecvența dezechilibrului la concepție o depășește pe cea de la naștere."
 },
 {
 "id": "pascanu2005-c6-grila-practic-rob",
-"de_ce": "Translocația robertsoniană unește brațele lungi a doi acrocentrici, omologi sau neomologi. Purtătorul rob(14q21q) are și un 14 și un 21 liberi: poate da un gamet normal, dar și un gamet cu derivatul plus 21 liber, care duce la trisomie 21. Purtătorul rob(21q21q) dă doar două feluri de gameți: cu derivatul (două copii 21q) sau fără niciun 21.",
-"capcana": "La rob(21q21q) nu există gamet cu o singură copie 21q. Zigotul are trei copii (trisomie 21) sau una (monosomie 21, neviabilă); un copil echilibrat nu este posibil."
+"de_ce": "Translocația robertsoniană (fuziunea centrică) unește brațele lungi a doi acrocentrici (cromozomi cu centromerul aproape de capăt și brațe scurte foarte mici), omologi sau neomologi, iar brațele scurte se pierd. Purtătorul rob(14q21q) are pe lângă derivat un 14 și un 21 liberi: un gamet cu cei doi liberi este normal, iar unul cu derivatul și 21 liber are două copii 21q și dă trisomie 21. Purtătorul rob(21q21q) are ambele 21q pe derivat și niciun 21 liber, deci gametul lui primește fie derivatul (două copii 21q), fie niciun 21.",
+"capcana": "La rob(21q21q), cele două 21q sunt pe același cromozom și nu se pot despărți, deci nu există gamet cu o singură copie 21q. Cu gametul normal al celuilalt părinte, zigotul are trei copii (trisomie 21) sau una (monosomie 21, neviabilă), niciodată două, deci un copil echilibrat nu e posibil."
 },
 {
 "id": "pascanu2005-c6-grila-rob-fuziune",
-"de_ce": "Brațele lungi fuzionează într-un singur cromozom derivativ, iar brațele scurte se pierd: celula rămâne cu 45 de cromozomi. Fenotipul este normal, pentru că brațele scurte ale acrocentricilor conțin copii multiple ale genelor pentru ARN ribozomal, iar pe acrocentricii neimplicați rămân destule.",
-"capcana": "Numărul scade la 45 deși niciun braț lung nu s-a pierdut. Nu este monosomie 14: brațul lung 14 se află pe derivat."
+"de_ce": "Brațele lungi ale lui 13 și 14 fuzionează într-un singur cromozom derivativ, iar brațele scurte se pierd: doi cromozomi devin unul, deci celula are 45. Toate brațele lungi rămân în câte două copii. Brațele scurte ale acrocentricilor conțin copii multiple ale genelor pentru ARN ribozomal, iar pe acrocentricii neimplicați rămân destule copii, deci fenotipul este normal.",
+"capcana": "Numărul scade la 45 deși niciun braț lung nu se pierde: se numără cromozomi, nu brațe. Nu este monosomie 14, pentru că brațul lung 14 se află pe derivat, iar celălalt 14 rămâne normal."
 },
 {
 "id": "pascanu2005-c6-grila-insertie",
-"de_ce": "Inserția este o translocație nereciprocă, cu trei rupturi: două pe cromozomul donator și una pe receptor. Segmentul se inserează în poziție normală sau inversat. Purtătorul este echilibrat, dar poate avea copii cu monosomie parțială (primesc donatorul fără segment și receptorul normal) sau cu trisomie parțială (primesc receptorul cu inserție și donatorul normal).",
-"capcana": "Transferul este într-un singur sens. Schimbul în ambele sensuri, cu câte o ruptură pe fiecare cromozom, este translocația reciprocă."
+"de_ce": "Inserția este o translocație nereciprocă, adică într-un singur sens: cromozomul donator se rupe în două puncte și eliberează un segment intern, iar receptorul se rupe într-un punct, unde segmentul se inserează în orientare normală sau inversată. Purtătorul are tot materialul, deci este echilibrat, dar în meioza I derivații se pot separa: un copil care primește donatorul fără segment și receptorul normal are segmentul într-o singură copie (monosomie parțială), iar unul care primește receptorul cu inserție și donatorul normal îl are în trei copii (trisomie parțială).",
+"capcana": "Transferul are loc într-un singur sens. Schimbul de fragmente terminale în ambele sensuri, cu câte o ruptură pe fiecare cromozom, este translocația reciprocă."
 },
 {
 "id": "pascanu2005-c6-grila-rob-hetero",
-"de_ce": "Se numără brațele lungi din zigot, adăugând un 14 și un 21 de la celălalt părinte. Doar derivatul: câte două din fiecare, purtător echilibrat. Derivatul și 21 liber: trei copii 21q, trisomie 21.",
-"capcana": "Derivatul și 14 liber dau trisomie 14, nu 21. Gametul doar cu 21 liber nu are niciun 14, deci zigotul are monosomie 14. Gametul cu 14 și 21 libere dă un copil normal, fără translocație."
+"de_ce": "Se numără brațele lungi 14q și 21q din zigot: ce aduce gametul purtătorului, plus un 14 și un 21 din gametul normal. Derivatul singur aduce un 14q și un 21q, deci zigotul are câte două copii din fiecare, una pe derivat și una liberă: purtător echilibrat, ca părintele. Derivatul cu 21 liber aduce două copii 21q, deci zigotul are trei: trisomie 21.",
+"capcana": "Derivatul cu 14 liber aduce două copii 14q, deci dă trisomie 14, nu 21. Gametul doar cu 21 liber nu are niciun 14q, deci zigotul are monosomie 14, nu 21. Gametul cu 14 și 21 liberi nu are derivatul, deci copilul este normal, nu purtător."
 },
 {
 "id": "pascanu2005-c6-grila-rob-homo",
-"de_ce": "Derivatul poartă ambele brațe 21q. Gametul cu derivatul are disomie 21 și dă trisomie 21; gametul fără derivat nu are niciun 21 și dă monosomie 21, neviabilă. Toți copiii viabili au trisomie 21: riscul de recurență este 100%.",
-"capcana": "Derivatul este un singur cromozom la numărătoare, dar conține două copii 21q. Două copii în zigot nu se pot obține: rezultă trei sau una."
+"de_ce": "Derivatul rob(21q21q) poartă ambele brațe 21q, iar purtătorul nu are niciun 21 liber. Gametul cu derivatul aduce două copii 21q (disomie 21); cu 21 de la celălalt părinte, zigotul are trei: trisomie 21. Gametul fără derivat nu aduce niciun 21 (nulisomie), iar zigotul are o singură copie: monosomie 21, neviabilă, eliminată prin avort spontan. Rămân doar copii cu trisomie 21: riscul de recurență este 100%.",
+"capcana": "Derivatul se numără ca un singur cromozom, dar conține două copii 21q, deci nu aduce o singură copie și nu dă un zigot echilibrat. Un zigot cu exact două copii 21q nu se poate obține, pentru că gametul purtătorului aduce zero sau două."
 },
 {
 "id": "pascanu2005-c6-grila-dic",
-"de_ce": "Doi cromozomi se rup fiecare într-un punct, fragmentele cu centromer se unesc într-un derivativ cu două centromere, iar fragmentele acentrice se pierd: translocație neechilibrată, cu 45 de cromozomi. Dicentricul se atașează anormal la fus și segregă greu, deci este instabil în mitoză.",
-"capcana": "De obicei unul dintre cei doi centromeri este inactivat; nu rămân obligatoriu activi amândoi. Rezultă un singur produs, nu două."
+"de_ce": "Doi cromozomi se rup fiecare într-un punct; fragmentele care au centromer se unesc într-un singur derivativ cu două centromere (dicentric), iar fragmentele acentrice se pierd. Este o translocație neechilibrată: materialul acentric lipsește, iar numărul de cromozomi scade la 45. Cu două centromere, cromozomul se atașează anormal la fusul de diviziune și segregă greu, deci este instabil în mitoză.",
+"capcana": "Rezultă un singur produs centric, nu două: celelalte fragmente se pierd. De obicei unul dintre cei doi centromeri este inactivat, deci nu rămân obligatoriu amândoi activi."
 },
 {
 "id": "pascanu2005-c6-grila-criduchat",
-"de_ce": "Sindromul Cri du chat este produs de deleția brațului scurt al cromozomului 5 (5p−). Plânsul ca mieunatul vine din hipoplazia laringelui, este semn patognomonic și se atenuează după 2 ani, ceea ce îngreunează diagnosticul.",
-"capcana": "Mărimea segmentului pierdut diferă de la un pacient la altul. Stenoza aortică supravalvulară ține de sindromul Williams."
+"de_ce": "Sindromul Cri du chat („strigătul pisicii”) este produs de deleția brațului scurt al cromozomului 5 (5p−). Plânsul ascuțit, ca mieunatul, vine din hipoplazia laringelui (laringe subdezvoltat) și este semn patognomonic, adică suficient singur pentru a sugera sindromul. Se atenuează după vârsta de 2 ani, ceea ce îngreunează diagnosticul la copilul mai mare.",
+"capcana": "Mărimea segmentului pierdut diferă de la un pacient la altul, nu este fixă. Stenoza aortică supravalvulară ține de sindromul Williams (deleție 7q11.23) și nu are legătură cu plânsul."
 },
 {
 "id": "pascanu2005-c6-grila-gap",
-"de_ce": "Lacuna (gap) este o arie necolorată mai mică decât diametrul cromatidei. Ruptura cromatidică este o discontinuitate mai mare decât diametrul cromatidei, cu deplasarea laterală a fragmentului distal.",
-"capcana": "Criteriul este lățimea față de diametrul cromatidei, plus deplasarea fragmentului. Pentru lacună, afectarea proteinelor este doar o ipoteză; cealaltă o consideră o ruptură adevărată, ascunsă de plierea cromatinei. Interschimbul înseamnă figuri radiale între cromozomi diferiți."
+"de_ce": "Criteriul este lățimea discontinuității față de diametrul cromatidei. Lacuna (gap) este o arie necolorată mai îngustă decât cromatida. Ruptura cromatidică este o discontinuitate mai largă decât cromatida, cu fragmentul distal (cel dinspre capăt) deplasat lateral.",
+"capcana": "Y nu este o lacună: lățimea și deplasarea fragmentului arată ruptura. Cauza lacunei nu este stabilită: o ipoteză o pune pe seama afectării proteinelor cromozomului, alta o consideră o ruptură adevărată ascunsă de plierea cromatinei, deci aspectul nu dovedește nicio cauză. Interschimbul înseamnă figuri tri-, tetra- sau multiradiale formate între cromozomi diferiți, nu o discontinuitate cu fragment deplasat."
 },
 {
 "id": "pascanu2005-c6-grila-micronucleu",
-"de_ce": "Fragmentul fără centromer nu se poate prinde de filamentele fusului. După telofază rămâne în afara nucleilor celulelor fiice și formează un nucleu secundar mult mai mic: micronucleul.",
-"capcana": "Micronucleul descris aici provine dintr-un fragment acentric, nu dintr-un cromozom întreg și nu dintr-un set de cromozomi."
+"de_ce": "Centromerul este locul prin care cromozomul se prinde de filamentele fusului de diviziune și este tras spre un pol. Un fragment fără centromer (acentric) nu se poate prinde, deci nu este inclus în nucleii celulelor fiice. După telofază rămâne separat și formează un nucleu secundar mult mai mic decât cel principal: micronucleul.",
+"capcana": "Fragmentul nu are niciun centromer, deci nu poate fi distribuit prin centromere active. Micronucleul descris aici provine dintr-un fragment, nu obligatoriu dintr-un cromozom întreg, și nu are legătură cu dublarea unui set haploid."
 },
 {
 "id": "pascanu2005-c6-grila-antidown",
-"de_ce": "Sindromul anti-Down apare prin pierderea unui segment al cromozomului 21: deleție 21q− sau cromozom inelar r(21).",
-"capcana": "Trisomia 21 înseamnă material în plus, adică opusul. O translocație echilibrată 14;21 păstrează ambele copii 21q."
+"de_ce": "Sindromul anti-Down apare prin pierderea unui segment al cromozomului 21, deci prin doză scăzută, invers față de trisomia 21. Analiza citogenetică arată fie deleția brațului lung (21q−), fie un cromozom inelar r(21), care și-a pierdut capetele când s-a închis în inel. Numele vine din semnele opuse celor din Down: hipertonie în loc de hipotonie, fante palpebrale antimongoloide, rădăcina nasului proeminentă.",
+"capcana": "Trisomia 21 liberă crește doza lui 21, deci este mecanismul opus. Translocația echilibrată 14;21 păstrează ambele copii 21q, iar deleția 4p (Wolf-Hirschhorn) privește alt cromozom."
 },
 {
 "id": "pascanu2005-c6-grila-practic-fenotip",
-"de_ce": "Plâns ca mieunatul, prin hipoplazia laringelui: deleția 5p (Cri du chat). Hipotrofie cu rădăcina nazală lărgită și arcade sprâncenare proeminente: deleția 4p (Wolf-Hirschhorn). Stenoză aortică supravalvulară cu hipercalcemie: deleția 7q11.23 (Williams).",
-"capcana": "Deleția 22q11.2 (DiGeorge) dă hipocalcemie, prin hipoparatiroidism. Williams are hipercalcemie."
+"de_ce": "Fiecare tablou se leagă de semnul lui distinctiv. Plânsul ca mieunatul, prin hipoplazia laringelui: deleția 5p (Cri du chat). Deficitul de creștere cu rădăcina nazală lărgită și arcade sprâncenare proeminente, care dau fața de „cască de luptător grec”: deleția 4p (Wolf-Hirschhorn). Stenoza aortică supravalvulară (îngustarea aortei imediat deasupra valvei) cu hipercalcemie: deleția 7q11.23 (Williams).",
+"capcana": "Deleția 4p dă fața de „cască de luptător grec”, nu plânsul, care ține de 5p. Deleția 22q11.2 (DiGeorge) dă hipocalcemie, prin hipoparatiroidism, nu stenoză supravalvulară cu hipercalcemie."
 },
 {
 "id": "pascanu2005-c6-grila-wolf",
-"de_ce": "Sindromul Wolf-Hirschhorn este monosomia parțială 4p (deleția 4p−). Uneori se vede pe cromozomii metafazici, dar suspiciunea clinică cere tehnici de înaltă rezoluție și FISH.",
-"capcana": "Un cariotip obișnuit normal nu exclude deleția. Multe cazuri sunt sporadice, dar uneori deleția vine din segregarea unei translocații a unui părinte; de aceea se analizează cromozomii părinților."
+"de_ce": "Sindromul Wolf-Hirschhorn este o monosomie parțială 4p: o parte din brațul scurt al cromozomului 4 lipsește (deleție 4p−), deci acea regiune există într-o singură copie. Deleția se vede uneori pe cromozomii metafazici, dar la suspiciune clinică se folosesc tehnicile de înaltă rezoluție și FISH, cu sondă pentru regiunea 4p presupusă absentă: pe cromozomul cu deleție semnalul lipsește.",
+"capcana": "Un cariotip normal la rezoluție joasă nu exclude o deleție mică. Semnele vin din lipsa unui segment, nu din duplicația lui. Multe cazuri sunt sporadice, dar uneori deleția vine din segregarea unei translocații a unui părinte; de aceea se analizează întotdeauna cromozomii părinților."
 },
 {
 "id": "pascanu2005-c6-grila-amprenta",
-"de_ce": "Contează al cui aport lipsește din regiunea 15q11–q13. Lipsa copiei paterne dă Prader-Willi: deleție paternă (75%) sau disomie uniparentală maternă (25%). Lipsa copiei materne dă Angelman: deleție maternă (95%) sau disomie uniparentală paternă (5%).",
-"capcana": "Disomia poartă numele părintelui de la care vin ambele copii, deci lipsește celălalt: disomia paternă dă Angelman, nu Prader-Willi."
+"de_ce": "Regiunea 15q11–q13 este supusă amprentării genomice: unele gene sunt active doar pe copia moștenită de la tată, altele doar pe cea de la mamă. Prader-Willi apare când lipsește aportul patern: deleție pe cromozomul 15 patern (75%) sau disomie uniparentală maternă, adică ambele copii 15 de la mamă (25%). Angelman apare când lipsește aportul matern: deleție pe 15 matern (95%) sau disomie uniparentală paternă (5%).",
+"capcana": "Disomia poartă numele părintelui de la care vin ambele copii, deci lipsește celălalt: disomia paternă înseamnă lipsa aportului matern și dă Angelman, nu Prader-Willi. Se urmărește mereu ce lipsește, nu ce este dublat."
 },
 {
 "id": "pascanu2005-c6-grila-microclinic",
-"de_ce": "Williams: del(7)(q11.23), cu stenoză aortică supravalvulară și hipercalcemie. DiGeorge (velo-cardio-facial): del(22)(q11.2) în 85% din cazuri, cu hipocalcemie neonatală prin hipoparatiroidism congenital, hipoplazie timică și imunodeficiență.",
-"capcana": "Malformațiile cardiace din DiGeorge sunt frecvente (75–80%), dar nu obligatorii. Mișcările ataxice și deleția maternă 15q11–q13 țin de Angelman."
+"de_ce": "Williams: del(7)(q11.23), cu stenoză aortică supravalvulară, hipercalcemie și dismorfie facială. DiGeorge (velo-cardio-facial): del(22)(q11.2) în 85% din cazuri, cu malformații cardiace, anomalii ale palatului și semne endocrine și imune: hipocalcemie neonatală prin hipoparatiroidism congenital (uneori singurul semn la sugar), hipoplazie timică și imunodeficiență.",
+"capcana": "Malformațiile cardiace din DiGeorge sunt frecvente (75–80%), dar nu obligatorii. Hipoplazia timică și 22q11.2 țin de DiGeorge, nu de Williams, iar mișcările ataxice cu deleție maternă 15q11–q13 țin de Angelman."
 },
 {
 "id": "pascanu2005-c6-grila-microgene",
-"de_ce": "Microdeleția are sub 4 megabaze și nu se vede prin tehnicile convenționale. Pierde mai multe gene învecinate, deci dă un sindrom al genelor contigue. Se evidențiază prin FISH, cu sondă pentru regiunea presupusă absentă.",
-"capcana": "Cariotipul convențional normal și numărul normal de cromozomi nu exclud o microdeleție."
+"de_ce": "Microdeleția este o deleție sub 4 Mb (megabaze), prea mică pentru tehnicile citogenetice convenționale. Pentru că pierde deodată mai multe gene vecine, dă un sindrom al genelor contigue: tabloul clinic adună efectele lipsei fiecăreia. Se confirmă prin FISH, cu sondă pentru regiunea presupusă absentă: semnalul lipsește pe cromozomul cu deleție.",
+"capcana": "Un cariotip convențional normal nu dovedește că regiunea e prezentă, pentru că pierderea e sub rezoluția lui; nici numărul normal de cromozomi nu exclude lipsa unui segment. Manifestările nu vin dintr-o singură genă: tocmai pierderea mai multor gene definește sindromul."
 },
 {
 "id": "pascanu2005-c6-grila-cancer",
-"de_ce": "Instabilitatea genomică dă anomalii numerice (aneuploidii), anomalii structurale (cel mai des translocații) și amplificări genice. Anomaliile pot diferi între celulele aceluiași individ.",
-"capcana": "O singură celulă nu descrie toată tumora. Numărul normal de cromozomi nu exclude o translocație."
+"de_ce": "Instabilitatea genomică, caracteristică tuturor cancerelor, este tendința celulelor tumorale de a acumula mutații și anomalii cromozomiale noi. Ea dă trei feluri de modificări: numerice (aneuploidii, cromozomi întregi în plus sau lipsă), structurale (cel mai des translocații) și amplificări genice (multe copii ale unui segment mic). Pentru că anomaliile se adaugă pe parcurs, ele pot diferi între celulele aceluiași individ.",
+"capcana": "O singură celulă nu descrie toată tumora, tocmai din cauza acestei variabilități. Un număr total normal nu exclude o translocație, care mută segmente fără să schimbe numărul cromozomilor."
 },
 {
 "id": "pascanu2005-c6-grila-lal",
-"de_ce": "t(4;11) apare în LAL cu precursor B precoce; t(8;14), t(2;8) și t(8;22) în LAL L3. La recăderi, 30–80% din bolnavi au modificări adiționale, numerice și structurale (progresiune cariotipică).",
-"capcana": "t(1;19) ține de LAL pre-B, iar del(6q) și del(12p) de LAL comună. Toate translocațiile din L3 au cromozomul 8."
+"de_ce": "Cartea dă o listă; criteriul de ținut minte este tipul de celulă. În LAL L3 toate translocațiile au cromozomul 8: t(8;14), t(2;8), t(8;22). Formele cu precursori B au alte anomalii: t(4;11) la precursorul B precoce, t(1;19) la pre-B, del(6q) și del(12p) la LAL comună. La recăderi, 30–80% din bolnavi capătă anomalii adiționale, numerice și structurale: progresiunea cariotipică, adică acumularea de modificări noi peste cele inițiale.",
+"capcana": "t(1;19) ține de LAL pre-B, nu de L3: nu conține cromozomul 8. del(6q) și del(12p) sunt deleții ale LAL comune, nu translocațiile cu 8 din L3."
 },
 {
 "id": "pascanu2005-c6-grila-lam",
-"de_ce": "M2: t(8;21). M3: t(15;17), asociată exclusiv cu M3 și prezentă la aproape toți bolnavii. M4 cu eozinofilie: inv(16).",
-"capcana": "Variantele greșite mută o anomalie la subtipul vecin: inv(16) la M3, t(15;17) la M2."
+"de_ce": "Clasificarea FAB împarte LAM în subtipuri după aspectul celulelor (M0–M7), iar unele subtipuri au o anomalie aproape proprie. M2: t(8;21). M3 (leucemia promielocitară): t(15;17), asociată exclusiv cu M3, prezentă la aproape toți bolnavii și considerată cea mai specifică anomalie din hemopatiile maligne. M4 cu eozinofilie: inv(16), singura inversie din listă.",
+"capcana": "inv(16) nu ține de M3, care are o translocație, t(15;17). Iar t(15;17), fiind exclusivă pentru M3, nu ține de M2, care are t(8;21)."
 },
 {
 "id": "pascanu2005-c6-grila-lams",
-"de_ce": "LAM secundară apare după tratamentul unei boli maligne anterioare. Anomaliile ei caracteristice sunt monosomia 7, del(5q) și del(7q).",
-"capcana": "Trisomia 12 ține de debutul leucemiei limfoide cronice, iar t(14;18) de limfomul folicular cu celule B."
+"de_ce": "LAM secundară este leucemia apărută după tratamentul unei boli maligne anterioare. Criteriul: anomaliile ei caracteristice sunt pierderi de material de pe cromozomii 5 și 7, fie a întregului cromozom (monosomia 7, notată −7), fie a brațului lung (del(5q), del(7q)).",
+"capcana": "Trisomia 12 este un câștig, nu o pierdere, și ține de debutul leucemiei limfoide cronice. t(14;18) este translocația limfomului folicular cu celule B."
 },
 {
 "id": "pascanu2005-c6-grila-llc",
-"de_ce": "La debutul LLC, cea mai frecventă anomalie este trisomia 12 (+12): un cromozom 12 întreg în plus. În stadiile avansate apar rearanjamente ale cromozomului 14, între care t(11;14).",
-"capcana": "Semnul + înaintea numărului înseamnă un cromozom întreg în plus. Notația t(…) înseamnă schimb de segmente, fără cromozom în plus."
+"de_ce": "Semnul + înaintea numărului (+12) înseamnă un cromozom întreg în plus: pe fond diploid sunt trei cromozomi 12, adică trisomie 12, cea mai frecventă anomalie la debutul LLC. Notația t(11;14) înseamnă translocație, un schimb de segmente între 11 și 14, deci o rearanjare structurală; ea apare în stadiile avansate.",
+"capcana": "Monosomia ar fi pierderea unei copii (−12), nu un câștig. t(11;14) nu adaugă un cromozom 14 întreg: segmentele doar își schimbă locul. Trisomia 12 și t(11;14) sunt anomalii diferite: una numerică, pe 12, cealaltă structurală, între 11 și 14."
 },
 {
 "id": "pascanu2005-c6-grila-lmc",
-"de_ce": "În t(9;22)(q34;q11), oncogena abl de pe 9 ajunge pe 22, la nivelul genei bcr. Gena hibridă bcr/abl codifică o proteinkinază cu rol în leucemogeneză. Când Ph nu se vede citogenetic (circa 10% din cazuri), PCR și Southern blotting găsesc gena hibridă în 30–50% dintre acestea.",
-"capcana": "Ph nu vine dintr-o inversie și nici din pierderea cromozomului 9: ambii cromozomi rămân, ca derivați."
+"de_ce": "În t(9;22)(q34;q11), oncogena abl de pe 9 ajunge pe derivatul 22 (cromozomul Philadelphia), la nivelul genei bcr. Se formează gena hibridă bcr/abl (azi notată BCR::ABL1), care codifică o proteinkinază cu rol în leucemogeneză; în literatură, o tirozinkinază permanent activă care împinge celula spre proliferare. Ph lipsește la examenul citogenetic clasic în circa 10% din cazuri, dar PCR și Southern blotting, care caută direct secvența hibridă, o găsesc în 30–50% dintre acestea.",
+"capcana": "Ph nu vine dintr-o inversie a lui 22 și nici din pierderea cromozomului 9: este schimbul reciproc 9;22, iar ambii cromozomi rămân, ca derivați. Absența Ph la microscop nu exclude fuziunea, pentru că metodele moleculare citesc secvența, nu forma cromozomului."
 },
 {
 "id": "pascanu2005-c6-grila-smd",
-"de_ce": "În SMD primare, cele mai comune modificări sunt, în ordine: del(5q) la adulți, −7, +8, del(20q), −Y și del(7q). În SMD secundare (postterapie) predomină pierderile totale și delețiile cromozomilor 5 și 7.",
-"capcana": "Anomaliile sunt mai frecvente în formele postterapie decât în cele de novo. Trisomia din lista SMD este +8; +12 ține de LLC."
+"de_ce": "Sindroamele mielodisplazice sunt boli clonale ale măduvei în care celulele sanguine se formează anormal. În SMD primare, cele mai comune modificări sunt, în ordinea frecvenței: del(5q) la adulți, −7, +8, del(20q), −Y și del(7q); aproape toate sunt pierderi, singurul câștig fiind +8. În SMD secundare (postterapie), cele mai frecvente anomalii privesc cromozomii 5 și 7, prin monosomie totală sau deleție.",
+"capcana": "Anomaliile sunt mai frecvente în formele postterapie decât în cele de novo, nu mai rare. +12 nu este în lista SMD: trisomia din listă este +8, iar +12 ține de LLC."
 },
 {
 "id": "pascanu2005-c6-grila-benign",
-"de_ce": "Meningiom: pierderea cromozomului 22 sau deleție 22q. Leiomiom uterin: t(12;14), cea mai frecventă anomalie a lui. Adenoamele polipozice ale colonului: trisomii 7 și 13, în jumătate din cazuri.",
-"capcana": "Variantele greșite schimbă între ele meningiomul și adenomul de colon."
+"de_ce": "Multe tumori benigne au anomalii clonale, adică aceleași în celulele care descind din celula inițială a tumorii, iar fiecare tip are anomalia lui. Meningiomul: pierderea cromozomului 22 sau deleția 22q. Leiomiomul uterin: t(12;14), cea mai frecventă anomalie a lui. Adenoamele polipozice ale colonului: trisomiile 7 și 13, în jumătate din cazuri. Criteriul: meningiomul pierde material, adenomul de colon câștigă.",
+"capcana": "Trisomiile 7 și 13 sunt ale adenomului de colon, nu ale meningiomului, iar pierderea lui 22 este a meningiomului, nu a adenomului. Asocierile greșite doar inversează cele două tumori între ele."
 },
 {
 "id": "pascanu2005-c6-grila-hodgkin",
-"de_ce": "În limfomul Hodgkin predomină anomaliile numerice (hiperploidii), mai ales trisomiile 1, 5, 9, 15, 22 și X. Anomaliile structurale ating mai ales 6q, 8q, 11q și 14q, dar niciuna nu este specifică.",
-"capcana": "Anomalii structurale există, însă nu specifice. t(14;18) ține de limfomul folicular cu celule B."
+"de_ce": "În limfomul Hodgkin predomină anomaliile numerice de tip hiperploidie (mai mulți cromozomi decât numărul diploid), mai ales trisomiile 1, 5, 9, 15, 22 și X. Există și anomalii structurale, mai ales în regiunile 6q, 8q, 11q și 14q, dar niciuna nu este specifică, adică niciuna nu identifică singură boala.",
+"capcana": "Anomaliile structurale nu lipsesc; doar că nu sunt specifice. t(14;18) nu este o anomalie specifică Hodgkin: ea ține de limfomul folicular cu celule B."
 },
 {
 "id": "pascanu2005-c6-grila-lmnh",
-"de_ce": "Limfomul Burkitt: t(8;14) la 75% din pacienți; pot apărea și t(8;22) sau t(2;8). Limfomul folicular cu celule B: t(14;18), la 85% din cazuri.",
-"capcana": "Translocațiile din Burkitt nu sunt specifice lui, deci t(8;14) singură nu pune diagnosticul. În Burkitt apare mereu cromozomul 8; t(14;18) nu îl conține."
+"de_ce": "Limfomul Burkitt: t(8;14) la 75% din pacienți, sau variantele t(8;22) și t(2;8); toate au cromozomul 8. În literatură, în toate trei oncogena MYC de pe 8q24 ajunge lângă o genă de imunoglobulină (de pe 14, 22 sau 2) și devine permanent activă. Limfomul folicular cu celule B: t(14;18), la 85% din cazuri.",
+"capcana": "Cartea spune că translocațiile din Burkitt nu sunt specifice lui, deci t(8;14) singură nu pune diagnosticul. t(14;18) nu conține cromozomul 8, deci nu face parte din grupul Burkitt: este translocația limfomului folicular."
 },
 {
 "id": "pascanu2005-c6-grila-malign",
-"de_ce": "Tumora Wilms: del(11)(p13). Sarcomul Ewing: t(11;22)(q24;q12). Retinoblastomul: del(13)(q14). Neuroblastomul: del(1)(p32–36).",
-"capcana": "Wilms și Ewing au amândouă cromozomul 11, dar una este deleție și cealaltă translocație. Deleția de pe 13 ține de retinoblastom."
+"de_ce": "Cartea dă un tabel; criteriul de ținut minte este felul anomaliei și cromozomul. Tumora Wilms (tumoră renală a copilului): del(11)(p13), pe brațul scurt 11. Retinoblastomul: del(13)(q14), pe brațul lung 13. Neuroblastomul: del(1)(p32–36). Sarcomul Ewing este singurul dintre ele cu translocație: t(11;22)(q24;q12).",
+"capcana": "Wilms și Ewing au amândouă cromozomul 11, dar Wilms are o deleție pe 11p, iar Ewing o translocație cu 22. Deleția 13q14 este a retinoblastomului, nu a tumorii Wilms, iar del(1p) este a neuroblastomului, nu a retinoblastomului."
 }
 ]
