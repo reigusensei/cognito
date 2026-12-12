@@ -129,6 +129,7 @@ Nu pornesc înainte. Ordinea e o propunere: o planșă interactivă și o stați
 - După instalare, dirijorul verifică dacă aplicația pornește.
 
 ## Protocoale, la zi
+- 12.12, 14:43: `Sistem_echipa.md`, punctul „Cota” (Andrei: Claude are x5, GPT e Plus; munca lungă la Claude, Codex pentru verificări, revizia codului și a treia părere). Urmare: reparația cozii (147) rămâne la Codex doar pentru că e pe jumătate făcută; verificarea ei și lucrările de cod următoare merg la Claude Code.
 - 12.12, 14:38: `Sistem_echipa.md`, punctul „Agentul liber” (regula lui Andrei: agent liber cu multă cotă → Andrei e întrebat; cel puțin decembrie 2026); Ghidul (.md) și Changelogul la zi. Pragul „multă cotă” nu e fixat în cifre; până îl fixează Andrei, Octopus întreabă de la 50% în sus pe 5 ore și 30% în sus pe săptămână. De adăugat într-o lucrare de cod: anunțul din panou și notificarea când un agent e liber cu cotă peste prag.
 - 12.12, 03:30: Nucleu v1.32, Tyto v1.35, `Salvare_harta.md`, `Sistem_echipa.md`, `Octopus_instructiuni.md` și Ghidul (.md), după analiza Octopus (vezi „Decizii 12.12, 03:14”). Instrucțiunile și descrierea proiectului din claude.ai: înlocuite de Andrei cu fișierul (12.12). `Aplicatia/` nu mai are schimbări necomise.
 - 12.12: Nucleu v1.31, Corvus v3.14, Apis v1.35, Tyto v1.34: cele cinci reparații din proba uscată (Gemini, sarcina 63), cu acordul lui Andrei.
