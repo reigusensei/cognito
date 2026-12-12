@@ -2179,8 +2179,8 @@ Path(tinta, "1-start.png").write_bytes(b"png")
                       sectiune[1])
         self.assertIn("| GPT/Codex | lucrează la „Panoul nou de control” (`8-proba`)", pagina)
         tablou = json.loads((self.d.stari / "tablou.json").read_text())
-        self.assertEqual({"actualizat", "pauza", "de_decis", "agenti", "banda_date", "ultimele_lucrari", "coada"},
-                         set(tablou))
+        self.assertEqual({"actualizat", "pauza", "de_decis", "agenti", "banda_date", "ultimele_lucrari", "coada",
+                          "incercari"}, set(tablou))
         codex = next(a for a in tablou["agenti"] if a["agent"] == "codex")
         self.assertEqual((codex["acum"]["stare"], codex["acum"]["sarcina"], codex["acum"]["titlu"]),
                          ("lucreaza", "8", "Panoul nou de control"))
@@ -2196,6 +2196,152 @@ Path(tinta, "1-start.png").write_bytes(b"png")
             self.d.stare()
         tablou = json.loads((self.d.stari / "tablou.json").read_text())
         self.assertEqual([(x["fel"], x["sarcina"]) for x in tablou["de_decis"]], [("reia", "9")])
+
+    def test_132_incercarile_lui_andrei_in_stare_si_in_tablou(self):
+        sistem = self.dosar / "Sistem"
+        sistem.mkdir()
+        acum = datetime.now()
+        zi = lambda n: (acum - dirijor.timedelta(days=n)).strftime("%Y-%m-%dT%H:%M:%S")
+        (sistem / "incercari.jsonl").write_text("".join(json.dumps(x) + "\n" for x in (
+            {"id": "a", "data": zi(0)}, {"id": "b", "data": zi(0)}, {"id": "c", "data": zi(6)},
+            {"id": "d", "data": zi(7)}, {"id": "e", "data": zi(30)})) + "stricat\n")
+        con = sqlite3.connect(sistem / "cognito.db")
+        con.execute("CREATE TABLE incercari (id TEXT PRIMARY KEY, data TEXT NOT NULL)")
+        # „a” e în ambele surse (o singură dată); „f” e doar în bază.
+        con.executemany("INSERT INTO incercari VALUES (?, ?)", [("a", zi(0)), ("f", zi(0)), ("g", zi(3))])
+        con.commit()
+        con.close()
+        self.assertEqual(self.d.incercari_andrei(acum), {"azi": 3, "sapte_zile": 5})
+        with patch.object(self.d, "pueue", side_effect=RuntimeError("fără pueue")):
+            pagina = self.d.stare().read_text()
+        self.assertIn("- Încercări: 3 azi · 5 în 7 zile.", pagina)
+        self.assertLess(pagina.index("Registru (SQLite"), pagina.index("- Încercări:"))
+        tablou = json.loads((self.d.stari / "tablou.json").read_text())
+        self.assertEqual(tablou["incercari"], {"azi": 3, "sapte_zile": 5})
+        # Fără nicio sursă: rândul lipsește, iar tabloul are null.
+        shutil.rmtree(sistem)
+        with patch.object(self.d, "pueue", side_effect=RuntimeError("fără pueue")):
+            self.assertNotIn("Încercări:", self.d.stare().read_text())
+        self.assertIsNone(json.loads((self.d.stari / "tablou.json").read_text())["incercari"])
+
+    def test_132_ora_gresita_din_jurnal_se_indreapta_la_publicare(self):
+        jurnal = self.d.echipa / "Jurnal.md"
+        jurnal.write_text("# Jurnal\n\n## 2026-12-01 10:00 — Claude → Claude (Octopus): sarcina 1\n\nvechi\n\n"
+                          "## 2026-12-01 11:00 — Claude → toți: sarcina 10\n\naltceva\n")
+        (self.dosar / "lucru.py").write_text(
+            "from datetime import datetime\n"
+            "nr = Path.cwd().joinpath('nr').read_text().strip()\n"
+            "ora = '2020-01-01 03:10' if nr == '1' else datetime.now().strftime('%Y-%m-%d %H:%M')\n"
+            "with open('Echipa/Jurnal.md', 'a') as f:\n"
+            "    f.write(f'\\n## {ora} — Claude → Claude (Octopus): sarcina {nr}\\n\\nraport\\n')\n")
+        os.environ["COGNITO_PROBA_LUCRU"] = str(self.dosar / "lucru.py")
+        self.addCleanup(os.environ.pop, "COGNITO_PROBA_LUCRU", None)
+        os.environ["COGNITO_PROBA"] = "andrei"
+        for nr in ("1", "2"):
+            (self.dosar / "nr").write_text(nr)
+            self.sarcina(nr, worker="claude")
+            self.assertEqual(self.d.ruleaza(nr), 0)
+        text = jurnal.read_text()
+        st = self.d.citeste_stare("1")
+        inc = st["incercari"][-1]
+        sfarsit = datetime.fromtimestamp(inc["inceput"] + inc["durata"]).strftime("%Y-%m-%d %H:%M")
+        # Doar ultima intrare a sarcinii 1 se schimbă; cea veche și cea a sarcinii 10 rămân.
+        self.assertNotIn("2020-01-01 03:10", text)
+        self.assertIn(f"## {sfarsit} — Claude → Claude (Octopus): sarcina 1\n", text)
+        self.assertIn("## 2026-12-01 10:00 — Claude → Claude (Octopus): sarcina 1\n", text)
+        self.assertIn("## 2026-12-01 11:00 — Claude → toți: sarcina 10\n", text)
+        rezultat = (self.d.stari / "1/rezultat.md").read_text()
+        self.assertIn(f"ora din titlul intrării din jurnal (2020-01-01 03:10) nu era în timpul încercării", rezultat)
+        self.assertIn(f"am înlocuit-o cu {sfarsit}.", rezultat)
+        self.assertLess(rezultat.index("Dirijorul:"), rezultat.index("PENTRU ANDREI:"))
+        self.assertEqual(dirijor.verdict_lucrator(rezultat), (True, ""))
+        self.assertEqual(st["pentru_andrei"], "Tyto nou arată explicațiile. Nu ai nimic de făcut.")
+        self.assertIn("am înlocuit-o", st["ora_jurnal"])
+        # Ora bună rămâne neatinsă, fără notă.
+        self.assertEqual(self.d.citeste_stare("2")["ora_jurnal"], "")
+        self.assertNotIn("Dirijorul:", (self.d.stari / "2/rezultat.md").read_text())
+        self.assertEqual(text.count("sarcina 2\n"), 1)
+
+    def test_132_sarcina_inchisa_de_andrei_la_ultimele_lucrari(self):
+        self.sarcina("3")
+        (self.d.coada / "3-proba.md").write_text("Lucrător: codex\n\n# Sarcina 3: lotul `vechi` de probă\n")
+        self.d.inchide("3", "după firul 1")
+        self.assertEqual(self.d.citeste_stare("3")["titlu"], "Lotul vechi de probă")
+        (self.d.coada / "3-proba.md").unlink()                # fișierul pleacă din coadă; numele rămâne
+        self.d.salveaza("4", {"faza": "publicat", "inchisa": "x", "publicat_la": time.time() + 1})
+        with patch.object(self.d, "pueue", side_effect=RuntimeError("fără pueue")):
+            pagina = self.d.stare().read_text()
+        sectiune = pagina.split("**Ultimele lucrări, pe scurt**")[1].strip().split("\n\n")[0].splitlines()
+        self.assertRegex(sectiune[0], r"^- \d\d:\d\d · închisă de Andrei · Sarcina 4: ")
+        self.assertRegex(sectiune[1], r"^- \d\d:\d\d · închisă de Andrei · Lotul vechi de probă: ")
+        self.assertNotIn("· ? ·", pagina)
+        tablou = json.loads((self.d.stari / "tablou.json").read_text())
+        self.assertEqual([(x["nume_agent"], x["titlu"], x["agent"]) for x in tablou["ultimele_lucrari"]],
+                         [("închisă de Andrei", "Sarcina 4", None), ("închisă de Andrei", "Lotul vechi de probă", None)])
+
+    def test_132_numele_sarcinii_inchise_din_git(self):
+        git = lambda *a: subprocess.run(["git", "-C", str(self.dosar), *a], check=True, capture_output=True)
+        git("init", "-q")
+        git("config", "user.email", "proba@exemplu.ro")
+        git("config", "user.name", "Proba")
+        (self.d.coada / "115-banescu.md").write_text("# Sarcina 115: Bănescu `intră` în registru\n")
+        git("add", "-A")
+        git("commit", "-qm", "a")
+        (self.d.coada / "115-banescu.md").unlink()
+        git("add", "-A")
+        git("commit", "-qm", "b")
+        self.assertEqual(self.d.titlu_din_git("115"), "Bănescu intră în registru")
+        self.assertIsNone(self.d.titlu_din_git("116"))
+
+    def test_132_jurnalele_mari_se_scurteaza_dupa_7_zile(self):
+        acum = time.time()
+        vechi, nou, neterminat = "a" * 32, "b" * 32, "c" * 32
+        stari = {"1": ({"faza": "publicat", "publicat_la": acum - 8 * 86400, "incercari": [{"id": vechi}]}, vechi),
+                 "2": ({"faza": "publicat", "publicat_la": acum - 86400, "incercari": [{"id": nou}]}, nou),
+                 "3": ({"faza": "in_lucru", "incercari": [{"id": neterminat}]}, neterminat)}
+        continut = "".join(f"rândul {i}\n" for i in range(1, 1001)).encode()
+        for nr, (st, log) in stari.items():
+            self.d.salveaza(nr, st)
+            (self.d.stari / nr / f"{log}.log").write_bytes(continut)
+            (self.d.stari / nr / "rezultat.md").write_text("gata\n")
+            (self.d.stari / nr / "schema-etapa1.json").write_text("{}")
+        (self.d.stari / "1/construire-tyto.log").write_text("construire\n")
+        (self.d.stari / "copii.json").write_text("[]")
+        (self.d.stari / "pueue.log").write_text("x\n" * 500)
+        stare_inainte = (self.d.stari / "1/stare.json").read_text()
+        scurtate = self.d.scurteaza_jurnalele(acum=acum)
+        self.assertEqual(scurtate, [self.d.stari / "1" / f"{vechi}.log"])
+        self.assertEqual(sorted(p.name for p in (self.d.stari / "1").iterdir()),
+                         sorted([f"{vechi}.coada.log", "construire-tyto.log", "rezultat.md", "schema-etapa1.json",
+                                 "stare.json"]))
+        coada = (self.d.stari / "1" / f"{vechi}.coada.log").read_text().splitlines()
+        self.assertEqual((len(coada), coada[0], coada[-1]), (200, "rândul 801", "rândul 1000"))
+        self.assertEqual((self.d.stari / "1/stare.json").read_text(), stare_inainte)
+        self.assertEqual((self.d.stari / "1/rezultat.md").read_text(), "gata\n")
+        for nr, (_, log) in stari.items():
+            if nr != "1":
+                self.assertEqual((self.d.stari / nr / f"{log}.log").read_bytes(), continut)
+        self.assertEqual((self.d.stari / "copii.json").read_text(), "[]")
+        self.assertEqual(len((self.d.stari / "pueue.log").read_text().splitlines()), 500)
+        self.assertEqual(self.d.scurteaza_jurnalele(acum=acum), [])   # a doua oară, nimic
+        # Ultimele rânduri: fără „\n” final, fișier gol, rânduri mai lungi decât blocul de citire.
+        f = self.dosar / "t.log"
+        f.write_bytes(b"x" * 100000 + b"\nb\nc")
+        self.assertEqual(dirijor.ultimele_randuri(f, 2), b"b\nc")
+        self.assertEqual(dirijor.ultimele_randuri(f, 5), b"x" * 100000 + b"\nb\nc")
+        f.write_bytes(b"")
+        self.assertEqual(dirijor.ultimele_randuri(f, 5), b"")
+
+    def test_132_publicarea_scurteaza_jurnalele_vechi(self):
+        log = "d" * 32
+        self.d.salveaza("9", {"faza": "publicat", "publicat_la": time.time() - 30 * 86400, "incercari": [{"id": log}]})
+        (self.d.stari / "9" / f"{log}.log").write_text("".join(f"{i}\n" for i in range(300)))
+        self.sarcina()
+        self.assertEqual(self.d.ruleaza("1"), 0)
+        self.assertFalse((self.d.stari / "9" / f"{log}.log").exists())
+        self.assertEqual(len((self.d.stari / "9" / f"{log}.coada.log").read_text().splitlines()), 200)
+        # Jurnalul sarcinii abia publicate rămâne întreg.
+        self.assertTrue((self.d.stari / "1" / self.d.citeste_stare("1")["log"]).is_file())
 
     def test_randul_pentru_andrei_la_verificare_e_compus_din_cifre(self):
         self.pachet_verificare("succes")

@@ -414,6 +414,7 @@ dialog .butoane { display: flex; justify-content: flex-end; gap: 12px; margin-to
     <div>
       <h1>Cognito · agenții</h1>
       <p class="sec mic" id="actualizat">Se încarcă…</p>
+      <p class="sec mic" id="incercari" hidden></p>
     </div>
     <div class="coada-stare">
       <span id="stare-coada"></span>
@@ -616,6 +617,10 @@ function antet() {
   document.getElementById("actualizat").textContent = act
     ? "Actualizat la " + act.toLocaleTimeString("ro-RO") + (vechi ? " — datele sunt mai vechi de 3 minute" : "")
     : "Starea nu a fost scrisă încă.";
+  // Sarcina 132: încercările lui Andrei, doar ca număr (fără ținte și fără culori).
+  const inc = date.incercari, p = document.getElementById("incercari");
+  p.hidden = !inc;
+  p.textContent = inc ? "Încercările tale: " + inc.azi + " azi · " + inc.sapte_zile + " în 7 zile" : "";
 }
 
 function deseneaza() {

@@ -217,6 +217,9 @@ RANDURI_EROARE = 12
 # Rândul pentru Andrei din răspunsul lucrătorului (Echipa/Coada/_comun.md), înaintea liniei REZULTAT.
 LINIE_ANDREI = re.compile(r"PENTRU ANDREI:\s*(.+)", re.I)
 ULTIMELE = 5
+# Sarcina 132: jurnalele de încercare ale sarcinilor publicate de peste 7 zile păstrează doar ultimele 200 de rânduri.
+JURNALE_ZILE = 7
+JURNALE_RANDURI = 200
 # Copiile de lucru ale sarcinilor: .claude/worktrees/sarcina-N, ramura worktree-sarcina-N (sau sarcina-N).
 COPIE_SARCINA = re.compile(r"(?:worktree-)?sarcina-([0-9]+[a-z]?)(?:-[A-Za-z0-9][A-Za-z0-9._-]*)?")
 # Sarcina 131: și cu un nume după număr (`sarcina-62-rtk`), cum le face Claude Code; altfel nu se curățau.
@@ -467,6 +470,35 @@ def scrie(cale, continut):
         os.fsync(f.fileno())
     # Păstrează fișierele existente în caz de întrerupere în timpul scrierii.
     temporar.replace(cale)
+
+
+def scrie_binar(cale, continut):
+    """Ca `scrie`, pentru octeți."""
+    temporar = cale.with_name(f".{cale.name}.{uuid4().hex}.tmp")
+    with temporar.open("xb") as f:
+        f.write(continut)
+        f.flush()
+        os.fsync(f.fileno())
+    temporar.replace(cale)
+
+
+def ultimele_randuri(cale, n, bloc=1 << 16):
+    """Ultimele `n` rânduri ale unui fișier (octeți), citite de la sfârșit."""
+    with open(cale, "rb") as f:
+        f.seek(0, os.SEEK_END)
+        poz = f.tell()
+        bucati, linii = [], 0
+        while poz > 0 and linii <= n:
+            pas = min(bloc, poz)
+            poz -= pas
+            f.seek(poz)
+            bucata = f.read(pas)
+            bucati.append(bucata)
+            linii += bucata.count(b"\n")
+    text = b"".join(reversed(bucati))
+    final = text.endswith(b"\n")
+    parti = (text[:-1] if final else text).split(b"\n")
+    return b"\n".join(parti[-n:]) + (b"\n" if final else b"") if text else b""
 
 
 @contextmanager
@@ -2773,6 +2805,9 @@ class Dirijor:
                 print(f"Sarcina {nr} are deja rezultat publicat.")
                 return
             stare.update(faza="publicat", inchisa=motiv.strip(), inchisa_la=time.time(), publicat_la=time.time())
+            titlu = self.titlu(nr)
+            if titlu != nr:
+                stare["titlu"] = titlu               # sarcina 132: numele rămâne și după ce fișierul ei pleacă
             for camp in ("motiv", "amanare", "reluare", "rezultat"):
                 stare.pop(camp, None)
             rezultat = self.marcaj(nr).parent / "rezultat.md"
@@ -3333,11 +3368,41 @@ class Dirijor:
                 titlu = next((x[2:] for x in f if x.startswith("# ")), "")
         except OSError:
             titlu = ""
+        return self.titlu_curat(titlu) or fisiere[0].stem
+
+    @staticmethod
+    def titlu_curat(titlu):
         titlu = " ".join(re.sub(r"^Sarcina\s+\S+?:\s*", "", titlu.replace("`", "")).split())
         if not titlu:
-            return fisiere[0].stem
+            return ""
         titlu = titlu[0].upper() + titlu[1:]
         return titlu if len(titlu) <= 70 else titlu[:70].rsplit(" ", 1)[0] + "…"
+
+    def titlu_din_git(self, nr):
+        """Sarcina 132: numele unei sarcini al cărei fișier a plecat din coadă, din ultima lui versiune în Git
+        (None dacă nu se găsește). Ținut minte cât trăiește dirijorul."""
+        cache = self.__dict__.setdefault("_titluri_git", {})
+        if nr in cache:
+            return cache[nr]
+        titlu = None
+        try:
+            top = git_depozit(self.coada, "rev-parse", "--show-toplevel", timeout=10).strip()
+            rel = self.coada.resolve().relative_to(Path(top).resolve()).as_posix()
+            # Cu tipar (fără GIT_LITERAL_PATHSPECS din git_depozit); numărul e validat de NUMAR.
+            if not NUMAR.fullmatch(nr):
+                raise ValueError(nr)
+            r = comanda("git", "-C", top, "log", "-1", "--diff-filter=D", "--name-only", "--format=%H", "--",
+                        f":(glob){rel}/{nr}-*.md", timeout=20,
+                        env={k: v for k, v in os.environ.items() if k != "GIT_LITERAL_PATHSPECS"})
+            iesire = r.stdout.split() if r.returncode == 0 else []
+            if len(iesire) >= 2:
+                text = git_depozit(top, "show", f"{iesire[0]}^:{iesire[1]}", timeout=10)
+                titlu = self.titlu_curat(next((x[2:] for x in text.splitlines() if x.startswith("# ")), "")) \
+                    or Path(iesire[1]).stem
+        except (RuntimeError, OSError, ValueError, subprocess.SubprocessError):
+            titlu = None
+        cache[nr] = titlu
+        return titlu
 
     def rand_pentru_andrei(self, nr, st, text=None):
         """Cel mult două propoziții pentru Andrei. La verificare și producție, compuse din cifre; la sarcinile
@@ -3410,8 +3475,63 @@ class Dirijor:
         rand += (f"; {' și '.join(sarite)} n-{'a' if len(sarite) == 1 else 'au'} putut lucra acum." if sarite else ".")
         return rand + " Tabelul e în Lucru, la comparații; nu ai nimic de făcut."
 
+    def indreapta_ora_jurnal(self, nr, stare):
+        """Sarcina 132: ultima intrare a sarcinii din Echipa/Jurnal.md („## AAAA-LL-ZZ HH:MM — … sarcina N”) are
+        ora din titlu între începutul și sfârșitul ultimei încercări (la minut); altfel primește ora sfârșitului.
+        Întoarce nota pentru raport (sau None)."""
+        incercari = [x for x in stare.get("incercari", []) if isinstance(x.get("inceput"), (int, float))]
+        jurnal = self.echipa / "Jurnal.md"
+        if not incercari or not jurnal.is_file():
+            return None
+        ultima = incercari[-1]
+        la_minut = lambda t: datetime.fromtimestamp(t).replace(second=0, microsecond=0)
+        inceput = la_minut(ultima["inceput"])
+        sfarsit = la_minut(ultima["inceput"] + max(0, ultima.get("durata") or 0))
+        titlu = re.compile(r"^(## \[?)(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})(\]?)(.*)$")
+        sarcina = re.compile(rf"\bsarcin(?:a|ii|ile)?\s+{re.escape(nr)}(?![\w-])", re.IGNORECASE)
+        linii = jurnal.read_text(encoding="utf-8").split("\n")
+        gasit = None
+        for i, linie in enumerate(linii):
+            m = titlu.match(linie)
+            if m and sarcina.search(m[6]):
+                gasit = (i, m)
+        if gasit is None:
+            return None
+        i, m = gasit
+        try:
+            ora = datetime.strptime(f"{m[2]} {int(m[3]):02d}:{m[4]}", "%Y-%m-%d %H:%M")
+        except ValueError:
+            ora = None
+        # O intrare scrisă într-o încercare anterioară (de pildă, înainte de o limită) își păstrează ora.
+        ferestre = [(la_minut(x["inceput"]), la_minut(x["inceput"] + max(0, x.get("durata") or 0))) for x in incercari]
+        if ora is not None and any(a <= ora <= b for a, b in ferestre):
+            return None
+        nou = f"{sfarsit:%Y-%m-%d %H:%M}"
+        linii[i] = f"{m[1]}{nou}{m[5]}{m[6]}"
+        scrie(jurnal, "\n".join(linii))
+        vechi = f"{m[2]} {m[3]}:{m[4]}"
+        return (f"Dirijorul: ora din titlul intrării din jurnal ({vechi}) nu era în timpul încercării "
+                f"({inceput:%H:%M}–{sfarsit:%H:%M}); am înlocuit-o cu {nou}.")
+
     def publica(self, s, stare):
         dosar = self.marcaj(s.nr).parent
+        if s.text_liber and "ora_jurnal" not in stare and isinstance(stare.get("rezultat"), str):
+            # Sarcina 132: înainte de commituri, ca jurnalul îndreptat să intre în ele. Nota intră o singură dată
+            # în rezultat, înaintea liniei „PENTRU ANDREI:” (sau a ultimei linii), ca „REZULTAT:” să rămână ultima.
+            try:
+                nota = self.indreapta_ora_jurnal(s.nr, stare)
+            except (OSError, UnicodeDecodeError) as e:
+                nota = None
+                print(f"Ora din jurnal nu s-a putut verifica: {e}", flush=True)
+            if nota:
+                linii = stare["rezultat"].rstrip().split("\n")
+                poz = next((k for k, x in enumerate(linii) if x.strip().strip("*`_ ").startswith("PENTRU ANDREI:")),
+                           max(len(linii) - 1, 0))
+                linii[poz:poz] = [nota, ""]
+                stare["rezultat"] = "\n".join(linii)
+                print(nota, flush=True)
+            stare["ora_jurnal"] = nota or ""
+            self.salveaza(s.nr, stare)
         if s.construieste and s.text_liber:
             cod = self.construieste(s, stare)
             if cod is not None:
@@ -3543,7 +3663,37 @@ class Dirijor:
         print(f"Rezultat publicat: {dosar / 'rezultat.md'}")
         if s.text_liber:
             self.curata_copii_sigur()
+        try:
+            self.scurteaza_jurnalele()
+        except OSError as e:                         # curățenia nu oprește publicarea
+            print(f"Jurnalele vechi nu s-au scurtat: {e}", flush=True)
         return 0
+
+    def scurteaza_jurnalele(self, zile=JURNALE_ZILE, randuri=JURNALE_RANDURI, acum=None):
+        """Sarcina 132: la sarcinile publicate de peste `zile` zile, fiecare jurnal de încercare (`<id>.log`)
+        devine `<id>.coada.log`, cu ultimele `randuri` rânduri, iar jurnalul întreg se șterge. stare.json,
+        rezultat.md, celelalte fișiere ale sarcinii, copii.json și stările din rădăcină nu se ating.
+        Întoarce lista jurnalelor scurtate."""
+        prag = (acum or time.time()) - zile * 86400
+        scurtate = []
+        for nr, st in self.stari_sarcini().items():
+            publicat = st.get("publicat_la")
+            if st.get("faza") != "publicat" or not isinstance(publicat, (int, float)) or publicat > prag:
+                continue
+            dosar = self.marcaj(nr).parent
+            ids = {x.get("id") for x in (*st.get("incercari", []), *st.get("incercari_anterioare", []))}
+            ids.add(str(st.get("log", "")).removesuffix(".log"))
+            for log in dosar.glob("*.log"):
+                incercare = log.stem in ids or re.fullmatch(r"[0-9a-f]{32}", log.stem)
+                if log.name.endswith(".coada.log") or not incercare or not log.is_file():
+                    continue
+                coada = log.with_name(f"{log.stem}.coada.log")
+                scrie_binar(coada, ultimele_randuri(log, randuri))
+                log.unlink()
+                scurtate.append(log)
+        if scurtate:
+            print(f"Jurnale de încercare scurtate la ultimele {randuri} de rânduri: {len(scurtate)}.", flush=True)
+        return scurtate
 
     def opreste_scrierea(self, s, stare, motiv):
         """Pasul de scriere se oprește nepublicat, cu posibile scrieri: ajunge la „De decis”."""
@@ -4561,6 +4711,11 @@ class Dirijor:
             agent = nume.get(st.get("lucrator"), st.get("lucrator") or "?")
             rand = self.rand_pentru_andrei(nr, st)
             titlu = self.titlu(nr)
+            if st.get("inchisa"):
+                # Sarcina 132: închisă de Andrei, fără lucrător; numele și când fișierul ei nu mai e în coadă.
+                agent = "închisă de Andrei"
+                if titlu == nr:
+                    titlu = st.get("titlu") or self.titlu_din_git(nr) or f"Sarcina {nr}"
             randuri.append(f"- {ora_scurta(ora, acum) if ora else '?'} · {agent} · {titlu}: {rand}")
             date.append({"sarcina": nr, "eticheta": self.eticheta(nr), "titlu": titlu, "agent": st.get("lucrator"),
                          "nume_agent": agent, "model": model_folosit(st), "la": ora or None, "pentru_andrei": rand})
@@ -4580,6 +4735,57 @@ class Dirijor:
                 return date, f"stare salvată la {moment:%d.%m.%Y %H:%M:%S %z}", False, None
         except (RuntimeError, subprocess.SubprocessError, OSError, ValueError) as e:
             return None, None, False, e
+
+    def incercari_andrei(self, acum=None):
+        """Sarcina 132: încercările lui Andrei, {azi, sapte_zile} (ultimele 7 zile calendaristice, cu azi), din
+        Sistem/incercari.jsonl și tabelul `incercari` din cognito.db, numărate o singură dată după id. Doar citire;
+        None dacă nu se poate citi niciuna dintre surse."""
+        acum = acum or datetime.now()
+        zile = {}                                    # id -> ziua (AAAA-LL-ZZ)
+        citit = False
+        jsonl = self.radacina / "Sistem/incercari.jsonl"
+        try:
+            with jsonl.open(encoding="utf-8") as f:
+                citit = True
+                for linie in f:
+                    try:
+                        x = json.loads(linie)
+                    except ValueError:
+                        continue
+                    if isinstance(x, dict) and x.get("id") and isinstance(x.get("data"), str):
+                        zile.setdefault(str(x["id"]), x["data"][:10])
+        except OSError:
+            pass
+        baza = self.radacina / "Sistem/cognito.db"
+        if baza.is_file():
+            def citeste(cale):
+                con = sqlite3.connect(f"file:{cale}?mode=ro", uri=True, timeout=2)
+                try:
+                    return con.execute("SELECT id, data FROM incercari").fetchall()
+                finally:
+                    con.close()
+            try:
+                try:
+                    randuri = citeste(baza)
+                except sqlite3.Error:
+                    # Fără drept de scriere lângă bază (-shm), citește o copie (cu jurnalul WAL).
+                    with tempfile.TemporaryDirectory() as tmp:
+                        for sufix in ("", "-wal"):
+                            if Path(f"{baza}{sufix}").is_file():
+                                shutil.copy2(f"{baza}{sufix}", Path(tmp) / f"cognito.db{sufix}")
+                        randuri = citeste(Path(tmp) / "cognito.db")
+                citit = True
+                for i, data in randuri:
+                    if i and isinstance(data, str):
+                        zile.setdefault(str(i), data[:10])
+            except (sqlite3.Error, OSError):
+                pass
+        if not citit:
+            return None
+        azi = acum.date().isoformat()
+        prima = (acum.date() - timedelta(days=6)).isoformat()
+        return {"azi": sum(z == azi for z in zile.values()),
+                "sapte_zile": sum(prima <= z <= azi for z in zile.values())}
 
     def rezumat(self):
         acum = datetime.now()
@@ -4601,6 +4807,11 @@ class Dirijor:
                         f"{c['testate']} testate, {c['confirmate']} confirmate."]
         except (subprocess.SubprocessError, ValueError, OSError, KeyError):
             randuri.append(f"- Registru (SQLite, {ora_sursa()}) — rezumat indisponibil.")
+        # Sarcina 132: dacă Andrei a învățat ceva (doar afișare, fără ținte).
+        incercari = self.incercari_andrei(acum)
+        self.tablou("incercari", incercari)
+        if incercari:
+            randuri.append(f"- Încercări: {incercari['azi']} azi · {incercari['sapte_zile']} în 7 zile.")
         try:
             r = comanda(sys.executable, str(self.radacina / "Sistem/apis.py"),
                         "--dosar", str(self.radacina), "loturi", check=True)
