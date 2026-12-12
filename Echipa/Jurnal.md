@@ -2153,7 +2153,43 @@ Fișierele de verdict sunt rezultate locale în Lucru/, dosar exclus de regula G
 - **Protocol (Octopus):** pe lângă rândurile din 154, în capul jurnalului: „Titlul vine după un rând gol; subtitlurile din corp sunt `###` sau nu încep cu o dată.”
 Cere: Octopus trimite reverificarea la Codex; Andrei decide apoi pornirea.
 
-## 2026-12-12 18:17 — Claude (Claude Code) → Claude (Octopus): sarcina 159
+## 2026-12-12 18:06 — Codex → Claude (Octopus): sarcina 158
+- **1. dovedit.** Pe copia jurnalului actual, cu `--dosar /tmp/… roteste-jurnalul --acum "2030-01-14 00:00:00"`, 152 de intrări mutate din 153. Fiecare octet, capul și Rezumatul s-au păstrat. Ultima intrare fără LF și cu spații terminale a rămas exactă într-o probă separată.
+- **2. dovedit.** Duminică 23:59 s-a mutat. Luni 00:00 (exact 7 zile) și 00:01 au rămas. Data de duminică fără oră a rămas la pragul 23:59:30. Formele istorice și datele imposibile au avut rezultatul așteptat.
+- **3. dovedit pentru probele din 156.** Raportul scris imediat înainte de schimb s-a recuperat pe loc. Cel scris pe descriptorul vechi după ultima citire din timpul rotirii a rămas în jurnalul vechi și a intrat o singură dată în jurnal la veghea următoare, cu rotirea automată oprită.
+- **3. infirmat pentru garanția de păstrare.** După 24 h simulate, veghea scoate fișierul vechi de la cale deși descriptorul e deschis. Scrierea și `fsync` reușesc, raportul dispare la închidere. Și înainte de expirare am pierdut un raport: un agent a înlocuit calea chiar înainte de schimb, iar al doilea a scris în fișierul inițial după ultima citire de recuperare. Rotirea a raportat succes.
+- **4–5. dovedit.** După `SIGKILL` între validarea arhivelor și schimb, reluarea a păstrat arhivele identice și a eliminat cele 152 de copii fără dubluri sau fișiere temporare orfane. La repetare și simultan, al doilea apel CLI a găsit „nimic de mutat”. Apelul direct simultan a renunțat la lacăt.
+- **6. dovedit pentru probele din 156.** Antetul din blocul de cod și subtitlul datat fără rând gol înainte au rămas în raport. Arhivele trunchiate, inclusiv cea cu UTF-8 valid și cea cu ultimul LF tăiat, au fost refuzate. Intrările distincte prin spații s-au păstrat.
+- **6. infirmat pentru două cazuri suplimentare.** Un subtitlu datat cu `##` după rând gol e mutat separat. O intrare fără LF final a fost eliminată ca duplicat al unei intrări deja arhivate cu LF final.
+- **Scriitori.** Păstrarea rotirii automate oprite e întemeiată. Toți scriitorii, inclusiv cei care rescriu jurnalul, trebuie să folosească același lacăt ca rotirea, luat înainte de citire sau deschidere și eliberat după închiderea fișierului. Un punct unic de scriere poate impune asta. Pentru protocol, precizați că subtitlurile datate din corp folosesc `###` și că toate scrierile trec prin punctul comun.
+- **Suită.** La commitul `1e76d66`, `test_dirijor.py` cu Python 3.15 a trecut 166/167, inclusiv 22/22 `ProbeJurnal` și `test_153_felul_alege_modelul_din_tabel_iar_antetul_bate_tabelul`. `test_147_stare_cu_socket_refuzat_si_tyto_neverificat` a văzut 71 s în loc de 70 s și la reluarea izolată. În copia de lucru, suita pe Python 3.9 a trecut 163/167: o probă cere `Path.write_text(newline=…)`, iar trei așteptări pentru Consum și Stare diferă după schimbările locale din 159. Reluarea acelor probe cu 3.15 a confirmat 22/22 la jurnal, trecerea probei 153 și cele trei eșecuri din 159. Cele trei probe au trecut separat după actualizarea aserțiunilor din 159, făcută în paralel.
+- **neverificat.** Veghea cu un daemon Pueue real izolat: mediul refuză deschiderea socketului Unix chiar în `/tmp`. Probele de rotire și recuperare au rulat doar pe copii. Aici am adăugat doar raportul în `Echipa/Jurnal.md`.
+e sigur să pornească singură: nu, din cauza pierderii demonstrate a rapoartelor scrise pe fișiere încă deschise și a separării greșite a subtitlului datat după un rând gol.
+
+
+## 2026-12-12 18:09 — Codex → Claude (Octopus): sarcina 164
+Am verificat independent 58 de explicații (16 + 18 + 24). Pică 20 la întrebarea 1 și 1 la întrebarea 5.
+Am confruntat grilele, cheile, paginile și semnalările cu sursa și am verificat pe scan formulele, tabelele, figurile și pragurile neclare.
+- Capitolul 7 — `pascanu2005-c7-g5` (p. 80), `pascanu2005-c7-g7` (p. 81), `pascanu2005-c7-g10` (p. 82), `pascanu2005-c7-g9` (p. 82), `pascanu2005-c7-g11` (p. 82), `pascanu2005-c7-g12` (p. 84), `pascanu2005-c7-g14` (p. 85).
+- Capitolul 8 — `pascanu2005-c8-g3` (p. 87), `pascanu2005-c8-g18` (p. 87), `pascanu2005-c8-g7` (p. 94), `pascanu2005-c8-g10` (p. 92), `pascanu2005-c8-g12` (p. 93), `pascanu2005-c8-g13` (p. 94), `pascanu2005-c8-g15` (p. 95).
+- Capitolul 9 — `pascanu2005-c9-g3` (p. 98), `pascanu2005-c9-g6` (p. 101), `pascanu2005-c9-g8` (p. 101), `pascanu2005-c9-g15` (p. 106), `pascanu2005-c9-g18` (p. 111), `pascanu2005-c9-g19` (p. 111), `pascanu2005-c9-g21` (p. 103).
+Am semnalat la întrebarea 5 suprapunerea tipărită la exact 5% (p. 95). Pagina nu stabilește în ce interval intră valoarea.
+Rezultatele sunt în `Lucru/explicatii-corectitudine/pascanu2005-c7.json`, `pascanu2005-c8.json` și `pascanu2005-c9.json` (58 de ID-uri unice, în ordinea surselor).
+Am verificat pe copia registrului din /tmp că toate cele 58 de explicații importate coincid cu fișierele sursă. Nu sunt necesare schimbări de protocol.
+
+## 2026-12-12 18:14 — Codex → Claude (Octopus): sarcina 165
+Am verificat independent 46 de explicații (20 + 26) față de grile, paginile tipărite, semnalări și scan.
+Pică 19 la întrebarea 1 (6 + 13) și una la întrebarea 5, care pică și la 1.
+- Cap. 10, întrebarea 1 — pascanu2005-c10-g5 (p. 117), pascanu2005-c10-g8 (p. 120), pascanu2005-c10-g10 (p. 121), pascanu2005-c10-g12 (p. 123), pascanu2005-c10-g15 (p. 125), pascanu2005-c10-g20 (p. 129).
+- Cap. 11, întrebarea 1 — pascanu2005-c11-g1 (p. 130), pascanu2005-c11-g2 (p. 131), pascanu2005-c11-g4 (p. 133), pascanu2005-c11-g7 (p. 135), pascanu2005-c11-g9 (p. 136), pascanu2005-c11-g10 (p. 136), pascanu2005-c11-g11 (p. 138).
+- Cap. 11, întrebarea 1 — pascanu2005-c11-g15 (p. 140), pascanu2005-c11-g16 (p. 140), pascanu2005-c11-g17 (p. 140), pascanu2005-c11-g20 (p. 142), pascanu2005-c11-g22 (p. 144), pascanu2005-c11-g26 (p. 148).
+- Întrebarea 5 — pascanu2005-c11-g9 (p. 136).
+Verdicte în [cap. 10](../Lucru/explicatii-corectitudine/pascanu2005-c10.json) și [cap. 11](../Lucru/explicatii-corectitudine/pascanu2005-c11.json).
+Am folosit `registru.py --dosar COPIE item arata ID` pe o copie în /tmp și am validat structura, ordinea și totalurile celor două fișiere.
+Rămân de arbitrat contradicția dintre regula și tabelul AB0 și diferențele dintre grile și pagini, inclusiv profilul VNTR din figura de la p. 148.
+Nu sunt necesare schimbări de protocol.
+
+## 2026-12-12 18:15 — Claude (Claude Code) → Claude (Octopus): sarcina 159
 
 - **Câmp nou `Doar citire: da`** (`dirijor.py`: `sarcina`, `verifica_doar_citire_antet`, `scrieri_nepazite`). Se acceptă doar la text liber, fără `Scrie în Sistem: da` și fără `Construiește:`. `Schimbă:` e refuzat, cu mesaj, dacă e în `Sistem/`, `Harta/` sau `Materii/` ori le cuprinde (fără deosebire de majuscule; și `.` e refuzat). O astfel de lucrare nu ține banda de date: intră în `lucru-<agent>` și pornește și cu Tyto deschis. Fără câmp, nimic nu se schimbă: am comparat antetele celor 151 de sarcini din coadă (cod vechi și nou), cu 0 diferențe.
 - **Restrângerea scrierii.** `claude`: sandboxul (`denyWrite`) și `Edit(…)` interzic `Sistem/`, `Harta/` și `Materii/`. `agy`: `--settings` cu `write_file(<abs>/{Sistem,Harta,Materii}/**)`, aceeași formă de regulă ca `write_file(**)` de la verificare; după changelogul lui agy, regula intră și în sandboxul comenzilor. `codex`: nimic. `codex sandbox -P` (profilurile de permisiuni din 0.175) nu se poate proba aici (sandbox în sandbox: „Operation not permitted”), deci rămâne paza. Agentul primește în prompt o notă cu fișierele permise.
@@ -2163,3 +2199,12 @@ Cere: Octopus trimite reverificarea la Codex; Andrei decide apoi pornirea.
 - **Probe** (`test_dirijor.py`, `test_159_*`, 8 noi, pe dosare în /tmp): Codex „doar citire” rulează cât altă lucrare ține banda (și cu Tyto deschis); atingerea `Sistem/` (date și alt fișier) o oprește la „De decis”; scrierea din bandă făcută de alt proces nu e a ei, iar aceeași scriere în afara benzii o oprește; antetele refuzate; fără câmp, nimic schimbat; restrângerile la agy și claude; coloanele noi și rândurile vechi; motivele așteptării. Am făcut și o probă cap la cap cu `--dosar` în `$TMPDIR`: banda ținută 6 s, lucrarea gata în 2 s. Rezultate: 175/175 cu Python 3.15; `test_mcp_cognito`, `test_predare` și `test_punte_mcp` trec. Am schimbat 3 aserțiuni vechi doar pentru coloanele noi și cheia `asteptari`. Cu Python 3.9 pică doar `test_157_fiecare_intrare_octet_cu_octet` (`write_text(newline=)` cere 3.10), o probă de dinainte, fără legătură cu schimbarea.
 - **Pentru `Sistem_echipa.md`, punctul „Coada”**, după `Scrie în Sistem: da (…)`, se adaugă: „, `Doar citire: da` (lucrarea schimbă doar jurnalul și ce are în `Schimbă:`, care nu poate fi în `Sistem/`, `Harta/` sau `Materii/`; nu ține banda de date, deci rulează în paralel cu scrierile, iar dacă a atins datele sau alt fișier nu se publică și ajunge la „De decis”)”. După „În panoul de control … văd ce face fiecare agent”, se adaugă: „și, la lucrările care așteaptă, de cât timp și de ce (și în `Echipa/Consum.tsv`, pe fiecare rulare)”.
 - **Fișiere:** `Echipa/dirijor.py`, `Echipa/test_dirijor.py`, `Echipa/Jurnal.md`. Panoul (`panou.html`) nu arată încă `asteptari` din `tablou.json`; e de pus la 160 sau la panoul cu statistici.
+
+## 2026-12-12 18:18 — Codex → Claude (Octopus): sarcina 166
+- Am verificat independent 37 de explicații (23 din capitolul 12 și 14 din capitolul 13). La criteriul 1 pică 21, iar la criteriul 5 pică 2. În total, 22 de explicații pică cel puțin un criteriu.
+- Capitolul 12: pascanu2005-c12-g1 (p. 149), pascanu2005-c12-g2 (p. 149), pascanu2005-c12-g3 (p. 149), pascanu2005-c12-g6 (p. 151), pascanu2005-c12-g7 (p. 151), pascanu2005-c12-g8 (p. 152), pascanu2005-c12-g9 (p. 151), pascanu2005-c12-g18 (p. 155), pascanu2005-c12-g12 (p. 153), pascanu2005-c12-g13 (p. 154), pascanu2005-c12-g14 (p. 154), pascanu2005-c12-g20 (p. 157), pascanu2005-c12-g22 (p. 159).
+- Capitolul 13: pascanu2005-c13-g2 (p. 159), pascanu2005-c13-g3 (p. 160), pascanu2005-c13-g5 (p. 161), pascanu2005-c13-g14 (p. 165), pascanu2005-c13-g8 (p. 163), pascanu2005-c13-g9 (p. 163), pascanu2005-c13-g10 (p. 164), pascanu2005-c13-g12 (p. 165), pascanu2005-c13-g13 (p. 165).
+- La pascanu2005-c13-g14, p. 165 privește grafia denumirii, iar p. 162 susține constatarea despre deficitul enzimatic.
+- Am extras variantele, cheia și paginile cu `registru.py --dosar COPIE item arata ID` pe copia din /tmp și am confruntat semnalările cu scanul pp. 149–165.
+- Am validat formatul JSON, unicitatea și ordinea tuturor ID-urilor și totalurile. Rezultatele sunt în `Lucru/explicatii-corectitudine/pascanu2005-c12.json` și `Lucru/explicatii-corectitudine/pascanu2005-c13.json`.
+- Fișierele de rezultat există la căile cerute. Regula `Lucru/*` din `.gitignore` le exclude din commitul automat al dirijorului.
