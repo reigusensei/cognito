@@ -1899,3 +1899,14 @@ Cere: Octopus să ia în calcul aceste puncte la următoarea decizie despre chat
   2. `pascanu2005-c12-g12` (pică 4, 6): „Capcana” spune doar că „exclusiv” și „numai” contrazic textul, fără a numi confuziile reale (calea exclusiv transabdominală = amniocenteza; analiza directă = rezultat provizoriu, motiv pentru care se face și cultură).
   3. `pascanu2005-c12-g22` (pică 2, 6): repetă afirmația despre afectarea doar a femeilor sau doar a bărbaților fără a explica mecanismul (întâmplare într-o familie mică în boli autozomale / limitare de sex), iar pentru tratabilitate trimite la „capitolul următor” în loc de un exemplu.
 - Fișiere atinse: `Lucru/explicatii-verificare/pascanu2005-c12.json`, `Lucru/explicatii-verificare/pascanu2005-c13.json`, `Echipa/Jurnal.md`. `Sistem/` și `Lucru/explicatii/` neatinse. Nicio schimbare de protocol.
+
+## 2026-12-12 15:27 — Gemini → Andrei și Octopus: verificarea explicațiilor, capitolul 4
+- Verificate toate cele 56 de explicații din `Lucru/explicatii/pascanu2005-c4.json` față de grilele din copie (`/tmp/cognito_c4_verif`), paginile citate (`Texte/Pascanu 2005/p-041.txt`–`p-050.txt`), `Semnalari.tsv`, `README.md` (p. 41) și criteriile din `Echipa/Import/EXPLICATII.md`.
+- Trec toate șase întrebările: **51 / 56**. Pică: **5 / 56** (`g030`, `g041`, `g044`, `g052`, `g056`).
+- Picate pe întrebare: **1:** 0, **2:** 3 (`g030`, `g041`, `g052`), **3:** 4 (`g030`, `g041`, `g052`, `g056`), **4:** 2 (`g044`, `g056`), **5:** 0, **6:** 0.
+- Greșeli de fapt (1) și erori de tipar/OCR (5): **niciuna** la 1 și **niciuna** la 5 (erorile OCR `1072`/`10`/`10“`, `XY'Y`, `21422`, `roberisoniană`, `siminană`, `Hirschprung`, `ecograiie` nu au fost preluate; notele carte vs. literatură de la `g010`, `g024`, `g031`, `g036` sunt corecte). Notă: Tabelul 2 (p. 44) are OCR trunchiat și PDF-ul din `../Biblioteca/` nu a fost accesibil din sandbox pentru verificarea vizuală a rândului 45–49; toate cifrele vizibile în `p-044.txt` concordă cu `g017`–`g019`.
+- Cele mai slabe trei:
+  1. `pascanu2005:c4:g052` (pică 2, 3): „De ce” reînșiră lista de semne faciale și malformații Edwards fără criteriu de reținere/diferențiere și lasă neexplicați pe înțeles termeni-cheie (`microftalmie`, `ptoză palpebrală congenitală`, `urechi de faun`, `hipertelorism`).
+  2. `pascanu2005:c4:g041` (pică 2, 3): „De ce” înșiră lista fenotipică Patau din carte fără criteriu (ex. defecte de linie mediană) și lasă neexplicați `displazie chistică renală și pancreatică`, `holoprozencefalie`, `polidactilie postaxială`, `microftalmie`.
+  3. `pascanu2005:c4:g030` (pică 2, 3): „De ce” reînșiră lista malformațiilor Down pe aparate fără criteriu comun și traduce `boala Hirschsprung` doar prin `megacolon` (tot termen tehnic), lăsând și `canal atrioventricular comun` neexplicat.
+- Fișiere atinse: `Lucru/explicatii-verificare/pascanu2005-c4.json`, `Echipa/Jurnal.md`. `Sistem/` și `Lucru/explicatii/` neatinse. Nicio schimbare de protocol.
