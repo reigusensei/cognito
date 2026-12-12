@@ -3,6 +3,7 @@
 from concurrent.futures import ThreadPoolExecutor
 import contextlib
 import csv
+import fcntl
 from datetime import datetime
 import io
 import json
@@ -15,6 +16,7 @@ import subprocess
 import sqlite3
 import sys
 import tempfile
+import threading
 import time
 from types import SimpleNamespace
 import unittest
@@ -820,6 +822,46 @@ sys.exit(1)
         self.assertFalse(rezultat["limita"])
         log.write_text("HTTP 429 retrying\n")
         self.assertTrue(dirijor.citeste_log(log, "claude")["limita"])
+
+    def test_150_paza_unei_rulari_intrerupte_nu_tine_banda_agentului(self):
+        # 12.12, 14:30: sarcina 102, oprită la reluare („Rularea a fost întreruptă”), a ținut 15 minute banda lui
+        # Claude, cât aștepta banda de date (ținută de 147) pentru paza datelor; `reia --forteaza`: „rulează acum”.
+        self.sarcina("1", "claude")
+        self.d.salveaza("1", {"faza": "in_lucru", "lucrator": "claude", "inceput": time.time() - 600,
+                              "log": "vechi.log", "incercari": []})
+        verificari = []
+        p, (daemon, pueue, stare) = self.coada_simulata()
+        self.d.banda_curenta = "lucru"
+        rezultat = []
+        with daemon, pueue, stare, \
+                patch.object(Dirijor, "verifica_datele", side_effect=lambda *a: (verificari.append(1), (True, "ok"))[1]):
+            with (self.d.stari / "date.lock").open("a") as alt:      # alt proces ține banda de date (147)
+                fcntl.flock(alt, fcntl.LOCK_EX)
+                (self.d.stari / "banda_date.json").write_text('{"sarcina": "147-coada", "pas": "sarcina"}')
+                fir = threading.Thread(target=lambda: rezultat.append(self.d.ruleaza("1", amana=True)), daemon=True)
+                fir.start()
+                fir.join(10)
+                self.assertFalse(fir.is_alive(), "jobul din banda agentului așteaptă banda de date")
+                self.assertEqual(verificari, [])
+                self.assertFalse(self.d.lucru_tinut("1"))               # `reia` nu mai răspunde „rulează acum”
+                (job,) = [j for j in p.tasks.values() if j["label"] == "1-proba" + dirijor.SUFIX_PAZA]
+                self.assertEqual(job["group"], dirijor.BANDA_DATE)
+                self.assertTrue((self.d.marcaj("1").parent / "paza.json").is_file())
+                fcntl.flock(alt, fcntl.LOCK_UN)
+            (self.d.stari / "banda_date.json").unlink()
+            st = self.d.citeste_stare("1")
+            self.assertEqual(st["faza"], "neconfirmat")
+            self.assertIn("întreruptă", st["motiv"])
+            # Jobul din banda de date face paza, o singură dată.
+            self.assertEqual(self.d.pazeste_amanat("1"), 0)
+            self.assertEqual(self.d.pazeste_amanat("1"), 0)
+            self.assertEqual(verificari, [1])
+            self.assertFalse((self.d.marcaj("1").parent / "paza.json").exists())
+            # Cu banda de date liberă, paza se face pe loc, ca înainte, fără job nou.
+            self.d.salveaza("1", {**self.d.citeste_stare("1"), "faza": "in_lucru"})
+            self.d.ruleaza("1", amana=True)
+            self.assertEqual(verificari, [1, 1])
+            self.assertEqual(len([j for j in p.tasks.values() if j["label"].endswith(dirijor.SUFIX_PAZA)]), 1)
 
     def test_tyto_deschis_opreste_doar_scrierile_in_sistem(self):
         self.sarcina("1", "claude")

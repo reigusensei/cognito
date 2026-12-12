@@ -179,6 +179,7 @@ GRUPURI_BANDA_LUCRU = (*GRUPURI_LUCRU.values(), GRUP_COMPARATIE)
 NUME_BANDA = {"date": "banda de date", "lucru": "banda de lucru"}
 CU_PAS_DE_SCRIERE = ("verificare", "productie")     # lucrul fără unelte de scriere, apoi o scriere a dirijorului
 SUFIX_SCRIERE = " · scriere"                         # eticheta Pueue a pasului de scriere
+SUFIX_PAZA = " · paza datelor"                      # eticheta Pueue a pazei amânate din banda de lucru (150)
 CAMP_PRIORITATE = "Prioritate"                       # „Prioritate: sistem” pornește înaintea celorlalte
 FAZE_OPRITE = ("neconfirmat",)
 RAMURA_PRINCIPALA = "main"                           # unde trebuie să fie munca unei copii de lucru ca să se șteargă
@@ -3927,8 +3928,45 @@ class Dirijor:
                 raise
             finally:
                 paza, self._paza = self._paza, None
-                if not paza["facuta"]:
+                if not paza["facuta"] and not self.amana_paza(s, paza):
                     self.pazeste_datele(s, paza["inainte"], paza["necunoscut"])
+
+    def amana_paza(self, s, paza):
+        """Sarcina 150: în banda de lucru, cu banda de date ținută de altă sarcină, paza nu mai ține locul
+        agentului în Pueue: trece într-un job din banda de date (înaintea celorlalte), iar jobul acesta iese.
+        True dacă paza a fost amânată; False dacă se face aici (nimic de păzit, banda liberă, Pueue indisponibil)."""
+        if self.banda_curenta != "lucru" or self._date_tinut:
+            return False
+        if not paza["necunoscut"] and instantaneu_date(s.dosar) == paza["inainte"]:
+            return False
+        ocupant = self.ocupant_date()
+        if ocupant is None:
+            return False
+        cale = self.marcaj(s.nr).parent / "paza.json"
+        scrie(cale, json.dumps({"inainte": paza["inainte"], "ora": time.time()}, ensure_ascii=False) + "\n")
+        try:
+            id_ = self.pueue("add", "--print-task-id", "--group", BANDA_DATE, "--label", s.fisier.stem + SUFIX_PAZA,
+                             "--priority", "2", "--working-directory", str(self.radacina), "--",
+                             shlex.join(["exec", *self.cli, "_pazeste", s.nr])).strip()
+        except (RuntimeError, OSError, subprocess.SubprocessError) as e:
+            cale.unlink(missing_ok=True)
+            print(f"Paza datelor nu s-a putut muta în banda de date ({e}); o aștept aici.", flush=True)
+            return False
+        print(f"Banda de date e ținută de {ocupant.get('sarcina') or 'altă sarcină'}: paza datelor trece în ea "
+              f"(Pueue #{id_}), iar banda lui {s.lucrator} se eliberează.", flush=True)
+        return True
+
+    def pazeste_amanat(self, nr):
+        """Jobul `_pazeste` din banda de date: paza amânată de `amana_paza`, o singură dată."""
+        s = self.sarcina(nr)
+        cale = self.marcaj(nr).parent / "paza.json"
+        with self.banda_date(s.fisier.stem, "verificarea datelor"):
+            if not cale.is_file():
+                return 0
+            inainte = obiect(cale.read_text(encoding="utf-8")).get("inainte") or {"fisiere": {}, "copii": []}
+            trecut = self._pazeste_datele(s, inainte, instantaneu_date(s.dosar))
+            cale.unlink(missing_ok=True)
+        return 0 if trecut else 1
 
     def opreste_la_eroare(self, nr, e):
         """Sarcina 68: oprește la „De decis” o sarcină din coadă ieșită cu eroare. Faza dinainte rămâne în
@@ -4926,7 +4964,7 @@ class Dirijor:
         # doar jobul de lucru.
         stari_job = [j.get("status") for j in joburi.values() if isinstance(j, dict)
                      and str(j.get("label") or "").split("-", 1)[0] == nr
-                     and not str(j.get("label") or "").endswith(SUFIX_SCRIERE)
+                     and not str(j.get("label") or "").endswith((SUFIX_SCRIERE, SUFIX_PAZA))
                      and "Done" not in (j.get("status") or {})]
         if stari_job and all("Paused" in (st or {}) for st in stari_job):
             return "pauza"
@@ -5501,7 +5539,8 @@ def parser_cli():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dosar", type=Path, default=COGNITO)
     parser.add_argument("comanda", choices=("adauga", "porneste", "reia", "inchide", "stare", "opreste",
-                                            "ciorna", "panou", "aproba", "_ruleaza", "_stare", "_veghe", "_panou"),
+                                            "ciorna", "panou", "aproba", "_ruleaza", "_pazeste", "_stare", "_veghe",
+                                            "_panou"),
                         metavar="{porneste,adauga,reia,aproba,inchide,stare,opreste,ciorna,panou}")
     parser.add_argument("numere", nargs="*")
     parser.add_argument("--forteaza", action="store_true",
@@ -5531,6 +5570,8 @@ def main():
             d.inchide(a.numere[0], a.motiv)
         elif a.comanda == "_ruleaza" and len(a.numere) == 1 and NUMAR.fullmatch(a.numere[0]):
             return d.ruleaza(a.numere[0], amana=True)
+        elif a.comanda == "_pazeste" and len(a.numere) == 1 and NUMAR.fullmatch(a.numere[0]):
+            return d.pazeste_amanat(a.numere[0])
         elif a.comanda == "_veghe" and not a.numere:
             d.veghe()
         elif a.comanda == "ciorna" and len(a.numere) == 1:
