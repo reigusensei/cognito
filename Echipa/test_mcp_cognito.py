@@ -11,6 +11,8 @@ import time
 import unittest
 from unittest.mock import patch
 
+from test_discutie import TEXT_INTEGRAL, instaleaza_agenti
+
 SERVER = Path(__file__).with_name("mcp_cognito.py")
 TABLOU = {
     "actualizat": "2026-12-11T21:00:00+02:00", "pauza": False,
@@ -48,7 +50,11 @@ class ProbeMcp(unittest.TestCase):
                             ("ccusage", "print('{}')"), ("osascript", "pass"), ("pgrep", "raise SystemExit(1)")):
             (binare / nume).write_text(f"#!{sys.executable}\n{sursa}\n")
             (binare / nume).chmod(0o700)
+        instaleaza_agenti(binare)
+        privat = tempfile.TemporaryDirectory(prefix="cognito-mcp-privat-", dir="/tmp")
+        self.addCleanup(privat.cleanup)
         env = dict(os.environ, PATH=f"{binare}:{os.environ['PATH']}", COGNITO_FARA_ANUNT="1",
+                   COGNITO_DISCUTII_PRIVATE=privat.name, PROBA_DISCUTIE=privat.name,
                    COGNITO_FARA_PANOU="1", COGNITO_CODEXBAR="")
         self.proces = subprocess.Popen([sys.executable, str(SERVER), "--dosar", str(self.dosar)],
                                        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -101,14 +107,49 @@ class ProbeMcp(unittest.TestCase):
         self.assertEqual("2025-11-25", self.initializeaza("1999-01-01")["protocolVersion"])
         self.assertEqual({}, self.cere("ping")["result"])
         unelte = {u["name"]: u for u in self.cere("tools/list")["result"]["tools"]}
-        citiri = {"stare", "sarcina", "jurnal"}
+        citiri = {"stare", "sarcina", "jurnal", "discutie"}
         actiuni = {"porneste_coada", "opreste_coada", "porneste_ciorna", "reia", "reia_dupa_control", "inchide",
                    "sarcina_noua"}
-        self.assertEqual(citiri | actiuni, set(unelte))
+        self.assertEqual(citiri | actiuni | {"intreaba"}, set(unelte))
         for nume, u in unelte.items():
             self.assertEqual(nume in citiri, u["annotations"]["readOnlyHint"], nume)
             self.assertEqual(nume in actiuni, u["description"].startswith("ACȚIUNE"), nume)
             self.assertFalse(u["inputSchema"]["additionalProperties"])
+
+    def test_intreaba_si_citeste_firul_prin_mcp(self):
+        self.initializeaza()
+        self.assertEqual(self.unealta("discutie")[1]["fire"], [])
+        eroare, raspuns = self.unealta("intreaba", agent="codex", text=TEXT_INTEGRAL)
+        self.assertFalse(eroare, raspuns)
+        self.assertEqual(raspuns["text"], "codex" + TEXT_INTEGRAL)
+        _, fir = self.unealta("discutie", fir=raspuns["fir"])
+        self.assertEqual([m["text"] for m in fir["mesaje"]], [TEXT_INTEGRAL, raspuns["text"]])
+        self.assertEqual(fir["mesaje"][0]["autor"], "MCP · proba")
+        self.assertEqual(self.unealta("discutie")[1]["fire"][0]["fir"], fir["fir"])
+
+    def test_intreaba_intoarce_inca_scrie(self):
+        from mcp_cognito import Cognito, Server
+
+        privat = tempfile.TemporaryDirectory(prefix="cognito-mcp-lent-", dir="/tmp")
+        self.addCleanup(privat.cleanup)
+        env = {"PATH": f"{self.dosar / 'bin'}:{os.environ['PATH']}", "PROBA_DISCUTIE": privat.name,
+               "COGNITO_DISCUTII_PRIVATE": privat.name}
+        with patch.dict(os.environ, env), patch("discutie.TIMP_MCP", 0.1):
+            server = Server(Cognito(self.dosar), None, None)
+            params = {"name": "intreaba", "arguments": {"agent": "claude", "text": "LENT"}}
+            rezultat = server.apel_unealta(params)
+            self.assertFalse(rezultat["isError"], rezultat)
+            asteapta = json.loads(rezultat["content"][0]["text"])
+            self.assertEqual(asteapta["text"], "Încă scrie.")
+            termen = time.monotonic() + 8
+            while True:
+                citit = server.apel_unealta({"name": "discutie", "arguments": {"fir": asteapta["fir"]}})
+                date = json.loads(citit["content"][0]["text"])
+                if not date["asteapta"]:
+                    break
+                self.assertLess(time.monotonic(), termen)
+                time.sleep(0.05)
+            self.assertEqual(date["mesaje"][-1]["text"], "claude" + TEXT_INTEGRAL)
         self.assertEqual(-32602, self.cere("tools/call", {"name": "bash", "arguments": {}})["error"]["code"])
         self.assertEqual(-32601, self.cere("resources/list")["error"]["code"])
         self.trimite({"jsonrpc": "2.0", "id": 99, "method": "tools/call"})      # fără nume: eroare, nu cădere
