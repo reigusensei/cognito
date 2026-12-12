@@ -95,6 +95,8 @@ Rămân în afara închiderii, pentru după aplicație, dacă Andrei e de acord:
 
 **De hotărât, din aceeași măsurătoare (firul 3).** Pe rescrierea lui Opus, Codex a găsit 7 explicații cu probleme de corectitudine, iar Gemini, pe același text, 2. Cinci dintre ele (c5: g03, g13, g21, g24, g30) n-au fost semnalate de Gemini, deci n-au fost îndreptate la import și sunt acum în aplicație. Nu e stabilit cine are dreptate (Codex poate fi prea sever). Propunere: Claude le confruntă cu pagina și le îndreaptă pe cele limpezi; apoi Andrei hotărăște dacă Codex mai verifică o dată, ca al doilea judecător, și celelalte capitole (estimat: circa 8 M tokeni Codex, 4 ore).
 
+**12.12, 17:01 (Andrei: „da, fă ce ai de făcut”).** (1) `modele.json`: scrierea explicațiilor de către Claude trece pe Sonnet, efort mare (condițiile măsurătorii); codul rămâne pe modelul implicit (Opus). (2) Rotirea jurnalului: azi nu e nimic de mutat (cea mai veche intrare e din 9.12; primele mutări ar fi pe 16–17.12). Înainte ca veghea să o pornească singură, o verifică alt furnizor (156, Codex); dacă trece, Octopus o pornește (semnul `pornita` din `Coada/stare/jurnal.json`, cât echivalează cu o primă rulare fără nimic de mutat; din shellul lui Octopus comanda nu poate rula, iar pe Mac renunță cât lucrează modelul local) și aplică cele două rânduri de protocol. (3) Cele cinci explicații din capitolul 5 semnalate doar de Codex: 155 (Claude, confruntare cu pagina și import).
+
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
 

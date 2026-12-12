@@ -11,8 +11,8 @@
         "efort": "medium"
       },
       "explicatii": {
-        "model": "implicit",
-        "efort": "medium"
+        "model": "sonnet",
+        "efort": "high"
       },
       "import": {
         "model": "implicit",
