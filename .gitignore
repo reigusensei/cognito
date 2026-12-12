@@ -4,7 +4,7 @@ Aplicatia/
 # Regenerabile sau efemere (Lucru/explicatii/ rămâne în Git: e sursa importului explicațiilor)
 Lucru/*
 !Lucru/explicatii/
-Sistem/.copii/
+.copii/
 Echipa/Coada/stare/
 Echipa/Coada/log/
 Echipa/Predari/
