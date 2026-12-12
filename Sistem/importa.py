@@ -15,6 +15,7 @@ import shutil
 import sqlite3
 import sys
 import tempfile
+import time
 
 import apis
 import registru
@@ -87,9 +88,19 @@ def scrie_atomic(cale, continut, mod=None):
 @contextmanager
 def lacat(sistem):
     # Nu schimbăm directorul și nu lăsăm un lacăt părăsit după oprirea procesului.
+    # Același lacăt îl iau, pe scurt, și apis.py și tyto.py când scriu registrul sau banca: așteptăm puțin.
     fd = os.open(sistem, os.O_RDONLY)
     try:
-        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        t0 = time.time()
+        while True:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.time() - t0 > apis.LACAT_ASTEPTARE_S:
+                    raise Eroare(f"{sistem} e ocupat de alt proces de peste {apis.LACAT_ASTEPTARE_S} secunde "
+                                 "(alt import sau o scriere apis.py/tyto.py). Nu am scris nimic; reia.")
+                time.sleep(0.05)
         yield
     finally:
         os.close(fd)

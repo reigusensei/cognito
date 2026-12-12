@@ -157,11 +157,14 @@ def materii_alese(stare, filtru):
 
 def gaseste_dosar(explicit=None):
     """Folderul Cognito = folderul care conține Harta/Harta_cunoasterii.md."""
+    dat = explicit or os.environ.get("COGNITO_DIR")
+    if dat:   # folderul dat e singurul căutat: altfel o cale greșită ar duce tăcut la folderul real
+        c = Path(dat).expanduser()
+        if (c / "Harta" / NUME_HARTA).is_file():
+            return c
+        sys.exit(f"EROARE: nu găsesc Harta/{NUME_HARTA} în „{dat}” (dat cu {'--dosar' if explicit else 'COGNITO_DIR'}). "
+                 "Nu caut în altă parte, ca să nu scriu în alt folder Cognito.")
     candidati = []
-    if explicit:
-        candidati.append(Path(explicit).expanduser())
-    if os.environ.get("COGNITO_DIR"):
-        candidati.append(Path(os.environ["COGNITO_DIR"]).expanduser())
     candidati += [Path(__file__).resolve().parent.parent, Path(__file__).resolve().parent, Path.cwd()]
     acasa = Path.home()
     for baza in (acasa / "mnt", Path("/mnt"), Path("/mnt/user-data/uploads"), acasa):
@@ -170,14 +173,8 @@ def gaseste_dosar(explicit=None):
                 candidati += sorted(p for p in baza.iterdir() if p.is_dir())
             except OSError:
                 pass
-    if explicit:
-        c = Path(explicit).expanduser()
-        if (c / "Harta" / NUME_HARTA).is_file():
-            return c
-        sys.exit(f"EROARE: nu găsesc Harta/{NUME_HARTA} în „{explicit}”. Verifică folderul dat cu --dosar "
-                 f"și folderul din care rulezi scriptul; nu caut altă hartă.")
     proprii = Path(__file__).resolve().parent.parent
-    if not explicit and not os.environ.get("COGNITO_DIR") and (proprii / "Sistem").is_dir() and not (proprii / "Harta" / NUME_HARTA).is_file():
+    if (proprii / "Sistem").is_dir() and not (proprii / "Harta" / NUME_HARTA).is_file():
         sys.exit(f"EROARE: scriptul e într-o copie a folderului Cognito ({proprii}) fără Harta/{NUME_HARTA}. "
                  "Nu caut în altă parte, ca să nu scriu în folderul real: dă folderul cu --dosar CALE.")
     for c in candidati:
@@ -194,8 +191,6 @@ def gaseste_dosar(explicit=None):
                 dosare[:] = []
             if NUME_HARTA in fisiere and Path(radacina).name == "Harta":
                 return Path(radacina).parent
-    if explicit:
-        sys.exit(f"EROARE: nu găsesc {NUME_HARTA} în {explicit}.")
     sys.exit(f"EROARE: nu găsesc {NUME_HARTA}. Dă folderul Cognito cu --dosar CALE.")
 
 

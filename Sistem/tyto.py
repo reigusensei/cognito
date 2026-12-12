@@ -129,11 +129,14 @@ SABLOANE = {
 # ---------------------------------------------------------------- dosarul
 
 def gaseste_dosar(explicit=None):
+    dat = explicit or os.environ.get("COGNITO_DIR")
+    if dat:   # folderul dat e singurul căutat: altfel o cale greșită ar duce tăcut la folderul real
+        c = Path(dat).expanduser()
+        if (c / "Harta" / NUME_HARTA).is_file():
+            return c
+        sys.exit(f"EROARE: nu găsesc Harta/{NUME_HARTA} în „{dat}” (dat cu {'--dosar' if explicit else 'COGNITO_DIR'}). "
+                 "Nu caut în altă parte, ca să nu scriu în alt folder Cognito.")
     candidati = []
-    if explicit:
-        candidati.append(Path(explicit).expanduser())
-    if os.environ.get("COGNITO_DIR"):
-        candidati.append(Path(os.environ["COGNITO_DIR"]).expanduser())
     candidati += [Path(__file__).resolve().parent.parent, Path(__file__).resolve().parent, Path.cwd()]
     acasa = Path.home()
     for baza in (acasa / "mnt", Path("/mnt"), acasa):
@@ -143,7 +146,7 @@ def gaseste_dosar(explicit=None):
             except OSError:
                 pass
     proprii = Path(__file__).resolve().parent.parent
-    if not explicit and not os.environ.get("COGNITO_DIR") and (proprii / "Sistem").is_dir() and not (proprii / "Harta" / NUME_HARTA).is_file():
+    if (proprii / "Sistem").is_dir() and not (proprii / "Harta" / NUME_HARTA).is_file():
         sys.exit(f"EROARE: scriptul e într-o copie a folderului Cognito ({proprii}) fără Harta/{NUME_HARTA}. "
                  "Nu caut în altă parte, ca să nu scriu în folderul real: dă folderul cu --dosar CALE.")
     for c in candidati:
@@ -519,10 +522,9 @@ def citeste_lexic(dosar):
 def scrie_lexic(dosar, lex):
     """Se cheamă doar sub `lacat_lexic`, după ce lexicul a fost citit tot sub el."""
     c = cale_lexic(dosar)
-    tmp = c.with_name(c.name + ".py.tmp")   # fișierul temporar al lui tyto.py; aplicația Tyto îl are pe al ei
-    tmp.write_text(json.dumps(lex, ensure_ascii=False, indent=1), encoding="utf-8")
-    _apis().copie_de_siguranta(c)
-    os.replace(tmp, c)
+    apis = _apis()
+    apis.copie_de_siguranta(c)   # o copie ratată oprește scrierea
+    apis.scrie_atomic(c, json.dumps(lex, ensure_ascii=False, indent=1))   # temporar unic, cu fsync
 
 
 # Lacătul comun cu aplicația Tyto (Aplicatia/fisiere.js), pe Sistem/lexic.json: `lexic.json.lock`, creat exclusiv,
@@ -1104,6 +1106,14 @@ def verifica_banca(d):
         if x.get("ref"):
             if x.get("modul") not in d["module"]:
                 erori.append(f"{et}: modulul „{x.get('modul')}” nu e în „module”")
+            if gol(x.get("id")):
+                erori.append(f"{et}: lipsește „id”")
+            elif x["id"] in ids:
+                erori.append(f"{et}: id-ul se repetă")
+            else:
+                ids.add(x["id"])
+            if x["ref"] == x.get("id"):
+                erori.append(f"{et}: „ref” trimite la el însuși")
             continue
         for camp in ("id", "modul", "tip", "intrebare", "raspuns"):
             if gol(str(x.get(camp)) if x.get(camp) is not None else None):
@@ -1130,7 +1140,27 @@ def verifica_banca(d):
             erori.append(f"{et}: răspunsul apare în întrebare")
         if len(x["raspuns"].split()) > 10:
             avert.append(f"{et}: răspunsul are {len(x['raspuns'].split())} cuvinte; o dată de scris trebuie să fie scurtă")
+    trimiteri = {x.get("id") for x in d["itemi"] if x.get("ref")}
+    for i, x in enumerate(d["itemi"], 1):
+        if x.get("ref") and x["ref"] != x.get("id") and x["ref"] in trimiteri:
+            erori.append(f"itemul {i} („{x.get('id', '?')}”): „ref” trimite la „{x['ref']}”, care e tot o trimitere; "
+                         f"dă id-ul itemului cu întrebarea")
     return erori, avert
+
+
+def _refuri_banca_finala(itemi, materie_de):
+    """Pe banca de după scriere (toate materiile): id-uri unice și fiecare „ref” spre un item cu întrebarea (fără „ref”)."""
+    er, vazute = [], set()
+    for x in itemi:
+        if x["id"] in vazute:
+            er.append(f"id-ul „{x['id']}” ar apărea de două ori în bancă")
+        vazute.add(x["id"])
+    canonice = {x["id"] for x in itemi if not x.get("ref")}
+    for x in itemi:
+        if x.get("ref") and x["ref"] not in canonice:
+            er.append(f"itemul „{x['id']}” ({materie_de.get(x['id'], '?')}, modulul {x.get('modul')}) ar trimite cu „ref” la "
+                      f"„{x['ref']}”, care {'e tot o trimitere' if x['ref'] in vazute else 'nu mai e în bancă'}")
+    return er
 
 
 def _definitii_in_banca(dosar, d, *, registru=None):
@@ -1264,7 +1294,9 @@ def cmd_banca(dosar, args):
             print(f"EROARE: {e}")
         sys.exit("Banca nu e scrisă. Corectează și rulează din nou.")
     cale = Path(dosar) / "Sistem" / "date.json"
-    cur = json.loads(cale.read_text(encoding="utf-8")) if cale.exists() else {"versiune": 1, "banci": []}
+    brut = cale.read_bytes() if cale.exists() else None
+    _apis()._CITIT[cale.resolve()] = brut   # scrierea refuză dacă altcineva (importa.py) schimbă banca între timp
+    cur = json.loads(brut.decode("utf-8")) if brut is not None else {"versiune": 1, "banci": []}
     banci = cur.setdefault("banci", [])
     exista = next((b for b in banci if norm(b.get("materie", "")) == norm(d["materie"])), None)
     inloc = {m.strip() for m in re.split(r"[,;]", args.inlocuieste or "") if m.strip()}
@@ -1297,6 +1329,12 @@ def cmd_banca(dosar, args):
         for c in conflicte:
             print(f"EROARE: aceeași întrebare, alt răspuns: {c}. Spune sursa în întrebare („…după carte”, „…după curs”, „…la [materie]”) sau unește-le într-un singur item, cu „nota”.")
         sys.exit("Banca nu e scrisă. Corectează și rulează din nou.")
+    materie_de.update({x["id"]: d["materie"] for x in noi})
+    rupte = _refuri_banca_finala(pastrate + alte + noi, materie_de)
+    if rupte:
+        for r in rupte:
+            print(f"EROARE: {r}")
+        sys.exit("Banca nu e scrisă: păstrează id-urile la care trimit alți itemi sau refă și itemii care trimit la ele.")
     for p in posibile:
         print(f"avertisment: posibil dublet: {p}")
     if args.actiune == "verifica":
@@ -1316,10 +1354,7 @@ def cmd_banca(dosar, args):
     else:
         d["itemi"] = noi
         banci.append(d)
-    tmp = cale.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(cur, ensure_ascii=False, indent=1), encoding="utf-8")
-    _apis().copie_de_siguranta(cale)
-    os.replace(tmp, cale)
+    _apis().scrie_json_sigur(dosar, cale, cur)   # lacătul comun cu importa.py, copia de siguranță, scriere atomică
     print(f"{'Refăcut' if inloc else 'Adăugat'} în banca „{d['nume']}”: modulele {', '.join(sorted(d['module'], key=_natural))} — {len(noi)} itemi"
           + (f", dintre care {unite} date deja în bancă (legate de itemul existent: același progres, sursele adunate)." if unite else "."))
 

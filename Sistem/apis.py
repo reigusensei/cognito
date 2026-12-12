@@ -42,11 +42,15 @@ Doar biblioteca standard; Python 3.8+.
 """
 
 import argparse
+import contextlib
 import datetime as _dt
+import fcntl
 import json
 import os
 import re
 import sys
+import tempfile
+import time
 import unicodedata
 from pathlib import Path
 
@@ -114,11 +118,14 @@ def cheie_element(element, tip):
 
 
 def gaseste_dosar(explicit=None):
+    dat = explicit or os.environ.get("COGNITO_DIR")
+    if dat:   # folderul dat e singurul căutat: altfel o cale greșită ar duce tăcut la folderul real
+        c = Path(dat).expanduser()
+        if (c / "Harta" / NUME_HARTA).is_file():
+            return c
+        sys.exit(f"EROARE: nu găsesc Harta/{NUME_HARTA} în „{dat}” (dat cu {'--dosar' if explicit else 'COGNITO_DIR'}). "
+                 "Nu caut în altă parte, ca să nu scriu în alt folder Cognito.")
     candidati = []
-    if explicit:
-        candidati.append(Path(explicit).expanduser())
-    if os.environ.get("COGNITO_DIR"):
-        candidati.append(Path(os.environ["COGNITO_DIR"]).expanduser())
     candidati += [Path(__file__).resolve().parent.parent, Path(__file__).resolve().parent, Path.cwd()]
     acasa = Path.home()
     for baza in (acasa / "mnt", Path("/mnt"), acasa):
@@ -128,7 +135,7 @@ def gaseste_dosar(explicit=None):
             except OSError:
                 pass
     proprii = Path(__file__).resolve().parent.parent
-    if not explicit and not os.environ.get("COGNITO_DIR") and (proprii / "Sistem").is_dir() and not (proprii / "Harta" / NUME_HARTA).is_file():
+    if (proprii / "Sistem").is_dir() and not (proprii / "Harta" / NUME_HARTA).is_file():
         sys.exit(f"EROARE: scriptul e într-o copie a folderului Cognito ({proprii}) fără Harta/{NUME_HARTA}. "
                  "Nu caut în altă parte, ca să nu scriu în folderul real: dă folderul cu --dosar CALE.")
     for c in candidati:
@@ -143,27 +150,97 @@ def cale_registru(dosar):
     return d / "registru_apis.json"
 
 
+# Ce conținea fiecare JSON din Sistem/ la citire (None = lipsea): scrierea refuză dacă între timp l-a schimbat altcineva.
+_CITIT = {}
+LACAT_ASTEPTARE_S = 10
+
+
 def citeste_registru(dosar):
     c = cale_registru(dosar)
     if c.is_file():
-        return json.loads(c.read_text(encoding="utf-8"))
+        brut = c.read_bytes()
+        _CITIT[c.resolve()] = brut
+        return json.loads(brut.decode("utf-8"))
+    _CITIT[c.resolve()] = None
     return {"elemente": []}
+
+
+def scrie_atomic(cale, continut):
+    """Fișier temporar unic în același folder, fsync pe fișier, os.replace, fsync pe folder (ca importa.py)."""
+    cale = Path(cale)
+    if isinstance(continut, str):
+        continut = continut.encode("utf-8")
+    mod = cale.stat().st_mode & 0o777 if cale.exists() else None
+    fd, nume = tempfile.mkstemp(prefix=f".{cale.name}.", suffix=".tmp", dir=cale.parent)
+    temporar = Path(nume)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            if mod is not None:
+                os.fchmod(f.fileno(), mod)
+            f.write(continut)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temporar, cale)
+        fd_dir = os.open(cale.parent, os.O_RDONLY)
+        try:
+            os.fsync(fd_dir)
+        finally:
+            os.close(fd_dir)
+    finally:
+        temporar.unlink(missing_ok=True)
+
+
+@contextlib.contextmanager
+def lacat_sistem(dosar):
+    """Lacătul comun cu importa.py: flock pe folderul Sistem/. Așteaptă cel mult LACAT_ASTEPTARE_S secunde."""
+    fd = os.open(Path(dosar) / "Sistem", os.O_RDONLY)
+    try:
+        t0 = time.time()
+        while True:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.time() - t0 > LACAT_ASTEPTARE_S:
+                    sys.exit(f"EROARE: Sistem/ e ocupat de alt proces (un import cu importa.py sau altă scriere) de peste "
+                             f"{LACAT_ASTEPTARE_S} secunde. Nu am scris nimic; încearcă din nou.")
+                time.sleep(0.05)
+        yield
+    finally:
+        os.close(fd)
 
 
 def copie_de_siguranta(cale, n=10):
     """Înainte de fiecare scriere: o copie în Sistem/.copii/, în n locuri care se rotesc (se suprascrie cea mai veche,
-    fără ștergeri). O copie ratată nu oprește scrierea."""
+    fără ștergeri). O copie ratată oprește scrierea."""
+    cale = Path(cale)
+    if not cale.is_file():
+        return
     try:
-        cale = Path(cale)
-        if not cale.is_file():
-            return
         d = cale.parent / ".copii"
         d.mkdir(exist_ok=True)
         locuri = [d / f"{cale.stem}.{i}{cale.suffix}" for i in range(n)]
         tinta = next((x for x in locuri if not x.exists()), None) or min(locuri, key=lambda x: x.stat().st_mtime)
-        tinta.write_bytes(cale.read_bytes())
-    except OSError:
-        pass
+        scrie_atomic(tinta, cale.read_bytes())
+    except OSError as ex:
+        sys.exit(f"EROARE: nu pot face copia de siguranță a lui {cale.name} în {cale.parent / '.copii'} ({ex}). "
+                 "Nu am scris nimic.")
+
+
+def scrie_json_sigur(dosar, cale, valoare):
+    """Scrie un JSON din Sistem/ sub lacătul comun, după copia de siguranță, doar dacă fișierul e cel citit."""
+    cale = Path(cale)
+    with lacat_sistem(dosar):
+        cheie = cale.resolve()
+        if cheie in _CITIT:
+            acum = cale.read_bytes() if cale.is_file() else None
+            if acum != _CITIT[cheie]:
+                sys.exit(f"EROARE: {cale.name} a fost schimbat de alt proces după ce l-am citit. Nu am scris nimic; "
+                         "rulează din nou comanda.")
+        continut = json.dumps(valoare, ensure_ascii=False, indent=1).encode("utf-8")
+        copie_de_siguranta(cale)
+        scrie_atomic(cale, continut)
+        _CITIT[cheie] = continut
 
 
 def ordoneaza_registru(reg):
@@ -174,11 +251,7 @@ def ordoneaza_registru(reg):
 
 def scrie_registru(dosar, reg):
     ordoneaza_registru(reg)
-    cale = cale_registru(dosar)
-    tmp = cale.with_name(cale.name + ".tmp")
-    tmp.write_text(json.dumps(reg, ensure_ascii=False, indent=1), encoding="utf-8")
-    copie_de_siguranta(cale)
-    os.replace(tmp, cale)
+    scrie_json_sigur(dosar, cale_registru(dosar), reg)
 
 
 def lot_id(materie, nr):
@@ -636,6 +709,15 @@ def completeaza_fise(reg, d, *, doar_verifica=False, salveaza=None):
         if e is None:
             erori.append(f"fișa {i} („{f.get('element') or f.get('id')}”): nu e în registru (dă „id” sau „element” + „tip”; vezi `apis.py fise`)")
             continue
+        sensuri = [x for x in reg["elemente"] if x["id"] == k or x["id"].startswith(k + "#")]
+        if not f.get("id") and len(sensuri) > 1:
+            # termenul are și alte sensuri („alt_sens”): fără id, fișa merge doar la sensul unic al materiei date
+            potrivite = [x for x in sensuri if norm(x["materie"]) == norm(d.get("materie") or "")]
+            if len(potrivite) != 1:
+                erori.append(f"fișa {i} („{f.get('element')}”): termenul are mai multe sensuri ({', '.join(x['id'] for x in sensuri)}); "
+                             f"dă „id”-ul celui pe care îl completezi")
+                continue
+            e = potrivite[0]
         for c in CAMPURI_FISA:
             if isinstance(f.get(c), str) and not gol(f.get(c)):
                 e[c] = f[c].strip()
