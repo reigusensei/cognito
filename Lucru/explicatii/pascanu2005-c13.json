@@ -7,7 +7,7 @@
 {
 "id": "pascanu2005-c13-g2",
 "de_ce": "Ca să tratezi cauza unei boli genetice trebuie să știi ce s-a stricat: primul obstacol al tratamentului etiopatogenic (care țintește cauza și mecanismul bolii) este că gena mutantă sau produsul ei anormal nu sunt identificate. Unde mecanismul e cunoscut, cele mai bune rezultate s-au obținut în unele boli monogenice de metabolism: intervenția la timp, prin dietă sau prin tehnologii noi, previne apariția tabloului clinic sau ameliorează evoluția. Îngrijirea este muncă de echipă coordonată de genetician, care se ocupă de bolnav și de toată familia afectată.",
-"capcana": "Situația reală este inversă: bolile lizozomale, deși rare, au deja medicație etiopatogenetică (medicamente orfane, adică pentru boli rare), iar fibroza chistică și fenilcetonuria, mai frecvente, nu au încă medicație accesibilă. Costul nu este numit de carte ca prim obstacol. Registrele internaționale online contează tocmai pentru că evoluția naturală a bolilor rare nu este bine cunoscută."
+"capcana": "Cartea spune invers față de afirmația despre fibroza chistică: bolile lizozomale, deși rare, au deja medicație etiopatogenetică (medicamente orfane, adică pentru boli rare), iar fibroza chistică și fenilcetonuria nu aveau, în 2005, medicație accesibilă. Pentru examen rămâne forma din carte; între timp au apărut, de exemplu, modulatorii CFTR în fibroza chistică. Costul nu poate fi primul obstacol: un medicament care țintește cauza nu se poate face până nu se cunoaște gena sau proteina defectă, iar costul contează abia după ce medicamentul există. Registrele online contează tocmai pentru că evoluția naturală a bolilor rare nu e bine cunoscută."
 },
 {
 "id": "pascanu2005-c13-g3",
@@ -41,8 +41,8 @@
 },
 {
 "id": "pascanu2005-c13-g8",
-"de_ce": "În boala Fabry lipsește alfa-galactozidaza, iar globotriaozilceramida (GL-3, un glicosfingolipid) se acumulează progresiv în organe și în endoteliul vaselor (stratul de celule care le căptușește). Lezarea vaselor din rinichi, inimă și sistemul nervos explică tabloul: domină insuficiența renală și afectarea cardiacă (mai ales hipertrofia ventriculară stângă), iar angiokeratoamele și opacitățile corneene în spiță de roată sunt caracteristice. Spre deosebire de celelalte boli lizozomale din capitol, se transmite heterozomal (gena e pe un cromozom sexual) recesiv legat de X, de aceea frecvența se dă la bărbați: 1:40.000. Netratată, duce la deces la adultul tânăr, prin insuficiență renală, boală cardiovasculară sau cerebrovasculară.",
-"capcana": "Boala debutează de obicei în copilărie, cu crize dureroase la mâini și picioare, acroparestezii și hipohidroză; la vârsta adultă se pune adesea doar diagnosticul, după apariția leziunilor ireversibile. Copiii nu sunt asimptomatici."
+"de_ce": "În boala Fabry lipsește alfa-galactozidaza, iar globotriaozilceramida (GL-3, un glicosfingolipid) se acumulează progresiv în organe și în endoteliul vaselor (stratul de celule care le căptușește). Lezarea vaselor din rinichi, inimă și sistemul nervos explică tabloul: domină insuficiența renală și afectarea cardiacă (mai ales hipertrofia ventriculară stângă), iar angiokeratoamele (mici leziuni vasculare roșii-violacee ale pielii) și opacitățile corneene în spiță de roată sunt caracteristice. Spre deosebire de celelalte boli lizozomale din capitol, se transmite heterozomal (gena e pe un cromozom sexual) recesiv legat de X, de aceea frecvența se dă la bărbați: 1:40.000. Netratată, duce la deces la adultul tânăr, prin insuficiență renală, boală cardiovasculară sau cerebrovasculară.",
+"capcana": "Boala debutează de obicei în copilărie, cu crize dureroase la mâini și picioare, acroparestezii (furnicături și arsuri în degete) și hipohidroză (transpirație scăzută). Confuzia vine din faptul că diagnosticul se pune adesea abia la adult, după apariția leziunilor ireversibile: diagnosticul târziu nu înseamnă debut târziu. Copiii nu sunt asimptomatici."
 },
 {
 "id": "pascanu2005-c13-g9",
@@ -56,8 +56,8 @@
 },
 {
 "id": "pascanu2005-c13-g11",
-"de_ce": "Eliminarea crescută în urină de dermatan- și heparansulfat (GAG pe care enzima nu-i mai degradează) sprijină diagnosticul de MPZ I, dar confirmarea măsoară enzima: activitate a α-L-iduronidazei sub 1–10% din normal. Tratamentul se alege după ce se urmărește. Pentru manifestările non-neurologice: enzima recombinată Aldurazyme, 100 U/kg în perfuzii săptămânale, elimină depozitele de GAG și ameliorează funcția respiratorie și motorie. Pentru declinul cognitiv poate ajuta, în unele cazuri, transplantul medular sau terapia cu celule stem, cu prețul unei morbidități și mortalități crescute.",
-"capcana": "Proba de urină sprijină diagnosticul, dar nu-l confirmă: confirmarea este enzimatică. Aldurazyme tratează manifestările non-neurologice; în literatură, enzima din perfuzie nu trece bariera hematoencefalică, de aceea pentru declinul cognitiv se recurge la transplant."
+"de_ce": "Eliminarea crescută în urină de dermatan- și heparansulfat (glicozaminoglicani, GAG, pe care enzima nu-i mai degradează) sprijină diagnosticul de MPZ I, dar confirmarea măsoară enzima: activitate a α-L-iduronidazei sub 1–10% din normal. Tratamentul se alege după ce se urmărește. Pentru manifestările non-neurologice: enzima recombinată Aldurazyme, 100 U/kg în perfuzii săptămânale, elimină depozitele de GAG și ameliorează funcția respiratorie și motorie. Pentru declinul cognitiv poate ajuta, în unele cazuri, transplantul medular sau terapia cu celule stem, cu prețul unei morbidități și mortalități crescute.",
+"capcana": "Proba de urină nu e suficientă: aceiași GAG cresc în urină și în alte mucopolizaharidoze (de exemplu MPZ II), deci urina arată că degradarea GAG e blocată, dar nu și ce enzimă lipsește; numai dozarea α-L-iduronidazei confirmă MPZ I. Aldurazyme tratează manifestările non-neurologice; în literatură, enzima din perfuzie nu trece bariera hematoencefalică, de aceea pentru declinul cognitiv se recurge la transplant."
 },
 {
 "id": "pascanu2005-c13-g12",
