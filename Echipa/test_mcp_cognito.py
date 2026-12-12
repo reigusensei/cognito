@@ -138,6 +138,14 @@ class ProbeMcp(unittest.TestCase):
         self.assertTrue(self.unealta("sarcina", numar="77")[0])
         eroare, j = self.unealta("jurnal", n=1)
         self.assertEqual((2, [{"intrare": 2, "titlu": "2026-12-11 — B → A: doi"}]), (j["din"], j["intrari"]))
+        self.assertIn("Nicio intrare arhivată", j["arhiva"])
+        # Sarcina 154: rândul despre arhivă; intrările numerotate rămân cele din jurnalul curent.
+        (self.dosar / "Echipa/Jurnal_arhiva").mkdir()
+        (self.dosar / "Echipa/Jurnal_arhiva/2026-11.md").write_text(
+            "# Arhiva\n\n## 2026-11-01 — A → B: veche\nX.\n\n## 2026-11-02 — B → A: veche\nY.\n", encoding="utf-8")
+        eroare, j = self.unealta("jurnal", n=1)
+        self.assertEqual(2, j["din"])
+        self.assertEqual("2 intrări mai vechi în Echipa/Jurnal_arhiva/ (un fișier lunar, AAAA-LL.md)", j["arhiva"])
         self.assertIn("Text unu.", self.unealta("jurnal", intrare=1)[1]["text"])
         self.assertTrue(self.unealta("jurnal", intrare=3)[0])
         self.assertTrue(self.unealta("jurnal", n="5")[0])

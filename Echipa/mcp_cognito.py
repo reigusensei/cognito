@@ -198,7 +198,7 @@ UNELTE = [
             {"numar": NR}, ("numar",), idempotenta=True),
     unealta("jurnal", "Jurnalul echipei",
             "Titlurile ultimelor N intrări din Echipa/Jurnal.md, cu numărul fiecăreia; cu `intrare`, textul întreg "
-            "al intrării cu acel număr.",
+            "al intrării cu acel număr. Intrările mai vechi de 7 zile sunt în Echipa/Jurnal_arhiva/ (se spune câte).",
             {"n": {"type": "integer", "minimum": 1, "maximum": 50, "description": "Câte titluri (implicit 10)."},
              "intrare": {"type": "integer", "minimum": 1, "description": "Numărul intrării de citit întreagă."}},
             idempotenta=True),
@@ -398,8 +398,16 @@ class Cognito:
         if isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= 50:
             raise EroareUnealta("n trebuie să fie între 1 și 50.")
         inceput = max(0, len(intrari) - n)
+        # Sarcina 154: intrările mai vechi de 7 zile sunt în arhivele lunare; aici doar câte sunt și unde.
+        try:
+            in_arhiva, fisiere = self.d.arhiva_jurnalului()
+            lunare = "un fișier lunar" if fisiere == 1 else f"{fisiere} fișiere lunare"
+            arhiva = (f"{dirijor.cate_intrari(in_arhiva)} mai vechi în Echipa/Jurnal_arhiva/ ({lunare}, AAAA-LL.md)"
+                      if fisiere else "Nicio intrare arhivată încă (Echipa/Jurnal_arhiva/).")
+        except OSError as e:
+            arhiva = f"Arhiva jurnalului nu se poate citi: {e}"
         return {"din": len(intrari), "intrari": [{"intrare": i + 1, "titlu": intrari[i].splitlines()[0][3:].strip()}
-                                                 for i in range(inceput, len(intrari))]}
+                                                 for i in range(inceput, len(intrari))], "arhiva": arhiva}
 
     # --- acțiuni -----------------------------------------------------------------------------
     def actiune(self, nume, argumente):

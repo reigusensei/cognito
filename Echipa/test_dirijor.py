@@ -4230,5 +4230,265 @@ class ProbeComparatie(unittest.TestCase):
         self.assertEqual(len(s.configuratii), 3)
         self.assertEqual(s.depinde, [])
 
+
+class ProbeJurnal(unittest.TestCase):
+    """Sarcina 154: rotirea jurnalului, pe o copie în /tmp. 29.11.2026 e duminică, 30.11.2026 e luni."""
+    CAP = ("# Jurnalul echipei Cognito\n\nReguli.\n\n---\n\n## Rezumatul discuțiilor închise\n\n"
+           "- Ceva vechi, din 2026-11-01.\n\n")
+    INTRARI = [
+        "## 2026-11-29 23:59 — A → B: duminică seara\nText duminică.\n\n",
+        "## 2026-11-30 00:00 — B → A: luni la miezul nopții\nText luni.\n\n",
+        "## 2026-11-29 — A → toți: duminică, fără oră\nFără oră.\n\n",
+        "## 30.11.2026 12:05 — C → A: forma cu puncte\nPuncte.\n\n",
+        "## 01.12.2026 — C → B: decembrie, fără oră\nDecembrie.\n\n",
+        "## 2026-11-28 23:40 EET — GPT → A: cu fus\nFus.\n\n",
+        "## Fără dată — X → Y: nu se mută\nNiciodată.\n\n",
+        "## 2026-12-07 09:00 — A → B: recentă\nRecentă.\n",
+    ]
+
+    def setUp(self):
+        self.dosar = Path(tempfile.mkdtemp(prefix="cognito-jurnal-", dir="/tmp"))
+        self.addCleanup(shutil.rmtree, self.dosar, ignore_errors=True)
+        self.d = Dirijor(self.dosar)
+        self.d.coada.mkdir(parents=True)
+        self.d.stari.mkdir()
+        self.jurnal = self.d.echipa / "Jurnal.md"
+        self.arhiva = self.d.echipa / "Jurnal_arhiva"
+        self.jurnal.write_text(self.CAP + "".join(self.INTRARI), encoding="utf-8")
+        urmarire = patch.object(dirijor, "JURNAL_URMARIRE", 0)
+        urmarire.start()
+        self.addCleanup(urmarire.stop)
+
+    def chei(self, *texte):
+        c = dirijor.Counter()
+        for t in texte:
+            c += dirijor.Counter(dirijor.cheie_intrare(x) for x in dirijor.bucati_jurnal(t)[1])
+        return c
+
+    def toate(self):
+        """Intrările din jurnal și din toate arhivele (ca multiset)."""
+        texte = [self.jurnal.read_text(encoding="utf-8")]
+        if self.arhiva.is_dir():
+            texte += [p.read_text(encoding="utf-8") for p in sorted(self.arhiva.glob("*.md"))]
+        return self.chei(*texte)
+
+    def titluri(self, cale):
+        return [x.split("\n", 1)[0] for x in dirijor.bucati_jurnal(cale.read_text(encoding="utf-8"))[1]]
+
+    def git(self, *args):
+        return subprocess.run(["git", "-C", str(self.dosar), *args], capture_output=True, text=True, check=True,
+                              env={**os.environ, "GIT_AUTHOR_NAME": "Proba", "GIT_AUTHOR_EMAIL": "p@p",
+                                   "GIT_COMMITTER_NAME": "Proba", "GIT_COMMITTER_EMAIL": "p@p"}).stdout
+
+    def depozit(self):
+        self.git("init", "-q", "-b", "main")
+        (self.dosar / ".gitignore").write_text("Echipa/Coada/stare/\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "început")
+        env = patch.dict(os.environ, {"GIT_AUTHOR_NAME": "Proba", "GIT_AUTHOR_EMAIL": "p@p",
+                                      "GIT_COMMITTER_NAME": "Proba", "GIT_COMMITTER_EMAIL": "p@p"})
+        env.start()
+        self.addCleanup(env.stop)
+
+    def test_154_titluri_in_toate_formele(self):
+        m = dirijor.moment_titlu
+        self.assertEqual(datetime(2026, 12, 12, 14, 46), m("## 2026-12-12 14:46 — A → B: x"))
+        self.assertEqual(datetime(2026, 12, 12, 15, 6), m("## 12.12.2026 15:06 — A → B: x"))
+        self.assertEqual(datetime(2026, 12, 11, 23, 40), m("## 2026-12-11 23:40 EET — GPT → A: x"))
+        self.assertEqual(datetime(2026, 12, 12, 14, 46), m("## [2026-12-12 14:46] — A → B: x"))
+        # Fără oră: sfârșitul zilei.
+        self.assertEqual(datetime(2026, 12, 9, 23, 59, 59, 999999), m("## 2026-12-09 — GPT → Claude"))
+        self.assertEqual(datetime(2026, 12, 12, 23, 59, 59, 999999), m("## 12.12.2026 — Claude → Octopus: x"))
+        for fara in ("## Rezumatul discuțiilor închise", "## 2026-13-01 — x", "## 31.02.2026 — x",
+                     "## 2026-12-121 — x", "## Fără dată — 2026-11-01"):
+            self.assertIsNone(m(fara), fara)
+        # Capul și Rezumatul nu se mută, oricât de vechi ar fi „acum”.
+        r = self.d.roteste_jurnalul(datetime(2030, 1, 1))
+        self.assertEqual("rotit", r["rezultat"])
+        cap, ramase = dirijor.bucati_jurnal(self.jurnal.read_text(encoding="utf-8"))
+        self.assertEqual(self.CAP.split("## Rezumat")[0], cap)
+        self.assertEqual(["## Rezumatul discuțiilor închise", "## Fără dată — X → Y: nu se mută"],
+                         [x.split("\n", 1)[0] for x in ramase])
+
+    def test_154_duminica_si_luni_de_o_parte_si_de_alta_a_pragului(self):
+        inainte = self.toate()
+        # Pragul (acum − 7 zile) cade duminică la 23:59:30: duminică 23:59 trece, luni 00:00 rămâne.
+        r = self.d.roteste_jurnalul(datetime(2026, 12, 6, 23, 59, 30))
+        self.assertEqual(("rotit", 2, 0, ["2026-11"]), (r["rezultat"], r["mutate"], r["dubluri"], r["luni"]))
+        self.assertEqual(["## 2026-11-28 23:40 EET — GPT → A: cu fus", "## 2026-11-29 23:59 — A → B: duminică seara"],
+                         self.titluri(self.arhiva / "2026-11.md"))
+        ramase = self.titluri(self.jurnal)
+        self.assertIn("## 2026-11-30 00:00 — B → A: luni la miezul nopții", ramase)
+        self.assertIn("## 2026-11-29 — A → toți: duminică, fără oră", ramase)     # sfârșitul zilei: încă nu
+        self.assertEqual(inainte, self.toate())
+        # Un minut mai târziu: intră și luni 00:00, și duminica fără oră; decembrie are arhiva lui.
+        r = self.d.roteste_jurnalul(datetime(2026, 12, 9, 0, 0, 30))
+        self.assertEqual(("rotit", 4, ["2026-11", "2026-12"]), (r["rezultat"], r["mutate"], r["luni"]))
+        self.assertEqual(["## 2026-11-28 23:40 EET — GPT → A: cu fus", "## 2026-11-29 23:59 — A → B: duminică seara",
+                          "## 2026-11-29 — A → toți: duminică, fără oră",
+                          "## 2026-11-30 00:00 — B → A: luni la miezul nopții",
+                          "## 30.11.2026 12:05 — C → A: forma cu puncte"], self.titluri(self.arhiva / "2026-11.md"))
+        self.assertEqual(["## 01.12.2026 — C → B: decembrie, fără oră"], self.titluri(self.arhiva / "2026-12.md"))
+        self.assertEqual(["## Rezumatul discuțiilor închise", "## Fără dată — X → Y: nu se mută",
+                          "## 2026-12-07 09:00 — A → B: recentă"], self.titluri(self.jurnal))
+        self.assertEqual(inainte, self.toate())
+        self.assertTrue(self.jurnal.read_text(encoding="utf-8").startswith(self.CAP))
+        # Repetată: nimic dublat, nimic mutat.
+        arhive = {p.name: p.read_bytes() for p in self.arhiva.iterdir()}
+        jurnal = self.jurnal.read_bytes()
+        self.assertEqual("nimic", self.d.roteste_jurnalul(datetime(2026, 12, 9, 0, 0, 30))["rezultat"])
+        self.assertEqual(arhive, {p.name: p.read_bytes() for p in self.arhiva.iterdir()})
+        self.assertEqual(jurnal, self.jurnal.read_bytes())
+        # Arhiva nu lasă fișiere temporare.
+        self.assertEqual([], [p.name for p in self.d.echipa.rglob(".*.tmp")])
+
+    def test_154_un_agent_scrie_in_timpul_rotirii(self):
+        noua = "## 2026-12-12 10:00 — Agent → Octopus: scrisă în timpul rotirii\nNu se pierde.\n"
+        original = self.jurnal.read_bytes()
+        scrie_arhiva = self.d.scrie_arhiva
+
+        def si_agentul(cale, continut):
+            scrie_arhiva(cale, continut)
+            if cale.name == "2026-11.md":
+                with self.jurnal.open("a", encoding="utf-8") as f:      # agentul își adaugă raportul
+                    f.write("\n" + noua)
+        with patch.object(self.d, "scrie_arhiva", side_effect=si_agentul):
+            r = self.d.roteste_jurnalul(datetime(2026, 12, 9, 0, 0, 30))
+        self.assertEqual("renuntat", r["rezultat"], r)
+        self.assertEqual(original + ("\n" + noua).encode(), self.jurnal.read_bytes())
+        self.assertFalse(self.arhiva.exists())                      # fără nicio urmă
+        self.assertNotIn("esuat", self.d.stare_jurnal())
+        # La trecerea următoare merge; intrarea agentului (recentă) rămâne în jurnal.
+        r = self.d.roteste_jurnalul(datetime(2026, 12, 9, 0, 0, 30))
+        self.assertEqual(("rotit", 6), (r["rezultat"], r["mutate"]))
+        self.assertEqual("## 2026-12-12 10:00 — Agent → Octopus: scrisă în timpul rotirii", self.titluri(self.jurnal)[-1])
+
+    def test_154_agentul_scrie_in_fisierul_vechi_chiar_la_inlocuire(self):
+        """Un agent a deschis jurnalul înainte de înlocuire și scrie după ea: scrierea lui se pune înapoi."""
+        agent = self.jurnal.open("a", encoding="utf-8")
+        self.addCleanup(agent.close)
+        original = self.jurnal.read_bytes()
+        noua = "\n## 2026-12-12 10:01 — Agent → toți: în fișierul vechi\nTot aici.\n"
+
+        def scrie_atunci(_):
+            agent.write(noua)
+            agent.flush()
+        with patch.object(dirijor, "JURNAL_URMARIRE", 0.01), patch.object(dirijor.time, "sleep", scrie_atunci):
+            r = self.d.roteste_jurnalul(datetime(2026, 12, 9, 0, 0, 30))
+        self.assertEqual("renuntat", r["rezultat"], r)
+        self.assertEqual(original + noua.encode(), self.jurnal.read_bytes())
+        self.assertFalse(self.arhiva.exists())
+
+    def test_154_oprire_intre_arhiva_si_jurnal_apoi_din_nou(self):
+        inainte = self.toate()
+        original = self.jurnal.read_bytes()
+        # Procesul moare după ce a scris arhiva, înainte să scoată ceva din jurnal.
+        with patch.object(self.d, "ocupat_pentru_jurnal", side_effect=[None, KeyboardInterrupt()]):
+            with self.assertRaises(KeyboardInterrupt):
+                self.d.roteste_jurnalul(datetime(2026, 12, 9, 0, 0, 30))
+        self.assertEqual(original, self.jurnal.read_bytes())          # jurnalul neatins
+        self.assertEqual(5, len(self.titluri(self.arhiva / "2026-11.md")))   # intrările sunt în ambele
+        arhive = {p.name: p.read_bytes() for p in self.arhiva.iterdir()}
+        r = self.d.roteste_jurnalul(datetime(2026, 12, 9, 0, 0, 30))
+        self.assertEqual(("rotit", 6, 6, []), (r["rezultat"], r["mutate"], r["dubluri"], r["luni"]))
+        self.assertEqual(arhive, {p.name: p.read_bytes() for p in self.arhiva.iterdir()})   # nimic dublat
+        self.assertEqual(3, len(self.titluri(self.jurnal)))
+        self.assertEqual(inainte, self.toate())                       # nimic pierdut
+
+    def test_154_numaratoarea_care_nu_iese_nu_publica_nimic(self):
+        self.depozit()
+        head = self.git("rev-parse", "HEAD")
+        original = self.jurnal.read_bytes()
+        # Un defect care pierde o intrare din plan: oprită înainte de orice scriere.
+        pierde = dirijor.text_arhiva
+        with patch.object(dirijor, "text_arhiva", side_effect=lambda cap, ix: pierde(cap, ix[:-1])):
+            r = self.d.roteste_jurnalul(datetime(2026, 12, 9, 0, 0, 30))
+        self.assertEqual("esuat", r["rezultat"], r)
+        self.assertIn("numărătoarea", r["motiv"])
+        self.assertEqual(original, self.jurnal.read_bytes())
+        self.assertFalse(self.arhiva.exists())
+        self.assertEqual(head, self.git("rev-parse", "HEAD"))
+        decizii = self.d.de_decis()
+        self.assertTrue(any("Rotirea jurnalului s-a oprit" in x for x in decizii), decizii)
+        self.assertIsNone(self.d.roteste_la_veghe(datetime(2026, 12, 9, 1, 0)))   # veghea nu reia singură
+        self.assertEqual(original, self.jurnal.read_bytes())
+        # Un defect la scriere (arhiva de pe disc pierde o intrare): arhiva veche e pusă înapoi, nimic publicat.
+        self.arhiva.mkdir()
+        veche = (dirijor.cap_arhiva("2026-11") + "## 2026-11-01 08:00 — A → B: deja arhivată\nVeche.\n").encode()
+        (self.arhiva / "2026-11.md").write_bytes(veche)
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "arhivă veche")
+        head = self.git("rev-parse", "HEAD")
+        scrie_arhiva = self.d.scrie_arhiva
+        with patch.object(self.d, "scrie_arhiva", side_effect=lambda cale, b: scrie_arhiva(
+                cale, b.replace(b"## 2026-11-01 08:00", b"### 2026-11-01 08:00"))):
+            r = self.d.roteste_jurnalul(datetime(2026, 12, 9, 0, 0, 30))
+        self.assertEqual("esuat", r["rezultat"], r)
+        self.assertEqual(veche, (self.arhiva / "2026-11.md").read_bytes())
+        self.assertFalse((self.arhiva / "2026-12.md").exists())
+        self.assertEqual(original, self.jurnal.read_bytes())
+        self.assertEqual(head, self.git("rev-parse", "HEAD"))
+        self.assertEqual("", self.git("status", "--porcelain", "--", "Echipa"))
+        # După control, de mână: merge și scoate punctul din „De decis”.
+        r = self.d.roteste_jurnalul(datetime(2026, 12, 9, 0, 0, 30))
+        self.assertEqual(("rotit", "făcut"), (r["rezultat"], r["commit"]))
+        self.assertNotIn("esuat", self.d.stare_jurnal())
+        self.assertFalse(any("Rotirea jurnalului" in x for x in self.d.de_decis()))
+
+    def test_154_veghea_roteste_o_data_pe_zi_si_face_commitul(self):
+        self.depozit()
+        (self.dosar / "altceva.md").write_text("schimbare a altcuiva, necomisă\n")
+        # O sarcină rulează (lacătul agentului ținut): veghea renunță, fără nicio urmă.
+        with dirijor.lacat(self.d.stari / "agent-codex.lock"):
+            r = self.d.roteste_la_veghe(datetime(2026, 12, 9, 0, 0, 30))
+        self.assertEqual("renuntat", r["rezultat"])
+        self.assertIn("codex", r["motiv"])
+        self.assertEqual("", self.git("status", "--porcelain", "--", "Echipa"))
+        self.assertNotIn("zi", self.d.stare_jurnal())
+        # Depozitul în mijlocul unui merge: rotirea se face, commitul așteaptă trecerea următoare.
+        merge = self.dosar / ".git/MERGE_HEAD"
+        merge.write_text(self.git("rev-parse", "HEAD"))
+        r = self.d.roteste_la_veghe(datetime(2026, 12, 9, 0, 0, 30))
+        self.assertEqual("rotit", r["rezultat"])
+        self.assertIn("amânat", r["commit"])
+        self.assertEqual(6, self.d.stare_jurnal()["commit_restant"])
+        merge.unlink()
+        # Aceeași zi: nicio altă rotire, dar commitul rămas se face.
+        self.jurnal.write_text(self.jurnal.read_text(encoding="utf-8")
+                               + "\n## 2026-11-15 10:00 — A → B: scrisă târziu\nX.\n", encoding="utf-8")
+        self.git("add", "Echipa/Jurnal.md")
+        self.assertIsNone(self.d.roteste_la_veghe(datetime(2026, 12, 9, 18, 0)))
+        self.assertNotIn("commit_restant", self.d.stare_jurnal())
+        self.assertEqual(["Echipa/Jurnal.md", "Echipa/Jurnal_arhiva/2026-11.md", "Echipa/Jurnal_arhiva/2026-12.md"],
+                         sorted(self.git("show", "--name-only", "--format=", "HEAD").split()))
+        self.assertEqual("Rotirea jurnalului: 6 intrări mai vechi de 7 zile, mutate în Echipa/Jurnal_arhiva/",
+                         self.git("log", "-1", "--format=%s").strip())
+        self.assertIn("altceva.md", self.git("status", "--porcelain"))          # al altcuiva: necomis
+        # A doua zi: intrarea scrisă târziu (veche) trece și ea.
+        r = self.d.roteste_la_veghe(datetime(2026, 12, 10, 0, 1))
+        self.assertEqual(("rotit", 1, "făcut"), (r["rezultat"], r["mutate"], r["commit"]))
+        self.assertEqual("", self.git("status", "--porcelain", "--", "Echipa"))
+
+    def test_154_arhiva_nu_e_scrierea_unei_sarcini(self):
+        self.assertTrue("Echipa/Jurnal_arhiva/2026-11.md".startswith(dirijor.FARA_AMPRENTA))
+        self.assertTrue("Echipa/Jurnal_arhiva/2026-11.md".startswith(dirijor.NESOCOTITE_CODEX))
+        self.assertFalse("Echipa/Jurnal.md".startswith(dirijor.FARA_AMPRENTA))
+
+    def test_154_comanda_proba_nu_scrie_nimic(self):
+        original = self.jurnal.read_bytes()
+        r = subprocess.run([sys.executable, str(SCRIPT), "--dosar", str(self.dosar), "roteste-jurnalul",
+                            "--proba", "--acum", "2026-12-09 00:00:30"], capture_output=True, text=True)
+        self.assertEqual(0, r.returncode, r.stderr)
+        self.assertIn("s-ar muta 6 intrări", r.stdout)
+        self.assertIn("## 2026-11-30 00:00 — B → A: luni la miezul nopții", r.stdout)
+        self.assertEqual(original, self.jurnal.read_bytes())
+        self.assertFalse(self.arhiva.exists())
+        r = subprocess.run([sys.executable, str(SCRIPT), "--dosar", str(self.dosar), "roteste-jurnalul",
+                            "--acum", "2026-12-09 00:00:30"], capture_output=True, text=True,
+                           env={**os.environ, "COGNITO_JURNAL_URMARIRE": "0"})
+        self.assertEqual(0, r.returncode, r.stderr)
+        self.assertIn("rotit: 6 intrări scoase din jurnal", r.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()
