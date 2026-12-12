@@ -81,8 +81,8 @@
 },
 {
 "id": "pascanu2005-c6-grila-rob-fuziune",
-"de_ce": "Brațele lungi ale lui 13 și 14 fuzionează într-un singur cromozom derivativ, iar brațele scurte se pierd: doi cromozomi devin unul, deci celula are 45. Toate brațele lungi rămân în câte două copii. Brațele scurte ale acrocentricilor conțin copii multiple ale genelor pentru ARN ribozomal, iar pe acrocentricii neimplicați rămân destule copii, deci fenotipul este normal.",
-"capcana": "Numărul scade la 45 deși niciun braț lung nu se pierde: se numără cromozomi, nu brațe. Nu este monosomie 14, pentru că brațul lung 14 se află pe derivat, iar celălalt 14 rămâne normal."
+"de_ce": "Cromozomii acrocentrici sunt cei cu centromerul foarte aproape de un capăt, deci cu un braț scurt foarte mic; la om sunt 13, 14, 15, 21 și 22, plus Y. În translocația Robertsoniană, brațele lungi a doi acrocentrici, aici 13 și 14, fuzionează la centromer într-un singur cromozom derivativ, iar brațele scurte se pierd: doi cromozomi devin unul, deci celula are 45. Brațele lungi rămân toate în câte două copii. Brațele scurte ale acrocentricilor (în afară de Y) poartă copii multiple ale genelor pentru ARN ribozomal, iar cei opt acrocentrici neimplicați (al doilea 13 și 14, plus perechile 15, 21, 22) păstrează destule copii, deci fenotipul este normal.",
+"capcana": "Varianta cu 46 de cromozomi confundă numărul de cromozomi cu cantitatea de material: nu se pierde niciun braț lung, dar două piese au devenit una, iar cromozomii se numără ca piese cu centromer. Varianta cu monosomie 14 uită că brațul lung 14 nu dispare, ci stă pe derivat, lângă 13q, iar celălalt 14 rămâne normal: doza lui 14q este tot două."
 },
 {
 "id": "pascanu2005-c6-grila-insertie",
@@ -101,8 +101,8 @@
 },
 {
 "id": "pascanu2005-c6-grila-dic",
-"de_ce": "Doi cromozomi se rup fiecare într-un punct; fragmentele care au centromer se unesc într-un singur derivativ cu două centromere (dicentric), iar fragmentele acentrice se pierd. Este o translocație neechilibrată: materialul acentric lipsește, iar numărul de cromozomi scade la 45. Cu două centromere, cromozomul se atașează anormal la fusul de diviziune și segregă greu, deci este instabil în mitoză.",
-"capcana": "Rezultă un singur produs centric, nu două: celelalte fragmente se pierd. De obicei unul dintre cei doi centromeri este inactivat, deci nu rămân obligatoriu amândoi activi."
+"de_ce": "Un cromozom dicentric este un cromozom cu două centromere. Se formează când doi cromozomi se rup fiecare într-un punct, fragmentele care au centromer se unesc într-un singur derivativ, iar fragmentele fără centromer (acentrice) se pierd. Este o translocație neechilibrată: materialul acentric lipsește din celulă, iar numărul de cromozomi scade la 45. Cu două centromere, cromozomul se poate prinde de fus spre ambii poli și segregă greu în mitoză, deci este instabil.",
+"capcana": "Varianta cu două produse echilibrate descrie translocația reciprocă: tot doi cromozomi rupți în câte un punct, dar acolo fragmentele acentrice se schimbă între ei și rezultă doi derivativi, fiecare cu un centromer, fără pierdere de material. La dicentric, capetele cu centromer se unesc între ele, deci iese un singur produs, iar restul se pierde. Varianta cu ambii centromeri obligatoriu activi contrazice cartea: de obicei unul este inactivat, iar cromozomul se comportă atunci ca unul cu un singur centromer și segregă mai ușor."
 },
 {
 "id": "pascanu2005-c6-grila-criduchat",
@@ -116,8 +116,8 @@
 },
 {
 "id": "pascanu2005-c6-grila-micronucleu",
-"de_ce": "Centromerul este locul prin care cromozomul se prinde de filamentele fusului de diviziune și este tras spre un pol. Un fragment fără centromer (acentric) nu se poate prinde, deci nu este inclus în nucleii celulelor fiice. După telofază rămâne separat și formează un nucleu secundar mult mai mic decât cel principal: micronucleul.",
-"capcana": "Fragmentul nu are niciun centromer, deci nu poate fi distribuit prin centromere active. Micronucleul descris aici provine dintr-un fragment, nu obligatoriu dintr-un cromozom întreg, și nu are legătură cu dublarea unui set haploid."
+"de_ce": "Centromerul este locul prin care cromozomul se prinde de filamentele fusului de diviziune și este tras spre un pol. Un fragment fără centromer (acentric) nu se poate prinde de fus, deci nu este tras în niciunul dintre nucleii celulelor fiice. După telofază rămâne separat și formează un nucleu secundar mult mai mic decât cel principal: micronucleul.",
+"capcana": "Varianta cu două centromere active descrie cromozomul dicentric, care are problema opusă: se prinde de fus de două ori, nu deloc; fragmentul din grilă nu are niciun centromer. Varianta cu un set haploid dublat descrie poliploidia, adică un număr anormal de seturi întregi de cromozomi, care schimbă mărimea nucleului principal și nu produce un corp separat. Micronucleul nu este obligatoriu un cromozom întreg: aici îl formează un fragment."
 },
 {
 "id": "pascanu2005-c6-grila-antidown",
@@ -131,8 +131,8 @@
 },
 {
 "id": "pascanu2005-c6-grila-wolf",
-"de_ce": "Sindromul Wolf-Hirschhorn este o monosomie parțială 4p: o parte din brațul scurt al cromozomului 4 lipsește (deleție 4p−), deci acea regiune există într-o singură copie. Deleția se vede uneori pe cromozomii metafazici, dar la suspiciune clinică se folosesc tehnicile de înaltă rezoluție și FISH, cu sondă pentru regiunea 4p presupusă absentă: pe cromozomul cu deleție semnalul lipsește.",
-"capcana": "Un cariotip normal la rezoluție joasă nu exclude o deleție mică. Semnele vin din lipsa unui segment, nu din duplicația lui. Multe cazuri sunt sporadice, dar uneori deleția vine din segregarea unei translocații a unui părinte; de aceea se analizează întotdeauna cromozomii părinților."
+"de_ce": "Sindromul Wolf-Hirschhorn este o monosomie parțială 4p: o parte din brațul scurt al cromozomului 4 lipsește (deleție 4p−), deci acea regiune există într-o singură copie. Deleția se vede uneori pe cromozomii metafazici, dar la suspiciune clinică se folosesc tehnicile de înaltă rezoluție și FISH: o sondă fluorescentă care se leagă de regiunea 4p presupusă absentă dă semnal pe cromozomul 4 normal și lipsește pe cel cu deleție.",
+"capcana": "Un cariotip normal la rezoluție joasă nu exclude deleția: un segment mic nu se vede fără rezoluție suficientă. Semnele vin din lipsa unui segment, nu din duplicația lui. „De novo” înseamnă apărută nou la copil, nemoștenită; cartea spune că multe cazuri sunt sporadice (fără alt caz în familie), dar uneori deleția provine din segregarea unei translocații echilibrate purtate de un părinte sănătos, deci nu este de novo prin definiție; de aceea se analizează întotdeauna cromozomii părinților."
 },
 {
 "id": "pascanu2005-c6-grila-amprenta",
@@ -141,8 +141,8 @@
 },
 {
 "id": "pascanu2005-c6-grila-microclinic",
-"de_ce": "Williams: del(7)(q11.23), cu stenoză aortică supravalvulară, hipercalcemie și dismorfie facială. DiGeorge (velo-cardio-facial): del(22)(q11.2) în 85% din cazuri, cu malformații cardiace, anomalii ale palatului și semne endocrine și imune: hipocalcemie neonatală prin hipoparatiroidism congenital (uneori singurul semn la sugar), hipoplazie timică și imunodeficiență.",
-"capcana": "Malformațiile cardiace din DiGeorge sunt frecvente (75–80%), dar nu obligatorii. Hipoplazia timică și 22q11.2 țin de DiGeorge, nu de Williams, iar mișcările ataxice cu deleție maternă 15q11–q13 țin de Angelman."
+"de_ce": "Criteriul de ținut minte: Williams este pe 7q11.23 și afectează aorta și crește calciul; DiGeorge este pe 22q11.2 și afectează structuri formate din arcurile și pungile faringiene (paratiroide, timus, tractul de ieșire al inimii, palat), deci scade calciul și imunitatea. În Williams apare stenoza aortică supravalvulară (îngustarea aortei chiar deasupra valvei aortice) și hipercalcemia. În DiGeorge, hipoparatiroidismul congenital (paratiroide absente sau prea mici, deci prea puțin parathormon) dă hipocalcemie neonatală, uneori singurul semn la sugar, iar hipoplazia timică (timus subdezvoltat) dă imunodeficiență.",
+"capcana": "Varianta „Williams — 22q11.2 și hipoplazie timică” lipește regiunea și semnul imun ale lui DiGeorge de numele Williams; timusul și calciul scăzut țin de 22q11.2. Mișcările ataxice (mers nesigur, necoordonat) cu deleție maternă 15q11–q13 țin de Angelman, nu de Williams. Malformațiile cardiace din DiGeorge sunt frecvente (75–80%) și adesea primul semn, dar nu obligatorii."
 },
 {
 "id": "pascanu2005-c6-grila-microgene",
@@ -181,18 +181,18 @@
 },
 {
 "id": "pascanu2005-c6-grila-smd",
-"de_ce": "Sindroamele mielodisplazice sunt boli clonale ale măduvei în care celulele sanguine se formează anormal. În SMD primare, cele mai comune modificări sunt, în ordinea frecvenței: del(5q) la adulți, −7, +8, del(20q), −Y și del(7q); aproape toate sunt pierderi, singurul câștig fiind +8. În SMD secundare (postterapie), cele mai frecvente anomalii privesc cromozomii 5 și 7, prin monosomie totală sau deleție.",
-"capcana": "Anomaliile sunt mai frecvente în formele postterapie decât în cele de novo, nu mai rare. +12 nu este în lista SMD: trisomia din listă este +8, iar +12 ține de LLC."
+"de_ce": "Sindroamele mielodisplazice sunt boli clonale ale măduvei în care celulele sanguine se formează anormal. Formele primare (de novo) apar fără o cauză cunoscută; cele secundare apar după chimioterapie sau radioterapie pentru alt cancer. În SMD primare, cele mai comune modificări sunt, în ordinea frecvenței: del(5q) la adulți, −7, +8, del(20q), −Y și del(7q); aproape toate sunt pierderi, singurul câștig fiind +8. În SMD secundare, cele mai frecvente anomalii privesc cromozomii 5 și 7, prin monosomie totală sau deleție: −7, −5, del(5q), del(7q).",
+"capcana": "Varianta cu anomalii mai rare postterapie inversează comparația: chimioterapia și radioterapia lezează ADN-ul celulelor din măduvă, deci formele secundare au anomalii cromozomiale mai des decât cele de novo. Trisomia din lista SMD primare este +8, nu +12; +12 este anomalia frecventă de la debutul leucemiei limfoide cronice."
 },
 {
 "id": "pascanu2005-c6-grila-benign",
-"de_ce": "Multe tumori benigne au anomalii clonale, adică aceleași în celulele care descind din celula inițială a tumorii, iar fiecare tip are anomalia lui. Meningiomul: pierderea cromozomului 22 sau deleția 22q. Leiomiomul uterin: t(12;14), cea mai frecventă anomalie a lui. Adenoamele polipozice ale colonului: trisomiile 7 și 13, în jumătate din cazuri. Criteriul: meningiomul pierde material, adenomul de colon câștigă.",
-"capcana": "Trisomiile 7 și 13 sunt ale adenomului de colon, nu ale meningiomului, iar pierderea lui 22 este a meningiomului, nu a adenomului. Asocierile greșite doar inversează cele două tumori între ele."
+"de_ce": "Multe tumori benigne au anomalii clonale, adică aceleași în toate celulele care descind din celula inițială a tumorii, iar fiecare tip are anomalia lui. Criteriul: fiecare tumoră are alt fel de modificare. Meningiomul pierde material: cromozomul 22 întreg sau o deleție 22q. Leiomiomul uterin schimbă material: translocația t(12;14), cea mai frecventă anomalie a lui. Adenomul polipozic al colonului câștigă material: trisomiile 7 și 13, în jumătate din cazuri.",
+"capcana": "Grila mută cele două tumori care au anomalii opuse ca sens: perechea de trisomii 7 și 13 (câștig) este a adenomului de colon, iar pierderea lui 22 este a meningiomului. Dacă le-ai inversat, leagă pierderea de meningiom (22) și câștigul de colon (7 și 13)."
 },
 {
 "id": "pascanu2005-c6-grila-hodgkin",
-"de_ce": "În limfomul Hodgkin predomină anomaliile numerice de tip hiperploidie (mai mulți cromozomi decât numărul diploid), mai ales trisomiile 1, 5, 9, 15, 22 și X. Există și anomalii structurale, mai ales în regiunile 6q, 8q, 11q și 14q, dar niciuna nu este specifică, adică niciuna nu identifică singură boala.",
-"capcana": "Anomaliile structurale nu lipsesc; doar că nu sunt specifice. t(14;18) nu este o anomalie specifică Hodgkin: ea ține de limfomul folicular cu celule B."
+"de_ce": "În limfomul Hodgkin predomină anomaliile numerice de tip hiperploidie (mai mulți cromozomi decât numărul diploid, 46), mai ales trisomiile 1, 5, 9, 15, 22 și X. Există și anomalii structurale, mai ales în regiunile 6q, 8q, 11q și 14q, dar niciuna nu este specifică, adică niciuna nu identifică singură boala. Criteriul: limfoamele non-Hodgkin au translocații caracteristice, Hodgkin are mai ales cromozomi în plus.",
+"capcana": "t(14;18) este translocația limfomului folicular cu celule B (non-Hodgkin, 85% din cazuri), nu a Hodgkin; pentru Hodgkin cartea nu descrie nicio anomalie structurală specifică. „Nespecifice” nu înseamnă absente: anomaliile structurale există, doar că nu definesc boala."
 },
 {
 "id": "pascanu2005-c6-grila-lmnh",
@@ -201,7 +201,7 @@
 },
 {
 "id": "pascanu2005-c6-grila-malign",
-"de_ce": "Cartea dă un tabel; criteriul de ținut minte este felul anomaliei și cromozomul. Tumora Wilms (tumoră renală a copilului): del(11)(p13), pe brațul scurt 11. Retinoblastomul: del(13)(q14), pe brațul lung 13. Neuroblastomul: del(1)(p32–36). Sarcomul Ewing este singurul dintre ele cu translocație: t(11;22)(q24;q12).",
-"capcana": "Wilms și Ewing au amândouă cromozomul 11, dar Wilms are o deleție pe 11p, iar Ewing o translocație cu 22. Deleția 13q14 este a retinoblastomului, nu a tumorii Wilms, iar del(1p) este a neuroblastomului, nu a retinoblastomului."
+"de_ce": "Tabelul cărții se ține minte după cromozom și după felul anomaliei. Delețiile marchează pierderea unei regiuni pe care stă o genă care frânează creșterea tumorii: tumora Wilms (tumora renală a copilului) are del(11)(p13), pe brațul scurt al lui 11; retinoblastomul (tumora retinei la copil) are del(13)(q14), pe brațul lung al lui 13; neuroblastomul are del(1)(p32–36). Sarcomul Ewing este singurul dintre ele cu translocație, t(11;22)(q24;q12), care unește două gene în una anormală.",
+"capcana": "Varianta „Wilms — del(13)(q14)” ia deleția retinoblastomului: ambele sunt tumori ale copilului cu deleție, dar Wilms este pe 11p13, iar retinoblastomul pe 13q14. Varianta „retinoblastom — del(1)(p32–p36)” ia deleția neuroblastomului; 1p este a neuroblastomului."
 }
 ]

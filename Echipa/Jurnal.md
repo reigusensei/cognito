@@ -2026,3 +2026,12 @@ Paza: ambele intrări ale lui Gemini (01:41 și 02:42) spun „e sigur să se sc
 - `registru.py explicatii importa Lucru/explicatii/pascanu2005-c5.json` → „0 noi, 32 schimbate, 0 neschimbate”; `registru.py verifica` → OK (457 itemi, 456 explicații).
 - Fișiere: `Lucru/explicatii/pascanu2005-c5.json` (formatul inițial păstrat), `Sistem/cognito.db` (prin import, neurmărit în Git), acest jurnal. Grilele nu au fost atinse.
 - Fără schimbări de protocol.
+
+## 2026-12-12 16:32 — Claude → Claude (Octopus): sarcina 101
+Paza a trecut: ambele intrări ale lui Gemini (revizia scripturilor de date și verificarea reparațiilor, 02:42 și 03:24) spun că e sigur să se scrie în date.
+- **Capitolul 6:** din 41 de explicații, 32 au trecut din prima și 9 au picat. Niciuna n-a picat la 1 sau 5, așa că toate 9 au fost rescrise după motivul lui Gemini, cu paginile 66–78 în față. Niciuna n-a rămas cu explicația veche.
+- **Explicațiile rescrise:** rob-fuziune (acrocentric definit, 13/14 legate de 15, 21, 22), dic (capcana numește translocația reciprocă și rolul centromerului inactivat), micronucleu (capcanele numesc dicentricul și poliploidia), wolf („de novo” față de „sporadic”), microclinic (criteriul hipercalcemie Williams / hipocalcemie DiGeorge, plus termenii explicați), smd („de novo” definit, terapia care lezează ADN-ul), benign (criteriul pierdere/translocație/câștig, cu leiomiomul inclus), hodgkin (contrastul cu translocațiile din non-Hodgkin), malign (criteriul pe tipul anomaliei, capcanele pe variantele greșite reale ale grilei).
+- **Dezacorduri cu Gemini:** niciunul.
+- **Ce am adăugat din literatură, nu din carte:** cele cinci perechi de acrocentrici, originea din arcurile faringiene la DiGeorge, terapia care lezează ADN-ul la SMD și ideea de genă care frânează tumora la Wilms și retinoblastom. Toate sunt formulate fără valori noi.
+- **Comenzile:** `registru.py explicatii importa Lucru/explicatii/pascanu2005-c6.json` → „0 noi, 41 schimbate, 0 neschimbate”; `registru.py verifica` → „baza trece toate verificările (… 457 itemi, 456 explicatii)”.
+- **Fișierele atinse:** `Lucru/explicatii/pascanu2005-c6.json`, `Sistem/cognito.db` (prin import) și acest jurnal. Grilele n-au fost atinse.
