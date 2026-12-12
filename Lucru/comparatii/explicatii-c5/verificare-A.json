@@ -1,0 +1,218 @@
+[
+  {
+    "id": "pascanu2005-c5-g01",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "Mozaicul este limitat la o singură linie cu anomalie, deși același capitol dă exemplul 45,X/46,XX/47,XXX, cu două linii anormale."
+  },
+  {
+    "id": "pascanu2005-c5-g02",
+    "trece": true,
+    "pica": [],
+    "motiv": "Calculează cele două estimări cu numitorii potriviți și arată inclusiv cât ar rezulta pentru 1.500 de fete."
+  },
+  {
+    "id": "pascanu2005-c5-g03",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "Explicația rezervă al doilea X liniei normale, deși mozaicul 45,X/46,XX/47,XXX de pe pagină include și o linie anormală cu mai mulți X."
+  },
+  {
+    "id": "pascanu2005-c5-g04",
+    "trece": true,
+    "pica": [],
+    "motiv": "Deosebește numărul de linii de structura cromozomului și explică explicit ce arată bara oblică și de ce inelul nu definește mozaicul."
+  },
+  {
+    "id": "pascanu2005-c5-g05",
+    "trece": true,
+    "pica": [],
+    "motiv": "Definește autozomii și heterozomii, explică formula și arată ce contribuție paternă ar cere răspunsurile greșite."
+  },
+  {
+    "id": "pascanu2005-c5-g06",
+    "trece": true,
+    "pica": [],
+    "motiv": "Explică notația Xp și Xq, leagă talia de SHOX și atribuie corect asocierile din carte celor două brațe."
+  },
+  {
+    "id": "pascanu2005-c5-g07",
+    "trece": true,
+    "pica": [],
+    "motiv": "Deosebește semnul cardinal de anomaliile inconstante și explică de ce tabloul ovarian nu sugerează pubertate precoce."
+  },
+  {
+    "id": "pascanu2005-c5-g08",
+    "trece": true,
+    "pica": [],
+    "motiv": "Leagă celulele germinale și foliculii de funcția ovariană, semnele pubertare și profilul hormonal, cu explicația creșterii gonadotropinelor."
+  },
+  {
+    "id": "pascanu2005-c5-g09",
+    "trece": false,
+    "pica": [
+      3
+    ],
+    "motiv": "Arată că inteligența globală și aptitudinile specifice pot diferi, dar lasă neexplicate percepția spațială și abstractizarea."
+  },
+  {
+    "id": "pascanu2005-c5-g10",
+    "trece": true,
+    "pica": [],
+    "motiv": "Explică ordinea tratamentelor prin efectul estrogenilor asupra cartilajelor de creștere și precizează când apar manifestările din grilă."
+  },
+  {
+    "id": "pascanu2005-c5-g11",
+    "trece": true,
+    "pica": [],
+    "motiv": "Explică de ce ecografia ridică suspiciunea, de ce se cultivă celule și ce măsoară fiecare investigație propusă."
+  },
+  {
+    "id": "pascanu2005-c5-g12",
+    "trece": false,
+    "pica": [
+      3
+    ],
+    "motiv": "Identifică bine indiciile pentru Noonan, dar nu explică ce înseamnă disgenezia gonadală, unul dintre cele două criterii diferențiale."
+  },
+  {
+    "id": "pascanu2005-c5-g13",
+    "trece": false,
+    "pica": [
+      1,
+      6
+    ],
+    "motiv": "Atribuie paginii apariția ambelor numărători inclusiv în forma omogenă, deși pagina nu le repartizează pe forme, iar regula enunțată chiar în explicație dă doi corpusculi pentru celula 47,XXX."
+  },
+  {
+    "id": "pascanu2005-c5-g14",
+    "trece": true,
+    "pica": [],
+    "motiv": "Urmărește cei doi cromozomi materni prin ambele diviziuni și arată ce ajunge în zigot în fiecare caz."
+  },
+  {
+    "id": "pascanu2005-c5-g15",
+    "trece": true,
+    "pica": [],
+    "motiv": "Definește variabilitatea fenotipică și hipertelorismul și explică de ce semnele clinice nu stabilesc liniile celulare."
+  },
+  {
+    "id": "pascanu2005-c5-g16",
+    "trece": false,
+    "pica": [
+      4
+    ],
+    "motiv": "Separă tulburarea menstruală de sterilitate și fertilitatea de mozaic, dar răspunde la capcana sarcinii anterioare doar prin negare, fără distincția dintre concepție și menținerea sarcinii."
+  },
+  {
+    "id": "pascanu2005-c5-g17",
+    "trece": true,
+    "pica": [],
+    "motiv": "Definește incidența, arată cum se calculează fiecare limită și explică de ce numărul diagnosticelor poate fi mai mic."
+  },
+  {
+    "id": "pascanu2005-c5-g18",
+    "trece": true,
+    "pica": [],
+    "motiv": "Arată de ce zigotul pornește cu 47,XXY în primul caz și de ce o linie 46,XY poate persista după eroarea din al doilea."
+  },
+  {
+    "id": "pascanu2005-c5-g19",
+    "trece": true,
+    "pica": [],
+    "motiv": "Definește testele, citește fiecare linie și confruntă diferența de X cu toate interpretările greșite."
+  },
+  {
+    "id": "pascanu2005-c5-g20",
+    "trece": false,
+    "pica": [
+      3
+    ],
+    "motiv": "Explică disociația, dislexia și ginecomastia, dar folosește hialinizarea fără explicație exact acolo unde trebuie lămurită fermitatea testiculelor."
+  },
+  {
+    "id": "pascanu2005-c5-g21",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "Formulează valoarea ca strict sub jumătate, deși p. 56 spune că nu depășește jumătatea, și prezintă ca inevitabilă azoospermia pe care grila o cere interpretată ca posibilă."
+  },
+  {
+    "id": "pascanu2005-c5-g22",
+    "trece": true,
+    "pica": [],
+    "motiv": "Explică rolul gonadotropinelor, localizează cele două defecte și arată ce adaugă anosmia față de profilul hormonal."
+  },
+  {
+    "id": "pascanu2005-c5-g23",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "Transformă indicația de substituție pe durata vieții în afirmația că testiculul nu produce niciodată suficient testosteron, formulare pe care pagina nu o susține."
+  },
+  {
+    "id": "pascanu2005-c5-g24",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "Explică toate cazurile printr-o eroare la formarea gametului, deși p. 55 descrie și forma mozaic care apare prin eroare mitotică în embrion."
+  },
+  {
+    "id": "pascanu2005-c5-g25",
+    "trece": true,
+    "pica": [],
+    "motiv": "Folosește numărul corect de nou-născuți și explică de ce inteligența normală și lipsa semnelor constante nu exclud diagnosticul."
+  },
+  {
+    "id": "pascanu2005-c5-g26",
+    "trece": true,
+    "pica": [],
+    "motiv": "Urmărește cromozomii și cromatidele prin cele două diviziuni și verifică separat totalul de 47 și originea heterozomilor."
+  },
+  {
+    "id": "pascanu2005-c5-g27",
+    "trece": true,
+    "pica": [],
+    "motiv": "Distinge ce detectează testul Barr, ce sugerează cromatina Y și ce confirmă numărătoarea din cariotip."
+  },
+  {
+    "id": "pascanu2005-c5-g28",
+    "trece": true,
+    "pica": [],
+    "motiv": "Explică de ce manifestările sunt posibile independent de confirmarea citogenetică și definește acneea nodulochistică și sinostoza."
+  },
+  {
+    "id": "pascanu2005-c5-g29",
+    "trece": true,
+    "pica": [],
+    "motiv": "Distinge producția spermatozoizilor, fertilitatea și riscul cromozomial al descendenților și explică ce este azoospermia."
+  },
+  {
+    "id": "pascanu2005-c5-g30",
+    "trece": false,
+    "pica": [
+      1,
+      3
+    ],
+    "motiv": "Atribuie studiilor din carte recrutarea de la naștere, detaliu dat numai de scenariul grilei, iar această condiție intră greșit în definiția studiului prospectiv."
+  },
+  {
+    "id": "pascanu2005-c5-g31",
+    "trece": true,
+    "pica": [],
+    "motiv": "Arată că profilul testicular diferențiază cele două cazuri cu talie înaltă și că semnele comune cu Noonan nu confirmă Turner."
+  },
+  {
+    "id": "pascanu2005-c5-g32",
+    "trece": true,
+    "pica": [],
+    "motiv": "Calculează formulele din fiecare grup de celule și confruntă fiecare alternativă cu numărul de X și Y observat."
+  }
+]

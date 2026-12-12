@@ -1,0 +1,222 @@
+[
+  {
+    "id": "pascanu2005-c5-g01",
+    "trece": true,
+    "pica": [],
+    "motiv": "Leagă afectarea fertilității de dezvoltarea gonadelor și explică atât diferența de severitate, cât și criteriul care definește mozaicul."
+  },
+  {
+    "id": "pascanu2005-c5-g02",
+    "trece": true,
+    "pica": [],
+    "motiv": "Distinge fetele născute de embrionii cu monosomie și arată de unde vine eroarea de factor zece."
+  },
+  {
+    "id": "pascanu2005-c5-g03",
+    "trece": true,
+    "pica": [],
+    "motiv": "Explică prezența corpusculului Barr și de ce un rezultat redus lasă deschise două interpretări până la cariotip."
+  },
+  {
+    "id": "pascanu2005-c5-g04",
+    "trece": true,
+    "pica": [],
+    "motiv": "Leagă direct bara de liniile celulare și deleția sau inelul de structura unei singure copii a cromozomului."
+  },
+  {
+    "id": "pascanu2005-c5-g05",
+    "trece": false,
+    "pica": [
+      3
+    ],
+    "motiv": "Calculează corect 45,X, dar folosește autozomi și heterozomi fără să explice ce cromozomi intră în fiecare categorie."
+  },
+  {
+    "id": "pascanu2005-c5-g06",
+    "trece": true,
+    "pica": [],
+    "motiv": "Explică prin rolurile genelor de pe cele două brațe și precizează unde asocierea pentru examen este mai îngustă decât cea clinică."
+  },
+  {
+    "id": "pascanu2005-c5-g07",
+    "trece": true,
+    "pica": [],
+    "motiv": "Explică reperul de creștere, traduce semnele numite în grilă și deosebește pubertatea incompletă de cea precoce."
+  },
+  {
+    "id": "pascanu2005-c5-g08",
+    "trece": false,
+    "pica": [
+      1,
+      3
+    ],
+    "motiv": "Prezintă absența caracterelor sexuale secundare ca unică urmare, deși pagina include și hipodezvoltarea, și lasă termenul hipogonadism hipergonadotrop fără o glosă directă."
+  },
+  {
+    "id": "pascanu2005-c5-g09",
+    "trece": false,
+    "pica": [
+      3,
+      4
+    ],
+    "motiv": "Explică percepția spațială, dar lasă abstractizarea nedefinită și nu abordează în capcană confuzia dintre o dificultate spațială și o inteligență generală sub normal."
+  },
+  {
+    "id": "pascanu2005-c5-g10",
+    "trece": false,
+    "pica": [
+      3
+    ],
+    "motiv": "Explică ordinea tratamentelor, dar nu spune că peripubertar înseamnă în jurul pubertății, termen de care depinde alegerea etapei."
+  },
+  {
+    "id": "pascanu2005-c5-g11",
+    "trece": true,
+    "pica": [],
+    "motiv": "Distinge semnele cu mai multe cauze de dovada cromozomială și explică de ce analiza hormonală nu poate confirma diagnosticul."
+  },
+  {
+    "id": "pascanu2005-c5-g12",
+    "trece": true,
+    "pica": [],
+    "motiv": "Explică disgenezia gonadală și pune alături semnele comune și tipurile de malformații cardiace care orientează."
+  },
+  {
+    "id": "pascanu2005-c5-g13",
+    "trece": true,
+    "pica": [],
+    "motiv": "Aplică regula X minus unu la fiecare linie și arată de ce pozitivitatea testului diferă de identificarea unui mozaic prin cariotip."
+  },
+  {
+    "id": "pascanu2005-c5-g14",
+    "trece": false,
+    "pica": [
+      3
+    ],
+    "motiv": "Descrie traseul corect, dar folosește omologi și cromatide surori fără să spună ce reprezintă în această diviziune."
+  },
+  {
+    "id": "pascanu2005-c5-g15",
+    "trece": false,
+    "pica": [
+      3
+    ],
+    "motiv": "Explică hipertelorismul, dar nu spune direct ce înseamnă fenotip polimorf pentru variația semnelor de la o pacientă la alta."
+  },
+  {
+    "id": "pascanu2005-c5-g16",
+    "trece": false,
+    "pica": [
+      4
+    ],
+    "motiv": "Dă concluzia corectă, dar nu explică de ce un ciclu neregulat nu dovedește sterilitatea sau de ce o concepție anterioară nu exclude o pierdere ulterioară."
+  },
+  {
+    "id": "pascanu2005-c5-g17",
+    "trece": true,
+    "pica": [],
+    "motiv": "Aplică raportul doar băieților și distinge toate cazurile estimate de cazurile depistate clinic."
+  },
+  {
+    "id": "pascanu2005-c5-g18",
+    "trece": true,
+    "pica": [],
+    "motiv": "Distinge o eroare prezentă în gamet de una apărută în embrion și explică de ce rezultă două linii."
+  },
+  {
+    "id": "pascanu2005-c5-g19",
+    "trece": false,
+    "pica": [
+      4
+    ],
+    "motiv": "Precizează în «De ce» că ambele linii au un singur Y, dar omite din «Capcana» confuzia plauzibilă dintre un X și un Y suplimentar."
+  },
+  {
+    "id": "pascanu2005-c5-g20",
+    "trece": true,
+    "pica": [],
+    "motiv": "Definește hialinizarea, leagă modificarea tubilor de aspectul testiculelor și explică de ce celelalte semne pot fi prezente sau absente."
+  },
+  {
+    "id": "pascanu2005-c5-g21",
+    "trece": true,
+    "pica": [],
+    "motiv": "Separă producția de testosteron de cea de spermatozoizi și explică de ce semnalele hipofizare cresc când producția testiculară scade."
+  },
+  {
+    "id": "pascanu2005-c5-g22",
+    "trece": true,
+    "pica": [],
+    "motiv": "Folosește nivelul semnalului hipofizar pentru a localiza defectul și precizează ce indiciu orientează spre Kallmann."
+  },
+  {
+    "id": "pascanu2005-c5-g23",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "Afirmă că testosteronul este insuficient pe toată durata vieții, deși pagina dă durata tratamentului și descrie nivelul hormonal la adulți."
+  },
+  {
+    "id": "pascanu2005-c5-g24",
+    "trece": true,
+    "pica": [],
+    "motiv": "Deosebește recurența în aceeași familie de proporția cazurilor asociate vârstei materne și include originea mitotică posibilă."
+  },
+  {
+    "id": "pascanu2005-c5-g25",
+    "trece": true,
+    "pica": [],
+    "motiv": "Calculează două cazuri din numitorul corect și arată de ce aspectul clinic obișnuit poate întârzia cariotipul."
+  },
+  {
+    "id": "pascanu2005-c5-g26",
+    "trece": true,
+    "pica": [],
+    "motiv": "Identifică separarea eșuată a celor două cromatide Y și arată de ce gametul XY ar da alt zigot."
+  },
+  {
+    "id": "pascanu2005-c5-g27",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "Transformă rezultatul Y pozitiv descris la 47,XYY în regula că orice test negativ ar însemna absența cromozomului Y, deducție pe care pagina nu o susține."
+  },
+  {
+    "id": "pascanu2005-c5-g28",
+    "trece": true,
+    "pica": [],
+    "motiv": "Explică variabilitatea semnelor, definește manifestările mai puțin familiare și tratează explicit absența acneei."
+  },
+  {
+    "id": "pascanu2005-c5-g29",
+    "trece": false,
+    "pica": [
+      3
+    ],
+    "motiv": "Folosește azoospermie pentru a explica principala capcană, fără să spună că termenul înseamnă absența spermatozoizilor din ejaculat."
+  },
+  {
+    "id": "pascanu2005-c5-g30",
+    "trece": false,
+    "pica": [
+      3
+    ],
+    "motiv": "Explică bine selecția și comparatorul, dar folosește recrutarea de la naștere ca glosă pentru prospectiv, când termenul înseamnă urmărire înainte în timp de la includere."
+  },
+  {
+    "id": "pascanu2005-c5-g31",
+    "trece": false,
+    "pica": [
+      2
+    ],
+    "motiv": "Enumeră tablourile și arată că talia înaltă este comună, dar nu explică de ce profilul testicular și hormonal din cazul II este distinctiv."
+  },
+  {
+    "id": "pascanu2005-c5-g32",
+    "trece": true,
+    "pica": [],
+    "motiv": "Explică atât regula de scriere a celor două linii, cât și ce numărătoare greșită ar produce fiecare dintre formulele alternative."
+  }
+]

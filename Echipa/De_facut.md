@@ -89,6 +89,12 @@ Rămân în afara închiderii, pentru după aplicație, dacă Andrei e de acord:
 
 **12.12, 16:12 (Andrei: „da”).** Bănescu e conținut și trece la firul 3; nu pornește acum. Firul 1 se închide pe lucrările de sistem, fără proba „un capitol real, fără intervenție”, care rămâne neprobată până la primul capitol produs în firul 3. Sarcina 115 e închisă din 12.12, 02:34 („după firul 1”): la reluarea conținutului se scrie din nou, cu alt număr. Din lista de închidere a firului 1 mai rămân: rotirea jurnalului (154, în lucru; prima rotire reală, după ce Andrei vede raportul), rezultatul măsurătorii de model (152) și decizia lui Andrei despre tabelul de modele.
 
+**12.12, 16:40 — coada s-a golit (rămâne doar modelul local).** Explicațiile rescrise sunt importate pentru toate capitolele din Pașcanu (ultimele: 89–113, câte 1–2 minute). Rotirea jurnalului (154) e făcută și probată pe copii (201 probe); pe jurnalul adevărat n-a rulat: prima rotire (`dirijor.py roteste-jurnalul --proba`, apoi fără) și cele două rânduri de protocol (capul jurnalului, `AGENTS.md`) așteaptă ca Andrei să vadă raportul.
+
+**Măsurătoarea de model pentru scrierea explicațiilor (151–152; capitolul 5, 32 de grile, verificator orb: Codex).** Opus: 21 din 32 trec toate cele șase întrebări, 7 picate la corectitudine, 4 la termenul decisiv; 747 k tokeni, 5,0 minute. Sonnet: 19 din 32, 3 picate la corectitudine, 8 la termenul decisiv; 402 k tokeni, 2,4 minute. „Mai bună”: Opus de 12 ori, Sonnet de 9, la fel de 11. Limite: un singur capitol, un singur judecător; diferențele sunt mici. Propunerea lui Octopus, de hotărât de Andrei: felul `explicatii` trece pe Sonnet în `modele.json` (jumătate din tokeni și din timp, calitate apropiată, cu verificarea de la alt furnizor păstrată); codul rămâne pe Opus. Tabelul nu e schimbat.
+
+**De hotărât, din aceeași măsurătoare (firul 3).** Pe rescrierea lui Opus, Codex a găsit 7 explicații cu probleme de corectitudine, iar Gemini, pe același text, 2. Cinci dintre ele (c5: g03, g13, g21, g24, g30) n-au fost semnalate de Gemini, deci n-au fost îndreptate la import și sunt acum în aplicație. Nu e stabilit cine are dreptate (Codex poate fi prea sever). Propunere: Claude le confruntă cu pagina și le îndreaptă pe cele limpezi; apoi Andrei hotărăște dacă Codex mai verifică o dată, ca al doilea judecător, și celelalte capitole (estimat: circa 8 M tokeni Codex, 4 ore).
+
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
 
