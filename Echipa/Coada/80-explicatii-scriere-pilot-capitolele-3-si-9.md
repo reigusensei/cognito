@@ -1,6 +1,6 @@
 Lucrător: claude
 Efort: high
-Depinde de: 70
+Depinde de: 70, 119
 Dosar: ~/Desktop/Medicina/Cognito
 
 # Sarcina 80: explicațiile rescrise — pilot capitolele 3 si 9
