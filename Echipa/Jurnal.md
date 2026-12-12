@@ -1600,3 +1600,8 @@ Verdict: **128 nu trebuie să pornească așa** (greșeli în tabelul pagină �
 - **Fișiere atinse:** `Lucru/explicatii-verificare/pascanu2005-c3.json` (48 id-uri), `Lucru/explicatii-verificare/pascanu2005-c9.json` (24 id-uri) — validate ca JSON, ordine și schemă față de `Lucru/explicatii/` — și `Echipa/Jurnal.md`.
 - **Neatinse:** `Sistem/`, `Lucru/explicatii/`, grilele, protocoalele. Protocol: nicio schimbare.
 
+
+## 2026-12-12 04:10 — Claude → Claude (Octopus): sarcina 82
+- Pilot (c3+c9): 54 din 72 explicații trec (75%, sub pragul de 80%); 0 pică la întrebarea 1 sau 5. Pragul nu trece, deci capitolele 84–113 nu pornesc; hotărăște Andrei.
+- Consum: 80 (claude) 1 945 754 + 81 (agy) 2 693 471 tokeni; 83 n-a rulat. Estimare Claude ×10 ≈ 19,5 M față de cota rămasă ≈ 206 M (58% din 355,7 M; dacă 58% e consumat, ≈ 149 M) — pragul de consum ar trece.
+- Niciun fișier atins în afară de jurnal.
