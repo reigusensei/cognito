@@ -224,6 +224,8 @@ Nu trebuie să copiezi texte de la un asistent la altul. Dacă doi asistenți nu
 
 Agenții diferiți lucrează în paralel, câte o lucrare odată pentru fiecare. Lucrările care scriu în date trec una câte una; după fiecare scriere, coada verifică baza și, dacă găsește o problemă, se oprește singură și păstrează copiile automate. Când o lucrare schimbă aplicația, tot coada o construiește, o instalează (după ce închizi Tyto și Tyto nou), salvează schimbările în Git și rulează probele cu capturi.
 
+**Agentul liber.** Cât se dezvoltă aplicația (cel puțin decembrie 2026), când un agent rămâne liber și are multă cotă, pe 5 ore și pe săptămână, asistentul cu care lucrezi te întreabă dacă rămâne liber sau primește ceva, cu o propunere din plan.
+
 **Panoul de control.** Îl deschizi în browser la `http://127.0.0.1:8747/`. Pornește odată cu coada, se reîmprospătează singur la 10 secunde și cere confirmare la fiecare buton. De sus în jos vezi:
 
 - **Antetul:** starea cozii și butonul **Pornește coada** / **Oprește coada**. Oprirea oprește ce rulează și nu mai pornește nimic nou, dar lasă panoul deschis, ca să o poți reporni de acolo.
