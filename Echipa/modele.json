@@ -81,7 +81,7 @@
   "agent_liber": {
     "despre": "Agentul liber de atâtea minute, cu cota rămasă (%) peste ambele praguri, e anunțat o dată.",
     "minute": 5,
-    "sesiune": 50,
-    "saptamana": 30
+    "sesiune": 15,
+    "saptamana": 10
   }
 }
