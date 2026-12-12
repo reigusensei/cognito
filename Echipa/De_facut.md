@@ -113,6 +113,8 @@ Rămân în afara închiderii, pentru după aplicație, dacă Andrei e de acord:
 
 **Corectitudinea explicațiilor, până la 18:11 (Codex, al doilea verificator).** Semnalate: capitolul 1, 18 din 90; capitolele 2–3, 25 din 96; capitolele 4 și 6, 16 din 97; capitolele 7–9, 21 din 58. În total 80 din 341 (23%); capitolele 10–13 în lucru. Arbitrajul cu pagina (167–172, Claude) începe după lucrarea 159. Modelul local a terminat ultimul lot (139) și nu mai are nimic în coadă.
 
+**12.12, 18:14 (Andrei: „da”).** Jurnalul: fără rotire automată; arhivare doar la cerere, din buton (panou și MCP), când coada e goală și nimeni nu scrie. Sarcina 160 (nepornită) e schimbată: butonul de arhivare se construiește oricum, veghea nu mai rotește singură, rotirea refuză și când jurnalul s-a schimbat în ultimele 2 minute; în plus, serverul MCP Cognito primește modul „doar citire” pentru Codex și pentru sesiunile Claude Code din coadă, ca regula „Pornirile” să fie ținută și de unealtă. După ea, Octopus aplică rândurile de protocol (capul jurnalului: arhiva la cerere, titlul după un rând gol, subtitlurile din corp cu `###`; excepția din `AGENTS.md`).
+
 ## Firul 2 · Aplicația
 **Se închide când:** Tyto nou e singura aplicație și Andrei face 20 de grile la rând fără nicio semnalare nouă despre citit.
 
