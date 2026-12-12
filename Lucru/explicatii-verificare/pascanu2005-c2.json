@@ -1,0 +1,290 @@
+[
+  {
+    "id": "pascanu2005:c2:g001",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g002",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g003",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g004",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g005",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g006",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g007",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g008",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g009",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g010",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g011",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g012",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g013",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g014",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g015",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g016",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g017",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g018",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g019",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g020",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g021",
+    "trece": false,
+    "pica": [2, 4],
+    "motiv": "„De ce” doar înșiră etapele și volumele fără a explica de ce fixarea cere un volum mare (4 ml, pentru fixare și spălări repetate), iar resuspendarea finală un volum mic (0,5 ml, pentru o suspensie concentrată la picurarea pe lamă); pentru varianta cu volumele inversate, „Capcana” spune doar că inversate nu corespund etapelor, fără criteriul practic."
+  },
+  {
+    "id": "pascanu2005:c2:g022",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g023",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g024",
+    "trece": false,
+    "pica": [4],
+    "motiv": "„Capcana” descrie doar aritmetic că intervalul 7,2–7,8 este deplasat în sus și că 7,2 e limita superioară din carte, fără a numi confuzia reală (pH-ul fiziologic ușor alcalin al sângelui, ~7,4, față de intervalul neutru 6,8–7,2 cerut de carte)."
+  },
+  {
+    "id": "pascanu2005:c2:g025",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g026",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g027",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g028",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g029",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g030",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g031",
+    "trece": false,
+    "pica": [3, 4],
+    "motiv": "Diferența dintre varianta corectă și cea cu „secvența identică” depinde de complementaritate, dar explicația nu lămurește ce înseamnă secvențe complementare (perechi opuse A–T, G–C) și de ce două secvențe identice nu se pot împerechea."
+  },
+  {
+    "id": "pascanu2005:c2:g032",
+    "trece": false,
+    "pica": [4],
+    "motiv": "„Capcana” descrie doar cum au fost construiți distractorii (schimbă ordinul de mărime, înjumătățesc sau dublează valoarea din carte), fără a numi o confuzie reală sau un reper care să ferească studentul de alegerea lor."
+  },
+  {
+    "id": "pascanu2005:c2:g033",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g034",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g035",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g036",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g037",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g038",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g039",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g040",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g041",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g042",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g043",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g044",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g045",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g046",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  },
+  {
+    "id": "pascanu2005:c2:g047",
+    "trece": false,
+    "pica": [2, 4, 6],
+    "motiv": "„De ce” doar repetă variantele corecte (cele trei criterii și exemplele lor) fără să explice de ce sunt independente (țin de etape diferite ale preparării), „Capcana” nu lămurește de ce dispersia mai mare nu dă o claritate mai bună (excesul chiar strică claritatea), iar studentul care a greșit nu primește mecanismul care să-i explice eroarea."
+  },
+  {
+    "id": "pascanu2005:c2:g048",
+    "trece": true,
+    "pica": [],
+    "motiv": ""
+  }
+]
