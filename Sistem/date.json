@@ -28,19 +28,38 @@
     "17": "FISH: principiul, sondele, indicațiile",
     "18a": "CGH și array-CGH",
     "18b": "SNP-array; citogenetica clasică față de cea moleculară",
-    "35": "Cromozomul: autozomi și heterozomi, 2n și n",
-    "50": "Mutațiile: definiție și clasificare",
-    "39": "Telomerele și telomeraza",
-    "48": "Bolile genetice: impactul și clasificarea — memorare",
     "33b": "Compensarea de doză și ipoteza Lyon",
     "34": "Cromatina X și cromatina Y",
-    "42": "Genotipul: homozigot, heterozigot, dominant, recesiv, codominant; înlănțuirea",
-    "46": "Ereditatea, variabilitatea, genotipul și fenotipul",
+    "35": "Cromozomul: autozomi și heterozomi, 2n și n",
     "41": "Gena: definiția clasică și actuală, locusul, alelele",
-    "47": "Clasificarea etiopatogenică a bolilor și determinismul caracterelor",
-    "26": "ARN-ul: structura și tipurile",
-    "28b": "Denaturarea, renaturarea și hibridizarea",
-    "43": "Structura genei: regiunea centrală (exoni, introni, UTR)"
+    "50": "Mutațiile: definiție și clasificare",
+    "51": "Sindromul Turner: cariotipurile, mecanismul și semnele",
+    "52": "Trisomia X și celelalte polisomii X; sindromul Klinefelter",
+    "53": "Sindromul XYY; corelația dintre numărul heterozomilor și fenotip",
+    "54": "Ruperea și refacerea: anomaliile echilibrate și neechilibrate",
+    "55": "Anomaliile unui singur cromozom: delețiile, cromozomii inelari, duplicațiile, inversiile, izocromozomii, cromozomii marker",
+    "56": "Translocațiile reciproce și robertsoniene; inserțiile; segregarea la purtător",
+    "57": "Anomaliile cromatidice și cromozomii dicentrici",
+    "58": "Sindroamele prin deleție și microdeleție: Cri du chat, anti-Down, Wolf-Hirschhorn, sindroamele cu microdeleții — memorare",
+    "59": "Modificările citogenetice în cancer: leucemiile, limfoamele, tumorile solide — memorare",
+    "60": "Nomenclatura: formula cariotipului, regiunile și benzile, scrierea anomaliilor",
+    "61": "Evidențierea cromatinei X și Y: tehnicile pe frotiu bucal și pe neutrofile, relația dintre numărul cromozomilor X și corpusculii Barr, indicațiile și limitele testului",
+    "62": "Ancheta familială și reprezentarea grafică a arborelui",
+    "63": "Transmiterea autozomal dominantă și autozomal recesivă",
+    "64": "Ereditatea legată de X, dominantă și recesivă; transmiterea holandrică",
+    "65": "Citirea arborelui și calculul riscului (aplicațiile)",
+    "66": "Sistemele de grup sanguin AB0 și Rh: alelele, genotipurile, incompatibilitățile",
+    "67": "Sistemele MNSs și Xg; grupele din secreții, serice și enzimatice; sensibilitatea gustativă — memorare",
+    "68": "Grupele tisulare: sistemul HLA",
+    "69": "PCR și Southern blotting",
+    "70": "Sondele ASO, microarray și RFLP",
+    "71": "Analiza mutațiilor în gene necunoscute: SSCP și clivarea chimică",
+    "72": "Diagnosticul ADN indirect: analiza de înlănțuire",
+    "73": "Secvențierea (enzimatică și chimică), cartografierea, identificarea genelor, studiul ARN-ului",
+    "74": "Screeningul prenatal: triplul test, alfa-fetoproteina, ecografia de rutină",
+    "75": "Tehnicile de diagnostic prenatal: ecografia de nivelul II, amniocenteza, biopsia vilozităților coriale, cordocenteza, fetoscopia, diagnosticul preimplantatoriu, celulele fetale din sângele matern",
+    "76": "Sfatul genetic și riscul de recurență",
+    "78": "Tratamentul bolilor lizozomale: Gaucher, Fabry, mucopolizaharidoza I, Pompe — memorare"
    },
    "itemi": [
     {
@@ -514,196 +533,6 @@
      "leg": "t:mitoza"
     },
     {
-     "id": "gen-lp12-6a-01",
-     "modul": "6a",
-     "titlu_modul": "Erorile mitozei: nondisjuncția, întârzierea anafazică, mozaicul",
-     "tip": "valoare",
-     "intrebare": "Câte erori de distribuție a materialului genetic în mitoză dă caietul",
-     "raspuns": "5",
-     "variante": [
-      "3",
-      "4",
-      "6"
-     ],
-     "context": "Erorile de distribuție a materialului genetic în mitoză (caiet): nondisjuncția cromatidiană (celule 2n − 1 și 2n + 1); întârzierea anafazică (celule normale și 2n − 1); clivarea transversală a centromerului (izocromozomi, perfect metacentrici); mitoza multipolară (anomalii grave ale numărului de cromozomi); endoreduplicarea selectivă și endomitoza.",
-     "leg": "t:mitoza"
-    },
-    {
-     "id": "gen-lp12-6a-02",
-     "modul": "6a",
-     "titlu_modul": "Erorile mitozei: nondisjuncția, întârzierea anafazică, mozaicul",
-     "tip": "lista",
-     "intrebare": "Celulele rezultate din nondisjuncția cromatidiană în mitoză",
-     "raspuns": "2n + 1, 2n − 1",
-     "variante": [
-      "2n, 2n − 1",
-      "n + 1, n − 1",
-      "2n + 1, 2n"
-     ],
-     "context": "Erorile de distribuție a materialului genetic în mitoză (caiet): nondisjuncția cromatidiană (celule 2n − 1 și 2n + 1); întârzierea anafazică (celule normale și 2n − 1); clivarea transversală a centromerului (izocromozomi, perfect metacentrici); mitoza multipolară (anomalii grave ale numărului de cromozomi); endoreduplicarea selectivă și endomitoza.",
-     "leg": "t:nondisjunctie (cromatidiana)"
-    },
-    {
-     "id": "gen-lp12-6a-03",
-     "modul": "6a",
-     "titlu_modul": "Erorile mitozei: nondisjuncția, întârzierea anafazică, mozaicul",
-     "tip": "lista",
-     "intrebare": "Celulele rezultate din întârzierea anafazică în mitoză",
-     "raspuns": "2n, 2n − 1",
-     "variante": [
-      "2n + 1, 2n − 1",
-      "2n, 2n + 1",
-      "n, n − 1"
-     ],
-     "accepta": [
-      "normale, 2n − 1"
-     ],
-     "context": "Erorile de distribuție a materialului genetic în mitoză (caiet): nondisjuncția cromatidiană (celule 2n − 1 și 2n + 1); întârzierea anafazică (celule normale și 2n − 1); clivarea transversală a centromerului (izocromozomi, perfect metacentrici); mitoza multipolară (anomalii grave ale numărului de cromozomi); endoreduplicarea selectivă și endomitoza.",
-     "leg": "t:intarziere anafazica"
-    },
-    {
-     "id": "gen-lp12-6a-04",
-     "modul": "6a",
-     "titlu_modul": "Erorile mitozei: nondisjuncția, întârzierea anafazică, mozaicul",
-     "tip": "nume",
-     "intrebare": "Starea dată de nondisjuncția din primele diviziuni ale zigotului",
-     "raspuns": "mozaicism",
-     "variante": [
-      "himerism",
-      "triploidie",
-      "izodisomie"
-     ],
-     "accepta": [
-      "mozaic"
-     ],
-     "context": "Dacă nondisjuncția afectează primele diviziuni după formarea zigotului: organismul e alcătuit din linii celulare diferite genetic (celule diploide + celule cu trisomie + celule cu monosomie) = mozaicism.",
-     "leg": "t:mozaicism",
-     "sursa": "Pascanu 2005, p. 15 (PDF 18); Pascanu 2005, p. 42 (PDF 45)"
-    },
-    {
-     "id": "gen-lp12-6a-05",
-     "modul": "6a",
-     "titlu_modul": "Erorile mitozei: nondisjuncția, întârzierea anafazică, mozaicul",
-     "tip": "nume",
-     "intrebare": "Factorul nociv evidențiat în special de testul micronucleilor",
-     "raspuns": "radiațiile ionizante",
-     "variante": [
-      "ultravioletele",
-      "colchicina",
-      "substanțele antifolice"
-     ],
-     "accepta": [
-      "radiatii ionizante"
-     ],
-     "context": "Micronucleii indică perturbarea mitozei; testul micronucleilor evidențiază efectul nociv al factorilor mutageni (în special al radiațiilor ionizante) asupra materialului ereditar.",
-     "leg": "t:micronucleu"
-    },
-    {
-     "id": "gen-lp12-6b-01",
-     "modul": "6b",
-     "titlu_modul": "Erorile mitozei: izocromozomii, mitoza multipolară, endomitoza",
-     "tip": "nume",
-     "intrebare": "Tipul morfologic al izocromozomilor",
-     "raspuns": "perfect metacentrici",
-     "variante": [
-      "submetacentrici",
-      "acrocentrici",
-      "telocentrici"
-     ],
-     "accepta": [
-      "metacentrici"
-     ],
-     "context": "Clivarea transversală a centromerului: centromerul se scindează în sens transversal, se separă brațele lungi și scurte și apar cromozomi perfect metacentrici, alcătuiți numai din genele brațului scurt sau numai ale brațului lung: izocromozomi pentru brațul lung, i(q), sau pentru brațul scurt, i(p).",
-     "leg": "t:izocromozom (i)"
-    },
-    {
-     "id": "gen-lp12-6b-02",
-     "modul": "6b",
-     "titlu_modul": "Erorile mitozei: izocromozomii, mitoza multipolară, endomitoza",
-     "tip": "nume",
-     "intrebare": "Notația izocromozomului pentru brațul lung",
-     "raspuns": "i(q)",
-     "variante": [
-      "i(p)",
-      "iso(q)",
-      "r(q)"
-     ],
-     "context": "Clivarea transversală a centromerului: centromerul se scindează în sens transversal, se separă brațele lungi și scurte și apar cromozomi perfect metacentrici, alcătuiți numai din genele brațului scurt sau numai ale brațului lung: izocromozomi pentru brațul lung, i(q), sau pentru brațul scurt, i(p).",
-     "leg": "t:izocromozom (i)"
-    },
-    {
-     "id": "gen-lp12-6b-03",
-     "modul": "6b",
-     "titlu_modul": "Erorile mitozei: izocromozomii, mitoza multipolară, endomitoza",
-     "tip": "lista",
-     "intrebare": "Ce dă un gamet cu izocromozom în zigot",
-     "raspuns": "trisomie parțială, monosomie parțială",
-     "variante": [
-      "trisomie completă, monosomie parțială",
-      "monosomie completă",
-      "triploidie, monosomie parțială"
-     ],
-     "accepta": [
-      "trisomie partiala si monosomie partiala"
-     ],
-     "context": "Dacă la fecundare participă un gamet cu un izocromozom, zigotul va prezenta o trisomie, respectiv o monosomie parțială pentru genele cromozomului interesat.",
-     "leg": "t:izocromozom (i)"
-    },
-    {
-     "id": "gen-lp12-6b-04",
-     "modul": "6b",
-     "titlu_modul": "Erorile mitozei: izocromozomii, mitoza multipolară, endomitoza",
-     "tip": "nume",
-     "intrebare": "Celula rezultată din endomitoză",
-     "raspuns": "4n, monocromatidici",
-     "variante": [
-      "2n, bicromatidici",
-      "4n, bicromatidici",
-      "n, monocromatidici"
-     ],
-     "accepta": [
-      "4n"
-     ],
-     "context": "Endoreduplicarea selectivă și endomitoza: citokineza cu separarea celulelor fiice nu are loc, dar interfaza s-a desfășurat normal (replicarea a avut loc): rezultă o celulă cu 4n cromozomi monocromatidici; endomitoza poate avea loc fiziologic, în procesele de regenerare.",
-     "leg": "t:endomitoza"
-    },
-    {
-     "id": "gen-lp12-6b-05",
-     "modul": "6b",
-     "titlu_modul": "Erorile mitozei: izocromozomii, mitoza multipolară, endomitoza",
-     "tip": "nume",
-     "intrebare": "Procesul fiziologic în care apare endomitoza",
-     "raspuns": "regenerarea",
-     "variante": [
-      "gametogeneza",
-      "embriogeneza",
-      "transformarea blastică"
-     ],
-     "accepta": [
-      "regenerare"
-     ],
-     "context": "Endoreduplicarea selectivă și endomitoza: citokineza cu separarea celulelor fiice nu are loc, dar interfaza s-a desfășurat normal (replicarea a avut loc): rezultă o celulă cu 4n cromozomi monocromatidici; endomitoza poate avea loc fiziologic, în procesele de regenerare.",
-     "leg": "t:endomitoza"
-    },
-    {
-     "id": "gen-lp12-6b-06",
-     "modul": "6b",
-     "titlu_modul": "Erorile mitozei: izocromozomii, mitoza multipolară, endomitoza",
-     "tip": "nume",
-     "intrebare": "Cauza mitozei multipolare",
-     "raspuns": "diviziunea multiplă a centrozomului",
-     "variante": [
-      "clivarea transversală a centromerului",
-      "nondisjuncția cromatidiană",
-      "lipsa citokinezei"
-     ],
-     "accepta": [
-      "diviziunea multipla a centrozomului"
-     ],
-     "context": "Mitoza multipolară: diviziunea multiplă a centrozomului determină separarea inegală a cromozomilor între celulele fiice; cromozomii, inserați pe filamentele aparatului mitotic format între centriolii multipli, ajung în celulele fiice cu tulburări grave ale numărului.",
-     "leg": "t:mitoza multipolara"
-    },
-    {
      "id": "gen-lp12-7-01",
      "modul": "7",
      "titlu_modul": "Meioza I: profaza I și crossing over-ul",
@@ -842,116 +671,6 @@
      ],
      "context": "Telofaza I: două celule fiice cu număr haploid de cromozomi bicromatidici (n = 23); nu se separă complet, rămân legate printr-o punte citoplasmatică: diada.",
      "leg": "t:meioza"
-    },
-    {
-     "id": "gen-lp12-11a-01",
-     "modul": "11a",
-     "titlu_modul": "Erorile meiozei",
-     "tip": "valoare",
-     "intrebare": "Câte erori de recombinare și distribuție în meioză dă cursul",
-     "raspuns": "4",
-     "variante": [
-      "3",
-      "5",
-      "2"
-     ],
-     "context": "Erorile de recombinare și distribuție a materialului genetic în meioză: Crossing over inegal; Nondisjuncția cromozomială; Nondisjuncția cromatidiană; Întârzierea anafazică",
-     "leg": "t:meioza"
-    },
-    {
-     "id": "gen-lp12-11a-02",
-     "modul": "11a",
-     "titlu_modul": "Erorile meiozei",
-     "tip": "lista",
-     "intrebare": "Ce produce crossing over-ul inegal",
-     "raspuns": "deleții, duplicații",
-     "variante": [
-      "inversii, translocații",
-      "deleții, inversii",
-      "duplicații, izocromozomi"
-     ],
-     "context": "Erorile de recombinare și distribuție a materialului genetic în meioză: Crossing over inegal: schimb inegal de material genetic, prin alinierea greșită a omologilor de origine paternă și maternă; pierderea unor secvențe de pe un cromozom și dedublarea lor pe celălalt: deleții, respectiv duplicații.",
-     "leg": "t:crossing over inegal"
-    },
-    {
-     "id": "gen-lp12-11a-03",
-     "modul": "11a",
-     "titlu_modul": "Erorile meiozei",
-     "tip": "nume",
-     "intrebare": "Faza nondisjuncției cromozomiale",
-     "raspuns": "anafaza I",
-     "variante": [
-      "anafaza II",
-      "metafaza I",
-      "telofaza II"
-     ],
-     "accepta": [
-      "anafaza 1"
-     ],
-     "context": "Erorile de recombinare și distribuție a materialului genetic în meioză: Nondisjuncția cromozomială: neseparare omologilor bicromatidici de origine paternă și maternă în prima diviziune meiotică (anafaza I): gameți cu diplosomie (n + 1), respectiv nulisomie (n − 1).",
-     "leg": "t:nondisjunctie cromozomiala",
-     "sursa": "Pascanu 2005, p. 17 (PDF 20); Pascanu 2005, p. 18 (PDF 21); Pascanu 2005, p. 42 (PDF 45)"
-    },
-    {
-     "id": "gen-lp12-11a-04",
-     "modul": "11a",
-     "titlu_modul": "Erorile meiozei",
-     "tip": "nume",
-     "intrebare": "Faza nondisjuncției cromatidiene, în meioză",
-     "raspuns": "anafaza II",
-     "variante": [
-      "anafaza I",
-      "metafaza II",
-      "telofaza I"
-     ],
-     "accepta": [
-      "anafaza 2"
-     ],
-     "context": "Erorile de recombinare și distribuție a materialului genetic în meioză: Nondisjuncția cromozomială: neseparare omologilor bicromatidici de origine paternă și maternă în prima diviziune meiotică (anafaza I): gameți cu diplosomie (n + 1), respectiv nulisomie (n − 1).",
-     "leg": "t:nondisjunctie cromatidiana (in meioza)",
-     "sursa": "Pascanu 2005, p. 17 (PDF 20); Pascanu 2005, p. 18 (PDF 21); Pascanu 2005, p. 42 (PDF 45)",
-     "context_surse": {
-      "Pascanu 2005, p. 42 (PDF 45)": "Nondisjuncția cromatidiană în meioză este nesepararea cromatidelor surori în anafaza a doua. Cartea asociază eroarea cu gameți cu diplosomie sau nulosomie."
-     }
-    },
-    {
-     "id": "gen-lp12-11a-05",
-     "modul": "11a",
-     "titlu_modul": "Erorile meiozei",
-     "tip": "lista",
-     "intrebare": "Gameții rezultați din nondisjuncție",
-     "raspuns": "n + 1, n − 1",
-     "variante": [
-      "2n + 1, 2n − 1",
-      "n + 1, n",
-      "n, n − 1"
-     ],
-     "accepta": [
-      "diplosomie, nulisomie"
-     ],
-     "context": "Erorile de recombinare și distribuție a materialului genetic în meioză: Nondisjuncția cromozomială: neseparare omologilor bicromatidici de origine paternă și maternă în prima diviziune meiotică (anafaza I): gameți cu diplosomie (n + 1), respectiv nulisomie (n − 1).",
-     "leg": "t:nondisjunctie cromozomiala",
-     "sursa": "Pascanu 2005, p. 18 (PDF 21); Pascanu 2005, p. 42 (PDF 45)"
-    },
-    {
-     "id": "gen-lp12-11a-06",
-     "modul": "11a",
-     "titlu_modul": "Erorile meiozei",
-     "tip": "nume",
-     "intrebare": "Gameții rezultați din întârzierea anafazică în meioză",
-     "raspuns": "nulisomici (n − 1)",
-     "variante": [
-      "diplosomici (n + 1)",
-      "normali și diplosomici",
-      "triploizi"
-     ],
-     "accepta": [
-      "nulisomici",
-      "n − 1"
-     ],
-     "context": "Erorile de recombinare și distribuție a materialului genetic în meioză: Întârzierea anafazică: migrarea mai lentă a unor cromozomi în anafaza I sau II: gameți nulisomici.",
-     "leg": "t:intarziere anafazica (in meioza)",
-     "sursa": "Pascanu 2005, p. 18 (PDF 21); Pascanu 2005, p. 42 (PDF 45)"
     },
     {
      "id": "gen-lp12-12-01",
@@ -1572,451 +1291,6 @@
      "sursa": "Pascanu 2005, p. 33 (PDF 36)"
     },
     {
-     "id": "gen-lp12-14-01",
-     "modul": "14",
-     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
-     "tip": "valoare",
-     "intrebare": "Câte metafaze se analizează când nu există anomalii",
-     "raspuns": "16–20",
-     "variante": [
-      "10–15",
-      "28",
-      "50"
-     ],
-     "context": "Examinarea la microscop: analiza a 16–20 de metafaze (dacă nu există anomalii cromozomiale) și a minimum 28 de metafaze (în cazul unei suspiciuni de mozaic).",
-     "leg": "t:cariotipare",
-     "sursa": "Pascanu 2005, p. 23 (PDF 26)"
-    },
-    {
-     "id": "gen-lp12-14-02",
-     "modul": "14",
-     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
-     "tip": "valoare",
-     "intrebare": "Câte metafaze se analizează, cel puțin, la suspiciunea de mozaic",
-     "raspuns": "28",
-     "variante": [
-      "16–20",
-      "50",
-      "100"
-     ],
-     "accepta": [
-      "minimum 28"
-     ],
-     "context": "Examinarea la microscop: analiza a 16–20 de metafaze (dacă nu există anomalii cromozomiale) și a minimum 28 de metafaze (în cazul unei suspiciuni de mozaic).",
-     "leg": "t:cariotipare",
-     "sursa": "Caseta Genetică medicală din banca existentă, modulul 14"
-    },
-    {
-     "id": "gen-lp12-14-03",
-     "modul": "14",
-     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
-     "tip": "valoare",
-     "intrebare": "Rezoluția citogeneticii clasice",
-     "raspuns": "> 5 Mb",
-     "variante": [
-      "< 5 Mb",
-      "5–10 kb",
-      "> 50 Mb"
-     ],
-     "accepta": [
-      "peste 5 Mb"
-     ],
-     "context": "Citogenetica convențională (clasică) are rezoluție > 5 Mb: vede doar anomaliile de număr și de structură vizibile microscopic.",
-     "leg": "t:citogenetica"
-    },
-    {
-     "id": "gen-lp12-14-04",
-     "modul": "14",
-     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
-     "tip": "valoare",
-     "intrebare": "Câte indicații ale studiului cromozomial dă cartea",
-     "raspuns": "11",
-     "variante": [
-      "9",
-      "7",
-      "13"
-     ],
-     "context": "… (9) unele forme de cancer, hemopatii maligne (ex.: cromozomul Ph1 în leucemia mieloidă cronică), pentru diagnostic pozitiv, monitorizare, prognostic și eficiența tratamentului; (10) expunerile profesionale la radiații sau substanțe chimice, pentru anomalii cromozomiale neechilibrate dobândite; (11) diagnosticul prenatal la cuplurile cu risc",
-     "leg": "t:citogenetica",
-     "sursa": "Pascanu 2005, p. 39 (PDF 42)"
-    },
-    {
-     "id": "gen-lp12-14-05",
-     "modul": "14",
-     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
-     "tip": "nume",
-     "intrebare": "Câte malformații definesc un sindrom plurimalformativ",
-     "raspuns": "trei sau mai multe",
-     "variante": [
-      "două sau mai multe",
-      "cinci sau mai multe",
-      "una gravă"
-     ],
-     "accepta": [
-      "3",
-      "trei",
-      "3 sau mai multe"
-     ],
-     "context": "Indicațiile studiului cromozomial (carte, p. 39): (1) sindroamele plurimalformative (trei sau mai multe malformații), cu sau fără retard mental, chiar și cu diagnostic clinic cert (ex.: sindromul Down), pentru tipul de anomalie cromozomială; (2) retardul mental moderat sau sever de cauză necunoscută (după excluderea suferinței fetale, a infecțiilor meningo-cerebrale, a bolilor metabolice etc.); (3) comportamentul deviant, …",
-     "leg": "t:sindrom plurimalformativ",
-     "sursa": "Pascanu 2005, p. 39 (PDF 42)"
-    },
-    {
-     "id": "gen-lp12-14-06",
-     "modul": "14",
-     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
-     "tip": "nume",
-     "intrebare": "Anomalia căutată în leucemia mieloidă cronică",
-     "raspuns": "cromozomul Ph1",
-     "variante": [
-      "trisomia 21",
-      "izocromozomul Xq",
-      "monosomia 7"
-     ],
-     "accepta": [
-      "ph1",
-      "cromozomul philadelphia",
-      "philadelphia"
-     ],
-     "context": "… (8) ambii părinți ai unui copil cu anomalii structurale neechilibrate identificate citogenetic, pentru depistarea unei anomalii echilibrate; (9) unele forme de cancer, hemopatii maligne (ex.: cromozomul Ph1 în leucemia mieloidă cronică), pentru diagnostic pozitiv, monitorizare, prognostic și eficiența tratamentului; (10) expunerile profesionale la radiații sau substanțe chimice, pentru anomalii cromozomiale neechilibrate …",
-     "leg": "t:cromozomul philadelphia (ph1)",
-     "sursa": "Pascanu 2005, p. 39 (PDF 42)"
-    },
-    {
-     "id": "gen-lp12-14-07",
-     "modul": "14",
-     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
-     "tip": "lista",
-     "intrebare": "Afecțiunile în care cariotipul e inutil",
-     "raspuns": "monogenice, poligenice",
-     "variante": [
-      "monogenice, cromozomiale",
-      "poligenice, aneuploidii",
-      "mozaicuri, monogenice"
-     ],
-     "accepta": [
-      "monogenice sau poligenice"
-     ],
-     "context": "Limitele (carte, p. 40): cariotipul e inutil în afecțiunile monogenice sau poligenice (gena sau genele anormale necesită tehnici de genetică moleculară); malformațiile unice, chiar grave, de cauză multifactorială (malformații de cord, anomalii ale membrelor) nu au indicație de examen citogenetic.",
-     "leg": "t:cariotip",
-     "sursa": "Pascanu 2005, p. 40 (PDF 43)"
-    },
-    {
-     "id": "gen-lp12-14-08",
-     "modul": "14",
-     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
-     "tip": "nume",
-     "intrebare": "Malformațiile unice de cauză multifactorială (cord, membre): indicație de cariotip",
-     "raspuns": "nu",
-     "variante": [
-      "da, mereu",
-      "doar prenatal",
-      "doar dacă sunt grave"
-     ],
-     "accepta": [
-      "nu au",
-      "nu au indicatie"
-     ],
-     "context": "Limitele (carte, p. 40): cariotipul e inutil în afecțiunile monogenice sau poligenice (gena sau genele anormale necesită tehnici de genetică moleculară); malformațiile unice, chiar grave, de cauză multifactorială (malformații de cord, anomalii ale membrelor) nu au indicație de examen citogenetic.",
-     "leg": "t:multifactorial",
-     "sursa": "Pascanu 2005, p. 40 (PDF 43)"
-    },
-    {
-     "id": "gen-lp12-14-09",
-     "modul": "14",
-     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
-     "tip": "lista",
-     "intrebare": "Testele de screening biochimic din indicațiile prenatale",
-     "raspuns": "dublu test, triplu test",
-     "variante": [
-      "dublu test, NIPS",
-      "triplu test, amniocenteza",
-      "NIPS, ecografia"
-     ],
-     "context": "Indicațiile tehnicilor de citogenetică clasică: Diagnostic prenatal: vârsta maternă avansată, anomalii ecografice sugestive pentru anomalii cromozomiale, screening biochimic modificat (dublu test, triplu test), screening neinvaziv (NIPS) crescut, produs de concepție plurimalformat.",
-     "leg": "t:diagnostic prenatal",
-     "sursa": "Banca Tyto anterioară"
-    },
-    {
-     "id": "gen-lp12-15-01",
-     "modul": "15",
-     "titlu_modul": "Cariograma, idiograma și cariotipul",
-     "tip": "valoare",
-     "intrebare": "Rezoluția cariotipării de rutină",
-     "raspuns": "aproximativ 5 Mb",
-     "variante": [
-      "5 kb",
-      "50 Mb",
-      "1 Mb"
-     ],
-     "accepta": [
-      "5 mb",
-      "~5 mb"
-     ],
-     "context": "Cariotiparea de rutină identifică anomaliile cromozomiale de număr și de structură (limita de rezoluție: aproximativ 5 Mb); se poate face postnatal și prenatal.",
-     "leg": "t:cariotipare"
-    },
-    {
-     "id": "gen-lp12-15-02",
-     "modul": "15",
-     "titlu_modul": "Cariograma, idiograma și cariotipul",
-     "tip": "valoare",
-     "intrebare": "În câte grupe se aranjează cromozomii",
-     "raspuns": "7",
-     "variante": [
-      "5",
-      "6",
-      "8"
-     ],
-     "context": "Aranjarea: cromozomii identificați cu ajutorul idiogramei se aranjează după structură, în perechi de omologi, în ordinea descrescătoare a dimensiunii, în 7 grupe (A–G), fiecare cu cromozomi de mărime și tip similar.",
-     "leg": "t:grupele de cromozomi (a–g)",
-     "sursa": "Pascanu 2005, p. 30 (PDF 33)"
-    },
-    {
-     "id": "gen-lp12-15-03",
-     "modul": "15",
-     "titlu_modul": "Cariograma, idiograma și cariotipul",
-     "tip": "nume",
-     "intrebare": "Ordinea în care se aranjează perechile",
-     "raspuns": "descrescătoare a dimensiunii",
-     "variante": [
-      "crescătoare a dimensiunii",
-      "după poziția centromerului",
-      "după numărul de benzi"
-     ],
-     "accepta": [
-      "descrescatoare",
-      "descrescator",
-      "de la mare la mic"
-     ],
-     "context": "Aranjarea: cromozomii identificați cu ajutorul idiogramei se aranjează după structură, în perechi de omologi, în ordinea descrescătoare a dimensiunii, în 7 grupe (A–G), fiecare cu cromozomi de mărime și tip similar.",
-     "leg": "t:cariotipare",
-     "sursa": "Pascanu 2005, p. 30 (PDF 33)"
-    },
-    {
-     "id": "gen-lp12-15-04",
-     "modul": "15",
-     "titlu_modul": "Cariograma, idiograma și cariotipul",
-     "tip": "valoare",
-     "intrebare": "Câte perechi de autozomi are cariotipul uman normal",
-     "raspuns": "22",
-     "variante": [
-      "23",
-      "44",
-      "46"
-     ],
-     "context": "Cariotipul uman normal: 22 de perechi de autozomi și o pereche de cromozomi sexuali: 46,XX la femei, 46,XY la bărbați.",
-     "leg": "t:autozom",
-     "sursa": "Pascanu 2005, p. 30 (PDF 33)"
-    },
-    {
-     "id": "gen-lp12-15-05",
-     "modul": "15",
-     "titlu_modul": "Cariograma, idiograma și cariotipul",
-     "tip": "valoare",
-     "intrebare": "Câte tipuri de cromozomi are idiograma umană",
-     "raspuns": "24",
-     "variante": [
-      "23",
-      "22",
-      "46"
-     ],
-     "nota": "22 de autozomi, X și Y.",
-     "context": "Idiograma: reprezentarea schematică a modelului de marcaj în benzi al tuturor tipurilor de cromozomi, caracteristic speciei (la om: 22 de autozomi, X și Y); pentru identificare, profilul de benzi al cazului investigat se compară cu idiograma.",
-     "leg": "t:idiograma",
-     "sursa": "Pascanu 2005, p. 37 (PDF 40)"
-    },
-    {
-     "id": "gen-lp12-15-06",
-     "modul": "15",
-     "titlu_modul": "Cariograma, idiograma și cariotipul",
-     "tip": "nume",
-     "intrebare": "Formula standardizată a unui băiat cu trisomie 21",
-     "raspuns": "47,XY,+21",
-     "variante": [
-      "46,XY,+21",
-      "47,XY,21+",
-      "47,+21,XY"
-     ],
-     "context": "Cariotipul: rezultatul cariotipării, caracteristic persoanei investigate, obținut din mai multe cariograme și descris printr-o formulă standardizată (ex.: 47,XY,+21); prin citogenetică moleculară se poate obține „cariotipul molecular”.",
-     "leg": "t:cariotip",
-     "sursa": "Banca Tyto anterioară; Pascanu 2005, p. 43 (PDF 46)"
-    },
-    {
-     "id": "gen-lp12-16-01",
-     "modul": "16",
-     "titlu_modul": "Grupele A–G și heteromorfismul",
-     "tip": "lista",
-     "intrebare": "Cromozomii grupei A",
-     "raspuns": "1, 2, 3",
-     "variante": [
-      "1, 2, 3, X",
-      "1, 3, 16",
-      "4, 5"
-     ],
-     "context": "Grupa A: 1 (mare, metacentric; constricție secundară interstițială pe brațul lung), 2 (mare, submetacentric), 3 (mare, metacentric).",
-     "leg": "t:grupele de cromozomi (a–g)",
-     "sursa": "Pascanu 2005, p. 35 (PDF 38)"
-    },
-    {
-     "id": "gen-lp12-16-02",
-     "modul": "16",
-     "titlu_modul": "Grupele A–G și heteromorfismul",
-     "tip": "lista",
-     "intrebare": "Cromozomii grupei B",
-     "raspuns": "4, 5",
-     "variante": [
-      "4, 5, 6",
-      "1, 2",
-      "16, 17, 18"
-     ],
-     "context": "Grupa B: 4, 5 (mari, submetacentrici).",
-     "leg": "t:grupele de cromozomi (a–g)",
-     "sursa": "Pascanu 2005, p. 35 (PDF 38)"
-    },
-    {
-     "id": "gen-lp12-16-03",
-     "modul": "16",
-     "titlu_modul": "Grupele A–G și heteromorfismul",
-     "tip": "lista",
-     "intrebare": "Cromozomii grupei C",
-     "raspuns": "6–12, X",
-     "variante": [
-      "6–12",
-      "6–12, Y",
-      "4–12, X"
-     ],
-     "context": "Grupa C: 6–12 și X (mijlocii, submetacentrici); 9: constricție secundară interstițială pe brațul lung.",
-     "leg": "t:grupele de cromozomi (a–g)",
-     "sursa": "Pascanu 2005, p. 35 (PDF 38)"
-    },
-    {
-     "id": "gen-lp12-16-04",
-     "modul": "16",
-     "titlu_modul": "Grupele A–G și heteromorfismul",
-     "tip": "lista",
-     "intrebare": "Cromozomii grupei D",
-     "raspuns": "13, 14, 15",
-     "variante": [
-      "13, 14, 15, 21",
-      "21, 22, Y",
-      "16, 17, 18"
-     ],
-     "context": "Grupa D: 13, 14, 15 (mijlocii, acrocentrici; sateliți, constricție secundară terminală pe brațul scurt).",
-     "leg": "t:grupele de cromozomi (a–g)",
-     "sursa": "Pascanu 2005, p. 35 (PDF 38)"
-    },
-    {
-     "id": "gen-lp12-16-05",
-     "modul": "16",
-     "titlu_modul": "Grupele A–G și heteromorfismul",
-     "tip": "lista",
-     "intrebare": "Cromozomii grupei E",
-     "raspuns": "16, 17, 18",
-     "variante": [
-      "19, 20",
-      "13, 14, 15",
-      "16, 17, 18, X"
-     ],
-     "nota": "Cromozomii sexuali sunt în alte grupe: X în grupa C (6–12, X), Y în grupa G (21, 22, Y).",
-     "context": "Grupa E: 16 (mijlociu, metacentric; constricție secundară interstițială pe brațul lung), 17, 18 (mici, submetacentrici).",
-     "leg": "t:grupele de cromozomi (a–g)",
-     "sursa": "Pascanu 2005, p. 35 (PDF 38)"
-    },
-    {
-     "id": "gen-lp12-16-06",
-     "modul": "16",
-     "titlu_modul": "Grupele A–G și heteromorfismul",
-     "tip": "lista",
-     "intrebare": "Cromozomii grupei F",
-     "raspuns": "19, 20",
-     "variante": [
-      "21, 22",
-      "16, 17, 18",
-      "19, 20, Y"
-     ],
-     "context": "Grupa F: 19, 20 (mici, metacentrici).",
-     "leg": "t:grupele de cromozomi (a–g)",
-     "sursa": "Pascanu 2005, p. 36 (PDF 39)"
-    },
-    {
-     "id": "gen-lp12-16-07",
-     "modul": "16",
-     "titlu_modul": "Grupele A–G și heteromorfismul",
-     "tip": "lista",
-     "intrebare": "Cromozomii grupei G",
-     "raspuns": "21, 22, Y",
-     "variante": [
-      "21, 22",
-      "21, 22, X",
-      "19, 20, Y"
-     ],
-     "context": "Grupa G: 21, 22 (mici, acrocentrici; sateliți, constricție secundară terminală pe brațul scurt) și Y (mic, acrocentric).",
-     "leg": "t:grupele de cromozomi (a–g)",
-     "sursa": "Pascanu 2005, p. 36 (PDF 39)"
-    },
-    {
-     "id": "gen-lp12-16-08",
-     "modul": "16",
-     "titlu_modul": "Grupele A–G și heteromorfismul",
-     "tip": "nume",
-     "intrebare": "Grupa cromozomului X",
-     "raspuns": "C",
-     "variante": [
-      "G",
-      "B",
-      "E"
-     ],
-     "accepta": [
-      "grupa c"
-     ],
-     "nota": "X e mijlociu și submetacentric, ca 6–12, deci intră în grupa lor (C).",
-     "context": "Grupa C: 6–12 și X (mijlocii, submetacentrici); 9: constricție secundară interstițială pe brațul lung.",
-     "leg": "t:grupele de cromozomi (a–g)",
-     "sursa": "Pascanu 2005, p. 30 (PDF 33)"
-    },
-    {
-     "id": "gen-lp12-16-09",
-     "modul": "16",
-     "titlu_modul": "Grupele A–G și heteromorfismul",
-     "tip": "nume",
-     "intrebare": "Grupa cromozomului Y",
-     "raspuns": "G",
-     "variante": [
-      "C",
-      "D",
-      "F"
-     ],
-     "accepta": [
-      "grupa g"
-     ],
-     "nota": "Y e mic și acrocentric, ca 21 și 22, deci intră în grupa lor (G); spre deosebire de ei, n-are sateliți.",
-     "context": "Grupa G: 21, 22 (mici, acrocentrici; sateliți, constricție secundară terminală pe brațul scurt) și Y (mic, acrocentric).",
-     "leg": "t:grupele de cromozomi (a–g)",
-     "sursa": "Pascanu 2005, p. 30 (PDF 33)"
-    },
-    {
-     "id": "gen-lp12-16-10",
-     "modul": "16",
-     "titlu_modul": "Grupele A–G și heteromorfismul",
-     "tip": "nume",
-     "intrebare": "Tipul și mărimea cromozomilor din grupa F",
-     "raspuns": "mici, metacentrici",
-     "variante": [
-      "mici, acrocentrici",
-      "mijlocii, metacentrici",
-      "mici, submetacentrici"
-     ],
-     "accepta": [
-      "metacentrici mici",
-      "mici metacentrici",
-      "metacentrici, mici"
-     ],
-     "context": "Grupa F: 19, 20 (mici, metacentrici).",
-     "leg": "t:grupele de cromozomi (a–g)",
-     "sursa": "Pascanu 2005, p. 36 (PDF 39)"
-    },
-    {
      "id": "gen-lp12-17-01",
      "modul": "17",
      "titlu_modul": "FISH: principiul, sondele, indicațiile",
@@ -2163,99 +1437,6 @@
      "context": "Indicații: postnatal: fenotip sugestiv pentru microdeleție / microduplicație; identificarea și descrierea anomaliilor cromozomiale complexe; identificarea anomaliilor subtelomerice; caracterizarea unor cromozomi marker; evaluarea unui mozaicism; identificarea unor anomalii cromozomiale numerice; stabilirea sexului genetic. Prenatal: identificarea rapidă a unor aneuploidii; stabilirea sexului genetic; vârsta maternă avansată.",
      "leg": "t:fish",
      "sursa": "Pascanu 2005, p. 27 (PDF 30)"
-    },
-    {
-     "id": "gen-lp12-18a-01",
-     "modul": "18a",
-     "titlu_modul": "CGH și array-CGH",
-     "tip": "valoare",
-     "intrebare": "Câte probe se hibridizează împreună la CGH",
-     "raspuns": "2",
-     "variante": [
-      "1",
-      "3",
-      "4"
-     ],
-     "nota": "Genomul control (normal) și genomul pacientului.",
-     "context": "Hibridizarea genomică comparativă (CGH, comparative genome hybridization), „cariotipul molecular”: principiul metodei este hibridizarea a 2 probe, genomul control (normal) și genomul pacientului; permite o analiză a întregului genom; rezoluție și sensibilitate mai bune; detectează anomalii genomice cantitative, variația numărului de copii (CNV, copy number variants), microdeleții / microduplicații.",
-     "leg": "t:cgh",
-     "sursa": "Pascanu 2005, p. 29 (PDF 32)"
-    },
-    {
-     "id": "gen-lp12-18a-02",
-     "modul": "18a",
-     "titlu_modul": "CGH și array-CGH",
-     "tip": "nume",
-     "intrebare": "Ce detectează CGH",
-     "raspuns": "anomalii cantitative (CNV)",
-     "variante": [
-      "translocații echilibrate",
-      "inversii",
-      "mutații punctiforme"
-     ],
-     "accepta": [
-      "anomalii cantitative",
-      "cnv",
-      "variatia numarului de copii",
-      "microdeletii si microduplicatii"
-     ],
-     "nota": "CGH nu vede rearanjările echilibrate: nu se pierde și nu se câștigă material.",
-     "context": "Hibridizarea genomică comparativă (CGH, comparative genome hybridization), „cariotipul molecular”: principiul metodei este hibridizarea a 2 probe, genomul control (normal) și genomul pacientului; permite o analiză a întregului genom; rezoluție și sensibilitate mai bune; detectează anomalii genomice cantitative, variația numărului de copii (CNV, copy number variants), microdeleții / microduplicații.",
-     "leg": "t:cgh",
-     "sursa": "Pascanu 2005, p. 29 (PDF 32)"
-    },
-    {
-     "id": "gen-lp12-18a-03",
-     "modul": "18a",
-     "titlu_modul": "CGH și array-CGH",
-     "tip": "nume",
-     "intrebare": "Ce analizează CGH, spre deosebire de FISH",
-     "raspuns": "întregul genom",
-     "variante": [
-      "o singură regiune țintă",
-      "doar centromerii",
-      "doar cromozomii sexuali"
-     ],
-     "accepta": [
-      "tot genomul",
-      "intregul genom"
-     ],
-     "context": "Hibridizarea genomică comparativă (CGH, comparative genome hybridization), „cariotipul molecular”: principiul metodei este hibridizarea a 2 probe, genomul control (normal) și genomul pacientului; permite o analiză a întregului genom; rezoluție și sensibilitate mai bune; detectează anomalii genomice cantitative, variația numărului de copii (CNV, copy number variants), microdeleții / microduplicații.",
-     "leg": "t:cgh",
-     "sursa": "Pascanu 2005, p. 29 (PDF 32)"
-    },
-    {
-     "id": "gen-lp12-18a-04",
-     "modul": "18a",
-     "titlu_modul": "CGH și array-CGH",
-     "tip": "valoare",
-     "intrebare": "Rezoluția array CGH",
-     "raspuns": "5–10 kb",
-     "variante": [
-      "> 5 Mb",
-      "1–5 Mb",
-      "50–100 kb"
-     ],
-     "context": "Array CGH: rezoluție mai bună (5–10 kb); necesită cantități mai mici de ADN decât CGH; necesită „lame array”, care conțin mii de sonde ce țintesc multiple regiuni cromozomiale și gene.",
-     "leg": "t:cgh"
-    },
-    {
-     "id": "gen-lp12-18a-05",
-     "modul": "18a",
-     "titlu_modul": "CGH și array-CGH",
-     "tip": "nume",
-     "intrebare": "Suportul pe care se face array CGH",
-     "raspuns": "lame array",
-     "variante": [
-      "lame cu metafaze",
-      "geluri de agaroză",
-      "culturi de limfocite"
-     ],
-     "accepta": [
-      "lamele array"
-     ],
-     "context": "Array CGH: rezoluție mai bună (5–10 kb); necesită cantități mai mici de ADN decât CGH; necesită „lame array”, care conțin mii de sonde ce țintesc multiple regiuni cromozomiale și gene.",
-     "leg": "t:cgh"
     },
     {
      "id": "gen-lp12-18b-01",
@@ -2423,105 +1604,6 @@
      ],
      "context": "Telomeraza: activă în țesuturile embrio-fetale; postnatal se inactivează progresiv; se reactivează în celulele stem din măduva osoasă și în procesele neoplazice.",
      "leg": "t:telomeraza"
-    },
-    {
-     "id": "gen-lp12-4-01",
-     "modul": "4",
-     "titlu_modul": "Ciclul celular: interfaza și SCE",
-     "tip": "ordine",
-     "intrebare": "Etapele interfazei, în ordine",
-     "raspuns": "G1, S, G2",
-     "variante": [
-      "S, G1, G2",
-      "G1, G2, S",
-      "G0, S, G2"
-     ],
-     "context": "Interfaza: etapa dintre două diviziuni mitotice, în care se sintetizează ADN, ARN și proteine pentru formarea celor două celule fiice identice cu celula mamă; etape: G1, S, G2 (± G0).",
-     "leg": "t:interfaza"
-    },
-    {
-     "id": "gen-lp12-4-02",
-     "modul": "4",
-     "titlu_modul": "Ciclul celular: interfaza și SCE",
-     "tip": "nume",
-     "intrebare": "Faza în care au loc schimburile între cromatidele surori (SCE)",
-     "raspuns": "S",
-     "variante": [
-      "G1",
-      "G2",
-      "M"
-     ],
-     "accepta": [
-      "faza S"
-     ],
-     "context": "Etapa de sinteză (S): dublarea cantității de material genetic și un schimb egal de fragmente între cromatidele surori (SCE, Sister Chromatid Exchange).",
-     "leg": "t:sce"
-    },
-    {
-     "id": "gen-lp12-4-03",
-     "modul": "4",
-     "titlu_modul": "Ciclul celular: interfaza și SCE",
-     "tip": "valoare",
-     "intrebare": "Numărul normal de SCE pe celulă",
-     "raspuns": "1–10",
-     "variante": [
-      "10–100",
-      "peste 100",
-      "0"
-     ],
-     "context": "SCE: normal 1–10; peste 10, periculoase pentru stabilitatea genomică; peste 100, în sindroamele de instabilitate genetică (sindromul Bloom, ataxia-teleangiectazia etc.).",
-     "leg": "t:sce"
-    },
-    {
-     "id": "gen-lp12-4-04",
-     "modul": "4",
-     "titlu_modul": "Ciclul celular: interfaza și SCE",
-     "tip": "valoare",
-     "intrebare": "Peste câte SCE pe celulă devin periculoase pentru stabilitatea genomului",
-     "raspuns": "10",
-     "variante": [
-      "1",
-      "50",
-      "100"
-     ],
-     "context": "SCE: normal 1–10; peste 10, periculoase pentru stabilitatea genomică; peste 100, în sindroamele de instabilitate genetică (sindromul Bloom, ataxia-teleangiectazia etc.).",
-     "leg": "t:sce"
-    },
-    {
-     "id": "gen-lp12-4-05",
-     "modul": "4",
-     "titlu_modul": "Ciclul celular: interfaza și SCE",
-     "tip": "valoare",
-     "intrebare": "Câte SCE pe celulă apar în sindroamele de instabilitate genetică",
-     "raspuns": "peste 100",
-     "variante": [
-      "1–10",
-      "peste 10",
-      "peste 1000"
-     ],
-     "accepta": [
-      "> 100"
-     ],
-     "context": "SCE: normal 1–10; peste 10, periculoase pentru stabilitatea genomică; peste 100, în sindroamele de instabilitate genetică (sindromul Bloom, ataxia-teleangiectazia etc.).",
-     "leg": "t:sce"
-    },
-    {
-     "id": "gen-lp12-4-06",
-     "modul": "4",
-     "titlu_modul": "Ciclul celular: interfaza și SCE",
-     "tip": "lista",
-     "intrebare": "Sindroamele de instabilitate genetică din curs",
-     "raspuns": "sindromul Bloom, ataxia-teleangiectazia",
-     "variante": [
-      "sindromul Down, sindromul Bloom",
-      "ataxia-teleangiectazia, sindromul Turner",
-      "sindromul Klinefelter, sindromul Bloom"
-     ],
-     "accepta": [
-      "Bloom, ataxia-teleangiectazia"
-     ],
-     "context": "SCE: normal 1–10; peste 10, periculoase pentru stabilitatea genomică; peste 100, în sindroamele de instabilitate genetică (sindromul Bloom, ataxia-teleangiectazia etc.).",
-     "leg": "t:sindromul bloom"
     },
     {
      "id": "gen-lp12-10-01",
@@ -2777,121 +1859,6 @@
      "leg": "t:telomeraza"
     },
     {
-     "id": "gen-pas1-4-07",
-     "modul": "4",
-     "titlu_modul": "Ciclul celular: interfaza și SCE",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 11 (PDF 14)",
-     "intrebare": "Durata fazei G1, în exemplul din carte",
-     "raspuns": "8–10 ore",
-     "variante": [
-      "6–8 ore",
-      "3–5 ore",
-      "1 oră"
-     ],
-     "accepta": [
-      "8-10 ore"
-     ],
-     "context": "Durata ciclului celular variază după țesut, mai ales prin durata G1; exemplu: G1 8–10 ore, S 6–8 ore, G2 3–5 ore, mitoza 1 oră.",
-     "leg": "t:g1"
-    },
-    {
-     "id": "gen-pas1-4-08",
-     "modul": "4",
-     "titlu_modul": "Ciclul celular: interfaza și SCE",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 11 (PDF 14)",
-     "intrebare": "Durata fazei S, în exemplul din carte",
-     "raspuns": "6–8 ore",
-     "variante": [
-      "8–10 ore",
-      "3–5 ore",
-      "12–24 ore"
-     ],
-     "accepta": [
-      "6-8 ore"
-     ],
-     "context": "Durata ciclului celular variază după țesut, mai ales prin durata G1; exemplu: G1 8–10 ore, S 6–8 ore, G2 3–5 ore, mitoza 1 oră.",
-     "leg": "t:faza s"
-    },
-    {
-     "id": "gen-pas1-4-09",
-     "modul": "4",
-     "titlu_modul": "Ciclul celular: interfaza și SCE",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 11 (PDF 14)",
-     "intrebare": "Durata fazei G2, în exemplul din carte",
-     "raspuns": "3–5 ore",
-     "variante": [
-      "6–8 ore",
-      "8–10 ore",
-      "1 oră"
-     ],
-     "accepta": [
-      "3-5 ore"
-     ],
-     "context": "Durata ciclului celular variază după țesut, mai ales prin durata G1; exemplu: G1 8–10 ore, S 6–8 ore, G2 3–5 ore, mitoza 1 oră.",
-     "leg": "t:g2"
-    },
-    {
-     "id": "gen-pas1-4-10",
-     "modul": "4",
-     "titlu_modul": "Ciclul celular: interfaza și SCE",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 11 (PDF 14)",
-     "intrebare": "Durata mitozei, în exemplul din carte",
-     "raspuns": "1 oră",
-     "variante": [
-      "3–5 ore",
-      "10 minute",
-      "6–8 ore"
-     ],
-     "accepta": [
-      "o ora",
-      "1 h"
-     ],
-     "context": "Durata ciclului celular variază după țesut, mai ales prin durata G1; exemplu: G1 8–10 ore, S 6–8 ore, G2 3–5 ore, mitoza 1 oră.",
-     "leg": "t:mitoza"
-    },
-    {
-     "id": "gen-pas1-4-11",
-     "modul": "4",
-     "titlu_modul": "Ciclul celular: interfaza și SCE",
-     "tip": "nume",
-     "sursa": "Pascanu 2005, p. 11 (PDF 14)",
-     "intrebare": "Faza care explică mai ales variația duratei ciclului celular între țesuturi",
-     "raspuns": "G1",
-     "variante": [
-      "S",
-      "G2",
-      "mitoza"
-     ],
-     "accepta": [
-      "faza G1"
-     ],
-     "context": "Durata ciclului celular variază după țesut, mai ales prin durata G1; exemplu: G1 8–10 ore, S 6–8 ore, G2 3–5 ore, mitoza 1 oră.",
-     "leg": "t:ciclul celular"
-    },
-    {
-     "id": "gen-pas1-4-12",
-     "modul": "4",
-     "titlu_modul": "Ciclul celular: interfaza și SCE",
-     "tip": "nume",
-     "sursa": "Pascanu 2005, p. 13 (PDF 16)",
-     "intrebare": "Exemplul de celule postmitotice din carte",
-     "raspuns": "neuronii",
-     "variante": [
-      "hepatocitele",
-      "limfocitele",
-      "celulele stem din măduva osoasă"
-     ],
-     "accepta": [
-      "neuroni"
-     ],
-     "context": "După diviziune, celula poate rămâne în ciclu, poate ieși temporar (G0, din care reintră sub acțiunea unor factori) sau definitiv (stadiu postmitotic, de exemplu neuronii).",
-     "leg": "t:postmitotic"
-    },
-    {
      "id": "gen-pas1-10-09",
      "modul": "10",
      "titlu_modul": "Gametogeneza masculină și feminină",
@@ -3132,113 +2099,6 @@
      ],
      "context": "ADN-ul mitocondrial are ereditate uniparentală maternă, pentru că citoplasma zigotului provine din ovul.",
      "leg": "t:uniparental"
-    },
-    {
-     "id": "gen-pas1-35-01",
-     "modul": "35",
-     "titlu_modul": "Cromozomul: autozomi și heterozomi, 2n și n",
-     "tip": "nume",
-     "sursa": "Pascanu 2005, p. 7 (PDF 10)",
-     "intrebare": "Cine a numit cromozomii „corpusculi colorați”",
-     "raspuns": "Waldeyer",
-     "variante": [
-      "Flemming",
-      "Boveri",
-      "Sutton"
-     ],
-     "accepta": [
-      "Wilhelm Waldeyer"
-     ],
-     "context": "Cromozomii se colorează intens cu coloranți nucleari bazici (Waldeyer, 1888: „chroma” = culoare + „soma” = corpuscul → „corpuscul colorat”).",
-     "leg": "t:cromozom"
-    },
-    {
-     "id": "gen-pas1-35-02",
-     "modul": "35",
-     "titlu_modul": "Cromozomul: autozomi și heterozomi, 2n și n",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 7 (PDF 10)",
-     "intrebare": "Anul în care Waldeyer a introdus termenul de cromozom",
-     "raspuns": "1888",
-     "variante": [
-      "1868",
-      "1902",
-      "1956"
-     ],
-     "context": "Cromozomii se colorează intens cu coloranți nucleari bazici (Waldeyer, 1888: „chroma” = culoare + „soma” = corpuscul → „corpuscul colorat”).",
-     "leg": "t:cromozom"
-    },
-    {
-     "id": "gen-pas1-35-03",
-     "modul": "35",
-     "titlu_modul": "Cromozomul: autozomi și heterozomi, 2n și n",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 8 (PDF 11)",
-     "intrebare": "Numărul diploid de cromozomi la cimpanzeu",
-     "raspuns": "48",
-     "variante": [
-      "46",
-      "44",
-      "64"
-     ],
-     "context": "Numărul cromozomilor e caracteristic speciei, fără relație cu dezvoltarea filogenetică (tabelul 1: cimpanzeu 48, cal 64, om 46).",
-     "leg": "t:diploid"
-    },
-    {
-     "id": "gen-pas1-35-04",
-     "modul": "35",
-     "titlu_modul": "Cromozomul: autozomi și heterozomi, 2n și n",
-     "tip": "valoare",
-     "sursa": "Pascanu 2005, p. 8 (PDF 11)",
-     "intrebare": "Numărul diploid de cromozomi la cal",
-     "raspuns": "64",
-     "variante": [
-      "48",
-      "78",
-      "46"
-     ],
-     "context": "Numărul cromozomilor e caracteristic speciei, fără relație cu dezvoltarea filogenetică (tabelul 1: cimpanzeu 48, cal 64, om 46).",
-     "leg": "t:diploid"
-    },
-    {
-     "id": "gen-pas1-35-05",
-     "modul": "35",
-     "titlu_modul": "Cromozomul: autozomi și heterozomi, 2n și n",
-     "tip": "nume",
-     "sursa": "Pascanu 2005, p. 7 (PDF 10)",
-     "intrebare": "Sexul homogametic la om",
-     "raspuns": "feminin",
-     "variante": [
-      "masculin",
-      "ambele",
-      "niciunul"
-     ],
-     "accepta": [
-      "femeia",
-      "sexul feminin"
-     ],
-     "context": "Femeia (XX) e sexul homogametic: ovulele conțin întotdeauna X (23,X); bărbatul (XY) e sexul heterogametic: androspermatozoizi 23,Y și ginospermatozoizi 23,X.",
-     "leg": "t:homogametic"
-    },
-    {
-     "id": "gen-pas1-35-06",
-     "modul": "35",
-     "titlu_modul": "Cromozomul: autozomi și heterozomi, 2n și n",
-     "tip": "nume",
-     "sursa": "Pascanu 2005, p. 7 (PDF 10)",
-     "intrebare": "Sexul heterogametic la om",
-     "raspuns": "masculin",
-     "variante": [
-      "feminin",
-      "ambele",
-      "niciunul"
-     ],
-     "accepta": [
-      "barbatul",
-      "sexul masculin"
-     ],
-     "context": "Femeia (XX) e sexul homogametic: ovulele conțin întotdeauna X (23,X); bărbatul (XY) e sexul heterogametic: androspermatozoizi 23,Y și ginospermatozoizi 23,X.",
-     "leg": "t:heterogametic"
     },
     {
      "id": "gen-pascanu-c2-001",
@@ -4176,125 +3036,6 @@
      ]
     },
     {
-     "id": "gen-pascanu-c2-052",
-     "modul": "14",
-     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
-     "tip": "valoare",
-     "intrebare": "Minimul de metafaze numărate la suspiciunea de mozaic, după Pașcanu 2005, cap. II",
-     "raspuns": "30",
-     "variante": [
-      "20",
-      "28",
-      "50"
-     ],
-     "leg": "t:mozaicism",
-     "context": "Pe p. 23 (PDF 26), capitolul indică minimum 30 de metafaze la suspiciunea de mozaic.",
-     "sursa": "Pascanu 2005, p. 23 (PDF 26)",
-     "accepta": [
-      "30 de metafaze",
-      "minimum 30"
-     ],
-     "nota": "Banca preexistentă dă 28 în fișa gen-lp12-14-02. Pentru capitolul II din Pașcanu valoarea tipărită este 30."
-    },
-    {
-     "id": "gen-pascanu-c2-053",
-     "modul": "14",
-     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
-     "tip": "valoare",
-     "intrebare": "Câte metafaze sunt cariotipate în cazurile normale, după capitolul II",
-     "raspuns": "2–3",
-     "variante": [
-      "1–2",
-      "4–6",
-      "16–20"
-     ],
-     "leg": "t:cariotipare",
-     "context": "În cazurile normale se cariotipează 2–3 metafaze, deși la numărare se examinează obișnuit 16–20.",
-     "sursa": "Pascanu 2005, p. 23 (PDF 26)",
-     "accepta": [
-      "2-3",
-      "2–3 metafaze"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c2-054",
-     "modul": "14",
-     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
-     "tip": "valoare",
-     "intrebare": "Minimul de cariotipuri pentru fiecare linie când sunt prezente mai multe clone",
-     "raspuns": "2",
-     "variante": [
-      "1",
-      "3",
-      "5"
-     ],
-     "leg": "t:clona celulara",
-     "context": "Cartea recomandă cel puțin două cariotipuri pentru fiecare linie celulară.",
-     "sursa": "Pascanu 2005, p. 23 (PDF 26)",
-     "accepta": [
-      "2 cariotipuri",
-      "două"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c2-055",
-     "modul": "14",
-     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
-     "tip": "lista",
-     "intrebare": "Perechea obiectivelor folosite pentru căutarea mitozelor bine etalate",
-     "raspuns": "10×, 20×",
-     "variante": [
-      "20×, 40×",
-      "40×, 90×",
-      "90×, 100×"
-     ],
-     "leg": "t:obiectiv cu imersie",
-     "context": "Cartea enumeră 10× și 20× pentru căutare, înainte de examinarea la imersie.",
-     "sursa": "Pascanu 2005, p. 26 (PDF 29)",
-     "accepta": [
-      "10, 20"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c2-056",
-     "modul": "14",
-     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
-     "tip": "lista",
-     "intrebare": "Perechea obiectivelor puternice pentru examinarea mitozelor la imersie",
-     "raspuns": "90×, 100×",
-     "variante": [
-      "10×, 20×",
-      "20×, 40×",
-      "40×, 90×"
-     ],
-     "leg": "t:obiectiv cu imersie",
-     "context": "Sunt enumerate obiectivele puternice de 90× și 100×, la imersie.",
-     "sursa": "Pascanu 2005, p. 26 (PDF 29)",
-     "accepta": [
-      "90, 100"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c2-057",
-     "modul": "14",
-     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
-     "tip": "valoare",
-     "intrebare": "Numărul maxim de cromozomi prinși într-o suprapunere tolerată la selecția metafazelor",
-     "raspuns": "2",
-     "variante": [
-      "1",
-      "3",
-      "4"
-     ],
-     "leg": "t:metafaza",
-     "context": "Se preferă lipsa suprapunerilor; când apar, să nu intereseze mai mult de doi cromozomi.",
-     "sursa": "Pascanu 2005, p. 26 (PDF 29)",
-     "accepta": [
-      "2 cromozomi",
-      "doi"
-     ]
-    },
-    {
      "id": "gen-pascanu-c2-058",
      "modul": "17",
      "titlu_modul": "FISH: principiul, sondele, indicațiile",
@@ -4458,70 +3199,6 @@
      ]
     },
     {
-     "id": "gen-pascanu-c2-067",
-     "modul": "18a",
-     "titlu_modul": "CGH și array-CGH",
-     "tip": "ordine",
-     "intrebare": "Culorile pacientului și martorului, în această ordine, în schema CGH clasică din Pașcanu",
-     "raspuns": "verde, roșu",
-     "variante": [
-      "roșu, verde",
-      "verde, albastru",
-      "roșu, galben"
-     ],
-     "leg": "t:cgh",
-     "context": "În convenția exemplului, pacientul este verde, iar martorul normal roșu.",
-     "sursa": "Pascanu 2005, p. 29 (PDF 32)"
-    },
-    {
-     "id": "gen-pascanu-c2-068",
-     "modul": "18a",
-     "titlu_modul": "CGH și array-CGH",
-     "tip": "nume",
-     "intrebare": "Substratul pe care se hibridizează amestecul în CGH clasică descrisă de carte",
-     "raspuns": "cromozomi metafazici normali",
-     "variante": [
-      "cromozomi metafazici ai pacientului",
-      "nuclei interfazici normali",
-      "lamă cu microarray"
-     ],
-     "leg": "t:cgh",
-     "context": "Cartea descrie hibridizarea amestecului pe cromozomi metafazici normali.",
-     "sursa": "Pascanu 2005, p. 29 (PDF 32)"
-    },
-    {
-     "id": "gen-pascanu-c2-069",
-     "modul": "18a",
-     "titlu_modul": "CGH și array-CGH",
-     "tip": "nume",
-     "intrebare": "Culoarea în exces pentru pierderea de material la pacient, conform convenției din carte",
-     "raspuns": "roșu",
-     "variante": [
-      "verde",
-      "galben",
-      "albastru"
-     ],
-     "leg": "t:cgh",
-     "context": "Excesul de roșu corespunde deficitului de ADN al pacientului față de martor.",
-     "sursa": "Pascanu 2005, p. 29 (PDF 32)"
-    },
-    {
-     "id": "gen-pascanu-c2-070",
-     "modul": "18a",
-     "titlu_modul": "CGH și array-CGH",
-     "tip": "nume",
-     "intrebare": "Culoarea în exces pentru câștigul de material la pacient, conform convenției din carte",
-     "raspuns": "verde",
-     "variante": [
-      "roșu",
-      "galben",
-      "albastru"
-     ],
-     "leg": "t:cgh",
-     "context": "Excesul de verde corespunde cantității crescute de ADN al pacientului pentru regiunea urmărită.",
-     "sursa": "Pascanu 2005, p. 29 (PDF 32)"
-    },
-    {
      "id": "gen-pascanu-c2-071",
      "modul": "12",
      "titlu_modul": "Etapele obținerii preparatului cromozomial",
@@ -4541,151 +3218,6 @@
       "40×"
      ],
      "nota": "Cartea îl descrie ca mai toxic. PubChem, CID 220401, descrie demecolcina (Colcemid) ca mai puțin toxică decât colchicina. Diferența de direcție are încredere ridicată; raportul de 40 nu a fost confirmat."
-    },
-    {
-     "id": "gen-pascanu-c3-15-01",
-     "modul": "15",
-     "tip": "valoare",
-     "intrebare": "Câți cromozomi are o celulă somatică umană diploidă normală?",
-     "raspuns": "46 de cromozomi",
-     "variante": [
-      "44 de cromozomi",
-      "45 de cromozomi",
-      "47 de cromozomi"
-     ],
-     "context": "Cei 46 de cromozomi se aranjează în 23 de perechi.",
-     "leg": "t:cariotip",
-     "sursa": "Pascanu 2005, p. 30 (PDF 33)",
-     "accepta": [
-      "46",
-      "2n = 46"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c3-15-02",
-     "modul": "15",
-     "tip": "valoare",
-     "intrebare": "Câte perechi conține cariotipul diploid uman normal?",
-     "raspuns": "23 de perechi",
-     "variante": [
-      "22 de perechi",
-      "24 de perechi",
-      "46 de perechi"
-     ],
-     "context": "Inventarul cuprinde 22 de perechi autozomale și o pereche sexuală.",
-     "leg": "t:cariotip",
-     "sursa": "Pascanu 2005, p. 30 (PDF 33)",
-     "accepta": [
-      "23"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c3-15-03",
-     "modul": "15",
-     "tip": "valoare",
-     "intrebare": "Câte perechi de cromozomi sexuali cuprinde cariotipul diploid uman normal?",
-     "raspuns": "1 pereche",
-     "variante": [
-      "2 perechi",
-      "22 de perechi",
-      "23 de perechi"
-     ],
-     "context": "O pereche sexuală completează cele 22 de perechi de autozomi.",
-     "leg": "t:heterozom",
-     "sursa": "Pascanu 2005, p. 30 (PDF 33)",
-     "accepta": [
-      "1",
-      "o pereche"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c3-15-04",
-     "modul": "15",
-     "tip": "lista",
-     "intrebare": "Care sunt cele trei criterii de sistematizare în cariotip, după Pașcanu?",
-     "raspuns": "mărime, grupare, împerecherea omologilor",
-     "variante": [
-      "mărime, grupare, numărarea benzilor",
-      "mărime, ordinea benzilor, împerecherea omologilor",
-      "forma cromatidelor, grupare, împerecherea omologilor"
-     ],
-     "context": "Pașcanu distinge mărimea, alcătuirea grupelor și împerecherea omologilor.",
-     "leg": "t:cariotip",
-     "sursa": "Pascanu 2005, p. 30 (PDF 33)",
-     "accepta": [
-      "mărimea cromozomilor, alcătuirea grupelor de cromozomi, împerecherea cromozomilor omologi"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c3-15-05",
-     "modul": "15",
-     "tip": "nume",
-     "intrebare": "La doi cromozomi de aceeași lungime, ce tip este trecut primul după regula din carte?",
-     "raspuns": "metacentric",
-     "variante": [
-      "submetacentric",
-      "acrocentric",
-      "telocentric"
-     ],
-     "context": "La egalitate de mărime, ordinea din capitol acordă prioritate cromozomului metacentric.",
-     "leg": "t:metacentric",
-     "sursa": "Pascanu 2005, p. 30 (PDF 33)"
-    },
-    {
-     "id": "gen-pascanu-c3-15-06",
-     "modul": "15",
-     "tip": "formula",
-     "intrebare": "Formula cariotipului uman normal pentru o femeie, în aplicația Pașcanu",
-     "raspuns": "46,XX",
-     "variante": [
-      "46,XY",
-      "45,X",
-      "47,XXX"
-     ],
-     "context": "Aplicația cere alcătuirea unuia dintre cariotipurile normale 46,XX și 46,XY.",
-     "leg": "t:cariotip",
-     "sursa": "Pascanu 2005, p. 40 (PDF 43)",
-     "accepta": [
-      "46 XX",
-      "46, XX"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c3-15-07",
-     "modul": "15",
-     "tip": "formula",
-     "intrebare": "Formula cariotipului uman normal pentru un bărbat, în aplicația Pașcanu",
-     "raspuns": "46,XY",
-     "variante": [
-      "46,XX",
-      "47,XXY",
-      "47,XYY"
-     ],
-     "context": "Aplicația cere alcătuirea unuia dintre cariotipurile normale 46,XX și 46,XY.",
-     "leg": "t:cariotip",
-     "sursa": "Pascanu 2005, p. 40 (PDF 43)",
-     "accepta": [
-      "46 XY",
-      "46, XY"
-     ]
-    },
-    {
-     "id": "gen-pascanu-c3-15-08",
-     "modul": "15",
-     "tip": "lista",
-     "intrebare": "Care sunt cele trei criterii de calitate ale preparatului la exercițiul de microscopie?",
-     "raspuns": "numărul de metafaze, dispersia, claritatea",
-     "variante": [
-      "numărul de metafaze, dimensiunea medie, claritatea",
-      "numărul de lame, dispersia, claritatea",
-      "numărul de metafaze, dispersia, numărul de sateliți"
-     ],
-     "context": "Calitatea culturii se apreciază prin numărul de metafaze, dispersia și claritatea cromozomilor.",
-     "leg": "t:metafaza",
-     "sursa": "Pascanu 2005, p. 40 (PDF 43)",
-     "accepta": [
-      "numărul de metafaze, dispersia cromozomilor, claritatea cromozomilor"
-     ]
     },
     {
      "id": "gen-pascanu-c3-13b-01",
@@ -4834,6 +3366,1493 @@
      "sursa": "Pascanu 2005, p. 33 (PDF 36)",
      "accepta": [
       "baze, soluții saline concentrate, digestie controlată cu tripsină"
+     ]
+    },
+    {
+     "id": "gen-lp12-6a-01",
+     "modul": "6a",
+     "titlu_modul": "Erorile mitozei: nondisjuncția, întârzierea anafazică, mozaicul",
+     "tip": "valoare",
+     "intrebare": "Câte erori de distribuție a materialului genetic în mitoză dă caietul",
+     "raspuns": "5",
+     "variante": [
+      "3",
+      "4",
+      "6"
+     ],
+     "context": "Erorile de distribuție a materialului genetic în mitoză (caiet): nondisjuncția cromatidiană (celule 2n − 1 și 2n + 1); întârzierea anafazică (celule normale și 2n − 1); clivarea transversală a centromerului (izocromozomi, perfect metacentrici); mitoza multipolară (anomalii grave ale numărului de cromozomi); endoreduplicarea selectivă și endomitoza.",
+     "leg": "t:mitoza"
+    },
+    {
+     "id": "gen-lp12-6a-02",
+     "modul": "6a",
+     "titlu_modul": "Erorile mitozei: nondisjuncția, întârzierea anafazică, mozaicul",
+     "tip": "lista",
+     "intrebare": "Celulele rezultate din nondisjuncția cromatidiană în mitoză",
+     "raspuns": "2n + 1, 2n − 1",
+     "variante": [
+      "2n, 2n − 1",
+      "n + 1, n − 1",
+      "2n + 1, 2n"
+     ],
+     "context": "Erorile de distribuție a materialului genetic în mitoză (caiet): nondisjuncția cromatidiană (celule 2n − 1 și 2n + 1); întârzierea anafazică (celule normale și 2n − 1); clivarea transversală a centromerului (izocromozomi, perfect metacentrici); mitoza multipolară (anomalii grave ale numărului de cromozomi); endoreduplicarea selectivă și endomitoza.",
+     "leg": "t:nondisjunctie (cromatidiana)"
+    },
+    {
+     "id": "gen-lp12-6a-03",
+     "modul": "6a",
+     "titlu_modul": "Erorile mitozei: nondisjuncția, întârzierea anafazică, mozaicul",
+     "tip": "lista",
+     "intrebare": "Celulele rezultate din întârzierea anafazică în mitoză",
+     "raspuns": "2n, 2n − 1",
+     "variante": [
+      "2n + 1, 2n − 1",
+      "2n, 2n + 1",
+      "n, n − 1"
+     ],
+     "accepta": [
+      "normale, 2n − 1"
+     ],
+     "context": "Erorile de distribuție a materialului genetic în mitoză (caiet): nondisjuncția cromatidiană (celule 2n − 1 și 2n + 1); întârzierea anafazică (celule normale și 2n − 1); clivarea transversală a centromerului (izocromozomi, perfect metacentrici); mitoza multipolară (anomalii grave ale numărului de cromozomi); endoreduplicarea selectivă și endomitoza.",
+     "leg": "t:intarziere anafazica"
+    },
+    {
+     "id": "gen-lp12-6a-04",
+     "modul": "6a",
+     "titlu_modul": "Erorile mitozei: nondisjuncția, întârzierea anafazică, mozaicul",
+     "tip": "nume",
+     "intrebare": "Starea dată de nondisjuncția din primele diviziuni ale zigotului",
+     "raspuns": "mozaicism",
+     "variante": [
+      "himerism",
+      "triploidie",
+      "izodisomie"
+     ],
+     "accepta": [
+      "mozaic"
+     ],
+     "context": "Dacă nondisjuncția afectează primele diviziuni după formarea zigotului: organismul e alcătuit din linii celulare diferite genetic (celule diploide + celule cu trisomie + celule cu monosomie) = mozaicism.",
+     "leg": "t:mozaicism",
+     "sursa": "Pascanu 2005, p. 15 (PDF 18); Pascanu 2005, p. 42 (PDF 45)"
+    },
+    {
+     "id": "gen-lp12-6a-05",
+     "modul": "6a",
+     "titlu_modul": "Erorile mitozei: nondisjuncția, întârzierea anafazică, mozaicul",
+     "tip": "nume",
+     "intrebare": "Factorul nociv evidențiat în special de testul micronucleilor",
+     "raspuns": "radiațiile ionizante",
+     "variante": [
+      "ultravioletele",
+      "colchicina",
+      "substanțele antifolice"
+     ],
+     "accepta": [
+      "radiatii ionizante"
+     ],
+     "context": "Micronucleii indică perturbarea mitozei; testul micronucleilor evidențiază efectul nociv al factorilor mutageni (în special al radiațiilor ionizante) asupra materialului ereditar.",
+     "leg": "t:micronucleu"
+    },
+    {
+     "id": "gen-lp12-6b-01",
+     "modul": "6b",
+     "titlu_modul": "Erorile mitozei: izocromozomii, mitoza multipolară, endomitoza",
+     "tip": "nume",
+     "intrebare": "Tipul morfologic al izocromozomilor",
+     "raspuns": "perfect metacentrici",
+     "variante": [
+      "submetacentrici",
+      "acrocentrici",
+      "telocentrici"
+     ],
+     "accepta": [
+      "metacentrici"
+     ],
+     "context": "Clivarea transversală a centromerului: centromerul se scindează în sens transversal, se separă brațele lungi și scurte și apar cromozomi perfect metacentrici, alcătuiți numai din genele brațului scurt sau numai ale brațului lung: izocromozomi pentru brațul lung, i(q), sau pentru brațul scurt, i(p).",
+     "leg": "t:izocromozom (i)"
+    },
+    {
+     "id": "gen-lp12-6b-02",
+     "modul": "6b",
+     "titlu_modul": "Erorile mitozei: izocromozomii, mitoza multipolară, endomitoza",
+     "tip": "nume",
+     "intrebare": "Notația izocromozomului pentru brațul lung",
+     "raspuns": "i(q)",
+     "variante": [
+      "i(p)",
+      "iso(q)",
+      "r(q)"
+     ],
+     "context": "Clivarea transversală a centromerului: centromerul se scindează în sens transversal, se separă brațele lungi și scurte și apar cromozomi perfect metacentrici, alcătuiți numai din genele brațului scurt sau numai ale brațului lung: izocromozomi pentru brațul lung, i(q), sau pentru brațul scurt, i(p).",
+     "leg": "t:izocromozom (i)"
+    },
+    {
+     "id": "gen-lp12-6b-03",
+     "modul": "6b",
+     "titlu_modul": "Erorile mitozei: izocromozomii, mitoza multipolară, endomitoza",
+     "tip": "lista",
+     "intrebare": "Ce dă un gamet cu izocromozom în zigot",
+     "raspuns": "trisomie parțială, monosomie parțială",
+     "variante": [
+      "trisomie completă, monosomie parțială",
+      "monosomie completă",
+      "triploidie, monosomie parțială"
+     ],
+     "accepta": [
+      "trisomie partiala si monosomie partiala"
+     ],
+     "context": "Dacă la fecundare participă un gamet cu un izocromozom, zigotul va prezenta o trisomie, respectiv o monosomie parțială pentru genele cromozomului interesat.",
+     "leg": "t:izocromozom (i)"
+    },
+    {
+     "id": "gen-lp12-6b-04",
+     "modul": "6b",
+     "titlu_modul": "Erorile mitozei: izocromozomii, mitoza multipolară, endomitoza",
+     "tip": "nume",
+     "intrebare": "Celula rezultată din endomitoză",
+     "raspuns": "4n, monocromatidici",
+     "variante": [
+      "2n, bicromatidici",
+      "4n, bicromatidici",
+      "n, monocromatidici"
+     ],
+     "accepta": [
+      "4n"
+     ],
+     "context": "Endoreduplicarea selectivă și endomitoza: citokineza cu separarea celulelor fiice nu are loc, dar interfaza s-a desfășurat normal (replicarea a avut loc): rezultă o celulă cu 4n cromozomi monocromatidici; endomitoza poate avea loc fiziologic, în procesele de regenerare.",
+     "leg": "t:endomitoza"
+    },
+    {
+     "id": "gen-lp12-6b-05",
+     "modul": "6b",
+     "titlu_modul": "Erorile mitozei: izocromozomii, mitoza multipolară, endomitoza",
+     "tip": "nume",
+     "intrebare": "Procesul fiziologic în care apare endomitoza",
+     "raspuns": "regenerarea",
+     "variante": [
+      "gametogeneza",
+      "embriogeneza",
+      "transformarea blastică"
+     ],
+     "accepta": [
+      "regenerare"
+     ],
+     "context": "Endoreduplicarea selectivă și endomitoza: citokineza cu separarea celulelor fiice nu are loc, dar interfaza s-a desfășurat normal (replicarea a avut loc): rezultă o celulă cu 4n cromozomi monocromatidici; endomitoza poate avea loc fiziologic, în procesele de regenerare.",
+     "leg": "t:endomitoza"
+    },
+    {
+     "id": "gen-lp12-6b-06",
+     "modul": "6b",
+     "titlu_modul": "Erorile mitozei: izocromozomii, mitoza multipolară, endomitoza",
+     "tip": "nume",
+     "intrebare": "Cauza mitozei multipolare",
+     "raspuns": "diviziunea multiplă a centrozomului",
+     "variante": [
+      "clivarea transversală a centromerului",
+      "nondisjuncția cromatidiană",
+      "lipsa citokinezei"
+     ],
+     "accepta": [
+      "diviziunea multipla a centrozomului"
+     ],
+     "context": "Mitoza multipolară: diviziunea multiplă a centrozomului determină separarea inegală a cromozomilor între celulele fiice; cromozomii, inserați pe filamentele aparatului mitotic format între centriolii multipli, ajung în celulele fiice cu tulburări grave ale numărului.",
+     "leg": "t:mitoza multipolara"
+    },
+    {
+     "id": "gen-lp12-11a-01",
+     "modul": "11a",
+     "titlu_modul": "Erorile meiozei",
+     "tip": "valoare",
+     "intrebare": "Câte erori de recombinare și distribuție în meioză dă cursul",
+     "raspuns": "4",
+     "variante": [
+      "3",
+      "5",
+      "2"
+     ],
+     "context": "Erorile de recombinare și distribuție a materialului genetic în meioză: Crossing over inegal; Nondisjuncția cromozomială; Nondisjuncția cromatidiană; Întârzierea anafazică",
+     "leg": "t:meioza"
+    },
+    {
+     "id": "gen-lp12-11a-02",
+     "modul": "11a",
+     "titlu_modul": "Erorile meiozei",
+     "tip": "lista",
+     "intrebare": "Ce produce crossing over-ul inegal",
+     "raspuns": "deleții, duplicații",
+     "variante": [
+      "inversii, translocații",
+      "deleții, inversii",
+      "duplicații, izocromozomi"
+     ],
+     "context": "Erorile de recombinare și distribuție a materialului genetic în meioză: Crossing over inegal: schimb inegal de material genetic, prin alinierea greșită a omologilor de origine paternă și maternă; pierderea unor secvențe de pe un cromozom și dedublarea lor pe celălalt: deleții, respectiv duplicații.",
+     "leg": "t:crossing over inegal"
+    },
+    {
+     "id": "gen-lp12-11a-03",
+     "modul": "11a",
+     "titlu_modul": "Erorile meiozei",
+     "tip": "nume",
+     "intrebare": "Faza nondisjuncției cromozomiale",
+     "raspuns": "anafaza I",
+     "variante": [
+      "anafaza II",
+      "metafaza I",
+      "telofaza II"
+     ],
+     "accepta": [
+      "anafaza 1"
+     ],
+     "context": "Erorile de recombinare și distribuție a materialului genetic în meioză: Nondisjuncția cromozomială: neseparare omologilor bicromatidici de origine paternă și maternă în prima diviziune meiotică (anafaza I): gameți cu diplosomie (n + 1), respectiv nulisomie (n − 1).",
+     "leg": "t:nondisjunctie cromozomiala",
+     "sursa": "Pascanu 2005, p. 17 (PDF 20); Pascanu 2005, p. 18 (PDF 21); Pascanu 2005, p. 42 (PDF 45)"
+    },
+    {
+     "id": "gen-lp12-11a-04",
+     "modul": "11a",
+     "titlu_modul": "Erorile meiozei",
+     "tip": "nume",
+     "intrebare": "Faza nondisjuncției cromatidiene, în meioză",
+     "raspuns": "anafaza II",
+     "variante": [
+      "anafaza I",
+      "metafaza II",
+      "telofaza I"
+     ],
+     "accepta": [
+      "anafaza 2"
+     ],
+     "context": "Erorile de recombinare și distribuție a materialului genetic în meioză: Nondisjuncția cromozomială: neseparare omologilor bicromatidici de origine paternă și maternă în prima diviziune meiotică (anafaza I): gameți cu diplosomie (n + 1), respectiv nulisomie (n − 1).",
+     "leg": "t:nondisjunctie cromatidiana (in meioza)",
+     "sursa": "Pascanu 2005, p. 17 (PDF 20); Pascanu 2005, p. 18 (PDF 21); Pascanu 2005, p. 42 (PDF 45)",
+     "context_surse": {
+      "Pascanu 2005, p. 42 (PDF 45)": "Nondisjuncția cromatidiană în meioză este nesepararea cromatidelor surori în anafaza a doua. Cartea asociază eroarea cu gameți cu diplosomie sau nulosomie."
+     }
+    },
+    {
+     "id": "gen-lp12-11a-05",
+     "modul": "11a",
+     "titlu_modul": "Erorile meiozei",
+     "tip": "lista",
+     "intrebare": "Gameții rezultați din nondisjuncție",
+     "raspuns": "n + 1, n − 1",
+     "variante": [
+      "2n + 1, 2n − 1",
+      "n + 1, n",
+      "n, n − 1"
+     ],
+     "accepta": [
+      "diplosomie, nulisomie"
+     ],
+     "context": "Erorile de recombinare și distribuție a materialului genetic în meioză: Nondisjuncția cromozomială: neseparare omologilor bicromatidici de origine paternă și maternă în prima diviziune meiotică (anafaza I): gameți cu diplosomie (n + 1), respectiv nulisomie (n − 1).",
+     "leg": "t:nondisjunctie cromozomiala",
+     "sursa": "Pascanu 2005, p. 18 (PDF 21); Pascanu 2005, p. 42 (PDF 45)"
+    },
+    {
+     "id": "gen-lp12-11a-06",
+     "modul": "11a",
+     "titlu_modul": "Erorile meiozei",
+     "tip": "nume",
+     "intrebare": "Gameții rezultați din întârzierea anafazică în meioză",
+     "raspuns": "nulisomici (n − 1)",
+     "variante": [
+      "diplosomici (n + 1)",
+      "normali și diplosomici",
+      "triploizi"
+     ],
+     "accepta": [
+      "nulisomici",
+      "n − 1"
+     ],
+     "context": "Erorile de recombinare și distribuție a materialului genetic în meioză: Întârzierea anafazică: migrarea mai lentă a unor cromozomi în anafaza I sau II: gameți nulisomici.",
+     "leg": "t:intarziere anafazica (in meioza)",
+     "sursa": "Pascanu 2005, p. 18 (PDF 21); Pascanu 2005, p. 42 (PDF 45)"
+    },
+    {
+     "id": "gen-lp12-14-01",
+     "modul": "14",
+     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
+     "tip": "valoare",
+     "intrebare": "Câte metafaze se analizează când nu există anomalii",
+     "raspuns": "16–20",
+     "variante": [
+      "10–15",
+      "28",
+      "50"
+     ],
+     "context": "Examinarea la microscop: analiza a 16–20 de metafaze (dacă nu există anomalii cromozomiale) și a minimum 28 de metafaze (în cazul unei suspiciuni de mozaic).",
+     "leg": "t:cariotipare",
+     "sursa": "Pascanu 2005, p. 23 (PDF 26)"
+    },
+    {
+     "id": "gen-lp12-14-02",
+     "modul": "14",
+     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
+     "tip": "valoare",
+     "intrebare": "Câte metafaze se analizează, cel puțin, la suspiciunea de mozaic",
+     "raspuns": "28",
+     "variante": [
+      "16–20",
+      "50",
+      "100"
+     ],
+     "accepta": [
+      "minimum 28"
+     ],
+     "context": "Examinarea la microscop: analiza a 16–20 de metafaze (dacă nu există anomalii cromozomiale) și a minimum 28 de metafaze (în cazul unei suspiciuni de mozaic).",
+     "leg": "t:cariotipare",
+     "sursa": "Caseta Genetică medicală din banca existentă, modulul 14"
+    },
+    {
+     "id": "gen-lp12-14-03",
+     "modul": "14",
+     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
+     "tip": "valoare",
+     "intrebare": "Rezoluția citogeneticii clasice",
+     "raspuns": "> 5 Mb",
+     "variante": [
+      "< 5 Mb",
+      "5–10 kb",
+      "> 50 Mb"
+     ],
+     "accepta": [
+      "peste 5 Mb"
+     ],
+     "context": "Citogenetica convențională (clasică) are rezoluție > 5 Mb: vede doar anomaliile de număr și de structură vizibile microscopic.",
+     "leg": "t:citogenetica"
+    },
+    {
+     "id": "gen-lp12-14-04",
+     "modul": "14",
+     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
+     "tip": "valoare",
+     "intrebare": "Câte indicații ale studiului cromozomial dă cartea",
+     "raspuns": "11",
+     "variante": [
+      "9",
+      "7",
+      "13"
+     ],
+     "context": "… (9) unele forme de cancer, hemopatii maligne (ex.: cromozomul Ph1 în leucemia mieloidă cronică), pentru diagnostic pozitiv, monitorizare, prognostic și eficiența tratamentului; (10) expunerile profesionale la radiații sau substanțe chimice, pentru anomalii cromozomiale neechilibrate dobândite; (11) diagnosticul prenatal la cuplurile cu risc",
+     "leg": "t:citogenetica",
+     "sursa": "Pascanu 2005, p. 39 (PDF 42)"
+    },
+    {
+     "id": "gen-lp12-14-05",
+     "modul": "14",
+     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
+     "tip": "nume",
+     "intrebare": "Câte malformații definesc un sindrom plurimalformativ",
+     "raspuns": "trei sau mai multe",
+     "variante": [
+      "două sau mai multe",
+      "cinci sau mai multe",
+      "una gravă"
+     ],
+     "accepta": [
+      "3",
+      "trei",
+      "3 sau mai multe"
+     ],
+     "context": "Indicațiile studiului cromozomial (carte, p. 39): (1) sindroamele plurimalformative (trei sau mai multe malformații), cu sau fără retard mental, chiar și cu diagnostic clinic cert (ex.: sindromul Down), pentru tipul de anomalie cromozomială; (2) retardul mental moderat sau sever de cauză necunoscută (după excluderea suferinței fetale, a infecțiilor meningo-cerebrale, a bolilor metabolice etc.); (3) comportamentul deviant, …",
+     "leg": "t:sindrom plurimalformativ",
+     "sursa": "Pascanu 2005, p. 39 (PDF 42)"
+    },
+    {
+     "id": "gen-lp12-14-06",
+     "modul": "14",
+     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
+     "tip": "nume",
+     "intrebare": "Anomalia căutată în leucemia mieloidă cronică",
+     "raspuns": "cromozomul Ph1",
+     "variante": [
+      "trisomia 21",
+      "izocromozomul Xq",
+      "monosomia 7"
+     ],
+     "accepta": [
+      "ph1",
+      "cromozomul philadelphia",
+      "philadelphia"
+     ],
+     "context": "… (8) ambii părinți ai unui copil cu anomalii structurale neechilibrate identificate citogenetic, pentru depistarea unei anomalii echilibrate; (9) unele forme de cancer, hemopatii maligne (ex.: cromozomul Ph1 în leucemia mieloidă cronică), pentru diagnostic pozitiv, monitorizare, prognostic și eficiența tratamentului; (10) expunerile profesionale la radiații sau substanțe chimice, pentru anomalii cromozomiale neechilibrate …",
+     "leg": "t:cromozomul philadelphia (ph1)",
+     "sursa": "Pascanu 2005, p. 39 (PDF 42)"
+    },
+    {
+     "id": "gen-lp12-14-07",
+     "modul": "14",
+     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
+     "tip": "lista",
+     "intrebare": "Afecțiunile în care cariotipul e inutil",
+     "raspuns": "monogenice, poligenice",
+     "variante": [
+      "monogenice, cromozomiale",
+      "poligenice, aneuploidii",
+      "mozaicuri, monogenice"
+     ],
+     "accepta": [
+      "monogenice sau poligenice"
+     ],
+     "context": "Limitele (carte, p. 40): cariotipul e inutil în afecțiunile monogenice sau poligenice (gena sau genele anormale necesită tehnici de genetică moleculară); malformațiile unice, chiar grave, de cauză multifactorială (malformații de cord, anomalii ale membrelor) nu au indicație de examen citogenetic.",
+     "leg": "t:cariotip",
+     "sursa": "Pascanu 2005, p. 40 (PDF 43)"
+    },
+    {
+     "id": "gen-lp12-14-08",
+     "modul": "14",
+     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
+     "tip": "nume",
+     "intrebare": "Malformațiile unice de cauză multifactorială (cord, membre): indicație de cariotip",
+     "raspuns": "nu",
+     "variante": [
+      "da, mereu",
+      "doar prenatal",
+      "doar dacă sunt grave"
+     ],
+     "accepta": [
+      "nu au",
+      "nu au indicatie"
+     ],
+     "context": "Limitele (carte, p. 40): cariotipul e inutil în afecțiunile monogenice sau poligenice (gena sau genele anormale necesită tehnici de genetică moleculară); malformațiile unice, chiar grave, de cauză multifactorială (malformații de cord, anomalii ale membrelor) nu au indicație de examen citogenetic.",
+     "leg": "t:multifactorial",
+     "sursa": "Pascanu 2005, p. 40 (PDF 43)"
+    },
+    {
+     "id": "gen-lp12-14-09",
+     "modul": "14",
+     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
+     "tip": "lista",
+     "intrebare": "Testele de screening biochimic din indicațiile prenatale",
+     "raspuns": "dublu test, triplu test",
+     "variante": [
+      "dublu test, NIPS",
+      "triplu test, amniocenteza",
+      "NIPS, ecografia"
+     ],
+     "context": "Indicațiile tehnicilor de citogenetică clasică: Diagnostic prenatal: vârsta maternă avansată, anomalii ecografice sugestive pentru anomalii cromozomiale, screening biochimic modificat (dublu test, triplu test), screening neinvaziv (NIPS) crescut, produs de concepție plurimalformat.",
+     "leg": "t:diagnostic prenatal",
+     "sursa": "Banca Tyto anterioară"
+    },
+    {
+     "id": "gen-lp12-15-01",
+     "modul": "15",
+     "titlu_modul": "Cariograma, idiograma și cariotipul",
+     "tip": "valoare",
+     "intrebare": "Rezoluția cariotipării de rutină",
+     "raspuns": "aproximativ 5 Mb",
+     "variante": [
+      "5 kb",
+      "50 Mb",
+      "1 Mb"
+     ],
+     "accepta": [
+      "5 mb",
+      "~5 mb"
+     ],
+     "context": "Cariotiparea de rutină identifică anomaliile cromozomiale de număr și de structură (limita de rezoluție: aproximativ 5 Mb); se poate face postnatal și prenatal.",
+     "leg": "t:cariotipare"
+    },
+    {
+     "id": "gen-lp12-15-02",
+     "modul": "15",
+     "titlu_modul": "Cariograma, idiograma și cariotipul",
+     "tip": "valoare",
+     "intrebare": "În câte grupe se aranjează cromozomii",
+     "raspuns": "7",
+     "variante": [
+      "5",
+      "6",
+      "8"
+     ],
+     "context": "Aranjarea: cromozomii identificați cu ajutorul idiogramei se aranjează după structură, în perechi de omologi, în ordinea descrescătoare a dimensiunii, în 7 grupe (A–G), fiecare cu cromozomi de mărime și tip similar.",
+     "leg": "t:grupele de cromozomi (a–g)",
+     "sursa": "Pascanu 2005, p. 30 (PDF 33)"
+    },
+    {
+     "id": "gen-lp12-15-03",
+     "modul": "15",
+     "titlu_modul": "Cariograma, idiograma și cariotipul",
+     "tip": "nume",
+     "intrebare": "Ordinea în care se aranjează perechile",
+     "raspuns": "descrescătoare a dimensiunii",
+     "variante": [
+      "crescătoare a dimensiunii",
+      "după poziția centromerului",
+      "după numărul de benzi"
+     ],
+     "accepta": [
+      "descrescatoare",
+      "descrescator",
+      "de la mare la mic"
+     ],
+     "context": "Aranjarea: cromozomii identificați cu ajutorul idiogramei se aranjează după structură, în perechi de omologi, în ordinea descrescătoare a dimensiunii, în 7 grupe (A–G), fiecare cu cromozomi de mărime și tip similar.",
+     "leg": "t:cariotipare",
+     "sursa": "Pascanu 2005, p. 30 (PDF 33)"
+    },
+    {
+     "id": "gen-lp12-15-04",
+     "modul": "15",
+     "titlu_modul": "Cariograma, idiograma și cariotipul",
+     "tip": "valoare",
+     "intrebare": "Câte perechi de autozomi are cariotipul uman normal",
+     "raspuns": "22",
+     "variante": [
+      "23",
+      "44",
+      "46"
+     ],
+     "context": "Cariotipul uman normal: 22 de perechi de autozomi și o pereche de cromozomi sexuali: 46,XX la femei, 46,XY la bărbați.",
+     "leg": "t:autozom",
+     "sursa": "Pascanu 2005, p. 30 (PDF 33)"
+    },
+    {
+     "id": "gen-lp12-15-05",
+     "modul": "15",
+     "titlu_modul": "Cariograma, idiograma și cariotipul",
+     "tip": "valoare",
+     "intrebare": "Câte tipuri de cromozomi are idiograma umană",
+     "raspuns": "24",
+     "variante": [
+      "23",
+      "22",
+      "46"
+     ],
+     "nota": "22 de autozomi, X și Y.",
+     "context": "Idiograma: reprezentarea schematică a modelului de marcaj în benzi al tuturor tipurilor de cromozomi, caracteristic speciei (la om: 22 de autozomi, X și Y); pentru identificare, profilul de benzi al cazului investigat se compară cu idiograma.",
+     "leg": "t:idiograma",
+     "sursa": "Pascanu 2005, p. 37 (PDF 40)"
+    },
+    {
+     "id": "gen-lp12-15-06",
+     "modul": "15",
+     "titlu_modul": "Cariograma, idiograma și cariotipul",
+     "tip": "nume",
+     "intrebare": "Formula standardizată a unui băiat cu trisomie 21",
+     "raspuns": "47,XY,+21",
+     "variante": [
+      "46,XY,+21",
+      "47,XY,21+",
+      "47,+21,XY"
+     ],
+     "context": "Cariotipul: rezultatul cariotipării, caracteristic persoanei investigate, obținut din mai multe cariograme și descris printr-o formulă standardizată (ex.: 47,XY,+21); prin citogenetică moleculară se poate obține „cariotipul molecular”.",
+     "leg": "t:cariotip",
+     "sursa": "Banca Tyto anterioară; Pascanu 2005, p. 43 (PDF 46)"
+    },
+    {
+     "id": "gen-lp12-16-01",
+     "modul": "16",
+     "titlu_modul": "Grupele A–G și heteromorfismul",
+     "tip": "lista",
+     "intrebare": "Cromozomii grupei A",
+     "raspuns": "1, 2, 3",
+     "variante": [
+      "1, 2, 3, X",
+      "1, 3, 16",
+      "4, 5"
+     ],
+     "context": "Grupa A: 1 (mare, metacentric; constricție secundară interstițială pe brațul lung), 2 (mare, submetacentric), 3 (mare, metacentric).",
+     "leg": "t:grupele de cromozomi (a–g)",
+     "sursa": "Pascanu 2005, p. 35 (PDF 38)"
+    },
+    {
+     "id": "gen-lp12-16-02",
+     "modul": "16",
+     "titlu_modul": "Grupele A–G și heteromorfismul",
+     "tip": "lista",
+     "intrebare": "Cromozomii grupei B",
+     "raspuns": "4, 5",
+     "variante": [
+      "4, 5, 6",
+      "1, 2",
+      "16, 17, 18"
+     ],
+     "context": "Grupa B: 4, 5 (mari, submetacentrici).",
+     "leg": "t:grupele de cromozomi (a–g)",
+     "sursa": "Pascanu 2005, p. 35 (PDF 38)"
+    },
+    {
+     "id": "gen-lp12-16-03",
+     "modul": "16",
+     "titlu_modul": "Grupele A–G și heteromorfismul",
+     "tip": "lista",
+     "intrebare": "Cromozomii grupei C",
+     "raspuns": "6–12, X",
+     "variante": [
+      "6–12",
+      "6–12, Y",
+      "4–12, X"
+     ],
+     "context": "Grupa C: 6–12 și X (mijlocii, submetacentrici); 9: constricție secundară interstițială pe brațul lung.",
+     "leg": "t:grupele de cromozomi (a–g)",
+     "sursa": "Pascanu 2005, p. 35 (PDF 38)"
+    },
+    {
+     "id": "gen-lp12-16-04",
+     "modul": "16",
+     "titlu_modul": "Grupele A–G și heteromorfismul",
+     "tip": "lista",
+     "intrebare": "Cromozomii grupei D",
+     "raspuns": "13, 14, 15",
+     "variante": [
+      "13, 14, 15, 21",
+      "21, 22, Y",
+      "16, 17, 18"
+     ],
+     "context": "Grupa D: 13, 14, 15 (mijlocii, acrocentrici; sateliți, constricție secundară terminală pe brațul scurt).",
+     "leg": "t:grupele de cromozomi (a–g)",
+     "sursa": "Pascanu 2005, p. 35 (PDF 38)"
+    },
+    {
+     "id": "gen-lp12-16-05",
+     "modul": "16",
+     "titlu_modul": "Grupele A–G și heteromorfismul",
+     "tip": "lista",
+     "intrebare": "Cromozomii grupei E",
+     "raspuns": "16, 17, 18",
+     "variante": [
+      "19, 20",
+      "13, 14, 15",
+      "16, 17, 18, X"
+     ],
+     "nota": "Cromozomii sexuali sunt în alte grupe: X în grupa C (6–12, X), Y în grupa G (21, 22, Y).",
+     "context": "Grupa E: 16 (mijlociu, metacentric; constricție secundară interstițială pe brațul lung), 17, 18 (mici, submetacentrici).",
+     "leg": "t:grupele de cromozomi (a–g)",
+     "sursa": "Pascanu 2005, p. 35 (PDF 38)"
+    },
+    {
+     "id": "gen-lp12-16-06",
+     "modul": "16",
+     "titlu_modul": "Grupele A–G și heteromorfismul",
+     "tip": "lista",
+     "intrebare": "Cromozomii grupei F",
+     "raspuns": "19, 20",
+     "variante": [
+      "21, 22",
+      "16, 17, 18",
+      "19, 20, Y"
+     ],
+     "context": "Grupa F: 19, 20 (mici, metacentrici).",
+     "leg": "t:grupele de cromozomi (a–g)",
+     "sursa": "Pascanu 2005, p. 36 (PDF 39)"
+    },
+    {
+     "id": "gen-lp12-16-07",
+     "modul": "16",
+     "titlu_modul": "Grupele A–G și heteromorfismul",
+     "tip": "lista",
+     "intrebare": "Cromozomii grupei G",
+     "raspuns": "21, 22, Y",
+     "variante": [
+      "21, 22",
+      "21, 22, X",
+      "19, 20, Y"
+     ],
+     "context": "Grupa G: 21, 22 (mici, acrocentrici; sateliți, constricție secundară terminală pe brațul scurt) și Y (mic, acrocentric).",
+     "leg": "t:grupele de cromozomi (a–g)",
+     "sursa": "Pascanu 2005, p. 36 (PDF 39)"
+    },
+    {
+     "id": "gen-lp12-16-08",
+     "modul": "16",
+     "titlu_modul": "Grupele A–G și heteromorfismul",
+     "tip": "nume",
+     "intrebare": "Grupa cromozomului X",
+     "raspuns": "C",
+     "variante": [
+      "G",
+      "B",
+      "E"
+     ],
+     "accepta": [
+      "grupa c"
+     ],
+     "nota": "X e mijlociu și submetacentric, ca 6–12, deci intră în grupa lor (C).",
+     "context": "Grupa C: 6–12 și X (mijlocii, submetacentrici); 9: constricție secundară interstițială pe brațul lung.",
+     "leg": "t:grupele de cromozomi (a–g)",
+     "sursa": "Pascanu 2005, p. 30 (PDF 33)"
+    },
+    {
+     "id": "gen-lp12-16-09",
+     "modul": "16",
+     "titlu_modul": "Grupele A–G și heteromorfismul",
+     "tip": "nume",
+     "intrebare": "Grupa cromozomului Y",
+     "raspuns": "G",
+     "variante": [
+      "C",
+      "D",
+      "F"
+     ],
+     "accepta": [
+      "grupa g"
+     ],
+     "nota": "Y e mic și acrocentric, ca 21 și 22, deci intră în grupa lor (G); spre deosebire de ei, n-are sateliți.",
+     "context": "Grupa G: 21, 22 (mici, acrocentrici; sateliți, constricție secundară terminală pe brațul scurt) și Y (mic, acrocentric).",
+     "leg": "t:grupele de cromozomi (a–g)",
+     "sursa": "Pascanu 2005, p. 30 (PDF 33)"
+    },
+    {
+     "id": "gen-lp12-16-10",
+     "modul": "16",
+     "titlu_modul": "Grupele A–G și heteromorfismul",
+     "tip": "nume",
+     "intrebare": "Tipul și mărimea cromozomilor din grupa F",
+     "raspuns": "mici, metacentrici",
+     "variante": [
+      "mici, acrocentrici",
+      "mijlocii, metacentrici",
+      "mici, submetacentrici"
+     ],
+     "accepta": [
+      "metacentrici mici",
+      "mici metacentrici",
+      "metacentrici, mici"
+     ],
+     "context": "Grupa F: 19, 20 (mici, metacentrici).",
+     "leg": "t:grupele de cromozomi (a–g)",
+     "sursa": "Pascanu 2005, p. 36 (PDF 39)"
+    },
+    {
+     "id": "gen-lp12-18a-01",
+     "modul": "18a",
+     "titlu_modul": "CGH și array-CGH",
+     "tip": "valoare",
+     "intrebare": "Câte probe se hibridizează împreună la CGH",
+     "raspuns": "2",
+     "variante": [
+      "1",
+      "3",
+      "4"
+     ],
+     "nota": "Genomul control (normal) și genomul pacientului.",
+     "context": "Hibridizarea genomică comparativă (CGH, comparative genome hybridization), „cariotipul molecular”: principiul metodei este hibridizarea a 2 probe, genomul control (normal) și genomul pacientului; permite o analiză a întregului genom; rezoluție și sensibilitate mai bune; detectează anomalii genomice cantitative, variația numărului de copii (CNV, copy number variants), microdeleții / microduplicații.",
+     "leg": "t:cgh",
+     "sursa": "Pascanu 2005, p. 29 (PDF 32)"
+    },
+    {
+     "id": "gen-lp12-18a-02",
+     "modul": "18a",
+     "titlu_modul": "CGH și array-CGH",
+     "tip": "nume",
+     "intrebare": "Ce detectează CGH",
+     "raspuns": "anomalii cantitative (CNV)",
+     "variante": [
+      "translocații echilibrate",
+      "inversii",
+      "mutații punctiforme"
+     ],
+     "accepta": [
+      "anomalii cantitative",
+      "cnv",
+      "variatia numarului de copii",
+      "microdeletii si microduplicatii"
+     ],
+     "nota": "CGH nu vede rearanjările echilibrate: nu se pierde și nu se câștigă material.",
+     "context": "Hibridizarea genomică comparativă (CGH, comparative genome hybridization), „cariotipul molecular”: principiul metodei este hibridizarea a 2 probe, genomul control (normal) și genomul pacientului; permite o analiză a întregului genom; rezoluție și sensibilitate mai bune; detectează anomalii genomice cantitative, variația numărului de copii (CNV, copy number variants), microdeleții / microduplicații.",
+     "leg": "t:cgh",
+     "sursa": "Pascanu 2005, p. 29 (PDF 32)"
+    },
+    {
+     "id": "gen-lp12-18a-03",
+     "modul": "18a",
+     "titlu_modul": "CGH și array-CGH",
+     "tip": "nume",
+     "intrebare": "Ce analizează CGH, spre deosebire de FISH",
+     "raspuns": "întregul genom",
+     "variante": [
+      "o singură regiune țintă",
+      "doar centromerii",
+      "doar cromozomii sexuali"
+     ],
+     "accepta": [
+      "tot genomul",
+      "intregul genom"
+     ],
+     "context": "Hibridizarea genomică comparativă (CGH, comparative genome hybridization), „cariotipul molecular”: principiul metodei este hibridizarea a 2 probe, genomul control (normal) și genomul pacientului; permite o analiză a întregului genom; rezoluție și sensibilitate mai bune; detectează anomalii genomice cantitative, variația numărului de copii (CNV, copy number variants), microdeleții / microduplicații.",
+     "leg": "t:cgh",
+     "sursa": "Pascanu 2005, p. 29 (PDF 32)"
+    },
+    {
+     "id": "gen-lp12-18a-04",
+     "modul": "18a",
+     "titlu_modul": "CGH și array-CGH",
+     "tip": "valoare",
+     "intrebare": "Rezoluția array CGH",
+     "raspuns": "5–10 kb",
+     "variante": [
+      "> 5 Mb",
+      "1–5 Mb",
+      "50–100 kb"
+     ],
+     "context": "Array CGH: rezoluție mai bună (5–10 kb); necesită cantități mai mici de ADN decât CGH; necesită „lame array”, care conțin mii de sonde ce țintesc multiple regiuni cromozomiale și gene.",
+     "leg": "t:cgh"
+    },
+    {
+     "id": "gen-lp12-18a-05",
+     "modul": "18a",
+     "titlu_modul": "CGH și array-CGH",
+     "tip": "nume",
+     "intrebare": "Suportul pe care se face array CGH",
+     "raspuns": "lame array",
+     "variante": [
+      "lame cu metafaze",
+      "geluri de agaroză",
+      "culturi de limfocite"
+     ],
+     "accepta": [
+      "lamele array"
+     ],
+     "context": "Array CGH: rezoluție mai bună (5–10 kb); necesită cantități mai mici de ADN decât CGH; necesită „lame array”, care conțin mii de sonde ce țintesc multiple regiuni cromozomiale și gene.",
+     "leg": "t:cgh"
+    },
+    {
+     "id": "gen-lp12-4-01",
+     "modul": "4",
+     "titlu_modul": "Ciclul celular: interfaza și SCE",
+     "tip": "ordine",
+     "intrebare": "Etapele interfazei, în ordine",
+     "raspuns": "G1, S, G2",
+     "variante": [
+      "S, G1, G2",
+      "G1, G2, S",
+      "G0, S, G2"
+     ],
+     "context": "Interfaza: etapa dintre două diviziuni mitotice, în care se sintetizează ADN, ARN și proteine pentru formarea celor două celule fiice identice cu celula mamă; etape: G1, S, G2 (± G0).",
+     "leg": "t:interfaza"
+    },
+    {
+     "id": "gen-lp12-4-02",
+     "modul": "4",
+     "titlu_modul": "Ciclul celular: interfaza și SCE",
+     "tip": "nume",
+     "intrebare": "Faza în care au loc schimburile între cromatidele surori (SCE)",
+     "raspuns": "S",
+     "variante": [
+      "G1",
+      "G2",
+      "M"
+     ],
+     "accepta": [
+      "faza S"
+     ],
+     "context": "Etapa de sinteză (S): dublarea cantității de material genetic și un schimb egal de fragmente între cromatidele surori (SCE, Sister Chromatid Exchange).",
+     "leg": "t:sce"
+    },
+    {
+     "id": "gen-lp12-4-03",
+     "modul": "4",
+     "titlu_modul": "Ciclul celular: interfaza și SCE",
+     "tip": "valoare",
+     "intrebare": "Numărul normal de SCE pe celulă",
+     "raspuns": "1–10",
+     "variante": [
+      "10–100",
+      "peste 100",
+      "0"
+     ],
+     "context": "SCE: normal 1–10; peste 10, periculoase pentru stabilitatea genomică; peste 100, în sindroamele de instabilitate genetică (sindromul Bloom, ataxia-teleangiectazia etc.).",
+     "leg": "t:sce"
+    },
+    {
+     "id": "gen-lp12-4-04",
+     "modul": "4",
+     "titlu_modul": "Ciclul celular: interfaza și SCE",
+     "tip": "valoare",
+     "intrebare": "Peste câte SCE pe celulă devin periculoase pentru stabilitatea genomului",
+     "raspuns": "10",
+     "variante": [
+      "1",
+      "50",
+      "100"
+     ],
+     "context": "SCE: normal 1–10; peste 10, periculoase pentru stabilitatea genomică; peste 100, în sindroamele de instabilitate genetică (sindromul Bloom, ataxia-teleangiectazia etc.).",
+     "leg": "t:sce"
+    },
+    {
+     "id": "gen-lp12-4-05",
+     "modul": "4",
+     "titlu_modul": "Ciclul celular: interfaza și SCE",
+     "tip": "valoare",
+     "intrebare": "Câte SCE pe celulă apar în sindroamele de instabilitate genetică",
+     "raspuns": "peste 100",
+     "variante": [
+      "1–10",
+      "peste 10",
+      "peste 1000"
+     ],
+     "accepta": [
+      "> 100"
+     ],
+     "context": "SCE: normal 1–10; peste 10, periculoase pentru stabilitatea genomică; peste 100, în sindroamele de instabilitate genetică (sindromul Bloom, ataxia-teleangiectazia etc.).",
+     "leg": "t:sce"
+    },
+    {
+     "id": "gen-lp12-4-06",
+     "modul": "4",
+     "titlu_modul": "Ciclul celular: interfaza și SCE",
+     "tip": "lista",
+     "intrebare": "Sindroamele de instabilitate genetică din curs",
+     "raspuns": "sindromul Bloom, ataxia-teleangiectazia",
+     "variante": [
+      "sindromul Down, sindromul Bloom",
+      "ataxia-teleangiectazia, sindromul Turner",
+      "sindromul Klinefelter, sindromul Bloom"
+     ],
+     "accepta": [
+      "Bloom, ataxia-teleangiectazia"
+     ],
+     "context": "SCE: normal 1–10; peste 10, periculoase pentru stabilitatea genomică; peste 100, în sindroamele de instabilitate genetică (sindromul Bloom, ataxia-teleangiectazia etc.).",
+     "leg": "t:sindromul bloom"
+    },
+    {
+     "id": "gen-pas1-4-07",
+     "modul": "4",
+     "titlu_modul": "Ciclul celular: interfaza și SCE",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 11 (PDF 14)",
+     "intrebare": "Durata fazei G1, în exemplul din carte",
+     "raspuns": "8–10 ore",
+     "variante": [
+      "6–8 ore",
+      "3–5 ore",
+      "1 oră"
+     ],
+     "accepta": [
+      "8-10 ore"
+     ],
+     "context": "Durata ciclului celular variază după țesut, mai ales prin durata G1; exemplu: G1 8–10 ore, S 6–8 ore, G2 3–5 ore, mitoza 1 oră.",
+     "leg": "t:g1"
+    },
+    {
+     "id": "gen-pas1-4-08",
+     "modul": "4",
+     "titlu_modul": "Ciclul celular: interfaza și SCE",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 11 (PDF 14)",
+     "intrebare": "Durata fazei S, în exemplul din carte",
+     "raspuns": "6–8 ore",
+     "variante": [
+      "8–10 ore",
+      "3–5 ore",
+      "12–24 ore"
+     ],
+     "accepta": [
+      "6-8 ore"
+     ],
+     "context": "Durata ciclului celular variază după țesut, mai ales prin durata G1; exemplu: G1 8–10 ore, S 6–8 ore, G2 3–5 ore, mitoza 1 oră.",
+     "leg": "t:faza s"
+    },
+    {
+     "id": "gen-pas1-4-09",
+     "modul": "4",
+     "titlu_modul": "Ciclul celular: interfaza și SCE",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 11 (PDF 14)",
+     "intrebare": "Durata fazei G2, în exemplul din carte",
+     "raspuns": "3–5 ore",
+     "variante": [
+      "6–8 ore",
+      "8–10 ore",
+      "1 oră"
+     ],
+     "accepta": [
+      "3-5 ore"
+     ],
+     "context": "Durata ciclului celular variază după țesut, mai ales prin durata G1; exemplu: G1 8–10 ore, S 6–8 ore, G2 3–5 ore, mitoza 1 oră.",
+     "leg": "t:g2"
+    },
+    {
+     "id": "gen-pas1-4-10",
+     "modul": "4",
+     "titlu_modul": "Ciclul celular: interfaza și SCE",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 11 (PDF 14)",
+     "intrebare": "Durata mitozei, în exemplul din carte",
+     "raspuns": "1 oră",
+     "variante": [
+      "3–5 ore",
+      "10 minute",
+      "6–8 ore"
+     ],
+     "accepta": [
+      "o ora",
+      "1 h"
+     ],
+     "context": "Durata ciclului celular variază după țesut, mai ales prin durata G1; exemplu: G1 8–10 ore, S 6–8 ore, G2 3–5 ore, mitoza 1 oră.",
+     "leg": "t:mitoza"
+    },
+    {
+     "id": "gen-pas1-4-11",
+     "modul": "4",
+     "titlu_modul": "Ciclul celular: interfaza și SCE",
+     "tip": "nume",
+     "sursa": "Pascanu 2005, p. 11 (PDF 14)",
+     "intrebare": "Faza care explică mai ales variația duratei ciclului celular între țesuturi",
+     "raspuns": "G1",
+     "variante": [
+      "S",
+      "G2",
+      "mitoza"
+     ],
+     "accepta": [
+      "faza G1"
+     ],
+     "context": "Durata ciclului celular variază după țesut, mai ales prin durata G1; exemplu: G1 8–10 ore, S 6–8 ore, G2 3–5 ore, mitoza 1 oră.",
+     "leg": "t:ciclul celular"
+    },
+    {
+     "id": "gen-pas1-4-12",
+     "modul": "4",
+     "titlu_modul": "Ciclul celular: interfaza și SCE",
+     "tip": "nume",
+     "sursa": "Pascanu 2005, p. 13 (PDF 16)",
+     "intrebare": "Exemplul de celule postmitotice din carte",
+     "raspuns": "neuronii",
+     "variante": [
+      "hepatocitele",
+      "limfocitele",
+      "celulele stem din măduva osoasă"
+     ],
+     "accepta": [
+      "neuroni"
+     ],
+     "context": "După diviziune, celula poate rămâne în ciclu, poate ieși temporar (G0, din care reintră sub acțiunea unor factori) sau definitiv (stadiu postmitotic, de exemplu neuronii).",
+     "leg": "t:postmitotic"
+    },
+    {
+     "id": "gen-pas1-35-01",
+     "modul": "35",
+     "titlu_modul": "Cromozomul: autozomi și heterozomi, 2n și n",
+     "tip": "nume",
+     "sursa": "Pascanu 2005, p. 7 (PDF 10)",
+     "intrebare": "Cine a numit cromozomii „corpusculi colorați”",
+     "raspuns": "Waldeyer",
+     "variante": [
+      "Flemming",
+      "Boveri",
+      "Sutton"
+     ],
+     "accepta": [
+      "Wilhelm Waldeyer"
+     ],
+     "context": "Cromozomii se colorează intens cu coloranți nucleari bazici (Waldeyer, 1888: „chroma” = culoare + „soma” = corpuscul → „corpuscul colorat”).",
+     "leg": "t:cromozom"
+    },
+    {
+     "id": "gen-pas1-35-02",
+     "modul": "35",
+     "titlu_modul": "Cromozomul: autozomi și heterozomi, 2n și n",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 7 (PDF 10)",
+     "intrebare": "Anul în care Waldeyer a introdus termenul de cromozom",
+     "raspuns": "1888",
+     "variante": [
+      "1868",
+      "1902",
+      "1956"
+     ],
+     "context": "Cromozomii se colorează intens cu coloranți nucleari bazici (Waldeyer, 1888: „chroma” = culoare + „soma” = corpuscul → „corpuscul colorat”).",
+     "leg": "t:cromozom"
+    },
+    {
+     "id": "gen-pas1-35-03",
+     "modul": "35",
+     "titlu_modul": "Cromozomul: autozomi și heterozomi, 2n și n",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 8 (PDF 11)",
+     "intrebare": "Numărul diploid de cromozomi la cimpanzeu",
+     "raspuns": "48",
+     "variante": [
+      "46",
+      "44",
+      "64"
+     ],
+     "context": "Numărul cromozomilor e caracteristic speciei, fără relație cu dezvoltarea filogenetică (tabelul 1: cimpanzeu 48, cal 64, om 46).",
+     "leg": "t:diploid"
+    },
+    {
+     "id": "gen-pas1-35-04",
+     "modul": "35",
+     "titlu_modul": "Cromozomul: autozomi și heterozomi, 2n și n",
+     "tip": "valoare",
+     "sursa": "Pascanu 2005, p. 8 (PDF 11)",
+     "intrebare": "Numărul diploid de cromozomi la cal",
+     "raspuns": "64",
+     "variante": [
+      "48",
+      "78",
+      "46"
+     ],
+     "context": "Numărul cromozomilor e caracteristic speciei, fără relație cu dezvoltarea filogenetică (tabelul 1: cimpanzeu 48, cal 64, om 46).",
+     "leg": "t:diploid"
+    },
+    {
+     "id": "gen-pas1-35-05",
+     "modul": "35",
+     "titlu_modul": "Cromozomul: autozomi și heterozomi, 2n și n",
+     "tip": "nume",
+     "sursa": "Pascanu 2005, p. 7 (PDF 10)",
+     "intrebare": "Sexul homogametic la om",
+     "raspuns": "feminin",
+     "variante": [
+      "masculin",
+      "ambele",
+      "niciunul"
+     ],
+     "accepta": [
+      "femeia",
+      "sexul feminin"
+     ],
+     "context": "Femeia (XX) e sexul homogametic: ovulele conțin întotdeauna X (23,X); bărbatul (XY) e sexul heterogametic: androspermatozoizi 23,Y și ginospermatozoizi 23,X.",
+     "leg": "t:homogametic"
+    },
+    {
+     "id": "gen-pas1-35-06",
+     "modul": "35",
+     "titlu_modul": "Cromozomul: autozomi și heterozomi, 2n și n",
+     "tip": "nume",
+     "sursa": "Pascanu 2005, p. 7 (PDF 10)",
+     "intrebare": "Sexul heterogametic la om",
+     "raspuns": "masculin",
+     "variante": [
+      "feminin",
+      "ambele",
+      "niciunul"
+     ],
+     "accepta": [
+      "barbatul",
+      "sexul masculin"
+     ],
+     "context": "Femeia (XX) e sexul homogametic: ovulele conțin întotdeauna X (23,X); bărbatul (XY) e sexul heterogametic: androspermatozoizi 23,Y și ginospermatozoizi 23,X.",
+     "leg": "t:heterogametic"
+    },
+    {
+     "id": "gen-pascanu-c2-052",
+     "modul": "14",
+     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
+     "tip": "valoare",
+     "intrebare": "Minimul de metafaze numărate la suspiciunea de mozaic, după Pașcanu 2005, cap. II",
+     "raspuns": "30",
+     "variante": [
+      "20",
+      "28",
+      "50"
+     ],
+     "leg": "t:mozaicism",
+     "context": "Pe p. 23 (PDF 26), capitolul indică minimum 30 de metafaze la suspiciunea de mozaic.",
+     "sursa": "Pascanu 2005, p. 23 (PDF 26)",
+     "accepta": [
+      "30 de metafaze",
+      "minimum 30"
+     ],
+     "nota": "Banca preexistentă dă 28 în fișa gen-lp12-14-02. Pentru capitolul II din Pașcanu valoarea tipărită este 30."
+    },
+    {
+     "id": "gen-pascanu-c2-053",
+     "modul": "14",
+     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
+     "tip": "valoare",
+     "intrebare": "Câte metafaze sunt cariotipate în cazurile normale, după capitolul II",
+     "raspuns": "2–3",
+     "variante": [
+      "1–2",
+      "4–6",
+      "16–20"
+     ],
+     "leg": "t:cariotipare",
+     "context": "În cazurile normale se cariotipează 2–3 metafaze, deși la numărare se examinează obișnuit 16–20.",
+     "sursa": "Pascanu 2005, p. 23 (PDF 26)",
+     "accepta": [
+      "2-3",
+      "2–3 metafaze"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c2-054",
+     "modul": "14",
+     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
+     "tip": "valoare",
+     "intrebare": "Minimul de cariotipuri pentru fiecare linie când sunt prezente mai multe clone",
+     "raspuns": "2",
+     "variante": [
+      "1",
+      "3",
+      "5"
+     ],
+     "leg": "t:clona celulara",
+     "context": "Cartea recomandă cel puțin două cariotipuri pentru fiecare linie celulară.",
+     "sursa": "Pascanu 2005, p. 23 (PDF 26)",
+     "accepta": [
+      "2 cariotipuri",
+      "două"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c2-055",
+     "modul": "14",
+     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
+     "tip": "lista",
+     "intrebare": "Perechea obiectivelor folosite pentru căutarea mitozelor bine etalate",
+     "raspuns": "10×, 20×",
+     "variante": [
+      "20×, 40×",
+      "40×, 90×",
+      "90×, 100×"
+     ],
+     "leg": "t:obiectiv cu imersie",
+     "context": "Cartea enumeră 10× și 20× pentru căutare, înainte de examinarea la imersie.",
+     "sursa": "Pascanu 2005, p. 26 (PDF 29)",
+     "accepta": [
+      "10, 20"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c2-056",
+     "modul": "14",
+     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
+     "tip": "lista",
+     "intrebare": "Perechea obiectivelor puternice pentru examinarea mitozelor la imersie",
+     "raspuns": "90×, 100×",
+     "variante": [
+      "10×, 20×",
+      "20×, 40×",
+      "40×, 90×"
+     ],
+     "leg": "t:obiectiv cu imersie",
+     "context": "Sunt enumerate obiectivele puternice de 90× și 100×, la imersie.",
+     "sursa": "Pascanu 2005, p. 26 (PDF 29)",
+     "accepta": [
+      "90, 100"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c2-057",
+     "modul": "14",
+     "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
+     "tip": "valoare",
+     "intrebare": "Numărul maxim de cromozomi prinși într-o suprapunere tolerată la selecția metafazelor",
+     "raspuns": "2",
+     "variante": [
+      "1",
+      "3",
+      "4"
+     ],
+     "leg": "t:metafaza",
+     "context": "Se preferă lipsa suprapunerilor; când apar, să nu intereseze mai mult de doi cromozomi.",
+     "sursa": "Pascanu 2005, p. 26 (PDF 29)",
+     "accepta": [
+      "2 cromozomi",
+      "doi"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c2-067",
+     "modul": "18a",
+     "titlu_modul": "CGH și array-CGH",
+     "tip": "ordine",
+     "intrebare": "Culorile pacientului și martorului, în această ordine, în schema CGH clasică din Pașcanu",
+     "raspuns": "verde, roșu",
+     "variante": [
+      "roșu, verde",
+      "verde, albastru",
+      "roșu, galben"
+     ],
+     "leg": "t:cgh",
+     "context": "În convenția exemplului, pacientul este verde, iar martorul normal roșu.",
+     "sursa": "Pascanu 2005, p. 29 (PDF 32)"
+    },
+    {
+     "id": "gen-pascanu-c2-068",
+     "modul": "18a",
+     "titlu_modul": "CGH și array-CGH",
+     "tip": "nume",
+     "intrebare": "Substratul pe care se hibridizează amestecul în CGH clasică descrisă de carte",
+     "raspuns": "cromozomi metafazici normali",
+     "variante": [
+      "cromozomi metafazici ai pacientului",
+      "nuclei interfazici normali",
+      "lamă cu microarray"
+     ],
+     "leg": "t:cgh",
+     "context": "Cartea descrie hibridizarea amestecului pe cromozomi metafazici normali.",
+     "sursa": "Pascanu 2005, p. 29 (PDF 32)"
+    },
+    {
+     "id": "gen-pascanu-c2-069",
+     "modul": "18a",
+     "titlu_modul": "CGH și array-CGH",
+     "tip": "nume",
+     "intrebare": "Culoarea în exces pentru pierderea de material la pacient, conform convenției din carte",
+     "raspuns": "roșu",
+     "variante": [
+      "verde",
+      "galben",
+      "albastru"
+     ],
+     "leg": "t:cgh",
+     "context": "Excesul de roșu corespunde deficitului de ADN al pacientului față de martor.",
+     "sursa": "Pascanu 2005, p. 29 (PDF 32)"
+    },
+    {
+     "id": "gen-pascanu-c2-070",
+     "modul": "18a",
+     "titlu_modul": "CGH și array-CGH",
+     "tip": "nume",
+     "intrebare": "Culoarea în exces pentru câștigul de material la pacient, conform convenției din carte",
+     "raspuns": "verde",
+     "variante": [
+      "roșu",
+      "galben",
+      "albastru"
+     ],
+     "leg": "t:cgh",
+     "context": "Excesul de verde corespunde cantității crescute de ADN al pacientului pentru regiunea urmărită.",
+     "sursa": "Pascanu 2005, p. 29 (PDF 32)"
+    },
+    {
+     "id": "gen-pascanu-c3-15-01",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "Câți cromozomi are o celulă somatică umană diploidă normală?",
+     "raspuns": "46 de cromozomi",
+     "variante": [
+      "44 de cromozomi",
+      "45 de cromozomi",
+      "47 de cromozomi"
+     ],
+     "context": "Cei 46 de cromozomi se aranjează în 23 de perechi.",
+     "leg": "t:cariotip",
+     "sursa": "Pascanu 2005, p. 30 (PDF 33)",
+     "accepta": [
+      "46",
+      "2n = 46"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c3-15-02",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "Câte perechi conține cariotipul diploid uman normal?",
+     "raspuns": "23 de perechi",
+     "variante": [
+      "22 de perechi",
+      "24 de perechi",
+      "46 de perechi"
+     ],
+     "context": "Inventarul cuprinde 22 de perechi autozomale și o pereche sexuală.",
+     "leg": "t:cariotip",
+     "sursa": "Pascanu 2005, p. 30 (PDF 33)",
+     "accepta": [
+      "23"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c3-15-03",
+     "modul": "15",
+     "tip": "valoare",
+     "intrebare": "Câte perechi de cromozomi sexuali cuprinde cariotipul diploid uman normal?",
+     "raspuns": "1 pereche",
+     "variante": [
+      "2 perechi",
+      "22 de perechi",
+      "23 de perechi"
+     ],
+     "context": "O pereche sexuală completează cele 22 de perechi de autozomi.",
+     "leg": "t:heterozom",
+     "sursa": "Pascanu 2005, p. 30 (PDF 33)",
+     "accepta": [
+      "1",
+      "o pereche"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c3-15-04",
+     "modul": "15",
+     "tip": "lista",
+     "intrebare": "Care sunt cele trei criterii de sistematizare în cariotip, după Pașcanu?",
+     "raspuns": "mărime, grupare, împerecherea omologilor",
+     "variante": [
+      "mărime, grupare, numărarea benzilor",
+      "mărime, ordinea benzilor, împerecherea omologilor",
+      "forma cromatidelor, grupare, împerecherea omologilor"
+     ],
+     "context": "Pașcanu distinge mărimea, alcătuirea grupelor și împerecherea omologilor.",
+     "leg": "t:cariotip",
+     "sursa": "Pascanu 2005, p. 30 (PDF 33)",
+     "accepta": [
+      "mărimea cromozomilor, alcătuirea grupelor de cromozomi, împerecherea cromozomilor omologi"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c3-15-05",
+     "modul": "15",
+     "tip": "nume",
+     "intrebare": "La doi cromozomi de aceeași lungime, ce tip este trecut primul după regula din carte?",
+     "raspuns": "metacentric",
+     "variante": [
+      "submetacentric",
+      "acrocentric",
+      "telocentric"
+     ],
+     "context": "La egalitate de mărime, ordinea din capitol acordă prioritate cromozomului metacentric.",
+     "leg": "t:metacentric",
+     "sursa": "Pascanu 2005, p. 30 (PDF 33)"
+    },
+    {
+     "id": "gen-pascanu-c3-15-06",
+     "modul": "15",
+     "tip": "formula",
+     "intrebare": "Formula cariotipului uman normal pentru o femeie, în aplicația Pașcanu",
+     "raspuns": "46,XX",
+     "variante": [
+      "46,XY",
+      "45,X",
+      "47,XXX"
+     ],
+     "context": "Aplicația cere alcătuirea unuia dintre cariotipurile normale 46,XX și 46,XY.",
+     "leg": "t:cariotip",
+     "sursa": "Pascanu 2005, p. 40 (PDF 43)",
+     "accepta": [
+      "46 XX",
+      "46, XX"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c3-15-07",
+     "modul": "15",
+     "tip": "formula",
+     "intrebare": "Formula cariotipului uman normal pentru un bărbat, în aplicația Pașcanu",
+     "raspuns": "46,XY",
+     "variante": [
+      "46,XX",
+      "47,XXY",
+      "47,XYY"
+     ],
+     "context": "Aplicația cere alcătuirea unuia dintre cariotipurile normale 46,XX și 46,XY.",
+     "leg": "t:cariotip",
+     "sursa": "Pascanu 2005, p. 40 (PDF 43)",
+     "accepta": [
+      "46 XY",
+      "46, XY"
+     ]
+    },
+    {
+     "id": "gen-pascanu-c3-15-08",
+     "modul": "15",
+     "tip": "lista",
+     "intrebare": "Care sunt cele trei criterii de calitate ale preparatului la exercițiul de microscopie?",
+     "raspuns": "numărul de metafaze, dispersia, claritatea",
+     "variante": [
+      "numărul de metafaze, dimensiunea medie, claritatea",
+      "numărul de lame, dispersia, claritatea",
+      "numărul de metafaze, dispersia, numărul de sateliți"
+     ],
+     "context": "Calitatea culturii se apreciază prin numărul de metafaze, dispersia și claritatea cromozomilor.",
+     "leg": "t:metafaza",
+     "sursa": "Pascanu 2005, p. 40 (PDF 43)",
+     "accepta": [
+      "numărul de metafaze, dispersia cromozomilor, claritatea cromozomilor"
      ]
     },
     {
@@ -7042,7 +7061,7 @@
     },
     {
      "id": "pascanu2005-turner-incidenta",
-     "modul": "35",
+     "modul": "51",
      "tip": "valoare",
      "intrebare": "Ce incidență a sindromului Turner la nou-născuții de sex feminin indică ediția din 2005?",
      "raspuns": "1 la 2.500–3.000",
@@ -7057,7 +7076,7 @@
     },
     {
      "id": "pascanu2005-turner-pierderi-embrionare",
-     "modul": "35",
+     "modul": "51",
      "tip": "valoare",
      "intrebare": "La ce procent estimează ediția din 2005 pierderile embrionare în cazurile de monosomie X?",
      "raspuns": "95%",
@@ -7072,7 +7091,7 @@
     },
     {
      "id": "pascanu2005-turner-monosomie-omogena",
-     "modul": "35",
+     "modul": "51",
      "tip": "valoare",
      "intrebare": "Ce proporție din cazurile de sindrom Turner reprezintă monosomia omogenă 45,X în distribuția citată?",
      "raspuns": "50–60%",
@@ -7087,7 +7106,7 @@
     },
     {
      "id": "pascanu2005-turner-mozaic",
-     "modul": "35",
+     "modul": "51",
      "tip": "valoare",
      "intrebare": "În ce proporție din cazurile de sindrom Turner sunt raportate mozaicuri în ediția din 2005?",
      "raspuns": "25%",
@@ -7102,7 +7121,7 @@
     },
     {
      "id": "pascanu2005-turner-meioza-paterna",
-     "modul": "11a",
+     "modul": "51",
      "tip": "valoare",
      "intrebare": "Ce proporție din nou-născuții cu monosomie X omogenă este atribuită în carte erorilor meiozei paterne?",
      "raspuns": "Peste 50%",
@@ -7117,7 +7136,7 @@
     },
     {
      "id": "pascanu2005-turner-deficit-statural",
-     "modul": "35",
+     "modul": "51",
      "tip": "valoare",
      "intrebare": "La ce abatere față de medie poate ajunge deficitul statural prepubertar în descrierea din ediția din 2005?",
      "raspuns": "−3 DS",
@@ -7132,7 +7151,7 @@
     },
     {
      "id": "pascanu2005-turner-talie-finala",
-     "modul": "35",
+     "modul": "51",
      "tip": "valoare",
      "intrebare": "Ce limită a taliei finale fără tratament cu hormon de creștere menționează ediția din 2005?",
      "raspuns": "145 cm",
@@ -7147,7 +7166,7 @@
     },
     {
      "id": "pascanu2005-triplox-incidenta",
-     "modul": "35",
+     "modul": "52",
      "tip": "valoare",
      "intrebare": "Ce incidență la naștere este estimată pentru trisomia X la nou-născutele de sex feminin?",
      "raspuns": "1 la 1.000",
@@ -7162,7 +7181,7 @@
     },
     {
      "id": "pascanu2005-triplox-meioza-materna",
-     "modul": "11a",
+     "modul": "52",
      "tip": "valoare",
      "intrebare": "La ce proporție din cazurile de trisomie X atribuie ediția originea unei nondisjuncții din meioza I maternă?",
      "raspuns": "90%",
@@ -7177,7 +7196,7 @@
     },
     {
      "id": "pascanu2005-klinefelter-incidenta",
-     "modul": "35",
+     "modul": "52",
      "tip": "valoare",
      "intrebare": "Ce incidență estimează ediția pentru sindromul Klinefelter la nou-născuții de sex masculin?",
      "raspuns": "1 la 500–600",
@@ -7192,7 +7211,7 @@
     },
     {
      "id": "pascanu2005-klinefelter-origine-paterna",
-     "modul": "11a",
+     "modul": "52",
      "tip": "valoare",
      "intrebare": "Ce proporție din cazurile de Klinefelter atribuie ediția originii paterne a X-ului suplimentar?",
      "raspuns": "60%",
@@ -7207,7 +7226,7 @@
     },
     {
      "id": "pascanu2005-klinefelter-omogen",
-     "modul": "35",
+     "modul": "52",
      "tip": "valoare",
      "intrebare": "Ce proporție din cazurile de Klinefelter este atribuită formei omogene 47,XXY?",
      "raspuns": "85%",
@@ -7222,7 +7241,7 @@
     },
     {
      "id": "pascanu2005-klinefelter-lungime-testiculara",
-     "modul": "35",
+     "modul": "52",
      "tip": "valoare",
      "intrebare": "Ce limită superioară a lungimii testiculare indică descrierea fenotipului pubertar Klinefelter?",
      "raspuns": "3 cm",
@@ -7237,7 +7256,7 @@
     },
     {
      "id": "pascanu2005-klinefelter-ginecomastie",
-     "modul": "35",
+     "modul": "52",
      "tip": "valoare",
      "intrebare": "La ce proporție dintre adolescenții cu Klinefelter este descrisă ginecomastia?",
      "raspuns": "O treime",
@@ -7252,7 +7271,7 @@
     },
     {
      "id": "pascanu2005-klinefelter-testosteron",
-     "modul": "35",
+     "modul": "52",
      "tip": "valoare",
      "intrebare": "Ce limită a testosteronului adultului cu Klinefelter menționează ediția în raport cu valoarea normală?",
      "raspuns": "Cel mult jumătate",
@@ -7267,7 +7286,7 @@
     },
     {
      "id": "pascanu2005-klinefelter-varsta-substitutie",
-     "modul": "35",
+     "modul": "52",
      "tip": "valoare",
      "intrebare": "Ce vârstă de inițiere a substituției androgenice este indicată în descrierea din 2005?",
      "raspuns": "11–12 ani",
@@ -7282,7 +7301,7 @@
     },
     {
      "id": "pascanu2005-klinefelter-varsta-materna",
-     "modul": "11a",
+     "modul": "52",
      "tip": "valoare",
      "intrebare": "Pentru ce proporție din cazurile Klinefelter menționează ediția corelarea cu vârsta maternă?",
      "raspuns": "30%",
@@ -7297,7 +7316,7 @@
     },
     {
      "id": "pascanu2005-xyy-incidenta",
-     "modul": "35",
+     "modul": "53",
      "tip": "valoare",
      "intrebare": "Ce incidență estimează ediția pentru 47,XYY la nou-născuții de sex masculin?",
      "raspuns": "1 la 850",
@@ -7312,7 +7331,7 @@
     },
     {
      "id": "pascanu2005-xyy-diferenta-coeficient-inteligenta",
-     "modul": "35",
+     "modul": "53",
      "tip": "valoare",
      "intrebare": "Ce diferență de coeficient de inteligență față de rude este raportată în descrierea XYY din 2005?",
      "raspuns": "Cu 10–15 puncte mai mic",
@@ -7327,7 +7346,7 @@
     },
     {
      "id": "pascanu2005-c6-data-faze-pre",
-     "modul": "4",
+     "modul": "54",
      "tip": "lista",
      "intrebare": "Care sunt fazele prereplicative menționate pentru rupturile cromozomice?",
      "raspuns": "G0 și G1",
@@ -7342,7 +7361,7 @@
     },
     {
      "id": "pascanu2005-c6-data-faze-post",
-     "modul": "4",
+     "modul": "54",
      "tip": "lista",
      "intrebare": "În ce faze ale interfazei poate apărea o ruptură de tip cromatidic?",
      "raspuns": "S și G2",
@@ -7357,7 +7376,7 @@
     },
     {
      "id": "pascanu2005-c6-data-terminala",
-     "modul": "39",
+     "modul": "55",
      "tip": "nume",
      "intrebare": "Ce structură protejează capătul rămas într-o deleție terminală stabilizată?",
      "raspuns": "Telomer nou",
@@ -7372,7 +7391,7 @@
     },
     {
      "id": "pascanu2005-c6-data-microscopice",
-     "modul": "14",
+     "modul": "55",
      "tip": "valoare",
      "intrebare": "Ce dimensiune indică ediția din 2005 pentru delețiile microscopice detectabile prin marcaj?",
      "raspuns": "Cel puțin 5 Mb",
@@ -7387,7 +7406,7 @@
     },
     {
      "id": "pascanu2005-c6-data-rubinstein",
-     "modul": "48",
+     "modul": "58",
      "tip": "nume",
      "intrebare": "Ce regiune este asociată formei cu microdeleție a sindromului Rubinstein–Taybi?",
      "raspuns": "16p13.3",
@@ -7402,7 +7421,7 @@
     },
     {
      "id": "pascanu2005-c6-data-inel",
-     "modul": "15",
+     "modul": "55",
      "tip": "nume",
      "intrebare": "Ce simbol desemnează un cromozom inelar?",
      "raspuns": "r",
@@ -7417,7 +7436,7 @@
     },
     {
      "id": "pascanu2005-c6-data-inel-mitoza",
-     "modul": "6a",
+     "modul": "55",
      "tip": "nume",
      "intrebare": "Care este principala dificultate mitotică a cromozomului inelar?",
      "raspuns": "Segregarea instabilă",
@@ -7432,7 +7451,7 @@
     },
     {
      "id": "pascanu2005-c6-data-dup",
-     "modul": "50",
+     "modul": "55",
      "tip": "nume",
      "intrebare": "Care este consecința genotipică pentru segmentul duplicat?",
      "raspuns": "Trisomie parțială",
@@ -7447,7 +7466,7 @@
     },
     {
      "id": "pascanu2005-c6-data-inv",
-     "modul": "50",
+     "modul": "55",
      "tip": "nume",
      "intrebare": "Cu cât se rotește fragmentul în modelul clasic al inversiei?",
      "raspuns": "180°",
@@ -7462,7 +7481,7 @@
     },
     {
      "id": "pascanu2005-c6-data-inv9",
-     "modul": "16",
+     "modul": "55",
      "tip": "valoare",
      "intrebare": "Inversia pericentrică a cărui cromozom este considerată o variantă a normalului?",
      "raspuns": "9",
@@ -7477,7 +7496,7 @@
     },
     {
      "id": "pascanu2005-c6-data-izocrom",
-     "modul": "6b",
+     "modul": "55",
      "tip": "nume",
      "intrebare": "Ce izocromozom este menționat la unele paciente cu sindrom Turner?",
      "raspuns": "i(Xq)",
@@ -7492,7 +7511,7 @@
     },
     {
      "id": "pascanu2005-c6-data-marker",
-     "modul": "15",
+     "modul": "55",
      "tip": "nume",
      "intrebare": "Ce simbol desemnează elementul cromozomial suplimentar cu origine incertă?",
      "raspuns": "mar",
@@ -7507,7 +7526,7 @@
     },
     {
      "id": "pascanu2005-c6-data-recip",
-     "modul": "50",
+     "modul": "56",
      "tip": "valoare",
      "intrebare": "Câți cromozomi derivați rezultă dintr-o translocație reciprocă simplă?",
      "raspuns": "2",
@@ -7522,7 +7541,7 @@
     },
     {
      "id": "pascanu2005-c6-data-recip-inc",
-     "modul": "48",
+     "modul": "56",
      "tip": "valoare",
      "intrebare": "Ce incidență indică ediția din 2005 pentru translocațiile reciproce?",
      "raspuns": "1:400",
@@ -7537,7 +7556,7 @@
     },
     {
      "id": "pascanu2005-c6-data-recip-simila",
-     "modul": "15",
+     "modul": "56",
      "tip": "lista",
      "intrebare": "Care pereche de cromozomi este menționată ca exemplu relativ frecvent de translocație reciprocă familială?",
      "raspuns": "11 și 22",
@@ -7552,7 +7571,7 @@
     },
     {
      "id": "pascanu2005-c6-data-ph",
-     "modul": "15",
+     "modul": "56",
      "tip": "nume",
      "intrebare": "Care dintre cei doi derivați se numește cromozom Philadelphia?",
      "raspuns": "der(22)",
@@ -7567,7 +7586,7 @@
     },
     {
      "id": "pascanu2005-c6-data-rob45",
-     "modul": "35",
+     "modul": "56",
      "tip": "valoare",
      "intrebare": "Câți cromozomi are complementul tipic al purtătorului unei fuziuni robertsoniene echilibrate?",
      "raspuns": "45",
@@ -7582,7 +7601,7 @@
     },
     {
      "id": "pascanu2005-c6-data-rob-inc",
-     "modul": "48",
+     "modul": "56",
      "tip": "valoare",
      "intrebare": "Ce incidență globală estimează ediția din 2005 pentru translocațiile robertsoniene?",
      "raspuns": "1:1.000",
@@ -7597,7 +7616,7 @@
     },
     {
      "id": "pascanu2005-c6-data-rob-gameti",
-     "modul": "11a",
+     "modul": "56",
      "tip": "valoare",
      "intrebare": "Câte tipuri de gameți sunt enumerate în modelul simplu pentru rob(14q21q)?",
      "raspuns": "6",
@@ -7612,7 +7631,7 @@
     },
     {
      "id": "pascanu2005-c6-data-rob-frecv",
-     "modul": "15",
+     "modul": "56",
      "tip": "lista",
      "intrebare": "Ce pereche este descrisă frecvent în fuziunile robertsoniene fără implicarea cromozomului 21?",
      "raspuns": "13 și 14",
@@ -7627,7 +7646,7 @@
     },
     {
      "id": "pascanu2005-c6-data-rob-viabil",
-     "modul": "11a",
+     "modul": "56",
      "tip": "nume",
      "intrebare": "Care este dezechilibrul compatibil cu un descendent viabil în modelul simplu rob(21q21q)?",
      "raspuns": "Trisomie 21",
@@ -7642,7 +7661,7 @@
     },
     {
      "id": "pascanu2005-c6-data-ins",
-     "modul": "50",
+     "modul": "56",
      "tip": "valoare",
      "intrebare": "Câte puncte de ruptură are modelul clasic al inserției intercromozomiale?",
      "raspuns": "3",
@@ -7657,7 +7676,7 @@
     },
     {
      "id": "pascanu2005-c6-data-dic",
-     "modul": "6a",
+     "modul": "57",
      "tip": "valoare",
      "intrebare": "Câți centromeri structurali are produsul fuziunii descrise?",
      "raspuns": "2",
@@ -7672,7 +7691,7 @@
     },
     {
      "id": "pascanu2005-c6-data-gap",
-     "modul": "14",
+     "modul": "57",
      "tip": "nume",
      "intrebare": "Cât de largă este o lacună cromatidică în raport cu diametrul cromatidei?",
      "raspuns": "Mai îngustă",
@@ -7687,7 +7706,7 @@
     },
     {
      "id": "pascanu2005-c6-data-micronucleu",
-     "modul": "6a",
+     "modul": "57",
      "tip": "nume",
      "intrebare": "Ce structură lipsește fragmentului cromozomial care nu se poate atașa la fus?",
      "raspuns": "Centromer",
@@ -7702,7 +7721,7 @@
     },
     {
      "id": "pascanu2005-c6-data-criduchat",
-     "modul": "48",
+     "modul": "58",
      "tip": "nume",
      "intrebare": "Ce braț cromozomial este deletat în sindromul Cri du chat?",
      "raspuns": "5p",
@@ -7717,7 +7736,7 @@
     },
     {
      "id": "pascanu2005-c6-data-laringian",
-     "modul": "48",
+     "modul": "58",
      "tip": "nume",
      "intrebare": "Ce anomalie stă la baza plânsului caracteristic sindromului Cri du chat?",
      "raspuns": "Hipoplazia laringelui",
@@ -7732,7 +7751,7 @@
     },
     {
      "id": "pascanu2005-c6-data-criduchat-inc",
-     "modul": "48",
+     "modul": "58",
      "tip": "valoare",
      "intrebare": "Ce incidență la naștere dă ediția din 2005 pentru Cri du chat?",
      "raspuns": "1:50.000",
@@ -7747,7 +7766,7 @@
     },
     {
      "id": "pascanu2005-c6-data-criduchat-varsta",
-     "modul": "48",
+     "modul": "58",
      "tip": "valoare",
      "intrebare": "După ce vârstă se poate atenua plânsul caracteristic în descrierea sindromului Cri du chat?",
      "raspuns": "2 ani",
@@ -7762,7 +7781,7 @@
     },
     {
      "id": "pascanu2005-c6-data-anti",
-     "modul": "48",
+     "modul": "58",
      "tip": "nume",
      "intrebare": "Ce regiune este pierdută în sindromul denumit istoric anti Down?",
      "raspuns": "21q",
@@ -7777,7 +7796,7 @@
     },
     {
      "id": "pascanu2005-c6-data-wolf",
-     "modul": "48",
+     "modul": "58",
      "tip": "nume",
      "intrebare": "Ce braț cromozomial este deletat în sindromul Wolf–Hirschhorn?",
      "raspuns": "4p",
@@ -7792,7 +7811,7 @@
     },
     {
      "id": "pascanu2005-c6-data-wolf-inc",
-     "modul": "48",
+     "modul": "58",
      "tip": "valoare",
      "intrebare": "La câte nașteri apare un caz de Wolf–Hirschhorn în estimarea din 2005?",
      "raspuns": "1:50.000",
@@ -7807,7 +7826,7 @@
     },
     {
      "id": "pascanu2005-c6-data-prader",
-     "modul": "48",
+     "modul": "58",
      "tip": "nume",
      "intrebare": "Ce origine au ambele copii 15 în disomia uniparentală din sindromul Prader–Willi?",
      "raspuns": "Maternă",
@@ -7822,7 +7841,7 @@
     },
     {
      "id": "pascanu2005-c6-data-angelman",
-     "modul": "48",
+     "modul": "58",
      "tip": "nume",
      "intrebare": "Ce origine are cromozomul 15 care poartă deleția în sindromul Angelman?",
      "raspuns": "Maternă",
@@ -7837,7 +7856,7 @@
     },
     {
      "id": "pascanu2005-c6-data-williams",
-     "modul": "48",
+     "modul": "58",
      "tip": "nume",
      "intrebare": "Ce regiune este deletată în sindromul Williams?",
      "raspuns": "7q11.23",
@@ -7852,7 +7871,7 @@
     },
     {
      "id": "pascanu2005-c6-data-digeorge",
-     "modul": "48",
+     "modul": "58",
      "tip": "nume",
      "intrebare": "Care este regiunea tipică a microdeleției din sindromul DiGeorge velocardiofacial?",
      "raspuns": "22q11.2",
@@ -7867,7 +7886,7 @@
     },
     {
      "id": "pascanu2005-c6-data-hipocalcemie",
-     "modul": "48",
+     "modul": "58",
      "tip": "nume",
      "intrebare": "Ce tulburare endocrină explică hipocalcemia neonatală descrisă în DiGeorge?",
      "raspuns": "Hipoparatiroidism",
@@ -7882,7 +7901,7 @@
     },
     {
      "id": "pascanu2005-c6-data-digeorge-palatin",
-     "modul": "48",
+     "modul": "58",
      "tip": "valoare",
      "intrebare": "Ce interval indică ediția din 2005 pentru frecvența anomaliilor palatine în sindromul velocardiofacial?",
      "raspuns": "60–85%",
@@ -7897,7 +7916,7 @@
     },
     {
      "id": "pascanu2005-c6-data-digeorge-cardiac",
-     "modul": "48",
+     "modul": "58",
      "tip": "valoare",
      "intrebare": "Ce interval indică ediția din 2005 pentru frecvența malformațiilor cardiace în sindromul velocardiofacial?",
      "raspuns": "75–80%",
@@ -7912,7 +7931,7 @@
     },
     {
      "id": "pascanu2005-c6-data-lal-preb",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce translocație se asociază formei pre-B de LAL?",
      "raspuns": "t(1;19)",
@@ -7927,7 +7946,7 @@
     },
     {
      "id": "pascanu2005-c6-data-lal-precoce",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce translocație se asociază formei de LAL cu precursor B precoce?",
      "raspuns": "t(4;11)",
@@ -7942,7 +7961,7 @@
     },
     {
      "id": "pascanu2005-c6-data-lal-inc",
-     "modul": "48",
+     "modul": "59",
      "tip": "valoare",
      "intrebare": "Ce interval raportează ediția din 2005 pentru anomaliile cromozomiale în LAL?",
      "raspuns": "70–98%",
@@ -7957,7 +7976,7 @@
     },
     {
      "id": "pascanu2005-c6-data-lam-m2",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce translocație se asociază subtipului FAB M2?",
      "raspuns": "t(8;21)",
@@ -7972,7 +7991,7 @@
     },
     {
      "id": "pascanu2005-c6-data-lam-m3",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce translocație se asociază caracteristic subtipului FAB M3?",
      "raspuns": "t(15;17)",
@@ -7987,7 +8006,7 @@
     },
     {
      "id": "pascanu2005-c6-data-lam-m4",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce inversie se asociază subtipului FAB M4 cu eozinofilie?",
      "raspuns": "inv(16)",
@@ -8002,7 +8021,7 @@
     },
     {
      "id": "pascanu2005-c6-data-lam-m5",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce translocație este enumerată pentru subtipul FAB M5?",
      "raspuns": "t(9;11)",
@@ -8017,7 +8036,7 @@
     },
     {
      "id": "pascanu2005-c6-data-lmc",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce genă de fuziune este caracteristică leucemiei mieloide cronice?",
      "raspuns": "BCR::ABL1",
@@ -8032,7 +8051,7 @@
     },
     {
      "id": "pascanu2005-c6-data-smd",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce deleție este enumerată prima ca frecvență pentru SMD primare la adulți?",
      "raspuns": "del(5q)",
@@ -8047,7 +8066,7 @@
     },
     {
      "id": "pascanu2005-c6-data-llc",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce trisomie autozomală este descrisă în ediția din 2005 în asociere cu LLC?",
      "raspuns": "Trisomie 12",
@@ -8062,7 +8081,7 @@
     },
     {
      "id": "pascanu2005-c6-data-smd-proportie",
-     "modul": "48",
+     "modul": "59",
      "tip": "valoare",
      "intrebare": "Ce proporție medie dă ediția din 2005 pentru SMD cu modificări citogenetice detectabile?",
      "raspuns": "70%",
@@ -8077,7 +8096,7 @@
     },
     {
      "id": "pascanu2005-c6-data-burkitt",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Care translocație este descrisă cel mai frecvent în limfomul Burkitt?",
      "raspuns": "t(8;14)",
@@ -8092,7 +8111,7 @@
     },
     {
      "id": "pascanu2005-c6-data-folicular",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce translocație se întâlnește frecvent în limfomul folicular B?",
      "raspuns": "t(14;18)",
@@ -8107,7 +8126,7 @@
     },
     {
      "id": "pascanu2005-c6-data-hodgkin",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce tip de anomalie numerică predomină în descrierea limfomului Hodgkin?",
      "raspuns": "Hiperploidie",
@@ -8122,7 +8141,7 @@
     },
     {
      "id": "pascanu2005-c6-data-meningiom",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce cromozom este afectat prin pierdere totală ori deleție a brațului lung în meningiom?",
      "raspuns": "22",
@@ -8137,7 +8156,7 @@
     },
     {
      "id": "pascanu2005-c6-data-leiomiom",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Care translocație este descrisă cel mai frecvent în leiomiomul uterin?",
      "raspuns": "t(12;14)",
@@ -8152,7 +8171,7 @@
     },
     {
      "id": "pascanu2005-c6-data-colon",
-     "modul": "48",
+     "modul": "59",
      "tip": "lista",
      "intrebare": "Ce pereche de trisomii este descrisă pentru adenoamele polipozice ale colonului?",
      "raspuns": "7 și 13",
@@ -8167,7 +8186,7 @@
     },
     {
      "id": "pascanu2005-c6-data-lipom",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce deleție este enumerată în ediția din 2005 printre aberațiile lipoamelor?",
      "raspuns": "del(13q)",
@@ -8182,7 +8201,7 @@
     },
     {
      "id": "pascanu2005-c6-data-neuroblastom",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce deleție este indicată pentru neuroblastom?",
      "raspuns": "del(1)(p32–p36)",
@@ -8197,7 +8216,7 @@
     },
     {
      "id": "pascanu2005-c6-data-wilms",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce deleție este indicată pentru tumora Wilms?",
      "raspuns": "del(11)(p13)",
@@ -8212,7 +8231,7 @@
     },
     {
      "id": "pascanu2005-c6-data-ewing",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce translocație este indicată pentru sarcomul Ewing?",
      "raspuns": "t(11;22)(q24;q12)",
@@ -8227,7 +8246,7 @@
     },
     {
      "id": "pascanu2005-c6-data-retinoblastom",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce deleție este indicată pentru retinoblastom?",
      "raspuns": "del(13)(q14)",
@@ -8242,7 +8261,7 @@
     },
     {
      "id": "pascanu2005-c6-data-vezica",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce izocromozom este indicat pentru carcinomul vezicii urinare?",
      "raspuns": "i(5p)",
@@ -8257,7 +8276,7 @@
     },
     {
      "id": "pascanu2005-c6-data-pulmonar",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce deleție este indicată în ediția din 2005 pentru carcinomul pulmonar?",
      "raspuns": "del(3)(p14–p32)",
@@ -8272,7 +8291,7 @@
     },
     {
      "id": "pascanu2005-c6-data-renal",
-     "modul": "48",
+     "modul": "59",
      "tip": "nume",
      "intrebare": "Ce translocație este menționată pentru carcinomul renal în ediția din 2005?",
      "raspuns": "t(3;5)(p13;q22)",
@@ -8287,7 +8306,7 @@
     },
     {
      "id": "pascanu2005-c7-d1",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "În ce an a avut loc Conferința de la Denver, prima conferință internațională de nomenclatură a cromozomilor umani?",
      "raspuns": "1960",
@@ -8302,7 +8321,7 @@
     },
     {
      "id": "pascanu2005-c7-d2",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "Pe ce conferință internațională se bazează sistemul ISCN (1995)?",
      "raspuns": "Conferința de la Paris (1971)",
@@ -8317,7 +8336,7 @@
     },
     {
      "id": "pascanu2005-c7-d3",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "În ce an a fost suplimentată Conferința de la Paris la Lake Placid?",
      "raspuns": "1974",
@@ -8332,7 +8351,7 @@
     },
     {
      "id": "pascanu2005-c7-d4",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "Ce indică simbolul : (două puncte) în nomenclatura citogenetică ISCN?",
      "raspuns": "ruptură cromozomică",
@@ -8347,7 +8366,7 @@
     },
     {
      "id": "pascanu2005-c7-d5",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "Ce indică simbolul :: în nomenclatura citogenetică ISCN?",
      "raspuns": "ruptură urmată de reunirea segmentelor",
@@ -8362,7 +8381,7 @@
     },
     {
      "id": "pascanu2005-c7-d6",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "Ce semnifică simbolul → în descrierea detaliată ISCN a unui cromozom?",
      "raspuns": "porțiune nemodificată între două repere",
@@ -8377,7 +8396,7 @@
     },
     {
      "id": "pascanu2005-c7-d7",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "Ce rol are simbolul ; (punct și virgulă) în formulele citogenetice ISCN?",
      "raspuns": "separă cromozomii implicați",
@@ -8392,7 +8411,7 @@
     },
     {
      "id": "pascanu2005-c7-d8",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "Ce semnifică simbolul / (diagonală) în descrierea unui cariotip?",
      "raspuns": "mozaicism (separă liniile de cariotip diferit)",
@@ -8407,7 +8426,7 @@
     },
     {
      "id": "pascanu2005-c7-d9",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "Ce desemnează simbolul citogenetic ISCN der?",
      "raspuns": "rearanjament cromozomic (cromozom derivat)",
@@ -8422,7 +8441,7 @@
     },
     {
      "id": "pascanu2005-c7-d10",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "Ce desemnează simbolul citogenetic ISCN fra?",
      "raspuns": "situs fragil",
@@ -8437,7 +8456,7 @@
     },
     {
      "id": "pascanu2005-c7-d11",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "Ce simbol ISCN desemnează disomia uniparentală?",
      "raspuns": "upd",
@@ -8452,7 +8471,7 @@
     },
     {
      "id": "pascanu2005-c7-d12",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "Ce desemnează simbolul citogenetic ISCN rob?",
      "raspuns": "translocație robertsoniană (fuziune centrică)",
@@ -8467,7 +8486,7 @@
     },
     {
      "id": "pascanu2005-c7-d13",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "Ce simbol ISCN desemnează translocația reciprocă?",
      "raspuns": "rcp",
@@ -8482,7 +8501,7 @@
     },
     {
      "id": "pascanu2005-c7-d14",
-     "modul": "16",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "Ce semnifică litera h în descrierea unui cariotip (de ex. 46,XY,9qh+)?",
      "raspuns": "heteromorfism sau constricție secundară",
@@ -8497,7 +8516,7 @@
     },
     {
      "id": "pascanu2005-c7-d15",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "De la ce cuvinte franceze provin simbolurile p și q ale brațelor cromozomiale?",
      "raspuns": "petit (braț scurt) și queue (braț lung)",
@@ -8512,7 +8531,7 @@
     },
     {
      "id": "pascanu2005-c7-d16",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "În ce sens sunt numerotate regiunile și benzile pe fiecare braț cromozomial?",
      "raspuns": "de la centromer spre telomere, începând cu 1",
@@ -8527,7 +8546,7 @@
     },
     {
      "id": "pascanu2005-c7-d17",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "Cum se citește notația benzii cromozomiale p11?",
      "raspuns": "unu-unu (regiunea 1, banda 1)",
@@ -8542,7 +8561,7 @@
     },
     {
      "id": "pascanu2005-c7-d18",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "În ce stadii ale mitozei pot fi evidențiate sub-benzile, respectiv sub-sub-benzile?",
      "raspuns": "prometafază (sub-benzi) și profază (sub-sub-benzi)",
@@ -8557,7 +8576,7 @@
     },
     {
      "id": "pascanu2005-c7-d19",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "De unde începe descrierea detaliată a unui cromozom modificat dacă lipsește punctul terminal al brațului scurt (pter)?",
      "raspuns": "de la qter (în sens invers)",
@@ -8572,7 +8591,7 @@
     },
     {
      "id": "pascanu2005-c7-d20",
-     "modul": "15",
+     "modul": "60",
      "tip": "valoare",
      "intrebare": "Care dintre cele două sisteme de descriere a anomaliilor structurale (prescurtat sau detaliat) se folosește mai ales în practica medicală?",
      "raspuns": "sistemul prescurtat",
@@ -8587,7 +8606,7 @@
     },
     {
      "id": "pascanu2005-c8-d1",
-     "modul": "34",
+     "modul": "61",
      "tip": "valoare",
      "intrebare": "Care este dimensiunea medie a corpusculilor Barr în celulele mucoasei bucale?",
      "raspuns": "1±0,3 microni",
@@ -8602,7 +8621,7 @@
     },
     {
      "id": "pascanu2005-c8-d2",
-     "modul": "34",
+     "modul": "61",
      "tip": "valoare",
      "intrebare": "Care este frecvența practică medie a nucleilor cromatin X pozitivi la femeia normală pe frotiu de mucoasă bucală?",
      "raspuns": "25–35%",
@@ -8632,7 +8651,7 @@
     },
     {
      "id": "pascanu2005-c8-d4",
-     "modul": "34",
+     "modul": "61",
      "tip": "formula",
      "intrebare": "Care este formula numărului de corpusculi Barr în funcție de numărul cromozomilor X?",
      "raspuns": "nr. X − 1",
@@ -8652,7 +8671,7 @@
     },
     {
      "id": "pascanu2005-c8-d5",
-     "modul": "34",
+     "modul": "61",
      "tip": "valoare",
      "intrebare": "Ce dimensiune aproximativă are nodulul apendicelui tip A („drumstick”) din polimorfonuclearele neutrofile?",
      "raspuns": "1,5 microni",
@@ -8667,7 +8686,7 @@
     },
     {
      "id": "pascanu2005-c8-d6",
-     "modul": "34",
+     "modul": "61",
      "tip": "valoare",
      "intrebare": "Care este frecvența medie a apendicilor A și B în polimorfonuclearele neutrofile la femeia normală?",
      "raspuns": "1 la 38 PMN",
@@ -8682,7 +8701,7 @@
     },
     {
      "id": "pascanu2005-c8-d7",
-     "modul": "34",
+     "modul": "61",
      "tip": "valoare",
      "intrebare": "Câte polimorfonucleare neutrofile se numără cel puțin pentru a afirma absența apendicilor sexuali pe frotiul de sânge periferic?",
      "raspuns": "cel puțin 500 PMN",
@@ -8727,7 +8746,7 @@
     },
     {
      "id": "pascanu2005-c8-d10",
-     "modul": "34",
+     "modul": "61",
      "tip": "valoare",
      "intrebare": "Care este frecvența cromatinei Y în celulele amniotice masculine?",
      "raspuns": "75–85%",
@@ -8742,7 +8761,7 @@
     },
     {
      "id": "pascanu2005-c8-d11",
-     "modul": "34",
+     "modul": "61",
      "tip": "valoare",
      "intrebare": "Care este frecvența cromatinei Y în celulele mucoasei bucale masculine?",
      "raspuns": "25–50%",
@@ -8757,7 +8776,7 @@
     },
     {
      "id": "pascanu2005-c8-d12",
-     "modul": "34",
+     "modul": "61",
      "tip": "valoare",
      "intrebare": "În ce procent din nucleii masculini apare corpusculul F ca structură dublă (duplex)?",
      "raspuns": "10–20%",
@@ -8772,7 +8791,7 @@
     },
     {
      "id": "pascanu2005-c8-d13",
-     "modul": "34",
+     "modul": "61",
      "tip": "formula",
      "intrebare": "Care este formula numărului de corpusculi F în funcție de numărul cromozomilor Y?",
      "raspuns": "nr. Y",
@@ -8791,7 +8810,7 @@
     },
     {
      "id": "pascanu2005-c8-d14",
-     "modul": "34",
+     "modul": "61",
      "tip": "valoare",
      "intrebare": "Ce interval procentual reprezintă valorile de limită la formularea rezultatului testului Barr pe frotiu bucal?",
      "raspuns": "5–15%",
@@ -8806,7 +8825,7 @@
     },
     {
      "id": "pascanu2005-c8-d15",
-     "modul": "34",
+     "modul": "61",
      "tip": "valoare",
      "intrebare": "Cu ce soluție și cât timp se realizează hidroliza acidă la temperatura camerei în etapele testului Barr pe frotiu bucal?",
      "raspuns": "HCl 5N, 10 min",
@@ -8825,7 +8844,7 @@
     },
     {
      "id": "pascanu2005-c8-d16",
-     "modul": "34",
+     "modul": "61",
      "tip": "valoare",
      "intrebare": "Ce concentrație și durată se folosesc pentru colorarea cromatinei Y cu soluție proaspătă de quinacrin dihidroclorid?",
      "raspuns": "0,5%, 2–5 min",
@@ -8844,7 +8863,7 @@
     },
     {
      "id": "pascanu2005-c9-d1",
-     "modul": "46",
+     "modul": "62",
      "tip": "ordine",
      "intrebare": "Care sunt cele două etape ale întocmirii unui arbore genealogic?",
      "raspuns": "ancheta familială și reprezentarea grafică",
@@ -8859,7 +8878,7 @@
     },
     {
      "id": "pascanu2005-c9-d2",
-     "modul": "46",
+     "modul": "62",
      "tip": "nume",
      "intrebare": "Cum se numerotează generațiile și persoanele într-un arbore genealogic?",
      "raspuns": "generațiile cu cifre romane, persoanele cu cifre arabe",
@@ -8874,7 +8893,7 @@
     },
     {
      "id": "pascanu2005-c9-d3",
-     "modul": "46",
+     "modul": "62",
      "tip": "nume",
      "intrebare": "Cum se marchează grafic consultandul într-un arbore genealogic?",
      "raspuns": "cu o săgeată",
@@ -8889,7 +8908,7 @@
     },
     {
      "id": "pascanu2005-c9-d4",
-     "modul": "46",
+     "modul": "62",
      "tip": "nume",
      "intrebare": "Ce simbol reprezintă căsătoria consangvină într-un arbore genealogic?",
      "raspuns": "linie orizontală dublă",
@@ -8904,7 +8923,7 @@
     },
     {
      "id": "pascanu2005-c9-d5",
-     "modul": "46",
+     "modul": "62",
      "tip": "nume",
      "intrebare": "Ce simbol reprezintă o femeie purtătoare de mutație heterozomal recesivă legată de X?",
      "raspuns": "cerc cu un punct în centru",
@@ -8919,7 +8938,7 @@
     },
     {
      "id": "pascanu2005-c9-d6",
-     "modul": "46",
+     "modul": "62",
      "tip": "nume",
      "intrebare": "Ce simbol reprezintă o persoană de sex neprecizat într-un arbore genealogic?",
      "raspuns": "romb",
@@ -8934,7 +8953,7 @@
     },
     {
      "id": "pascanu2005-c9-d7",
-     "modul": "46",
+     "modul": "62",
      "tip": "nume",
      "intrebare": "Ce semnifică un pătrat sau un cerc umplut pe jumătate într-un arbore genealogic?",
      "raspuns": "heterozigot dedus sau bolnav cu afectare unilaterală",
@@ -8949,7 +8968,7 @@
     },
     {
      "id": "pascanu2005-c9-d8",
-     "modul": "46",
+     "modul": "62",
      "tip": "nume",
      "intrebare": "Cum se marchează divorțul pe linia de căsătorie într-un arbore genealogic?",
      "raspuns": "două linii oblice paralele",
@@ -8964,7 +8983,7 @@
     },
     {
      "id": "pascanu2005-c9-d24",
-     "modul": "46",
+     "modul": "62",
      "tip": "nume",
      "intrebare": "Cum se reprezintă un avort spontan într-un arbore genealogic?",
      "raspuns": "punct negru pe linie verticală",
@@ -8979,7 +8998,7 @@
     },
     {
      "id": "pascanu2005-c9-d9",
-     "modul": "48",
+     "modul": "63",
      "tip": "valoare",
      "intrebare": "Câte tipuri de transmitere monogenică (mendeliană) sunt clasificate în funcție de cromozom și exprimare?",
      "raspuns": "5",
@@ -8994,7 +9013,7 @@
     },
     {
      "id": "pascanu2005-c9-d10",
-     "modul": "48",
+     "modul": "63",
      "tip": "valoare",
      "intrebare": "Ce proporție dintre trăsăturile și bolile monogenice se transmite autozomal dominant?",
      "raspuns": "50%",
@@ -9009,7 +9028,7 @@
     },
     {
      "id": "pascanu2005-c9-d11",
-     "modul": "48",
+     "modul": "63",
      "tip": "valoare",
      "intrebare": "Ce proporție dintre trăsăturile și bolile monogenice se transmite autozomal recesiv?",
      "raspuns": "30%",
@@ -9024,7 +9043,7 @@
     },
     {
      "id": "pascanu2005-c9-d12",
-     "modul": "48",
+     "modul": "63",
      "tip": "valoare",
      "intrebare": "Ce proporție dintre trăsăturile și bolile monogenice se transmite legat de cromozomul X?",
      "raspuns": "aproximativ 10%",
@@ -9039,7 +9058,7 @@
     },
     {
      "id": "pascanu2005-c9-d13",
-     "modul": "42",
+     "modul": "63",
      "tip": "valoare",
      "intrebare": "În ce interval variază riscul de recurență în transmiterea autozomal dominantă (când cel puțin un părinte este afectat)?",
      "raspuns": "50–100%",
@@ -9054,7 +9073,7 @@
     },
     {
      "id": "pascanu2005-c9-d14",
-     "modul": "50",
+     "modul": "63",
      "tip": "nume",
      "intrebare": "Ce factor parental constituie un factor de risc pentru apariția mutațiilor de novo?",
      "raspuns": "vârsta paternă avansată",
@@ -9069,7 +9088,7 @@
     },
     {
      "id": "pascanu2005-c9-d15",
-     "modul": "42",
+     "modul": "63",
      "tip": "valoare",
      "intrebare": "Care este riscul de recurență într-o boală autozomal recesivă dacă ambii părinți sunt sănătoși purtători (Aa × Aa)?",
      "raspuns": "25%",
@@ -9084,7 +9103,7 @@
     },
     {
      "id": "pascanu2005-c9-d16",
-     "modul": "42",
+     "modul": "63",
      "tip": "valoare",
      "intrebare": "Care este riscul de recurență în pseudodominanță (un părinte bolnav aa și celălalt purtător Aa)?",
      "raspuns": "50%",
@@ -9099,7 +9118,7 @@
     },
     {
      "id": "pascanu2005-c9-d17",
-     "modul": "42",
+     "modul": "63",
      "tip": "formula",
      "intrebare": "Ce termen din ecuația Hardy-Weinberg a frecvențelor genotipice reprezintă frecvența purtătorilor sănătoși (heterozigoților)?",
      "raspuns": "2pq",
@@ -9114,7 +9133,7 @@
     },
     {
      "id": "pascanu2005-c9-d18",
-     "modul": "48",
+     "modul": "63",
      "tip": "lista",
      "intrebare": "Ce boli sunt date ca exemple de transmitere autozomal dominantă?",
      "raspuns": "neurofibromatoza, polidactilia, sindromul Marfan, acondroplazia, osteogeneza imperfectă, coreea Huntington",
@@ -9129,7 +9148,7 @@
     },
     {
      "id": "pascanu2005-c9-d19",
-     "modul": "48",
+     "modul": "63",
      "tip": "lista",
      "intrebare": "Ce boli sunt date ca exemple de transmitere autozomal recesivă?",
      "raspuns": "fibroza chistică, fenilcetonuria, galactozemia, boala Gaucher, mucopolizaharidozele, anemia falciformă, talasemiile",
@@ -9144,7 +9163,7 @@
     },
     {
      "id": "pascanu2005-c9-d20",
-     "modul": "48",
+     "modul": "64",
      "tip": "lista",
      "intrebare": "Ce boli sunt date ca exemple de transmitere heterozomal dominantă legată de X?",
      "raspuns": "rahitismul familial hipofosfatemic rezistent la vitamina D și incontinentia pigmenti",
@@ -9159,7 +9178,7 @@
     },
     {
      "id": "pascanu2005-c9-d21",
-     "modul": "48",
+     "modul": "64",
      "tip": "lista",
      "intrebare": "Ce boli sunt date ca exemple de transmitere heterozomal recesivă legată de X?",
      "raspuns": "distrofia musculară Duchenne, sindromul X fragil, hemofilia, daltonismul, boala Fabry",
@@ -9174,7 +9193,7 @@
     },
     {
      "id": "pascanu2005-c9-d22",
-     "modul": "33b",
+     "modul": "64",
      "tip": "valoare",
      "intrebare": "În ce proporție din celulele organismului trebuie să rămână activ cromozomul X mutant (prin lyonizare) pentru ca o femeie să devină heterozigotă manifestă?",
      "raspuns": "peste jumătate (>50%)",
@@ -9189,7 +9208,7 @@
     },
     {
      "id": "pascanu2005-c9-d23",
-     "modul": "42",
+     "modul": "65",
      "tip": "valoare",
      "intrebare": "În ce proporție vor moșteni acondroplazia copiii viabili ai doi parteneri afectați (mutație dominantă letală la homozigotul dominant)?",
      "raspuns": "2/3 (66,7%)",
@@ -9219,7 +9238,7 @@
     },
     {
      "id": "pascanu2005-c10-d2",
-     "modul": "46",
+     "modul": "66",
      "tip": "nume",
      "intrebare": "Cine a descoperit grupele sanguine AB0 în anul 1900?",
      "raspuns": "Karl Landsteiner",
@@ -9234,7 +9253,7 @@
     },
     {
      "id": "pascanu2005-c10-d3",
-     "modul": "41",
+     "modul": "66",
      "tip": "valoare",
      "intrebare": "Pe ce cromozom și bandă este localizată gena H din sistemul AB0?",
      "raspuns": "19q13",
@@ -9249,7 +9268,7 @@
     },
     {
      "id": "pascanu2005-c10-d4",
-     "modul": "41",
+     "modul": "66",
      "tip": "valoare",
      "intrebare": "Pe ce cromozom și bandă este situată gena I (locusul alelelor A1, A2, B, 0)?",
      "raspuns": "9q34",
@@ -9264,7 +9283,7 @@
     },
     {
      "id": "pascanu2005-c10-d5",
-     "modul": "42",
+     "modul": "66",
      "tip": "nume",
      "intrebare": "Ce enzimă codifică gena H pentru a transforma paraglobozidul în antigen H?",
      "raspuns": "fucoziltransferază",
@@ -9279,7 +9298,7 @@
     },
     {
      "id": "pascanu2005-c10-d6",
-     "modul": "42",
+     "modul": "66",
      "tip": "formula",
      "intrebare": "Ce genotip la locusul H determină fenotipul Bombay?",
      "raspuns": "hh (homozigot recesiv)",
@@ -9294,7 +9313,7 @@
     },
     {
      "id": "pascanu2005-c10-d7",
-     "modul": "42",
+     "modul": "66",
      "tip": "nume",
      "intrebare": "Ce reactivi se utilizează pentru identificarea fenotipului Bombay (reacție negativă la hh)?",
      "raspuns": "lectine anti-H",
@@ -9309,7 +9328,7 @@
     },
     {
      "id": "pascanu2005-c10-d8",
-     "modul": "46",
+     "modul": "66",
      "tip": "valoare",
      "intrebare": "Care sunt frecvențele grupelor sanguine 0, A, B și AB?",
      "raspuns": "0: 32,7%, A: 43,2%, B: 16,5%, AB: 7,6%",
@@ -9324,7 +9343,7 @@
     },
     {
      "id": "pascanu2005-c10-d9",
-     "modul": "41",
+     "modul": "66",
      "tip": "valoare",
      "intrebare": "Pe ce cromozom și bandă sunt situați cei 3 loci înlănțuiți ai sistemului Rh?",
      "raspuns": "1p34",
@@ -9339,7 +9358,7 @@
     },
     {
      "id": "pascanu2005-c10-d10",
-     "modul": "46",
+     "modul": "66",
      "tip": "valoare",
      "intrebare": "Care este distribuția fenotipurilor Rh+ și Rh− în populația europeană?",
      "raspuns": "85% Rh+ și 15% Rh−",
@@ -9354,7 +9373,7 @@
     },
     {
      "id": "pascanu2005-c10-d11",
-     "modul": "46",
+     "modul": "66",
      "tip": "valoare",
      "intrebare": "Ce proporție din populația bască are fenotip Rh negativ?",
      "raspuns": "30%",
@@ -9369,7 +9388,7 @@
     },
     {
      "id": "pascanu2005-c10-d12",
-     "modul": "47",
+     "modul": "66",
      "tip": "nume",
      "intrebare": "Ce tip de imunoglobuline sunt anticorpii materni anti-D implicați în boala hemolitică a nou-născutului?",
      "raspuns": "IgG",
@@ -9384,7 +9403,7 @@
     },
     {
      "id": "pascanu2005-c10-d13",
-     "modul": "47",
+     "modul": "66",
      "tip": "lista",
      "intrebare": "Care este triada clinică caracteristică bolii hemolitice a nou-născutului?",
      "raspuns": "anemie, icter nuclear, hepatosplenomegalie",
@@ -9399,7 +9418,7 @@
     },
     {
      "id": "pascanu2005-c10-d14",
-     "modul": "47",
+     "modul": "66",
      "tip": "nume",
      "intrebare": "De ce tip sunt anticorpii materni produși în incompatibilitatea materno-fetală AB0?",
      "raspuns": "IgM",
@@ -9414,7 +9433,7 @@
     },
     {
      "id": "pascanu2005-c10-d15",
-     "modul": "41",
+     "modul": "67",
      "tip": "valoare",
      "intrebare": "Pe ce cromozom și bandă se află genele sistemului de grup sanguin MNSs?",
      "raspuns": "4q28",
@@ -9429,7 +9448,7 @@
     },
     {
      "id": "pascanu2005-c10-d16",
-     "modul": "33b",
+     "modul": "67",
      "tip": "valoare",
      "intrebare": "Pe ce bandă cromozomială este situat locusul sistemului de grup sanguin Xg?",
      "raspuns": "Xp22",
@@ -9444,7 +9463,7 @@
     },
     {
      "id": "pascanu2005-c10-d17",
-     "modul": "42",
+     "modul": "67",
      "tip": "valoare",
      "intrebare": "Care este proporția persoanelor secretoare față de cele nesecretoare în populația umană?",
      "raspuns": "80% secretori și 20% nesecretori",
@@ -9459,7 +9478,7 @@
     },
     {
      "id": "pascanu2005-c10-d18",
-     "modul": "41",
+     "modul": "68",
      "tip": "valoare",
      "intrebare": "Unde sunt localizate genele sistemului HLA și ce lungime acoperă această regiune?",
      "raspuns": "6p21.31, aproximativ 3,6 Mpb",
@@ -9474,7 +9493,7 @@
     },
     {
      "id": "pascanu2005-c10-d19",
-     "modul": "41",
+     "modul": "68",
      "tip": "valoare",
      "intrebare": "Pe ce cromozom este localizată gena microglobulinei β2 (lanțul β al moleculelor HLA de clasă I)?",
      "raspuns": "cromozomul 15",
@@ -9489,7 +9508,7 @@
     },
     {
      "id": "pascanu2005-c10-d20",
-     "modul": "42",
+     "modul": "68",
      "tip": "valoare",
      "intrebare": "Care sunt probabilitățile ca doi frați să fie identici, semiidentici sau diferiți pentru haplotipurile HLA?",
      "raspuns": "25% identici, 50% semiidentici, 25% diferiți",
@@ -9504,7 +9523,7 @@
     },
     {
      "id": "pascanu2005-c10-d21",
-     "modul": "42",
+     "modul": "67",
      "tip": "valoare",
      "intrebare": "Care este distribuția în populație a gustătorilor și negustătorilor pentru feniltiocarbamidă (PTC)?",
      "raspuns": "2/3 gustători și 1/3 negustători",
@@ -9519,7 +9538,7 @@
     },
     {
      "id": "pascanu2005-c10-d22",
-     "modul": "46",
+     "modul": "67",
      "tip": "valoare",
      "intrebare": "Ce concentrație are soluția de bază (soluția 1) de PTC și prin ce factor de diluție se prepară celelalte soluții?",
      "raspuns": "1,3 g% (1300 mg%), diluție succesivă la 1/4",
@@ -9534,7 +9553,7 @@
     },
     {
      "id": "pascanu2005-c10-d23",
-     "modul": "46",
+     "modul": "67",
      "tip": "lista",
      "intrebare": "La care dintre cele 7 soluții de PTC este încadrat un individ ca gustător?",
      "raspuns": "soluțiile 7, 6 sau 5",
@@ -9549,7 +9568,7 @@
     },
     {
      "id": "pascanu2005-c11-d1",
-     "modul": "28b",
+     "modul": "69",
      "tip": "valoare",
      "intrebare": "Ce lungime au situsurile de restricție recunoscute de enzimele de restricție?",
      "raspuns": "4–8 bp",
@@ -9564,7 +9583,7 @@
     },
     {
      "id": "pascanu2005-c11-d2",
-     "modul": "28b",
+     "modul": "69",
      "tip": "formula",
      "intrebare": "Care este secvența situsului de restricție recunoscut și tăiat de enzima Eco RI?",
      "raspuns": "5'-G|AATTC-3'",
@@ -9579,7 +9598,7 @@
     },
     {
      "id": "pascanu2005-c11-d3",
-     "modul": "28b",
+     "modul": "69",
      "tip": "valoare",
      "intrebare": "Ce lungime au amorsele (primerii) utilizate în metoda PCR?",
      "raspuns": "15–25 pb",
@@ -9594,7 +9613,7 @@
     },
     {
      "id": "pascanu2005-c11-d4",
-     "modul": "28b",
+     "modul": "69",
      "tip": "nume",
      "intrebare": "Din ce bacterie termofilă este obținută Taq polimeraza utilizată în PCR?",
      "raspuns": "Thermus aquaticus",
@@ -9609,7 +9628,7 @@
     },
     {
      "id": "pascanu2005-c11-d5",
-     "modul": "28b",
+     "modul": "69",
      "tip": "valoare",
      "intrebare": "La ce temperatură are loc denaturarea termică într-un ciclu PCR?",
      "raspuns": "95 °C",
@@ -9624,7 +9643,7 @@
     },
     {
      "id": "pascanu2005-c11-d6",
-     "modul": "28b",
+     "modul": "69",
      "tip": "valoare",
      "intrebare": "În ce interval de temperatură are loc hibridizarea amorselor într-un ciclu PCR?",
      "raspuns": "50–60 °C",
@@ -9639,7 +9658,7 @@
     },
     {
      "id": "pascanu2005-c11-d7",
-     "modul": "28b",
+     "modul": "69",
      "tip": "valoare",
      "intrebare": "La ce temperatură are loc polimerizarea nucleotidelor într-un ciclu PCR?",
      "raspuns": "72 °C",
@@ -9654,7 +9673,7 @@
     },
     {
      "id": "pascanu2005-c11-d8",
-     "modul": "28b",
+     "modul": "70",
      "tip": "valoare",
      "intrebare": "Ce lungime au sondele oligonucleotidice sintetice utilizate în tehnica ASO?",
      "raspuns": "15–20 baze",
@@ -9669,7 +9688,7 @@
     },
     {
      "id": "pascanu2005-c11-d9",
-     "modul": "18a",
+     "modul": "70",
      "tip": "valoare",
      "intrebare": "Câte oligonucleotide sunt sintetizate in situ prin fotolitografie pe un chip ADN de silicon?",
      "raspuns": "10 000–260 000",
@@ -9684,7 +9703,7 @@
     },
     {
      "id": "pascanu2005-c11-d10",
-     "modul": "50",
+     "modul": "71",
      "tip": "valoare",
      "intrebare": "Ce procent din mutații detectează metoda SSC în produși PCR de până la 200 pb și, respectiv, în fragmente de peste 400 pb?",
      "raspuns": "70–90% la ≤ 200 pb; 50% la > 400 pb",
@@ -9699,7 +9718,7 @@
     },
     {
      "id": "pascanu2005-c11-d11",
-     "modul": "50",
+     "modul": "71",
      "tip": "valoare",
      "intrebare": "Ce lungime maximă de fragmente și ce sensibilitate poate atinge clivarea chimică a împerecherilor greșite?",
      "raspuns": "până la 1,7 kb; sensibilitate până la 100%",
@@ -9714,7 +9733,7 @@
     },
     {
      "id": "pascanu2005-c11-d12",
-     "modul": "50",
+     "modul": "71",
      "tip": "lista",
      "intrebare": "Ce reactivi modifică timina, citozina și realizează clivarea în metoda clivării chimice a împerecherilor greșite?",
      "raspuns": "tetraoxid de osmiu (T), hidroxialanină (C), piperidină (clivare)",
@@ -9729,7 +9748,7 @@
     },
     {
      "id": "pascanu2005-c11-d13",
-     "modul": "50",
+     "modul": "70",
      "tip": "valoare",
      "intrebare": "La ce interval de perechi de baze apar diferențe nucleotidice interindividuale în genomul uman?",
      "raspuns": "la fiecare 100–500 bp",
@@ -9744,7 +9763,7 @@
     },
     {
      "id": "pascanu2005-c11-d14",
-     "modul": "42",
+     "modul": "72",
      "tip": "valoare",
      "intrebare": "Ce valori au fracția de recombinare maximă (θ) și distanța genetică pentru doi loci neînlănțuiți?",
      "raspuns": "θ = 0,5; > 50 cM",
@@ -9759,7 +9778,7 @@
     },
     {
      "id": "pascanu2005-c11-d15",
-     "modul": "42",
+     "modul": "72",
      "tip": "valoare",
      "intrebare": "Care sunt valorile prag ale scorului lod (lod score) pentru dovedirea înlănțuirii și pentru excluderea ei?",
      "raspuns": "≥ 3 dovedește înlănțuirea; < −2 indică segregare independentă",
@@ -9774,7 +9793,7 @@
     },
     {
      "id": "pascanu2005-c11-d16",
-     "modul": "42",
+     "modul": "72",
      "tip": "valoare",
      "intrebare": "Câte generații trebuie să cuprindă cel puțin familiile mari utilizate în studiile de înlănțuire?",
      "raspuns": "cel puțin 3 generații",
@@ -9789,7 +9808,7 @@
     },
     {
      "id": "pascanu2005-c11-d17",
-     "modul": "42",
+     "modul": "72",
      "tip": "nume",
      "intrebare": "Ce marker HLA și ce boală sunt date ca exemplu de dezechilibru de înlănțuire (linkage disequilibrium)?",
      "raspuns": "HLA-B27 și spondilita anchilozantă",
@@ -9804,7 +9823,7 @@
     },
     {
      "id": "pascanu2005-c11-d18",
-     "modul": "28b",
+     "modul": "73",
      "tip": "nume",
      "intrebare": "Ce grupare chimică lipsește din structura didezoxiribonucleotidelor (ddNTP) folosite în metoda Sanger?",
      "raspuns": "gruparea –OH în poziția 3'",
@@ -9819,7 +9838,7 @@
     },
     {
      "id": "pascanu2005-c11-d19",
-     "modul": "28b",
+     "modul": "73",
      "tip": "lista",
      "intrebare": "Ce patru grupe de baze sunt îndepărtate chimic în cele patru eprubete ale secvențierii Maxam-Gilbert?",
      "raspuns": "G; G și A; C; C și T",
@@ -9834,7 +9853,7 @@
     },
     {
      "id": "pascanu2005-c11-d20",
-     "modul": "42",
+     "modul": "73",
      "tip": "valoare",
      "intrebare": "La câte perechi de baze corespunde în medie 1 cM pe hărțile genetice?",
      "raspuns": "1 000 000 bp (1 Mb)",
@@ -9849,7 +9868,7 @@
     },
     {
      "id": "pascanu2005-c11-d21",
-     "modul": "43",
+     "modul": "73",
      "tip": "valoare",
      "intrebare": "Câte gene umane și ce procent din genom sunt menționate la identificarea genelor?",
      "raspuns": "peste 25 000 de gene, ~5% din genom",
@@ -9864,7 +9883,7 @@
     },
     {
      "id": "pascanu2005-c11-d22",
-     "modul": "26",
+     "modul": "73",
      "tip": "lista",
      "intrebare": "Ce două metode sunt indicate pentru studiul direct al ARNm și care este principala dificultate tehnică?",
      "raspuns": "RT-PCR și Northern blotting; sensibilitatea ridicată a ARN la ARN-aze",
@@ -9909,7 +9928,7 @@
     },
     {
      "id": "pascanu2005-c12-d1",
-     "modul": "14",
+     "modul": "74",
      "tip": "valoare",
      "intrebare": "Între ce săptămâni de sarcină se efectuează triplul test și care este săptămâna preferabilă?",
      "raspuns": "15–18 săptămâni (optim 16)",
@@ -9924,7 +9943,7 @@
     },
     {
      "id": "pascanu2005-c12-d2",
-     "modul": "14",
+     "modul": "74",
      "tip": "lista",
      "intrebare": "Care este profilul triplului test în sindromul Down și în sindromul Turner cu higromă chistică?",
      "raspuns": "AFP↓, E3↓, hCG↑",
@@ -9939,7 +9958,7 @@
     },
     {
      "id": "pascanu2005-c12-d3",
-     "modul": "14",
+     "modul": "74",
      "tip": "lista",
      "intrebare": "Cum se modifică parametrii triplului test în trisomia 18?",
      "raspuns": "AFP↓, E3↓, hCG↓",
@@ -9954,7 +9973,7 @@
     },
     {
      "id": "pascanu2005-c12-d4",
-     "modul": "14",
+     "modul": "74",
      "tip": "valoare",
      "intrebare": "Ce rată de detecție pentru trisomia 21 și ce rată fals pozitivă oferă adăugarea inhibinei A la triplul test?",
      "raspuns": "~79% detecție, 5% fals pozitive",
@@ -9969,7 +9988,7 @@
     },
     {
      "id": "pascanu2005-c12-d5",
-     "modul": "14",
+     "modul": "74",
      "tip": "valoare",
      "intrebare": "La ce vârste gestaționale se efectuează ecografia fetală de rutină?",
      "raspuns": "12 și 24 săptămâni",
@@ -9984,7 +10003,7 @@
     },
     {
      "id": "pascanu2005-c12-d6",
-     "modul": "48",
+     "modul": "75",
      "tip": "valoare",
      "intrebare": "Care sunt pragurile de vârstă reproductivă avansată pentru diagnosticul prenatal și sfatul genetic premarital?",
      "raspuns": "Femei >35 ani, bărbați >55 ani",
@@ -9999,7 +10018,7 @@
     },
     {
      "id": "pascanu2005-c12-d7",
-     "modul": "48",
+     "modul": "75",
      "tip": "valoare",
      "intrebare": "Câte afecțiuni genetice pot fi diagnosticate prenatal (ordin de mărime)?",
      "raspuns": "Peste 200",
@@ -10014,7 +10033,7 @@
     },
     {
      "id": "pascanu2005-c12-d8",
-     "modul": "14",
+     "modul": "75",
      "tip": "valoare",
      "intrebare": "Care este perioada optimă pentru efectuarea ecografiei fetale detaliate (de nivel II)?",
      "raspuns": "16–18 săptămâni",
@@ -10029,7 +10048,7 @@
     },
     {
      "id": "pascanu2005-c12-d9",
-     "modul": "14",
+     "modul": "75",
      "tip": "valoare",
      "intrebare": "Când se evidențiază îngroșarea pliului nucal sugestivă pentru sindromul Down?",
      "raspuns": "Trimestrul I",
@@ -10044,7 +10063,7 @@
     },
     {
      "id": "pascanu2005-c12-d10",
-     "modul": "14",
+     "modul": "75",
      "tip": "nume",
      "intrebare": "Ce anomalie cromozomială este sugerată ecografic de călcâiul proeminent (în piolet) și degetele permanent flectate?",
      "raspuns": "Trisomia 18 (sindromul Edwards)",
@@ -10059,7 +10078,7 @@
     },
     {
      "id": "pascanu2005-c12-d11",
-     "modul": "14",
+     "modul": "75",
      "tip": "nume",
      "intrebare": "Cu ce aneuploidie se asociază ecografic atrezia duodenală fetală?",
      "raspuns": "Sindromul Down (trisomia 21)",
@@ -10074,7 +10093,7 @@
     },
     {
      "id": "pascanu2005-c12-d12",
-     "modul": "14",
+     "modul": "75",
      "tip": "valoare",
      "intrebare": "Ce volum de lichid amniotic se aspiră și între ce săptămâni se practică amniocenteza standard?",
      "raspuns": "5–10 ml, 15–17 săptămâni",
@@ -10089,7 +10108,7 @@
     },
     {
      "id": "pascanu2005-c12-d13",
-     "modul": "14",
+     "modul": "75",
      "tip": "valoare",
      "intrebare": "Care este riscul de avort al amniocentezei standard comparativ cu cel al amniocentezei precoce (12–14 săptămâni)?",
      "raspuns": "0,5–1% față de 2,5%",
@@ -10104,7 +10123,7 @@
     },
     {
      "id": "pascanu2005-c12-d14",
-     "modul": "14",
+     "modul": "75",
      "tip": "valoare",
      "intrebare": "Cât depășește frecvent durata de prelucrare și obținere a rezultatelor citogenetice după amniocenteză?",
      "raspuns": "2–4 săptămâni",
@@ -10119,7 +10138,7 @@
     },
     {
      "id": "pascanu2005-c12-d15",
-     "modul": "14",
+     "modul": "75",
      "tip": "lista",
      "intrebare": "Ce markeri se dozează cel mai frecvent din supernatantul lichidului amniotic pentru defectele de tub neural?",
      "raspuns": "AFP și acetilcolinesteraza",
@@ -10134,7 +10153,7 @@
     },
     {
      "id": "pascanu2005-c12-d16",
-     "modul": "14",
+     "modul": "75",
      "tip": "valoare",
      "intrebare": "Între ce săptămâni se efectuează biopsia vilozităților coriale și în cât timp oferă analiza directă un diagnostic provizoriu?",
      "raspuns": "9–12 săptămâni; 24–36 ore",
@@ -10149,7 +10168,7 @@
     },
     {
      "id": "pascanu2005-c12-d17",
-     "modul": "14",
+     "modul": "75",
      "tip": "valoare",
      "intrebare": "Care sunt ratele de sângerare și avort la biopsia vilozităților coriale?",
      "raspuns": "Sângerări 40%, avort 1–2%",
@@ -10164,7 +10183,7 @@
     },
     {
      "id": "pascanu2005-c12-d18",
-     "modul": "14",
+     "modul": "75",
      "tip": "valoare",
      "intrebare": "Ce volum de sânge fetal, în ce săptămâni și cu ce risc de avort se practică cordocenteza?",
      "raspuns": "2–3 ml, 18–21 săpt., avort 2–3%",
@@ -10179,7 +10198,7 @@
     },
     {
      "id": "pascanu2005-c12-d19",
-     "modul": "14",
+     "modul": "75",
      "tip": "valoare",
      "intrebare": "În ce perioadă a sarcinii se utilizează fetoscopia?",
      "raspuns": "Trimestrul II, după săptămâna 20",
@@ -10194,7 +10213,7 @@
     },
     {
      "id": "pascanu2005-c12-d20",
-     "modul": "14",
+     "modul": "75",
      "tip": "valoare",
      "intrebare": "În ce stadiu al embrionului (și zi) și câte blastomere se prelevează în diagnosticul genetic preimplantatoriu?",
      "raspuns": "8 celule (ziua 3), 1–2 blastomere",
@@ -10209,7 +10228,7 @@
     },
     {
      "id": "pascanu2005-c12-d21",
-     "modul": "14",
+     "modul": "75",
      "tip": "lista",
      "intrebare": "Care sunt cele trei tipuri de celule fetale care circulă în sângele matern?",
      "raspuns": "Eritroblaști, limfocite, celule ale sincițiotrofoblastului",
@@ -10224,7 +10243,7 @@
     },
     {
      "id": "pascanu2005-c12-d22",
-     "modul": "48",
+     "modul": "76",
      "tip": "valoare",
      "intrebare": "Pe câte generații se întocmește minimum arborele genealogic în prima etapă a sfatului genetic?",
      "raspuns": "Cel puțin 3 generații",
@@ -10239,7 +10258,7 @@
     },
     {
      "id": "pascanu2005-c12-d23",
-     "modul": "48",
+     "modul": "76",
      "tip": "lista",
      "intrebare": "Care sunt cele cinci categorii calitative ale riscului de recurență în sfatul genetic?",
      "raspuns": "Total, foarte mare, mare, moderat, mic",
@@ -10254,7 +10273,7 @@
     },
     {
      "id": "pascanu2005-c12-d24",
-     "modul": "14",
+     "modul": "75",
      "tip": "nume",
      "intrebare": "Ce enzimă se dozează cel mai frecvent din supernatantul lichidului amniotic pentru fibroza chistică?",
      "raspuns": "Fosfataza alcalină intestinală",
@@ -10269,7 +10288,7 @@
     },
     {
      "id": "pascanu2005-c12-d25",
-     "modul": "14",
+     "modul": "75",
      "tip": "valoare",
      "intrebare": "Înainte de ce vârstă gestațională crește riscul de malformații transverse ale membrelor și feței la biopsia vilozităților coriale?",
      "raspuns": "Înainte de 10 săptămâni",
@@ -10284,7 +10303,7 @@
     },
     {
      "id": "pascanu2005-c13-d1",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "Câte boli monogenice cauzate de mutații ale genelor pentru enzime lizozomale se cunosc?",
      "raspuns": "peste 40",
@@ -10299,7 +10318,7 @@
     },
     {
      "id": "pascanu2005-c13-d2",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "Care este prevalența cumulată a bolilor lizozomale la nou-născuții vii?",
      "raspuns": "1:7 700",
@@ -10314,7 +10333,7 @@
     },
     {
      "id": "pascanu2005-c13-d3",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "Ce pondere deține boala Gaucher din totalul bolilor lizozomale?",
      "raspuns": "14%",
@@ -10329,7 +10348,7 @@
     },
     {
      "id": "pascanu2005-c13-d4",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "Ce pondere are boala Pompe între bolile lizozomale?",
      "raspuns": "5%",
@@ -10344,7 +10363,7 @@
     },
     {
      "id": "pascanu2005-c13-d5",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "Care este mutația responsabilă de 70% din cazurile de boală Gaucher?",
      "raspuns": "N370S",
@@ -10359,7 +10378,7 @@
     },
     {
      "id": "pascanu2005-c13-d6",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "Care este prevalența bolii Gaucher tip 1 la evreii Ashkenazi (față de 1:40 000 în populația generală)?",
      "raspuns": "1:450–1 500",
@@ -10374,7 +10393,7 @@
     },
     {
      "id": "pascanu2005-c13-d7",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "Sub ce prag al activității enzimatice (în leucocite sau fibroblaști) se stabilește diagnosticul definitiv al bolii Gaucher?",
      "raspuns": "≤ 30% față de normal",
@@ -10389,7 +10408,7 @@
     },
     {
      "id": "pascanu2005-c13-d8",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "Care este doza optimă și ritmul de administrare al preparatului Cerezyme în boala Gaucher?",
      "raspuns": "60 U/kg corp i.v. la 2 săptămâni (individualizată)",
@@ -10404,7 +10423,7 @@
     },
     {
      "id": "pascanu2005-c13-d9",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "Care este prevalența bolii Fabry la bărbați?",
      "raspuns": "1:40 000",
@@ -10419,7 +10438,7 @@
     },
     {
      "id": "pascanu2005-c13-d10",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "Câte mutații diferite ale genei responsabile de boala Fabry sunt cunoscute?",
      "raspuns": "peste 170",
@@ -10434,7 +10453,7 @@
     },
     {
      "id": "pascanu2005-c13-d11",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "Care este doza și ritmul de administrare al enzimei recombinate Fabrazyme în boala Fabry?",
      "raspuns": "1 mg/kg în perfuzii bisăptămânale",
@@ -10449,7 +10468,7 @@
     },
     {
      "id": "pascanu2005-c13-d12",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "În ce proporții se produce clearance-ul GL-3 din endoteliul renal, cutanat și cardiac după 1 an de tratament cu Fabrazyme?",
      "raspuns": "98% renal, 96% cutanat, 75% cardiac",
@@ -10464,7 +10483,7 @@
     },
     {
      "id": "pascanu2005-c13-d13",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "Care este prevalența formei severe a mucopolizaharidozei tip I (boala Hurler)?",
      "raspuns": "1:100 000",
@@ -10479,7 +10498,7 @@
     },
     {
      "id": "pascanu2005-c13-d14",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "Ce valoare a activității enzimatice confirmă diagnosticul de mucopolizaharidoză tip I?",
      "raspuns": "< 1–10% față de nivelul normal",
@@ -10494,7 +10513,7 @@
     },
     {
      "id": "pascanu2005-c13-d15",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "Care este doza și ritmul de administrare al preparatului Aldurazyme în MPZ I?",
      "raspuns": "100 U/kg în perfuzii săptămânale",
@@ -10509,7 +10528,7 @@
     },
     {
      "id": "pascanu2005-c13-d16",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "Care este prevalența panetnică a bolii Pompe?",
      "raspuns": "1:40 000",
@@ -10524,7 +10543,7 @@
     },
     {
      "id": "pascanu2005-c13-d17",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "Ce pondere dețin fiecare dintre MPZ I și boala Fabry din totalul bolilor lizozomale?",
      "raspuns": "7%",
@@ -10539,7 +10558,7 @@
     },
     {
      "id": "pascanu2005-c13-d18",
-     "modul": "48",
+     "modul": "78",
      "tip": "valoare",
      "intrebare": "Care este prevalența formei mai puțin severe de MPZ I, fără afectare SNC (boala Scheie)?",
      "raspuns": "1:500 000",
