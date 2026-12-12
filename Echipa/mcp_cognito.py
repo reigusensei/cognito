@@ -55,7 +55,6 @@ def completeaza_path():
 completeaza_path()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dirijor  # noqa: E402
-from discutie import AGENTI, LIMITA_TEXT  # noqa: E402
 
 VERSIUNI = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")   # prima: cea propusă când clientul cere alta
 VECHIME_MAXIMA = 30                       # secunde; ca panoul: tablou.json mai vechi se rescrie înainte de citire
@@ -70,7 +69,7 @@ ACTIUNE = "ACȚIUNE (schimbă starea cozii; cere acordul lui Andrei la fiecare a
 SERVER_INFO = {"name": "cognito", "title": "MCP Cognito", "version": "1.0"}
 INSTRUCTIUNI = ("Coada Cognito: citești cu stare, sarcina, jurnal; acțiunile (porneste_coada, opreste_coada, "
                 "porneste_ciorna, reia, reia_dupa_control, inchide, sarcina_noua) schimbă starea și cer acordul lui "
-                "Andrei. Cu intreaba pornești o consultare între agenți; cu discutie citești firele și răspunsurile.")
+                "Andrei.")
 # Puntea pentru Claude Desktop (sarcina 60): folderul ei, în afara Desktopului, doar pentru utilizator.
 PUNTE = Path(__file__).resolve().with_name("punte_mcp.py")
 DOSAR_PUNTE = "~/.cognito"                  # sau COGNITO_PUNTE, citit la fiecare apel (dosar_punte_implicit)
@@ -175,10 +174,10 @@ NR = {"type": "string", "description": "Numărul sarcinii, de pildă 55 sau 46b.
 
 
 def unealta(nume, titlu, descriere, proprietati=None, obligatorii=(), citire=True, distructiva=False,
-            idempotenta=False, prefata=ACTIUNE):
+            idempotenta=False):
     return {
         "name": nume, "title": titlu,
-        "description": descriere if citire else prefata + descriere,
+        "description": descriere if citire else ACTIUNE + descriere,
         "inputSchema": {"type": "object", "properties": proprietati or {}, "required": list(obligatorii),
                         "additionalProperties": False},
         "annotations": {"title": titlu, "readOnlyHint": citire, "destructiveHint": distructiva,
@@ -203,20 +202,6 @@ UNELTE = [
             {"n": {"type": "integer", "minimum": 1, "maximum": 50, "description": "Câte titluri (implicit 10)."},
              "intrare": {"type": "integer", "minimum": 1, "description": "Numărul intrării de citit întreagă."}},
             idempotenta=True),
-    unealta("discutie", "Discuțiile echipei",
-            "Listează firele sau citește mesajele și răspunsurile integrale din firul dat. "
-            "Răspunsurile independente apar aici după ce Andrei le arată.",
-            {"fir": {"type": "string", "description": "Numele exact întors de lista firelor sau de intreaba."}},
-            idempotenta=True),
-    unealta("intreaba", "Întreabă un agent",
-            "Adaugă o întrebare pentru un agent într-un fir nou sau într-un fir existent. "
-            "Întoarce răspunsul integral sau numele firului și «Încă scrie» în cel mult 50 s. "
-            "În acest caz citește firul ulterior cu discutie.",
-            {"agent": {"type": "string", "enum": list(AGENTI),
-                       "description": ", ".join(f"{a} pentru {date[0]}" for a, date in AGENTI.items())},
-             "text": {"type": "string", "maxLength": LIMITA_TEXT, "description": "Întrebarea, maximum 16 KB."},
-             "fir": {"type": "string", "description": "Opțional, numele firului de continuat."}},
-            ("agent", "text"), citire=False, prefata=""),
     unealta("porneste_coada", "Pornește coada",
             "Pornește coada (`dirijor.py porneste`, butonul panoului): pornirea automată și sarcinile care pot porni.",
             citire=False, idempotenta=True),
@@ -517,7 +502,7 @@ class Cognito:
                                 f"{e.strerror or e}); nu scriu.") from None
         return fd
 
-    def apeleaza(self, nume, argumente, autor="Asistent (MCP)"):
+    def apeleaza(self, nume, argumente):
         if nume == "stare":
             return self.stare(argumente.get("reimprospateaza", True))
         if nume == "sarcina":
@@ -527,15 +512,6 @@ class Cognito:
         if nume == "sarcina_noua":
             return self.sarcina_noua(argumente["numar"], argumente["nume"], argumente["antet"],
                                      argumente["titlu"], argumente["text"])
-        if nume in ("intreaba", "discutie"):
-            try:
-                if nume == "intreaba":
-                    return self.panou.discutii.intreaba(**argumente, autor=autor)
-                return self.panou.discutii.vezi(argumente.get("fir"))
-            except (ValueError, BlockingIOError) as e:
-                raise EroareUnealta(str(e)) from None
-            except OSError:
-                raise EroareUnealta("Fișierele discuției nu au putut fi accesate.") from None
         return self.actiune(nume, argumente)
 
 
@@ -544,12 +520,11 @@ class Server:
     ieșirii standard; descriptorii 0 și 1 ai procesului se mută pe /dev/null și pe stderr, ca nimic din dirijor
     (print-uri, procese copil) să nu citească mesajele clientului sau să strice ieșirea."""
 
-    def __init__(self, cognito, intrare, iesire, autor="Asistent (MCP)"):
+    def __init__(self, cognito, intrare, iesire):
         self.c = cognito
         self.intrare = intrare
         self.iesire = iesire
         self.scriere = threading.Lock()
-        self.autor = autor
 
     def trimite(self, mesaj):
         try:
@@ -575,7 +550,7 @@ class Server:
         argumente = {} if argumente is None else argumente   # sarcina 118: [], "", 0, false sunt tipuri greșite
         try:
             verifica_argumente(unealta_["inputSchema"], argumente)
-            rezultat = self.c.apeleaza(nume, argumente, autor=self.autor)
+            rezultat = self.c.apeleaza(nume, argumente)
         except EroareUnealta as e:
             return {"content": [{"type": "text", "text": str(e)}], "isError": True}
         except Exception as e:                      # serverul rămâne pornit; clientul vede eroarea
@@ -600,10 +575,6 @@ class Server:
         if not isinstance(params, dict):
             return self.eroare(id_, -32602, "params trebuie să fie un obiect.")
         if metoda == "initialize":
-            info = params.get("clientInfo")
-            client = info.get("name") if isinstance(info, dict) else None
-            if isinstance(client, str) and client.strip():
-                self.autor = "MCP · " + " ".join(client.split())[:80]
             cerut = params.get("protocolVersion")
             rezultat = {"protocolVersion": cerut if cerut in VERSIUNI else VERSIUNI[0],
                         "capabilities": {"tools": {"listChanged": False}},
@@ -803,7 +774,7 @@ class ServerPunte(socketserver.ThreadingUnixStreamServer):
     daemon_threads = True
 
     def __init__(self, cale, cognito, cod, leaga=True):
-        self.mcp = Server(cognito, None, None, autor="Claude Desktop (punte MCP)")
+        self.mcp = Server(cognito, None, None)
         self.cod = cod
         self.locuri = threading.BoundedSemaphore(LIMITA_CONEXIUNI_PUNTE)
         super().__init__(str(cale), CererePunte, bind_and_activate=leaga)

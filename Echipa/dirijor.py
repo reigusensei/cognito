@@ -26,8 +26,6 @@ import threading
 import time
 from uuid import uuid4
 
-from discutie import DOSAR_FIRE, LIMITA_TEXT, NUME_FIR, Discutii
-
 
 SCRIPT = Path(__file__).resolve()
 COGNITO = SCRIPT.parent.parent
@@ -236,7 +234,6 @@ GAZDA_PANOU = "127.0.0.1"
 PORT_PANOU = int(os.environ.get("COGNITO_PANOU_PORT", "8747"))
 ADRESA_PANOU = f"http://{GAZDA_PANOU}:{PORT_PANOU}/"
 PAGINA_PANOU = Path(__file__).resolve().with_name("panou.html")
-PAGINA_DISCUTIE = PAGINA_PANOU.with_name("discutie.html")
 # Panoul ține și puntea MCP pentru Claude Desktop (sarcina 60) și se repornește când se schimbă oricare din acestea.
 FISIERE_PANOU = (SCRIPT, SCRIPT.with_name("mcp_cognito.py"), SCRIPT.with_name("punte_mcp.py"))
 # Panoul se oprește singur după atâtea verificări la rând (una pe minut) în care daemonul Pueue nu răspunde.
@@ -244,7 +241,7 @@ PANOU_FARA_COADA = 3
 COPII_PASTRATE = 10
 FISIERE_DATE = ("Sistem/cognito.db", "Sistem/cognito.db-wal", "Sistem/registru_apis.json",
                 "Sistem/date.json", "Sistem/lexic.json")
-FARA_AMPRENTA = ("Echipa/Stare.md", "Echipa/Consum.tsv", "Echipa/Coada/stare/", "Echipa/PAUZA", DOSAR_FIRE)
+FARA_AMPRENTA = ("Echipa/Stare.md", "Echipa/Consum.tsv", "Echipa/Coada/stare/", "Echipa/PAUZA")
 # Sarcina 66: sandboxul lui Codex nu scrie în .git, deci commitul unei sarcini codex cu text liber îl face dirijorul,
 # doar dacă sarcina a schimbat numai fișierele permise: jurnalul (raportul) și cele din „Schimbă: a, b/”
 # (căi față de dosarul sarcinii; cu „/” la final, tot dosarul). Ce scrie dirijorul însuși, datele (păzite separat)
@@ -760,13 +757,9 @@ def citeste_log(cale, lucrator):
     mesaj = ""
     usage_final = {}
     usage_partial = {}
-    if isinstance(cale, Path):
-        if not cale.exists():
-            return date
-        cale = cale.open(encoding="utf-8", errors="replace")
-    else:
-        cale = nullcontext(cale)
-    with cale as f:
+    if not cale.exists():
+        return date
+    with cale.open(encoding="utf-8", errors="replace") as f:
         for linie in f:
             e = obiect(linie)
             tip = e.get("type")
@@ -859,11 +852,7 @@ def citeste_log(cale, lucrator):
                 eroare = linie
             if isinstance(uz, dict):
                 usage_final.update({k: v for k, v in uz.items() if type(v) is int and v >= 0})
-            if isinstance(eroare, dict):
-                eroare = eroare.get("message") or eroare
-            diagnostic = "\n".join(map(str, eroare)) if isinstance(eroare, list) else str(eroare)
-            if diagnostic and tip and lucrator in ("claude", "codex"):
-                date["diagnostic"] = diagnostic
+            diagnostic = str(eroare)
             if LIMITA.search(diagnostic) and (not date["limita"] or ORA.search(diagnostic)):
                 date["limita"] = diagnostic
     partial = Counter()
@@ -2926,25 +2915,20 @@ class Dirijor:
         return opreste
 
     @staticmethod
-    def fisiere_panou():
-        mecanism = FISIERE_PANOU[0].with_name("discutie.py")
-        return (*FISIERE_PANOU, mecanism) if mecanism.is_file() else FISIERE_PANOU
-
-    @staticmethod
     def semnatura_panou():
         def mtime(f):
             try:
                 return f.stat().st_mtime_ns
             except OSError:                          # lipsă (sau dispărut între verificare și citire)
                 return None
-        return tuple(mtime(f) for f in Dirijor.fisiere_panou())
+        return tuple(mtime(f) for f in FISIERE_PANOU)
 
     @staticmethod
     def cod_panou_bun():
         """True dacă fișierele panoului se compilează, False dacă unul nu se compilează, None dacă unul e încă în
         scriere (sub 2 s) sau lipsește dirijor.py."""
         try:
-            fisiere = [f for f in Dirijor.fisiere_panou() if f.exists()]
+            fisiere = [f for f in FISIERE_PANOU if f.exists()]
             if SCRIPT not in fisiere or time.time() - max(f.stat().st_mtime for f in fisiere) < 2:
                 return None
             for f in fisiere:
@@ -3019,9 +3003,6 @@ class Dirijor:
                 (self.stari / "panou.json").unlink(missing_ok=True)
 
     def inregistreaza_consum(self, s, incercari, consum_vechi=None):
-        self.inregistreaza_consum_pentru(s.fisier.stem, s.lucrator, s.efort, incercari, consum_vechi)
-
-    def inregistreaza_consum_pentru(self, nume, lucrator, efort, incercari, consum_vechi=None):
         randuri = []
         for incercare in incercari:
             if "id" not in incercare:
@@ -3029,7 +3010,7 @@ class Dirijor:
             data = datetime.fromtimestamp(incercare["inceput"]).strftime("%Y-%m-%d %H:%M")
             tokeni, apeluri = incercare["tokeni"], incercare.get("apeluri")
             pe_apel = round(tokeni / apeluri) if type(tokeni) is int and type(apeluri) is int and apeluri else None
-            valori = (data, nume, incercare.get("lucrator", lucrator), incercare.get("efort", efort),
+            valori = (data, s.fisier.stem, incercare.get("lucrator", s.lucrator), incercare.get("efort", s.efort),
                       tokeni,
                       round(incercare["durata"] / 60, 3),
                       *(incercare.get(camp) for camp in CAMPI_CONSUM),
@@ -3040,7 +3021,6 @@ class Dirijor:
             randuri.append(consum_vechi)
         if not randuri:
             return
-        self.stari.mkdir(mode=0o700, parents=True, exist_ok=True)
         with lacat(self.stari / "consum.lock"):
             tsv = self.echipa / "Consum.tsv"
             continut = tsv.read_text(encoding="utf-8") if tsv.exists() else ""
@@ -4672,8 +4652,6 @@ class Dirijor:
             azi = datetime.now().date()
             with tsv.open(encoding="utf-8") as f:
                 for r in csv.DictReader(f, delimiter="\t"):
-                    if NUME_FIR.fullmatch(r.get("sarcina") or ""):
-                        continue
                     try:
                         zi = datetime.fromisoformat(r["data"]).date()
                     except (ValueError, TypeError, KeyError):
@@ -4963,8 +4941,6 @@ class Dirijor:
             prag = acum.date() - timedelta(days=6)
             with tsv.open(encoding="utf-8") as f:
                 for r in csv.DictReader(f, delimiter="\t"):
-                    if NUME_FIR.fullmatch(r.get("sarcina") or ""):
-                        continue
                     try:
                         zi = datetime.fromisoformat(r["data"]).date()
                     except (ValueError, TypeError, KeyError):
@@ -5010,7 +4986,6 @@ class Panou:
         self.actiune = threading.Lock()
         self.reimprospatare = threading.Lock()
         self.ultima = None                       # {ora, actiune, ok, text}
-        self.discutii = Discutii(self.d.radacina)
 
     def origini(self):
         return {f"http://{g}:{self.port}" for g in (GAZDA_PANOU, "localhost")}
@@ -5106,22 +5081,6 @@ class Panou:
         self.reimprospateaza(forteaza=True)
         return ok, text
 
-    def discutie(self, cerere):
-        actiune = cerere.get("actiune")
-        fir = cerere.get("fir")
-        if actiune == "lista":
-            return self.discutii.vezi()
-        if actiune == "fir" and fir is not None:
-            return self.discutii.vezi(fir, andrei=True)
-        if actiune == "mesaj":
-            return self.discutii.trimite(cerere.get("text"), cerere.get("agenti"), fir,
-                                         independent=cerere.get("independent", False))
-        if actiune == "arata":
-            return self.discutii.arata(fir)
-        if actiune == "runda":
-            return self.discutii.trimite(nume=fir, runda=True)
-        raise ValueError("Acțiune necunoscută în discuție.")
-
 
 class ServerPanou(ThreadingHTTPServer):
     daemon_threads = True
@@ -5167,13 +5126,12 @@ class CererePanou(BaseHTTPRequestHandler):
             return self.raspunde(403, {"eroare": "Gazdă nepermisă."})
         panou = self.server.panou
         cale = self.path.split("?", 1)[0]
-        if cale in ("/", "/discutie"):
+        if cale == "/":
             nonce = secrets.token_urlsafe(16)
-            fisier = PAGINA_DISCUTIE if cale == "/discutie" else PAGINA_PANOU
             try:
-                pagina = fisier.read_text(encoding="utf-8")
+                pagina = PAGINA_PANOU.read_text(encoding="utf-8")
             except OSError:
-                return self.raspunde(500, {"eroare": f"Lipsește {fisier.name}."})
+                return self.raspunde(500, {"eroare": "Lipsește panou.html."})
             pagina = pagina.replace("__COD_PANOU__", panou.cod).replace("__NONCE__", nonce)
             return self.raspunde(200, pagina.encode("utf-8"), "text/html; charset=utf-8", nonce)
         if cale == "/date":
@@ -5195,7 +5153,7 @@ class CererePanou(BaseHTTPRequestHandler):
             return self.raspunde(403, {"eroare": "Cerere din altă pagină."})
         if not hmac.compare_digest(self.headers.get("X-Cod-Panou", "").encode(), panou.cod.encode()):
             return self.raspunde(403, {"eroare": "Cod lipsă sau greșit; reîncarcă pagina."})
-        if self.path not in ("/actiune", "/discutie"):
+        if self.path != "/actiune":
             return self.raspunde(404, {"eroare": "Nu există."})
         if not self.headers.get("Content-Type", "").startswith("application/json"):
             return self.raspunde(415, {"eroare": "Se așteaptă JSON."})
@@ -5203,22 +5161,15 @@ class CererePanou(BaseHTTPRequestHandler):
             lungime = int(self.headers.get("Content-Length", "0"))
         except ValueError:
             lungime = -1
-        limita = 6 * LIMITA_TEXT + 4096 if self.path == "/discutie" else 4096
-        if not 0 < lungime <= limita:
+        if not 0 < lungime <= 4096:
             return self.raspunde(413, {"eroare": "Cerere prea mare sau goală."})
         cerere = obiect(self.rfile.read(lungime).decode("utf-8", errors="replace"))
         try:
-            if self.path == "/discutie":
-                return self.raspunde(200, panou.discutie(cerere))
             ok, text = panou.actioneaza(cerere)
         except ValueError as e:
             return self.raspunde(400, {"eroare": str(e)})
         except BlockingIOError as e:
             return self.raspunde(409, {"eroare": str(e)})
-        except OSError:
-            if self.path != "/discutie":
-                raise
-            return self.raspunde(500, {"eroare": "Fișierele discuției nu au putut fi accesate."})
         return self.raspunde(200, {"ok": ok, "text": text})
 
 

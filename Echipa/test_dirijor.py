@@ -1828,15 +1828,6 @@ else:
         self.assertEqual(self.d.ruleaza("2"), 0)
         self.assertEqual(git("rev-parse", "HEAD"), inceput)
 
-    def test_firele_nu_sunt_comise_o_data_cu_sarcina(self):
-        git = self.depozit_cognito('Path("Echipa/Jurnal.md").write_text("# Jurnal\\n\\n## raport\\n")\n'
-                                   'Path("Echipa/Discutii").mkdir()\n'
-                                   'Path("Echipa/Discutii/fir.txt").write_text("Mesaj\\n")\n')
-        self.sarcina("1", "codex")
-        self.assertEqual(self.d.ruleaza("1"), 0)
-        self.assertEqual(git("show", "--name-only", "--format=", "HEAD").split(), ["Echipa/Jurnal.md"])
-        self.assertIn("Echipa/Discutii/fir.txt", git("ls-files", "--others", "--exclude-standard"))
-
     def test_codex_cu_fisiere_nepermise_ramane_de_decis(self):
         git = self.depozit_cognito('Path("Echipa/Jurnal.md").write_text("# Jurnal\\n\\n## raport\\n")\n'
                                    'Path("Echipa/cod.py").write_text("schimbat\\n")\n')
@@ -1970,7 +1961,6 @@ Path(tinta, "1-start.png").write_bytes(b"png")
         cod = self.dosar / "cod/Echipa/dirijor.py"
         cod.parent.mkdir(parents=True)
         shutil.copy(SCRIPT, cod)
-        shutil.copy(SCRIPT.with_name("discutie.py"), cod.parent)
         os.utime(cod, (time.time() - 10, time.time() - 10))
         (self.d.stari / "automat").touch()
         iesire = (self.dosar / "veghe.txt").open("w")
@@ -3416,44 +3406,6 @@ class ProbePanou(unittest.TestCase):
         # Altă gazdă (DNS rebinding) nu primește nici pagina, nici datele.
         self.assertEqual(403, self.cere("GET", "/date", antete={"Host": "rau.example:80"})[0])
         self.assertEqual(404, self.cere("GET", "/fonturi/../../dirijor.py")[0])
-
-    def test_discutie_pazita_si_mesaje_ca_text(self):
-        from test_discutie import TEXT_INTEGRAL, instaleaza_agenti
-
-        self.assertIn('href="/discutie"', self.cere("GET", "/")[1])
-        http, html = self.cere("GET", "/discutie")
-        self.assertEqual(http, 200)
-        self.assertIn('const cod = "cod-secret"', html)
-        self.assertNotIn("__NONCE__", html)
-        self.assertIn("nod.textContent = text", html)
-        self.assertNotIn("innerHTML", html)
-        binare = self.dosar / "bin"
-        instaleaza_agenti(binare)
-        origine = {"Origin": "http://127.0.0.1:8747", "X-Cod-Panou": "cod-secret"}
-        corp = {"actiune": "mesaj", "text": TEXT_INTEGRAL, "agenti": ["codex"]}
-        with tempfile.TemporaryDirectory(prefix="cognito-discutie-http-", dir="/tmp") as privat:
-            with patch.dict(os.environ, PATH=f"{binare}:{os.environ['PATH']}", PROBA_DISCUTIE=privat,
-                            COGNITO_DISCUTII_PRIVATE=privat):
-                self.panou.discutii = self.m.Discutii(self.dosar, timp_raspuns=10)
-                self.assertEqual(403, self.cere("GET", "/discutie", antete={"Host": "rau.example:80"})[0])
-                for antete in ({}, {**origine, "Origin": "https://rau.example"},
-                               {**origine, "X-Cod-Panou": "gresit"}, {**origine, "Sec-Fetch-Site": "same-site"}):
-                    with self.subTest(antete=antete):
-                        self.assertEqual(403, self.cere("POST", "/discutie", corp, antete)[0])
-                self.assertEqual(400, self.cere("POST", "/discutie", {**corp, "text": "ă" * 8193}, origine)[0])
-                cod, text = self.cere("POST", "/discutie", corp, origine)
-                self.assertEqual(cod, 200, text)
-                fir = json.loads(text)["fir"]
-                termen = time.monotonic() + 8
-                while True:
-                    cod, text = self.cere("POST", "/discutie", {"actiune": "fir", "fir": fir}, origine)
-                    self.assertEqual(cod, 200, text)
-                    date = json.loads(text)
-                    if not date["asteapta"]:
-                        break
-                    self.assertLess(time.monotonic(), termen)
-                    time.sleep(0.05)
-                self.assertEqual([m["text"] for m in date["mesaje"]], [TEXT_INTEGRAL, "codex" + TEXT_INTEGRAL])
 
     def test_fiecare_buton_porneste_doar_comanda_lui(self):
         asteptate = [
