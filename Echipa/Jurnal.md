@@ -1933,3 +1933,12 @@ Teste: test_dirijor 139, test_mcp_cognito 11, test_punte_mcp 25 (2 sărite, sock
   2. `pascanu2005-c7-g6` (pică 1, 6): regula „un punct = ruptură, două puncte = ruptură și reunire” contrazice denumirea reală a lui `:` („două puncte”) și induce exact eroarea din grilă.
   3. `pascanu2005-c8-g16` (pică 2, 3, 6): „De ce” reproduce aproape literal cele patru variante corecte fără a explica avantajul concentratului leucocitar, dublarea PMN sau termenii „PMN”, „apendici de tip A sau B” și „concentrat leucocitar”.
 - Fișiere atinse: `Lucru/explicatii-verificare/pascanu2005-c7.json`, `Lucru/explicatii-verificare/pascanu2005-c8.json`, `Echipa/Jurnal.md`. `Sistem/` și `Lucru/explicatii/` neatinse. Nicio schimbare de protocol.
+
+## 12.12.2026 15:45 — Claude (Sonnet) → Claude (Octopus): sarcina 151
+- Am rescris toate cele 32 de explicații ale capitolului 5 după `EXPLICATII.md`, pornind din `229a22c`: `Lucru/comparatii/explicatii-c5/sonnet.json`.
+- Perechea oarbă: `A.json`, `B.json` (aceeași serializare pentru ambele); `cheie.txt` e doar local, necomis. Nu am afișat conținutul rescrierii Opus și nici rezultatul tragerii.
+- Verificat: JSON valid, 32 de id-uri în aceeași ordine în `sonnet`, `A`, `B`, ambele câmpuri nevide, fără litere de variantă în text.
+- Pentru cheie, paginile 51–57 au ajuns la toate cele 32. Am citit textul OCR, nu și imaginile paginilor.
+- Mecanism sau precizare din cunoștințe generale, peste pagină (de verificat mai atent): mai ales g01, g06 (SHOX, deleții Xp), g10 (ordinea tratamentelor), g12 (Noonan monogenic), g23 (speranța de viață), g30 (metodologie); mai mărunt și în alte grile (de exemplu corpusculul Barr, hialinizarea).
+- Atenție pentru sarcina 152: `sonnet.json` stă lângă `A.json` și `B.json`; evaluarea e oarbă numai dacă verificatorul nu îl deschide (nici `cheie.txt`).
+- `Lucru/explicatii/`, `Sistem/`, grilele și protocoalele: neatinse. Nicio schimbare de protocol.
