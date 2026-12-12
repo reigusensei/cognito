@@ -1,7 +1,7 @@
 [
 {
 "id": "pascanu2005-c5-g01",
-"de_ce": "Heterozomii sunt cromozomii sexuali, X și Y. Anomalia lor poate fi numerică (un cromozom sexual în plus sau în minus) sau structurală (un cromozom sexual cu un segment pierdut sau rearanjat) și poate fi omogenă (în toate celulele) sau în mozaic (doar într-una din liniile celulare ale aceluiași individ). Cartea descrie aceste sindroame ca mai puțin severe decât cele autozomale, dar cu disgenezie gonadală (gonade dezvoltate anormal, nefuncționale) și sterilitate frecvente. Explicația din literatură: un X în plus este în mare parte inactivat, iar Y are puține gene, așa că dezechilibrul de doză genică este mai mic decât la un autozom în plus.",
+"de_ce": "Heterozomii sunt cromozomii sexuali, X și Y. Anomalia lor poate fi numerică (un cromozom sexual în plus sau în minus) sau structurală (un cromozom sexual cu un segment pierdut sau rearanjat) și poate fi omogenă (aceeași formulă în toate celulele) sau în mozaic (cel puțin două linii celulare cu formule diferite la același individ, de exemplu 45,X/46,XX sau 45,X/46,XX/47,XXX, unde două dintre linii sunt anormale). Cartea descrie aceste sindroame ca mai puțin severe decât cele autozomale, dar cu disgenezie gonadală (gonade dezvoltate anormal, nefuncționale) și sterilitate frecvente. Explicația din literatură: un X în plus este în mare parte inactivat, iar Y are puține gene, așa că dezechilibrul de doză genică este mai mic decât la un autozom în plus.",
 "capcana": "Gravitatea e inversată: dezvoltarea fizică și psihică este mai puțin afectată decât în sindroamele autozomale (trisomiile 21, 18, 13), nu mai mult. Ce suferă frecvent în aceste sindroame sunt gonadele și fertilitatea, nu dezvoltarea generală."
 },
 {
@@ -31,13 +31,13 @@
 },
 {
 "id": "pascanu2005-c5-g07",
-"de_ce": "Înainte de pubertate, semnul cardinal (cel pe care se sprijină diagnosticul) este retardul major de creștere, care poate ajunge la −3 DS, adică trei deviații standard sub media pentru vârstă și sex; fără hormon de creștere, talia finală nu depășește 145 cm. Pe lângă el pot apărea, inconstant, multe anomalii: pterygium coli (pliu de piele pe fețele laterale ale gâtului), semnul lui Archibald (metacarpianul IV scurtat), rinichi în potcoavă (cei doi rinichi uniți într-o singură masă).",
-"capcana": "Pubertatea nu este precoce, ci absentă sau incompletă: ovarele sunt înlocuite de bandelete fibroase și nu produc estrogeni, lucru care devine vizibil abia la vârsta pubertății. Semnele somatice sunt inconstante, deci lipsa unuia nu exclude sindromul."
+"de_ce": "Înainte de pubertate, diagnosticul se sprijină pe semnul cardinal (semnul principal al sindromului), retardul major de creștere, care poate ajunge la −3 DS, adică trei deviații standard sub media pentru vârstă și sex. Celelalte semne compatibile au în comun că sunt malformații somatice congenitale, prezente de la naștere și deci vizibile înainte de pubertate: pterygium coli (pliu de piele pe fețele laterale ale gâtului), semnul lui Archibald (metacarpianul IV scurtat), rinichi în potcoavă (cei doi rinichi uniți într-o singură masă). Cartea leagă hipostatura și malformațiile congenitale de pierderea brațului scurt al cromozomului X, iar disfuncția gonadelor de pierderea brațului lung.",
+"capcana": "Confuzia este între cele două etape ale tabloului: afectarea gonadelor nu se vede prepubertar și, când devine vizibilă, dă pubertate absentă sau incompletă, nu precoce. Ovarele sunt înlocuite de bandelete fibroase și nu produc estrogeni, iar lipsa lor se observă abia la vârsta pubertății. Malformațiile somatice sunt inconstante, deci lipsa uneia nu exclude sindromul."
 },
 {
 "id": "pascanu2005-c5-g08",
-"de_ce": "Disgenezia ovariană înseamnă că ovarele nu se dezvoltă normal: celulele germinale sunt puține sau lipsesc, iar ovarele sunt înlocuite cu bandelete fibroase. Fără foliculi nu se produc estrogeni, deci la pubertate caracterele sexuale secundare lipsesc sau sunt slab dezvoltate (amastie sau hipomastie, organe genitale externe de tip infantil) și apare amenoree primară (menstruația nu a apărut niciodată) cu sterilitate primară. Estrogenii scăzuți nu mai frânează hipofiza, așa că LH și FSH cresc: hipogonadism hipergonadotrop, adică gonadă insuficientă cu gonadotropine mari.",
-"capcana": "Celulele germinale sunt hipoplazice sau absente; nu proliferează. Profilul cu estrogeni crescuți și LH, FSH scăzute este inversul: defectul e în ovar, nu în hipofiză, deci gonadotropinele cresc."
+"de_ce": "Disgenezia ovariană înseamnă că ovarele nu se dezvoltă normal: celulele germinale sunt puține sau lipsesc, iar ovarele sunt înlocuite cu bandelete fibroase. Fără foliculi nu se produc estrogeni, deci la pubertate caracterele sexuale secundare lipsesc sau sunt slab dezvoltate (amastie sau hipomastie, organe genitale externe de tip infantil) și apare amenoree primară (menstruația nu a apărut niciodată) cu sterilitate primară. Estrogenii scăzuți nu mai frânează hipofiza, așa că LH și FSH (gonadotropinele, hormonii hipofizari care stimulează ovarul) cresc: hipogonadism hipergonadotrop, adică gonadă insuficientă cu gonadotropine mari.",
+"capcana": "Estrogenii și gonadotropinele merg în sens opus doar pentru că ovarul e cel bolnav: estrogenii scad, iar hipofiza, nefrânată, crește LH și FSH. Profilul invers, cu estrogeni crescuți și LH, FSH scăzute, ar cere o sursă care produce estrogeni și frânează hipofiza, ceea ce un ovar fibros nu poate fi. Celulele germinale nu proliferează: sunt hipoplazice (puține) sau absente, iar acesta este chiar defectul de bază."
 },
 {
 "id": "pascanu2005-c5-g09",
@@ -56,8 +56,8 @@
 },
 {
 "id": "pascanu2005-c5-g12",
-"de_ce": "Sindromul Noonan are un fenotip asemănător cu Turner: hipostatură, facies, gât palmat. Diferențele din carte: în Noonan malformațiile cardiace sunt mai severe (stenoză pulmonară, defect septal ventricular), retardul mental e mai frecvent și lipsește disgenezia gonadală. Malformațiile cardiace din Turner sunt altele (valvă aortică bicuspidă, coarctație de aortă, stenoză aortică), deci stenoza pulmonară și gonadele normale orientează spre Noonan. Hipostatura, fiind comună, nu deosebește singură sindroamele; diferențierea vine din ansamblul semnelor.",
-"capcana": "Gâtul palmat nu exclude Noonan: este una dintre asemănări. Semnele comune (hipostatura, gâtul palmat) nu deosebesc sindroamele; le deosebesc tipul malformației cardiace și starea gonadelor."
+"de_ce": "Sindromul Noonan are un fenotip asemănător cu Turner: hipostatură (talie mică pentru vârstă), facies asemănător și gât palmat (pliuri de piele întinse pe fețele laterale ale gâtului). Diferențele din carte: în Noonan malformațiile cardiace sunt mai severe, cu stenoză pulmonară (îngustarea ieșirii din ventriculul drept spre artera pulmonară) și defect septal ventricular (orificiu în peretele dintre ventricule), retardul mental e mai frecvent și lipsește disgenezia gonadală (gonade dezvoltate anormal, nefuncționale). Malformațiile cardiace din Turner sunt pe partea stângă (valvă aortică bicuspidă, coarctație de aortă, stenoză aortică), deci stenoza pulmonară și gonadele normale orientează spre Noonan. Hipostatura, fiind comună, nu deosebește singură sindroamele; diferențierea vine din ansamblul semnelor.",
+"capcana": "Gâtul palmat nu exclude Noonan: este una dintre asemănările cu Turner, nu o diferență. Semnele comune (hipostatura, gâtul palmat) nu deosebesc sindroamele; le deosebesc tipul malformației cardiace și starea gonadelor."
 },
 {
 "id": "pascanu2005-c5-g13",
@@ -76,8 +76,8 @@
 },
 {
 "id": "pascanu2005-c5-g16",
-"de_ce": "În trisomia X cartea descrie ambele situații: unele paciente au sterilitate sau avorturi spontane repetate, dar de multe ori aceste femei sunt fertile și pot avea copii normali, cu trisomie X sau cu sindrom Klinefelter. Fenotipul polimorf înseamnă tocmai că aceeași formulă 47,XXX are consecințe diferite la paciente diferite.",
-"capcana": "Formula 47,XXX nu impune sterilitatea. Fertilitatea nu arată că există o linie 46,XX: cartea descrie femei fertile fără să lege fertilitatea de mozaic. Ciclurile neregulate sunt o tulburare menstruală, distinctă de sterilitate, iar o sarcină anterioară nu exclude avorturi ulterioare."
+"de_ce": "Fenotip polimorf înseamnă că aceeași formulă 47,XXX dă consecințe diferite la paciente diferite: cartea descrie la unele sterilitate sau avorturi spontane repetate, dar spune că de multe ori aceste femei sunt fertile. Spre deosebire de Turner, ovarele nu sunt înlocuite de bandelete fibroase, așa că pot produce ovule; problemele de fertilitate, când apar, țin de tulburările menstruale, hipoplazia uterină (uter mic) și menopauza precoce descrise tot în carte. Copiii pot fi normali, cu trisomie X sau cu sindrom Klinefelter, după cum ovulul a primit un X sau doi X: un ovul cu doi X dă 47,XXX cu un spermatozoid X și 47,XXY cu unul Y.",
+"capcana": "Confuzia este cu Turner, unde sterilitatea e regula pentru că ovarele sunt fibroase; în 47,XXX formula nu impune sterilitatea. Fertilitatea nu arată o linie 46,XX: cartea descrie femei fertile fără s-o lege de mozaic, iar mozaicul îl arată doar cariotipul. Ciclurile neregulate sunt o tulburare menstruală, nu dovada sterilității, iar o sarcină dusă la capăt nu exclude avorturi spontane ulterioare, pentru că ambele situații pot apărea la aceeași pacientă."
 },
 {
 "id": "pascanu2005-c5-g17",
@@ -96,8 +96,8 @@
 },
 {
 "id": "pascanu2005-c5-g20",
-"de_ce": "La pubertate, în Klinefelter testiculele sunt mici (lungimea nu depășește 3 cm) și ferme, pentru că tubii seminiferi, care dau cea mai mare parte din volumul testiculului, se hialinizează. Penisul este de obicei mic, dar poate fi de dimensiuni normale: aceasta este disociația peno-orhitică (penis normal, testicule mici). Dezvoltarea intelectuală este normală în majoritatea cazurilor, dar pot exista tulburări de învățare cu dislexie (dificultate specifică de citire). Ginecomastia (sâni dezvoltați la băiat) apare doar la o treime din adolescenți, deci lipsa ei nu exclude sindromul.",
-"capcana": "Statura înaltă din copilărie doar ridică suspiciunea; cartea spune că înainte de pubertate diagnosticul clinic este dificil. Testiculele tipice sunt mici și ferme, nu mari și moi."
+"de_ce": "La pubertate, în Klinefelter testiculele sunt mici (lungimea nu depășește 3 cm) și ferme, pentru că tubii seminiferi, care dau cea mai mare parte din volumul testiculului, se hialinizează: țesutul lor e înlocuit cu material fibros, dens și rigid. Penisul este de obicei mic, dar poate fi de dimensiuni normale: aceasta este disociația peno-orhitică (penis normal, testicule mici). Dezvoltarea intelectuală este normală în majoritatea cazurilor, dar pot exista tulburări de învățare cu dislexie (dificultate specifică de citire, fără scăderea inteligenței generale). Ginecomastia (sâni dezvoltați la băiat) apare doar la o treime din adolescenți, deci lipsa ei nu exclude sindromul.",
+"capcana": "Statura înaltă din copilărie doar ridică suspiciunea; cartea spune că înainte de pubertate diagnosticul clinic este dificil, iar talia înaltă apare și în alte situații, de exemplu în sindromul XYY. Testiculele tipice sunt mici și ferme, nu mari și moi: tubii fibrozați le micșorează și le întăresc."
 },
 {
 "id": "pascanu2005-c5-g21",
@@ -111,8 +111,8 @@
 },
 {
 "id": "pascanu2005-c5-g23",
-"de_ce": "În Klinefelter speranța de viață este normală, dar testiculul nu produce destul testosteron niciodată, așa că substituția androgenică (testosteron administrat) se face pe toată durata vieții. Cartea o începe la 11–12 ani, vârsta pubertății, ca să prevină multe aspecte generate de lipsa testosteronului, de exemplu absența caracterelor sexuale secundare și conformația corporală de tip feminin. La adulți, diabetul zaharat și bronșita cronică sunt mai frecvente.",
-"capcana": "Diabetul este mai frecvent la adulți, nu mai rar. Bronșita cronică este descrisă la adulți, nu ca particularitate a copilăriei."
+"de_ce": "În Klinefelter speranța de viață este normală, dar testiculul nu produce destul testosteron niciodată (la adult, cel mult jumătate din valoarea normală), așa că substituția androgenică (testosteron administrat) se face pe toată durata vieții. Cartea o începe la 11–12 ani, vârsta pubertății, ca să prevină multe aspecte generate de lipsa testosteronului, de exemplu absența caracterelor sexuale secundare și conformația corporală de tip feminin. La adulți, diabetul zaharat și bronșita cronică sunt mai frecvente decât în populația generală.",
+"capcana": "Capcana amestecă două lucruri: speranța de viață normală nu înseamnă că bolile adultului sunt mai rare; diabetul zaharat este mai frecvent la adulții cu Klinefelter. A doua confuzie este de vârstă: în copilărie sindromul are puține semne (diagnosticul prepubertar e dificil), iar diabetul și bronșita cronică sunt complicațiile vârstei adulte, nu particularități ale copilăriei."
 },
 {
 "id": "pascanu2005-c5-g24",
@@ -141,8 +141,8 @@
 },
 {
 "id": "pascanu2005-c5-g29",
-"de_ce": "Cartea spune că majoritatea bărbaților 47,XYY sunt fertili, deci copiii acestui pacient nu contrazic cariotipul. Uneori apar tulburări ale spermatogenezei (formarea spermatozoizilor) care dau hipofertilitate, adică fertilitate scăzută, nu absentă. Separat de fertilitate, descendenții pot avea diferite anomalii cromozomiale.",
-"capcana": "Fertilitatea nu infirmă formula 47,XYY. Cariotipul nu înseamnă azoospermie (lipsa spermatozoizilor din ejaculat): aceasta este descrisă în Klinefelter, nu în XYY. Un tată fertil nu garantează descendenți cu cariotip normal."
+"de_ce": "Cartea spune că majoritatea bărbaților 47,XYY sunt fertili, deci copiii acestui pacient nu contrazic cariotipul. Spre deosebire de Klinefelter, unde X-ul în plus duce la hialinizarea tubilor seminiferi și la azoospermie, Y-ul în plus nu distruge testiculul, iar în literatură cromozomul Y suplimentar se pierde de obicei din celulele germinale înainte de meioză, așa că majoritatea spermatozoizilor au formula normală. Uneori apar totuși tulburări ale spermatogenezei (formarea spermatozoizilor) care dau hipofertilitate, adică fertilitate scăzută, nu absentă. Cartea adaugă că descendenții pot avea diferite anomalii cromozomiale, deci fertilitatea tatălui nu garantează copii cu cariotip normal.",
+"capcana": "Confuzia este cu sindromul Klinefelter: azoospermia (lipsa spermatozoizilor din ejaculat) și sterilitatea definitivă sunt descrise acolo, nu în XYY, unde fertilitatea e regula. De aceea a avea copii nu infirmă formula 47,XYY. Iar faptul că tatăl e fertil spune doar că produce spermatozoizi, nu că toți au formula normală."
 },
 {
 "id": "pascanu2005-c5-g30",
@@ -151,8 +151,8 @@
 },
 {
 "id": "pascanu2005-c5-g31",
-"de_ce": "Fiecare combinație de semne orientează spre un sindrom, dar formula o stabilește cariotipul. Hipostatura prepubertară cu gât palmat sugerează Turner. Statura înaltă cu testicule mici și ferme și gonadotropine crescute arată insuficiență testiculară primară, profilul Klinefelter. Statura înaltă cu întârziere de limbaj este compatibilă cu XYY, ale cărui semne sunt nespecifice. Statura înaltă este comună sindroamelor Klinefelter și XYY, deci singură nu le deosebește; le deosebește tabloul testicular.",
-"capcana": "Hipostatura și gâtul palmat apar și în sindromul Noonan, deci nu stabilesc singure diagnosticul citogenetic în cazul I."
+"de_ce": "Fiecare combinație de semne orientează spre un sindrom, dar formula o stabilește cariotipul. Hipostatura (talie mică pentru vârstă) prepubertară cu gât palmat (pliuri de piele pe fețele laterale ale gâtului) sugerează Turner, unde retardul de creștere e semnul cardinal. Statura înaltă cu testicule mici și ferme și gonadotropine crescute (LH și FSH, hormonii hipofizari care stimulează testiculul) arată insuficiență testiculară primară, adică testiculul e cel bolnav și hipofiza îl stimulează în exces: este profilul Klinefelter. Statura înaltă cu întârziere de limbaj apare printre semnele descrise în XYY, dar aceste semne sunt nespecifice și fenotipul e deseori normal, deci e nevoie de cariotip. Statura înaltă este comună Klinefelter și XYY; le deosebește tabloul testicular, afectat în Klinefelter și de regulă normal în XYY.",
+"capcana": "Hipostatura și gâtul palmat apar și în sindromul Noonan, care după literatură este o boală genică cu cariotip normal; de aceea semnele nu stabilesc singure diagnosticul citogenetic în cazul I, doar orientează spre Turner până la cariotip."
 },
 {
 "id": "pascanu2005-c5-g32",
