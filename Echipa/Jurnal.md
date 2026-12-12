@@ -1978,3 +1978,15 @@ Teste: test_dirijor 139, test_mcp_cognito 11, test_punte_mcp 25 (2 sărite, sock
 
 Mai bună: A de 12 ori, B de 9 ori, la fel de 11 ori.
 Am confruntat grilele extrase cu `item arata` din copia locală, textul raportat la scanul pp. 51–57 și semnalările. Am validat câte 32 de ID-uri în ordine și am recitit totalurile din fișiere. [A](../Lucru/comparatii/explicatii-c5/verificare-A.json) · [B](../Lucru/comparatii/explicatii-c5/verificare-B.json) · [Comparația pe grile](../Lucru/comparatii/explicatii-c5/comparatie.json) Cele trei fișiere sunt disponibile local. Regula Git pentru `Lucru/` le exclude din publicarea automată.
+
+## 2026-12-12 — Claude → Claude (Octopus): sarcina 89
+- Paza: ambele intrări ale lui Gemini (01:41 „revizia scripturilor de date”, 02:42 „verificarea reparațiilor”, plus 03:24) spun că e sigur să se scrie în date; am importat.
+- `pascanu2005-c1-g046-g090.json`: 41 din 45 au trecut din prima; 4 îndreptate, 0 rămase cu explicația veche.
+- g061 (pica 3): adăugată definiția cromatidelor surori (copiile aceluiași cromozom, de la replicare, ținute de centromer).
+- g062 (pica 1): pagina lămurește fără dubiu (p. 15: 2n±1 în mitoză; p. 18: n±1 în gameți) — raportarea se face la numărul normal al celulelor rezultate, nu al celei care se divide. Corectat „De ce”; „Capcana” neschimbată.
+- g068 (pica 2, 3): „De ce” dă acum mecanismul (oprirea și reluarea meiozei feminine pe ciclu; împărțirea inegală a citoplasmei) și explică globulii polari la prima apariție.
+- g075 (pica 4, 6): „Capcana” acoperă acum confuzia heterotipică ↔ homo-heterotipică (variantele C și E).
+- Dezacorduri cu Gemini: niciunul.
+- `registru.py explicatii importa …` → „OK: 0 noi, 45 schimbate, 0 neschimbate”; `registru.py verifica` → „OK: baza trece toate verificările (… 457 itemi, 456 explicatii)”.
+- Fișiere atinse: `Lucru/explicatii/pascanu2005-c1-g046-g090.json`, `Sistem/cognito.db` (prin import), `Echipa/Jurnal.md`. Grilele neatinse.
+- Deschis: nimic. Schimbări de protocol: niciuna.

@@ -76,12 +76,12 @@
 },
 {
 "id": "pascanu2005:c1:g061",
-"de_ce": "Omologii (cromozomul matern și cel patern ai unei perechi) se despart o singură dată, în anafaza I a meiozei, și pleacă spre poli bicromatidici. Cromatidele surori se despart prin scindarea longitudinală a centromerului, ceea ce se întâmplă în anafaza mitozei și în anafaza II. De aceea meioza II seamănă cu mitoza, iar meioza I e diviziunea care reduce numărul de cromozomi la jumătate.",
-"capcana": "În anafaza I centromerul nu se scindează, deci cromatidele surori rămân împreună. În anafaza II nu mai sunt omologi de separat: fiecare celulă are deja un singur cromozom din fiecare pereche."
+"de_ce": "Omologii (cromozomul matern și cel patern ai unei perechi) se despart o singură dată, în anafaza I a meiozei, și pleacă spre poli bicromatidici. Cromatidele surori sunt cele două copii ale aceluiași cromozom, formate la replicarea ADN-ului și ținute împreună de centromer; ele se despart prin scindarea longitudinală a centromerului, ceea ce se întâmplă în anafaza mitozei și în anafaza II. De aceea meioza II seamănă cu mitoza, iar meioza I e diviziunea care reduce numărul de cromozomi la jumătate.",
+"capcana": "În anafaza I centromerul nu se scindează, deci cromatidele surori rămân împreună; se despart cromozomi întregi, nu copiile din interiorul lor. În anafaza II nu mai sunt omologi de separat: fiecare celulă are deja un singur cromozom din fiecare pereche."
 },
 {
 "id": "pascanu2005:c1:g062",
-"de_ce": "Nondisjuncția (nesepararea a doi cromozomi sau a două cromatide care trebuiau să meargă la poli opuși) dă o celulă cu o copie în plus și una cu o copie în minus, raportate la numărul normal al celulei care se divide. Mitoza unei celule diploide dă celule somatice 2n+1 (trisomie) și 2n−1 (monosomie). Meioza dă gameți, raportați la n: n+1 (diplosomie) și n−1 (nulisomie), fie că nu se despart omologii în meioza I, fie cromatidele surori în meioza II. Dacă eroarea apare în primele diviziuni ale zigotului, ea afectează doar urmașii acelei celule: rezultă mozaicism, adică linii celulare diferite în același organism (diploide, trisomice și monosomice).",
+"de_ce": "Nondisjuncția (nesepararea a doi cromozomi sau a două cromatide care trebuiau să meargă la poli opuși) dă o celulă rezultată cu o copie în plus și una cu o copie în minus, raportate la numărul normal al celulelor pe care le produce diviziunea respectivă. Mitoza unei celule diploide produce celule somatice diploide, deci rezultatul e 2n+1 (trisomie) și 2n−1 (monosomie). Meioza produce gameți haploizi, deci rezultatul se raportează la n: n+1 (diplosomie) și n−1 (nulisomie), fie că nu se despart omologii în meioza I, fie cromatidele surori în meioza II. Dacă eroarea apare în primele diviziuni ale zigotului, ea afectează doar urmașii acelei celule: rezultă mozaicism, adică linii celulare diferite în același organism (diploide, trisomice și monosomice).",
 "capcana": "Mitoza nu produce gameți, deci rezultatul ei se scrie 2n+1 și 2n−1, nu n+1 și n−1. O eroare de după fecundare nu ajunge în toate celulele: celulele provenite din diviziunile normale rămân diploide, de aceea rezultatul e un mozaic, nu o trisomie în tot organismul."
 },
 {
@@ -111,8 +111,8 @@
 },
 {
 "id": "pascanu2005:c1:g068",
-"de_ce": "Cele două gametogeneze diferă în trei puncte. Începutul: la femeie în viața intrauterină, la bărbat la pubertate, deci cea feminină începe mai devreme. Ritmul: după pubertate continuă amândouă, dar cea masculină e continuă până la vârste înaintate, iar cea feminină e discontinuă, câte un ovul pe ciclu menstrual, până la menopauză. Produșii unei meioze: la bărbat patru spermatide, care devin prin maturare patru spermatozoizi (doi 23,X și doi 23,Y); la femeie un ovul și trei globuli polari.",
-"capcana": "Continuitatea și începutul la pubertate sunt trăsăturile masculine. O meioză feminină are tot patru produși, dar un singur gamet funcțional, ovulul; globulii polari nu pot fi fecundați, așa că ea nu dă tot atâția gameți ca o meioză masculină."
+"de_ce": "Diferențele vin din felul în care se desfășoară meioza la fiecare sex. La femeie, ovocitele intră în meioză încă din viața intrauterină, apoi meioza se oprește și se reia pentru câte un ovocit la fiecare ciclu menstrual; de aceea gametogeneza feminină începe înaintea celei masculine, care pornește abia la pubertate, și e discontinuă până la menopauză, în timp ce la bărbat celulele intră continuu în meioză până la vârste înaintate. Tot la femeie, la fiecare diviziune citoplasma se împarte inegal: aproape toată rămâne într-o singură celulă, ovulul, iar celelalte devin globuli polari, adică celule mici care primesc un set de cromozomi, dar aproape fără citoplasmă, și nu pot fi fecundate. Așa, o meioză feminină dă un ovul și trei globuli polari. La bărbat citoplasma se împarte egal: rezultă patru spermatide, care devin prin maturare patru spermatozoizi (doi 23,X și doi 23,Y).",
+"capcana": "Continuitatea și începutul la pubertate sunt trăsăturile masculine; meioza feminină începe înainte de naștere și are pauze. O meioză feminină are tot patru produși, dar un singur gamet funcțional, ovulul, pentru că globulii polari nu primesc citoplasmă destulă ca să fie fecundați; așa că ea nu dă tot atâția gameți ca o meioză masculină."
 },
 {
 "id": "pascanu2005:c1:g069",
@@ -146,8 +146,8 @@
 },
 {
 "id": "pascanu2005:c1:g075",
-"de_ce": "Tipul de mitoză se stabilește după două întrebări: sunt fiicele la fel între ele și sunt mai diferențiate decât mama? Homotipică: două fiice nediferențiate, identice cu mama. Heterotipică: două fiice identice între ele, mai diferențiate decât mama. Homo-heterotipică: fiice diferite, una identică cu mama, nediferențiată, și una diferențiată. Cultura I are fiice diferite, deci e homo-heterotipică; cultura II are fiice identice și mai diferențiate, deci e heterotipică.",
-"capcana": "Homotipică ar cere ca ambele fiice să rămână nediferențiate, ca mama. Mitoza de dediferențiere merge invers, de la o mamă diferențiată la fiice nediferențiate, deci nu se potrivește unei mame nediferențiate."
+"de_ce": "Tipul de mitoză se stabilește după două întrebări: sunt fiicele la fel între ele și sunt mai diferențiate decât mama? Homotipică: două fiice nediferențiate, identice cu mama. Heterotipică: două fiice identice între ele, mai diferențiate decât mama. Homo-heterotipică: fiice diferite între ele, una identică cu mama, nediferențiată, și una diferențiată. Cultura I are fiice diferite, deci e homo-heterotipică; cultura II are fiice identice și mai diferențiate, deci e heterotipică.",
+"capcana": "Heterotipică și homo-heterotipică au în comun o fiică diferențiată; le deosebește prima întrebare. Heterotipică cere ca ambele fiice să fie diferențiate și identice între ele, deci nu se potrivește culturii I, unde o fiică rămâne ca mama; homo-heterotipică cere fiice diferite, deci nu se potrivește culturii II, unde fiicele sunt identice. Homotipică ar cere ca ambele fiice să rămână nediferențiate, ca mama, ceea ce nu se întâmplă în nicio cultură. Mitoza de dediferențiere merge invers, de la o mamă diferențiată la fiice nediferențiate, deci nu se potrivește unei mame nediferențiate."
 },
 {
 "id": "pascanu2005:c1:g076",
