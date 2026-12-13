@@ -1,0 +1,110 @@
+[
+  {
+    "id": "banescu2015-c4-g01",
+    "trece": false,
+    "pica": [1, 2],
+    "motiv": "Î1 (p. 68): formularea «ele decid» reduce reglarea transcripției la compactarea cromatinei, deși pagina descrie și recrutarea de complexe proteice. Î2: «modificările chimice ale histonelor» lasă neexplicate tipurile de modificări din varianta corectă, în particular cum acetilarea histonelor schimbă accesul la ADN."
+  },
+  {
+    "id": "banescu2015-c4-g02",
+    "trece": true,
+    "pica": [],
+    "motiv": "Definește rolurile HDAC și HAT și leagă acetilarea de sarcina histonelor, de accesibilitatea ADN-ului și de transcripție. Explică inversarea efectului la blocarea HDAC și diferența de substrat față de enzimele care metilează ADN-ul (p. 68)."
+  },
+  {
+    "id": "banescu2015-c4-g03",
+    "trece": false,
+    "pica": [1, 4, 6],
+    "motiv": "Î1 (p. 68 și 72): «DNMT1 ... metilează tot ADN-ul» se citește ca metilare a întregului ADN, deși menținerea modelului este selectivă. Î4 și Î6: această formulare face capcana să contrazică mecanismul de copiere prezentat corect în «De ce» și poate lăsa studentul cu ideea că DNMT1 metilează toate situsurile."
+  },
+  {
+    "id": "banescu2015-c4-g04",
+    "trece": false,
+    "pica": [1, 2, 3, 4, 6],
+    "motiv": "Î1 și Î3 (p. 67–68): definiția reduce modificările post-translaționale la adăugări de grupări, deși dezacetilarea citată la p. 68 presupune îndepărtarea lor. Î2: descrie diversitatea modificărilor și menționează anticorpii, dar lasă implicit faptul că un anticorp detectează o anumită țintă, ceea ce explică limita Western blot. Î4 și Î6: interdependența cu metilarea ADN este doar afirmată, deși p. 72 arată cum ADN-ul metilat recrutează proteine care modifică histonele."
+  },
+  {
+    "id": "banescu2015-c4-g05",
+    "trece": true,
+    "pica": [],
+    "motiv": "Leagă alegerea precoce a unui X de compensarea dozajului și de păstrarea aceleiași alegeri în descendența celulară. Excepția pseudoautozomală și reactivarea din linia germinală explică ambele capcane (p. 69–70)."
+  },
+  {
+    "id": "banescu2015-c4-g09",
+    "trece": true,
+    "pica": [],
+    "motiv": "Definește amprentarea și explică de ce un set patern dedublat dă numărul 2n fără contribuția funcțională maternă. Distinge mola din acest caz de exemplul cu genom matern din carte (p. 70)."
+  },
+  {
+    "id": "banescu2015-c4-g11",
+    "trece": false,
+    "pica": [1, 5],
+    "motiv": "Î1 și Î5 (p. 71, tabelul IX): scanul confirmă că 7p11.2 pentru GRB10 și 20q13.2 pentru GNAS1 sunt chiar în carte. Explicația le prezintă fără a preciza că reperele de referință sunt 7p12.1 și 20q13.32 (consensul Silver–Russell și NCBI Gene). Î1 (p. 71 și 77): pierderea copiei exprimate este un mecanism posibil, iar unele boli din tabel implică expresie de pe ambele copii, cum se întâmplă cu IGF2 în Beckwith–Wiedemann."
+  },
+  {
+    "id": "banescu2015-c4-g12",
+    "trece": false,
+    "pica": [1, 2, 4, 6],
+    "motiv": "Î1 (p. 71–72): propoziția despre marcaj reduce amprentarea la metilarea CpG din promotor. Pagina spune că metilarea poate apărea acolo, iar exemplele H19/IGF2 de la p. 77 arată controlul și printr-un centru de amprentare. Î2: restricția la anumite țesuturi sau etape este reluată fără a explica de ce expresia de pe două copii poate coexista cu expresia monoalelică a aceleiași gene în alt context. Î4 și Î6: capcana lămurește ce catenă este citită, dar doar afirmă rolul reglator al ARN-ului antisens."
+  },
+  {
+    "id": "banescu2015-c4-g13",
+    "trece": false,
+    "pica": [3],
+    "motiv": "Î3: CpG este termenul de care depinde comparația dintre catene și apare de la început fără a fi explicat ca o citozină urmată de guanină. Cititorul află abia în capcană ce baze conține. Copierea selectivă, carbonul 5 al citozinei și marea incizură sunt redate corect (p. 72)."
+  },
+  {
+    "id": "banescu2015-c4-g14",
+    "trece": false,
+    "pica": [3],
+    "motiv": "Î3: explică dezacetilarea prin îndepărtarea grupărilor acetil, dar folosește metilarea ADN-ului fără a spune ce se adaugă și pe ce bază. Legătura dintre modificări și regula de recunoaștere a perechii sunt susținute la p. 72–73."
+  },
+  {
+    "id": "banescu2015-c4-g15",
+    "trece": false,
+    "pica": [1],
+    "motiv": "Î1 (p. 73): regula cărții este aplicată corect în exemplu, dar afirmația «a rămas C, deci era metilată» depășește ce poate stabili metoda. Bisulfitul convențional citește ca C și 5-hidroximetilcitozina (Huang și colab., 2010). Grila nu exclude această posibilitate. Scanul confirmă tiparul «tiamină», redat corect ca timină în explicație."
+  },
+  {
+    "id": "banescu2015-c4-g16",
+    "trece": false,
+    "pica": [1, 2, 3, 6],
+    "motiv": "Î1 (p. 73): «în cancer sunt oprite prin hipermetilare» generalizează la BRCA1 și APC un mecanism observat în unele tumori. Î2 și Î6: pentru oncogene spune doar că hipometilarea le poate activa, fără legătura dintre pierderea metilării reglatoare și reluarea transcripției. Î3: direcțiile opuse, hiper- și hipometilarea, nu sunt definite explicit."
+  },
+  {
+    "id": "banescu2015-c4-g20",
+    "trece": true,
+    "pica": [],
+    "motiv": "Aplică ponderile din tabel și explică scorul de 5, de ce ajunge la 2 ani și de ce același scor este insuficient la 5 ani (p. 75–76). Scanul confirmă pragurile inclusive de 5 și 8 puncte și 0 puncte pentru pragul ridicat la durere. Cazul are și cele patru criterii majore cerute la 2 ani în consensul Holm."
+  },
+  {
+    "id": "banescu2015-c4-g21",
+    "trece": false,
+    "pica": [1],
+    "motiv": "Î1 (p. 74–75): «copia maternă este în mod normal metilată» formulează la scara întregii regiuni 15q11-q13 profilul unui locus de amprentare precum SNRPN. Testul distinge profilul matern de cel patern la situsurile investigate. Explicația arată corect ce au în comun cele trei mecanisme și redă 90–99% conform p. 75."
+  },
+  {
+    "id": "banescu2015-c4-g22",
+    "trece": false,
+    "pica": [2, 3, 6],
+    "motiv": "Î2 și Î6: lasă fără explicație partea din varianta corectă despre scăderea masei corporale (p. 75). Pentru a lămuri cum poate crește masa musculară în același timp, trebuie discutată compoziția corporală, cu formularea cărții pentru examen și reducerea masei grase din GeneReviews. Î3: hiperfagia este motivul invocat pentru prevenirea obezității, dar termenul nu este explicat (p. 74)."
+  },
+  {
+    "id": "banescu2015-c4-g24",
+    "trece": false,
+    "pica": [1, 3],
+    "motiv": "Î1 (p. 77): «dublează expresia IGF2» transformă două copii paterne active în afirmația cantitativă că expresia crește exact de două ori. Pagina descrie expresia bialelică, fără o măsurare a dublării. Î3: explică disomia și mozaicul, dar nu spune că hipometilarea înseamnă pierderea metilării, distincția centrală față de hipermetilarea H19DMR. Proporțiile sunt conforme scanului, iar inversarea acoladelor IC1 și IC2 este semnalată corect."
+  },
+  {
+    "id": "banescu2015-c4-g25",
+    "trece": true,
+    "pica": [],
+    "motiv": "Aplică pragul din carte la combinația de semne și arată de ce omfalocelul ar schimba verdictul, iar cardiomegalia nu (p. 77–78). Distinge regula de examen de consensul din 2018, în care macroglosia și creșterea lateralizată aduc deja împreună cele patru puncte necesare."
+  },
+  {
+    "id": "banescu2015-c4-g28",
+    "trece": false,
+    "pica": [1, 2, 3, 6],
+    "motiv": "Î1 (p. 80, tabelul XIII): «mutația ... se transmite aproape exclusiv» aplică variantei în sine modelul de transmitere a bolii. Varianta CDKN1C se poate moșteni și de la tată (GeneReviews). Tot aici, regula «numai când există o deleție» la H19 generalizează tabelul dincolo de examen: și alte variante ale IC1 pot crește riscul de recurență (recomandările EMQN). Î2 și Î6: deosebește cazurile sporadice de cele familiale, dar nu arată de unde vine riscul de 50% și de ce contează părintele pentru manifestare. Î3: disomia uniparentală și notația dup(11)(p15.5) rămân neexplicate."
+  }
+]
