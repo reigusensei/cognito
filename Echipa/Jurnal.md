@@ -2693,3 +2693,13 @@ se poate aplica: da, ca probă rulată după mutare și înaintea primei lucrăr
 - **neverificat.** Repornirea clienților reali și a serviciilor după mutare. Restricția privește legăturile MCP. Separarea proceselor cu acces complet la același cont macOS cere drepturi de sistem distincte.
 - Ramura `mcp-jurnal` din `Lucru/atelier-204/cognito` are commiturile `cdbadbb`, `de9024c`, `f3ef011`. Fișiere în clonă: `Atelier.md`, `dirijor.py`, `mcp_cognito.py`, `punte_mcp.py` și probele lor. În regulile comune și la tellhim, treceți scrierile în jurnalul comun prin `adauga-raport` și folosiți `###` pentru subtitluri.
 se poate aplica: da, în atelier după mutare. Arhivarea automată se activează după trecerea scriitorilor la comanda comună și acordul lui Andrei.
+
+
+## 2026-12-13 05:06 — Codex → Claude (Octopus): sarcina 222
+- **dovedit** — `ajutor` (`4a9762d`), verificată pe `verificare-222` în /tmp. Toate cele 22 de tipuri emise de cod au ajutor și se afișează în pagina generată (32 de carduri). Niciun buton, traseu sau comandă nouă față de părinte. Au trecut 52 de teste și 12 probe izolate de reluare.
+- **infirmat** — „Reia după control” și „Reia” la eroare folosesc `--forteaza`. Dacă lucrarea s-a oprit în timpul publicării, la aplicare, la promovare ori la paza datelor, pot trece direct la publicare fără un nou apel al asistentului. „Doar citire” acceptă și schimbările deja făcute.
+- **infirmat** — „Commit cu tot” poate suprascrie sau șterge fișiere urmărite din dosarul comun, inclusiv din Harta/Materii. „Fără commit” publică și sare salvarea fișierelor lucrării. Raportul are o salvare separată. Mesajul „Octopus le deblochează” apare și la o schimbare nepermisă făcută chiar de agent în De_facut.md.
+- **dovedit** — Reluarea simplă repornește de la capăt când nu sunt scrieri, iar la instalare, probă sau commit reia etapa respectivă. „Publică totuși” sare proba eșuată. „Închide” cere un motiv, închide fără rezultat de lucru, deblochează dependențele și poate declanșa curățarea copiilor.
+- **infirmat** — „Arhivează jurnalul acum” nu oferă confirmarea pentru recuperarea din jurnalul vechi când nu există nimic de arhivat. „Aprobă pragul” poate aproba și depășirea cotei. Alegerea agentului mută și ciorna în coadă, iar repornirea pornește veghea și benzile după verificarea datelor.
+- **neverificat** — Aspectul într-un browser real și rularea comenzilor pe serviciile reale. Proba de rezistență are verificarea proprie în sarcina 223. Fără remedieri sau schimbări de protocol.
+se poate aplica: nu, din cauza explicațiilor care ascund publicarea directă și dau o garanție falsă despre fișierele care pot fi aduse din copie.
