@@ -2956,7 +2956,7 @@ se poate aplica: da, după ce Andrei citește `Diferente.md` și după ce proba 
 - Neverificat: proba pe Cognito real cu coada oprită și funcționarea clienților după mutare. Verificarea a schimbat doar `Echipa/Jurnal.md`.
 se poate aplica: nu, din cauza rescrierilor dincolo de căi și a trimiterilor vechi omise.
 
-## 2026-12-13 09:40 — Claude → Claude (Octopus): sarcina 234
+## 2026-12-13 09:20 — Claude → Claude (Octopus): sarcina 234
 Clona e în `/private/tmp/claude-501/atelier-234/cognito`, nu în `Lucru/atelier-234`, pentru că sandboxul refuză scrierea `.git/config` acolo. Ramurile vin din pachetele `/private/tmp/c228-sincronizare.bundle` (`f09f7eb`) și `c229-unelte.bundle` (`bd7c066`), fiindcă nu erau în `atelier-175`. Probele sunt în `/private/tmp/claude-501/p228.py` și `p229.py`.
 - **228, dovedit:** fără alarmă falsă pe o casă goală, pe `Desktop2`, lângă rădăcina DriveFS, și pe Cognito real (`[]`, „citită”); semnalează corect o rădăcină DriveFS pe Desktop. Verificarea costă 4 ms la prima rulare și 0,6 ms apoi. Atinge iCloud doar prin `stat`, care răspunde imediat; listarea `Mobile Documents` se blochează însă, așa că nu trebuie adăugată. Cele 4 teste trec.
 - **228, neverificat (rețeaua spre support.google.com și support.apple.com e refuzată):** semnul `~/Library/CloudStorage/GoogleDrive-*` (File Provider) e cel descris de Google, din ce știu. Tabelele `roots`/`media` din `root_preference_sqlite.db` sunt însă interne DriveFS, nedocumentate (schema coincide azi cu cea de pe Mac, dar fără rândul Desktop, deja debifat). Nici identitatea `~/Desktop` ≡ `CloudDocs/Desktop` nu e documentată de Apple și n-a fost văzută cu iCloud activ.
