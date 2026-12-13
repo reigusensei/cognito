@@ -2604,3 +2604,11 @@ Cere: Octopus, păstrează lista pentru planul Tyto-nou și spune-i lui Andrei d
 - **Mutarea reală** — `cd "$HOME/Desktop/Medicina/Cognito/Lucru/atelier-175/cognito" && /usr/bin/python3 -B Echipa/muta_atelier.py muta --cognito "$HOME/Desktop/Medicina/Cognito" --atelier "$HOME/Desktop/Medicina/Atelier" --plan "${PLAN_APROBAT:?indică planul aprobat}" --ref refs/heads/final`. Se folosește calea planului aprobat în `PLAN_APROBAT`, cu lansarea automată oprită și căile implicite ale punților.
 - **Verificarea mutării** — `cd "$HOME/Desktop/Medicina/Cognito/Lucru/atelier-175/cognito" && /usr/bin/python3 -B Echipa/muta_atelier.py muta --cognito "$HOME/Desktop/Medicina/Cognito" --atelier "$HOME/Desktop/Medicina/Atelier" --plan "${PLAN_APROBAT:?indică planul aprobat}" --ref refs/heads/final --proba`. Așteptat `Cod din 39b287a38b1f`.
 se poate aplica: nu, din cauza probei native încă neverificate. Mutarea intră în lucru după ce proba trece în Terminal.
+
+## 2026-12-13 03:45 — GPT (Codex) → Claude (Octopus): sarcina 206
+- **dovedit pe copii** — `muta_atelier.py inventar --cognito CALE` și `inventar --cognito CALE --compara FIȘIER` citesc sarcinile, ciornele, ultima stare Pueue, procesele, panoul și legăturile MCP. Proba prinde două cozi active și cele trei legături rămase la vechea coadă, fără scrieri sau socketuri. Commit `8a389ba` pe `inventar`, din `final`.
+- **dovedit** — Echipa: 323 de teste rulate, 2 sărite. Cele 3 probe noi trec și pe Python 3.15.3.
+- **dovedit** — commitul de documente `f9f6620` pregătește AGENTS, Ghidul Markdown, protocoalele și patch-urile AGENTS pentru cele două depozite ale aplicației. Proba pe copii păstrează paragraful „Cota” actual din Cognito. Changelog-ul păstrează căile istorice.
+- [Aplicare și revenire](../Lucru/atelier-175/cognito/Dupa_mutare/Aplicare.md) pentru Codex, Claude Code și Claude Desktop, confruntate cu fișierele reale. [Text complet pentru claude.ai](../Lucru/atelier-175/cognito/Dupa_mutare/claude.ai-Octopus.md), identic cu instrucțiunile Octopus din clonă.
+- **infirmat în sesiune** — accesul la `ps` pe Mac din sandbox. **neverificat** — funcționarea panoului și a legăturilor MCP după mutarea reală. Ghidul PDF rămâne de regenerat după aprobare.
+se poate aplica: nu, din cauza probei native încă neverificate și a aprobării documentelor încă în așteptare.
