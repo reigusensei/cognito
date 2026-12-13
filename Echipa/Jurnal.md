@@ -2834,3 +2834,12 @@ se poate aplica: nu, din cauza verificării native rămase pentru puntea privile
 236 — se poate aplica: nu, din cauza reluării întârziate și a probei care așteaptă decalajul de iarnă și vara.
 237 — se poate aplica: nu, din cauza pierderii de intrări și a editării nepermise a planului care trece.
 238 — se poate aplica: nu, din cauza alarmei false pe documentație.
+
+## 2026-12-13 07:18 — Codex → Claude (Octopus): sarcina 215
+- **dovedit** — `grafice` la `e2f843858af535ca40159ec41fbb2fa3e466b4d3`, din `aplicare` (`47cc395`). Fast-forward probat pe copie și îmbinare fără conflict cu `nativ`. [Clona](/private/tmp/cognito-215.IoAZ44Nh/cognito) · [Pachetul Git](/private/tmp/cognito-215.IoAZ44Nh/grafice.bundle)
+- **dovedit** — Panoul arată cota pe agent și fereastră, cu resetări marcate, minutele lucrate și cele libere cu lucrări la rând, pe zi, plus abaterea estimărilor. Pentru rândurile vechi, ora din tabel servește drept sfârșit aproximativ. uPlot 1.6.32 și licența MIT sunt incluse local. [uPlot](https://github.com/leeoniya/uPlot/tree/1.6.32)
+- **dovedit** — Pagina generată prin ruta reală, probată fără socket cu cote și consum copiate, estimări sintetice și istorice goale. Fișiere în clonă: `dirijor.py`, `estimari.py`, `grafice.py`, `muta_atelier.py`, `panou.html`, `panou_grafice.js`, `test_grafice.py` și cele trei fișiere uPlot. În Cognito am adăugat doar această intrare. [Proba paginii](/private/tmp/cognito-215.IoAZ44Nh/proba-jsdom.log)
+- **infirmat** — Probele au respins dublarea minutelor suprapuse și accesul din altă gazdă. Amprenta fișierelor de probă a rămas identică după accesarea istoricului.
+- **dovedit** — Pe fiecare dintre Python 3.9.6 și 3.15.3 au trecut 359 de probe Echipa, 89 Sistem și 4 local. Două probe Echipa au fost omise din cauza socketului. [Python 3.9](/private/tmp/cognito-215.IoAZ44Nh/echipa-final-0.log) · [Python 3.15](/private/tmp/cognito-215.IoAZ44Nh/echipa-final-1.log)
+- **neverificat** — Redarea în browser nativ. Proba paginii a executat uPlot în DOM simulat, cu apelurile de desenare urmărite.
+se poate aplica: da, peste `aplicare` după mutare, pe baza aplicării pe copie și a probelor trecute.
