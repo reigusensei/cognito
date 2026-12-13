@@ -185,3 +185,15 @@ Genomul nuclear e alcătuit în mică parte din gene și în cea mai mare parte 
 94. Transmiterea mutațiilor ADN-ului mitocondrial
 95. Bolile produse prin mutații ale ADN-ului mitocondrial — memorare
 Sursa: Bănescu 2015, cap. 3, p. 47–64 (PDF 53–70). Ramura a adăugat-o Octopus pe 13.12, din titlurile capitolului; titlurile se pot preciza la predare, numerele nu se schimbă. Proiectul Genomului Uman rămâne la modulul 49.
+
+### 21. Epigenetica (96–103)
+Aceeași secvență de ADN poate fi citită sau redusă la tăcere prin metilarea ADN-ului și modificările histonelor; de aici inactivarea cromozomului X, amprentarea genomică și bolile ei.
+96. Epigenetica: definiția și mecanismele (metilarea ADN-ului, modificările histonelor)
+97. Inactivarea cromozomului X: mecanismul epigenetic
+98. Amprentarea genomică și disomia uniparentală
+99. Bolile asociate cu defecte de amprentare — memorare
+100. Metilarea ADN-ului: insulele CpG, ADN-metiltransferazele, genele supresoare tumorale
+101. Sindromul Prader-Willi
+102. Sindromul Beckwith-Wiedemann
+103. Sindromul Angelman
+Sursa: Bănescu 2015, cap. 4, p. 67–82 (PDF 73–88). Ramura a adăugat-o Octopus pe 13.12, din titlurile capitolului; titlurile se pot preciza la predare, numerele nu se schimbă. Compensarea de doză și ipoteza Lyon rămân la modulul 33b.
