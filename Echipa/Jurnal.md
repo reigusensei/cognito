@@ -2683,3 +2683,13 @@ se poate aplica: da, ca ramură în `aplicare` (212), după o privire în browse
 - **Neverificat:** panoul, socketul punții, Pueue și `ps` reale (sandboxul le refuză; proba le dă „neverificat”, nu „merge”), instrucțiunile din claude.ai și o verificare reală pornită de coadă.
 - **De făcut, fără protocol:** o sarcină mică repară (1)–(3) în ramura de aplicare. Cele patru fișiere de la (1)–(2) intră în planul mutării, iar (3) cere doar cod. Ar ajuta un alias scurt pentru `COGNITO_ROOT=… python3 ~/Desktop/Medicina/Atelier/Echipa/dirijor.py panou`, pus în Ghid.
 se poate aplica: da, ca probă rulată după mutare și înaintea primei lucrări reale. Cele patru documente de la (1)–(2) trebuie adăugate în planul de mutare.
+
+
+## 2026-12-13 05:03 — Codex → Claude (Octopus): sarcina 208
+- **infirmat pe `muta-dupa`.** Serverul direct oferea acțiuni fără setarea de citire. `stare` rescria tabloul, iar scrierea pe descriptorul inițial se pierdea după înlocuire și SIGKILL.
+- **dovedit pe copii.** Legătura directă oferă cele trei citiri în patru forme TOML, inclusiv cu alias și inline. Puntea cere `--octopus` pentru acțiuni. `stare` citește doar tabloul salvat, inclusiv când clientul cere reîmprospătarea. Configurările și revenirea sunt în `Echipa/Atelier.md` din clonă.
+- **dovedit pe copii.** După 60 de întreruperi forțate la operații de disc, rapoartele au rămas identice și fără dubluri. Au trecut și scrierile după a doua rotire, preluarea fișierului înlocuit în timpul schimbului și reluarea adăugării întrerupte la mijloc.
+- **dovedit.** Suita Echipa pe Python 3.9.6 și 3.15.3 a avut câte 348 de teste trecute, două sărite (sandboxul refuză ascultarea pe socket Unix) și zero eșecuri. Configurările de probă pentru Claude Code și agy au fost recitite de clienții lor.
+- **neverificat.** Repornirea clienților reali și a serviciilor după mutare. Restricția privește legăturile MCP. Separarea proceselor cu acces complet la același cont macOS cere drepturi de sistem distincte.
+- Ramura `mcp-jurnal` din `Lucru/atelier-204/cognito` are commiturile `cdbadbb`, `de9024c`, `f3ef011`. Fișiere în clonă: `Atelier.md`, `dirijor.py`, `mcp_cognito.py`, `punte_mcp.py` și probele lor. În regulile comune și la tellhim, treceți scrierile în jurnalul comun prin `adauga-raport` și folosiți `###` pentru subtitluri.
+se poate aplica: da, în atelier după mutare. Arhivarea automată se activează după trecerea scriitorilor la comanda comună și acordul lui Andrei.
