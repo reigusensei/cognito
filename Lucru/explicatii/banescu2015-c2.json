@@ -1,7 +1,7 @@
 [
   {
     "id": "banescu2015-c2-grila-01",
-    "de_ce": "Definiția s-a schimbat în etape. În concepția clasică, gena este un segment continuu de cromozom, bine delimitat, care determină un caracter. În concepția actuală este definită prin produs: secvențele de nucleotide necesare pentru un polipeptid sau un ARN funcțional, transcrise într-un ARN premesager și alcătuind, cu elementele de control de la capete, o unitate structurală și funcțională. Granița ei a fost greu de fixat tocmai pentru că structura și funcția genelor sunt complexe.",
+    "de_ce": "Definiția s-a mutat de la caracter la produs. În concepția clasică, gena este un segment continuu de cromozom, bine delimitat, care determină un caracter. Limita aceasta n-a mai putut fi trasă precis când s-a văzut cât de complexe sunt structura și funcția genelor: cele mai multe gene sunt discontinue, cu exoni întrerupți de introni (p. 21), iar multe gene nu dau o proteină, ci doar un ARN. De aceea concepția actuală definește gena prin ce produce: secvențele de nucleotide necesare pentru un polipeptid (lanțul de aminoacizi din care se face o proteină) sau pentru un ARN funcțional (un ARN care lucrează ca atare, fără să fie tradus, cum sunt ARNt și ARNr). Ele se transcriu într-un ARN precursor și formează, cu elementele de control de la capete, o unitate structurală și funcțională. (Cartea numește acest precursor „ARN premesager”, și așa e formulată și grila; precursorul unui ARNt sau ARNr nu ajunge însă mesager, fig. 2, p. 26.)",
     "capcana": "Proiectul ENCODE (2007) a mers în sens invers lărgirii: a scos elementele de control (secvențele care reglează expresia) din definiția genei. Anul 1909 este al teoriei cromozomiale, care a așezat gena pe cromozom; noțiunea de genă exista deja din 1865, de la Mendel."
   },
   {
@@ -22,22 +22,22 @@
   {
     "id": "banescu2015-c2-grila-05",
     "de_ce": "La heterozigot există două alele diferite, iar numele lor arată care se vede în fenotip (caracterul observabil). Cea care se manifestă este dominantă și se scrie cu majusculă; cea care rămâne ascunsă este recesivă și se scrie cu literă mică. La codominanță nu se ascunde niciuna: se manifestă amândouă.",
-    "capcana": "Gena recesivă există la heterozigot și se transmite la urmași, dar nu se manifestă. Codominanță înseamnă „ambele se exprimă”, nu „niciuna nu domină, deci niciuna nu se vede”."
+    "capcana": "Gena recesivă există la heterozigot și se transmite la urmași, dar nu se manifestă. Notația urmează manifestarea: majuscula marchează alela dominantă, litera mică pe cea recesivă, chiar dacă amândouă sunt variante ale aceleiași gene (A și a); o recesivă scrisă cu majusculă ar părea dominantă. Codominanță înseamnă „ambele se exprimă”, nu „niciuna nu domină, deci niciuna nu se vede”."
   },
   {
     "id": "banescu2015-c2-grila-06",
-    "de_ce": "Gena are o regiune centrală, cadrul de lectură, care se transcrie (se copiază în ARN), și două regiuni laterale de reglare, care nu se transcriu. Lateral 5′, înaintea cadrului, stau promotorul (locul de unde se pornește transcripția) și alte elemente reglatoare. Lateral 3′, secvențele semnal influențează procesarea, stabilitatea și durata de viață a ARNm, deși ele însele nu ajung în el.",
-    "capcana": "„Se transcrie” și „are rol” sunt lucruri diferite: regiunile laterale lucrează din ADN. Regiunea centrală nu este numai codantă: cuprinde și 5′UTR și 3′UTR, care se copiază în ARN, dar nu se traduc în aminoacizi. Structura obișnuită este discontinuă, cu exoni întrerupți de introni."
+    "de_ce": "Gena are o regiune centrală, care se transcrie (se copiază în ARN), și două regiuni laterale de reglare, care nu se transcriu, dar controlează expresia din ADN. Regiunea laterală 5′ stă înaintea situsului de inițiere Inr, locul de unde pornește transcripția, și conține promotorul și alte elemente reglatoare. Promotorul nu este chiar locul de start: este grupul de secvențe (cutiile TATA, CAAT și GC) pe care se fixează factorii de transcripție care așază ARN polimeraza exact la Inr (p. 23). Regiunea laterală 3′ urmează după regiunea centrală; secvențele ei semnal influențează procesarea, stabilitatea și durata de viață a ARNm, deși ele însele nu ajung în el.",
+    "capcana": "„Se transcrie” și „are rol” sunt lucruri diferite: regiunile laterale lucrează din ADN, fără să fie copiate. Regiunea centrală nu este numai codantă: de la Inr cuprinde 5′UTR, codonul start, exoni alternând cu introni și, după codonul stop, 3′UTR; UTR-urile se copiază în ARN, dar nu se traduc, iar intronii se scot prin matisare. Structura obișnuită este discontinuă, cu exoni întrerupți de introni. (Cartea numește toată regiunea centrală „cadru de lectură”; în literatură, cadrul deschis de lectură este doar șirul de codoni de la codonul start la codonul stop, partea care se traduce.)"
   },
   {
     "id": "banescu2015-c2-grila-07",
-    "de_ce": "Elementele din amonte (înaintea promotorului) hotărăsc cât, unde și când lucrează gena: activatorii (enhancers), inhibitorii (silencers), LCR (regiunile de control al locusului) și secvențele izolatoare. De aceea activează sau blochează masiv transcripția și dau specificitatea de țesut și de stadiu de dezvoltare. Fiind la distanță, ajung la complexul bazal printr-o buclă de ADN, după ce s-au fixat factorii de transcripție tisulari.",
-    "capcana": "Faptul că influențează complexul bazal nu le face parte din el. Complexul bazal se formează pe promotor, din ARN polimerază și factorii generali de transcripție; enhancerii și silencerii acționează asupra lui din afară."
+    "de_ce": "Elementele din amonte (înaintea promotorului) hotărăsc cât, unde și când lucrează gena. Activatorii (enhancers) sunt secvențe care, legând factori de transcripție, cresc mult transcripția; inhibitorii (silencers) o reduc. LCR (regiunile de control al locusului) deschid cromatina unui grup întreg de gene vecine și le permit expresia în țesutul potrivit; secvențele izolatoare delimitează un domeniu și împiedică un activator sau cromatina inactivă de alături să acționeze peste granița lor. Așa se explică activarea sau blocarea masivă a transcripției și specificitatea de țesut și de stadiu de dezvoltare. Fiind la distanță, ajung la complexul bazal printr-o buclă de ADN, după ce s-au fixat factorii de transcripție tisulari.",
+    "capcana": "Faptul că influențează complexul bazal nu le face parte din el. Complexul bazal se formează pe promotor, din ARN polimerază și factorii generali de transcripție; enhancerii și silencerii acționează asupra lui din afară, prin buclă."
   },
   {
     "id": "banescu2015-c2-grila-08",
-    "de_ce": "Elementele promotorului se deosebesc prin poziție și rol față de situsul de inițiere Inr. Cutia TATA, la circa 25 pb în amonte, este locul unde se fixează ARN polimeraza II și stabilește precis punctul de start. Cutiile CAAT și GC doar modulează transcripția bazală; cea GC leagă factorul Sp1 și ține locul cutiei TATA în genele de întreținere („housekeeping”, active în mod obișnuit în celule).",
-    "capcana": "Mutația cutiei TATA nu oprește inițierea, ci mută punctul de start (literatura adaugă că scade și eficiența transcripției; pentru examen contează forma din carte). Fixarea polimerazei II aparține cutiei TATA, nu celei GC. Toate cele trei cutii sunt înaintea Inr, cu CAAT între TATA și GC."
+    "de_ce": "Elementele promotorului se deosebesc prin poziție și rol față de situsul de inițiere Inr, toate aflate înaintea lui. Cutia TATA, la circa 25 pb în amonte, este locul unde ARN polimeraza II se fixează prin intermediul factorilor de transcripție: întâi se leagă de ea proteina TBP (primul factor), care atrage ceilalți factori, iar apoi se fixează și se activează polimeraza (pp. 23, 27). De aceea TATA stabilește precis punctul de start. Cutiile CAAT și GC leagă factori care modulează transcripția bazală; cutia GC leagă factorul Sp1. În genele de întreținere („housekeeping”, active permanent în aproape toate celulele) cutia TATA lipsește, iar cutia GC îi ține locul: Sp1 legat de ea ajută la atragerea complexului bazal.",
+    "capcana": "Mutația cutiei TATA nu oprește inițierea, ci mută punctul de start (literatura adaugă că scade și eficiența transcripției; pentru examen contează forma din carte). Fixarea polimerazei II prin factorul de transcripție II ține de cutia TATA, nu de cea GC. Toate cele trei cutii sunt înaintea Inr, cu CAAT între TATA și GC."
   },
   {
     "id": "banescu2015-c2-grila-09",
@@ -61,23 +61,23 @@
   },
   {
     "id": "banescu2015-c2-grila-14",
-    "de_ce": "Cadrul de lectură se încheie cu un codon stop (TAA, TAG sau TGA în ADN), aflat în ultimul exon. După el urmează 3′UTR, care se transcrie, dar nu se traduce. Ea poartă semnalul de poliadenilare AATAAA: ARN-ul este tăiat la un dinucleotid CA și acolo primește coada poli(A), un șir de adenine. Tot aici se pot fixa proteine și microARN (ARN mici) care reglează expresia.",
+    "de_ce": "Cadrul de lectură se încheie cu un codon stop (TAA, TAG sau TGA în ADN; UAA, UAG, UGA în ARN), aflat în ultimul exon. După el urmează 3′UTR, care se transcrie, dar nu se traduce. Ea poartă semnalul de poliadenilare, scris în ADN AATAAA (fig. 1, p. 22) și citit pe ARN ca AAUAAA. După acest semnal, ARN-ul este tăiat la un dinucleotid CA și acolo primește coada poli(A), un șir de adenine. Tot aici se pot fixa proteine și microARN (ARN mici) care reglează expresia.",
     "capcana": "3′UTR ajunge în ARNm, dar asta nu înseamnă că dă aminoacizi: translația s-a oprit la codonul stop, așa că ultimii aminoacizi vin din codonii dinaintea lui."
   },
   {
     "id": "banescu2015-c2-grila-15",
-    "de_ce": "Informația trece într-un singur sens, de la ADN la ARN și apoi la proteină, la toate celulele. Transcripția face o copie ARN complementară catenei matriță; copia este procesată și apoi tradusă în citoplasmă. Celula are nevoie permanent de proteine, așa că aceste două procese merg continuu, cu excepția fazei M (diviziunea), pe când ADN-ul se copiază o singură dată pe ciclu, în faza S.",
+    "de_ce": "Informația trece într-un singur sens, de la ADN la ARN și apoi la proteină, la fel în toate celulele. Transcripția face o copie ARN complementară catenei matriță: în dreptul fiecărei baze din matriță intră perechea ei (A cu U, T cu A, G cu C). Copia care va deveni ARN mesager este procesată în nucleu (primește boneta și coada poli(A), iar intronii îi sunt scoși prin matisare), apoi trece în citoplasmă și este tradusă pe ribozomi. ARNt și ARNr nu se traduc, ci lucrează la translație (fig. 2, p. 26). Celula are nevoie permanent de proteine, așa că transcripția și translația merg continuu, cu excepția fazei M (diviziunea), pe când ADN-ul se copiază o singură dată pe ciclu, în faza S.",
     "capcana": "Transcripția și replicarea copiază amândouă ADN, dar nu au același orar: numai replicarea este limitată la faza S."
   },
   {
     "id": "banescu2015-c2-grila-16",
-    "de_ce": "ARN polimeraza citește catena matriță în sensul 3′→5′ și leagă nucleotidele în sensul 5′→3′, punând baza complementară: în dreptul lui T pune A, în dreptul lui A pune U, iar C și G se împerechează între ele. Din 3′-TACGGA-5′ rezultă 5′-AUGCCU-3′. Se copiază o singură catenă, aleasă în mare parte după locul și orientarea promotorului.",
-    "capcana": "ARN nu conține timină: în dreptul adeninei din matriță intră uracil. Nu se transcriu ambele catene ale aceleiași regiuni; cealaltă catenă are aceeași secvență ca ARN-ul (cu T în loc de U), dar nu servește drept model."
+    "de_ce": "ARN polimeraza citește catena matriță în sensul 3′→5′ și leagă nucleotidele în sensul 5′→3′, punând baza complementară: în dreptul lui T pune A, în dreptul lui A pune U, iar C și G se împerechează între ele. Din 3′-TACGGA-5′ rezultă 5′-AUGCCU-3′. Pentru un transcript se copiază o singură catenă, aleasă în mare parte după locul și orientarea promotorului.",
+    "capcana": "ARN nu conține timină: în dreptul adeninei din matriță intră uracil. Un transcript nu se face de pe ambele catene deodată: cealaltă catenă are aceeași secvență ca ARN-ul (cu T în loc de U), dar nu servește drept model pentru el. (În literatură, aceeași regiune poate fi transcrisă și de pe cealaltă catenă, de la un alt promotor, ca ARN antisens; pentru examen contează forma din carte.)"
   },
   {
     "id": "banescu2015-c2-grila-18",
-    "de_ce": "ARN-ul premesager este pregătit pentru drumul spre ribozom prin protecția ambelor capete: la 5′ primește o guanină („boneta”, cap), iar la 3′ circa 200 de adenine, coada poli(A). Cartea leagă maturarea de trei rezultate: transport din nucleu în citoplasmă, stabilitate și fixare eficientă pe ribozomi; coada are un rol major în transport.",
-    "capcana": "Capetele se inversează ușor: boneta, o singură guanină, este la începutul moleculei (5′), iar coada este, cum spune numele, la sfârșit (3′)."
+    "de_ce": "ARN-ul premesager este pregătit pentru drumul spre ribozom prin modificarea ambelor capete. La 5′ primește boneta (cap), o guanină modificată pe care cartea o numește „o moleculă de guanină” (în literatură, 7-metilguanozina); ea îl apără de enzimele care îl degradează de la capătul 5′ (p. 24) și ajută ribozomul să-l recunoască la inițierea translației. La 3′ primește circa 200 de adenine, coada poli(A), cu rol major în transportul din nucleu în citoplasmă și în stabilitate. De aceea cartea leagă maturarea de trei rezultate: transport din nucleu în citoplasmă, stabilitate și fixare eficientă pe ribozomi.",
+    "capcana": "Capetele se inversează ușor: boneta este la începutul moleculei (5′), iar coada este, cum spune numele, la sfârșit (3′)."
   },
   {
     "id": "banescu2015-c2-grila-19",
@@ -86,8 +86,8 @@
   },
   {
     "id": "banescu2015-c2-grila-21",
-    "de_ce": "Tipurile de matisare se deosebesc după ce exoni rămân și în ce ordine. Toți, în ordinea din precursor: constitutivă. Unii lipsesc, iar restul își păstrează ordinea: alternativă. Ordinea se schimbă: amestecarea exonilor. Se unesc exoni aflați la distanță: transmatisare.",
-    "capcana": "Un exon lipsă nu înseamnă amestecare: contează ordinea, iar E1–E3–E4 o păstrează. Exonii aduși de la distanță țin de transmatisare, o cale rară, nu de matisarea alternativă. În literatură, „amestecarea exonilor” desemnează de regulă o recombinare în ADN, în evoluție; pentru examen, cartea o trece între tipurile de matisare."
+    "de_ce": "Matisarea scoate intronii din ARN-ul precursor și sudează exonii; tipurile ei se deosebesc după ce exoni rămân, în ce ordine și din câte molecule provin. Toți exonii, în ordinea din precursor: constitutivă. Unii lipsesc, iar restul își păstrează ordinea: alternativă. Ordinea se schimbă: amestecarea exonilor. Exonii asamblați într-un ARNm comun vin din transcripte separate: transmatisare, o cale rară (cartea: „exoni situați la distanță”).",
+    "capcana": "Un exon lipsă nu înseamnă amestecare: contează ordinea, iar E1–E3–E4 o păstrează. Matisarea alternativă alege exoni din același precursor; exonii aduși din alt transcript țin de transmatisare, nu de ea, oricât de departe ar fi. În literatură, „amestecarea exonilor” desemnează de regulă o recombinare în ADN, în evoluție; pentru examen, cartea o trece între tipurile de matisare."
   },
   {
     "id": "banescu2015-c2-grila-22",
@@ -96,8 +96,8 @@
   },
   {
     "id": "banescu2015-c2-grila-23",
-    "de_ce": "O mutație punctiformă la locul de tăiere al unui intron poate strica matisarea: un exon se pierde, un intron rămâne în ARNm sau se folosește un situs de tăiere ascuns (criptic), iar proteina iese anormală. Cartea dă o listă de ținut minte: fibroza chistică, fenilcetonuria, tromboza venoasă recurentă, β-talasemiile și hipoparatiroidismul.",
-    "capcana": "Sindromul Down nu vine dintr-o greșeală de prelucrare a unui ARN, ci dintr-un cromozom 21 în plus: este o anomalie de număr a cromozomilor."
+    "de_ce": "Mecanismul comun: o mutație punctiformă la granița dintre exon și intron (dinucleotidele GT sau AG) strică locul de tăiere. Atunci un exon se pierde, un intron rămâne în ARNm sau se folosește un situs de tăiere ascuns (criptic), iar proteina iese anormală. Bolile din listă sunt boli ale unei singure gene, iar unele dintre mutațiile acelei gene sunt de acest tip; de aceea întrebarea spune „pot fi determinate”, nu „sunt determinate întotdeauna”. Cartea le dă ca listă de ținut minte: fibroza chistică, fenilcetonuria, tromboza venoasă recurentă, β-talasemiile și hipoparatiroidismul.",
+    "capcana": "Sindromul Down nu vine dintr-o greșeală de prelucrare a unui ARN, ci dintr-un cromozom 21 în plus: este o anomalie de număr a cromozomilor, nu mutația unei gene."
   },
   {
     "id": "banescu2015-c2-grila-24",
@@ -106,17 +106,17 @@
   },
   {
     "id": "banescu2015-c2-grila-25",
-    "de_ce": "Codul merge într-un singur sens fără echivoc: un codon înseamnă mereu același aminoacid, chiar dacă un aminoacid poate avea mai mulți codoni. A treia bază a codonului se poate împerechea mai liber cu prima bază a anticodonului (tripletul din ARNt care recunoaște codonul), de aceea un anticodon citește mai mulți codoni și ajung 32 pentru cei 61.",
-    "capcana": "Degenerat (mai mulți codoni pentru un aminoacid) nu înseamnă ambiguu (un codon pentru mai mulți aminoacizi). Metionina și triptofanul au câte un singur codon. Codul este „aproape” universal din cauza micilor diferențe mitocondriale. Este și nesuprapus: un nucleotid nu aparține la doi codoni vecini."
+    "de_ce": "Din cei 64 de codoni, 3 sunt codoni stop și 61 sunt codoni sens, care codifică aminoacizi. Codul este lipsit de ambiguitate: un codon sens înseamnă de fiecare dată același aminoacid, chiar dacă un aminoacid poate avea mai mulți codoni. A treia bază a codonului se poate împerechea mai liber cu prima bază a anticodonului (tripletul din ARNt care recunoaște codonul), de aceea un anticodon citește mai mulți codoni și ajung 32 pentru cei 61.",
+    "capcana": "Degenerat (mai mulți codoni pentru un aminoacid) nu înseamnă ambiguu (un codon pentru mai mulți aminoacizi). Metionina și triptofanul au câte un singur codon. Codul este „aproape” universal din cauza micilor diferențe ale codului mitocondrial, unde câțiva codoni au alt sens decât în cel nuclear. Este și nesuprapus: un nucleotid nu aparține la doi codoni vecini."
   },
   {
     "id": "banescu2015-c2-grila-26",
-    "de_ce": "S-a înlocuit un nucleotid cu altul, deci este o substituție. GGU și GGC sunt codoni sinonimi ai glicinei, așa că proteina nu se schimbă: mutație silențioasă. Aceasta este protecția dată de caracterul degenerat al codului (mai mulți codoni pentru același aminoacid).",
-    "capcana": "Metionina are numai codonul AUG, deci orice schimbare a lui nu o mai codifică. Cadrul de lectură (gruparea în triplete) se decalează prin adăugarea sau pierderea de nucleotide, nu prin înlocuire. A treia poziție tolerează des schimbarea, dar nu întotdeauna."
+    "de_ce": "S-a înlocuit un nucleotid cu altul, deci este o substituție. GGU și GGC sunt codoni sinonimi ai glicinei, așa că în lanț intră tot glicina și secvența de aminoacizi rămâne aceeași: mutație silențioasă. Aceasta este protecția dată de caracterul degenerat al codului (mai mulți codoni pentru același aminoacid).",
+    "capcana": "Metionina are numai codonul AUG, deci orice schimbare a lui dă alt aminoacid sau un codon stop. Cadrul de lectură (gruparea nucleotidelor în triplete citite unul după altul) se decalează când se adaugă sau se pierd nucleotide într-un număr care nu e multiplu de trei, de exemplu unul singur; o substituție păstrează numărul lor, deci și gruparea. A treia poziție tolerează des schimbarea, dar nu întotdeauna: AUG devenit AUA codifică izoleucină în loc de metionină."
   },
   {
     "id": "banescu2015-c2-grila-27",
-    "de_ce": "Ribozomul este o ribonucleoproteină (ARN ribozomal plus proteine) din două subunități, care stau separate în citoplasmă și se unesc la inițierea translației. Cea mică, 40S, fixează capătul 5′ al ARNm; cea mare, 60S, are situsurile A (intră aminoacil-ARNt), P (stă ARNt cu lanțul peptidic) și E (ieșire). Mai mulți ribozomi pe același ARNm formează un poliribozom.",
+    "de_ce": "Ribozomul este o ribonucleoproteină (ARN ribozomal plus proteine) din două subunități, care stau libere și separate în citoplasmă și se unesc abia la inițierea translației. Cea mică, 40S, are situsul care fixează capătul 5′ al ARNm; prin el subunitatea mică prinde întâi mesagerul, iar la codonul start se asamblează și cea mare (pp. 34, 36). Cea mare, 60S, are situsurile A (aminoacil: intră ARNt încărcat), P (peptidil: ARNt care ține lanțul) și E (ieșire). Când mai mulți ribozomi traduc în același timp aceeași moleculă de ARNm, la distanță unul de altul, formează un poliribozom.",
     "capcana": "Ribozomul întreg nu există permanent: se asamblează pentru translație. Pentru examen, situsurile A, P, E sunt pe 60S; în literatură ele se întind peste ambele subunități."
   },
   {
@@ -131,17 +131,17 @@
   },
   {
     "id": "banescu2015-c2-grila-30",
-    "de_ce": "Elongarea se oprește când în ribozom ajunge un codon stop. Acesta este recunoscut de o proteină, factorul de eliberare RF, care duce la desprinderea peptidului și la dezasamblarea ribozomului și a celorlalte componente. Factorii de inițiere, de elongare și RF sunt indispensabili: dacă toxine microbiene îi inactivează, translația se blochează și celula moare.",
+    "de_ce": "Elongarea se oprește când în ribozom ajunge un codon stop. Acesta nu este citit de un ARNt, ci de o proteină, factorul de eliberare RF, care recunoaște codonul stop și face ca peptidul să fie desprins de pe ultimul ARNt și eliberat din ribozom. Apoi componentele aparatului de translație se desfac. Cartea pune și dezasamblarea pe seama RF; în literatură, separarea subunităților ribozomului este făcută de factori de reciclare distincți. Factorii de inițiere, de elongare și RF sunt indispensabili: dacă toxine microbiene îi inactivează, translația se blochează și celula moare.",
     "capcana": "Codonul stop nu aduce un ultim aminoacid: niciun ARNt obișnuit nu îl citește, de aceea și este codon „nonsens”. Locul ARNt-ului este luat de factorul RF."
   },
   {
     "id": "banescu2015-c2-grila-31",
-    "de_ce": "Lanțul nou devine proteină activă după pliere, modificări și ajungerea în compartimentul lui. Șaperonii îl ajută să se plieze și împiedică plierea prea devreme a proteinelor care trebuie transportate, iar insulina rezultă prin scindarea unui precursor mai mare. Destinația este dată de secvențe semnal (tubulina rămâne în citosol, colagenul iese din celulă, receptorii hormonilor peptidici ajung în membrană), deci mutarea sau pierderea semnalului poate da boală.",
+    "de_ce": "Lanțul nou devine proteină activă după pliere, modificări și ajungerea în compartimentul lui. Șaperonii îl ajută să se plieze și împiedică plierea prea devreme a proteinelor care trebuie transportate, ca să nu devină active în locul nepotrivit. La insulină, forma activă apare numai prin tăierea unui precursor mai mare: din preproinsulină se îndepărtează secvența lider, aminoacizii 1–24, necesară traversării membranelor (p. 44), iar din proinsulina rămasă se scoate apoi un segment intern (peptidul C, după literatură). Destinația este dată de secvențe semnal (tubulina rămâne în citosol, colagenul iese din celulă, receptorii hormonilor peptidici ajung în membrană), deci mutarea sau pierderea semnalului poate da boală.",
     "capcana": "NLS înseamnă semnal de localizare nucleară (nuclear localization signal): trimite proteina în nucleu, nu în afara celulei."
   },
   {
     "id": "banescu2015-c2-grila-32",
-    "de_ce": "Reglarea pretranscripțională hotărăște, înainte de copiere, dacă o genă poate fi citită: prin forma ADN-ului și prin mecanisme epigenetice, adică modificări ale cromatinei (ADN împreună cu histonele) care nu schimbă șirul de nucleotide. Un exemplu de formă: în promotorul unor protooncogene bogate în guanină, ADN-ul se pliază în tetradă G și blochează transcripția.",
+    "de_ce": "Reglarea pretranscripțională hotărăște, înainte de copiere, dacă o genă poate fi citită: prin forma ADN-ului și prin mecanisme epigenetice, adică modificări ale cromatinei (ADN împreună cu histonele) care nu schimbă șirul de nucleotide. Un exemplu de formă: în promotorul unor protooncogene bogate în guanină, ADN-ul se pliază în tetradă G, o structură în care câte patru guanine se leagă între ele într-un pătrat, iar mai multe pătrate se suprapun. Pe promotorul pliat astfel transcripția este blocată.",
     "capcana": "Epigenetic înseamnă peste secvență, nu în secvență. Editarea C→U se face pe ARNm, deci este posttranscripțională. „Pretranscripțională” arată momentul: înainte de transcripție, nu după ce ARNm există."
   },
   {
@@ -151,18 +151,18 @@
   },
   {
     "id": "banescu2015-c2-grila-34",
-    "de_ce": "Insulele CpG sunt zone din promotor bogate în perechi citozină–guanină alăturate. ADN-metiltransferaza pune grupe metil pe citozine, iar gena este de regulă oprită: direct, pentru că factorii de transcripție nu se mai pot lega, sau indirect, prin proteine cu domeniu MBD (care leagă citozina metilată) și reprimă transcripția. ADN-demetilaza scoate grupele și reactivează gena.",
-    "capcana": "Enzimele se inversează ușor, dar numele spune sensul: metiltransferaza adaugă metil (oprește), demetilaza îl îndepărtează (reactivează)."
+    "de_ce": "Insulele CpG sunt zone din promotor bogate în dinucleotide CpG: o citozină urmată de o guanină pe aceeași catenă (p este fosfatul dintre ele), nu perechea C–G dintre cele două catene. ADN-metiltransferaza pune grupe metil pe aceste citozine, iar gena este de regulă oprită: direct, pentru că factorii de transcripție nu se mai pot lega, sau indirect, prin proteine cu domeniu MBD (care leagă citozina metilată) și reprimă transcripția. Reactivarea cere îndepărtarea metilării, pe care cartea o pune pe seama ADN-demetilazei. (În literatură, la mamifere grupa metil nu se scoate direct: 5-metilcitozina este oxidată de enzime și apoi înlocuită prin repararea ADN, sau metilarea se pierde treptat la replicări; pentru examen contează forma din carte.)",
+    "capcana": "Enzimele se inversează ușor, dar numele spune sensul: metiltransferaza adaugă metil (oprește gena), demetilaza duce la îndepărtarea lui (o reactivează)."
   },
   {
     "id": "banescu2015-c2-grila-35",
-    "de_ce": "La expresia monoalelică lucrează doar una dintre cele două alele. Unul dintre mecanisme este competiția pentru același activator: IGF2, factor de creștere, se exprimă de pe cromozomul patern, iar H19, cu rol supresor de tumori, de pe cel matern. Inactivarea unui X la femeie lasă fiecărei celule un singur X activ, ca la bărbat: compensarea dozajului. (Cartea spune că H19 codifică o proteină; în literatură produsul ei este un ARN necodant.)",
+    "de_ce": "La expresia monoalelică lucrează doar una dintre cele două alele. Unul dintre mecanisme este competiția pentru același activator. IGF2 (factor de creștere) și H19 (supresor de tumori) sunt vecine și au un activator comun; pe cromozomul matern activatorul ajunge doar la H19, pe cel patern doar la IGF2, așa că fiecare se exprimă de pe un singur cromozom, după originea părintească (amprentare genomică). (În literatură, regiunea dintre ele e nemetilată pe cromozomul matern și oprește accesul activatorului la IGF2; tot acolo, H19 produce un ARN necodant, nu proteina din carte.) Inactivarea unui cromozom X la femeie egalează doza genelor de pe X între sexe: compensarea dozajului.",
     "capcana": "Perechea se reține așa: patern cu creștere (IGF2), matern cu frânare (H19). Recombinările somatice există numai în puține celule, mai ales în limfocitele B și plasmocite. Excluzia odată stabilită este definitivă și trece la celulele fiice."
   },
   {
     "id": "banescu2015-c2-grila-36",
     "de_ce": "Efectul de poziție înseamnă că expresia unei gene se schimbă din cauza vecinătății: o stare a cromatinei, cel mai des heterocromatina (cromatină compactă, inactivă), se poate întinde de la o secvență la regiunile vecine. Exemplul cărții este distrofia musculară fascio-scapulo-humerală. (În literatură, în această boală cromatina de la capătul cromozomului 4 se relaxează și se activează anormal gena DUX4; pentru examen contează exemplul din carte.)",
-    "capcana": "Fibroza chistică, β-talasemia, fenilcetonuria și hipoparatiroidismul formează alt grup în carte: bolile prin defect de matisare, adică de prelucrare a ARN, nu de poziție în cromatină."
+    "capcana": "Fibroza chistică, β-talasemia, fenilcetonuria și hipoparatiroidismul apar în carte în alt loc: printre bolile care pot fi produse prin perturbarea matisării (p. 31), adică printr-o mutație a genei care strică prelucrarea ARN-ului, nu printr-o schimbare a cromatinei din vecinătate."
   },
   {
     "id": "banescu2015-c2-grila-37",
@@ -171,13 +171,13 @@
   },
   {
     "id": "banescu2015-c2-grila-38",
-    "de_ce": "Reglarea posttranscripțională lucrează pe ARN-ul deja copiat: ce exoni păstrează (matisare alternativă), unde primește coada poli(A) (poliadenilare alternativă), ce baze se schimbă (editare, cel mai des C→U sau U→C) și cât trăiește. O coadă poli(A) mai lungă îl face mai stabil, deci se traduce mai mult timp; ARNm prea stabil al unor oncogene explică proliferarea din neoplasme.",
+    "de_ce": "Reglarea posttranscripțională lucrează pe ARN-ul deja copiat: ce exoni păstrează (matisare alternativă), unde primește coada poli(A) (poliadenilare alternativă), ce baze se schimbă (editare) și cât trăiește. Cartea spune că editarea se face cel mai frecvent prin substituția C→U sau U→C; în literatură, la om editarea cea mai răspândită este A→I, iar C→U are exemple precise, cum este ARNm al apolipoproteinei B (pentru examen contează forma din carte). O coadă poli(A) mai lungă face ARNm mai stabil, deci se traduce mai mult timp; ARNm prea stabil al unor oncogene explică proliferarea din neoplasme.",
     "capcana": "Criteriul este molecula pe care se acționează: ADN și cromatina, inclusiv forma ADN-ului din promotor, țin de reglarea pretranscripțională; ARNm, de cea posttranscripțională."
   },
   {
     "id": "banescu2015-c2-grila-39",
-    "de_ce": "Transcripția genelor rămâne aceeași, dar cantitatea de proteină sintetizată se schimbă: controlul este deci la translație, pasul de la ARNm la proteină. Cartea spune că este un mecanism foarte puțin utilizat. (În literatură, exemplul clasic de control translațional prin fier este feritina, iar receptorul transferinei este reglat mai ales prin stabilitatea ARNm; pentru examen contează forma din carte.)",
-    "capcana": "Că rezultatul este o proteină nu spune la ce etapă s-a reglat. Metilarea insulelor CpG ar modifica transcripția, care aici nu se schimbă. Modificarea posttranslațională privește o proteină deja sintetizată, nu câtă se sintetizează."
+    "de_ce": "Exemplul este luat din carte, care îl dă ca reglare translațională: fierul din alimentație schimbă sinteza transferinei și a receptorului ei, fără să schimbe transcripția genelor lor (p. 43). Transcripția neschimbată exclude reglarea la nivelul genei, iar sinteza modificată exclude o schimbare a proteinei deja formate; încadrarea la translație (pasul de la ARNm la proteină) vine însă din carte, nu doar din aceste date. Cartea adaugă că este un mecanism foarte puțin utilizat. (În literatură, exemplul clasic de reglare translațională prin fier este feritina, iar la receptorul transferinei fierul schimbă stabilitatea ARNm, adică o reglare posttranscripțională; pentru examen contează forma din carte.)",
+    "capcana": "Că rezultatul este o proteină nu spune la ce etapă s-a reglat: o reglare transcripțională ar schimba chiar transcripția, care aici rămâne aceeași. Metilarea insulelor CpG ar opri transcripția genei, deci nici ea nu se potrivește. Modificarea posttranslațională privește o proteină deja sintetizată, nu câtă se sintetizează."
   },
   {
     "id": "banescu2015-c2-grila-40",

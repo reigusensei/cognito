@@ -1,0 +1,299 @@
+[
+  {
+    "id": "banescu2015-c2-grila-01",
+    "trece": false,
+    "pica": [
+      2,
+      3,
+      5
+    ],
+    "motiv": "De ce repetă că gena este greu de delimitat fiindcă este complexă, fără să explice ce a schimbat efectiv limita definiției. Termenii polipeptid și ARN funcțional rămân neexplicați. Formularea de la p. 19 despre ARN premesager este preluată și pentru genele cu produs ARN funcțional, deși schema de la p. 26 distinge ARNm, ARNt și ARNr."
+  },
+  {
+    "id": "banescu2015-c2-grila-02",
+    "trece": true,
+    "pica": [],
+    "motiv": "Distinge poziția genei de alela care o ocupă și explică de ce un cromozom sexual poate purta gene pentru caractere nesexuale (p. 20)."
+  },
+  {
+    "id": "banescu2015-c2-grila-03",
+    "trece": true,
+    "pica": [],
+    "motiv": "Dă criteriul celor peste două variante ale aceleiași gene, separă efectul fenotipic de caracter și atribuie explicit cărții procentele de la p. 20–21."
+  },
+  {
+    "id": "banescu2015-c2-grila-04",
+    "trece": true,
+    "pica": [],
+    "motiv": "Aplică separat numărul copiilor și identitatea lor. Arată de ce o copie unică înseamnă hemizigoție și de ce două alele mutante diferite dau heterozigoție compusă (p. 21)."
+  },
+  {
+    "id": "banescu2015-c2-grila-05",
+    "trece": false,
+    "pica": [
+      4
+    ],
+    "motiv": "De ce dă convenția majusculă pentru dominantă și minusculă pentru recesivă. Capcana lămurește manifestarea ambelor alele, dar trece peste confuzia dintre cele două notații, care poate apărea chiar dacă studentul a înțeles dominanța (p. 21)."
+  },
+  {
+    "id": "banescu2015-c2-grila-06",
+    "trece": false,
+    "pica": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "motiv": "Numește promotorul chiar locul de pornire, deși p. 23 identifică acel punct ca Inr și fig. 1 de la p. 22 îl distinge de elementele promotorului. Preia din p. 21–24 termenul cadru de lectură pentru întreaga regiune transcrisă, inclusiv UTR și introni. În sensul folosit pentru traducerea ARNm, cadrul este limitat de start și stop. Cele două echivalări împiedică separarea limitelor transcripției de cele ale translației."
+  },
+  {
+    "id": "banescu2015-c2-grila-07",
+    "trece": false,
+    "pica": [
+      3
+    ],
+    "motiv": "Explică bucla de ADN și diferența față de complexul bazal, dar numele lung al LCR și enumerarea secvențelor izolatoare nu spun ce sunt sau ce le deosebește de activatori și inhibitori (p. 22–23)."
+  },
+  {
+    "id": "banescu2015-c2-grila-08",
+    "trece": false,
+    "pica": [
+      1,
+      2
+    ],
+    "motiv": "Omite medierea prin factori de transcripție când explică fixarea polimerazei la TATA, deși aceasta este explicită la p. 23 și 27. Afirmația că GC doar modulează lasă fără explicație rolul ei în promotorii genelor de întreținere, unde aceeași pagină o prezintă ca înlocuitoare a TATA."
+  },
+  {
+    "id": "banescu2015-c2-grila-09",
+    "trece": true,
+    "pica": [],
+    "motiv": "Explică ansamblul bazal prin funcția lui și arată cum se leagă factorii de promotor pentru a poziționa polimeraza. Localizează distinct regiunile reglatoare aflate la distanță și 3′UTR (p. 22–23)."
+  },
+  {
+    "id": "banescu2015-c2-grila-10",
+    "trece": true,
+    "pica": [],
+    "motiv": "Ordonează elementele după începutul transcripției și limitele translației. Explică poziția ambelor UTR și faptul că ultimul exon conține codonul stop (p. 23–25)."
+  },
+  {
+    "id": "banescu2015-c2-grila-12",
+    "trece": true,
+    "pica": [],
+    "motiv": "Deduce șapte introni din cele șapte intervale interne, explică excizia lor și redă fidel lungimea și numărul exonilor din carte (p. 24)."
+  },
+  {
+    "id": "banescu2015-c2-grila-13",
+    "trece": true,
+    "pica": [],
+    "motiv": "Leagă semnalele de recunoașterea capetelor la matisare, separă notația din ADN de cea din ARN și folosește excepția AT–AC pentru a respinge universalitatea regulii (p. 24–25, 29)."
+  },
+  {
+    "id": "banescu2015-c2-grila-14",
+    "trece": false,
+    "pica": [
+      5
+    ],
+    "motiv": "Păstrează ambiguitatea de la p. 25 între semnalul AATAAA din ADN, vizibil în fig. 1 la p. 22, și semnalul AAUAAA de pe ARN-ul care este clivat. Descrie procesarea ARN-ului folosind doar notația din ADN."
+  },
+  {
+    "id": "banescu2015-c2-grila-15",
+    "trece": false,
+    "pica": [
+      1,
+      2
+    ],
+    "motiv": "Generalizează schema ADN–ARN–proteină la orice copie de ARN, deși figura de la p. 26 distinge ARNm, ARNt și ARNr. Copia complementară și necesitatea prelucrării sunt reluate fără să se spună ce determină complementaritatea sau ce face ARN-ul pregătit pentru translație (p. 25–27)."
+  },
+  {
+    "id": "banescu2015-c2-grila-16",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "Aplică bine complementaritatea la secvența dată, apoi transformă alegerea unei singure matrițe pentru un transcript (p. 27) într-o interdicție pentru ambele catene ale aceleiași regiuni, indiferent de promotor."
+  },
+  {
+    "id": "banescu2015-c2-grila-18",
+    "trece": false,
+    "pica": [
+      2,
+      5
+    ],
+    "motiv": "Preia denumirea imprecisă de guanină de la p. 28 pentru boneta care conține 7-metilguanozină. Enumeră rezultatele maturării din p. 27–28, dar nu arată ce face boneta pentru stabilitate și pentru inițierea translației. Protecția față de degradare apare la p. 24."
+  },
+  {
+    "id": "banescu2015-c2-grila-19",
+    "trece": true,
+    "pica": [],
+    "motiv": "Deduce numărul de introni, aplică în direcția corectă raportul aproximativ de la p. 29 și explică de ce excizia intronilor predomină față de adăugirile la capete în exemplul dat (p. 28–29)."
+  },
+  {
+    "id": "banescu2015-c2-grila-21",
+    "trece": false,
+    "pica": [
+      1,
+      3,
+      4,
+      6
+    ],
+    "motiv": "Folosește distanța dintre exoni ca definiție suficientă pentru transmatisare (p. 30, fig. 4). Criteriul este proveniența din molecule de ARN distincte. Fără el studentul poate confunda omiterea unuia sau a mai multor exoni din același precursor cu unirea exonilor din precursori separați."
+  },
+  {
+    "id": "banescu2015-c2-grila-22",
+    "trece": true,
+    "pica": [],
+    "motiv": "Folosește selecția exonilor după țesut pentru a lega același precursor de două produse. Definește rolurile peptidului hipotalamic și distinge procesul de păstrarea tuturor exonilor și de unirea unor exoni din afara precursorului (p. 29–30)."
+  },
+  {
+    "id": "banescu2015-c2-grila-23",
+    "trece": false,
+    "pica": [
+      2,
+      6
+    ],
+    "motiv": "Explică defectul de matisare și de ce trisomia 21 este alt tip de anomalie, dar pentru variantele corecte lasă lista de la p. 31 drept unic criteriu de memorare. Nu leagă mecanismul de niciun exemplu din listă, așa că studentul care a omis boli corecte află cheia fără să afle motivul includerii lor."
+  },
+  {
+    "id": "banescu2015-c2-grila-24",
+    "trece": true,
+    "pica": [],
+    "motiv": "Calculează cele 64 de triplete și scade cei trei codoni stop. Separă totalul tripletelor, codonii sens, anticodonii și aminoacizii. Formula 4³ este corectă, în pofida formulei 3⁴ din scanul p. 33 (p. 32–33)."
+  },
+  {
+    "id": "banescu2015-c2-grila-25",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "Spune fără calificare că un codon înseamnă mereu același aminoacid. La p. 33 sunt și trei codoni stop, iar atribuirea codonilor sens se înțelege în cadrul unui anumit cod genetic. Explicația recunoaște excepția mitocondrială abia în capcană."
+  },
+  {
+    "id": "banescu2015-c2-grila-26",
+    "trece": false,
+    "pica": [
+      1,
+      6
+    ],
+    "motiv": "Formulează decalarea cadrului ca efect al adăugării sau pierderii de nucleotide fără să spună că numărul lor trebuie să fie diferit de un multiplu de trei. P. 34 discută cazul unui singur nucleotid. În exemplu rămâne aceeași secvență de aminoacizi, iar formularea că proteina nu se schimbă trece dincolo de ce stabilește codul genetic (p. 33–34)."
+  },
+  {
+    "id": "banescu2015-c2-grila-27",
+    "trece": false,
+    "pica": [
+      1,
+      2
+    ],
+    "motiv": "Omite din definiția poliribozomului condiția explicită de la p. 34 ca mai mulți ribozomi să traducă simultan același ARNm. Pentru 40S repetă locul de fixare, fără să îl lege de rolul subunității mici la inițiere (p. 34, 36)."
+  },
+  {
+    "id": "banescu2015-c2-grila-28",
+    "trece": true,
+    "pica": [],
+    "motiv": "Leagă energia, cuplarea la ARNt și verificarea perechii aminoacid–ARNt. Deosebește grupările –COOH și –NH₂ și funcția sintetazei de cea a peptidil-transferazei (p. 35–36)."
+  },
+  {
+    "id": "banescu2015-c2-grila-29",
+    "trece": true,
+    "pica": [],
+    "motiv": "Urmărește ce poartă fiecare ARNt înainte și după translocare și explică de ce se eliberează A. Sensul spre 3′ este cel de la p. 34. Scanul p. 37 confirmă că 3′→5′ din acel paragraf este o inversare tipărită pe care explicația o evită."
+  },
+  {
+    "id": "banescu2015-c2-grila-30",
+    "trece": false,
+    "pica": [
+      1,
+      6
+    ],
+    "motiv": "Condensează clivarea care eliberează peptidul și dezasamblarea aparatului într-un singur efect al RF, așa cum le alătură p. 37. Factorul de eliberare recunoaște codonul stop și participă la desprinderea peptidului. Separarea subunităților cere factori de reciclare, distincție necesară aici pentru a explica separat cele două variante corecte."
+  },
+  {
+    "id": "banescu2015-c2-grila-31",
+    "trece": false,
+    "pica": [
+      2
+    ],
+    "motiv": "Explică rolul șaperonilor și al semnalelor, dar la insulină repetă doar că precursorul este mai mare. P. 44 oferă un exemplu de secvență îndepărtată care ar putea lega clivarea de maturare (p. 37–38, 44)."
+  },
+  {
+    "id": "banescu2015-c2-grila-32",
+    "trece": false,
+    "pica": [
+      3
+    ],
+    "motiv": "Definește reglarea pretranscripțională și epigenetica, însă pentru tetrada G spune doar că ADN-ul se pliază. Nu precizează ce reprezintă tetrada de guanine, termenul de care depinde exemplul din p. 38."
+  },
+  {
+    "id": "banescu2015-c2-grila-33",
+    "trece": true,
+    "pica": [],
+    "motiv": "Leagă acetilarea de accesibilitatea ADN-ului și indică poziția modificării pe H3 drept criteriu pentru efectul metilării. Explică și de ce formulările absolute despre efectul metilării sunt greșite (p. 39)."
+  },
+  {
+    "id": "banescu2015-c2-grila-34",
+    "trece": false,
+    "pica": [
+      1,
+      3
+    ],
+    "motiv": "Prezintă formularea de la p. 39 despre ADN-demetilază ca îndepărtare directă a grupărilor metil. La mamifere, demetilarea activă poate implica oxidarea 5-metilcitozinei și repararea ADN-ului. CpG rămâne ambiguu ca pereche de baze, fără să se spună că este un dinucleotid pe aceeași catenă."
+  },
+  {
+    "id": "banescu2015-c2-grila-35",
+    "trece": false,
+    "pica": [
+      1,
+      2
+    ],
+    "motiv": "Face din compensarea dozajului afirmația că fiecare celulă feminină are exact un X activ, mai largă decât exemplul de la p. 40. Pentru IGF2/H19 pune din nou în perechi părintele și produsul, dar nu explică ce legătură are activatorul comun cu expresia dependentă de originea parentală (p. 40–41)."
+  },
+  {
+    "id": "banescu2015-c2-grila-36",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "La p. 31 perturbarea matisării poate determina bolile date ca distractori. Capcana le prezintă direct ca boli prin defect de matisare, generalizând etiologia. Distincția dintre mecanismul reținut pentru examen și exemplul DUX4 de la p. 41 este explicită."
+  },
+  {
+    "id": "banescu2015-c2-grila-37",
+    "trece": true,
+    "pica": [],
+    "motiv": "Folosește conformația ca regulă de recunoaștere și precizează cum se disting legătura tip buclă de răsucire și recunoașterea ADN-ului de legarea partenerilor reglatori. Asocierile sunt conforme tabelului III de la p. 42."
+  },
+  {
+    "id": "banescu2015-c2-grila-38",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "Prezintă ca regulă biologică frecvența C→U sau U→C din p. 43, fără delimitarea de forma de examen. La om tipul predominant de editare a ARN-ului este A→I."
+  },
+  {
+    "id": "banescu2015-c2-grila-39",
+    "trece": false,
+    "pica": [
+      1,
+      2,
+      6
+    ],
+    "motiv": "Deduce reglarea la translație doar din transcripția neschimbată și din cantitatea diferită de proteină (p. 43). Aceleași observații sunt compatibile cu schimbarea stabilității ARNm, mecanismul menționat chiar în explicație pentru receptorul transferinei. Nota cu feritina nu rezolvă contradicția dintre justificare și mecanism."
+  },
+  {
+    "id": "banescu2015-c2-grila-40",
+    "trece": true,
+    "pica": [],
+    "motiv": "Folosește grupa transferată și tipul de reziduu pentru a diferenția reacțiile. Asocierile cu lizina, glutamatul și derivații colagenului corespund tabelului IV (p. 44)."
+  },
+  {
+    "id": "banescu2015-c2-grila-41",
+    "trece": true,
+    "pica": [],
+    "motiv": "Identifică segmentul de la începutul precursorului prin funcția lui în dirijare, apoi prin intervalul și lungimea confirmate în tabelul IV. Acest criteriu exclude intervalele deplasate sau trunchiate (p. 44)."
+  },
+  {
+    "id": "banescu2015-c2-grila-43",
+    "trece": true,
+    "pica": [],
+    "motiv": "Urmărește blocajul pas cu pas și localizează separat etapele invocate de distractori, conform explicațiilor de translație de la p. 35–37."
+  }
+]
