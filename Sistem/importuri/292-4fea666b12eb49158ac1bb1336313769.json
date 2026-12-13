@@ -1,0 +1,2004 @@
+{
+  "format": 2,
+  "id": "4fea666b12eb49158ac1bb1336313769",
+  "sqlite": null,
+  "fisiere": {
+    "registru_apis.json": [
+      [
+        [
+          "elemente",
+          "t:regiunea pseudoautozomala"
+        ],
+        {
+          "id": "t:regiunea pseudoautozomala",
+          "element": "regiunea pseudoautozomală",
+          "tip": "termen",
+          "sens": "porțiunea scurtă pe care X și Y o au în comun (omoloagă); prin ea se unesc cap la cap în profaza I",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "descompunere": "pseudo- „fals” + autozom → „fals autozomală”",
+          "glosa": "capetele lui X și Y cu aceleași gene, care se împerechează ca autozomii",
+          "categorie": "regiune pe X și Y",
+          "definitie": "porțiunea scurtă pe care X și Y o au în comun (omoloagă); prin ea se unesc cap la cap în profaza I",
+          "ordine": 190,
+          "clasa": "material genetic",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:regiunea pseudoautozomala",
+          "element": "regiunea pseudoautozomală",
+          "tip": "termen",
+          "sens": "porțiunea scurtă pe care X și Y o au în comun (omoloagă); prin ea se unesc cap la cap în profaza I [lotul 21] În regiunea de pe brațele scurte discutată în curs, genele scapă inactivării cromozomului X. La 46,XY, copia omoloagă este pe Y, ceea ce permite transmiterea asemănătoare celei autozomale.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "descompunere": "pseudo- „fals” + autozom → „fals autozomală”",
+          "glosa": "capetele lui X și Y cu aceleași gene, care se împerechează ca autozomii",
+          "categorie": "regiune pe X și Y",
+          "definitie": "Porțiune comună cromozomilor X și Y, unde aceștia se pot împerechea în meioză și genele pot avea două copii active.",
+          "ordine": 190,
+          "clasa": "material genetic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#21",
+              "ordine": 1288,
+              "adaos": " [lotul 21] În regiunea de pe brațele scurte discutată în curs, genele scapă inactivării cromozomului X. La 46,XY, copia omoloagă este pe Y, ceea ce permite transmiterea asemănătoare celei autozomale.",
+              "sursa": "Bănescu 2015, pp. 69–70 (PDF 75–76) · banescu2015:c4:s1"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:gena supresoare tumorala"
+        ],
+        {
+          "id": "t:gena supresoare tumorala",
+          "element": "genă supresoare tumorală",
+          "tip": "notiune",
+          "sens": "Genă a cărei activitate reduce riscul apariției sau progresiei unei tumori. Cartea discută inactivarea ei în contextul situsurilor fragile.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#4",
+          "data": "2026-12-10",
+          "ordine": 491,
+          "sursa": "Pascanu 2005, p. 32 (PDF 35)",
+          "lexic": false,
+          "glosa": "genă care limitează dezvoltarea tumorilor",
+          "definitie": "Segment de ADN a cărui activitate frânează dezvoltarea tumorilor, de exemplu prin controlul proliferării celulare.",
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN"
+        },
+        {
+          "id": "t:gena supresoare tumorala",
+          "element": "genă supresoare tumorală",
+          "tip": "notiune",
+          "sens": "Genă a cărei activitate reduce riscul apariției sau progresiei unei tumori. Cartea discută inactivarea ei în contextul situsurilor fragile. [lotul 21] În tumori, hipermetilarea promotorului poate reduce expresia acestei gene. Cursul exemplifică prin BRCA1 și APC.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#4",
+          "data": "2026-12-10",
+          "ordine": 491,
+          "sursa": "Pascanu 2005, p. 32 (PDF 35)",
+          "lexic": false,
+          "glosa": "genă care limitează dezvoltarea tumorilor",
+          "definitie": "Segment de ADN a cărui activitate frânează dezvoltarea tumorilor, de exemplu prin controlul proliferării celulare.",
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#21",
+              "ordine": 1324,
+              "adaos": " [lotul 21] În tumori, hipermetilarea promotorului poate reduce expresia acestei gene. Cursul exemplifică prin BRCA1 și APC.",
+              "sursa": "Bănescu 2015, p. 73 (PDF 79) · banescu2015:c4:s3"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sindromul beckwith-wiedemann"
+        ],
+        {
+          "id": "t:sindromul beckwith-wiedemann",
+          "element": "sindromul Beckwith-Wiedemann",
+          "tip": "notiune",
+          "sens": "Sindrom de creștere excesivă care poate intra în diagnosticul diferențial al sindromului Down.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#5",
+          "data": "2026-12-10",
+          "ordine": 541,
+          "origine": "John Bruce Beckwith și Hans-Rudolf Wiedemann, medicii ale căror descrieri au dat numele sindromului.",
+          "sursa": "Pascanu 2005, p. 46 (PDF 49)",
+          "glosa": "creștere excesivă cu limbă mare",
+          "definitie": "Tulburare de creștere excesivă cu debut precoce, frecvent însoțită de limbă mărită și anomalii ale peretelui abdominal.",
+          "clasa": "boală și sindrom",
+          "categorie": "sindrom de dezvoltare"
+        },
+        {
+          "id": "t:sindromul beckwith-wiedemann",
+          "element": "sindromul Beckwith-Wiedemann",
+          "tip": "notiune",
+          "sens": "Sindrom de creștere excesivă care poate intra în diagnosticul diferențial al sindromului Down. [lotul 21] Triada din curs cuprinde omfalocel, creștere excesivă și macroglosie. Sunt implicate domeniile de amprentare de la 11p15.5. Creșterea excesivă se poate asocia cu exprimarea ambelor alele IGF2, iar riscul tumoral și cel de recurență variază cu defectul molecular.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#5",
+          "data": "2026-12-10",
+          "ordine": 541,
+          "origine": "John Bruce Beckwith și Hans-Rudolf Wiedemann, medicii ale căror descrieri au dat numele sindromului.",
+          "sursa": "Pascanu 2005, p. 46 (PDF 49)",
+          "glosa": "Creștere excesivă, limbă mare și omfalocel",
+          "definitie": "Tulburare de amprentare asociată cu creștere excesivă, mărirea limbii, defect congenital al peretelui abdominal și risc de tumori embrionare.",
+          "clasa": "boală și sindrom",
+          "categorie": "sindrom de dezvoltare",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#21",
+              "ordine": 1335,
+              "adaos": " [lotul 21] Triada din curs cuprinde omfalocel, creștere excesivă și macroglosie. Sunt implicate domeniile de amprentare de la 11p15.5. Creșterea excesivă se poate asocia cu exprimarea ambelor alele IGF2, iar riscul tumoral și cel de recurență variază cu defectul molecular.",
+              "sursa": "Bănescu 2015, pp. 77–80 (PDF 83–86) · banescu2015:c4:s3"
+            }
+          ],
+          "sinonime": [
+            "sindrom Beckwith–Wiedemann",
+            "SBW",
+            "BWS"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sindrom prader–willi"
+        ],
+        {
+          "id": "t:sindrom prader–willi",
+          "element": "sindrom Prader–Willi",
+          "tip": "notiune",
+          "sens": "Tulburare de amprentare care apare prin absența expresiei unor gene de origine paternă, cu hipotonie precoce și obezitate ulterioară. [lotul 19] Capitolul semnalează pierderea copiilor active ale grupului patern SNORD116, care produce ARN nucleolar mic, ca una dintre căile de apariție a tabloului clinic.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#7",
+          "data": "2026-12-10",
+          "ordine": 606,
+          "sursa": "Pașcanu, Csép și Mureșan (2005), p. 73 (PDF 76)",
+          "glosa": "hipotonie neonatală urmată de hiperfagie",
+          "definitie": "Tulburare de amprentare care apare prin absența expresiei unor gene de origine paternă, cu hipotonie precoce și obezitate ulterioară.",
+          "clasa": "boală și sindrom",
+          "categorie": "Citogenetică",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1188,
+              "adaos": " [lotul 19] Capitolul semnalează pierderea copiilor active ale grupului patern SNORD116, care produce ARN nucleolar mic, ca una dintre căile de apariție a tabloului clinic.",
+              "sursa": "Bănescu 2015, p. 52 (PDF 58) [banescu2015:c3:s1]"
+            }
+          ]
+        },
+        {
+          "id": "t:sindrom prader–willi",
+          "element": "sindrom Prader–Willi",
+          "tip": "notiune",
+          "sens": "Tulburare de amprentare care apare prin absența expresiei unor gene de origine paternă, cu hipotonie precoce și obezitate ulterioară. [lotul 19] Capitolul semnalează pierderea copiilor active ale grupului patern SNORD116, care produce ARN nucleolar mic, ca una dintre căile de apariție a tabloului clinic. [lotul 21] În regiunea 15q11–q13, pierderea contribuției paterne poate rezulta dintr-o deleție paternă, disomie uniparentală maternă sau defect al centrului de amprentare. După dificultățile de alimentare din perioada neonatală, hiperfagia poate duce la obezitate în copilărie.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#7",
+          "data": "2026-12-10",
+          "ordine": 606,
+          "sursa": "Pașcanu, Csép și Mureșan (2005), p. 73 (PDF 76)",
+          "glosa": "hipotonie neonatală urmată de hiperfagie",
+          "definitie": "Tulburare de amprentare care apare prin absența expresiei unor gene de origine paternă, cu hipotonie precoce și obezitate ulterioară.",
+          "clasa": "boală și sindrom",
+          "categorie": "Citogenetică",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1188,
+              "adaos": " [lotul 19] Capitolul semnalează pierderea copiilor active ale grupului patern SNORD116, care produce ARN nucleolar mic, ca una dintre căile de apariție a tabloului clinic.",
+              "sursa": "Bănescu 2015, p. 52 (PDF 58) [banescu2015:c3:s1]"
+            },
+            {
+              "lot": "Genetică medicală#21",
+              "ordine": 1327,
+              "adaos": " [lotul 21] În regiunea 15q11–q13, pierderea contribuției paterne poate rezulta dintr-o deleție paternă, disomie uniparentală maternă sau defect al centrului de amprentare. După dificultățile de alimentare din perioada neonatală, hiperfagia poate duce la obezitate în copilărie.",
+              "sursa": "Bănescu 2015, pp. 73–76 (PDF 79–82) · banescu2015:c4:s3"
+            }
+          ],
+          "forma_lunga": "sindromul Prader–Willi",
+          "sinonime": [
+            "sindromul Prader-Willi",
+            "sindrom Prader-Willi",
+            "SPW",
+            "PWS"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sindrom angelman"
+        ],
+        {
+          "id": "t:sindrom angelman",
+          "element": "sindrom Angelman",
+          "tip": "notiune",
+          "sens": "Tulburare de amprentare prin pierderea contribuției materne funcționale, asociată cu ataxie și afectare severă a limbajului.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#7",
+          "data": "2026-12-10",
+          "ordine": 607,
+          "sursa": "Pașcanu, Csép și Mureșan (2005), p. 73 (PDF 76)",
+          "glosa": "ataxie și episoade de râs",
+          "definitie": "Tulburare de amprentare prin pierderea contribuției materne funcționale, asociată cu ataxie și afectare severă a limbajului.",
+          "clasa": "boală și sindrom",
+          "categorie": "Citogenetică"
+        },
+        {
+          "id": "t:sindrom angelman",
+          "element": "sindrom Angelman",
+          "tip": "notiune",
+          "sens": "Tulburare de amprentare prin pierderea contribuției materne funcționale, asociată cu ataxie și afectare severă a limbajului. [lotul 21] În regiunea 15q11–q13, deleția relevantă este maternă, iar disomia uniparentală este paternă. Alte mecanisme sunt defectele centrului de amprentare și variantele UBE3A. Analiza metilării și secvențierea UBE3A investighează mecanisme diferite.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#7",
+          "data": "2026-12-10",
+          "ordine": 607,
+          "sursa": "Pașcanu, Csép și Mureșan (2005), p. 73 (PDF 76)",
+          "glosa": "ataxie și episoade de râs",
+          "definitie": "Tulburare de amprentare prin pierderea contribuției materne funcționale, asociată cu ataxie și afectare severă a limbajului.",
+          "clasa": "boală și sindrom",
+          "categorie": "Citogenetică",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#21",
+              "ordine": 1338,
+              "adaos": " [lotul 21] În regiunea 15q11–q13, deleția relevantă este maternă, iar disomia uniparentală este paternă. Alte mecanisme sunt defectele centrului de amprentare și variantele UBE3A. Analiza metilării și secvențierea UBE3A investighează mecanisme diferite.",
+              "sursa": "Bănescu 2015, pp. 80–82 (PDF 86–88) · banescu2015:c4:s3"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ipoteza lyon"
+        ],
+        {
+          "id": "t:ipoteza lyon",
+          "element": "ipoteza Lyon",
+          "tip": "notiune",
+          "sens": "Model formulat în 1961 conform căruia unul dintre cei doi cromozomi X la femeile 46,XX se inactivează total, precoce, întâmplător, independent și definitiv. [lotul 15] inactivarea se produce în perioada embrionară; X-ul inactivat e în unele celule cel patern, în altele cel matern, deci femeia e un mozaic pentru genele de pe cromozomul X",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#9",
+          "data": "2026-12-11",
+          "ordine": 650,
+          "sursa": "Pașcanu 2005, p. 89",
+          "glosa": "principiul inactivării aleatorii a unui gonozom X",
+          "definitie": "Principiu genetic ce explică egalizarea dozei genice la femei prin oprirea precoce, aleatorie, independentă și ireversibilă a unui gonozom X.",
+          "clasa": "noțiune și mărime",
+          "categorie": "Citogenetică",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 923,
+              "adaos": " [lotul 15] inactivarea se produce în perioada embrionară; X-ul inactivat e în unele celule cel patern, în altele cel matern, deci femeia e un mozaic pentru genele de pe cromozomul X",
+              "sursa": "Bănescu 2015, p. 14 (PDF 20)"
+            }
+          ]
+        },
+        {
+          "id": "t:ipoteza lyon",
+          "element": "ipoteza Lyon",
+          "tip": "notiune",
+          "sens": "Model formulat în 1961 conform căruia unul dintre cei doi cromozomi X la femeile 46,XX se inactivează total, precoce, întâmplător, independent și definitiv. [lotul 15] inactivarea se produce în perioada embrionară; X-ul inactivat e în unele celule cel patern, în altele cel matern, deci femeia e un mozaic pentru genele de pe cromozomul X [lotul 21] Starea de inactivare a cromozomului X se păstrează la diviziunile celulelor somatice. În linia germinală feminină, cromozomul inactiv este reactivat.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#9",
+          "data": "2026-12-11",
+          "ordine": 650,
+          "sursa": "Pașcanu 2005, p. 89",
+          "glosa": "Modelul inactivării aleatorii a unui X",
+          "definitie": "Modelul explică de ce un cromozom X este redus la tăcere devreme în fiecare celulă, cu alegere între exemplarele matern și patern.",
+          "clasa": "noțiune și mărime",
+          "categorie": "Citogenetică",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 923,
+              "adaos": " [lotul 15] inactivarea se produce în perioada embrionară; X-ul inactivat e în unele celule cel patern, în altele cel matern, deci femeia e un mozaic pentru genele de pe cromozomul X",
+              "sursa": "Bănescu 2015, p. 14 (PDF 20)"
+            },
+            {
+              "lot": "Genetică medicală#21",
+              "ordine": 1284,
+              "adaos": " [lotul 21] Starea de inactivare a cromozomului X se păstrează la diviziunile celulelor somatice. În linia germinală feminină, cromozomul inactiv este reactivat.",
+              "sursa": "Bănescu 2015, p. 69 (PDF 75) · banescu2015:c4:s1"
+            }
+          ],
+          "origine": "După Mary Lyon, geneticiană britanică."
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:afp"
+        ],
+        {
+          "id": "t:afp",
+          "element": "AFP",
+          "tip": "termen",
+          "sens": "Abreviere pentru alfa-fetoproteină, marker biochimic fetal inclus în triplul test și dozat în lichidul amniotic.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#13",
+          "data": "2026-12-11",
+          "ordine": 764,
+          "forma_lunga": "alfa-fetoproteină",
+          "sursa": "Pașcanu 2005, p. 149",
+          "glosa": "glicoglobulină dozată în triajul sarcinii",
+          "definitie": "Abreviere a glicoglobulinei sintetizate intrauterin, dozate în serul matern sau lichidul amniotic în evaluarea sarcinii.",
+          "clasa": "substanță endogenă",
+          "categorie": "Diagnostic prenatal"
+        },
+        {
+          "id": "t:afp",
+          "element": "AFP",
+          "tip": "termen",
+          "sens": "Abreviere pentru alfa-fetoproteină, marker biochimic fetal inclus în triplul test și dozat în lichidul amniotic. [lotul 21] În sindromul Beckwith-Wiedemann, capitolul menționează dozarea periodică în cadrul supravegherii tumorale.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#13",
+          "data": "2026-12-11",
+          "ordine": 764,
+          "forma_lunga": "alfa-fetoproteină",
+          "sursa": "Pașcanu 2005, p. 149",
+          "glosa": "glicoglobulină dozată în triajul sarcinii",
+          "definitie": "Proteină produsă în dezvoltarea fetală, a cărei concentrație este folosită în screeningul prenatal și la supravegherea anumitor tumori.",
+          "clasa": "substanță endogenă",
+          "categorie": "Diagnostic prenatal",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#21",
+              "ordine": 1336,
+              "adaos": " [lotul 21] În sindromul Beckwith-Wiedemann, capitolul menționează dozarea periodică în cadrul supravegherii tumorale.",
+              "sursa": "Bănescu 2015, p. 79 (PDF 85) · banescu2015:c4:s3"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:compensare de doza"
+        ],
+        {
+          "id": "t:compensare de doza",
+          "element": "compensare de doză",
+          "tip": "notiune",
+          "sens": "inactivarea totală a unuia dintre cei doi cromozomi X, în toate celulele organismului feminin, ca doza genelor de pe X să fie aceeași la cele două sexe; e necesară fiindcă X are multe gene, iar Y puține",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 922,
+          "sursa": "Bănescu 2015, pp. 14–15 (PDF 20–21)",
+          "lexic": false,
+          "clasa": "proces normal",
+          "categorie": "reglare a dozei genice"
+        },
+        {
+          "id": "t:compensare de doza",
+          "element": "compensare de doză",
+          "tip": "notiune",
+          "sens": "inactivarea totală a unuia dintre cei doi cromozomi X, în toate celulele organismului feminin, ca doza genelor de pe X să fie aceeași la cele două sexe; e necesară fiindcă X are multe gene, iar Y puține [lotul 21] Unele gene scapă inactivării. În regiunea comună a brațelor scurte X și Y, cursul descrie două copii active ale genelor la ambele sexe.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 922,
+          "sursa": "Bănescu 2015, pp. 14–15 (PDF 20–21)",
+          "lexic": false,
+          "clasa": "proces normal",
+          "categorie": "reglare a dozei genice",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#21",
+              "ordine": 1286,
+              "adaos": " [lotul 21] Unele gene scapă inactivării. În regiunea comună a brațelor scurte X și Y, cursul descrie două copii active ale genelor la ambele sexe.",
+              "sursa": "Bănescu 2015, pp. 69–70 (PDF 75–76) · banescu2015:c4:s1"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:epigenetica"
+        ],
+        {
+          "id": "t:epigenetica",
+          "element": "epigenetică",
+          "tip": "termen",
+          "sens": "Studiul modificărilor în activitatea genelor care se pot menține prin diviziune fără o schimbare a secvenței ADN, de exemplu prin modificarea cromatinei.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1098,
+          "descompunere": "epi- „peste, în plus față de” + genetică „studiul eredității” → „mecanisme suprapuse informației genetice”",
+          "sursa": "Bănescu 2015, pp. 38–39 (PDF 44–45) · banescu2015:c2:s6",
+          "glosa": "reglare de durată fără schimbarea secvenței ADN",
+          "definitie": "Studiul stărilor de activitate a genelor care se pot păstra după diviziune fără schimbarea ordinii nucleotidelor.",
+          "clasa": "noțiune și mărime",
+          "categorie": "disciplină"
+        },
+        {
+          "id": "t:epigenetica",
+          "element": "epigenetică",
+          "tip": "termen",
+          "sens": "Studiul modificărilor în activitatea genelor care se pot menține prin diviziune fără o schimbare a secvenței ADN, de exemplu prin modificarea cromatinei. [lotul 21] Marcajele chimice pot fi reversibile și pot regla expresia genelor atât prin schimbarea accesibilității cromatinei, cât și prin atragerea altor proteine.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1098,
+          "descompunere": "epi- „peste, în plus față de” + genetică „studiul eredității” → „mecanisme suprapuse informației genetice”",
+          "sursa": "Bănescu 2015, pp. 38–39 (PDF 44–45) · banescu2015:c2:s6",
+          "glosa": "reglare de durată fără schimbarea secvenței ADN",
+          "definitie": "Studiul stărilor de activitate a genelor care se pot păstra după diviziune fără schimbarea ordinii nucleotidelor.",
+          "clasa": "noțiune și mărime",
+          "categorie": "disciplină",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#21",
+              "ordine": 1279,
+              "adaos": " [lotul 21] Marcajele chimice pot fi reversibile și pot regla expresia genelor atât prin schimbarea accesibilității cromatinei, cât și prin atragerea altor proteine.",
+              "sursa": "Bănescu 2015, pp. 67–68 (PDF 73–74) · banescu2015:c4:s1"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:adn-metiltransferaza"
+        ],
+        {
+          "id": "t:adn-metiltransferaza",
+          "element": "ADN-metiltransferază",
+          "tip": "termen",
+          "sens": "Enzimă care transferă grupări metil pe ADN; în contextul capitolului, la citozina din dinucleotidele CpG (citozină urmată de guanină).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1105,
+          "descompunere": "ADN „acid dezoxiribonucleic” + metil- „gruparea –CH₃” + transfer- „mutare” + -ază „enzimă” → „enzimă care transferă metil pe ADN”",
+          "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+          "lexic": false,
+          "glosa": "adaugă semne chimice de reprimare pe ADN",
+          "definitie": "Enzimă care depune marcaje formate din carbon și trei hidrogeni pe citozine, adesea în poziții învecinate cu guanine.",
+          "clasa": "substanță endogenă",
+          "categorie": "enzimă care modifică macromolecule"
+        },
+        {
+          "id": "t:adn-metiltransferaza",
+          "element": "ADN-metiltransferază",
+          "tip": "termen",
+          "sens": "Enzimă care transferă grupări metil pe ADN; în contextul capitolului, la citozina din dinucleotidele CpG (citozină urmată de guanină). [lotul 21] În curs, DNMT este abrevierea familiei. Unele enzime păstrează modelul de metilare după replicarea ADN-ului, iar altele stabilesc un model nou.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1105,
+          "descompunere": "ADN „acid dezoxiribonucleic” + metil- „gruparea –CH₃” + transfer- „mutare” + -ază „enzimă” → „enzimă care transferă metil pe ADN”",
+          "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+          "lexic": false,
+          "glosa": "adaugă semne chimice de reprimare pe ADN",
+          "definitie": "Enzimă care depune marcaje formate din carbon și trei hidrogeni pe citozine, adesea în poziții învecinate cu guanine.",
+          "clasa": "substanță endogenă",
+          "categorie": "enzimă care modifică macromolecule",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#21",
+              "ordine": 1276,
+              "adaos": " [lotul 21] În curs, DNMT este abrevierea familiei. Unele enzime păstrează modelul de metilare după replicarea ADN-ului, iar altele stabilesc un model nou.",
+              "sursa": "Bănescu 2015, p. 68 (PDF 74) · banescu2015:c4:s1"
+            }
+          ],
+          "forma_lunga": "DNA methyltransferase (engl.)",
+          "sinonime": [
+            "DNMT"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:metilarea adn-ului"
+        ],
+        {
+          "id": "t:metilarea adn-ului",
+          "element": "metilarea ADN-ului",
+          "tip": "notiune",
+          "sens": "Adăugarea grupărilor metil pe ADN, în capitol mai ales pe citozinele din CpG. Metilarea unui promotor se asociază frecvent cu reducerea transcripției. [lotul 19] În celulele somatice contribuie la împiedicarea exprimării elementelor transpozabile.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1120,
+          "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+          "lexic": false,
+          "glosa": "marcarea chimică a citozinelor din ADN",
+          "clasa": "proces normal",
+          "categorie": "reacție chimică",
+          "sinonime": [
+            "metilarea ADN"
+          ],
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1211,
+              "adaos": " [lotul 19] În celulele somatice contribuie la împiedicarea exprimării elementelor transpozabile.",
+              "sursa": "Bănescu 2015, p. 57 (PDF 63) [banescu2015:c3:s1]"
+            }
+          ]
+        },
+        {
+          "id": "t:metilarea adn-ului",
+          "element": "metilarea ADN-ului",
+          "tip": "notiune",
+          "sens": "Adăugarea grupărilor metil pe ADN, în capitol mai ales pe citozinele din CpG. Metilarea unui promotor se asociază frecvent cu reducerea transcripției. [lotul 19] În celulele somatice contribuie la împiedicarea exprimării elementelor transpozabile. [lotul 21] Modelul se transmite celulelor fiice prin refacerea marcajelor pe catena nouă în dreptul celor existente pe catena veche. Marcajele pot atrage proteine care modifică histonele, iar histonele modificate pot atrage metiltransferaze.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1120,
+          "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+          "lexic": false,
+          "glosa": "marcarea chimică a citozinelor din ADN",
+          "clasa": "proces normal",
+          "categorie": "reacție chimică",
+          "sinonime": [
+            "metilarea ADN"
+          ],
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1211,
+              "adaos": " [lotul 19] În celulele somatice contribuie la împiedicarea exprimării elementelor transpozabile.",
+              "sursa": "Bănescu 2015, p. 57 (PDF 63) [banescu2015:c3:s1]"
+            },
+            {
+              "lot": "Genetică medicală#21",
+              "ordine": 1320,
+              "adaos": " [lotul 21] Modelul se transmite celulelor fiice prin refacerea marcajelor pe catena nouă în dreptul celor existente pe catena veche. Marcajele pot atrage proteine care modifică histonele, iar histonele modificate pot atrage metiltransferaze.",
+              "sursa": "Bănescu 2015, p. 72 (PDF 78) · banescu2015:c4:s3"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:expresie monoalelica"
+        ],
+        {
+          "id": "t:expresie monoalelica",
+          "element": "expresie monoalelică",
+          "tip": "notiune",
+          "sens": "Într-o celulă, numai una dintre cele două alele este exprimată. Alegerea poate depinde de originea parentală sau poate fi independentă de aceasta.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1126,
+          "sursa": "Bănescu 2015, pp. 40–41 (PDF 46–47) · banescu2015:c2:s6",
+          "lexic": false,
+          "glosa": "expresia unei singure copii alelice",
+          "clasa": "proces normal",
+          "categorie": "reglare a dozei genice",
+          "sinonime": [
+            "excluzie alelică"
+          ]
+        },
+        {
+          "id": "t:expresie monoalelica",
+          "element": "expresie monoalelică",
+          "tip": "notiune",
+          "sens": "Într-o celulă, numai una dintre cele două alele este exprimată. Alegerea poate depinde de originea parentală sau poate fi independentă de aceasta. [lotul 21] Pentru unele gene amprentate, exprimarea unei singure alele se observă doar în anumite țesuturi sau etape ale dezvoltării.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1126,
+          "sursa": "Bănescu 2015, pp. 40–41 (PDF 46–47) · banescu2015:c2:s6",
+          "lexic": false,
+          "glosa": "expresia unei singure copii alelice",
+          "clasa": "proces normal",
+          "categorie": "reglare a dozei genice",
+          "sinonime": [
+            "excluzie alelică"
+          ],
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#21",
+              "ordine": 1300,
+              "adaos": " [lotul 21] Pentru unele gene amprentate, exprimarea unei singure alele se observă doar în anumite țesuturi sau etape ale dezvoltării.",
+              "sursa": "Bănescu 2015, pp. 71–72 (PDF 77–78) · banescu2015:c4:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:amprentare genomica"
+        ],
+        {
+          "id": "t:amprentare genomica",
+          "element": "amprentare genomică",
+          "tip": "notiune",
+          "sens": "Reglare epigenetică prin care originea maternă sau paternă a unei copii genice determină diferențe de expresie între alele.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1127,
+          "sursa": "Bănescu 2015, pp. 40–41 (PDF 46–47) · banescu2015:c2:s6",
+          "lexic": false,
+          "glosa": "activitatea alelei depinde de părintele de origine",
+          "clasa": "proces normal",
+          "categorie": "reglare a dozei genice",
+          "sinonime": [
+            "imprinting genomic",
+            "imprinting"
+          ]
+        },
+        {
+          "id": "t:amprentare genomica",
+          "element": "amprentare genomică",
+          "tip": "notiune",
+          "sens": "Reglare epigenetică prin care originea maternă sau paternă a unei copii genice determină diferențe de expresie între alele. [lotul 21] Marcajele persistă prin diviziunile celulare, iar în linia germinală pot fi șterse și refăcute pentru generația următoare. În exemplele cursului, metilarea CpG din promotori depinde de originea parentală.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1127,
+          "sursa": "Bănescu 2015, pp. 40–41 (PDF 46–47) · banescu2015:c2:s6",
+          "lexic": false,
+          "glosa": "activitatea alelei depinde de părintele de origine",
+          "clasa": "proces normal",
+          "categorie": "reglare a dozei genice",
+          "sinonime": [
+            "imprinting genomic",
+            "imprinting"
+          ],
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#21",
+              "ordine": 1293,
+              "adaos": " [lotul 21] Marcajele persistă prin diviziunile celulare, iar în linia germinală pot fi șterse și refăcute pentru generația următoare. În exemplele cursului, metilarea CpG din promotori depinde de originea parentală.",
+              "sursa": "Bănescu 2015, pp. 70–72 (PDF 76–78) · banescu2015:c4:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:histon-metiltransferaza"
+        ],
+        null,
+        {
+          "id": "t:histon-metiltransferaza",
+          "element": "histon-metiltransferază",
+          "tip": "termen",
+          "sens": "Enzimă care adaugă grupări metil unor histone.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1275,
+          "descompunere": "histonă „proteină a cromatinei” + metil- „grupare –CH₃” + transferază „enzimă care mută o grupare chimică” → „enzimă care transferă grupări metil pe histone”",
+          "sursa": "Bănescu 2015, p. 68 (PDF 74) · banescu2015:c4:s1",
+          "lexic": false,
+          "glosa": "Adaugă grupări metil pe proteinele cromatinei",
+          "definitie": "Enzimă care atașează grupări –CH₃ unor proteine din jurul cărora se înfășoară ADN-ul.",
+          "clasa": "substanță endogenă",
+          "categorie": "enzimă care modifică macromolecule"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:histon-acetiltransferaza (hat)"
+        ],
+        null,
+        {
+          "id": "t:histon-acetiltransferaza (hat)",
+          "element": "histon-acetiltransferază (HAT)",
+          "tip": "termen",
+          "sens": "Enzimă care adaugă grupări acetil histonelor, favorizând desfacerea cromatinei și accesul pentru transcripție.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1277,
+          "origine": "engl. histone acetyltransferase",
+          "descompunere": "histonă „proteină a cromatinei” + acetil- „grupare –COCH₃” + transferază „enzimă care mută o grupare chimică” → „enzimă care transferă grupări acetil pe histone”",
+          "sursa": "Bănescu 2015, p. 68 (PDF 74) · banescu2015:c4:s1",
+          "glosa": "Desface cromatina prin adăugarea unui marcaj chimic",
+          "definitie": "Enzimă care atașează grupări –COCH₃ proteinelor din jurul cărora se înfășoară ADN-ul, ceea ce favorizează accesul pentru transcripție.",
+          "clasa": "substanță endogenă",
+          "categorie": "enzimă care modifică macromolecule",
+          "forma_lunga": "histone acetyltransferase (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:histon-deacetilaza (hdac)"
+        ],
+        null,
+        {
+          "id": "t:histon-deacetilaza (hdac)",
+          "element": "histon-deacetilază (HDAC)",
+          "tip": "termen",
+          "sens": "Enzimă care îndepărtează grupări acetil de pe histone, favorizând compactarea cromatinei și reducerea transcripției.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1278,
+          "origine": "engl. histone deacetylase",
+          "descompunere": "histonă „proteină a cromatinei” + de- „îndepărtare” + acetil- „grupare –COCH₃” + -ază „enzimă” → „enzimă care îndepărtează grupări acetil de pe histone”",
+          "sursa": "Bănescu 2015, p. 68 (PDF 74) · banescu2015:c4:s1",
+          "glosa": "Îndepărtează grupări acetil și compactează cromatina",
+          "definitie": "Enzimă care desprinde grupările –COCH₃ de pe proteinele de împachetare a ADN-ului și reduce accesul pentru transcripție.",
+          "clasa": "substanță endogenă",
+          "categorie": "enzimă care modifică macromolecule",
+          "forma_lunga": "histone deacetylase (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ptms"
+        ],
+        null,
+        {
+          "id": "t:ptms",
+          "element": "PTMs",
+          "tip": "notiune",
+          "sens": "Modificări chimice ale unei proteine după sinteză. În capitol, modificările histonelor schimbă accesibilitatea cromatinei sau atrag proteine care reglează transcripția.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1280,
+          "origine": "engl. post-translational modifications",
+          "sursa": "Bănescu 2015, pp. 67–68 (PDF 73–74) · banescu2015:c4:s1",
+          "glosa": "Schimbări chimice ale proteinelor după sinteză",
+          "definitie": "Adăugarea sau îndepărtarea unor grupări chimice de pe proteine după ce lanțul lor a fost sintetizat.",
+          "clasa": "proces normal",
+          "categorie": "nivel de reglare a expresiei",
+          "forma_lunga": "post-translational modifications (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:western blot"
+        ],
+        null,
+        {
+          "id": "t:western blot",
+          "element": "Western blot",
+          "tip": "notiune",
+          "sens": "Metodă care separă proteinele și le identifică pe o membrană cu anticorpi. Cursul o folosește ca exemplu de analiză a modificărilor histonelor.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1281,
+          "sursa": "Bănescu 2015, p. 68 (PDF 74) · banescu2015:c4:s1",
+          "glosa": "Detectarea proteinelor pe membrană cu anticorpi",
+          "definitie": "Tehnică prin care proteinele separate sunt transferate pe o membrană și identificate cu anticorpi specifici.",
+          "clasa": "metodă",
+          "categorie": "tehnică moleculară",
+          "sinonime": [
+            "Western blotting",
+            "imunoblot"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:dnmt1"
+        ],
+        null,
+        {
+          "id": "t:dnmt1",
+          "element": "DNMT1",
+          "tip": "notiune",
+          "sens": "ADN-metiltransferaza care menține modelul de metilare după replicare, adăugând marcaje pe catena nouă în dreptul celor existente.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1282,
+          "origine": "engl. DNA methyltransferase 1",
+          "sursa": "Bănescu 2015, p. 68 (PDF 74) · banescu2015:c4:s1",
+          "glosa": "Copiază marcajele de pe catena veche",
+          "definitie": "Enzimă care restabilește după replicare marcajele de pe ADN prin copierea lor pe catena nouă.",
+          "clasa": "substanță endogenă",
+          "categorie": "enzimă care modifică macromolecule",
+          "forma_lunga": "DNA methyltransferase 1 (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:dnmt3"
+        ],
+        null,
+        {
+          "id": "t:dnmt3",
+          "element": "DNMT3",
+          "tip": "notiune",
+          "sens": "Grup de ADN-metiltransferaze care stabilesc un model nou de metilare a ADN-ului.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1283,
+          "origine": "engl. DNA methyltransferase 3",
+          "sursa": "Bănescu 2015, p. 68 (PDF 74) · banescu2015:c4:s1",
+          "glosa": "Stabilește tipare noi de metilare",
+          "definitie": "Grup de enzime care adaugă marcaje metil pe ADN fără a avea nevoie de un model anterior.",
+          "clasa": "substanță endogenă",
+          "categorie": "enzimă care modifică macromolecule",
+          "forma_lunga": "DNA methyltransferase 3 (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:inactivarea cromozomului x"
+        ],
+        null,
+        {
+          "id": "t:inactivarea cromozomului x",
+          "element": "inactivarea cromozomului X",
+          "tip": "notiune",
+          "sens": "Reducere la tăcere a majorității genelor de pe unul dintre cromozomii X în dezvoltarea embrionară. Fenomenul este numit și lyonizare.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1285,
+          "origine": "Eponimul „lyonizare” vine de la Mary Lyon, geneticiană britanică; ea a formulat ipoteza inactivării aleatorii.",
+          "sursa": "Bănescu 2015, p. 69 (PDF 75) · banescu2015:c4:s1",
+          "lexic": false,
+          "clasa": "proces normal",
+          "categorie": "reglare a dozei genice",
+          "sinonime": [
+            "lyonizare",
+            "lionizare"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:xist"
+        ],
+        null,
+        {
+          "id": "t:xist",
+          "element": "XIST",
+          "tip": "notiune",
+          "sens": "Genă de pe brațul lung al cromozomului X, exprimată de pe exemplarul inactiv. ARN-ul necodant produs se răspândește de-a lungul aceluiași cromozom și contribuie la reducerea la tăcere a genelor sale.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1287,
+          "origine": "engl. X inactive specific transcript (în curs: X inactivation specific transcript)",
+          "sursa": "Bănescu 2015, p. 69 (PDF 75) · banescu2015:c4:s1",
+          "glosa": "Genă al cărei ARN acoperă X-ul inactiv",
+          "definitie": "Produce un ARN care se răspândește de-a lungul cromozomului X de pe care provine și contribuie la oprirea exprimării genelor sale.",
+          "clasa": "material genetic",
+          "categorie": "genă reglatoare",
+          "forma_lunga": "X inactive specific transcript (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:dnmt1 ↔ dnmt3"
+        ],
+        null,
+        {
+          "id": "c:dnmt1 ↔ dnmt3",
+          "element": "DNMT1 ↔ DNMT3",
+          "tip": "capcana",
+          "sens": "DNMT1 copiază marcaje de metilare existente după replicare. DNMT3 poate stabili marcaje noi pe ADN.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1289,
+          "sursa": "Bănescu 2015, p. 68 (PDF 74) · banescu2015:c4:s1"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:histon-acetiltransferaza (hat) ↔ histon-deacetilaza (hdac)"
+        ],
+        null,
+        {
+          "id": "c:histon-acetiltransferaza (hat) ↔ histon-deacetilaza (hdac)",
+          "element": "histon-acetiltransferază (HAT) ↔ histon-deacetilază (HDAC)",
+          "tip": "capcana",
+          "sens": "HAT adaugă grupări acetil și favorizează accesul la ADN. HDAC le îndepărtează și favorizează compactarea cromatinei.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1290,
+          "sursa": "Bănescu 2015, p. 68 (PDF 74) · banescu2015:c4:s1"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:southern blotting ↔ western blot"
+        ],
+        null,
+        {
+          "id": "c:southern blotting ↔ western blot",
+          "element": "Western blot ↔ Southern blotting",
+          "tip": "capcana",
+          "sens": "Western blot detectează proteine cu anticorpi. Southern blotting detectează secvențe de ADN cu sonde.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1291,
+          "sursa": "Bănescu 2015, p. 68 (PDF 74) · banescu2015:c4:s1"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:arn antisens"
+        ],
+        null,
+        {
+          "id": "t:arn antisens",
+          "element": "ARN antisens",
+          "tip": "termen",
+          "sens": "ARN transcris de pe catena de ADN opusă celei folosite pentru transcrisul de referință. Poate influența exprimarea genei din aceeași regiune.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1292,
+          "descompunere": "ARN „acid ribonucleic” + anti- „opus” + sens „orientarea transcrisului de referință” → „transcris ARN în sens opus”",
+          "sursa": "Bănescu 2015, p. 72 (PDF 78) · banescu2015:c4:s2",
+          "glosa": "Transcris opus care poate regla o genă",
+          "definitie": "Moleculă transcrisă de pe catena opusă celei folosite pentru mesajul de referință, cu care poate fi complementară.",
+          "clasa": "material genetic",
+          "categorie": "tip de ARN funcțional",
+          "forma_lunga": "acid ribonucleic"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mlpa"
+        ],
+        null,
+        {
+          "id": "t:mlpa",
+          "element": "MLPA",
+          "tip": "notiune",
+          "sens": "Metodă care estimează numărul de copii ale mai multor secvențe de ADN prin lipirea unor sonde vecine și amplificarea lor simultană. Cursul o menționează în analiza amprentării.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1294,
+          "origine": "engl. multiplex ligation-dependent probe amplification",
+          "sursa": "Bănescu 2015, p. 71 (PDF 77) · banescu2015:c4:s2",
+          "glosa": "Măsoară simultan copii ale unor secvențe",
+          "definitie": "Estimează numărul de copii în mai multe ținte prin amplificarea simultană a sondelor care s-au unit pe secvențele respective.",
+          "clasa": "metodă",
+          "categorie": "tehnică moleculară",
+          "forma_lunga": "multiplex ligation-dependent probe amplification (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:snrpn"
+        ],
+        null,
+        {
+          "id": "t:snrpn",
+          "element": "SNRPN",
+          "tip": "notiune",
+          "sens": "Genă din regiunea 15q11–q13, asociată în tabelul IX cu sindromul Prader–Willi.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1295,
+          "origine": "engl. small nuclear ribonucleoprotein polypeptide N",
+          "sursa": "Bănescu 2015, p. 71 (PDF 77) · banescu2015:c4:s2",
+          "glosa": "Genă paternă din regiunea Prader–Willi",
+          "definitie": "Genă din regiunea implicată în sindromul Prader–Willi, exprimată în mod obișnuit de pe copia paternă.",
+          "clasa": "material genetic",
+          "categorie": "genă amprentată",
+          "forma_lunga": "small nuclear ribonucleoprotein polypeptide N (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ube3a"
+        ],
+        null,
+        {
+          "id": "t:ube3a",
+          "element": "UBE3A",
+          "tip": "notiune",
+          "sens": "Genă din regiunea 15q11–q13, asociată în tabelul IX cu sindromul Angelman.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1296,
+          "origine": "engl. ubiquitin protein ligase E3A",
+          "sursa": "Bănescu 2015, p. 71 (PDF 77) · banescu2015:c4:s2",
+          "glosa": "Genă maternă în neuroni, afectată în Angelman",
+          "definitie": "Genă implicată în sindromul Angelman, exprimată predominant de pe copia maternă în neuroni.",
+          "clasa": "material genetic",
+          "categorie": "genă amprentată",
+          "forma_lunga": "ubiquitin protein ligase E3A (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:kcnq1ot1"
+        ],
+        null,
+        {
+          "id": "t:kcnq1ot1",
+          "element": "KCNQ1OT1",
+          "tip": "notiune",
+          "sens": "Genă din regiunea 11p15.5, asociată în tabelul IX cu sindromul Beckwith-Wiedemann. Transcrisul ei reglează gene din vecinătate.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1297,
+          "origine": "engl. KCNQ1 opposite strand/antisense transcript 1",
+          "sursa": "Bănescu 2015, p. 71 (PDF 77) · banescu2015:c4:s2",
+          "glosa": "Genă pentru ARN reglator din regiunea Beckwith-Wiedemann",
+          "definitie": "Genă din regiunea Beckwith-Wiedemann al cărei ARN necodant poate reduce expresia genelor din vecinătate.",
+          "clasa": "material genetic",
+          "categorie": "genă amprentată",
+          "forma_lunga": "KCNQ1 opposite strand/antisense transcript 1 (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sindrom silver–russell"
+        ],
+        null,
+        {
+          "id": "t:sindrom silver–russell",
+          "element": "sindrom Silver–Russell",
+          "tip": "notiune",
+          "sens": "Sindrom de creștere insuficientă înainte și după naștere, asociat în tabelul IX cu defecte de amprentare.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1298,
+          "origine": "Eponim de la pediatrii Henry Silver și Alexander Russell.",
+          "sursa": "Bănescu 2015, p. 71 (PDF 77) · banescu2015:c4:s2",
+          "glosa": "Creștere redusă înainte și după naștere",
+          "definitie": "Tulburare de dezvoltare în care creșterea este redusă de la viața fetală, frecvent cu asimetrie corporală.",
+          "clasa": "boală și sindrom",
+          "categorie": "sindrom de dezvoltare",
+          "sinonime": [
+            "sindrom Russell–Silver",
+            "sindrom Silver-Russell"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:pseudohipoparatiroidism tip 1a (php1a)"
+        ],
+        null,
+        {
+          "id": "t:pseudohipoparatiroidism tip 1a (php1a)",
+          "element": "pseudohipoparatiroidism tip 1A (PHP1A)",
+          "tip": "notiune",
+          "sens": "Tulburare în care țesuturile răspund insuficient la hormonul paratiroidian. Tabelul IX o asociază cu gena GNAS, denumită GNAS1 în curs.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1299,
+          "origine": "engl. pseudohypoparathyroidism type 1A",
+          "sursa": "Bănescu 2015, p. 71 (PDF 77) · banescu2015:c4:s2",
+          "glosa": "Rezistență la hormonul paratiroidian, cu trăsături scheletice",
+          "definitie": "Tulburare ereditară în care țesuturile răspund slab la hormonul paratiroidian și apar trăsături precum statura mică și degetele scurte.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală endocrină",
+          "forma_lunga": "pseudohypoparathyroidism type 1A (engl.)",
+          "sinonime": [
+            "PHP1A"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:disomie uniparentala ↔ izodisomie globala"
+        ],
+        null,
+        {
+          "id": "c:disomie uniparentala ↔ izodisomie globala",
+          "element": "disomie uniparentală ↔ izodisomie globală",
+          "tip": "capcana",
+          "sens": "Disomia uniparentală privește o pereche sau un segment provenit de la un singur părinte. În izodisomia globală, întregul set diploid provine prin dublarea unui singur set parental.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1301,
+          "sursa": "Bănescu 2015, pp. 70–71 (PDF 76–77) · banescu2015:c4:s2"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "p:hemi-"
+        ],
+        null,
+        {
+          "id": "p:hemi-",
+          "element": "hemi-",
+          "tip": "parte",
+          "sens": "pe o jumătate sau pe una dintre cele două părți",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1302,
+          "subtip": "prefix",
+          "origine": "gr. hēmi- „jumătate”",
+          "sursa": "Bănescu 2015, pp. 72–77 (PDF 78–83) · banescu2015:c4:s3",
+          "glosa": "jumătate (gr.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "p:-megalie"
+        ],
+        null,
+        {
+          "id": "p:-megalie",
+          "element": "-megalie",
+          "tip": "parte",
+          "sens": "mărire peste normal a unui organ",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1303,
+          "subtip": "sufix",
+          "origine": "gr. mégas, megálou „mare”",
+          "sursa": "Bănescu 2015, pp. 77–78 (PDF 83–84) · banescu2015:c4:s3",
+          "glosa": "organ mărit peste normal"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "p:blast-"
+        ],
+        null,
+        {
+          "id": "p:blast-",
+          "element": "blast-",
+          "tip": "parte",
+          "sens": "celulă tânără, nediferențiată",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1304,
+          "subtip": "rădăcină",
+          "origine": "gr. blastós „mugure, lăstar”",
+          "sursa": "Bănescu 2015, pp. 77–79 (PDF 83–85) · banescu2015:c4:s3",
+          "glosa": "celulă tânără, încă nediferențiată"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:5-metilcitozina"
+        ],
+        null,
+        {
+          "id": "t:5-metilcitozina",
+          "element": "5-metilcitozină",
+          "tip": "termen",
+          "sens": "Citozină care poartă o grupare metil pe carbonul din poziția cinci. Gruparea este expusă în incizura mare a ADN-ului.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1305,
+          "descompunere": "5 „carbonul din poziția cinci” + metil- „grupare –CH₃” + citozină „bază azotată” → „citozină cu un metil pe carbonul din poziția cinci”",
+          "sursa": "Bănescu 2015, pp. 72–73 (PDF 78–79) · banescu2015:c4:s3",
+          "glosa": "Bază azotată care poartă un marcaj epigenetic",
+          "definitie": "Bază azotată obținută prin adăugarea grupării –CH₃ la carbonul cinci al bazei complementare guaninei.",
+          "clasa": "substanță endogenă",
+          "categorie": "bază azotată"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:adn hemimetilat"
+        ],
+        null,
+        {
+          "id": "t:adn hemimetilat",
+          "element": "ADN hemimetilat",
+          "tip": "termen",
+          "sens": "ADN în care un situs de pe catena veche își păstrează gruparea metil după replicare, iar situsul corespunzător de pe catena nouă este încă nemetilat.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1306,
+          "descompunere": "ADN „acid dezoxiribonucleic” + hemi- „jumătate” + metilat „purtător de grupări metil” → „ADN metilat pe o singură catenă”",
+          "sursa": "Bănescu 2015, p. 72 (PDF 78) · banescu2015:c4:s3",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "stare de metilare a ADN-ului",
+          "forma_lunga": "acid dezoxiribonucleic"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:hipermetilare"
+        ],
+        null,
+        {
+          "id": "t:hipermetilare",
+          "element": "hipermetilare",
+          "tip": "termen",
+          "sens": "Creșterea metilării ADN-ului într-o regiune față de tiparul obișnuit. La promotorul unei gene supresoare tumorale se poate asocia cu reducerea expresiei.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1307,
+          "descompunere": "hiper- „peste nivelul obișnuit” + metilare „adăugare de grupări metil” → „metilare crescută”",
+          "sursa": "Bănescu 2015, pp. 73–79 (PDF 79–85) · banescu2015:c4:s3",
+          "glosa": "Exces local de marcaje metil pe ADN",
+          "definitie": "Creșterea numărului de marcaje chimice de tip –CH₃ într-o regiune de ADN față de tiparul așteptat.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "modificare epigenetică anormală"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:hipometilare"
+        ],
+        null,
+        {
+          "id": "t:hipometilare",
+          "element": "hipometilare",
+          "tip": "termen",
+          "sens": "Scăderea metilării ADN-ului într-o regiune față de tiparul obișnuit. Cursul prezintă exemple de activare a unor gene în cancer și de defecte de amprentare.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1308,
+          "descompunere": "hipo- „sub nivelul obișnuit” + metilare „adăugare de grupări metil” → „metilare redusă”",
+          "sursa": "Bănescu 2015, pp. 73–79 (PDF 79–85) · banescu2015:c4:s3",
+          "glosa": "Pierdere de marcaje metil față de tipar",
+          "definitie": "Scăderea numărului de marcaje chimice –CH₃ pe o regiune unde acestea se găsesc în mod obișnuit.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "modificare epigenetică anormală"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:epimutatie"
+        ],
+        null,
+        {
+          "id": "t:epimutatie",
+          "element": "epimutație",
+          "tip": "termen",
+          "sens": "Modificare anormală a unui marcaj epigenetic care se poate păstra la diviziunea celulară fără o schimbare a secvenței de ADN.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1309,
+          "descompunere": "epi- „deasupra” + mutație „schimbare stabilă” → „schimbare stabilă a marcajelor de reglare de pe ADN”",
+          "sursa": "Bănescu 2015, p. 82 (PDF 88) · banescu2015:c4:s3",
+          "glosa": "Marcaj anormal păstrat la diviziune",
+          "definitie": "O schimbare persistentă a reglării genelor, produsă de marcaje chimice anormale care se transmit celulelor fiice fără schimbarea secvenței ADN.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "modificare epigenetică anormală"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:expresie bialelica"
+        ],
+        null,
+        {
+          "id": "t:expresie bialelica",
+          "element": "expresie bialelică",
+          "tip": "termen",
+          "sens": "Exprimarea ambelor alele ale aceleiași gene în aceeași celulă. Dacă în mod obișnuit este activă numai una, poate semnala un defect de amprentare.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1310,
+          "descompunere": "expresie „activitatea genei” + bi- „două” + alelic „care ține de alele” → „exprimarea ambelor alele”",
+          "sursa": "Bănescu 2015, p. 73 (PDF 79) · banescu2015:c4:s3",
+          "lexic": false,
+          "clasa": "proces normal",
+          "categorie": "reglare a dozei genice"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:hiperfagie"
+        ],
+        null,
+        {
+          "id": "t:hiperfagie",
+          "element": "hiperfagie",
+          "tip": "termen",
+          "sens": "Consum excesiv de alimente. În sindromul Prader–Willi, lipsa senzației de sațietate contribuie la obezitatea din copilărie.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1311,
+          "descompunere": "hiper- „în exces” + -fagie „mâncare”, din gr. phageîn „a mânca” → „mâncat excesiv”",
+          "sursa": "Bănescu 2015, pp. 74–76 (PDF 80–82) · banescu2015:c4:s3",
+          "glosa": "Mâncat excesiv",
+          "definitie": "Consumul de alimente peste necesar, adesea asociat cu lipsa senzației de sațietate.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "semn legat de alimentație"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:hipogonadism"
+        ],
+        null,
+        {
+          "id": "t:hipogonadism",
+          "element": "hipogonadism",
+          "tip": "termen",
+          "sens": "Funcție redusă a ovarelor sau a testiculelor. Cursul o descrie în sindromul Prader–Willi prin dezvoltarea insuficientă a organelor genitale și pubertate întârziată.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1312,
+          "descompunere": "hipo- „sub normal” + gonad- „ovar sau testicul” + -ism „stare” → „funcție redusă a ovarelor sau a testiculelor”",
+          "sursa": "Bănescu 2015, pp. 74–76 (PDF 80–82) · banescu2015:c4:s3",
+          "glosa": "Funcționare insuficientă a ovarelor sau testiculelor",
+          "definitie": "Producție insuficientă de hormoni sexuali sau de celule reproducătoare de către ovare ori testicule.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "disfuncție gonadală"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:macrosomie"
+        ],
+        null,
+        {
+          "id": "t:macrosomie",
+          "element": "macrosomie",
+          "tip": "termen",
+          "sens": "Dimensiune corporală excesivă. În sindromul Beckwith-Wiedemann, creșterea excesivă poate fi evidentă de la naștere.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1313,
+          "descompunere": "macro- „mare” + -som- „corp”, din gr. sôma „corp” + -ie „stare” → „corp neobișnuit de mare”",
+          "sursa": "Bănescu 2015, pp. 77–78 (PDF 83–84) · banescu2015:c4:s3",
+          "glosa": "Dimensiune corporală excesivă încă de la naștere",
+          "definitie": "Creștere excesivă a întregului corp, observabilă mai ales ca greutate crescută la naștere.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "semn de creștere"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:visceromegalie"
+        ],
+        null,
+        {
+          "id": "t:visceromegalie",
+          "element": "visceromegalie",
+          "tip": "termen",
+          "sens": "Mărirea unuia sau mai multor organe interne, menționată în curs printre manifestările sindromului Beckwith-Wiedemann.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1314,
+          "descompunere": "viscer- „organ intern”, din lat. viscera „măruntaie” + -megalie „mărire” → „mărirea organelor interne”",
+          "sursa": "Bănescu 2015, pp. 77–79 (PDF 83–85) · banescu2015:c4:s3",
+          "glosa": "Organe interne mărite",
+          "definitie": "Creștere peste normal a volumului unuia sau mai multor organe interne.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "semn de creștere"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cardiomegalie"
+        ],
+        null,
+        {
+          "id": "t:cardiomegalie",
+          "element": "cardiomegalie",
+          "tip": "termen",
+          "sens": "Mărirea inimii, inclusă între criteriile minore ale sindromului Beckwith-Wiedemann în tabelul XII.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1315,
+          "descompunere": "cardio- „inimă” + -megalie „mărire” → „inimă mărită”",
+          "sursa": "Bănescu 2015, p. 78 (PDF 84) · banescu2015:c4:s3",
+          "glosa": "Volum crescut al inimii",
+          "definitie": "Dimensiune a inimii peste limita așteptată pentru vârstă și conformația corporală.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "semn de creștere"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:hemihiperplazie"
+        ],
+        null,
+        {
+          "id": "t:hemihiperplazie",
+          "element": "hemihiperplazie",
+          "tip": "termen",
+          "sens": "Creștere excesivă pe o parte a corpului sau a unui segment corporal, cu asimetrie vizibilă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1316,
+          "descompunere": "hemi- „jumătate” + hiper- „peste normal” + -plaz- „formare, dezvoltare” + -ie „stare” → „dezvoltare excesivă pe o jumătate”",
+          "sursa": "Bănescu 2015, pp. 77–79 (PDF 83–85) · banescu2015:c4:s3",
+          "glosa": "Creștere excesivă pe o parte a corpului",
+          "definitie": "Dezvoltare disproporționată a țesuturilor pe una dintre părțile corpului, completă sau limitată la câteva segmente.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "semn de creștere"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:nefroblastom"
+        ],
+        null,
+        {
+          "id": "t:nefroblastom",
+          "element": "nefroblastom",
+          "tip": "termen",
+          "sens": "Tumoră malignă embrionară a rinichiului, numită și tumoră Wilms, cu risc crescut în sindromul Beckwith-Wiedemann.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1317,
+          "origine": "Denumirea tumoră Wilms vine de la chirurgul german Max Wilms.",
+          "descompunere": "nefro- „rinichi”, din gr. nephrós „rinichi” + blast- „celulă tânără” + -om „tumoră” → „tumoră din celule renale imature”",
+          "sursa": "Bănescu 2015, pp. 77–78 (PDF 83–84) · banescu2015:c4:s3",
+          "glosa": "Cancer renal embrionar al copilului",
+          "definitie": "Tumoră malignă a rinichiului la copil, formată din celule care seamănă cu cele din rinichiul aflat în dezvoltare.",
+          "clasa": "boală și sindrom",
+          "categorie": "tumoră",
+          "sinonime": [
+            "tumoră Wilms",
+            "tumora Wilms"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:hepatoblastom"
+        ],
+        null,
+        {
+          "id": "t:hepatoblastom",
+          "element": "hepatoblastom",
+          "tip": "termen",
+          "sens": "Tumoră malignă embrionară a ficatului, inclusă în curs printre tumorile asociate sindromului Beckwith-Wiedemann.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1318,
+          "descompunere": "hepato- „ficat”, din gr. hêpar „ficat” + blast- „celulă tânără” + -om „tumoră” → „tumoră din celule hepatice imature”",
+          "sursa": "Bănescu 2015, pp. 78–79 (PDF 84–85) · banescu2015:c4:s3",
+          "glosa": "Cancer embrionar al ficatului",
+          "definitie": "Cancer al ficatului la copii, alcătuit din celule asemănătoare celor care formează organul înainte de naștere.",
+          "clasa": "boală și sindrom",
+          "categorie": "tumoră"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:hipoglicemie"
+        ],
+        null,
+        {
+          "id": "t:hipoglicemie",
+          "element": "hipoglicemie",
+          "tip": "termen",
+          "sens": "Concentrație prea mică de glucoză în sânge. În sindromul Beckwith-Wiedemann poate apărea în perioada neonatală.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1319,
+          "descompunere": "hipo- „sub normal” + glic- „glucoză” + -emie „în sânge” → „glucoză sub normal în sânge”",
+          "sursa": "Bănescu 2015, pp. 78–79 (PDF 84–85) · banescu2015:c4:s3",
+          "glosa": "Glucoză prea scăzută în sânge",
+          "definitie": "Scăderea concentrației zahărului din sânge sub nivelul necesar funcționării normale a organismului.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "tulburare metabolică"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:imunoprecipitarea adn-ului metilat"
+        ],
+        null,
+        {
+          "id": "t:imunoprecipitarea adn-ului metilat",
+          "element": "imunoprecipitarea ADN-ului metilat",
+          "tip": "notiune",
+          "sens": "Metodă de îmbogățire a probei în fragmente de ADN metilat prin captarea lor cu anticorpi împotriva 5-metilcitozinei.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1321,
+          "sursa": "Bănescu 2015, p. 73 (PDF 79) · banescu2015:c4:s3",
+          "lexic": false,
+          "clasa": "metodă",
+          "categorie": "analiza metilării ADN-ului"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:digestie cu enzime de restrictie sensibile la metilare"
+        ],
+        null,
+        {
+          "id": "t:digestie cu enzime de restrictie sensibile la metilare",
+          "element": "digestie cu enzime de restricție sensibile la metilare",
+          "tip": "notiune",
+          "sens": "În varianta descrisă, o enzimă taie un situs de restricție care conține CpG numai când situsul este nemetilat. Diferența de tăiere permite deducerea metilării.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1322,
+          "sursa": "Bănescu 2015, p. 73 (PDF 79) · banescu2015:c4:s3",
+          "lexic": false,
+          "clasa": "metodă",
+          "categorie": "analiza metilării ADN-ului"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:secventiere cu bisulfit"
+        ],
+        null,
+        {
+          "id": "t:secventiere cu bisulfit",
+          "element": "secvențiere cu bisulfit",
+          "tip": "notiune",
+          "sens": "Metodă care distinge citozinele nemetilate de cele metilate. Bisulfitul transformă citozina nemetilată în uracil, citit ca timină după amplificare. În aceeași analiză, 5-metilcitozina este citită ca citozină.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1323,
+          "sursa": "Bănescu 2015, p. 73 (PDF 79) · banescu2015:c4:s3",
+          "lexic": false,
+          "clasa": "metodă",
+          "categorie": "analiza metilării ADN-ului"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:pierderea amprentarii"
+        ],
+        null,
+        {
+          "id": "t:pierderea amprentarii",
+          "element": "pierderea amprentării",
+          "tip": "notiune",
+          "sens": "Dispariția diferenței obișnuite de exprimare între alela maternă și cea paternă. La IGF2, exemplul din curs este activarea și a alelei materne, rezultând expresie bialelică.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1325,
+          "origine": "engl. loss of imprinting",
+          "sursa": "Bănescu 2015, p. 73 (PDF 79) · banescu2015:c4:s3",
+          "lexic": false,
+          "clasa": "anomalie și proces patologic",
+          "categorie": "modificare epigenetică anormală",
+          "sinonime": [
+            "loss of imprinting"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:centru de amprentare"
+        ],
+        null,
+        {
+          "id": "t:centru de amprentare",
+          "element": "centru de amprentare",
+          "tip": "notiune",
+          "sens": "Regiune de ADN care controlează exprimarea în funcție de originea parentală a mai multor gene din vecinătate. Cursul descrie astfel de centre pentru regiunile implicate în sindroamele de amprentare.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1326,
+          "origine": "engl. imprinting center",
+          "sursa": "Bănescu 2015, pp. 74–77 (PDF 80–83) · banescu2015:c4:s3",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN reglatoare",
+          "sinonime": [
+            "IC"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ms-mlpa"
+        ],
+        null,
+        {
+          "id": "t:ms-mlpa",
+          "element": "MS-MLPA",
+          "tip": "notiune",
+          "sens": "Variantă a MLPA care folosește o enzimă sensibilă la metilare pentru a estima simultan numărul de copii și starea de metilare la țintele testate.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1328,
+          "origine": "engl. methylation-sensitive multiplex ligation-dependent probe amplification",
+          "sursa": "Bănescu 2015, pp. 75–82 (PDF 81–88) · banescu2015:c4:s3",
+          "glosa": "Măsoară simultan copii și marcaje de metilare",
+          "definitie": "Tehnică ce compară semnalul sondelor înainte și după tăierea dependentă de metilare, pentru a evalua atât dozajul, cât și marcajele.",
+          "clasa": "metodă",
+          "categorie": "analiza metilării ADN-ului",
+          "forma_lunga": "methylation-sensitive multiplex ligation-dependent probe amplification (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ms-pcr"
+        ],
+        null,
+        {
+          "id": "t:ms-pcr",
+          "element": "MS-PCR",
+          "tip": "notiune",
+          "sens": "PCR cu amorse care diferențiază secvențele provenite din ADN metilat și nemetilat după tratamentul cu bisulfit.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1329,
+          "origine": "engl. methylation-specific polymerase chain reaction",
+          "sursa": "Bănescu 2015, p. 75 (PDF 81) · banescu2015:c4:s3",
+          "glosa": "Amplifică selectiv în funcție de metilare",
+          "definitie": "Metodă în care amorsele deosebesc, după conversia chimică a ADN-ului, secvențele provenite din ținte metilate și nemetilate.",
+          "clasa": "metodă",
+          "categorie": "analiza metilării ADN-ului",
+          "forma_lunga": "methylation-specific polymerase chain reaction (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:array cgh"
+        ],
+        null,
+        {
+          "id": "t:array cgh",
+          "element": "array CGH",
+          "tip": "notiune",
+          "sens": "Hibridizare genomică comparativă pe o matrice de sonde. Compară ADN-ul din probă cu o referință pentru a localiza pierderi sau câștiguri de material genetic.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1330,
+          "origine": "engl. array comparative genomic hybridization",
+          "sursa": "Bănescu 2015, pp. 75–82 (PDF 81–88) · banescu2015:c4:s3",
+          "glosa": "Detectează pierderi și câștiguri pe matrice",
+          "definitie": "Metodă care localizează variații ale numărului de copii prin compararea semnalelor ADN-ului din probă și ale referinței pe o matrice de sonde.",
+          "clasa": "metodă",
+          "categorie": "tehnică moleculară",
+          "forma_lunga": "array comparative genomic hybridization (engl.)",
+          "sinonime": [
+            "aCGH"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cdkn1c"
+        ],
+        null,
+        {
+          "id": "t:cdkn1c",
+          "element": "CDKN1C",
+          "tip": "notiune",
+          "sens": "Genă amprentată din regiunea 11p15.5 al cărei produs limitează diviziunea celulară. Unele variante se asociază cu sindromul Beckwith-Wiedemann.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1331,
+          "origine": "engl. cyclin dependent kinase inhibitor 1C",
+          "sursa": "Bănescu 2015, pp. 77–80 (PDF 83–86) · banescu2015:c4:s3",
+          "glosa": "Genă care limitează diviziunea celulară",
+          "definitie": "Genă amprentată din regiunea Beckwith-Wiedemann care produce un inhibitor al proteinelor ce împing celula să se dividă.",
+          "clasa": "material genetic",
+          "categorie": "genă amprentată",
+          "forma_lunga": "cyclin dependent kinase inhibitor 1C (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:dmr"
+        ],
+        null,
+        {
+          "id": "t:dmr",
+          "element": "DMR",
+          "tip": "notiune",
+          "sens": "Regiune de ADN cu metilare diferită între două copii sau stări comparate. La genele amprentate, diferența poate fi între copia maternă și cea paternă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1332,
+          "origine": "engl. differentially methylated region",
+          "sursa": "Bănescu 2015, pp. 77–80 (PDF 83–86) · banescu2015:c4:s3",
+          "glosa": "Segment cu marcaje care diferă între copii",
+          "definitie": "Porțiune din genom în care cantitatea de marcaje metil diferă sistematic între copiile sau probele comparate.",
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN reglatoare",
+          "forma_lunga": "differentially methylated region (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ic1"
+        ],
+        null,
+        {
+          "id": "t:ic1",
+          "element": "IC1",
+          "tip": "notiune",
+          "sens": "Centru de amprentare de la 11p15.5 care controlează expresia genelor H19 și IGF2 în funcție de originea parentală.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1333,
+          "origine": "engl. imprinting center 1",
+          "sursa": "Bănescu 2015, pp. 77–80 (PDF 83–86) · banescu2015:c4:s3",
+          "glosa": "Centru de control pentru H19 și IGF2",
+          "definitie": "Regiune de reglare care stabilește diferența de expresie parentală a genelor vecine pentru un ARN necodant și un factor de creștere.",
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN reglatoare",
+          "forma_lunga": "imprinting center 1 (engl.)",
+          "sinonime": [
+            "H19DMR",
+            "H19 DMR"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ic2"
+        ],
+        null,
+        {
+          "id": "t:ic2",
+          "element": "IC2",
+          "tip": "notiune",
+          "sens": "Centru de amprentare de la 11p15.5, denumit și KvDMR1, care reglează KCNQ1OT1 și gene vecine, între care CDKN1C.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1334,
+          "origine": "engl. imprinting center 2",
+          "sursa": "Bănescu 2015, pp. 77–80 (PDF 83–86) · banescu2015:c4:s3",
+          "glosa": "Centru de control pentru KCNQ1OT1 și CDKN1C",
+          "definitie": "Regiune care controlează exprimarea unui transcris antisens și a genelor vecine din domeniul amprentat ce include un inhibitor al diviziunii celulare.",
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN reglatoare",
+          "forma_lunga": "imprinting center 2 (engl.)",
+          "sinonime": [
+            "KvDMR1"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ataxie"
+        ],
+        null,
+        {
+          "id": "t:ataxie",
+          "element": "ataxie",
+          "tip": "notiune",
+          "sens": "Tulburare a coordonării mișcărilor voluntare. În sindromul Angelman, poate fi evidentă mai ales în mers.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1337,
+          "sursa": "Bănescu 2015, pp. 80–81 (PDF 86–87) · banescu2015:c4:s3",
+          "glosa": "Mișcări voluntare slab coordonate",
+          "definitie": "Pierderea coordonării mișcărilor, vizibilă de exemplu la mers sau când persoana încearcă să atingă o țintă.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "tulburare de coordonare"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:hipermetilare ↔ hipometilare"
+        ],
+        null,
+        {
+          "id": "c:hipermetilare ↔ hipometilare",
+          "element": "hipermetilare ↔ hipometilare",
+          "tip": "capcana",
+          "sens": "Hipermetilarea înseamnă mai multe marcaje decât în tiparul obișnuit pentru regiunea respectivă, iar hipometilarea înseamnă mai puține.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1339,
+          "sursa": "Bănescu 2015, p. 73 (PDF 79) · banescu2015:c4:s3"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:epimutatie ↔ mutatie"
+        ],
+        null,
+        {
+          "id": "c:epimutatie ↔ mutatie",
+          "element": "mutație ↔ epimutație",
+          "tip": "capcana",
+          "sens": "Mutația schimbă secvența ADN. Epimutația schimbă marcajele de reglare care pot persista la diviziune, cu secvența păstrată.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1340,
+          "sursa": "Bănescu 2015, pp. 72–82 (PDF 78–88) · banescu2015:c4:s3"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:expresie bialelica ↔ expresie monoalelica"
+        ],
+        null,
+        {
+          "id": "c:expresie bialelica ↔ expresie monoalelica",
+          "element": "expresie monoalelică ↔ expresie bialelică",
+          "tip": "capcana",
+          "sens": "În prima situație este activă o singură alelă. În cea de-a doua sunt active atât alela maternă, cât și cea paternă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1341,
+          "sursa": "Bănescu 2015, p. 73 (PDF 79) · banescu2015:c4:s3"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:ms-mlpa ↔ ms-pcr"
+        ],
+        null,
+        {
+          "id": "c:ms-mlpa ↔ ms-pcr",
+          "element": "MS-MLPA ↔ MS-PCR",
+          "tip": "capcana",
+          "sens": "MS-MLPA folosește sonde unite și citirea sensibilă la metilare pentru a evalua și numărul de copii. MS-PCR folosește amorse care separă țintele după conversia cu bisulfit.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1342,
+          "sursa": "Bănescu 2015, pp. 75–82 (PDF 81–88) · banescu2015:c4:s3"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:array cgh ↔ cgh"
+        ],
+        null,
+        {
+          "id": "c:array cgh ↔ cgh",
+          "element": "CGH ↔ array CGH",
+          "tip": "capcana",
+          "sens": "În CGH clasică, suportul este un set de cromozomi metafazici. În array CGH, suportul este o matrice de sonde de ADN.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1343,
+          "sursa": "Bănescu 2015, pp. 75–82 (PDF 81–88) · banescu2015:c4:s3"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:sindrom angelman ↔ sindrom prader–willi"
+        ],
+        null,
+        {
+          "id": "c:sindrom angelman ↔ sindrom prader–willi",
+          "element": "sindrom Prader–Willi ↔ sindrom Angelman",
+          "tip": "capcana",
+          "sens": "La Prader–Willi lipsește contribuția paternă funcțională din 15q11–q13, de exemplu prin disomie maternă. La Angelman lipsește contribuția maternă funcțională, de exemplu prin disomie paternă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1344,
+          "sursa": "Bănescu 2015, pp. 75–82 (PDF 81–88) · banescu2015:c4:s3"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:ic1 ↔ ic2"
+        ],
+        null,
+        {
+          "id": "c:ic1 ↔ ic2",
+          "element": "IC1 ↔ IC2",
+          "tip": "capcana",
+          "sens": "La 11p15.5, IC1 controlează domeniul H19–IGF2. IC2 controlează domeniul KCNQ1OT1–CDKN1C. În Beckwith-Wiedemann, cursul descrie câștig de metilare la H19DMR și pierdere la KvDMR1.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#21",
+          "data": "2026-12-13",
+          "ordine": 1345,
+          "sursa": "Bănescu 2015, pp. 77–80 (PDF 83–86) · banescu2015:c4:s3"
+        }
+      ],
+      [
+        [
+          "loturi",
+          "Genetică medicală#21"
+        ],
+        null,
+        {
+          "materie": "Genetică medicală",
+          "nr": 21,
+          "data": "2026-12-13",
+          "creat": "2026-12-13T21:36:22",
+          "surse": "Bănescu 2015, cap. 4, pp. 67–82 (PDF 73–88)",
+          "presupune": ""
+        }
+      ]
+    ]
+  }
+}
