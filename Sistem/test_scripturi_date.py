@@ -1082,7 +1082,7 @@ class ProbeLotRenumerotat(Baza):
                           "lot": lot, "ordine": 1}],
             "loturi": {lot: {"materie": "Probă", "nr": 1, "surse": "Cartea, p. 1", "presupune": ""}}})
 
-    def lucrare(self, nume, termeni, surse="Cartea, p. 2", aparitie=False):
+    def lucrare(self, nume, termeni, surse="Cartea, p. 2", aparitie=False, completare=None):
         baza, lucru = self.tmp / f"baza-{nume}", self.tmp / f"lucru-{nume}"
         lucru.mkdir()
         self.import_copie.instantaneu(self.dosar, baza, lucru, [self.APIS])
@@ -1096,6 +1096,10 @@ class ProbeLotRenumerotat(Baza):
         if aparitie:
             vechi = next(e for e in reg["elemente"] if e["id"] == "t:vechi")
             vechi["aparitii"] = [{"lot": lot, "ordine": len(termeni) + 1, "sursa": surse}]
+        if completare:
+            with contextlib.redirect_stdout(io.StringIO()):
+                apis.adauga_elemente(reg, {"materie": "Probă", "elemente": [
+                    {"element": "Vechi", "tip": "termen", "sens": completare, "completare": True, "sursa": surse}]})
         apis.ordoneaza_registru(reg)
         importa.scrie_atomic(lucru / self.APIS, importa.codifica(reg))
         doc = self.import_copie.diferente_fisiere(baza, lucru, nume * 32, [self.APIS])
@@ -1131,6 +1135,45 @@ class ProbeLotRenumerotat(Baza):
         self.assertEqual([e["id"] for e in reg["elemente"]], ["t:vechi", "t:alfa", "t:beta", "t:gama"])
         # Apariția adăugată termenului vechi de a doua copie indică lotul renumerotat.
         self.assertEqual([x["lot"] for x in dupa_id["t:vechi"]["aparitii"]], ["Probă#3"])
+
+    def apis(self, *argumente):
+        return subprocess.run([sys.executable, "-B", str(AICI / "apis.py"), "--dosar", str(self.dosar), *argumente],
+                              capture_output=True, text=True)
+
+    def test_eticheta_completarii_urmeaza_lotul_renumerotat(self):
+        # Proba lui Codex la 305: a doua copie, cu același număr de lot, aduce o completare.
+        a = self.lucrare("a", ["alfa"])
+        b = self.lucrare("b", ["beta"], surse="Cartea, p. 3", completare="detaliu din a doua copie")
+        self.importa(a)
+        self.assertIn("lotul Probă#2 din copie a devenit Probă#3", self.importa(b))
+        vechi = next(e for e in self.verifica()["elemente"] if e["id"] == "t:vechi")
+        self.assertEqual([(x["lot"], x["adaos"]) for x in vechi["aparitii"]],
+                         [("Probă#3", " [lotul 3] detaliu din a doua copie")])
+        self.assertEqual(vechi["sens"], "Probă [lotul 3] detaliu din a doua copie")
+        r = self.apis("fise", "Probă", "--lot", "3")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("[lotul 3] detaliu din a doua copie", r.stdout)
+        self.assertNotIn("lotul 2]", r.stdout)
+
+    def test_verifica_prinde_eticheta_veche(self):
+        lot = apis.lot_id("Probă", 3)
+        reg = importa.citeste(self.dosar / "Sistem" / self.APIS)
+        reg["loturi"][lot] = {"materie": "Probă", "nr": 3, "surse": "Cartea, p. 3", "presupune": ""}
+        vechi = reg["elemente"][0]
+        vechi["sens"] = "Probă [lotul 2] detaliu"
+        vechi["aparitii"] = [{"lot": lot, "ordine": 2, "adaos": " [lotul 2] detaliu"}]
+        importa.scrie_atomic(self.dosar / "Sistem" / self.APIS, importa.codifica(reg))
+        r = self.apis("verifica")
+        self.assertIn("eticheta greșită", r.stdout)
+        self.assertIn("sensul are eticheta „[lotul 2]”", r.stdout)
+        self.assertNotIn("Glosele trec controlul.", r.stdout)
+        # Altă materie: eticheta poartă și numele ei.
+        self.assertEqual(apis.adaos_lot("Chimie", lot, "x"), " [Probă, lotul 3] x")
+        e = {"materie": "Chimie", "sens": "s [Probă, lotul 2] x", "nota": "[Probă, lotul 2] x",
+             "aparitii": [{"lot": "Probă#2", "adaos": " [Probă, lotul 2] x"}]}
+        apis.reeticheteaza(e, {"Probă#2": lot})
+        self.assertEqual((e["sens"], e["aparitii"][0]["adaos"]), ("s [Probă, lotul 3] x", " [Probă, lotul 3] x"))
+        self.assertEqual(apis.controale_etichete([{**e, "id": "t:x", "element": "x"}]), [])
 
     def test_aparitiile_din_ambele_copii(self):
         a, b = self.lucrare("a", ["alfa"], aparitie=True), self.lucrare("b", ["beta"], aparitie=True)

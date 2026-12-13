@@ -262,10 +262,7 @@ def renumeroteaza_loturi(curent, delta):
         rand = deepcopy(rand)
         if rand.get("lot") in nume:
             rand["lot"] = nume[rand["lot"]]
-        for a in rand.get("aparitii") or []:
-            if isinstance(a, dict) and a.get("lot") in nume:
-                a["lot"] = nume[a["lot"]]
-        return rand
+        return apis.reeticheteaza(rand, nume)
 
     rezultat = []
     for cale, inainte, dupa in delta:
@@ -354,6 +351,7 @@ def verifica(dosar, con, propuse):
         ids = {e["id"] for e in elemente}
         if APIS in propuse:
             erori.extend(apis.controale(elemente))
+            erori.extend(f"{APIS}: {x}" for x in apis.controale_etichete(elemente))
             loturi = reg.get("loturi", {})
             for k, lot in loturi.items():
                 if type(lot.get("nr")) is not int or lot["nr"] < 1 or apis.lot_id(lot["materie"], lot["nr"]) != k:

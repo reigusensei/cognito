@@ -261,6 +261,64 @@ def lot_id(materie, nr):
     return f"{materie}#{nr}"
 
 
+def eticheta_lot(materie, lot):
+    """Eticheta unei apariții în sensul elementului din `materie`: „lotul N” sau, din altă materie, „M, lotul N”."""
+    m, nr = str(lot).rsplit("#", 1)
+    return f"lotul {nr}" if materie == m else f"{m}, lotul {nr}"
+
+
+def adaos_lot(materie, lot, detaliu):
+    """Textul pe care o completare din `lot` îl adaugă sensului elementului din `materie` (singurul loc care îl face)."""
+    return f" [{eticheta_lot(materie, lot)}] {detaliu}"
+
+
+def reeticheteaza(e, nume):
+    """Mută aparițiile elementului `e` pe loturile noi din `nume` (vechi → nou) și rescrie eticheta lor
+    peste tot unde apare: în `adaos`, în `sens` și în orice alt câmp text al elementului. Schimbă `e` pe loc."""
+    for a in e.get("aparitii") or []:
+        if not isinstance(a, dict) or a.get("lot") not in nume:
+            continue
+        vechi, nou = a["lot"], nume[a["lot"]]
+        a["lot"] = nou
+        adaos = a.get("adaos")
+        if not isinstance(adaos, str) or "#" not in str(vechi):
+            continue
+        ev, en = f"[{eticheta_lot(e.get('materie'), vechi)}]", f"[{eticheta_lot(e.get('materie'), nou)}]"
+        if ev not in adaos:
+            continue
+        a["adaos"] = adaos.replace(ev, en, 1)
+        for camp, val in e.items():
+            if camp != "aparitii" and isinstance(val, str) and adaos in val:
+                e[camp] = val.replace(adaos, a["adaos"])
+    return e
+
+
+ETICHETA = re.compile(r"\[((?:[^\[\]]+, )?lotul \d+)\]")
+
+
+def controale_etichete(elemente, doar=None):
+    """Etichetele de lot din completări care nu corespund cu `aparitii[].lot` (ex.: rămase după o renumerotare)."""
+    erori = []
+    for e in elemente:
+        if doar is not None and e["id"] not in doar:
+            continue
+        bune = set()
+        for a in e.get("aparitii") or []:
+            if not isinstance(a, dict) or not a.get("adaos") or "#" not in str(a.get("lot", "")):
+                continue
+            eticheta = eticheta_lot(e["materie"], a["lot"])
+            bune.add(eticheta)
+            if not str(a["adaos"]).startswith(f" [{eticheta}] "):
+                erori.append(f"„{e['element']}”: completarea din {a['lot']} are eticheta greșită („{str(a['adaos']).strip()}”); "
+                             f"trebuie „[{eticheta}]”")
+            elif a["adaos"] not in (e.get("sens") or ""):
+                erori.append(f"„{e['element']}”: completarea din {a['lot']} („{a['adaos'].strip()}”) lipsește din sens")
+        for eticheta in ETICHETA.findall(e.get("sens") or ""):
+            if eticheta not in bune:
+                erori.append(f"„{e['element']}”: sensul are eticheta „[{eticheta}]”, dar elementul n-are completare din acel lot")
+    return erori
+
+
 def loturi_materiei(reg, materie):
     """Loturile unei materii, după număr."""
     return sorted((v for v in reg.get("loturi", {}).values() if v["materie"] == materie), key=lambda v: v["nr"])
@@ -598,8 +656,7 @@ def adauga_elemente(reg, d, *, doar_verifica=False, salveaza=None):
         print(f"Bucata e corectă: {len(noi)} elemente ({rezumat}), completări: {len(completari)}. Nu am scris nimic (--doar-verifica).")
         return
     for e, detaliu, p, provenienta in completari:
-        eticheta = f"lotul {cur['nr']}" if e["materie"] == m else f"{m}, lotul {cur['nr']}"
-        adaos = f" [{eticheta}] {detaliu}"
+        adaos = adaos_lot(e["materie"], L, detaliu)
         if adaos not in e["sens"]:
             e["sens"] = f"{e['sens']}{adaos}".strip()
         aparitie = {"lot": L, "ordine": p, "adaos": adaos}
@@ -840,7 +897,7 @@ def cmd_verifica(dosar, args):
     doar = None
     if args.materie:
         doar = {e["id"] for e in filtreaza(reg, args.materie)}
-    erori = controale(reg["elemente"], doar)
+    erori = controale(reg["elemente"], doar) + controale_etichete(reg["elemente"], doar)
     for e in erori:
         print(f"EROARE: {e}")
     print(f"{len(erori)} probleme." if erori else "Glosele trec controlul.")
