@@ -1,0 +1,2735 @@
+{
+  "format": 2,
+  "id": "63dcea8189234d87aff10f40409343ff",
+  "sqlite": null,
+  "fisiere": {
+    "registru_apis.json": [
+      [
+        [
+          "elemente",
+          "t:boala parkinson"
+        ],
+        {
+          "id": "t:boala parkinson",
+          "element": "boala Parkinson",
+          "tip": "notiune",
+          "sens": "boală neurodegenerativă cu tremor de repaus, rigiditate și lentoare a mișcărilor, produsă de pierderea neuronilor dopaminergici din substanța neagră",
+          "materie": "Farmacologie",
+          "data": "2026-12-03",
+          "ordine": 230,
+          "origine": "eponim: James Parkinson (1755–1824), medic englez, care a descris-o în 1817",
+          "glosa": "tremor de repaus, rigiditate și mișcări lente",
+          "definitie": "afecțiune neurodegenerativă produsă de pierderea neuronilor dopaminergici din substanța neagră",
+          "categorie": "boală neurodegenerativă",
+          "clasa": "boală și sindrom",
+          "lot": "Farmacologie#1"
+        },
+        {
+          "id": "t:boala parkinson",
+          "element": "boala Parkinson",
+          "tip": "notiune",
+          "sens": "boală neurodegenerativă cu tremor de repaus, rigiditate și lentoare a mișcărilor, produsă de pierderea neuronilor dopaminergici din substanța neagră [Genetică medicală, lotul 19] Capitolul discută contribuția disfuncției mitocondriale și a stresului oxidativ la vulnerabilitatea neuronilor dopaminergici care leagă substanța neagră de corpul striat.",
+          "materie": "Farmacologie",
+          "data": "2026-12-03",
+          "ordine": 230,
+          "origine": "eponim: James Parkinson (1755–1824), medic englez, care a descris-o în 1817",
+          "glosa": "tremor de repaus, rigiditate și mișcări lente",
+          "definitie": "afecțiune neurodegenerativă produsă de pierderea neuronilor dopaminergici din substanța neagră",
+          "categorie": "boală neurodegenerativă",
+          "clasa": "boală și sindrom",
+          "lot": "Farmacologie#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1257,
+              "adaos": " [Genetică medicală, lotul 19] Capitolul discută contribuția disfuncției mitocondriale și a stresului oxidativ la vulnerabilitatea neuronilor dopaminergici care leagă substanța neagră de corpul striat.",
+              "sursa": "Bănescu 2015, p. 64 (PDF 70) [banescu2015:c3:s2]"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:bp (pereche de baze)"
+        ],
+        {
+          "id": "t:bp (pereche de baze)",
+          "element": "bp (pereche de baze)",
+          "tip": "notiune",
+          "sens": "unitatea de lungime a ADN-ului: o pereche de nucleotide complementare",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "origine": "engl. base pair",
+          "glosa": "două nucleotide unite: unitatea de lungime a ADN-ului",
+          "categorie": "unitate de măsură",
+          "nume_lexic": "bp",
+          "definitie": "două nucleotide complementare legate între ele (A–T sau G–C); folosită ca unitate de lungime a ADN-ului dublu catenar",
+          "ordine": 58,
+          "clasa": "noțiune și mărime",
+          "forma_lunga": "base pair (engl.): pereche de baze",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:bp (pereche de baze)",
+          "element": "bp (pereche de baze)",
+          "tip": "notiune",
+          "sens": "unitatea de lungime a ADN-ului: o pereche de nucleotide complementare [lotul 19] Pentru această unitate, capitolul folosește notația românească pb, de exemplu la măsurarea lungimii exonilor.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "origine": "engl. base pair",
+          "glosa": "două nucleotide unite: unitatea de lungime a ADN-ului",
+          "categorie": "unitate de măsură",
+          "nume_lexic": "bp",
+          "definitie": "două nucleotide complementare legate între ele (A–T sau G–C); folosită ca unitate de lungime a ADN-ului dublu catenar",
+          "ordine": 58,
+          "clasa": "noțiune și mărime",
+          "forma_lunga": "base pair (engl.): pereche de baze",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1182,
+              "adaos": " [lotul 19] Pentru această unitate, capitolul folosește notația românească pb, de exemplu la măsurarea lungimii exonilor.",
+              "sursa": "Bănescu 2015, p. 50 (PDF 56) [banescu2015:c3:s1]"
+            }
+          ],
+          "sinonime": [
+            "pb",
+            "pereche de baze"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:crossing over inegal"
+        ],
+        {
+          "id": "t:crossing over inegal",
+          "element": "crossing over inegal",
+          "tip": "notiune",
+          "sens": "omologii se aliniază greșit, iar segmentele schimbate nu sunt egale: un cromozom are o deleție, celălalt o duplicație",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "glosa": "schimb de segmente inegale între omologi",
+          "categorie": "eroare a meiozei",
+          "lexic": false,
+          "ordine": 203,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:crossing over inegal",
+          "element": "crossing over inegal",
+          "tip": "notiune",
+          "sens": "omologii se aliniază greșit, iar segmentele schimbate nu sunt egale: un cromozom are o deleție, celălalt o duplicație [lotul 19] În meioză, copii foarte asemănătoare din duplicații segmentare pot furniza locurile la care se aliniază greșit cromozomii.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "glosa": "schimb de segmente inegale între omologi",
+          "categorie": "eroare a meiozei",
+          "lexic": false,
+          "ordine": 203,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1192,
+              "adaos": " [lotul 19] În meioză, copii foarte asemănătoare din duplicații segmentare pot furniza locurile la care se aliniază greșit cromozomii.",
+              "sursa": "Bănescu 2015, p. 53 (PDF 59) [banescu2015:c3:s1]"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:adn repetitiv"
+        ],
+        {
+          "id": "t:adn repetitiv",
+          "element": "ADN repetitiv",
+          "tip": "notiune",
+          "sens": "ADN alcătuit din aceeași secvență scurtă repetată de multe ori; abundent în heterocromatină",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "lexic": false,
+          "ordine": 403,
+          "clasa": "material genetic",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:adn repetitiv",
+          "element": "ADN repetitiv",
+          "tip": "notiune",
+          "sens": "ADN alcătuit din aceeași secvență scurtă repetată de multe ori; abundent în heterocromatină [lotul 19] Repetițiile pot fi alăturate (copii una după alta) sau dispersate (copii aflate în locuri separate din genom). În clasificarea istorică rezumată de capitol, repetițiile alăturate corespund aproximativ ADN-ului înalt repetitiv, iar cele dispersate ADN-ului moderat repetitiv.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "lexic": false,
+          "ordine": 403,
+          "clasa": "material genetic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1177,
+              "adaos": " [lotul 19] Repetițiile pot fi alăturate (copii una după alta) sau dispersate (copii aflate în locuri separate din genom). În clasificarea istorică rezumată de capitol, repetițiile alăturate corespund aproximativ ADN-ului înalt repetitiv, iar cele dispersate ADN-ului moderat repetitiv.",
+              "sursa": "Bănescu 2015, pp. 48–54 (PDF 54–60), fig. 7 și tabelul VI [banescu2015:c3:s1]"
+            }
+          ],
+          "glosa": "secvențe de ADN prezente în multiple copii",
+          "definitie": "Cuprinde secvențe ale căror copii sunt dispuse una după alta sau răspândite în locuri diferite ale genomului.",
+          "forma_lunga": "acid dezoxiribonucleic repetitiv (rom.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie mitocondriala"
+        ],
+        {
+          "id": "t:mutatie mitocondriala",
+          "element": "mutație mitocondrială",
+          "tip": "notiune",
+          "sens": "mutație în ADN-ul din mitocondrii, nu în cel din nucleu (mutație nucleară)",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "lexic": false,
+          "ordine": 445,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:mutatie mitocondriala",
+          "element": "mutație mitocondrială",
+          "tip": "notiune",
+          "sens": "mutație în ADN-ul din mitocondrii, nu în cel din nucleu (mutație nucleară) [lotul 19] Mutațiile somatice din ADNmt se pot acumula odată cu vârsta, iar efectele lor depind de proporția copiilor modificate în țesut. Capitolul enumeră deleții, inserții, substituții și rearanjări.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "lexic": false,
+          "ordine": 445,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1238,
+              "adaos": " [lotul 19] Mutațiile somatice din ADNmt se pot acumula odată cu vârsta, iar efectele lor depind de proporția copiilor modificate în țesut. Capitolul enumeră deleții, inserții, substituții și rearanjări.",
+              "sursa": "Bănescu 2015, pp. 60–63 (PDF 66–69) [banescu2015:c3:s2]"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:replicare"
+        ],
+        {
+          "id": "t:replicare",
+          "element": "replicare",
+          "tip": "notiune",
+          "sens": "copierea moleculei de ADN înaintea diviziunii, în faza S: după ea, fiecare cromozom are două cromatide [lotul 15] dă o moleculă identică celei inițiale; etapele: furca de replicare, inițierea, elongarea 5′→3′, terminarea, alăturarea catenelor; e semiconservativă, semidiscontinuă, asincronă și multicentrică",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#2",
+          "data": "2026-12-09",
+          "ordine": 454,
+          "origine": "lat. replicare „a îndoi înapoi; a repeta”",
+          "sursa": "Pascanu 2005, p. 11 (PDF 14)",
+          "glosa": "dublarea ADN-ului înaintea diviziunii",
+          "definitie": "copierea moleculei de ADN în faza S, după care fiecare cromozom are două cromatide",
+          "clasa": "proces normal",
+          "categorie": "proces",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 900,
+              "adaos": " [lotul 15] dă o moleculă identică celei inițiale; etapele: furca de replicare, inițierea, elongarea 5′→3′, terminarea, alăturarea catenelor; e semiconservativă, semidiscontinuă, asincronă și multicentrică",
+              "sursa": "Bănescu 2015, pp. 10–11 (PDF 16–17)"
+            }
+          ]
+        },
+        {
+          "id": "t:replicare",
+          "element": "replicare",
+          "tip": "notiune",
+          "sens": "copierea moleculei de ADN înaintea diviziunii, în faza S: după ea, fiecare cromozom are două cromatide [lotul 15] dă o moleculă identică celei inițiale; etapele: furca de replicare, inițierea, elongarea 5′→3′, terminarea, alăturarea catenelor; e semiconservativă, semidiscontinuă, asincronă și multicentrică [lotul 19] Pentru ADN-ul mitocondrial, capitolul descrie modelul clasic cu inițiere în puncte diferite pentru cele două catene și avans într-un singur sens de la fiecare punct de pornire.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#2",
+          "data": "2026-12-09",
+          "ordine": 454,
+          "origine": "lat. replicare „a îndoi înapoi; a repeta”",
+          "sursa": "Pascanu 2005, p. 11 (PDF 14)",
+          "glosa": "dublarea ADN-ului înaintea diviziunii",
+          "definitie": "copierea moleculei de ADN în faza S, după care fiecare cromozom are două cromatide",
+          "clasa": "proces normal",
+          "categorie": "proces",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 900,
+              "adaos": " [lotul 15] dă o moleculă identică celei inițiale; etapele: furca de replicare, inițierea, elongarea 5′→3′, terminarea, alăturarea catenelor; e semiconservativă, semidiscontinuă, asincronă și multicentrică",
+              "sursa": "Bănescu 2015, pp. 10–11 (PDF 16–17)"
+            },
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1236,
+              "adaos": " [lotul 19] Pentru ADN-ul mitocondrial, capitolul descrie modelul clasic cu inițiere în puncte diferite pentru cele două catene și avans într-un singur sens de la fiecare punct de pornire.",
+              "sursa": "Bănescu 2015, p. 60 (PDF 66) [banescu2015:c3:s2]"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sindrom prader–willi"
+        ],
+        {
+          "id": "t:sindrom prader–willi",
+          "element": "sindrom Prader–Willi",
+          "tip": "notiune",
+          "sens": "Tulburare de amprentare care apare prin absența expresiei unor gene de origine paternă, cu hipotonie precoce și obezitate ulterioară.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#7",
+          "data": "2026-12-10",
+          "ordine": 606,
+          "sursa": "Pașcanu, Csép și Mureșan (2005), p. 73 (PDF 76)",
+          "glosa": "hipotonie neonatală urmată de hiperfagie",
+          "definitie": "Tulburare de amprentare care apare prin absența expresiei unor gene de origine paternă, cu hipotonie precoce și obezitate ulterioară.",
+          "clasa": "boală și sindrom",
+          "categorie": "Citogenetică"
+        },
+        {
+          "id": "t:sindrom prader–willi",
+          "element": "sindrom Prader–Willi",
+          "tip": "notiune",
+          "sens": "Tulburare de amprentare care apare prin absența expresiei unor gene de origine paternă, cu hipotonie precoce și obezitate ulterioară. [lotul 19] Capitolul semnalează pierderea copiilor active ale grupului patern SNORD116, care produce ARN nucleolar mic, ca una dintre căile de apariție a tabloului clinic.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#7",
+          "data": "2026-12-10",
+          "ordine": 606,
+          "sursa": "Pașcanu, Csép și Mureșan (2005), p. 73 (PDF 76)",
+          "glosa": "hipotonie neonatală urmată de hiperfagie",
+          "definitie": "Tulburare de amprentare care apare prin absența expresiei unor gene de origine paternă, cu hipotonie precoce și obezitate ulterioară.",
+          "clasa": "boală și sindrom",
+          "categorie": "Citogenetică",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1188,
+              "adaos": " [lotul 19] Capitolul semnalează pierderea copiilor active ale grupului patern SNORD116, care produce ARN nucleolar mic, ca una dintre căile de apariție a tabloului clinic.",
+              "sursa": "Bănescu 2015, p. 52 (PDF 58) [banescu2015:c3:s1]"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:vntr"
+        ],
+        {
+          "id": "t:vntr",
+          "element": "VNTR",
+          "tip": "termen",
+          "sens": "Loci hipervariabili (minisateliți) a căror variație determină lungimi diferite ale fragmentelor de restricție, folosiți în DNA-fingerprinting și ca markeri informativi în analiza de înlănțuire.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#12",
+          "data": "2026-12-11",
+          "ordine": 740,
+          "forma_lunga": "Variable Number of Tandem Repeats (Minisateliți cu număr variabil de repetiții în tandem)",
+          "sursa": "Pașcanu 2005, pp. 139–140, 148",
+          "sinonime": [
+            "minisateliți"
+          ],
+          "glosa": "loci hipervariabili cu repetiții în tandem pentru amprentare",
+          "definitie": "Regiuni genomice alcătuite din unități repetitive succesive cu număr variabil interindividual, utile ca markeri informativi și în medicina legală.",
+          "clasa": "material genetic",
+          "categorie": "Genetică moleculară"
+        },
+        {
+          "id": "t:vntr",
+          "element": "VNTR",
+          "tip": "termen",
+          "sens": "Loci hipervariabili (minisateliți) a căror variație determină lungimi diferite ale fragmentelor de restricție, folosiți în DNA-fingerprinting și ca markeri informativi în analiza de înlănțuire. [lotul 19] În tabelul VI, termenul se referă la minisateliți cu unități mai lungi decât cele ale microsateliților (15–65 perechi de baze în clasificarea din carte).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#12",
+          "data": "2026-12-11",
+          "ordine": 740,
+          "forma_lunga": "Variable Number of Tandem Repeats (Minisateliți cu număr variabil de repetiții în tandem)",
+          "sursa": "Pașcanu 2005, pp. 139–140, 148",
+          "sinonime": [
+            "minisateliți",
+            "minisatelit",
+            "ADN minisatelit"
+          ],
+          "glosa": "loci hipervariabili cu repetiții în tandem pentru amprentare",
+          "definitie": "Regiuni genomice alcătuite din unități repetitive succesive cu număr variabil interindividual, utile ca markeri informativi și în medicina legală.",
+          "clasa": "material genetic",
+          "categorie": "Genetică moleculară",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1197,
+              "adaos": " [lotul 19] În tabelul VI, termenul se referă la minisateliți cu unități mai lungi decât cele ale microsateliților (15–65 perechi de baze în clasificarea din carte).",
+              "sursa": "Bănescu 2015, p. 54 (PDF 60), tabelul VI [banescu2015:c3:s1]"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:microsatelit"
+        ],
+        {
+          "id": "t:microsatelit",
+          "element": "microsatelit",
+          "tip": "termen",
+          "sens": "Secvență scurtă de ADN repetată în tandem, caracterizată prin polimorfism ridicat, utilizată în DNA-fingerprinting și ca locus informativ în analizele de înlănțuire.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#12",
+          "data": "2026-12-11",
+          "ordine": 741,
+          "sursa": "Pașcanu 2005, pp. 139–140, 148",
+          "glosa": "secvență scurtă repetată în tandem cu polimorfism ridicat",
+          "definitie": "Motiv nucleotidic foarte scurt dispus repetitiv și succesiv în genom, extrem de variabil între indivizi și util ca marker genetic.",
+          "clasa": "material genetic",
+          "categorie": "Genetică moleculară"
+        },
+        {
+          "id": "t:microsatelit",
+          "element": "microsatelit",
+          "tip": "termen",
+          "sens": "Secvență scurtă de ADN repetată în tandem, caracterizată prin polimorfism ridicat, utilizată în DNA-fingerprinting și ca locus informativ în analizele de înlănțuire. [lotul 19] Tabelul VI folosește și SSR (engl. simple sequence repeat) și evidențiază motivele repetate AC și GT ca exemple de unități de câte două baze.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#12",
+          "data": "2026-12-11",
+          "ordine": 741,
+          "sursa": "Pașcanu 2005, pp. 139–140, 148",
+          "glosa": "secvență scurtă repetată în tandem cu polimorfism ridicat",
+          "definitie": "Motiv nucleotidic foarte scurt dispus repetitiv și succesiv în genom, extrem de variabil între indivizi și util ca marker genetic.",
+          "clasa": "material genetic",
+          "categorie": "Genetică moleculară",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1196,
+              "adaos": " [lotul 19] Tabelul VI folosește și SSR (engl. simple sequence repeat) și evidențiază motivele repetate AC și GT ca exemple de unități de câte două baze.",
+              "sursa": "Bănescu 2015, p. 53 (PDF 59), tabelul VI [banescu2015:c3:s1]"
+            }
+          ],
+          "sinonime": [
+            "ADN microsatelit",
+            "SSR"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:intron"
+        ],
+        {
+          "id": "t:intron",
+          "element": "intron",
+          "tip": "notiune",
+          "sens": "Segment transcris prezent în precursorul ARN, care se îndepărtează la maturarea lui.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 996,
+          "sursa": "Bănescu 2015, pp. 22–25 (PDF 28–31) · banescu2015:c2:s2",
+          "glosa": "segment scos din ARN la maturare",
+          "definitie": "Porțiune dintre segmente păstrate, îndepărtată din precursor pe măsură ce se formează ARN-ul matur.",
+          "clasa": "material genetic",
+          "categorie": "segment de transcris"
+        },
+        {
+          "id": "t:intron",
+          "element": "intron",
+          "tip": "notiune",
+          "sens": "Segment transcris prezent în precursorul ARN, care se îndepărtează la maturarea lui. [lotul 19] Lungimea și numărul acestor segmente diferă mult de la o genă la alta. Unele gene nucleare, cum sunt unele gene pentru histone, nu au asemenea segmente.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 996,
+          "sursa": "Bănescu 2015, pp. 22–25 (PDF 28–31) · banescu2015:c2:s2",
+          "glosa": "segment scos din ARN la maturare",
+          "definitie": "Porțiune dintre segmente păstrate, îndepărtată din precursor pe măsură ce se formează ARN-ul matur.",
+          "clasa": "material genetic",
+          "categorie": "segment de transcris",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1181,
+              "adaos": " [lotul 19] Lungimea și numărul acestor segmente diferă mult de la o genă la alta. Unele gene nucleare, cum sunt unele gene pentru histone, nu au asemenea segmente.",
+              "sursa": "Bănescu 2015, pp. 49–50 (PDF 55–56) [banescu2015:c3:s1]"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cod genetic mitocondrial"
+        ],
+        {
+          "id": "t:cod genetic mitocondrial",
+          "element": "cod genetic mitocondrial",
+          "tip": "notiune",
+          "sens": "Varianta codului genetic folosită de mitocondrii, unde unele triplete au altă semnificație decât în codul standard.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1064,
+          "sursa": "Bănescu 2015, p. 33 (PDF 39) · banescu2015:c2:s5",
+          "lexic": false,
+          "glosa": "corespondențe proprii traducerii în mitocondrii",
+          "clasa": "noțiune și mărime",
+          "categorie": "principiu de genetică"
+        },
+        {
+          "id": "t:cod genetic mitocondrial",
+          "element": "cod genetic mitocondrial",
+          "tip": "notiune",
+          "sens": "Varianta codului genetic folosită de mitocondrii, unde unele triplete au altă semnificație decât în codul standard. [lotul 19] Tabelul comparativ indică 60 de codoni sens și 4 codoni stop în mitocondriile umane, față de 61 și 3 în codul standard.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1064,
+          "sursa": "Bănescu 2015, p. 33 (PDF 39) · banescu2015:c2:s5",
+          "lexic": false,
+          "glosa": "corespondențe proprii traducerii în mitocondrii",
+          "clasa": "noțiune și mărime",
+          "categorie": "principiu de genetică",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1233,
+              "adaos": " [lotul 19] Tabelul comparativ indică 60 de codoni sens și 4 codoni stop în mitocondriile umane, față de 61 și 3 în codul standard.",
+              "sursa": "Bănescu 2015, p. 59 (PDF 65), tabelul VII [banescu2015:c3:s2]"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:metilarea adn-ului"
+        ],
+        {
+          "id": "t:metilarea adn-ului",
+          "element": "metilarea ADN-ului",
+          "tip": "notiune",
+          "sens": "Adăugarea grupărilor metil pe ADN, în capitol mai ales pe citozinele din CpG. Metilarea unui promotor se asociază frecvent cu reducerea transcripției.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1120,
+          "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+          "lexic": false,
+          "glosa": "marcarea chimică a citozinelor din ADN",
+          "clasa": "proces normal",
+          "categorie": "reacție chimică",
+          "sinonime": [
+            "metilarea ADN"
+          ]
+        },
+        {
+          "id": "t:metilarea adn-ului",
+          "element": "metilarea ADN-ului",
+          "tip": "notiune",
+          "sens": "Adăugarea grupărilor metil pe ADN, în capitol mai ales pe citozinele din CpG. Metilarea unui promotor se asociază frecvent cu reducerea transcripției. [lotul 19] În celulele somatice contribuie la împiedicarea exprimării elementelor transpozabile.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1120,
+          "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+          "lexic": false,
+          "glosa": "marcarea chimică a citozinelor din ADN",
+          "clasa": "proces normal",
+          "categorie": "reacție chimică",
+          "sinonime": [
+            "metilarea ADN"
+          ],
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1211,
+              "adaos": " [lotul 19] În celulele somatice contribuie la împiedicarea exprimării elementelor transpozabile.",
+              "sursa": "Bănescu 2015, p. 57 (PDF 63) [banescu2015:c3:s1]"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "p:retro-"
+        ],
+        null,
+        {
+          "id": "p:retro-",
+          "element": "retro-",
+          "tip": "parte",
+          "sens": "Înapoi, în sens invers față de traseul obișnuit.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1161,
+          "subtip": "prefix",
+          "origine": "lat. retro „înapoi”",
+          "sursa": "Bănescu 2015, pp. 55–57 (PDF 61–63) [banescu2015:c3:s1]",
+          "glosa": "înapoi (lat.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:adn extragenic"
+        ],
+        null,
+        {
+          "id": "t:adn extragenic",
+          "element": "ADN extragenic",
+          "tip": "termen",
+          "sens": "În schema capitolului, ADN din afara ansamblului format de genele care produc proteine și secvențele asociate lor.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1162,
+          "descompunere": "extra- (lat. extra) „în afara” + genic „care ține de gene” → „ADN din afara genelor”",
+          "sursa": "Bănescu 2015, pp. 48–51 (PDF 54–57), fig. 7 [banescu2015:c3:s1]",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "componentă a genomului",
+          "forma_lunga": "acid dezoxiribonucleic extragenic (rom.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:subtelomeric"
+        ],
+        null,
+        {
+          "id": "t:subtelomeric",
+          "element": "subtelomeric",
+          "tip": "termen",
+          "sens": "Situat imediat spre interior față de telomer. Unele asemenea regiuni sunt bogate în gene.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1163,
+          "descompunere": "sub- (lat. sub) „imediat lângă, dedesubt” + telomer „capătul cromozomului” + -ic „care ține de” → „în vecinătatea capătului cromozomului”",
+          "sursa": "Bănescu 2015, p. 49 (PDF 55) [banescu2015:c3:s1]",
+          "lexic": false,
+          "clasa": "calificativ",
+          "categorie": "poziție pe cromozom"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:pseudogena"
+        ],
+        null,
+        {
+          "id": "t:pseudogena",
+          "element": "pseudogenă",
+          "tip": "termen",
+          "sens": "Secvență de ADN înrudită cu o genă funcțională, care a pierdut capacitatea de a produce produsul funcțional inițial. Poate rezulta din acumularea de mutații într-o copie duplicată.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1164,
+          "descompunere": "pseudo- (gr. pseudḗs) „fals” + genă „unitate de informație ereditară” → „genă aparentă”",
+          "sursa": "Bănescu 2015, pp. 48–51 (PDF 54–57), fig. 7 și tabelul V [banescu2015:c3:s1]",
+          "glosa": "copie care a pierdut funcția genei originale",
+          "definitie": "Secvență înrudită cu o genă funcțională, care a pierdut capacitatea de a produce produsul funcțional al acesteia.",
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:transpozitie"
+        ],
+        null,
+        {
+          "id": "t:transpozitie",
+          "element": "transpoziție",
+          "tip": "termen",
+          "sens": "Schimbarea locului ocupat de o secvență mobilă în ADN, prin inserarea secvenței sau a unei copii a ei în alt loc.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1165,
+          "descompunere": "trans- (lat. trans) „dincolo, peste” + poziție (lat. positio, de la ponere) „așezare” → „așezare în alt loc”",
+          "sursa": "Bănescu 2015, pp. 55–56 (PDF 61–62), fig. 8 [banescu2015:c3:s1]",
+          "glosa": "inserarea unei secvențe mobile în alt loc",
+          "definitie": "O secvență mobilă ajunge la o nouă adresă în ADN, fie direct, fie prin copiere.",
+          "clasa": "proces normal",
+          "categorie": "mobilitate a ADN-ului"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:retrotranspozon"
+        ],
+        null,
+        {
+          "id": "t:retrotranspozon",
+          "element": "retrotranspozon",
+          "tip": "termen",
+          "sens": "Element mobil de clasa I care se copiază printr-un intermediar ARN, din care se formează ADN ce se inserează în alt loc.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1166,
+          "descompunere": "retro- „înapoi, invers” + transpozon „secvență genetică mobilă” → „element mobil care trece înapoi de la ARN la ADN”",
+          "sursa": "Bănescu 2015, pp. 55–57 (PDF 61–63), fig. 8 [banescu2015:c3:s1]",
+          "glosa": "secvență mobilă copiată prin ARN",
+          "definitie": "Element de clasa întâi a cărui copie de ADN se formează pe o matriță de ARN înainte de inserare.",
+          "clasa": "material genetic",
+          "categorie": "element genetic mobil",
+          "sinonime": [
+            "retroelement",
+            "transpozon de clasa I"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:retrotranspozitie"
+        ],
+        null,
+        {
+          "id": "t:retrotranspozitie",
+          "element": "retrotranspoziție",
+          "tip": "termen",
+          "sens": "Inserare într-un loc nou prin copiere. ARN-ul transcris din secvența inițială servește la formarea unei copii de ADN, care se inserează în alt loc.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1167,
+          "descompunere": "retro- „înapoi, invers” + transpoziție „inserare a unei secvențe în alt loc” → „mutare prin copierea inversă a ARN-ului”",
+          "sursa": "Bănescu 2015, pp. 55–57 (PDF 61–63), fig. 8 [banescu2015:c3:s1]",
+          "glosa": "copiere prin ARN urmată de inserare",
+          "definitie": "O moleculă de ARN servește drept matriță pentru producerea unei copii de ADN, care se integrează în alt loc.",
+          "clasa": "proces normal",
+          "categorie": "mobilitate a ADN-ului"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:transpozaza"
+        ],
+        null,
+        {
+          "id": "t:transpozaza",
+          "element": "transpozază",
+          "tip": "termen",
+          "sens": "Enzimă care recunoaște capetele unui element mobil de ADN și îi catalizează desprinderea și inserarea în alt loc.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1168,
+          "descompunere": "transpoz- „mutare în alt loc” + -ază „enzimă” → „enzimă care mută din loc”",
+          "sursa": "Bănescu 2015, pp. 55–56 (PDF 61–62), fig. 8 [banescu2015:c3:s1]",
+          "glosa": "enzimă care mută un segment de ADN",
+          "definitie": "Recunoaște capetele unui element genetic mobil, îl desprinde și îl integrează într-un nou loc.",
+          "clasa": "substanță endogenă",
+          "categorie": "enzimă care modifică macromolecule"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:endonucleaza"
+        ],
+        null,
+        {
+          "id": "t:endonucleaza",
+          "element": "endonuclează",
+          "tip": "termen",
+          "sens": "Enzimă care taie o catenă de ADN sau ARN în interiorul ei.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1169,
+          "descompunere": "endo- (gr. éndon) „înăuntru” + nucle- „acid nucleic” + -ază „enzimă” → „enzimă care taie în interiorul unui acid nucleic”",
+          "sursa": "Bănescu 2015, p. 55 (PDF 61) [banescu2015:c3:s1]",
+          "glosa": "enzimă care taie catena la interior",
+          "definitie": "Scindează legături din interiorul unei catene de acid nucleic, la distanță de capetele libere.",
+          "clasa": "substanță endogenă",
+          "categorie": "enzimă care modifică macromolecule"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:genom"
+        ],
+        null,
+        {
+          "id": "t:genom",
+          "element": "genom",
+          "tip": "notiune",
+          "sens": "Totalitatea materialului genetic al unui organism. Pentru om cuprinde ADN-ul din nucleu și pe cel din mitocondrii (organite care produc energie).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1170,
+          "origine": "Germ. Genom, termen introdus de botanistul Hans Winkler pentru setul haploid de cromozomi.",
+          "sursa": "Bănescu 2015, p. 47 (PDF 53) [banescu2015:c3:s1]",
+          "glosa": "totalitatea materialului genetic al unui organism",
+          "definitie": "Ansamblul secvențelor de ADN ale unui organism, incluzând materialul din nucleu și din organitele care au ADN propriu.",
+          "clasa": "material genetic",
+          "categorie": "componentă a genomului"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:proiectul genomului uman (pgu)"
+        ],
+        null,
+        {
+          "id": "t:proiectul genomului uman (pgu)",
+          "element": "Proiectul Genomului Uman (PGU)",
+          "tip": "notiune",
+          "sens": "Proiect internațional de cartografiere a genelor și secvențiere a ADN-ului uman pentru construirea unei secvențe de referință.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1171,
+          "origine": "Rom. Proiectul Genomului Uman, engl. Human Genome Project (HGP).",
+          "sursa": "Bănescu 2015, p. 47 (PDF 53) [banescu2015:c3:s1]",
+          "glosa": "colaborarea internațională pentru secvența de referință",
+          "definitie": "Colaborare internațională care a cartografiat și a stabilit secvența de referință a ADN-ului speciei noastre.",
+          "clasa": "noțiune și mărime",
+          "categorie": "proiect de genomică",
+          "forma_lunga": "proiectul genomului uman (rom.)",
+          "sinonime": [
+            "PGU",
+            "HGP"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:gb (gigabaza)"
+        ],
+        null,
+        {
+          "id": "t:gb (gigabaza)",
+          "element": "Gb (gigabază)",
+          "tip": "notiune",
+          "sens": "Unitate de lungime a ADN-ului. În descrierea ADN-ului dublu catenar, o gigabază exprimă un miliard de perechi de baze.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1172,
+          "origine": "G = giga-, prefix pentru un miliard, b = baze.",
+          "sursa": "Bănescu 2015, p. 47 (PDF 53) [banescu2015:c3:s1]",
+          "glosa": "un miliard de perechi de baze",
+          "definitie": "Unitate de lungime a ADN-ului bicatenar egală cu un miliard de perechi de nucleotide.",
+          "clasa": "noțiune și mărime",
+          "categorie": "unitate de măsură",
+          "forma_lunga": "gigabază"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:genom nuclear"
+        ],
+        null,
+        {
+          "id": "t:genom nuclear",
+          "element": "genom nuclear",
+          "tip": "notiune",
+          "sens": "Materialul genetic din nucleu, organizat la om în cromozomi liniari asociați cu histone și alte proteine.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1173,
+          "sursa": "Bănescu 2015, pp. 47–48 (PDF 53–54), fig. 7 [banescu2015:c3:s1]",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "componentă a genomului"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:adn genic"
+        ],
+        null,
+        {
+          "id": "t:adn genic",
+          "element": "ADN genic",
+          "tip": "notiune",
+          "sens": "În schema capitolului, grupă care include genele ce produc proteine și secvențele lor asociate, atât porțiunile codante, cât și cele necodante.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1174,
+          "sursa": "Bănescu 2015, pp. 48–51 (PDF 54–57), fig. 7 și tabelul V [banescu2015:c3:s1]",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "componentă a genomului",
+          "forma_lunga": "acid dezoxiribonucleic genic (rom.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:secventa codanta"
+        ],
+        null,
+        {
+          "id": "t:secventa codanta",
+          "element": "secvență codantă",
+          "tip": "notiune",
+          "sens": "Porțiunea unei gene care specifică succesiunea aminoacizilor dintr-o proteină. Un exon poate conține și porțiuni netraduse. Capitolul estimează că secvențele care specifică proteine ocupă circa 1,1% din genomul nuclear.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1175,
+          "sursa": "Bănescu 2015, pp. 48–50 (PDF 54–56) [banescu2015:c3:s1]",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN",
+          "sinonime": [
+            "regiune codantă"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:adn necodant"
+        ],
+        null,
+        {
+          "id": "t:adn necodant",
+          "element": "ADN necodant",
+          "tip": "notiune",
+          "sens": "Secvențe de ADN care nu specifică succesiunea aminoacizilor unei proteine. Unele sunt transcrise, iar altele pot regla expresia genelor.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1176,
+          "sursa": "Bănescu 2015, pp. 48–51 (PDF 54–57), fig. 7 și tabelul V [banescu2015:c3:s1]",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN",
+          "forma_lunga": "acid dezoxiribonucleic necodant (rom.)",
+          "sinonime": [
+            "secvență necodantă"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:gena codificatoare de proteine"
+        ],
+        null,
+        {
+          "id": "t:gena codificatoare de proteine",
+          "element": "genă codificatoare de proteine",
+          "tip": "notiune",
+          "sens": "Genă al cărei ARN mesager este tradus într-un lanț de aminoacizi. Gena poate cuprinde și segmente care nu specifică aminoacizi.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1178,
+          "sursa": "Bănescu 2015, pp. 49–50 (PDF 55–56) [banescu2015:c3:s1]",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:densitate genica"
+        ],
+        null,
+        {
+          "id": "t:densitate genica",
+          "element": "densitate genică",
+          "tip": "notiune",
+          "sens": "Numărul de gene raportat la lungimea unui segment de ADN. Variază între cromozomi și între regiunile aceluiași cromozom.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1179,
+          "sursa": "Bănescu 2015, p. 49 (PDF 55) [banescu2015:c3:s1]",
+          "lexic": false,
+          "clasa": "noțiune și mărime",
+          "categorie": "măsurătoare a genomului",
+          "sinonime": [
+            "densitatea genelor"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:desert genic"
+        ],
+        null,
+        {
+          "id": "t:desert genic",
+          "element": "deșert genic",
+          "tip": "notiune",
+          "sens": "Regiune întinsă a cromozomului care are foarte puține gene codificatoare de proteine sau niciuna.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1180,
+          "sursa": "Bănescu 2015, p. 49 (PDF 55) [banescu2015:c3:s1]",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN",
+          "sinonime": [
+            "deșert de gene"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:secventa reglatoare"
+        ],
+        null,
+        {
+          "id": "t:secventa reglatoare",
+          "element": "secvență reglatoare",
+          "tip": "notiune",
+          "sens": "Regiune de ADN care influențează locul, momentul sau intensitatea exprimării unei gene. Tabelul V descrie promotorul, enhancerul, silencerul și secvența izolatoare.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1183,
+          "sursa": "Bănescu 2015, p. 51 (PDF 57), tabelul V [banescu2015:c3:s1]",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN reglatoare",
+          "sinonime": [
+            "regiune reglatoare",
+            "secvență de reglare"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:gena arn"
+        ],
+        null,
+        {
+          "id": "t:gena arn",
+          "element": "genă ARN",
+          "tip": "notiune",
+          "sens": "Genă al cărei produs funcțional este o moleculă de ARN care își îndeplinește rolul fără a fi tradusă în proteină.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1184,
+          "sursa": "Bănescu 2015, p. 52 (PDF 58), §3 [banescu2015:c3:s1]",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN",
+          "sinonime": [
+            "genă pentru ARN necodant"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:arn necodant (arnnc)"
+        ],
+        null,
+        {
+          "id": "t:arn necodant (arnnc)",
+          "element": "ARN necodant (ARNnc)",
+          "tip": "notiune",
+          "sens": "ARN care participă direct la procese celulare, de exemplu la sinteza proteinelor, la maturarea altor ARN-uri sau la reglarea activității genelor, fără a fi tradus.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1185,
+          "origine": "Rom. acid ribonucleic necodant, engl. non-coding RNA (ncRNA).",
+          "sursa": "Bănescu 2015, p. 52 (PDF 58) [banescu2015:c3:s1]",
+          "glosa": "grupul transcrișilor fără produs proteic",
+          "definitie": "Categorie de transcriși care își îndeplinesc rolul structural, catalitic sau de reglare fără a fi traduși în proteine.",
+          "clasa": "material genetic",
+          "categorie": "tip de ARN funcțional",
+          "forma_lunga": "acid ribonucleic necodant (rom.)",
+          "sinonime": [
+            "ARNnc",
+            "ncRNA"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:arn lung necodant (lncrna)"
+        ],
+        null,
+        {
+          "id": "t:arn lung necodant (lncrna)",
+          "element": "ARN lung necodant (lncRNA)",
+          "tip": "notiune",
+          "sens": "Transcris lung care nu este tradus în proteină. Unele asemenea molecule participă la reglarea expresiei genelor.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1186,
+          "origine": "Engl. long non-coding RNA. În sursă, ARNlnc.",
+          "sursa": "Bănescu 2015, p. 52 (PDF 58) [banescu2015:c3:s1]",
+          "glosa": "transcris mare folosit fără a fi tradus",
+          "definitie": "Transcris de dimensiuni mari care îndeplinește o funcție fără a fi tradus într-o proteină.",
+          "clasa": "material genetic",
+          "categorie": "tip de ARN funcțional",
+          "forma_lunga": "long non-coding ribonucleic acid (engl.)",
+          "sinonime": [
+            "ARNlnc",
+            "lncRNA"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:arn nucleolar mic (snorna)"
+        ],
+        null,
+        {
+          "id": "t:arn nucleolar mic (snorna)",
+          "element": "ARN nucleolar mic (snoRNA)",
+          "tip": "notiune",
+          "sens": "ARN scurt, localizat în principal în nucleol, care ghidează maturarea și modificările chimice ale ARN-ului ribozomal.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1187,
+          "origine": "Engl. small nucleolar RNA. În sursă, ARNsno.",
+          "sursa": "Bănescu 2015, p. 52 (PDF 58) [banescu2015:c3:s1]",
+          "glosa": "ghid pentru prelucrarea ARN-ului ribozomal",
+          "definitie": "Transcris scurt concentrat în locul de formare a ribozomilor, unde ghidează modificări ale precursorilor lor.",
+          "clasa": "material genetic",
+          "categorie": "tip de ARN funcțional",
+          "forma_lunga": "small nucleolar ribonucleic acid (engl.)",
+          "sinonime": [
+            "ARNsno",
+            "snoRNA"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:arn din srp (arnsrp)"
+        ],
+        null,
+        {
+          "id": "t:arn din srp (arnsrp)",
+          "element": "ARN din SRP (ARNsrp)",
+          "tip": "notiune",
+          "sens": "Componenta de ARN a particulei care recunoaște peptida semnal și dirijează lanțul în formare către reticulul endoplasmatic (rețeaua de membrane unde intră multe proteine noi).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1189,
+          "origine": "SRP = engl. signal recognition particle, „particulă de recunoaștere a semnalului”.",
+          "sursa": "Bănescu 2015, p. 52 (PDF 58) [banescu2015:c3:s1]",
+          "glosa": "componentă ribonucleică a particulei de sortare",
+          "definitie": "Face parte din ansamblul care recunoaște un semnal pe lanțul proteic nou și conduce ribozomul către reticulul endoplasmatic (rețeaua de membrane unde intră multe proteine noi).",
+          "clasa": "material genetic",
+          "categorie": "tip de ARN funcțional",
+          "forma_lunga": "acid ribonucleic din signal recognition particle",
+          "sinonime": [
+            "ARNsrp",
+            "ARN al particulei de recunoaștere a semnalului"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:arn al telomerazei"
+        ],
+        null,
+        {
+          "id": "t:arn al telomerazei",
+          "element": "ARN al telomerazei",
+          "tip": "notiune",
+          "sens": "Componenta de ARN care oferă matrița după care telomeraza adaugă repetiții de ADN.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1190,
+          "sursa": "Bănescu 2015, p. 52 (PDF 58) [banescu2015:c3:s1]",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "tip de ARN funcțional",
+          "forma_lunga": "acid ribonucleic al telomerazei (rom.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:duplicatie segmentara"
+        ],
+        null,
+        {
+          "id": "t:duplicatie segmentara",
+          "element": "duplicație segmentară",
+          "tip": "notiune",
+          "sens": "Bloc lung de ADN prezent în puține copii foarte asemănătoare, pe același cromozom sau pe cromozomi diferiți. Copiile se pot alinia greșit în meioză.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1191,
+          "sursa": "Bănescu 2015, p. 53 (PDF 59) [banescu2015:c3:s1]",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN",
+          "sinonime": [
+            "duplicon",
+            "duplicații segmentare"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:variatie a numarului de copii (cnv)"
+        ],
+        null,
+        {
+          "id": "t:variatie a numarului de copii (cnv)",
+          "element": "variație a numărului de copii (CNV)",
+          "tip": "notiune",
+          "sens": "Diferență a numărului de exemplare ale unui segment de ADN între genomuri. Poate rezulta din pierderea sau multiplicarea segmentului.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1193,
+          "origine": "Engl. copy number variation.",
+          "sursa": "Bănescu 2015, p. 53 (PDF 59) [banescu2015:c3:s1]",
+          "glosa": "segment ADN cu exemplare suplimentare sau lipsă",
+          "definitie": "Diferență între indivizi în câte exemplare ale aceluiași segment de ADN poartă genomul.",
+          "clasa": "material genetic",
+          "categorie": "variantă structurală a ADN-ului",
+          "forma_lunga": "copy number variation (engl.)",
+          "sinonime": [
+            "CNV",
+            "variația numărului de copii"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:repetitii in tandem"
+        ],
+        null,
+        {
+          "id": "t:repetitii in tandem",
+          "element": "repetiții în tandem",
+          "tip": "notiune",
+          "sens": "Copii ale unei secvențe de ADN așezate una imediat după alta în același loc. Lungimea unității și mărimea grupului de copii disting tipurile descrise în tabel.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1194,
+          "sursa": "Bănescu 2015, pp. 53–54 (PDF 59–60), tabelul VI [banescu2015:c3:s1]",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "ADN repetat în tandem",
+          "sinonime": [
+            "repetări în tandem"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:adn satelit"
+        ],
+        null,
+        {
+          "id": "t:adn satelit",
+          "element": "ADN satelit",
+          "tip": "notiune",
+          "sens": "ADN cu multe copii alăturate ale aceleiași secvențe, grupate în blocuri mari de heterocromatină, de exemplu la centromer.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1195,
+          "origine": "„Satelit” desemna fracțiuni de ADN care formau benzi separate de banda principală la separarea după densitate.",
+          "sursa": "Bănescu 2015, pp. 53–54 (PDF 59–60), tabelul VI [banescu2015:c3:s1]",
+          "glosa": "blocuri mari de repetiții cromozomiale",
+          "definitie": "Formează zone întinse de heterocromatină cu unități de secvență dispuse una după alta.",
+          "clasa": "material genetic",
+          "categorie": "ADN repetat în tandem",
+          "forma_lunga": "acid dezoxiribonucleic satelit (rom.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:repetitii dispersate"
+        ],
+        null,
+        {
+          "id": "t:repetitii dispersate",
+          "element": "repetiții dispersate",
+          "tip": "notiune",
+          "sens": "Copii ale unor secvențe de ADN răspândite în locuri separate în genom, în mare parte provenite din activitatea elementelor mobile.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1198,
+          "sursa": "Bănescu 2015, pp. 55–58 (PDF 61–64), fig. 7 și 8 [banescu2015:c3:s1]",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:transpozon"
+        ],
+        null,
+        {
+          "id": "t:transpozon",
+          "element": "transpozon",
+          "tip": "notiune",
+          "sens": "Secvență de ADN care se poate muta sau multiplica prin inserare în alt loc. Capitolul folosește termenul atât pentru ansamblul elementelor mobile, cât și, în sens restrâns, pentru transpozonii ADN.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1199,
+          "origine": "Engl. transposon, format în familia lui transpose („a muta din loc”).",
+          "sursa": "Bănescu 2015, pp. 55–56 (PDF 61–62), fig. 8 [banescu2015:c3:s1]",
+          "glosa": "secvență de ADN mobilă",
+          "definitie": "Fragment ereditar a cărui secvență se poate insera în alt loc prin mecanism propriu sau prin proteine produse de alte elemente.",
+          "clasa": "material genetic",
+          "categorie": "element genetic mobil",
+          "sinonime": [
+            "element transpozabil"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:transcriptaza inversa"
+        ],
+        null,
+        {
+          "id": "t:transcriptaza inversa",
+          "element": "transcriptază inversă",
+          "tip": "notiune",
+          "sens": "Enzimă ce sintetizează ADN folosind o matriță de ARN. În acest capitol explică formarea copiei de ADN la transpozonii de clasa I.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1200,
+          "sursa": "Bănescu 2015, pp. 55–56 (PDF 61–62), fig. 8 [banescu2015:c3:s1]",
+          "glosa": "enzimă care copiază ARN în ADN",
+          "definitie": "Sintetizează o catenă de ADN complementară unei matrițe de ARN.",
+          "clasa": "substanță endogenă",
+          "categorie": "enzimă de sinteză",
+          "sinonime": [
+            "retrotranscriptază"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:transpozon adn"
+        ],
+        null,
+        {
+          "id": "t:transpozon adn",
+          "element": "transpozon ADN",
+          "tip": "notiune",
+          "sens": "Element mobil de clasa a II-a. În mecanismul descris în figură, se desprinde ca ADN și se inserează în alt loc. Copiile umane discutate în capitol sunt vestigii inactive.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1201,
+          "sursa": "Bănescu 2015, pp. 55–57 (PDF 61–63), fig. 8 [banescu2015:c3:s1]",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "element genetic mobil",
+          "sinonime": [
+            "transpozon de clasa a II-a",
+            "transpozon ADN fosil"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:line"
+        ],
+        null,
+        {
+          "id": "t:line",
+          "element": "LINE",
+          "tip": "notiune",
+          "sens": "Clasă de repetiții dispersate lungi, fără repetiții terminale lungi în structura lor. Unele copii active codifică enzime necesare propriei mobilizări.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1202,
+          "origine": "Engl. long interspersed nuclear element.",
+          "sursa": "Bănescu 2015, pp. 55–56 (PDF 61–62) [banescu2015:c3:s1]",
+          "glosa": "element dispersat lung, uneori autonom",
+          "definitie": "Element mobil lung, fără repetiții terminale, ale cărui copii active pot codifica enzimele necesare multiplicării.",
+          "clasa": "material genetic",
+          "categorie": "element genetic mobil",
+          "forma_lunga": "long interspersed nuclear element (engl.)",
+          "sinonime": [
+            "LINEs"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:line-1"
+        ],
+        null,
+        {
+          "id": "t:line-1",
+          "element": "LINE-1",
+          "tip": "notiune",
+          "sens": "Familie LINE care are copii încă active la om, capabile să producă endonuclează și transcriptază inversă pentru a se multiplica.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1203,
+          "origine": "Engl. long interspersed nuclear element 1.",
+          "sursa": "Bănescu 2015, pp. 55–57 (PDF 61–63) [banescu2015:c3:s1]",
+          "glosa": "familie lungă cu propriile enzime de copiere",
+          "definitie": "Familie umană de elemente mobile cu membri activi care își furnizează endonucleaza și enzima de copiere din ARN.",
+          "clasa": "material genetic",
+          "categorie": "familie de retroelemente",
+          "forma_lunga": "long interspersed nuclear element unu",
+          "sinonime": [
+            "L1",
+            "LINE 1"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sine"
+        ],
+        null,
+        {
+          "id": "t:sine",
+          "element": "SINE",
+          "tip": "notiune",
+          "sens": "Clasă de repetiții dispersate scurte. Aceste elemente nu își codifică transcriptaza inversă și își pot mobiliza copiile folosind enzimele produse de LINE-1.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1204,
+          "origine": "Engl. short interspersed nuclear element.",
+          "sursa": "Bănescu 2015, pp. 56–57 (PDF 62–63) [banescu2015:c3:s1]",
+          "glosa": "element dispersat scurt, dependent de alte enzime",
+          "definitie": "Element mobil scurt care folosește enzimele produse de un alt element pentru inserarea unei copii.",
+          "clasa": "material genetic",
+          "categorie": "element genetic mobil",
+          "forma_lunga": "short interspersed nuclear element (engl.)",
+          "sinonime": [
+            "SINEs"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:alu"
+        ],
+        null,
+        {
+          "id": "t:alu",
+          "element": "Alu",
+          "tip": "notiune",
+          "sens": "Familie foarte abundentă de elemente SINE umane, ale căror inserții sau recombinări pot produce mutații și rearanjări.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1205,
+          "origine": "Numele vine de la situsul recunoscut de enzima de restricție AluI.",
+          "sursa": "Bănescu 2015, p. 57 (PDF 63) [banescu2015:c3:s1]",
+          "glosa": "familie abundentă de repetiții dispersate scurte",
+          "definitie": "Familie de secvențe repetitive scurte foarte frecvente la om, ale cărei copii se pot insera cu ajutorul enzimelor altor elemente.",
+          "clasa": "material genetic",
+          "categorie": "familie de retroelemente"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sva"
+        ],
+        null,
+        {
+          "id": "t:sva",
+          "element": "SVA",
+          "tip": "notiune",
+          "sens": "Familie umană de elemente mobile compozite, care nu codifică enzimele necesare propriei multiplicări. Cartea o discută alături de Alu.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1206,
+          "origine": "Engl. SINE–VNTR–Alu, după trei componente ale elementului.",
+          "sursa": "Bănescu 2015, p. 57 (PDF 63) [banescu2015:c3:s1]",
+          "glosa": "element compozit care împrumută enzime",
+          "definitie": "Repetiție dispersată formată din mai multe tipuri de secvențe, mobilizată de enzimele furnizate de alte elemente.",
+          "clasa": "material genetic",
+          "categorie": "familie de retroelemente",
+          "forma_lunga": "sine–vntr–alu (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ltr"
+        ],
+        null,
+        {
+          "id": "t:ltr",
+          "element": "LTR",
+          "tip": "notiune",
+          "sens": "Secvență repetată lungă situată la fiecare capăt al unor retrotranspozoni. Capitolul folosește notația și în numele clasei care poartă aceste repetiții.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1207,
+          "origine": "Engl. long terminal repeat.",
+          "sursa": "Bănescu 2015, pp. 55–57 (PDF 61–63), fig. 8 [banescu2015:c3:s1]",
+          "glosa": "repetiție lungă la capetele unui element mobil",
+          "definitie": "Unitate de secvență prezentă la ambele capete ale unor elemente care se copiază prin ARN.",
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN",
+          "forma_lunga": "long terminal repeat (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:retrotranspozon cu ltr"
+        ],
+        null,
+        {
+          "id": "t:retrotranspozon cu ltr",
+          "element": "retrotranspozon cu LTR",
+          "tip": "notiune",
+          "sens": "Retrotranspozon mărginit la ambele capete de repetiții terminale lungi.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1208,
+          "sursa": "Bănescu 2015, pp. 55–57 (PDF 61–63), fig. 8 [banescu2015:c3:s1]",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "element genetic mobil",
+          "sinonime": [
+            "retrotranspozon LTR"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:arn interferent mic (sirna)"
+        ],
+        null,
+        {
+          "id": "t:arn interferent mic (sirna)",
+          "element": "ARN interferent mic (siRNA)",
+          "tip": "notiune",
+          "sens": "ARN scurt care ghidează reducerea expresiei unor secvențe complementare. Capitolul îl menționează printre mecanismele de control al elementelor mobile.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1209,
+          "origine": "Engl. small interfering RNA.",
+          "sursa": "Bănescu 2015, p. 57 (PDF 63) [banescu2015:c3:s1]",
+          "glosa": "ghid scurt pentru reducerea expresiei unei ținte",
+          "definitie": "Moleculă ribonucleică mică ce dirijează un complex către un mesaj complementar pentru a-l reduce sau cliva.",
+          "clasa": "material genetic",
+          "categorie": "tip de ARN funcțional",
+          "forma_lunga": "small interfering ribonucleic acid (engl.)",
+          "sinonime": [
+            "siRNA"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:interferenta arn (rnai)"
+        ],
+        null,
+        {
+          "id": "t:interferenta arn (rnai)",
+          "element": "interferență ARN (RNAi)",
+          "tip": "notiune",
+          "sens": "Reducerea expresiei unei secvențe sub acțiunea ARN-urilor scurte care recunosc un transcris complementar.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1210,
+          "origine": "Engl. RNA interference.",
+          "sursa": "Bănescu 2015, p. 57 (PDF 63) [banescu2015:c3:s1]",
+          "glosa": "reducerea expresiei genice ghidată de transcriși scurți",
+          "definitie": "Proces prin care un acid ribonucleic mic îndrumă un complex către un transcris complementar pentru a-l inactiva.",
+          "clasa": "proces normal",
+          "categorie": "nivel de reglare a expresiei",
+          "forma_lunga": "ribonucleic acid interference (engl.)",
+          "sinonime": [
+            "RNAi"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:apobec"
+        ],
+        null,
+        {
+          "id": "t:apobec",
+          "element": "APOBEC",
+          "tip": "notiune",
+          "sens": "Familie de enzime care transformă anumite citozine din acizi nucleici. Capitolul le menționează printre mecanismele celulare care limitează mobilizarea elementelor repetitive.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1212,
+          "origine": "Denumire din engl. apolipoprotein B mRNA editing catalytic polypeptide.",
+          "sursa": "Bănescu 2015, p. 57 (PDF 63) [banescu2015:c3:s1]",
+          "glosa": "enzime care modifică citozine din acizi nucleici",
+          "definitie": "Familie de proteine care pot dezamina citozine din acizi nucleici și pot limita multiplicarea unor elemente mobile.",
+          "clasa": "substanță endogenă",
+          "categorie": "enzimă care modifică macromolecule",
+          "forma_lunga": "apolipoprotein b mrna editing catalytic polypeptide (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:adn extragenic ↔ adn genic"
+        ],
+        null,
+        {
+          "id": "c:adn extragenic ↔ adn genic",
+          "element": "ADN genic ↔ ADN extragenic",
+          "tip": "capcana",
+          "sens": "În schema capitolului, primul grupează genele pentru proteine și secvențele asociate lor, iar al doilea include regiuni din afara acestui ansamblu, printre care și gene ARN.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1213,
+          "sursa": "Bănescu 2015, pp. 48–51 (PDF 54–57), fig. 7 [banescu2015:c3:s1]"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:exon ↔ secventa codanta"
+        ],
+        null,
+        {
+          "id": "c:exon ↔ secventa codanta",
+          "element": "secvență codantă ↔ exon",
+          "tip": "capcana",
+          "sens": "Prima specifică succesiunea aminoacizilor dintr-o proteină. Un exon este păstrat în ARN-ul matur și poate cuprinde o porțiune netradusă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1214,
+          "sursa": "Bănescu 2015, pp. 49–51 (PDF 55–57), fig. 7 și tabelul V [banescu2015:c3:s1]"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:adn satelit ↔ satelit (sat)"
+        ],
+        null,
+        {
+          "id": "c:adn satelit ↔ satelit (sat)",
+          "element": "ADN satelit ↔ satelit (sat)",
+          "tip": "capcana",
+          "sens": "Primul este o clasă de secvențe repetitive. Al doilea este o porțiune a brațului scurt al unui cromozom acrocentric.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1215,
+          "sursa": "Bănescu 2015, p. 54 (PDF 60), tabelul VI [banescu2015:c3:s1]"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:microsatelit ↔ vntr"
+        ],
+        null,
+        {
+          "id": "c:microsatelit ↔ vntr",
+          "element": "microsatelit ↔ VNTR",
+          "tip": "capcana",
+          "sens": "În clasificarea din tabelul VI, microsateliții au unități repetate mai scurte. VNTR desemnează aici minisateliții, cu unități mai lungi.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1216,
+          "sursa": "Bănescu 2015, pp. 53–54 (PDF 59–60), tabelul VI [banescu2015:c3:s1]"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:repetitii dispersate ↔ repetitii in tandem"
+        ],
+        null,
+        {
+          "id": "c:repetitii dispersate ↔ repetitii in tandem",
+          "element": "repetiții în tandem ↔ repetiții dispersate",
+          "tip": "capcana",
+          "sens": "Copiile stau una imediat după alta în primul caz și ocupă locuri separate în genom în al doilea.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1217,
+          "sursa": "Bănescu 2015, pp. 53–58 (PDF 59–64), fig. 7 și tabelul VI [banescu2015:c3:s1]"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:retrotranspozon ↔ transpozon adn"
+        ],
+        null,
+        {
+          "id": "c:retrotranspozon ↔ transpozon adn",
+          "element": "retrotranspozon ↔ transpozon ADN",
+          "tip": "capcana",
+          "sens": "Primul lasă o copie într-un loc nou după trecerea prin ARN. Mecanismul celui de-al doilea, descris în figură, mută direct fragmentul de ADN.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1218,
+          "sursa": "Bănescu 2015, pp. 55–57 (PDF 61–63), fig. 8 [banescu2015:c3:s1]"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:line ↔ sine"
+        ],
+        null,
+        {
+          "id": "c:line ↔ sine",
+          "element": "LINE ↔ SINE",
+          "tip": "capcana",
+          "sens": "Elementele lungi pot codifica enzimele propriei multiplicări. Cele scurte folosesc enzime produse de alte elemente.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1219,
+          "sursa": "Bănescu 2015, pp. 55–57 (PDF 61–63), fig. 8 [banescu2015:c3:s1]"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:transcriptaza inversa ↔ transpozaza"
+        ],
+        null,
+        {
+          "id": "c:transcriptaza inversa ↔ transpozaza",
+          "element": "transcriptază inversă ↔ transpozază",
+          "tip": "capcana",
+          "sens": "Prima copiază o matriță de ARN în ADN. A doua desprinde și inserează direct un element mobil ADN.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1220,
+          "sursa": "Bănescu 2015, pp. 55–56 (PDF 61–62), fig. 8 [banescu2015:c3:s1]"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:arn nuclear mic (snrna) ↔ arn nucleolar mic (snorna)"
+        ],
+        null,
+        {
+          "id": "c:arn nuclear mic (snrna) ↔ arn nucleolar mic (snorna)",
+          "element": "ARN nucleolar mic (snoRNA) ↔ ARN nuclear mic (snRNA)",
+          "tip": "capcana",
+          "sens": "Cel nucleolar ghidează mai ales prelucrarea ARN-ului ribozomal. Unii ARN nucleari mici recunosc joncțiunile precursorilor de ARN mesager în timpul matisării.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1221,
+          "sursa": "Bănescu 2015, p. 52 (PDF 58) [banescu2015:c3:s1]"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:homoplasmie"
+        ],
+        null,
+        {
+          "id": "t:homoplasmie",
+          "element": "homoplasmie",
+          "tip": "termen",
+          "sens": "Stare în care copiile de ADN din mitocondrii (structuri celulare care produc energie) ale unei celule sau ale unui țesut au aceeași variantă la poziția examinată, fie obișnuită, fie mutantă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1222,
+          "descompunere": "homo- (gr. homós) „același” + plasm- (gr. plásma) „substanță modelată, conținut celular” + -ie „stare” → „stare de uniformitate a conținutului celular”",
+          "sursa": "Bănescu 2015, p. 63 (PDF 69) [banescu2015:c3:s2]",
+          "glosa": "o singură variantă de ADN mitocondrial",
+          "definitie": "Toate copiile de ADN din mitocondrii au aceeași bază sau secvență la locul examinat.",
+          "clasa": "noțiune și mărime",
+          "categorie": "stare a ADN-ului mitocondrial"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:heteroplasmie"
+        ],
+        null,
+        {
+          "id": "t:heteroplasmie",
+          "element": "heteroplasmie",
+          "tip": "termen",
+          "sens": "Coexistența în aceeași celulă sau în același țesut a unor copii cu variante diferite ale ADN-ului din mitocondrii, de exemplu copii obișnuite și mutante.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1223,
+          "descompunere": "hetero- (gr. héteros) „diferit” + plasm- (gr. plásma) „substanță modelată, conținut celular” + -ie „stare” → „stare de diversitate a conținutului celular”",
+          "sursa": "Bănescu 2015, p. 63 (PDF 69) [banescu2015:c3:s2]",
+          "glosa": "amestec de variante în ADN-ul mitocondrial",
+          "definitie": "Mitocondriile aceleiași celule sau aceluiași țesut conțin copii de ADN care diferă la locul examinat.",
+          "clasa": "noțiune și mărime",
+          "categorie": "stare a ADN-ului mitocondrial"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mioclonie"
+        ],
+        null,
+        {
+          "id": "t:mioclonie",
+          "element": "mioclonie",
+          "tip": "termen",
+          "sens": "Smucitură bruscă, scurtă și involuntară a unui mușchi sau a unui grup muscular. În tabel apare între manifestările unei boli mitocondriale cu convulsii.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1224,
+          "descompunere": "mio- (gr. mŷs) „mușchi” + clon- (gr. klónos) „mișcare bruscă” + -ie „stare” → „smucitură musculară”",
+          "sursa": "Bănescu 2015, p. 62 (PDF 68), tabelul VIII [banescu2015:c3:s2]",
+          "glosa": "smucitură musculară scurtă și involuntară",
+          "definitie": "Un mușchi sau mai mulți se contractă brusc pentru un interval foarte scurt, fără comandă voluntară.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "mișcare involuntară"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:adn mitocondrial (adnmt)"
+        ],
+        null,
+        {
+          "id": "t:adn mitocondrial (adnmt)",
+          "element": "ADN mitocondrial (ADNmt)",
+          "tip": "notiune",
+          "sens": "Materialul genetic propriu al mitocondriilor. În celulele umane se găsește în mai multe copii ale unei molecule circulare bicatenare. Tabelul indică aproximativ 16,6 kb și 37 de gene în total, pentru proteine, ARN ribozomal și ARN de transfer.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1225,
+          "origine": "Rom. acid dezoxiribonucleic mitocondrial. Notația ADNmt folosește mt pentru „mitocondrial”.",
+          "sursa": "Bănescu 2015, pp. 58–59 (PDF 64–65), tabelul VII [banescu2015:c3:s2]",
+          "glosa": "material ereditar circular din organitele energetice",
+          "definitie": "Moleculă circulară bicatenară, prezentă în numeroase copii în organitele celulare care contribuie la producția de energie.",
+          "clasa": "material genetic",
+          "categorie": "componentă a genomului",
+          "forma_lunga": "acid dezoxiribonucleic mitocondrial (rom.)",
+          "sinonime": [
+            "ADNmt",
+            "genom mitocondrial"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:catena grea (h)"
+        ],
+        null,
+        {
+          "id": "t:catena grea (h)",
+          "element": "catenă grea (H)",
+          "tip": "notiune",
+          "sens": "Catena ADN-ului mitocondrial relativ bogată în guanină. Cele două catene au compoziții de baze diferite.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1226,
+          "origine": "H = engl. heavy, „grea”.",
+          "sursa": "Bănescu 2015, pp. 58–59 (PDF 64–65), tabelul VII [banescu2015:c3:s2]",
+          "glosa": "firul cu mai multă guanină",
+          "definitie": "Firul moleculei circulare de ADN din mitocondrie care conține mai multă guanină decât perechea lui.",
+          "clasa": "material genetic",
+          "categorie": "catenă a ADN-ului mitocondrial",
+          "forma_lunga": "heavy strand (engl.)",
+          "sinonime": [
+            "catena H",
+            "catena grea"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:catena usoara (l)"
+        ],
+        null,
+        {
+          "id": "t:catena usoara (l)",
+          "element": "catenă ușoară (L)",
+          "tip": "notiune",
+          "sens": "Catena ADN-ului mitocondrial relativ bogată în citozină, complementară catenei grele.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1227,
+          "origine": "L = engl. light, „ușoară”.",
+          "sursa": "Bănescu 2015, pp. 58–59 (PDF 64–65), tabelul VII [banescu2015:c3:s2]",
+          "glosa": "șirul complementar îmbogățit în citozină",
+          "definitie": "Dintre firele ADN-ului mitocondrial, acesta este îmbogățit în citozină față de cel complementar.",
+          "clasa": "material genetic",
+          "categorie": "catenă a ADN-ului mitocondrial",
+          "forma_lunga": "light strand (engl.)",
+          "sinonime": [
+            "catena L",
+            "catena ușoară"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:bucla d (d-loop)"
+        ],
+        null,
+        {
+          "id": "t:bucla d (d-loop)",
+          "element": "buclă D (D-loop)",
+          "tip": "notiune",
+          "sens": "Structură locală a ADN-ului mitocondrial în care o a treia catenă scurtă se împerechează cu una dintre cele două catene și o deplasează local pe cealaltă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1228,
+          "origine": "D = engl. displacement, „deplasare”.",
+          "sursa": "Bănescu 2015, p. 58 (PDF 64) [banescu2015:c3:s2]",
+          "glosa": "zonă mitocondrială cu un fir deplasat",
+          "definitie": "Structură în care o catenă suplimentară împinge local în afară unul dintre firele obișnuite ale duplexului.",
+          "clasa": "material genetic",
+          "categorie": "conformație a ADN",
+          "forma_lunga": "displacement loop (engl.)",
+          "sinonime": [
+            "D-loop",
+            "buclă de deplasare"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:adn 7s"
+        ],
+        null,
+        {
+          "id": "t:adn 7s",
+          "element": "ADN 7S",
+          "tip": "notiune",
+          "sens": "Fragment scurt de ADN care se împerechează cu una dintre cele două catene ale genomului mitocondrial și formează temporar a treia catenă din bucla D.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1229,
+          "origine": "Notația 7S vine de la coeficientul de sedimentare, exprimat în unități Svedberg.",
+          "sursa": "Bănescu 2015, p. 58 (PDF 64) [banescu2015:c3:s2]",
+          "glosa": "firul scurt adăugat în bucla D",
+          "definitie": "Fragment sintetizat în regiunea de control mitocondrială, unde formează o a treia catenă locală.",
+          "clasa": "material genetic",
+          "categorie": "parte a moleculei de ADN",
+          "forma_lunga": "acid dezoxiribonucleic, șapte unități Svedberg",
+          "sinonime": [
+            "7S DNA"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:transmitere mitocondriala"
+        ],
+        null,
+        {
+          "id": "t:transmitere mitocondriala",
+          "element": "transmitere mitocondrială",
+          "tip": "notiune",
+          "sens": "Transmiterea variantelor ADN-ului mitocondrial pe linie maternă, prin ovul. Fiii și fiicele le pot primi, iar numai fiicele le transmit în modelul descris.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1230,
+          "sursa": "Bănescu 2015, pp. 58–61 (PDF 64–67), tabelul VII [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "proces normal",
+          "categorie": "Genetică formală",
+          "sinonime": [
+            "transmitere maternă a ADNmt",
+            "moștenire mitocondrială"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mb (megabaza)"
+        ],
+        null,
+        {
+          "id": "t:mb (megabaza)",
+          "element": "Mb (megabază)",
+          "tip": "notiune",
+          "sens": "Unitate de lungime a ADN-ului. În descrierea ADN-ului dublu catenar, o megabază exprimă un milion de perechi de baze.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1231,
+          "origine": "M = mega-, prefix pentru un milion, b = baze.",
+          "sursa": "Bănescu 2015, p. 59 (PDF 65), tabelul VII [banescu2015:c3:s2]",
+          "glosa": "măsura ADN-ului în milioane de perechi",
+          "definitie": "Măsură a lungimii ADN-ului bicatenar ce corespunde unui milion de perechi de nucleotide.",
+          "clasa": "noțiune și mărime",
+          "categorie": "unitate de măsură",
+          "forma_lunga": "megabază"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:transcriptie multigenica"
+        ],
+        null,
+        {
+          "id": "t:transcriptie multigenica",
+          "element": "transcripție multigenică",
+          "tip": "notiune",
+          "sens": "Copierea mai multor gene de pe o catenă într-un singur precursor de ARN, care poate fi apoi separat în ARN-uri individuale. În mitocondrii, transcrierea are loc de pe ambele catene.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1232,
+          "sursa": "Bănescu 2015, p. 59 (PDF 65), tabelul VII [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "proces normal",
+          "categorie": "etapă a transcripției",
+          "sinonime": [
+            "transcripție policistronică"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mmr"
+        ],
+        null,
+        {
+          "id": "t:mmr",
+          "element": "MMR",
+          "tip": "notiune",
+          "sens": "Cale de reparare a ADN-ului care recunoaște erorile de împerechere scăpate după copierea ADN-ului și înlocuiește segmentul cu eroarea.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1234,
+          "origine": "Engl. mismatch repair.",
+          "sursa": "Bănescu 2015, p. 60 (PDF 66), tabelul VII [banescu2015:c3:s2]",
+          "glosa": "corectarea perechilor greșite după copiere",
+          "definitie": "Detectează împerecherile incorecte rămase după replicarea ADN-ului și înlocuiește porțiunea cu eroarea din catena nouă.",
+          "clasa": "proces normal",
+          "categorie": "mecanism de reparare a ADN-ului",
+          "forma_lunga": "mismatch repair (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ber"
+        ],
+        null,
+        {
+          "id": "t:ber",
+          "element": "BER",
+          "tip": "notiune",
+          "sens": "Cale de reparare a ADN-ului care îndepărtează mai întâi o bază alterată, apoi reface porțiunea îndepărtată.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1235,
+          "origine": "Engl. base excision repair.",
+          "sursa": "Bănescu 2015, p. 60 (PDF 66), tabelul VII [banescu2015:c3:s2]",
+          "glosa": "reparare începută prin scoaterea unei baze",
+          "definitie": "După îndepărtarea unei baze modificate, locul rămas liber este prelucrat și refăcut pe baza catenei complementare.",
+          "clasa": "proces normal",
+          "categorie": "mecanism de reparare a ADN-ului",
+          "forma_lunga": "base excision repair (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:adn polimeraza gama"
+        ],
+        null,
+        {
+          "id": "t:adn polimeraza gama",
+          "element": "ADN polimerază gama",
+          "tip": "notiune",
+          "sens": "Enzima care sintetizează catenele polinucleotidice noi în timpul replicării ADN-ului mitocondrial.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1237,
+          "sursa": "Bănescu 2015, pp. 60–61 (PDF 66–67) [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a replicării",
+          "forma_lunga": "polimeraza gama a acidului dezoxiribonucleic (rom.)",
+          "sinonime": [
+            "ADN-polimerază gamma",
+            "ADN polimerază γ",
+            "polimeraza γ"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie somatica"
+        ],
+        null,
+        {
+          "id": "t:mutatie somatica",
+          "element": "mutație somatică",
+          "tip": "notiune",
+          "sens": "Schimbare genetică apărută într-o celulă a corpului din afara liniei germinale, care poate fi transmisă celulelor fiice ale acelei celule.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1239,
+          "sursa": "Bănescu 2015, pp. 61–63 (PDF 67–69) [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "anomalie și proces patologic",
+          "categorie": "modificare a ADN-ului"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:boala mitocondriala"
+        ],
+        null,
+        {
+          "id": "t:boala mitocondriala",
+          "element": "boală mitocondrială",
+          "tip": "notiune",
+          "sens": "Afecțiune datorată unei disfuncții primare a mitocondriilor, adesea cu afectarea mai multor organe. Tabelul ilustrează boli în care defectul genetic se află în ADN-ul mitocondrial.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1240,
+          "sursa": "Bănescu 2015, pp. 61–63 (PDF 67–69), tabelul VIII [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "boală și sindrom",
+          "categorie": "boală mitocondrială"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:acidoza lactica"
+        ],
+        null,
+        {
+          "id": "t:acidoza lactica",
+          "element": "acidoză lactică",
+          "tip": "notiune",
+          "sens": "Acidifierea sângelui în contextul acumulării de lactat (forma ionizată a acidului lactic). În tabel este descrisă alături de episoade asemănătoare unui accident vascular cerebral.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1241,
+          "sursa": "Bănescu 2015, p. 62 (PDF 68), tabelul VIII [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "anomalie și proces patologic",
+          "categorie": "tulburare acido-bazică"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:retinopatie pigmentara"
+        ],
+        null,
+        {
+          "id": "t:retinopatie pigmentara",
+          "element": "retinopatie pigmentară",
+          "tip": "notiune",
+          "sens": "Afectare a retinei însoțită de modificări ale pigmentării, descrisă în tabel ca manifestare în unele boli mitocondriale.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1242,
+          "sursa": "Bănescu 2015, pp. 62–63 (PDF 68–69), tabelul VIII [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "semn, simptom, efect",
+          "categorie": "afectare oculară"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ataxie cerebeloasa"
+        ],
+        null,
+        {
+          "id": "t:ataxie cerebeloasa",
+          "element": "ataxie cerebeloasă",
+          "tip": "notiune",
+          "sens": "Tulburare de coordonare a mișcărilor și a echilibrului legată de disfuncția cerebelului (zonă a creierului implicată în coordonare).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1243,
+          "sursa": "Bănescu 2015, pp. 62–63 (PDF 68–69), tabelul VIII [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "semn, simptom, efect",
+          "categorie": "tulburare de coordonare"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:oftalmoplegie externa progresiva cronica"
+        ],
+        null,
+        {
+          "id": "t:oftalmoplegie externa progresiva cronica",
+          "element": "oftalmoplegie externă progresivă cronică",
+          "tip": "notiune",
+          "sens": "Afecțiune cu slăbirea progresivă a mușchilor care mișcă ochii, frecvent însoțită de căderea ambelor pleoape. Tabelul include forma asociată cu deleții ale ADN-ului mitocondrial.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1244,
+          "sursa": "Bănescu 2015, pp. 62–63 (PDF 68–69), tabelul VIII [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "boală și sindrom",
+          "categorie": "boală mitocondrială",
+          "sinonime": [
+            "CPEO"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sindromul kearns–sayre"
+        ],
+        null,
+        {
+          "id": "t:sindromul kearns–sayre",
+          "element": "sindromul Kearns–Sayre",
+          "tip": "notiune",
+          "sens": "Boală mitocondrială cu limitarea progresivă și precoce a mișcărilor oculare și retinopatie pigmentară. Pot apărea tulburări de conducere cardiacă și de coordonare.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1245,
+          "origine": "Numele vine de la oftalmologii americani Thomas P. Kearns și George P. Sayre.",
+          "sursa": "Bănescu 2015, p. 62 (PDF 68), tabelul VIII [banescu2015:c3:s2]",
+          "glosa": "paralizie oculară precoce și retinopatie pigmentară",
+          "definitie": "Boală mitocondrială caracterizată prin slăbirea precoce a mușchilor oculari și leziuni pigmentare ale retinei, frecvent cu tulburări de conducere cardiacă.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală mitocondrială"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sindromul melas"
+        ],
+        null,
+        {
+          "id": "t:sindromul melas",
+          "element": "sindromul MELAS",
+          "tip": "notiune",
+          "sens": "Boală mitocondrială cu afectare cerebrală și musculară, acidoză lactică și episoade asemănătoare accidentului vascular cerebral (episod de afectare bruscă a creierului printr-o problemă de circulație).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1246,
+          "origine": "Engl. mitochondrial encephalomyopathy, lactic acidosis, and stroke-like episodes.",
+          "sursa": "Bănescu 2015, p. 62 (PDF 68), tabelul VIII [banescu2015:c3:s2]",
+          "glosa": "acidoză lactică și deficite cerebrale bruște",
+          "definitie": "Afecțiune mitocondrială cu tulburare cerebrală, acumulare de lactat și episoade de deficit neurologic care seamănă cu accidentele vasculare.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală mitocondrială",
+          "forma_lunga": "mitochondrial encephalomyopathy, lactic acidosis, and stroke-like episodes (engl.)",
+          "sinonime": [
+            "MELAS"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sindromul merrf"
+        ],
+        null,
+        {
+          "id": "t:sindromul merrf",
+          "element": "sindromul MERRF",
+          "tip": "notiune",
+          "sens": "Boală mitocondrială cu epilepsie mioclonică și fibre musculare roșii zdrențuite la examinarea microscopică. Pot apărea și slăbiciune musculară și probleme de coordonare.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1247,
+          "origine": "Engl. myoclonic epilepsy with ragged-red fibers. Tabelul tipărește MERF.",
+          "sursa": "Bănescu 2015, p. 62 (PDF 68), tabelul VIII [banescu2015:c3:s2]",
+          "glosa": "epilepsie mioclonică și fibre roșii zdrențuite",
+          "definitie": "Afecțiune mitocondrială cu smucituri musculare involuntare, convulsii și fibre musculare cu acumulări de mitocondrii vizibile la colorație.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală mitocondrială",
+          "forma_lunga": "myoclonic epilepsy with ragged-red fibers (engl.)",
+          "sinonime": [
+            "MERRF",
+            "MERF"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:neuropatie optica ereditara leber"
+        ],
+        null,
+        {
+          "id": "t:neuropatie optica ereditara leber",
+          "element": "neuropatie optică ereditară Leber",
+          "tip": "notiune",
+          "sens": "Boală mitocondrială a nervului optic, cu pierdere nedureroasă a vederii centrale, de obicei la ambii ochi.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1248,
+          "origine": "Numele vine de la oftalmologul german Theodor Leber.",
+          "sursa": "Bănescu 2015, p. 62 (PDF 68), tabelul VIII [banescu2015:c3:s2]",
+          "glosa": "pierdere bilaterală nedureroasă a vederii centrale",
+          "definitie": "Afecțiune mitocondrială în care degenerarea nervului ce transmite imaginea produce pierderea nedureroasă a vederii centrale.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală mitocondrială",
+          "sinonime": [
+            "LHON",
+            "neuropatia optică ereditară Leber"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sindromul narp"
+        ],
+        null,
+        {
+          "id": "t:sindromul narp",
+          "element": "sindromul NARP",
+          "tip": "notiune",
+          "sens": "Boală mitocondrială cu neuropatie periferică (afectarea nervilor din afara creierului și măduvei), ataxie și retinopatie pigmentară.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1249,
+          "origine": "Engl. neuropathy, ataxia, and retinitis pigmentosa.",
+          "sursa": "Bănescu 2015, p. 63 (PDF 69), tabelul VIII [banescu2015:c3:s2]",
+          "glosa": "nervi periferici afectați, ataxie, retinopatie pigmentară",
+          "definitie": "Afecțiune mitocondrială care asociază deficitul nervilor periferici cu coordonare slabă și degenerare pigmentară a retinei.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală mitocondrială",
+          "forma_lunga": "neuropathy, ataxia, and retinitis pigmentosa (engl.)",
+          "sinonime": [
+            "NARP"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:miopatie mitocondriala"
+        ],
+        null,
+        {
+          "id": "t:miopatie mitocondriala",
+          "element": "miopatie mitocondrială",
+          "tip": "notiune",
+          "sens": "Afectare musculară prin disfuncția mitocondriilor, care limitează producția de energie în fibrele musculare.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1250,
+          "sursa": "Bănescu 2015, p. 63 (PDF 69) [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "boală și sindrom",
+          "categorie": "boală mitocondrială"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:segregare replicativa"
+        ],
+        null,
+        {
+          "id": "t:segregare replicativa",
+          "element": "segregare replicativă",
+          "tip": "notiune",
+          "sens": "Repartiția aleatorie a copiilor de ADN mitocondrial la diviziune. Proporția variantelor poate diferi între celulele fiice și de la un țesut la altul.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1251,
+          "sursa": "Bănescu 2015, p. 63 (PDF 69) [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "proces normal",
+          "categorie": "dinamică mitocondrială"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:efect de prag mitocondrial"
+        ],
+        null,
+        {
+          "id": "t:efect de prag mitocondrial",
+          "element": "efect de prag mitocondrial",
+          "tip": "notiune",
+          "sens": "Apariția disfuncției când proporția copiilor de ADN mitocondrial mutante depășește nivelul pe care țesutul îl poate tolera. Toleranța diferă între țesuturi.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1252,
+          "sursa": "Bănescu 2015, p. 63 (PDF 69) [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "anomalie și proces patologic",
+          "categorie": "disfuncție mitocondrială",
+          "sinonime": [
+            "prag energetic",
+            "prag mitocondrial"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:fisiune mitocondriala"
+        ],
+        null,
+        {
+          "id": "t:fisiune mitocondriala",
+          "element": "fisiune mitocondrială",
+          "tip": "notiune",
+          "sens": "Diviziunea unei mitocondrii în două sau mai multe unități. Procesul este controlat de proteine codificate de gene nucleare.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1253,
+          "sursa": "Bănescu 2015, pp. 63–64 (PDF 69–70) [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "proces normal",
+          "categorie": "dinamică mitocondrială"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:fuziune mitocondriala"
+        ],
+        null,
+        {
+          "id": "t:fuziune mitocondriala",
+          "element": "fuziune mitocondrială",
+          "tip": "notiune",
+          "sens": "Unirea unor mitocondrii într-o singură structură. Procesul este controlat de proteine codificate de gene nucleare.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1254,
+          "sursa": "Bănescu 2015, pp. 63–64 (PDF 69–70) [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "proces normal",
+          "categorie": "dinamică mitocondrială"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:superoxid"
+        ],
+        null,
+        {
+          "id": "t:superoxid",
+          "element": "superoxid",
+          "tip": "notiune",
+          "sens": "Formă reactivă de oxigen cu sarcină negativă, produsă inclusiv în mitocondrii. Este transformată de superoxid-dismutază (enzimă antioxidantă).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1255,
+          "sursa": "Bănescu 2015, p. 64 (PDF 70) [banescu2015:c3:s2]",
+          "glosa": "radical de oxigen cu sarcină negativă",
+          "definitie": "Se formează când o moleculă de oxigen primește un electron suplimentar și devine un radical cu sarcină negativă.",
+          "clasa": "substanță endogenă",
+          "categorie": "specie reactivă a oxigenului"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:stres oxidativ"
+        ],
+        null,
+        {
+          "id": "t:stres oxidativ",
+          "element": "stres oxidativ",
+          "tip": "notiune",
+          "sens": "Dezechilibru în care speciile reactive, precum superoxidul, depășesc capacitatea celulei de a le controla și pot leza componente celulare.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1256,
+          "sursa": "Bănescu 2015, p. 64 (PDF 70) [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "anomalie și proces patologic",
+          "categorie": "disfuncție mitocondrială"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sod1"
+        ],
+        null,
+        {
+          "id": "t:sod1",
+          "element": "SOD1",
+          "tip": "notiune",
+          "sens": "Genă nucleară care codifică o formă a superoxid-dismutazei, enzimă care transformă superoxidul. Variante patogene ale genei sunt implicate în unele forme familiale de boală a neuronilor motori.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1258,
+          "origine": "Engl. superoxide dismutase 1.",
+          "sursa": "Bănescu 2015, p. 64 (PDF 70) [banescu2015:c3:s2]",
+          "glosa": "instrucțiuni nucleare pentru o enzimă antioxidantă",
+          "definitie": "Secvență nucleară ce codifică enzima care transformă superoxidul, implicată în unele forme ereditare de degenerare a neuronilor motori.",
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN",
+          "forma_lunga": "superoxide dismutase one (engl.)",
+          "nume_lexic": "gena SOD1"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:scleroza laterala amiotrofica"
+        ],
+        null,
+        {
+          "id": "t:scleroza laterala amiotrofica",
+          "element": "scleroză laterală amiotrofică",
+          "tip": "notiune",
+          "sens": "Boală neurodegenerativă care afectează neuronii motori din cortex, trunchiul cerebral și măduva spinării. Capitolul discută forme familiale asociate cu variante ale genei SOD1, care codifică o enzimă antioxidantă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1259,
+          "sursa": "Bănescu 2015, p. 64 (PDF 70) [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "boală și sindrom",
+          "categorie": "boală neurodegenerativă",
+          "sinonime": [
+            "SLA"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:adn mitocondrial (adnmt) ↔ genom nuclear"
+        ],
+        null,
+        {
+          "id": "c:adn mitocondrial (adnmt) ↔ genom nuclear",
+          "element": "genom nuclear ↔ ADN mitocondrial (ADNmt)",
+          "tip": "capcana",
+          "sens": "În nucleu, ADN-ul este organizat în cromozomi liniari asociați cu histone. În mitocondrii, există numeroase copii de ADN circular bicatenar, moștenit în mod obișnuit pe linie maternă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1260,
+          "sursa": "Bănescu 2015, pp. 58–60 (PDF 64–66), tabelul VII [banescu2015:c3:s2]"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:heteroplasmie ↔ homoplasmie"
+        ],
+        null,
+        {
+          "id": "c:heteroplasmie ↔ homoplasmie",
+          "element": "homoplasmie ↔ heteroplasmie",
+          "tip": "capcana",
+          "sens": "O singură variantă la locul examinat în homoplasmie, mai multe variante de ADN mitocondrial în heteroplasmie.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1261,
+          "sursa": "Bănescu 2015, p. 63 (PDF 69) [banescu2015:c3:s2]"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:fisiune mitocondriala ↔ fuziune mitocondriala"
+        ],
+        null,
+        {
+          "id": "c:fisiune mitocondriala ↔ fuziune mitocondriala",
+          "element": "fisiune mitocondrială ↔ fuziune mitocondrială",
+          "tip": "capcana",
+          "sens": "Fisiunea împarte o mitocondrie în unități separate. Fuziunea unește mai multe mitocondrii.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1262,
+          "sursa": "Bănescu 2015, pp. 63–64 (PDF 69–70) [banescu2015:c3:s2]"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:sindromul melas ↔ sindromul merrf"
+        ],
+        null,
+        {
+          "id": "c:sindromul melas ↔ sindromul merrf",
+          "element": "sindromul MELAS ↔ sindromul MERRF",
+          "tip": "capcana",
+          "sens": "Episoadele asemănătoare accidentului vascular și acidoza lactică orientează spre MELAS. Epilepsia mioclonică și fibrele musculare roșii zdrențuite orientează spre MERRF.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1263,
+          "sursa": "Bănescu 2015, p. 62 (PDF 68), tabelul VIII [banescu2015:c3:s2]"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:oftalmoplegie externa progresiva cronica ↔ sindromul kearns–sayre"
+        ],
+        null,
+        {
+          "id": "c:oftalmoplegie externa progresiva cronica ↔ sindromul kearns–sayre",
+          "element": "oftalmoplegie externă progresivă cronică ↔ sindromul Kearns–Sayre",
+          "tip": "capcana",
+          "sens": "Limitarea progresivă a mișcărilor oculare și ptoza pot apărea în ambele. Debutul precoce cu retinopatie pigmentară și tulburări de conducere cardiacă indică a doua afecțiune.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1264,
+          "sursa": "Bănescu 2015, p. 62 (PDF 68), tabelul VIII [banescu2015:c3:s2]"
+        }
+      ],
+      [
+        [
+          "loturi",
+          "Genetică medicală#19"
+        ],
+        null,
+        {
+          "materie": "Genetică medicală",
+          "nr": 19,
+          "data": "2026-12-13",
+          "creat": "2026-12-13T21:02:56",
+          "surse": "Bănescu 2015, cap. 3, pp. 47–64 (PDF 53–70)",
+          "presupune": ""
+        }
+      ]
+    ]
+  }
+}
