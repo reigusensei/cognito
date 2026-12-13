@@ -12,22 +12,22 @@
   {
     "id": "banescu2015-c3-g03",
     "de_ce": "În nucleu, ADN-ul este în molecule liniare, câte una în fiecare cromozom, împachetate cu proteine histonice și nehistonice. Se numără molecule diferite: cei 22 de autozomi (cromozomii care nu determină sexul) și heterozomii X și Y, adică 24. O femeie, neavând Y, are doar 23 de tipuri.",
-    "capcana": "46 este numărul de molecule dintr-o celulă diploidă, care are câte două din fiecare autozom și doi cromozomi de sex, nu numărul de molecule diferite. Forma circulară, într-un singur tip de moleculă, aparține genomului mitocondrial."
+    "capcana": "46 nu numără tipurile, ci moleculele dintr-o celulă diploidă înainte de replicare (cartea: 23 în celulele haploide, 46 în cele diploide), câte două din fiecare autozom plus cei doi cromozomi de sex; după replicare fiecare cromozom are două cromatide. Forma circulară, într-un singur tip de moleculă, aparține genomului mitocondrial."
   },
   {
     "id": "banescu2015-c3-g04",
-    "de_ce": "Cartea împarte genomul nuclear după legătura cu genele care codifică proteine. ADN-ul genic (25%) cuprinde exonii, adică secvențele codante, și ce ține de aceleași gene fără să codifice: introni, regiuni netraduse (UTR), secvențe reglatoare, pseudogene. Restul de 75% este extragenic: genele ARN (care dau un ARN ce nu se traduce în proteină), duplicațiile segmentare și ADN-ul repetitiv.",
-    "capcana": "„Necodant” nu înseamnă „extragenic”: intronii nu codifică, dar fac parte din ADN-ul genic. 25% este tot ADN-ul genic, nu partea exonilor, care au doar 1,1% din genomul nuclear."
+    "de_ce": "Cartea împarte genomul nuclear după legătura cu genele care codifică proteine. ADN-ul genic (25%) cuprinde secvențele codante și tot ce ține de aceleași gene fără să codifice: introni, regiuni netraduse (UTR, capetele transcriptului dinaintea codonului de start și de după codonul stop), secvențe reglatoare, pseudogene. Restul de 75% este extragenic: genele ARN (care dau un ARN ce nu se traduce în proteină, de aceea nu intră la genele pentru proteine), duplicațiile segmentare și ADN-ul repetitiv.",
+    "capcana": "„Necodant” nu înseamnă „extragenic”: intronii stau în interiorul genelor, între exoni, și se copiază în ARN-ul precursor înainte să fie tăiați, deci fac parte din ADN-ul genic. 25% este tot ADN-ul genic; secvențele codante sunt doar 1,1% din genomul nuclear, iar exonii nici măcar nu sunt în întregime codanți, pentru că primul și ultimul conțin și UTR."
   },
   {
     "id": "banescu2015-c3-g06",
-    "de_ce": "Numărul proteinelor nu este egal cu numărul genelor. Cele circa 30 000 de gene dau cam de trei ori mai multe proteine, între altele pentru că același transcript poate fi matisat în mai multe feluri (exonii se leagă în combinații diferite). Al doilea mecanism dat de carte: mutațiile sau inactivarea unor gene pot produce un fenotip particular, unic. (Tabelul de la p. 59 dă circa 21 000 de gene care codifică proteine; estimările actuale sunt în jur de 20 000.)",
-    "capcana": "Regula „o genă, o proteină” și ideea că un organism mai complex are neapărat mai multe gene sunt exact cele pe care procentul mic le contrazice. ADN-ul necodant poate fi transcris și poate regla, dar „necodant” înseamnă tocmai că nu este tradus în proteine."
+    "de_ce": "Procentul mic arată că complexitatea nu vine din numărul genelor, ci din felul în care sunt folosite. Cele circa 30 000 de gene dau cam de trei ori mai multe proteine, între altele pentru că același transcript poate fi matisat în mai multe feluri (exonii se leagă în combinații diferite). Al doilea mecanism dat de carte: o mutație sau inactivarea unei gene schimbă funcția ori cantitatea produsului ei, iar asta schimbă fenotipul (ansamblul trăsăturilor observabile), încât aceleași gene dau indivizi diferiți. (Tabelul de la p. 59 dă circa 21 000 de gene care codifică proteine; estimările actuale sunt în jur de 20 000.)",
+    "capcana": "Regula „o genă, o proteină” cade chiar prin primul mecanism: o genă dă mai multe proteine. Ideea că un organism mai complex are neapărat mai multe gene o respinge cartea, care spune că numărul genelor nu explică diferențele dintre organisme. ADN-ul necodant poate fi transcris și poate regla, dar „necodant” înseamnă tocmai că nu este tradus în proteine."
   },
   {
     "id": "banescu2015-c3-g07",
     "de_ce": "Genele nu sunt împrăștiate uniform: unii cromozomi au mult mai puține gene raportat la lungime decât alții. Cartea dă două liste de ținut minte: săraci în gene sunt 13, 18, X și Y; bogați în gene sunt 17, 19 și 22. O pereche corectă trebuie să aibă ambii cromozomi din prima listă.",
-    "capcana": "Perechile care păcălesc au un cromozom sărac și unul bogat: X sau 18 sau Y lângă 17, 22 sau 19. Verifică ambii membri, nu doar primul pe care îl recunoști. 13 și 18 sunt și cromozomii ale căror trisomii pot fi viabile, ceea ce se leagă de numărul mic de gene."
+    "capcana": "Perechile care păcălesc au un cromozom sărac și unul bogat: X lângă 17, 18 lângă 22, Y lângă 19; verifică ambii membri, nu doar primul pe care îl recunoști. Perechea 17 și 19 are ambii membri din aceeași listă, dar din cea opusă: amândoi sunt bogați în gene."
   },
   {
     "id": "banescu2015-c3-g08",
@@ -37,11 +37,11 @@
   {
     "id": "banescu2015-c3-g09",
     "de_ce": "Cele mai multe gene sunt întrerupte: exonii, păstrați în ARNm, alternează cu intronii, scoși prin matisare. În medie sunt 8–9 exoni de circa 145 pb (perechi de baze), iar un intron are circa 3,365 kb, adică de peste 20 de ori mai mult decât un exon. Primul și ultimul exon includ și capetele care nu se traduc: 5′-UTR, înaintea codonului de start, și 3′-UTR, după codonul stop.",
-    "capcana": "Regula are excepții: genele pentru histone și interferoni nu au introni, deci nu toate genele au introni, iar la histone nu poate fi vorba de introni lungi. Faptul că exonii de la capete conțin UTR arată că „exon” nu înseamnă în întregime „secvență care codifică”."
+    "capcana": "Regula are excepții: cartea dă ca exemple genele pentru histone și pentru interferoni, în care intronii lipsesc, deci nu toate genele au introni. Tot de aici cade ideea că histonele ar avea cei mai lungi introni: genele lor date de carte nu au deloc. Faptul că exonii de la capete conțin UTR arată că „exon” nu înseamnă în întregime „secvență care codifică”."
   },
   {
     "id": "banescu2015-c3-g10",
-    "de_ce": "Cea mai mare parte a ADN-ului genic nu codifică proteine. Cât timp nu i se cunoștea un rol, a fost numit „junk ADN” (ADN deșeu). Apoi s-a văzut că mult din el este transcris și că unele secvențe reglează sinteza proteinelor, dar pentru majoritate funcția rămâne nedeterminată.",
+    "de_ce": "Cea mai mare parte a ADN-ului genic nu codifică proteine. Cât timp nu i se cunoștea un rol, a fost numit „junk ADN” (ADN deșeu). Apoi s-a văzut că mult din el este transcris și că unele secvențe reglează sinteza proteinelor, adică hotărăsc când și cât se exprimă o genă: la promotor se fixează ARN polimeraza și pornește transcripția, enhancerul o amplifică, silencerul o reprimă. Pentru majoritate însă funcția rămâne nedeterminată.",
     "capcana": "1,1% este partea codantă, nu cea necodantă; necodantul este restul. (La p. 50 cartea scrie 98,9% din ADN-ul genic; la p. 48 însă 1,1% este raportat la tot genomul nuclear, ceea ce din cele 25% genice ar lăsa circa 96% necodant.) Transcrierea arată doar că se face un ARN, nu că acel ARN folosește la ceva, iar „unele au rol reglator” nu înseamnă că funcția majorității e cunoscută."
   },
   {
@@ -51,22 +51,22 @@
   },
   {
     "id": "banescu2015-c3-g12",
-    "de_ce": "Sunt secvențe legate de gene care nu se traduc în proteină. Intronii sunt copiați în ARNm precursor și tăiați apoi prin matisare. 5′-UTR și 3′-UTR sunt elemente cis-reglatoare, adică influențează gena de pe aceeași moleculă de ADN. Pseudogenele sunt copii care și-au pierdut funcția prin mutații; cartea dă duplicația drept cauza principală, fiindcă o copie în plus poate aduna mutații în timp ce originalul își face treaba.",
+    "de_ce": "Sunt secvențe legate de gene care nu se traduc în proteină. Intronii sunt copiați în ARNm precursor și tăiați apoi prin matisare. 5′-UTR și 3′-UTR sunt regiunile netraduse de la capetele genei, dinaintea codonului de start și de după codonul stop; sunt elemente cis-reglatoare, adică reglează expresia aceleiași gene de care țin, fiind pe aceeași moleculă (cartea le plasează în regiunile reglatoare ale genei sau în primul și ultimul exon). Pseudogenele sunt copii care și-au pierdut funcția prin mutații; cartea dă duplicația drept cauza principală, fiindcă o copie în plus poate aduna mutații în timp ce originalul își face treaba.",
     "capcana": "Intronii nu se scot din ADN: gena îi păstrează și se transcrie cu tot cu ei. Tăierea se face pe ARN, după transcripție."
   },
   {
     "id": "banescu2015-c3-g13",
     "de_ce": "Secvențele reglatoare se deosebesc prin ce fac. Insulatorul este o graniță: împiedică elementele de reglare ale unei gene să acționeze asupra genelor vecine.",
-    "capcana": "Promotorul este locul unde se fixează ARN polimeraza și începe transcripția, enhancerul o amplifică, iar silencerul o reprimă: toate trei hotărăsc cât și de unde se transcrie o genă, nu o despart de vecine. Silencerul se confundă cel mai ușor, dar a opri propria genă nu este același lucru cu a o izola. 3′-UTR este capătul netradus al transcriptului."
+    "capcana": "Promotorul este locul unde se fixează ARN polimeraza și începe transcripția, enhancerul o amplifică, iar silencerul o reprimă: toate trei hotărăsc cât se transcrie propria genă, nu o despart de vecine. Silencerul se confundă cel mai ușor, dar a opri propria genă nu este același lucru cu a o izola. 3′-UTR este capătul netradus al transcriptului și reglează tot gena căreia îi aparține (element cis), fără să pună o graniță față de alte gene."
   },
   {
     "id": "banescu2015-c3-g14",
-    "de_ce": "O genă ARN necodant se transcrie, dar ARN-ul rezultat nu se traduce; el lucrează ca atare, în translație, matisare sau reglare. Numărul lor e greu de stabilit și ar putea fi comparabil cu al genelor pentru proteine (30 000–35 000). Fiind funcționale, mutațiile lor pot da boli: sindromul Prader–Willi la deleția SNORD116 (un ARN nucleolar mic), neoplasme la modificări ale microARN-urilor și ale ARN-urilor lungi necodante intergenice.",
-    "capcana": "Se poate crede că o mutație în afara proteinelor dă semne la fel de clare ori mai clare, pentru că reglarea atinge multe gene. Cartea spune invers: manifestările sunt mai subtile decât la mutațiile din regiunile codante, iar bolile sunt mai greu de identificat."
+    "de_ce": "O genă ARN necodant se transcrie, dar ARN-ul rezultat nu se traduce; el lucrează ca atare, în translație, matisare sau reglare, așa că o mutație a lui strică procesul pe care îl ajută. Numărul lor e greu de stabilit și ar putea fi comparabil cu al genelor pentru proteine (30 000–35 000). Cartea dă exemple de boli: sindromul Prader–Willi, la deleția regiunii de ADN care conține genele pentru SNORD116 (un ARN nucleolar mic, care intervine în prelucrarea altor ARN), și neoplasme, la modificări ale microARN-urilor și ale ARN-urilor lungi necodante intergenice.",
+    "capcana": "Se poate crede că o mutație în afara proteinelor dă semne la fel de clare ori mai clare, pentru că reglarea atinge multe gene. Cartea spune invers: manifestările sunt mai subtile decât la mutațiile din regiunile codante, iar bolile sunt mai greu de identificat. O mutație codantă schimbă direct o proteină; una într-un ARN necodant schimbă de obicei doar cât sau când lucrează alte molecule, deci efectul e parțial și greu de legat de cauză."
   },
   {
     "id": "banescu2015-c3-g15",
-    "de_ce": "Numele arată de obicei locul de lucru. ARN-ul din particula de recunoaștere a semnalului face parte din complexul care prinde polipeptidul în timp ce se sintetizează și îl îndreaptă spre destinația din celulă. ARN-ul telomerazei servește drept matriță pentru refacerea telomerelor (capetele cromozomilor), ARN-ul nuclear mic face matisarea, iar ARNt și ARNr lucrează în translație.",
+    "de_ce": "Numele arată de obicei locul de lucru. Particula de recunoaștere a semnalului recunoaște secvența semnal, porțiunea de la începutul polipeptidului abia sintetizat care îi arată destinația; se fixează pe ea, oprește scurt sinteza și duce ribozomul cu lanțul în formare spre locul unde trebuie să ajungă (de regulă membrana reticulului endoplasmic). ARN-ul telomerazei servește drept matriță pentru refacerea telomerelor (capetele cromozomilor), ARN-ul nuclear mic face matisarea, iar ARNt și ARNr lucrează în translație.",
     "capcana": "Celelalte perechi mută un rol de la un ARN la altul: telomerele țin de ARN-ul telomerazei, nu de ARN-ul nuclear mic; matisarea de ARN-ul nuclear mic, nu de cel de transfer. ARN-ul de transfer aduce aminoacizii la ribozom, iar ARN-ul ribozomal formează ribozomul; inactivarea cromozomului X ține de un alt ARN necodant, lung (XIST)."
   },
   {
@@ -76,12 +76,12 @@
   },
   {
     "id": "banescu2015-c3-g17",
-    "de_ce": "Două copii aproape identice aflate în locuri diferite se pot împerechea greșit în meioză. Crossing over-ul dintre ele devine atunci inegal: o cromatidă pierde un segment (deleție), cealaltă îl primește în plus (duplicație). De aici vin boli cromozomiale prin deleție, care ating mai multe gene (Williams, DiGeorge), boli genice (Charcot–Marie–Tooth) și variații ale numărului de copii (CNV). Cartea le atribuie dupliconilor și un rol în schimbul egal, normal, din crossing over.",
-    "capcana": "Charcot–Marie–Tooth apare prin același mecanism, dar cartea o dă ca exemplu de boală genică, nu cromozomială: forma clasică vine din dublarea unei singure gene (PMP22). Schimbul egal nu este o greșeală de trecere: cartea îl enumeră alături de cel inegal."
+    "de_ce": "Dupliconii sunt două copii aproape identice ale aceluiași bloc lung de ADN, aflate în locuri diferite. În meioză, cromozomii omologi se pot alinia pe aceste copii: dacă se aliniază copia cu copia corespunzătoare, crossing over-ul e egal, normal, de aceea cartea le dă un rol și în schimbul egal; dacă o copie se aliniază cu alta, din alt loc, schimbul devine inegal: o cromatidă pierde segmentul dintre copii (deleție), cealaltă îl primește în plus (duplicație). De aici vin boli cromozomiale, în care deleția cuprinde mai multe gene (Williams, DiGeorge), boli genice (Charcot–Marie–Tooth) și variații ale numărului de copii (CNV).",
+    "capcana": "Charcot–Marie–Tooth apare prin același mecanism, dar cartea o dă ca exemplu de boală genică, nu cromozomială: în forma clasică (CMT1A) segmentul duplicat conține gena PMP22, iar boala vine din doza în plus a acestei singure gene. Schimbul egal nu este o greșeală de trecere: cartea îl enumeră alături de cel inegal."
   },
   {
     "id": "banescu2015-c3-g18",
-    "de_ce": "Sateliții din repetițiile în tandem (copii puse cap la cap) se deosebesc prin lungimea unității. La microsateliți unitatea este cea mai scurtă, 1–15 pb după carte (alte surse dau 1–6 pb), de obicei un dinucleotid precum AC sau GT, și sunt răspândiți uniform în tot genomul.",
+    "de_ce": "Sateliții din repetițiile în tandem (copii puse cap la cap) se deosebesc prin lungimea unității. La microsateliți unitatea este cea mai scurtă, 1–15 pb după carte (alte surse dau 1–6 pb); cartea dă ca exemplu repetiția unui dinucleotid, mai ales AC și GT. Sunt răspândiți uniform în tot genomul.",
     "capcana": "15–65 pb și localizarea telomerică sunt trăsăturile minisateliților. Procentul de 3% este al categoriei SSR, în care microsateliții și minisateliții au fost numărați împreună în schița inițială a genomului; 30% este de zece ori prea mult."
   },
   {
@@ -91,7 +91,7 @@
   },
   {
     "id": "banescu2015-c3-g20",
-    "de_ce": "ADN-ul satelit este repetiția în tandem care ocupă blocuri mari de heterocromatină: la centromer, telomere și constricțiile secundare. Rolurile urmează din locul lui: centromerul conduce separarea cromozomilor la diviziune, iar proteinele armăturii (scheletului) cromozomului se pot prinde de aceste secvențe. Fiind variabil, are și valoare diagnostică în genetica medicală și în medicina legală.",
+    "de_ce": "ADN-ul satelit este repetiția în tandem care ocupă blocuri mari de heterocromatină (cromatina care rămâne condensată și aproape netranscrisă): la centromer, telomere și constricțiile secundare. Rolurile din structură urmează din locul lui: centromerul conduce separarea cromozomilor la diviziune, iar proteinele armăturii (scheletului) cromozomului se pot prinde de aceste secvențe. Cartea îi mai atribuie valoare diagnostică în genetica medicală și în medicina legală, fără să explice de unde; o ții minte ca element din lista rolurilor de la p. 54.",
     "capcana": "„Repetitiv” nu înseamnă „transpozabil”. ADN-ul satelit stă în tandem, copie lângă copie; repetițiile produse prin transpoziție sunt cele dispersate prin genom (LINE, SINE, LTR, transpozoni ADN)."
   },
   {
@@ -107,27 +107,27 @@
   {
     "id": "banescu2015-c3-g23",
     "de_ce": "LINE sunt elemente dispersate lungi, de clasa 1. Un element LINE-1 este autonom pentru că își codifică singur uneltele: endonucleaza, care taie ADN-ul în locul nou, și transcriptaza inversă, care scrie acolo copia pornind de la ARN. Pentru că se poate insera în multe locuri, poate întrerupe gene: unele cazuri de hemofilie A și B și de distrofie Duchenne.",
-    "capcana": "LINE-2 și LINE-3 sunt din aceeași familie, dar inactive, cu transcriptaza inversă nefuncțională. Benzile în care se află LINE sunt G pozitive, bogate în AT, nu G negative, bogate în GC."
+    "capcana": "LINE-2 și LINE-3 sunt din aceeași familie, dar inactive, cu transcriptaza inversă nefuncțională. Benzile G sunt benzile care apar pe cromozom la colorația Giemsa: cele G pozitive, închise, sunt bogate în AT, cele G negative, deschise, bogate în GC; după carte, LINE se găsesc des în cele G pozitive, deci nu „mai ales” în cele G negative."
   },
   {
     "id": "banescu2015-c3-g24",
-    "de_ce": "Fără transcriptază inversă proprie, un element nu își poate scrie copia din ARN înapoi în ADN: este neautonom. Aceasta este situația SINE (de exemplu Alu), care se folosesc de enzimele produse de LINE-1.",
+    "de_ce": "Fără transcriptază inversă proprie, un element nu își poate scrie copia din ARN înapoi în ADN: este neautonom. Aceasta este situația SINE (de exemplu Alu), care folosesc enzimele produse de LINE-1: transcriptaza inversă a lui LINE-1 copiază ARN-ul elementului SINE în ADN, iar endonucleaza lui taie ADN-ul în locul unde se inserează copia.",
     "capcana": "LINE-2 este tot un element LINE, dar transcriptaza lui inversă nu funcționează, deci nu poate ajuta. Transpozaza și perechea polimerază–ligază aparțin mecanismului „taie și lipește”, al clasei 2, unde nu există copie din ARN. Crossing over-ul inegal dublează sau șterge segmente, nu inserează retroelemente."
   },
   {
     "id": "banescu2015-c3-g25",
-    "de_ce": "Celula limitează retrotranspoziția în mai multe puncte. ARN-urile mici (microARN, ARN interferent) se leagă de transcriptul elementului și îl opresc (interferență ARN). Metilarea ADN-ului din celulele somatice împiedică transcrierea lui, iar fără ARN nu există ce copia. Proteinele APOBEC, enzime de apărare antiretrovirală, atacă intermediarul retroelementului.",
-    "capcana": "Metilarea se asociază cu oprirea expresiei, deci hipometilarea ar face opusul: ar lăsa elementele să fie transcrise. Endonucleaza LINE-1 este unealta cu care elementul se inserează, așa că ajută retrotranspoziția, nu o frânează."
+    "de_ce": "Celula oprește retrotranspoziția în puncte diferite ale drumului elementului: ARN, transcriere, copie. ARN-urile mici (microARN, ARN interferent) se leagă de transcriptul elementului și îl opresc (interferență ARN). Metilarea ADN-ului din celulele somatice împiedică transcrierea elementului, iar fără ARN nu există ce copia. Proteinele familiei APOBEC sunt, după carte, o apărare antiretrovirală intrinsecă (proprie celulei); în literatură, unele dintre ele (APOBEC3) împiedică elementul să ajungă la o copie funcțională, între altele schimbând citozina în uracil în ADN-ul obținut prin transcriere inversă.",
+    "capcana": "Criteriul: corecte sunt apărările celulei; greșite sunt cele care ajută elementul. Metilarea se asociază cu oprirea expresiei, deci hipometilarea ar face opusul: ar lăsa elementele să fie transcrise. Endonucleaza LINE-1 este unealta cu care elementul se inserează, așa că ajută retrotranspoziția, nu o frânează."
   },
   {
     "id": "banescu2015-c3-g26",
-    "de_ce": "Retrotranspozonii LTR au la capete repetiții terminale lungi (long terminal repeats) și se copiază prin ARN, ca retrovirusurile. Le lipsește gena de înveliș, fără de care nu pot forma o particulă care să iasă din celulă și să infecteze alta; rămân elemente care se mută doar în genomul celulei.",
-    "capcana": "LINE-1, Alu și SVA sunt și ele retroelemente, dar enunțul cere asemănarea cu retrovirusurile, care definește grupul LTR. Transpozonii ADN „fosili” seamănă după carte cu virusurile, dar se mutau prin „taie și lipește”, fără copie din ARN, ceea ce retrovirusurile nu fac."
+    "de_ce": "Retrotranspozonii LTR au la ambele capete repetiții terminale lungi (long terminal repeats) și se copiază prin ARN, organizați ca un retrovirus. Le lipsește gena de înveliș, fără de care nu pot forma o particulă care să iasă din celulă și să infecteze alta; rămân elemente care se mută doar în genomul celulei.",
+    "capcana": "LINE-1, Alu și SVA se copiază și ele prin ARN, dar nu au repetițiile terminale lungi și nici organizarea de retrovirus: LINE-1 are doar enzimele proprii, iar Alu și SVA nici pe acestea. Transpozonii ADN „fosili” seamănă după carte cu virusurile, dar se mutau prin „taie și lipește”, fără copie din ARN, ceea ce retrovirusurile nu fac."
   },
   {
     "id": "banescu2015-c3-g27",
-    "de_ce": "Repetițiile produse prin transpoziție ocupă aproape jumătate din genom și au lăsat urme în evoluția lui: inserțiile au dat gene noi, iar vechimea lor permite folosirea ca „markeri paleontologici”, adică repere ale istoriei genomului. Cartea le mai atribuie roluri pe familii: LINE-1 ca mecanism de reparare a telomerelor, iar la Alu o corelație cu expresia ARN-ului necodant.",
-    "capcana": "Organizarea centromerului și a constricțiilor secundare este rolul ADN-ului satelit, o repetiție în tandem. Criteriul: rolurile arhitecturale din blocurile de heterocromatină merg la satelit, cele legate de mobilitate și inovație genică merg la transpozoni."
+    "de_ce": "Repetițiile produse prin transpoziție sunt elemente mobile, care s-au inserat în timp în multe locuri și ocupă aproape jumătate din genom. Inserțiile lor au dat gene noi, iar vechimea lor permite folosirea ca „markeri paleontologici”, adică repere ale istoriei genomului. Cartea le mai atribuie, fără explicație, roluri pe familii: LINE-1 ca mecanism de reparare a telomerelor (capetele cromozomilor; LINE-1 are o transcriptază inversă, același tip de enzimă ca telomeraza, care reface aceste capete) și, la Alu, o corelație cu expresia ARN-ului necodant.",
+    "capcana": "Organizarea centromerului și a constricțiilor secundare este rolul ADN-ului satelit, o repetiție în tandem care stă fix, în blocuri. Criteriul: rolurile arhitecturale din blocurile de heterocromatină merg la satelit, cele legate de mobilitate, inovație genică și familii de elemente (LINE-1, Alu) merg la transpozoni."
   },
   {
     "id": "banescu2015-c3-g28",
@@ -136,27 +136,27 @@
   },
   {
     "id": "banescu2015-c3-g29",
-    "de_ce": "Genomul mitocondrial este mic și compact: aproape fără ADN repetitiv și fără introni, cu genele transcrise în grup, de pe ambele catene. Cel nuclear are peste 50% ADN repetitiv și transcrie de obicei gene individuale, de pe catena matriță. Codul genetic diferă puțin: în mitocondrie, din cele 64 de codoni, 60 codifică aminoacizi și 4 opresc translația, față de 61 și 3 în nucleu.",
-    "capcana": "La transcripție rolurile se inversează ușor: de pe ambele catene se transcrie genomul mitocondrial, nu cel nuclear. La distribuția genelor, catena grea H duce 28, iar cea ușoară L doar 9. Genele mitocondriale pentru ARNt, ca toate genele de acolo, nu au introni."
+    "de_ce": "Genomul mitocondrial este mic și compact: aproape fără ADN repetitiv și fără introni. Cel nuclear are peste 50% ADN repetitiv și transcrie de obicei gene individuale, fiecare de pe catena ei matriță (catena pe care ARN polimeraza o copiază); în mitocondrie transcripția e multigenică, de pe ambele catene. Codul genetic diferă puțin: în mitocondrie, din cele 64 de codoni, 60 codifică aminoacizi și 4 opresc translația, față de 61 și 3 în nucleu.",
+    "capcana": "La transcripție rolurile se inversează ușor: în nucleu fiecare genă e copiată separat, de pe propria catenă matriță (gene diferite pot folosi catene diferite), pe când în mitocondrie ambele catene sunt transcrise, fiecare dintr-o bucată, pentru multe gene deodată. La distribuția genelor, catena grea H duce 28, iar cea ușoară L doar 9. Genele mitocondriale pentru ARNt, ca toate genele de acolo, nu au introni."
   },
   {
     "id": "banescu2015-c3-g31",
-    "de_ce": "Frecvența mare vine din expunere și apărare slabă. Aproape totul codifică, deci o leziune cade ușor într-o genă; lipsesc histonele, care protejează ADN-ul; polimeraza mitocondrială (gamma) tolerează erorile, iar sistemele de reparare sunt puține și puțin eficiente. (Literatura pune accent și pe radicalii de oxigen produși în mitocondrie; polimeraza gamma are totuși funcție de corectură. Pentru examen, lista cărții.)",
-    "capcana": "Recombinarea este absentă în ADN-ul mitocondrial, deci nu poate introduce erori. Pare plauzibilă pentru că în nucleu recombinarea poate produce rearanjări."
+    "de_ce": "Cartea dă patru motive, care se împart în două: unele fac ca o leziune să conteze, altele fac ca ea să rămână. Circa 66% din ADNmt este secvență codantă (față de 1,1% în nucleu), deci o leziune cade aproape sigur într-o genă; lipsesc histonele, care protejează ADN-ul nuclear. Polimeraza gama, enzima care copiază ADNmt, lasă erorile să treacă, iar sistemele de reparare sunt puține și puțin eficiente, așa că greșelile nu sunt îndepărtate și se acumulează. (Literatura pune accent și pe radicalii de oxigen produși în mitocondrie; polimeraza gama are totuși funcție de corectură. Pentru examen, lista cărții.)",
+    "capcana": "Recombinarea este absentă în ADN-ul mitocondrial (tabelul de la p. 60), deci nu poate introduce erori. Pare plauzibilă pentru că în nucleu recombinarea poate produce rearanjări."
   },
   {
     "id": "banescu2015-c3-g34",
-    "de_ce": "Multe nume spun tabloul. MELAS: miopatie, encefalopatie, acidoză lactică și episoade asemănătoare accidentului vascular. MERRF: epilepsie mioclonică cu fibre roșii zdrențuite, deci mioclonii, convulsii, plus ataxie. NARP: neuropatie, ataxie, retinopatie pigmentară, cu mutații T↔G și T↔C. Kearns–Sayre: oftalmoplegie externă progresivă (paralizia mușchilor care mișcă ochii) începută înainte de 20 de ani, cu blocuri cardiace.",
-    "capcana": "Oftalmoplegia externă progresivă cronică se produce prin deleții și se transmite matern sau apare sporadic, ca și Kearns–Sayre. Mutațiile A↔G în genele ARNt și transmiterea doar maternă sunt ale sindroamelor MELAS și MERRF."
+    "de_ce": "Criteriul: tipul mutației desparte bolile în grupe, iar numele spun tabloul. Delețiile dau oftalmoplegia externă progresivă cronică (paralizia mușchilor care mișcă ochii, cu ptoză) și sindromul Kearns–Sayre, care are în plus debut înainte de 20 de ani, retinită pigmentară, ataxie cerebeloasă (lipsa coordonării mișcărilor) și blocuri cardiace. Mutațiile A↔G din genele ARNt (ARN-ul care aduce aminoacizii la ribozom), transmise matern, dau MELAS (miopatie, encefalopatie, acidoză lactică și episoade asemănătoare accidentului vascular) și MERRF (epilepsie mioclonică cu fibre roșii zdrențuite: mioclonii, convulsii, ataxie). NARP este neuropatie, ataxie, retinopatie pigmentară, cu mutații T↔G și T↔C.",
+    "capcana": "Oftalmoplegia externă progresivă cronică ține de grupa delețiilor, transmisă matern sau sporadic, ca și Kearns–Sayre; mutațiile A↔G în genele ARNt și transmiterea doar maternă sunt ale sindroamelor MELAS și MERRF."
   },
   {
     "id": "banescu2015-c3-g35",
-    "de_ce": "Pierderea bilaterală, nedureroasă, a vederii prin nevrită retrobulbară (inflamația sau suferința nervului optic în spatele ochiului) la un adult tânăr, cu mama și sora afectate, este neuropatia optică ereditară Leber. Este o boală a ADN-ului mitocondrial: la fecundare, citoplasma zigotului, cu mitocondriile ei, vine din ovul, deci mutația trece de la mamă la toți copiii, băieți și fete. Cartea dă o vârstă medie de debut de cel puțin 20 de ani.",
-    "capcana": "Pacientul are boala, dar nu o transmite: spermatozoidul nu aduce mitocondrii care să rămână în embrion. Deleția unică și apariția sporadică descriu alt grup (Kearns–Sayre, oftalmoplegia externă cronică); la Leber cartea notează mutații multiple și transmitere maternă."
+    "de_ce": "Pierderea bilaterală, nedureroasă, a vederii prin nevrită retrobulbară (inflamația sau suferința nervului optic în spatele ochiului) la un adult tânăr, cu mama și sora afectate, este neuropatia optică ereditară Leber. Este o boală a ADN-ului mitocondrial: la fecundare, citoplasma zigotului, cu mitocondriile ei, vine din ovul, deci mutația nu poate veni decât de la mamă, la băieți și fete deopotrivă. Cartea spune că mama afectată o transmite tuturor copiilor; câte molecule mutante primește fiecare depinde, când mama are un amestec, de împărțirea lor la întâmplare. Tabelul cărții dă o vârstă medie de debut de peste 20 de ani.",
+    "capcana": "Pacientul are boala, dar nu o transmite: spermatozoidul nu aduce mitocondrii care să rămână în embrion. Deleția unică și apariția sporadică descriu alt grup (Kearns–Sayre, oftalmoplegia externă cronică); la Leber, tabelul trece mutații multiple și transmitere maternă."
   },
   {
     "id": "banescu2015-c3-g36",
-    "de_ce": "Fiecare celulă are mii de molecule de ADN mitocondrial, așa că o mutație poate fi doar în unele. Amestecul de molecule mutante și normale în aceeași celulă este heteroplasmie, iar proporția mutantă (aici 60%) influențează cât de grav e efectul.",
+    "de_ce": "O celulă are multe copii de ADN mitocondrial (cartea dă câteva mii, dar numărul variază), așa că o mutație poate fi doar în unele dintre ele. Amestecul de molecule mutante și normale în aceeași celulă este heteroplasmie, iar proporția mutantă (aici 60%) influențează cât de grav e efectul.",
     "capcana": "Homoplasmia înseamnă un singur fel de moleculă, fie toate mutante, fie toate normale. Segregarea replicativă este procesul de împărțire la diviziune prin care proporțiile se schimbă, nu starea în sine. Efectul de prag este apariția semnelor când energia scade sub un nivel critic, iar fisiunea este divizarea unei mitocondrii."
   },
   {
@@ -166,12 +166,12 @@
   },
   {
     "id": "banescu2015-c3-g38",
-    "de_ce": "Cu cât proporția de molecule mutante crește, cu atât celula produce mai puțină energie. Semnele apar abia când producția coboară sub pragul de care are nevoie țesutul. Țesuturile cu cerere mare sunt atinse primele; ordinea din carte: sistem nervos, mușchi scheletici, cord, rinichi, glande endocrine, ficat.",
+    "de_ce": "Cu cât proporția de molecule mutante crește, cu atât celula produce mai puțină energie. Semnele apar abia când producția coboară sub un prag critic. Ordinea afectării urmează sensibilitatea fiecărui țesut la deficitul energetic, adică pragul lui: sistemul nervos, cel mai sensibil, e atins primul, apoi mușchii scheletici, cordul, rinichii, glandele endocrine și ficatul.",
     "capcana": "Ficatul este activ metabolic, de aceea pare vulnerabil devreme, dar în ordinea cărții este ultimul, după mușchi. Țesuturile nu cedează deodată, pentru că au praguri energetice diferite și pot avea și proporții diferite de ADN mutant."
   },
   {
     "id": "banescu2015-c3-g39",
-    "de_ce": "O boală legată de mitocondrie nu cere neapărat o mutație în ADN-ul ei: multe proteine mitocondriale sau care o privesc sunt codificate în nucleu, inclusiv cele ale fisiunii și fuziunii. SOD1, superoxid dismutaza care neutralizează radicalul superoxid, este mutantă în forme familiale de scleroză laterală amiotrofică, cu acumularea radicalului (literatura pune accentul pe un efect toxic al proteinei modificate). În Parkinson suferă mai ales neuronii dopaminergici nigrostriatali. În Alzheimer cartea descrie mutații ale ADN-ului mitocondrial cortical, cu scăderea activității piruvat dehidrogenazei și a complexului I; în literatură, cauzele genetice stabilite sunt însă nucleare (APP, PSEN1, PSEN2), deci reține forma cărții pentru examen.",
+    "de_ce": "O boală legată de mitocondrie nu cere neapărat o mutație în ADN-ul ei: multe proteine care o privesc sunt codificate în nucleu, inclusiv cele ale fisiunii (împărțirea unei mitocondrii în mai multe) și fuziunii (contopirea mai multora). SOD1, superoxid dismutaza care neutralizează radicalul superoxid, este mutantă în forme familiale de scleroză laterală amiotrofică, iar radicalul se acumulează (literatura pune accentul pe un efect toxic al proteinei modificate). În Parkinson, funcția mitocondrială se strică prin creșterea stresului oxidativ, iar cei mai expuși sunt neuronii dopaminergici nigrostriatali, cei din substanța neagră care trimit dopamină spre striat. În Alzheimer cartea descrie mutații ale ADN-ului mitocondrial cortical, cu scăderea activității piruvat dehidrogenazei și a complexului I; în literatură, cauzele genetice stabilite sunt însă nucleare (APP, PSEN1, PSEN2), deci reține forma cărții pentru examen.",
     "capcana": "Faptul că SOD1 protejează mitocondria și ADN-ul ei nu o face genă mitocondrială: este o genă nucleară. Molecula mitocondrială are doar 37 de gene (ARNr, ARNt și subunități ale lanțului respirator)."
   }
 ]

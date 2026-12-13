@@ -1,0 +1,296 @@
+[
+  {
+    "id": "banescu2015-c3-g01",
+    "trece": true,
+    "pica": [],
+    "motiv": "Distinge sensul istoric de cel folosit în carte, explică setul haploid și separă informația comună speciei de cea a individului (p. 47)."
+  },
+  {
+    "id": "banescu2015-c3-g02",
+    "trece": true,
+    "pica": [],
+    "motiv": "Compară cantitatea, lungimea și unitățile celor două genomuri. Capcana desface confuziile dintre tipurile de cromatină, dintre Mb și Gb și dintre cele două publicări (p. 47)."
+  },
+  {
+    "id": "banescu2015-c3-g03",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "La p. 48 se numără 24 de tipuri, iar la p. 59 tabelul dă 23 la femeie și 24 la bărbat. Explicația prezintă 46 de molecule drept numărul pentru orice celulă diploidă. Numărătoarea este valabilă înainte de replicare, cu o moleculă de ADN pe cromozom, iar după replicare fiecare cromozom are două cromatide."
+  },
+  {
+    "id": "banescu2015-c3-g04",
+    "trece": false,
+    "pica": [
+      1,
+      3,
+      4,
+      6
+    ],
+    "motiv": "La p. 48, 1,1% se referă la secvența codantă. P. 49 arată că primul și ultimul exon includ și UTR netraduse. Atât definiția exonilor ca secvențe codante, cât și procentul atribuit tuturor exonilor șterg această distincție. Capcana declară că intronii sunt genici fără a arăta că sunt în interiorul genelor și apar în ARN-ul precursor (p. 51)."
+  },
+  {
+    "id": "banescu2015-c3-g06",
+    "trece": false,
+    "pica": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "motiv": "Matisarea alternativă explică obținerea mai multor proteine. A doua idee de la p. 49 este repetată fără legătura dintre modificarea funcției sau a expresiei unei gene și fenotip, termen rămas nedefinit. Capcana atribuie procentului mic, luat de unul singur, infirmarea relației dintre numărul genelor și complexitate, deși procentul nu testează această relație."
+  },
+  {
+    "id": "banescu2015-c3-g07",
+    "trece": false,
+    "pica": [
+      1,
+      4
+    ],
+    "motiv": "P. 49 susține comparația de densitate genică între cromozomii enumerați. Explicația adaugă o concluzie cauzală despre viabilitatea trisomiilor 13 și 18 pe care pagina nu o susține. Capcana tratează perechile mixte, dar lasă neadresată răsturnarea categoriilor în perechea 17 și 19, ambii bogați în gene."
+  },
+  {
+    "id": "banescu2015-c3-g08",
+    "trece": true,
+    "pica": [],
+    "motiv": "Folosește lungimea secvenței și variabilitatea intronilor drept criteriu, explică unitatea kb și ancorează β-globina în grupul genelor mici din exemplele cărții (p. 49)."
+  },
+  {
+    "id": "banescu2015-c3-g09",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "La p. 50 exemplele privind absența intronilor sunt reluate la p. 59 ca excepții. Explicația transformă aceste exemple în regula că toate genele pentru histone și interferoni sunt lipsite de introni. Nu este necesară o regulă despre familiile întregi pentru a respinge afirmația că toate genele nucleare codante au introni."
+  },
+  {
+    "id": "banescu2015-c3-g10",
+    "trece": false,
+    "pica": [
+      2
+    ],
+    "motiv": "Capcana lămurește diferența dintre transcriere și funcție și arată explicit incompatibilitatea numitorilor de la pp. 48 și 50. În „De ce”, rolul reglator este însă repetat fără un exemplu de acțiune sau un criteriu care să distingă un efect asupra sintezei proteinelor de simpla producere a unui ARN."
+  },
+  {
+    "id": "banescu2015-c3-g11",
+    "trece": true,
+    "pica": [],
+    "motiv": "Identifică populația numărată și oferă criteriul că grupa cu funcție necunoscută este cea mai mare, cu aproape de trei ori ponderea următoarei. Atribuie procentele rămase grupelor lor reale (p. 50)."
+  },
+  {
+    "id": "banescu2015-c3-g12",
+    "trece": false,
+    "pica": [
+      2,
+      3
+    ],
+    "motiv": "Arată ce se întâmplă cu intronii și cum o copie suplimentară poate deveni pseudogenă. Pentru UTR, „De ce” dezvoltă numai sensul lui cis și lasă UTR nedefinit. Nu arată cum porțiunile transcrise, dar netraduse, pot influența expresia aceleiași gene (pp. 49 și 51)."
+  },
+  {
+    "id": "banescu2015-c3-g13",
+    "trece": false,
+    "pica": [
+      4,
+      6
+    ],
+    "motiv": "Explică de ce insulatorul separă influențele dintre gene, iar promotorul, enhancerul și silencerul au alte efecte. Pentru 3′-UTR dă numai poziția în ARN, fără a lămuri că poate regla mesajul aceleiași gene și nu izolează genele vecine (pp. 49 și 51)."
+  },
+  {
+    "id": "banescu2015-c3-g14",
+    "trece": false,
+    "pica": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "motiv": "La p. 52 formularea scurtă despre SNORD116 este reluată ca deleție a unui ARN. Deleția afectează regiunea de ADN care codifică ARN-urile SNORD116. „De ce” enumeră bolile fără să lege modificarea ARN-urilor de perturbarea funcției lor, iar capcana invocă formularea cărții fără să distingă un efect reglator de alterarea directă a unei proteine."
+  },
+  {
+    "id": "banescu2015-c3-g15",
+    "trece": false,
+    "pica": [
+      2,
+      3
+    ],
+    "motiv": "Distribuie corect rolurile celorlalte ARN-uri și explică de ce nu sunt interschimbabile. Pentru particula de recunoaștere a semnalului repetă că prinde polipeptidul și îl dirijează, fără a spune ce semnal recunoaște sau cum acesta permite dirijarea în cursul sintezei (p. 52)."
+  },
+  {
+    "id": "banescu2015-c3-g16",
+    "trece": true,
+    "pica": [],
+    "motiv": "Definește dupliconii prin blocurile lungi de ADN foarte asemănător, în puține copii. Distinge duplicarea segmentului de multiplicarea prin transpoziție și păstrează proporția de la p. 53."
+  },
+  {
+    "id": "banescu2015-c3-g17",
+    "trece": false,
+    "pica": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "motiv": "La p. 53 Charcot–Marie–Tooth este exemplul de boală genică. În forma CMT1A, supradozajul PMP22 explică boala, dar segmentul duplicat cuprinde și alte gene. Capcana confundă gena responsabilă cu întinderea duplicației. „De ce” explică schimbul inegal, dar doar repetă că dupliconii pot participa și la schimburi egale, fără criteriul alinierii corecte."
+  },
+  {
+    "id": "banescu2015-c3-g18",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "Tabelul VI de la p. 53 confirmă 1–15 pb, exemplele AC și GT și valoarea istorică de 3% pentru categoria comună. „De obicei un dinucleotid” transformă un exemplu de unitate repetată într-o afirmație despre compoziția majorității microsateliților, pe care tabelul nu o stabilește."
+  },
+  {
+    "id": "banescu2015-c3-g19",
+    "trece": true,
+    "pica": [],
+    "motiv": "Explică de ce diferențele de număr al repetițiilor în mai multe locuri dau un profil distinctiv. Scanul confirmă 15–65 pb, excepția X și Y și exponentul −20 (p. 54)."
+  },
+  {
+    "id": "banescu2015-c3-g20",
+    "trece": false,
+    "pica": [
+      1,
+      3
+    ],
+    "motiv": "La p. 54 valoarea diagnostică este enumerată printre rolurile satelitului, dar hipervariabilitatea este explicată în rândul minisatelitului. Explicația preia variabilitatea drept cauză a valorii diagnostice a ADN-ului satelit fără suport în pasaj. Heterocromatina, termenul prin care sunt descrise blocurile, rămâne nedefinită."
+  },
+  {
+    "id": "banescu2015-c3-g21",
+    "trece": true,
+    "pica": [],
+    "motiv": "După schema de la pp. 55–56, intermediarul ARN explică multiplicarea în clasa 1, iar mutarea ADN-ului explică mecanismul conservativ. Procentul de 5,5% este atribuit dupliconilor, ca la p. 53."
+  },
+  {
+    "id": "banescu2015-c3-g22",
+    "trece": true,
+    "pica": [],
+    "motiv": "Urmărește ce se întâmplă cu elementul original și atribuie tăierea, umplerea golurilor și închiderea scheletului enzimelor din figura 8. Clarifică prin contrast ce rămâne în donor când se inserează o copie (p. 56)."
+  },
+  {
+    "id": "banescu2015-c3-g23",
+    "trece": false,
+    "pica": [
+      1,
+      3
+    ],
+    "motiv": "La p. 55 LINE sunt localizate frecvent în benzile G pozitive bogate în AT. Capcana schimbă frecvența în exclusivitate prin formularea „benzile în care se află LINE sunt G pozitive”. Nici nu explică ce reprezintă benzile G pozitive și negative. Autonomia LINE-1 și inactivitatea LINE-2 și LINE-3 sunt explicate corect (pp. 55–56)."
+  },
+  {
+    "id": "banescu2015-c3-g24",
+    "trece": false,
+    "pica": [
+      2
+    ],
+    "motiv": "Explică de ce lipsa transcriptazei inverse face elementul neautonom. Pentru răspunsul corect, „enzimele produse de LINE-1” repetă cheia fără să spună că transcriptaza inversă copiază ARN-ul elementului, iar endonucleaza pregătește locul de inserție (pp. 55–57). Capcana separă bine mecanismele greșite."
+  },
+  {
+    "id": "banescu2015-c3-g25",
+    "trece": false,
+    "pica": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "motiv": "P. 57 enumeră familia APOBEC printre căile de inhibiție, fără a-i atribui ca întreg o țintă unică. „Atacă intermediarul” adaugă o generalizare și lasă intermediarul neidentificat. Sunt explicate interferența ARN și efectul metilării asupra expresiei, dar studentul rămâne fără un mecanism sau un criteriu pentru APOBEC."
+  },
+  {
+    "id": "banescu2015-c3-g26",
+    "trece": false,
+    "pica": [
+      4,
+      6
+    ],
+    "motiv": "„De ce” descrie repetițiile terminale și rolul genei de înveliș. Capcana diferențiază transpozonii ADN fosili, dar pentru LINE-1, Alu și SVA spune numai că asemănarea cerută definește LTR. Nu explică trăsătura distinctivă față de aceste alte retroelemente, anume organizarea cu repetiții terminale lungi (pp. 55 și 57)."
+  },
+  {
+    "id": "banescu2015-c3-g27",
+    "trece": false,
+    "pica": [
+      2,
+      3,
+      6
+    ],
+    "motiv": "Separă corect funcțiile arhitecturale ale satelitului de rolurile transpozonilor și explică sensul de marker paleontologic. Pentru LINE-1 și Alu repetă perechile de la pp. 57–58, fără să definească telomerul sau să ofere un criteriu de asociere cu familiile respective."
+  },
+  {
+    "id": "banescu2015-c3-g28",
+    "trece": true,
+    "pica": [],
+    "motiv": "Leagă catenelor H și L de compoziția complementară, localizează ADN 7S și explică procentul mic prin mărimea moleculei. Scanul confirmă 7S și limita indicată de 0,5–1% (p. 58)."
+  },
+  {
+    "id": "banescu2015-c3-g29",
+    "trece": false,
+    "pica": [
+      1,
+      3,
+      4,
+      6
+    ],
+    "motiv": "Tabelul VII de la p. 59 juxtapune catena matriță cu transcrierea ambelor catene. Capcana transformă comparația într-o regulă falsă despre întregul genom nuclear. Și în genomul nuclear gene diferite pot fi transcrise de pe catene diferite, fiecare unitate transcrisă folosind propria catenă matriță. Termenul central rămâne nedefinit, iar confuzia de nivel este întărită."
+  },
+  {
+    "id": "banescu2015-c3-g31",
+    "trece": false,
+    "pica": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "motiv": "„Aproape totul codifică” exagerează proporția de circa 66% din pp. 58–59. La pp. 60–61 se invocă vulnerabilitatea și repararea mai slabă, dar localizarea leziunii într-o genă explică șansa afectării unei funcții, nu frecvența producerii leziunilor. Rolul polimerazei gama, enzima care copiază ADNmt, și al corecturii nu este legat clar de persistența erorilor."
+  },
+  {
+    "id": "banescu2015-c3-g34",
+    "trece": false,
+    "pica": [
+      2,
+      3,
+      6
+    ],
+    "motiv": "Tabelul VIII confirmă asocierile și șirurile de substituții (pp. 62–63). Acronimele ajută pentru MELAS, MERRF și NARP, dar legarea manifestărilor suprapuse de semnele distinctive ale fiecărui sindrom rămâne în mare parte o listă. Ataxia și rolul ARNt rămân neexplicate, iar semnele comune Kearns–Sayre și oftalmoplegiei cronice nu sunt diferențiate în capcană."
+  },
+  {
+    "id": "banescu2015-c3-g35",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "Scanul de la p. 62 confirmă vârsta medie ≥20 de ani și rubrica „Multiple” pentru Leber. P. 61 descrie transmiterea pe linie maternă, dar explicația o transformă într-o garanție că toți copiii moștenesc varianta mutantă. Originea maternă a ADNmt nu garantează transmiterea unei anumite variante la fiecare copil când mama are un amestec de molecule."
+  },
+  {
+    "id": "banescu2015-c3-g36",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "Definește heteroplasmia prin amestec și diferențiază corect fiecare alternativă (p. 63). „Fiecare celulă are mii” universalizează numărul de copii, pe care tabelul de la p. 59 îl dă explicit ca variabil. Pentru cazul din grilă contează coexistența tipurilor, nu numărul absolut de molecule."
+  },
+  {
+    "id": "banescu2015-c3-g37",
+    "trece": true,
+    "pica": [],
+    "motiv": "Leagă repartizarea aleatorie la diviziune de proporțiile diferite din liniile celulare și țesuturi. Capcana distinge repartizarea de recombinare și explică ce se păstrează în homoplasmie (pp. 60 și 63)."
+  },
+  {
+    "id": "banescu2015-c3-g38",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "Explică pragul energetic și păstrează ordinea din carte. La p. 63 ordinea este atribuită sensibilității țesuturilor la deficit. „Țesuturile cu cerere mare sunt atinse primele” enunță cererea energetică drept criteriu general suficient, deși pragul și proporția de ADNmt mutant pot diferi între țesuturi."
+  },
+  {
+    "id": "banescu2015-c3-g39",
+    "trece": false,
+    "pica": [
+      2,
+      3,
+      6
+    ],
+    "motiv": "Separă bine locul genei SOD1 de locul unde apar efectele. Pentru Parkinson repetă care neuroni sunt cei mai expuși fără a lega răspunsul de vulnerabilitatea la stres oxidativ descrisă la p. 64. Fisiunea și fuziunea și neuronii dopaminergici nigrostriatali rămân neexplicați, deci omiterea răspunsului despre Parkinson ar rămâne nelămurită."
+  }
+]
