@@ -1,0 +1,4297 @@
+{
+  "format": 2,
+  "id": "f34e1c64c8e84379988f7a454bc3cc91",
+  "sqlite": null,
+  "fisiere": {
+    "registru_apis.json": [
+      [
+        [
+          "elemente",
+          "t:dezaminare"
+        ],
+        {
+          "id": "t:dezaminare",
+          "element": "dezaminare",
+          "tip": "termen",
+          "sens": "îndepărtarea grupării amină dintr-o moleculă",
+          "materie": "Farmacologie",
+          "data": "2026-12-03",
+          "ordine": 302,
+          "descompunere": "dez- (de- „înlăturare”) + amin- „gruparea –NH₂” → „scoaterea grupării amină”",
+          "glosa": "scoaterea grupării amino (–NH₂) dintr-o moleculă",
+          "definitie": "îndepărtarea grupării amino, reacție prin care adenozina devine inozină, inactivă",
+          "categorie": "reacție chimică",
+          "clasa": "proces normal",
+          "lot": "Farmacologie#1"
+        },
+        {
+          "id": "t:dezaminare",
+          "element": "dezaminare",
+          "tip": "termen",
+          "sens": "îndepărtarea grupării amină dintr-o moleculă [Genetică medicală, lotul 23] În ADN, dezaminarea spontană transformă citozina în uracil, adenina în hipoxantină, guanina în xantină și 5-metilcitozina în timină; e un mecanism al mutațiilor spontane și cea mai frecventă leziune reparată prin BER.",
+          "materie": "Farmacologie",
+          "data": "2026-12-03",
+          "ordine": 302,
+          "descompunere": "dez- (de- „înlăturare”) + amin- „gruparea –NH₂” → „scoaterea grupării amină”",
+          "glosa": "scoaterea grupării amino (–NH₂) dintr-o moleculă",
+          "definitie": "Îndepărtarea grupării amino dintr-o moleculă; în ADN transformă spontan o bază în alta și produce mutații.",
+          "categorie": "reacție chimică",
+          "clasa": "proces normal",
+          "lot": "Farmacologie#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1433,
+              "adaos": " [Genetică medicală, lotul 23] În ADN, dezaminarea spontană transformă citozina în uracil, adenina în hipoxantină, guanina în xantină și 5-metilcitozina în timină; e un mecanism al mutațiilor spontane și cea mai frecventă leziune reparată prin BER.",
+              "sursa": "Bănescu 2015, pp. 105, 117 (PDF 111, 123) · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sindromul bloom"
+        ],
+        {
+          "id": "t:sindromul bloom",
+          "element": "sindromul Bloom",
+          "tip": "notiune",
+          "sens": "sindrom de instabilitate genetică, cu peste 100 de SCE",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "origine": "eponim: David Bloom, dermatolog american (1954)",
+          "glosa": "boală ereditară cu cromozomi fragili, care se rup ușor",
+          "categorie": "sindrom de instabilitate",
+          "definitie": "boală cu instabilitate genetică, în care schimburile între cromatidele surori sunt foarte crescute",
+          "ordine": 123,
+          "clasa": "boală și sindrom",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:sindromul bloom",
+          "element": "sindromul Bloom",
+          "tip": "notiune",
+          "sens": "sindrom de instabilitate genetică, cu peste 100 de SCE [lotul 23] Gena BLM (cromozomul 15) codifică o ADN helicază care supraveghează integritatea ADN-ului; hipostatură armonică, fotosensibilitate cu erupție, imunodeficiență, risc de cancere, infertilitate masculină. Asocierea cu sindromul Prader–Willi se explică prin disomie uniparentală.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "origine": "eponim: David Bloom, dermatolog american (1954)",
+          "glosa": "boală ereditară cu cromozomi fragili, care se rup ușor",
+          "categorie": "boală a reparării ADN-ului",
+          "definitie": "Boală cu instabilitate cromozomială prin defectul unei helicaze, cu statură mică armonică, sensibilitate la soare și risc de cancer.",
+          "ordine": 123,
+          "clasa": "boală și sindrom",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1513,
+              "adaos": " [lotul 23] Gena BLM (cromozomul 15) codifică o ADN helicază care supraveghează integritatea ADN-ului; hipostatură armonică, fotosensibilitate cu erupție, imunodeficiență, risc de cancere, infertilitate masculină. Asocierea cu sindromul Prader–Willi se explică prin disomie uniparentală.",
+              "sursa": "Bănescu 2015, pp. 121–122 (PDF 127–128) · banescu2015:c5:s5"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ataxia-teleangiectazia"
+        ],
+        {
+          "id": "t:ataxia-teleangiectazia",
+          "element": "ataxia-teleangiectazia",
+          "tip": "notiune",
+          "sens": "sindrom de instabilitate genetică, cu peste 100 de SCE",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "origine": "a- „fără” + tax- „ordine”: lipsa coordonării mișcărilor; tele- „departe” + angi- „vas” + -ectazie „dilatare”: vase mici dilatate",
+          "glosa": "sindrom cu mers dezordonat și vase dilatate",
+          "categorie": "sindrom de instabilitate",
+          "definitie": "boală cu instabilitate genetică, cu mers dezordonat și vase mici dilatate pe piele și ochi",
+          "ordine": 124,
+          "clasa": "boală și sindrom",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:ataxia-teleangiectazia",
+          "element": "ataxia-teleangiectazia",
+          "tip": "notiune",
+          "sens": "sindrom de instabilitate genetică, cu peste 100 de SCE [lotul 23] Bănescu 2015 (ataxia telangiectazia): defect al reparării rupturilor bicatenare prin mutația genei ATM; ataxie, telangiectazii, radiosensibilitate, imunodeficiență și risc de cancere, mai ales limfoame.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "origine": "a- „fără” + tax- „ordine”: lipsa coordonării mișcărilor; tele- „departe” + angi- „vas” + -ectazie „dilatare”: vase mici dilatate",
+          "glosa": "sindrom cu mers dezordonat și vase dilatate",
+          "categorie": "boală a reparării ADN-ului",
+          "definitie": "Boală prin defectul reparării rupturilor ambelor catene, cu mers dezordonat, vase mici dilatate și sensibilitate la radiații.",
+          "ordine": 124,
+          "clasa": "boală și sindrom",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1509,
+              "adaos": " [lotul 23] Bănescu 2015 (ataxia telangiectazia): defect al reparării rupturilor bicatenare prin mutația genei ATM; ataxie, telangiectazii, radiosensibilitate, imunodeficiență și risc de cancere, mai ales limfoame.",
+              "sursa": "Bănescu 2015, p. 121 (PDF 127) · banescu2015:c5:s5"
+            }
+          ],
+          "sinonime": [
+            "ataxia telangiectazia"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutagen"
+        ],
+        {
+          "id": "t:mutagen",
+          "element": "mutagen",
+          "tip": "termen",
+          "sens": "factor (substanță, radiație) care modifică materialul genetic, adică produce mutații; mutagenii cresc numărul schimburilor dintre cromatidele surori și al micronucleilor [lotul 15] razele ultraviolete sunt mutagene: bazele azotate le absorb, cu risc maxim la 260 nm; leziunea tipică e dimerul de timină",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "descompunere": "mut- „schimbare” + -gen „care produce” → „care produce schimbări”",
+          "glosa": "care produce modificări ale materialului genetic",
+          "categorie": "factor nociv",
+          "definitie": "factor (substanță, radiație) care modifică materialul genetic",
+          "ordine": 156,
+          "clasa": "substanță exogenă",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 895,
+              "adaos": " [lotul 15] razele ultraviolete sunt mutagene: bazele azotate le absorb, cu risc maxim la 260 nm; leziunea tipică e dimerul de timină",
+              "sursa": "Bănescu 2015, p. 9 (PDF 15)"
+            }
+          ]
+        },
+        {
+          "id": "t:mutagen",
+          "element": "mutagen",
+          "tip": "termen",
+          "sens": "factor (substanță, radiație) care modifică materialul genetic, adică produce mutații; mutagenii cresc numărul schimburilor dintre cromatidele surori și al micronucleilor [lotul 15] razele ultraviolete sunt mutagene: bazele azotate le absorb, cu risc maxim la 260 nm; leziunea tipică e dimerul de timină [lotul 23] Bănescu 2015: agenții mutageni sunt endogeni (specii reactive de oxigen, molecule reactive mici, produși de peroxidare a lipidelor) sau exogeni: fizici (radiații ionizante și neionizante, variații mari de temperatură), chimici (agenți genotoxici) și biologici (unele virusuri).",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "descompunere": "mut- „schimbare” + -gen „care produce” → „care produce schimbări”",
+          "glosa": "care produce modificări ale materialului genetic",
+          "categorie": "factor nociv",
+          "definitie": "factor (substanță, radiație) care modifică materialul genetic",
+          "ordine": 156,
+          "clasa": "substanță exogenă",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 895,
+              "adaos": " [lotul 15] razele ultraviolete sunt mutagene: bazele azotate le absorb, cu risc maxim la 260 nm; leziunea tipică e dimerul de timină",
+              "sursa": "Bănescu 2015, p. 9 (PDF 15)"
+            },
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1439,
+              "adaos": " [lotul 23] Bănescu 2015: agenții mutageni sunt endogeni (specii reactive de oxigen, molecule reactive mici, produși de peroxidare a lipidelor) sau exogeni: fizici (radiații ionizante și neionizante, variații mari de temperatură), chimici (agenți genotoxici) și biologici (unele virusuri).",
+              "sursa": "Bănescu 2015, pp. 105–107 (PDF 111–113), tabelul XIX · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mozaicism"
+        ],
+        {
+          "id": "t:mozaicism",
+          "element": "mozaicism",
+          "tip": "notiune",
+          "sens": "existența în același organism a două sau mai multe linii celulare (populații de celule) cu număr diferit de cromozomi; apare când nondisjuncția sau întârzierea anafazică se produce în primele diviziuni ale embrionului",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "glosa": "celule cu cromozomi diferiți în același organism",
+          "categorie": "stare a organismului",
+          "definitie": "în același organism există două sau mai multe linii de celule cu număr diferit de cromozomi",
+          "ordine": 158,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:mozaicism",
+          "element": "mozaicism",
+          "tip": "notiune",
+          "sens": "existența în același organism a două sau mai multe linii celulare (populații de celule) cu număr diferit de cromozomi; apare când nondisjuncția sau întârzierea anafazică se produce în primele diviziuni ale embrionului [lotul 23] Bănescu 2015 îl definește mai larg: două sau mai multe linii celulare diferite genetic (mutații în mozaic), nu doar prin număr de cromozomi; are o formă germinală și una somatică.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "glosa": "linii de celule diferite genetic, în același organism",
+          "categorie": "stare a organismului",
+          "definitie": "În același organism există două sau mai multe linii de celule cu constituție genetică diferită, ca număr de cromozomi sau ca mutații.",
+          "ordine": 158,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1421,
+              "adaos": " [lotul 23] Bănescu 2015 îl definește mai larg: două sau mai multe linii celulare diferite genetic (mutații în mozaic), nu doar prin număr de cromozomi; are o formă germinală și una somatică.",
+              "sursa": "Bănescu 2015, p. 102 (PDF 108) · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:crossing over"
+        ],
+        {
+          "id": "t:crossing over",
+          "element": "crossing over",
+          "tip": "notiune",
+          "sens": "schimbul reciproc de segmente egale dintre o cromatidă de la tată și una de la mamă, în pahiten; se numește și recombinare intracromozomială",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "origine": "engl. „încrucișare”",
+          "glosa": "schimbul de segmente între omologi",
+          "categorie": "schimb de material genetic",
+          "definitie": "schimbul reciproc de segmente egale dintre o cromatidă de la tată și una de la mamă, în pahiten; se numește și recombinare intracromozomială",
+          "ordine": 202,
+          "clasa": "proces normal",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:crossing over",
+          "element": "crossing over",
+          "tip": "notiune",
+          "sens": "schimbul reciproc de segmente egale dintre o cromatidă de la tată și una de la mamă, în pahiten; se numește și recombinare intracromozomială [lotul 23] În tabelul XIV, sinonimul recombinării intracromozomiale (sau „transfer încrucișat”), în profaza I: aproximativ 70 de recombinări pe celulă în meioza feminină și aproximativ 50 în cea masculină.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "origine": "engl. „încrucișare”",
+          "glosa": "schimbul de segmente între omologi",
+          "categorie": "schimb de material genetic",
+          "definitie": "schimbul reciproc de segmente egale dintre o cromatidă de la tată și una de la mamă, în pahiten; se numește și recombinare intracromozomială",
+          "ordine": 202,
+          "clasa": "proces normal",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1372,
+              "adaos": " [lotul 23] În tabelul XIV, sinonimul recombinării intracromozomiale (sau „transfer încrucișat”), în profaza I: aproximativ 70 de recombinări pe celulă în meioza feminină și aproximativ 50 în cea masculină.",
+              "sursa": "Bănescu 2015, pp. 87–88 (PDF 93–94), tabelul XIV, figura 10 · banescu2015:c5:s1"
+            }
+          ],
+          "sinonime": [
+            "recombinare intracromozomială",
+            "transfer încrucișat"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:recombinare cromozomiala („dansul cromozomilor”)"
+        ],
+        {
+          "id": "t:recombinare cromozomiala („dansul cromozomilor”)",
+          "element": "recombinare cromozomială („dansul cromozomilor”)",
+          "tip": "notiune",
+          "sens": "în anafaza I, fiecare pereche de omologi se desparte, iar cromozomul de la mamă și cel de la tată pleacă la întâmplare spre un pol sau spre celălalt; de aici 2²³ combinații posibile în gameți",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "glosa": "omologii pleacă la întâmplare spre poli",
+          "categorie": "schimb de material genetic",
+          "definitie": "în anafaza I, cromozomul de la mamă și cel de la tată din fiecare pereche pleacă la întâmplare spre un pol sau altul",
+          "ordine": 206,
+          "clasa": "proces normal",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:recombinare cromozomiala („dansul cromozomilor”)",
+          "element": "recombinare cromozomială („dansul cromozomilor”)",
+          "tip": "notiune",
+          "sens": "în anafaza I, fiecare pereche de omologi se desparte, iar cromozomul de la mamă și cel de la tată pleacă la întâmplare spre un pol sau spre celălalt; de aici 2²³ combinații posibile în gameți [lotul 23] Bănescu 2015 o numește recombinare intercromozomială (combinarea independentă, întâmplătoare a cromozomilor neomologi în anafaza I, cu peste 2²³ combinații posibile) și folosește „recombinare cromozomială” pentru ambele forme, inter- și intracromozomială.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "glosa": "omologii pleacă la întâmplare spre poli",
+          "categorie": "schimb de material genetic",
+          "definitie": "în anafaza I, cromozomul de la mamă și cel de la tată din fiecare pereche pleacă la întâmplare spre un pol sau altul",
+          "ordine": 206,
+          "clasa": "proces normal",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1371,
+              "adaos": " [lotul 23] Bănescu 2015 o numește recombinare intercromozomială (combinarea independentă, întâmplătoare a cromozomilor neomologi în anafaza I, cu peste 2²³ combinații posibile) și folosește „recombinare cromozomială” pentru ambele forme, inter- și intracromozomială.",
+              "sursa": "Bănescu 2015, pp. 86–88 (PDF 92–94), tabelul XIV, figura 10 · banescu2015:c5:s1"
+            }
+          ],
+          "sinonime": [
+            "recombinare intercromozomială",
+            "dansul cromozomilor"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:deletie"
+        ],
+        {
+          "id": "t:deletie",
+          "element": "deleție",
+          "tip": "notiune",
+          "sens": "pierderea unui segment de cromozom",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "origine": "lat. delere „a șterge”",
+          "glosa": "un segment de cromozom lipsește",
+          "categorie": "anomalie structurală",
+          "definitie": "pierderea unui segment de cromozom",
+          "ordine": 210,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:deletie",
+          "element": "deleție",
+          "tip": "notiune",
+          "sens": "pierderea unui segment de cromozom [lotul 23] La nivelul genei (tabelul XV): pierderea unuia sau a mai multor nucleotide. Dacă numărul lor e multiplu de trei se pierd aminoacizi din proteină (F508del); altfel se decalează cadrul de lectură. Rar, sunt pierdute părți din genă sau gena întreagă.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "origine": "lat. delere „a șterge”",
+          "glosa": "o porțiune din cromozom sau din genă lipsește",
+          "categorie": "anomalie structurală",
+          "definitie": "Pierderea unui segment de cromozom sau a unuia ori mai multor nucleotide dintr-o genă.",
+          "ordine": 210,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1393,
+              "adaos": " [lotul 23] La nivelul genei (tabelul XV): pierderea unuia sau a mai multor nucleotide. Dacă numărul lor e multiplu de trei se pierd aminoacizi din proteină (F508del); altfel se decalează cadrul de lectură. Rar, sunt pierdute părți din genă sau gena întreagă.",
+              "sursa": "Bănescu 2015, pp. 92, 95–96 (PDF 98, 101–102), tabelul XV · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:microdeletie"
+        ],
+        {
+          "id": "t:microdeletie",
+          "element": "microdeleție",
+          "tip": "termen",
+          "sens": "pierderea unui segment submicroscopic de cromozom",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "descompunere": "micro- „mic” + deleție → „ștergere mică”",
+          "glosa": "lipsă de segment atât de mică încât nu se vede la bandare",
+          "categorie": "anomalie structurală",
+          "definitie": "pierderea unui segment submicroscopic de cromozom",
+          "ordine": 313,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:microdeletie",
+          "element": "microdeleție",
+          "tip": "termen",
+          "sens": "pierderea unui segment submicroscopic de cromozom [lotul 23] Fragmente mici (1–4 Mb), detectate doar prin citogenetică moleculară (FISH, array CGH); fenotipul vine de obicei din haploinsuficiența genelor vecine din segmentul absent.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "descompunere": "micro- „mic” + deleție → „ștergere mică”",
+          "glosa": "lipsă de segment atât de mică încât nu se vede la bandare",
+          "categorie": "anomalie structurală",
+          "definitie": "pierderea unui segment submicroscopic de cromozom",
+          "ordine": 313,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1412,
+              "adaos": " [lotul 23] Fragmente mici (1–4 Mb), detectate doar prin citogenetică moleculară (FISH, array CGH); fenotipul vine de obicei din haploinsuficiența genelor vecine din segmentul absent.",
+              "sursa": "Bănescu 2015, p. 98 (PDF 104) · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:polimorfism"
+        ],
+        {
+          "id": "t:polimorfism",
+          "element": "polimorfism",
+          "tip": "termen",
+          "sens": "existența mai multor forme ale aceluiași lucru într-o populație; în curs, termenul e rezervat mai ales variantelor unei gene",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "descompunere": "poli- „mai mulți” + morf- „formă” + -ism „stare” → „mai multe forme”",
+          "ordine": 400,
+          "glosa": "mai multe variante ale unei gene în populație",
+          "definitie": "existența mai multor forme ale aceluiași lucru într-o populație; în curs, mai ales variantele unei gene",
+          "categorie": "variație",
+          "clasa": "material genetic",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:polimorfism",
+          "element": "polimorfism",
+          "tip": "termen",
+          "sens": "existența mai multor forme ale aceluiași lucru într-o populație; în curs, termenul e rezervat mai ales variantelor unei gene [lotul 23] Polimorfismele genetice: variații de secvență fără efect fenotipic, prezente la peste 1% din populație, produse prin mutații neutre; dau diferențele dintre persoane (culoarea ochilor, grupa sangvină), iar unele cresc riscul unei boli sau schimbă răspunsul la tratament.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "descompunere": "poli- „mai mulți” + morf- „formă” + -ism „stare” → „mai multe forme”",
+          "ordine": 400,
+          "glosa": "mai multe variante ale unei gene în populație",
+          "definitie": "existența mai multor forme ale aceluiași lucru într-o populație; în curs, mai ales variantele unei gene",
+          "categorie": "variație",
+          "clasa": "material genetic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1425,
+              "adaos": " [lotul 23] Polimorfismele genetice: variații de secvență fără efect fenotipic, prezente la peste 1% din populație, produse prin mutații neutre; dau diferențele dintre persoane (culoarea ochilor, grupa sangvină), iar unele cresc riscul unei boli sau schimbă răspunsul la tratament.",
+              "sursa": "Bănescu 2015, p. 103 (PDF 109) · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:anomalie neechilibrata"
+        ],
+        {
+          "id": "t:anomalie neechilibrata",
+          "element": "anomalie neechilibrată",
+          "tip": "notiune",
+          "sens": "modificare a cromozomilor cu pierdere sau câștig de material genetic; produce boală",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "lexic": false,
+          "ordine": 432,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:anomalie neechilibrata",
+          "element": "anomalie neechilibrată",
+          "tip": "notiune",
+          "sens": "modificare a cromozomilor cu pierdere sau câștig de material genetic; produce boală [lotul 23] În tabelele XVI–XVII: deleții, translocații (în afara celor reciproce echilibrate), cromozomi inelari, cromozomi dicentrici, duplicații și izocromozomi.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "lexic": false,
+          "ordine": 432,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1415,
+              "adaos": " [lotul 23] În tabelele XVI–XVII: deleții, translocații (în afara celor reciproce echilibrate), cromozomi inelari, cromozomi dicentrici, duplicații și izocromozomi.",
+              "sursa": "Bănescu 2015, pp. 98–101 (PDF 104–107), tabelele XVI–XVII · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:anomalie echilibrata"
+        ],
+        {
+          "id": "t:anomalie echilibrata",
+          "element": "anomalie echilibrată",
+          "tip": "notiune",
+          "sens": "rearanjare a cromozomilor fără pierdere sau câștig de material genetic (de exemplu, unele translocații); purtătorul e de obicei sănătos, dar poate avea copii cu anomalii neechilibrate; de aceea se face cariotipul ambilor părinți ai unui copil cu anomalie neechilibrată",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "lexic": false,
+          "ordine": 433,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:anomalie echilibrata",
+          "element": "anomalie echilibrată",
+          "tip": "notiune",
+          "sens": "rearanjare a cromozomilor fără pierdere sau câștig de material genetic (de exemplu, unele translocații); purtătorul e de obicei sănătos, dar poate avea copii cu anomalii neechilibrate; de aceea se face cariotipul ambilor părinți ai unui copil cu anomalie neechilibrată [lotul 23] Bănescu 2015 le trece la mutațiile neutre (translocații reciproce echilibrate, inversii); deși fenotipul e normal, la 3–6% din cuplurile sterile sau cu avorturi spontane repetate cel puțin un partener are o asemenea anomalie.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "lexic": false,
+          "ordine": 433,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1424,
+              "adaos": " [lotul 23] Bănescu 2015 le trece la mutațiile neutre (translocații reciproce echilibrate, inversii); deși fenotipul e normal, la 3–6% din cuplurile sterile sau cu avorturi spontane repetate cel puțin un partener are o asemenea anomalie.",
+              "sursa": "Bănescu 2015, pp. 100, 102–103 (PDF 106, 108–109) · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie"
+        ],
+        {
+          "id": "t:mutatie",
+          "element": "mutație",
+          "tip": "termen",
+          "sens": "orice modificare permanentă, întâmplătoare și ereditară a secvenței sau a aranjării ADN-ului",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "descompunere": "mut- „schimbare” + -ație „rezultatul” → „schimbare”",
+          "ordine": 438,
+          "glosa": "modificare permanentă și ereditară a ADN-ului",
+          "definitie": "orice modificare permanentă, întâmplătoare și transmisibilă a secvenței sau a aranjării ADN-ului",
+          "categorie": "modificare a ADN-ului",
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:mutatie",
+          "element": "mutație",
+          "tip": "termen",
+          "sens": "orice modificare permanentă, întâmplătoare și ereditară a secvenței sau a aranjării ADN-ului [lotul 23] Caracteristicile din Bănescu 2015: eveniment imprevizibil, întâmplător ca utilitate, dar nu ca frecvență; aproape toate mutațiile sunt dăunătoare și foarte rar benefice; pot fi dominante sau recesive, autozomale sau gonozomale, mai frecvent în doză unică decât dublă.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "descompunere": "mut- „schimbare” + -ație „rezultatul” → „schimbare”",
+          "ordine": 438,
+          "glosa": "modificare permanentă și ereditară a ADN-ului",
+          "definitie": "orice modificare permanentă, întâmplătoare și transmisibilă a secvenței sau a aranjării ADN-ului",
+          "categorie": "modificare a ADN-ului",
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1378,
+              "adaos": " [lotul 23] Caracteristicile din Bănescu 2015: eveniment imprevizibil, întâmplător ca utilitate, dar nu ca frecvență; aproape toate mutațiile sunt dăunătoare și foarte rar benefice; pot fi dominante sau recesive, autozomale sau gonozomale, mai frecvent în doză unică decât dublă.",
+              "sursa": "Bănescu 2015, pp. 86–89 (PDF 92–95) · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie mitocondriala"
+        ],
+        {
+          "id": "t:mutatie mitocondriala",
+          "element": "mutație mitocondrială",
+          "tip": "notiune",
+          "sens": "mutație în ADN-ul din mitocondrii, nu în cel din nucleu (mutație nucleară) [lotul 19] Mutațiile somatice din ADNmt se pot acumula odată cu vârsta, iar efectele lor depind de proporția copiilor modificate în țesut. Capitolul enumeră deleții, inserții, substituții și rearanjări.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "lexic": false,
+          "ordine": 445,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1238,
+              "adaos": " [lotul 19] Mutațiile somatice din ADNmt se pot acumula odată cu vârsta, iar efectele lor depind de proporția copiilor modificate în țesut. Capitolul enumeră deleții, inserții, substituții și rearanjări.",
+              "sursa": "Bănescu 2015, pp. 60–63 (PDF 66–69) [banescu2015:c3:s2]"
+            }
+          ]
+        },
+        {
+          "id": "t:mutatie mitocondriala",
+          "element": "mutație mitocondrială",
+          "tip": "notiune",
+          "sens": "mutație în ADN-ul din mitocondrii, nu în cel din nucleu (mutație nucleară) [lotul 19] Mutațiile somatice din ADNmt se pot acumula odată cu vârsta, iar efectele lor depind de proporția copiilor modificate în țesut. Capitolul enumeră deleții, inserții, substituții și rearanjări. [lotul 23] ADNmt (0,5% din genom, în mii de copii pe celulă) e o țintă preferată a mutațiilor, prin instabilitatea lui și rata mare de fixare a mutațiilor.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "lexic": false,
+          "ordine": 445,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#19",
+              "ordine": 1238,
+              "adaos": " [lotul 19] Mutațiile somatice din ADNmt se pot acumula odată cu vârsta, iar efectele lor depind de proporția copiilor modificate în țesut. Capitolul enumeră deleții, inserții, substituții și rearanjări.",
+              "sursa": "Bănescu 2015, pp. 60–63 (PDF 66–69) [banescu2015:c3:s2]"
+            },
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1380,
+              "adaos": " [lotul 23] ADNmt (0,5% din genom, în mii de copii pe celulă) e o țintă preferată a mutațiilor, prin instabilitatea lui și rata mare de fixare a mutațiilor.",
+              "sursa": "Bănescu 2015, pp. 90–91 (PDF 96–97) · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie punctiforma"
+        ],
+        {
+          "id": "t:mutatie punctiforma",
+          "element": "mutație punctiformă",
+          "tip": "notiune",
+          "sens": "mutație genică a unei singure perechi de nucleotide",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "lexic": false,
+          "ordine": 446,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:mutatie punctiforma",
+          "element": "mutație punctiformă",
+          "tip": "notiune",
+          "sens": "mutație genică a unei singure perechi de nucleotide [lotul 23] Se produce prin substituție (cea mai frecventă mutație), deleție sau inserție a unui nucleotid; substituția, prin tranziție sau transversie.",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "lexic": false,
+          "ordine": 446,
+          "clasa": "anomalie și proces patologic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1385,
+              "adaos": " [lotul 23] Se produce prin substituție (cea mai frecventă mutație), deleție sau inserție a unui nucleotid; substituția, prin tranziție sau transversie.",
+              "sursa": "Bănescu 2015, pp. 91–92 (PDF 97–98), tabelul XV · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:recombinare genomica"
+        ],
+        {
+          "id": "t:recombinare genomica",
+          "element": "recombinare genomică",
+          "tip": "notiune",
+          "sens": "la fecundare, setul de cromozomi de la mamă se unește cu cel de la tată: rezultă o combinație nouă de cromozomi și gene, adică individualitatea genetică",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#2",
+          "data": "2026-12-09",
+          "ordine": 460,
+          "sursa": "Pascanu 2005, p. 18 (PDF 21)",
+          "lexic": false,
+          "clasa": "proces normal",
+          "categorie": "schimb de material genetic"
+        },
+        {
+          "id": "t:recombinare genomica",
+          "element": "recombinare genomică",
+          "tip": "notiune",
+          "sens": "la fecundare, setul de cromozomi de la mamă se unește cu cel de la tată: rezultă o combinație nouă de cromozomi și gene, adică individualitatea genetică [lotul 23] Variabilitatea creată e cu atât mai mare cu cât părinții sunt mai puțin înrudiți; asigură unicitatea fiecărui individ.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#2",
+          "data": "2026-12-09",
+          "ordine": 460,
+          "sursa": "Pascanu 2005, p. 18 (PDF 21)",
+          "lexic": false,
+          "clasa": "proces normal",
+          "categorie": "schimb de material genetic",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1369,
+              "adaos": " [lotul 23] Variabilitatea creată e cu atât mai mare cu cât părinții sunt mai puțin înrudiți; asigură unicitatea fiecărui individ.",
+              "sursa": "Bănescu 2015, pp. 85–86 (PDF 91–92) · banescu2015:c5:s1"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie nucleara"
+        ],
+        {
+          "id": "t:mutatie nucleara",
+          "element": "mutație nucleară",
+          "tip": "notiune",
+          "sens": "Modificare permanentă a ADN-ului din nucleu.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#5",
+          "data": "2026-12-10",
+          "ordine": 504,
+          "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+          "lexic": false,
+          "glosa": "schimbare stabilă a ADN-ului din nucleu",
+          "definitie": "Modificare persistentă care afectează secvența ori organizarea materialului ereditar din compartimentul nuclear.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "modificare a ADN-ului"
+        },
+        {
+          "id": "t:mutatie nucleara",
+          "element": "mutație nucleară",
+          "tip": "notiune",
+          "sens": "Modificare permanentă a ADN-ului din nucleu. [lotul 23] Privește ADN-ul nuclear (99,5% din genom); cele mai multe mutații cad în ADN-ul extragenic (75%), fără consecințe fenotipice, dar sunt o sursă de variabilitate genetică.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#5",
+          "data": "2026-12-10",
+          "ordine": 504,
+          "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+          "lexic": false,
+          "glosa": "schimbare stabilă a ADN-ului din nucleu",
+          "definitie": "Modificare persistentă care afectează secvența ori organizarea materialului ereditar din compartimentul nuclear.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "modificare a ADN-ului",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1379,
+              "adaos": " [lotul 23] Privește ADN-ul nuclear (99,5% din genom); cele mai multe mutații cad în ADN-ul extragenic (75%), fără consecințe fenotipice, dar sunt o sursă de variabilitate genetică.",
+              "sursa": "Bănescu 2015, p. 89 (PDF 95) · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie omogena"
+        ],
+        {
+          "id": "t:mutatie omogena",
+          "element": "mutație omogenă",
+          "tip": "notiune",
+          "sens": "Modificare genetică prezentă în toate celulele organismului, în clasificarea cărții.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#5",
+          "data": "2026-12-10",
+          "ordine": 505,
+          "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+          "lexic": false,
+          "glosa": "aceeași schimbare genetică în toate celulele",
+          "definitie": "Modificare genetică prezentă în întregul organism, fără o linie celulară cu o constituție genetică diferită la locul respectiv.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "distribuție celulară a anomaliei"
+        },
+        {
+          "id": "t:mutatie omogena",
+          "element": "mutație omogenă",
+          "tip": "notiune",
+          "sens": "Modificare genetică prezentă în toate celulele organismului, în clasificarea cărții. [lotul 23] Mutația e prezentă încă din genomul zigotului.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#5",
+          "data": "2026-12-10",
+          "ordine": 505,
+          "sursa": "Pascanu 2005, p. 41 (PDF 44)",
+          "lexic": false,
+          "glosa": "aceeași schimbare genetică în toate celulele",
+          "definitie": "Modificare genetică prezentă în întregul organism, fără o linie celulară cu o constituție genetică diferită la locul respectiv.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "distribuție celulară a anomaliei",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1420,
+              "adaos": " [lotul 23] Mutația e prezentă încă din genomul zigotului.",
+              "sursa": "Bănescu 2015, p. 102 (PDF 108) · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mozaicism germinal"
+        ],
+        {
+          "id": "t:mozaicism germinal",
+          "element": "mozaicism germinal",
+          "tip": "notiune",
+          "sens": "O parte dintre celulele care vor da gameți poartă o modificare genetică.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#5",
+          "data": "2026-12-10",
+          "ordine": 540,
+          "sursa": "Pascanu 2005, p. 46 (PDF 49)",
+          "lexic": false,
+          "glosa": "schimbare genetică în unii gameți",
+          "definitie": "Modificare genetică limitată la o fracțiune a liniei reproducătoare și care poate lipsi din celulele testate uzual.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "distribuție celulară a anomaliei"
+        },
+        {
+          "id": "t:mozaicism germinal",
+          "element": "mozaicism germinal",
+          "tip": "notiune",
+          "sens": "O parte dintre celulele care vor da gameți poartă o modificare genetică. [lotul 23] Apare devreme în viața embrionară, în celulele precursoare ale gameților; explică transmiterea unei boli genetice la mai mulți copii ai unor părinți sănătoși.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#5",
+          "data": "2026-12-10",
+          "ordine": 540,
+          "sursa": "Pascanu 2005, p. 46 (PDF 49)",
+          "lexic": false,
+          "glosa": "schimbare genetică în unii gameți",
+          "definitie": "Modificare genetică limitată la o fracțiune a liniei reproducătoare și care poate lipsi din celulele testate uzual.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "distribuție celulară a anomaliei",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1422,
+              "adaos": " [lotul 23] Apare devreme în viața embrionară, în celulele precursoare ale gameților; explică transmiterea unei boli genetice la mai mulți copii ai unor părinți sănătoși.",
+              "sursa": "Bănescu 2015, p. 102 (PDF 108) · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sindrom al genelor contigue"
+        ],
+        {
+          "id": "t:sindrom al genelor contigue",
+          "element": "sindrom al genelor contigue",
+          "tip": "notiune",
+          "sens": "Ansamblu de manifestări determinate de pierderea mai multor loci adiacenți.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#7",
+          "data": "2026-12-10",
+          "ordine": 586,
+          "sursa": "Pașcanu, Csép și Mureșan (2005), p. 61 (PDF 64)",
+          "glosa": "tablou produs prin pierderea mai multor vecini",
+          "definitie": "Ansamblu de manifestări determinate de pierderea mai multor loci adiacenți.",
+          "clasa": "boală și sindrom",
+          "categorie": "Citogenetică"
+        },
+        {
+          "id": "t:sindrom al genelor contigue",
+          "element": "sindrom al genelor contigue",
+          "tip": "notiune",
+          "sens": "Ansamblu de manifestări determinate de pierderea mai multor loci adiacenți. [lotul 23] Numit și sindrom cu microdeleție; baza de date DECIPHER cuprinde peste 60 (de exemplu DiGeorge, Williams).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#7",
+          "data": "2026-12-10",
+          "ordine": 586,
+          "sursa": "Pașcanu, Csép și Mureșan (2005), p. 61 (PDF 64)",
+          "glosa": "boală prin lipsa unui grup de loci vecini",
+          "definitie": "Ansamblu de manifestări determinate de pierderea mai multor loci adiacenți.",
+          "clasa": "boală și sindrom",
+          "categorie": "Citogenetică",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1413,
+              "adaos": " [lotul 23] Numit și sindrom cu microdeleție; baza de date DECIPHER cuprinde peste 60 (de exemplu DiGeorge, Williams).",
+              "sursa": "Bănescu 2015, p. 98 (PDF 104) · banescu2015:c5:s2"
+            }
+          ],
+          "sinonime": [
+            "sindrom cu microdeleție"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sindrom digeorge"
+        ],
+        {
+          "id": "t:sindrom digeorge",
+          "element": "sindrom DiGeorge",
+          "tip": "notiune",
+          "sens": "Afecțiune asociată frecvent cu pierdere de material de pe brațul lung al unui autozom acrocentric și cu anomalii cardiace și imune.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#7",
+          "data": "2026-12-10",
+          "ordine": 609,
+          "sursa": "Pașcanu, Csép și Mureșan (2005), p. 73 (PDF 76)",
+          "glosa": "hipoplazie timică și hipocalcemie neonatală",
+          "definitie": "Afecțiune asociată frecvent cu pierdere de material de pe brațul lung al unui autozom acrocentric și cu anomalii cardiace și imune.",
+          "clasa": "boală și sindrom",
+          "categorie": "Citogenetică"
+        },
+        {
+          "id": "t:sindrom digeorge",
+          "element": "sindrom DiGeorge",
+          "tip": "notiune",
+          "sens": "Afecțiune asociată frecvent cu pierdere de material de pe brațul lung al unui autozom acrocentric și cu anomalii cardiace și imune. [lotul 23] Numit și sindrom velo-cardio-facial; exemplu de sindrom al genelor contigue.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#7",
+          "data": "2026-12-10",
+          "ordine": 609,
+          "sursa": "Pașcanu, Csép și Mureșan (2005), p. 73 (PDF 76)",
+          "glosa": "hipoplazie timică și hipocalcemie neonatală",
+          "definitie": "Afecțiune asociată frecvent cu pierdere de material de pe brațul lung al unui autozom acrocentric și cu anomalii cardiace și imune.",
+          "clasa": "boală și sindrom",
+          "categorie": "Citogenetică",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1414,
+              "adaos": " [lotul 23] Numit și sindrom velo-cardio-facial; exemplu de sindrom al genelor contigue.",
+              "sursa": "Bănescu 2015, p. 98 (PDF 104) · banescu2015:c5:s2"
+            }
+          ],
+          "sinonime": [
+            "sindrom velo-cardio-facial"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie de novo"
+        ],
+        {
+          "id": "t:mutatie de novo",
+          "element": "mutație de novo",
+          "tip": "notiune",
+          "sens": "Excepție prin care doi părinți sănătoși pot avea un copil cu boală autozomal dominantă; vârsta paternă avansată este un factor de risc.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#10",
+          "data": "2026-12-11",
+          "ordine": 684,
+          "sursa": "Pașcanu 2005, pp. 102, 104",
+          "glosa": "modificare genetică apărută spontan la un descendent",
+          "definitie": "Alterare ereditară apărută prima dată la un copil din părinți sănătoși, favorizată de vârsta paternă avansată.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "Genetică formală"
+        },
+        {
+          "id": "t:mutatie de novo",
+          "element": "mutație de novo",
+          "tip": "notiune",
+          "sens": "Excepție prin care doi părinți sănătoși pot avea un copil cu boală autozomal dominantă; vârsta paternă avansată este un factor de risc. [lotul 23] Cartea le numește și neomutații. Sunt mult mai frecvente pe linie paternă: spermatogeneza continuă toată viața, iar prima etapă a ovogenezei se încheie înainte de naștere. NF1, distrofia musculară Duchenne, hemofilia A și rinichiul polichistic au rate foarte mari.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#10",
+          "data": "2026-12-11",
+          "ordine": 684,
+          "sursa": "Pașcanu 2005, pp. 102, 104",
+          "glosa": "modificare genetică apărută spontan la un descendent",
+          "definitie": "Alterare ereditară apărută prima dată la un copil din părinți sănătoși, favorizată de vârsta paternă avansată.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "Genetică formală",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1441,
+              "adaos": " [lotul 23] Cartea le numește și neomutații. Sunt mult mai frecvente pe linie paternă: spermatogeneza continuă toată viața, iar prima etapă a ovogenezei se încheie înainte de naștere. NF1, distrofia musculară Duchenne, hemofilia A și rinichiul polichistic au rate foarte mari.",
+              "sursa": "Bănescu 2015, pp. 107–108 (PDF 113–114) · banescu2015:c5:s2"
+            }
+          ],
+          "sinonime": [
+            "neomutație"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:pleiotrop"
+        ],
+        {
+          "id": "t:pleiotrop",
+          "element": "pleiotrop",
+          "tip": "termen",
+          "sens": "Proprietatea unei gene sau a unui complex genetic (precum MHC) de a îndeplini funcții multiple sau de a influența mai multe caractere.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#11",
+          "data": "2026-12-11",
+          "ordine": 711,
+          "sursa": "Pașcanu 2005, p. 122",
+          "glosa": "cu efecte biologice multiple simultane",
+          "definitie": "Proprietate a unei gene sau a unui complex genetic de a influența concomitent mai multe caractere fenotipice ori funcții fiziologice distincte.",
+          "clasa": "calificativ",
+          "categorie": "Genetică formală"
+        },
+        {
+          "id": "t:pleiotrop",
+          "element": "pleiotrop",
+          "tip": "termen",
+          "sens": "Proprietatea unei gene sau a unui complex genetic (precum MHC) de a îndeplini funcții multiple sau de a influența mai multe caractere. [lotul 23] Efectul pleiotropic: produșii unei gene mutante intervin în multe procese, în organe diferite.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#11",
+          "data": "2026-12-11",
+          "ordine": 711,
+          "sursa": "Pașcanu 2005, p. 122",
+          "glosa": "cu efecte biologice multiple simultane",
+          "definitie": "Proprietate a unei gene sau a unui complex genetic de a influența concomitent mai multe caractere fenotipice ori funcții fiziologice distincte.",
+          "clasa": "calificativ",
+          "categorie": "Genetică formală",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1464,
+              "adaos": " [lotul 23] Efectul pleiotropic: produșii unei gene mutante intervin în multe procese, în organe diferite.",
+              "sursa": "Bănescu 2015, p. 112 (PDF 118) · banescu2015:c5:s3"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:snp"
+        ],
+        {
+          "id": "t:snp",
+          "element": "SNP",
+          "tip": "termen",
+          "sens": "Polimorfism ADN care rezultă din variația unui singur nucleotid, analizabil inclusiv prin tehnologia microarray.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#12",
+          "data": "2026-12-11",
+          "ordine": 736,
+          "forma_lunga": "Single Nucleotide Polymorphism (Polimorfism al unui singur nucleotid)",
+          "sursa": "Pașcanu 2005, p. 137",
+          "glosa": "polimorfism ADN rezultat din variația unui singur nucleotid",
+          "definitie": "Variație frecventă a secvenței genomice caracterizată prin modificarea unei singure baze azotate într-o poziție definită.",
+          "clasa": "material genetic",
+          "categorie": "Genetică moleculară"
+        },
+        {
+          "id": "t:snp",
+          "element": "SNP",
+          "tip": "termen",
+          "sens": "Polimorfism ADN care rezultă din variația unui singur nucleotid, analizabil inclusiv prin tehnologia microarray. [lotul 23] Pronunțat „snips”. După localizare (tabelul XVIII): exonic (sinonim sau non-sinonim, cel mai des la al treilea nucleotid din codon), intronic (poate afecta matisarea), în regiunile netranslatate, în regiunile reglatoare (promotor, enhancer, silencer) și extragenic.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#12",
+          "data": "2026-12-11",
+          "ordine": 736,
+          "forma_lunga": "Single Nucleotide Polymorphism (Polimorfism al unui singur nucleotid)",
+          "sursa": "Pașcanu 2005, p. 137",
+          "glosa": "polimorfism ADN rezultat din variația unui singur nucleotid",
+          "definitie": "Variație frecventă a secvenței genomice caracterizată prin modificarea unei singure baze azotate într-o poziție definită.",
+          "clasa": "material genetic",
+          "categorie": "Genetică moleculară",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1426,
+              "adaos": " [lotul 23] Pronunțat „snips”. După localizare (tabelul XVIII): exonic (sinonim sau non-sinonim, cel mai des la al treilea nucleotid din codon), intronic (poate afecta matisarea), în regiunile netranslatate, în regiunile reglatoare (promotor, enhancer, silencer) și extragenic.",
+              "sursa": "Bănescu 2015, pp. 103–104 (PDF 109–110), tabelul XVIII · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:consangvinitate"
+        ],
+        {
+          "id": "t:consangvinitate",
+          "element": "consangvinitate",
+          "tip": "termen",
+          "sens": "Înrudire biologică între parteneri, factor de risc care constituie indicație atât pentru diagnosticul prenatal, cât și pentru sfatul genetic premarital.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#13",
+          "data": "2026-12-11",
+          "ordine": 780,
+          "sursa": "Pașcanu 2005, pp. 151, 156",
+          "glosa": "înrudire biologică între partenerii unui cuplu",
+          "definitie": "Existența unor strămoși comuni între parteneri, care crește riscul de boli recesive la descendenți și impune evaluare genetică.",
+          "clasa": "noțiune și mărime",
+          "categorie": "Sfat genetic"
+        },
+        {
+          "id": "t:consangvinitate",
+          "element": "consangvinitate",
+          "tip": "termen",
+          "sens": "Înrudire biologică între parteneri, factor de risc care constituie indicație atât pentru diagnosticul prenatal, cât și pentru sfatul genetic premarital. [lotul 23] Bănescu 2015 folosește și forma consangvinizare: cu cât părinții sunt mai înrudiți, cu atât variabilitatea genetică a copiilor e mai mică.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#13",
+          "data": "2026-12-11",
+          "ordine": 780,
+          "sursa": "Pașcanu 2005, pp. 151, 156",
+          "glosa": "înrudire biologică între partenerii unui cuplu",
+          "definitie": "Existența unor strămoși comuni între parteneri, care crește riscul de boli recesive la descendenți și impune evaluare genetică.",
+          "clasa": "noțiune și mărime",
+          "categorie": "Sfat genetic",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1370,
+              "adaos": " [lotul 23] Bănescu 2015 folosește și forma consangvinizare: cu cât părinții sunt mai înrudiți, cu atât variabilitatea genetică a copiilor e mai mică.",
+              "sursa": "Bănescu 2015, p. 86 (PDF 92) · banescu2015:c5:s1"
+            }
+          ],
+          "sinonime": [
+            "consangvinizare"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ner"
+        ],
+        {
+          "id": "t:ner",
+          "element": "NER",
+          "tip": "notiune",
+          "sens": "mecanismul care recunoaște și repară leziunile produse de ultraviolete, ca dimerii de timină: porțiunea de catenă lezată e tăiată și refăcută după catena opusă",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 896,
+          "origine": "engl. nucleotide excision repair „repararea prin excizia nucleotidelor”",
+          "sursa": "Bănescu 2015, p. 9 (PDF 15)",
+          "glosa": "repararea prin tăierea porțiunii lezate",
+          "definitie": "mecanismul care recunoaște o leziune ce deformează dublul helix, taie porțiunea afectată și o reface după catena opusă",
+          "clasa": "proces normal",
+          "categorie": "mecanism de reparare a ADN-ului",
+          "forma_lunga": "nucleotide excision repair (engl.)"
+        },
+        {
+          "id": "t:ner",
+          "element": "NER",
+          "tip": "notiune",
+          "sens": "mecanismul care recunoaște și repară leziunile produse de ultraviolete, ca dimerii de timină: porțiunea de catenă lezată e tăiată și refăcută după catena opusă [lotul 23] Repară leziunile produse de agenți exogeni care deformează dublul helix (UV, aflatoxina, benzpirenul): un complex proteic face o incizie dublă, la distanță de o parte și de alta a leziunii, și scoate un fragment de 24–32 de nucleotide. Defectele lui produc xeroderma pigmentosum, sindromul Cockayne și tricotiodistrofia.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 896,
+          "origine": "engl. nucleotide excision repair „repararea prin excizia nucleotidelor”",
+          "sursa": "Bănescu 2015, p. 9 (PDF 15)",
+          "glosa": "repararea prin tăierea porțiunii lezate",
+          "definitie": "mecanismul care recunoaște o leziune ce deformează dublul helix, taie porțiunea afectată și o reface după catena opusă",
+          "clasa": "proces normal",
+          "categorie": "mecanism de reparare a ADN-ului",
+          "forma_lunga": "nucleotide excision repair (engl.)",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1499,
+              "adaos": " [lotul 23] Repară leziunile produse de agenți exogeni care deformează dublul helix (UV, aflatoxina, benzpirenul): un complex proteic face o incizie dublă, la distanță de o parte și de alta a leziunii, și scoate un fragment de 24–32 de nucleotide. Defectele lui produc xeroderma pigmentosum, sindromul Cockayne și tricotiodistrofia.",
+              "sursa": "Bănescu 2015, pp. 117–119 (PDF 123–124), figura 21 · banescu2015:c5:s5"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:codon stop"
+        ],
+        {
+          "id": "t:codon stop",
+          "element": "codon stop",
+          "tip": "notiune",
+          "sens": "Triplet ce oprește sinteza proteinei în cadrul citit. În codul standard, UAA, UAG și UGA corespund lui TAA, TAG și TGA în catena codantă a ADN-ului.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 999,
+          "sursa": "Bănescu 2015, pp. 24–25 (PDF 30–31) · banescu2015:c2:s2",
+          "lexic": false,
+          "glosa": "triplet care oprește sinteza proteinei",
+          "clasa": "material genetic",
+          "categorie": "element al codului genetic",
+          "sinonime": [
+            "codon de oprire",
+            "codon nonsens"
+          ]
+        },
+        {
+          "id": "t:codon stop",
+          "element": "codon stop",
+          "tip": "notiune",
+          "sens": "Triplet ce oprește sinteza proteinei în cadrul citit. În codul standard, UAA, UAG și UGA corespund lui TAA, TAG și TGA în catena codantă a ADN-ului. [lotul 23] Bănescu 2015 îl numește și codon nonsens. O substituție în el poate da alt codon stop (UGA→UAA, fără efect) sau un codon sens (UGA→UGG): oprirea dispare și rezultă o proteină mai lungă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 999,
+          "sursa": "Bănescu 2015, pp. 24–25 (PDF 30–31) · banescu2015:c2:s2",
+          "lexic": false,
+          "glosa": "triplet care oprește sinteza proteinei",
+          "clasa": "material genetic",
+          "categorie": "element al codului genetic",
+          "sinonime": [
+            "codon de oprire",
+            "codon nonsens"
+          ],
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1387,
+              "adaos": " [lotul 23] Bănescu 2015 îl numește și codon nonsens. O substituție în el poate da alt codon stop (UGA→UAA, fără efect) sau un codon sens (UGA→UGG): oprirea dispare și rezultă o proteină mai lungă.",
+              "sursa": "Bănescu 2015, pp. 92, 94 (PDF 98, 100) · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:decalarea cadrului de lectura"
+        ],
+        {
+          "id": "t:decalarea cadrului de lectura",
+          "element": "decalarea cadrului de lectură",
+          "tip": "notiune",
+          "sens": "Schimbarea grupării nucleotidelor în triplete de la un anumit punct; poate urma unei inserții, deleții sau unei matisări defectuoase dacă lungimea se schimbă cu un număr de nucleotide care nu e multiplu de trei.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1067,
+          "sursa": "Bănescu 2015, pp. 29–34 (PDF 35–40) · banescu2015:c2:s5",
+          "lexic": false,
+          "glosa": "triplete regrupate după schimbarea lungimii",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "anomalie de expresie genică",
+          "sinonime": [
+            "schimbarea cadrului de lectură",
+            "frameshift"
+          ]
+        },
+        {
+          "id": "t:decalarea cadrului de lectura",
+          "element": "decalarea cadrului de lectură",
+          "tip": "notiune",
+          "sens": "Schimbarea grupării nucleotidelor în triplete de la un anumit punct; poate urma unei inserții, deleții sau unei matisări defectuoase dacă lungimea se schimbă cu un număr de nucleotide care nu e multiplu de trei. [lotul 23] Engl. frameshift mutation: se schimbă toată secvența de aminoacizi în aval de locul mutației, când numărul nucleotidelor deletate sau inserate nu e multiplu de trei.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1067,
+          "sursa": "Bănescu 2015, pp. 29–34 (PDF 35–40) · banescu2015:c2:s5",
+          "lexic": false,
+          "glosa": "triplete regrupate după schimbarea lungimii",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "anomalie de expresie genică",
+          "sinonime": [
+            "schimbarea cadrului de lectură",
+            "frameshift"
+          ],
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1390,
+              "adaos": " [lotul 23] Engl. frameshift mutation: se schimbă toată secvența de aminoacizi în aval de locul mutației, când numărul nucleotidelor deletate sau inserate nu e multiplu de trei.",
+              "sursa": "Bănescu 2015, pp. 92, 96 (PDF 98, 102), figurile 14–15 · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cpg"
+        ],
+        {
+          "id": "t:cpg",
+          "element": "CpG",
+          "tip": "notiune",
+          "sens": "Dinucleotid din aceeași catenă de ADN, format din citozină urmată de guanină, cu fosfatul legăturii dintre ele redat prin p.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1119,
+          "origine": "citozină–fosfat–guanină",
+          "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+          "glosa": "citozină urmată de guanină pe aceeași catenă",
+          "definitie": "Două baze vecine pe aceeași catenă de ADN: citozină spre capătul din amonte și guanină imediat după ea.",
+          "clasa": "material genetic",
+          "categorie": "secvență de nucleotide",
+          "forma_lunga": "citozină–fosfat–guanină"
+        },
+        {
+          "id": "t:cpg",
+          "element": "CpG",
+          "tip": "notiune",
+          "sens": "Dinucleotid din aceeași catenă de ADN, format din citozină urmată de guanină, cu fosfatul legăturii dintre ele redat prin p. [lotul 23] Metilarea citozinei din CpG favorizează schimbările C→T și G→A, care amplifică neomutațiile paterne.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 1119,
+          "origine": "citozină–fosfat–guanină",
+          "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+          "glosa": "citozină urmată de guanină pe aceeași catenă",
+          "definitie": "Două baze vecine pe aceeași catenă de ADN: citozină spre capătul din amonte și guanină imediat după ea.",
+          "clasa": "material genetic",
+          "categorie": "secvență de nucleotide",
+          "forma_lunga": "citozină–fosfat–guanină",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1442,
+              "adaos": " [lotul 23] Metilarea citozinei din CpG favorizează schimbările C→T și G→A, care amplifică neomutațiile paterne.",
+              "sursa": "Bănescu 2015, p. 107 (PDF 113) · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mmr"
+        ],
+        {
+          "id": "t:mmr",
+          "element": "MMR",
+          "tip": "notiune",
+          "sens": "Cale de reparare a ADN-ului care recunoaște erorile de împerechere scăpate după copierea ADN-ului și înlocuiește segmentul cu eroarea.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1234,
+          "origine": "Engl. mismatch repair.",
+          "sursa": "Bănescu 2015, p. 60 (PDF 66), tabelul VII [banescu2015:c3:s2]",
+          "glosa": "corectarea perechilor greșite după copiere",
+          "definitie": "Detectează împerecherile incorecte rămase după replicarea ADN-ului și înlocuiește porțiunea cu eroarea din catena nouă.",
+          "clasa": "proces normal",
+          "categorie": "mecanism de reparare a ADN-ului",
+          "forma_lunga": "mismatch repair (engl.)"
+        },
+        {
+          "id": "t:mmr",
+          "element": "MMR",
+          "tip": "notiune",
+          "sens": "Cale de reparare a ADN-ului care recunoaște erorile de împerechere scăpate după copierea ADN-ului și înlocuiește segmentul cu eroarea. [lotul 23] Intervine după autocorecția ADN polimerazei: recunoaște nucleotidele împerecheate greșit, taie și degradează fragmentul (peste 1–2 kb), îl resintetizează și îl leagă. Recunoașterea: proteinele MSH2, MSH3, MSH6; îndepărtarea: MLH1, PMS1, PMS2.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1234,
+          "origine": "Engl. mismatch repair.",
+          "sursa": "Bănescu 2015, p. 60 (PDF 66), tabelul VII [banescu2015:c3:s2]",
+          "glosa": "corectarea perechilor greșite după copiere",
+          "definitie": "Detectează împerecherile incorecte rămase după replicarea ADN-ului și înlocuiește porțiunea cu eroarea din catena nouă.",
+          "clasa": "proces normal",
+          "categorie": "mecanism de reparare a ADN-ului",
+          "forma_lunga": "mismatch repair (engl.)",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1493,
+              "adaos": " [lotul 23] Intervine după autocorecția ADN polimerazei: recunoaște nucleotidele împerecheate greșit, taie și degradează fragmentul (peste 1–2 kb), îl resintetizează și îl leagă. Recunoașterea: proteinele MSH2, MSH3, MSH6; îndepărtarea: MLH1, PMS1, PMS2.",
+              "sursa": "Bănescu 2015, pp. 115–116 (PDF 121–122), figura 20 · banescu2015:c5:s5"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ber"
+        ],
+        {
+          "id": "t:ber",
+          "element": "BER",
+          "tip": "notiune",
+          "sens": "Cale de reparare a ADN-ului care îndepărtează mai întâi o bază alterată, apoi reface porțiunea îndepărtată.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1235,
+          "origine": "Engl. base excision repair.",
+          "sursa": "Bănescu 2015, p. 60 (PDF 66), tabelul VII [banescu2015:c3:s2]",
+          "glosa": "reparare începută prin scoaterea unei baze",
+          "definitie": "După îndepărtarea unei baze modificate, locul rămas liber este prelucrat și refăcut pe baza catenei complementare.",
+          "clasa": "proces normal",
+          "categorie": "mecanism de reparare a ADN-ului",
+          "forma_lunga": "base excision repair (engl.)"
+        },
+        {
+          "id": "t:ber",
+          "element": "BER",
+          "tip": "notiune",
+          "sens": "Cale de reparare a ADN-ului care îndepărtează mai întâi o bază alterată, apoi reface porțiunea îndepărtată. [lotul 23] Repară leziunile produse de agenți endogeni după replicare (cel mai des, dezaminarea spontană). Etapele: ADN-glicozilaza scoate baza, rămâne un situs abazic, APE1 taie catena, ADN polimeraza beta pune nucleotidul corect, iar ADN ligaza 3–XRCC1 reface catena.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1235,
+          "origine": "Engl. base excision repair.",
+          "sursa": "Bănescu 2015, p. 60 (PDF 66), tabelul VII [banescu2015:c3:s2]",
+          "glosa": "reparare începută prin scoaterea unei baze",
+          "definitie": "După îndepărtarea unei baze modificate, locul rămas liber este prelucrat și refăcut pe baza catenei complementare.",
+          "clasa": "proces normal",
+          "categorie": "mecanism de reparare a ADN-ului",
+          "forma_lunga": "base excision repair (engl.)",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1496,
+              "adaos": " [lotul 23] Repară leziunile produse de agenți endogeni după replicare (cel mai des, dezaminarea spontană). Etapele: ADN-glicozilaza scoate baza, rămâne un situs abazic, APE1 taie catena, ADN polimeraza beta pune nucleotidul corect, iar ADN ligaza 3–XRCC1 reface catena.",
+              "sursa": "Bănescu 2015, pp. 117–118 (PDF 123–124), figura 21 · banescu2015:c5:s5"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie somatica"
+        ],
+        {
+          "id": "t:mutatie somatica",
+          "element": "mutație somatică",
+          "tip": "notiune",
+          "sens": "Schimbare genetică apărută într-o celulă a corpului din afara liniei germinale, care poate fi transmisă celulelor fiice ale acelei celule.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1239,
+          "sursa": "Bănescu 2015, pp. 61–63 (PDF 67–69) [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "anomalie și proces patologic",
+          "categorie": "modificare a ADN-ului"
+        },
+        {
+          "id": "t:mutatie somatica",
+          "element": "mutație somatică",
+          "tip": "notiune",
+          "sens": "Schimbare genetică apărută într-o celulă a corpului din afara liniei germinale, care poate fi transmisă celulelor fiice ale acelei celule. [lotul 23] Celulele mutante formează o clonă anormală (mozaicism somatic) și nu sunt transmise generațiilor viitoare; rata e mai mare decât în linia germinală, prin numărul mai mare de diviziuni, și intervine frecvent în apariția cancerului.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1239,
+          "sursa": "Bănescu 2015, pp. 61–63 (PDF 67–69) [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "anomalie și proces patologic",
+          "categorie": "modificare a ADN-ului",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1419,
+              "adaos": " [lotul 23] Celulele mutante formează o clonă anormală (mozaicism somatic) și nu sunt transmise generațiilor viitoare; rata e mai mare decât în linia germinală, prin numărul mai mare de diviziuni, și intervine frecvent în apariția cancerului.",
+              "sursa": "Bănescu 2015, pp. 102, 108 (PDF 108, 114) · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:boala mitocondriala"
+        ],
+        {
+          "id": "t:boala mitocondriala",
+          "element": "boală mitocondrială",
+          "tip": "notiune",
+          "sens": "Afecțiune datorată unei disfuncții primare a mitocondriilor, adesea cu afectarea mai multor organe. Tabelul ilustrează boli în care defectul genetic se află în ADN-ul mitocondrial.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1240,
+          "sursa": "Bănescu 2015, pp. 61–63 (PDF 67–69), tabelul VIII [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "boală și sindrom",
+          "categorie": "boală mitocondrială"
+        },
+        {
+          "id": "t:boala mitocondriala",
+          "element": "boală mitocondrială",
+          "tip": "notiune",
+          "sens": "Afecțiune datorată unei disfuncții primare a mitocondriilor, adesea cu afectarea mai multor organe. Tabelul ilustrează boli în care defectul genetic se află în ADN-ul mitocondrial. [lotul 23] Simptome mai ales neuromusculare, cu debut precoce și evoluție rapid progresivă; trăsături atipice care afectează mai multe aparate și sisteme.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1240,
+          "sursa": "Bănescu 2015, pp. 61–63 (PDF 67–69), tabelul VIII [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "boală și sindrom",
+          "categorie": "boală mitocondrială",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1381,
+              "adaos": " [lotul 23] Simptome mai ales neuromusculare, cu debut precoce și evoluție rapid progresivă; trăsături atipice care afectează mai multe aparate și sisteme.",
+              "sursa": "Bănescu 2015, p. 91 (PDF 97) · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:stres oxidativ"
+        ],
+        {
+          "id": "t:stres oxidativ",
+          "element": "stres oxidativ",
+          "tip": "notiune",
+          "sens": "Dezechilibru în care speciile reactive, precum superoxidul, depășesc capacitatea celulei de a le controla și pot leza componente celulare.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1256,
+          "sursa": "Bănescu 2015, p. 64 (PDF 70) [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "anomalie și proces patologic",
+          "categorie": "disfuncție mitocondrială"
+        },
+        {
+          "id": "t:stres oxidativ",
+          "element": "stres oxidativ",
+          "tip": "notiune",
+          "sens": "Dezechilibru în care speciile reactive, precum superoxidul, depășesc capacitatea celulei de a le controla și pot leza componente celulare. [lotul 23] Speciile reactive de oxigen produc rupturi ale unei catene de ADN, reparate de enzimele ultimelor etape ale BER.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#19",
+          "data": "2026-12-13",
+          "ordine": 1256,
+          "sursa": "Bănescu 2015, p. 64 (PDF 70) [banescu2015:c3:s2]",
+          "lexic": false,
+          "clasa": "anomalie și proces patologic",
+          "categorie": "disfuncție mitocondrială",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1436,
+              "adaos": " [lotul 23] Speciile reactive de oxigen produc rupturi ale unei catene de ADN, reparate de enzimele ultimelor etape ale BER.",
+              "sursa": "Bănescu 2015, pp. 107, 119 (PDF 113, 125), figura 19 · banescu2015:c5:s2"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:brca1"
+        ],
+        {
+          "id": "t:brca1",
+          "element": "BRCA1",
+          "tip": "termen",
+          "sens": "Genă supresoare tumorală la care s-a observat inactivarea prin hipermetilare în cancere, alături de APC.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#22",
+          "data": "2026-12-13",
+          "ordine": 1347,
+          "forma_lunga": "breast cancer 1",
+          "sursa": "Bănescu 2015, p. 73 (PDF 79)",
+          "glosa": "genă supresoare a cancerului mamar ereditar",
+          "definitie": "Genă supresoare tumorală implicată în repararea ADN-ului, inactivată în unele cancere prin hipermetilarea promotorului.",
+          "clasa": "material genetic",
+          "categorie": "Oncogenetică"
+        },
+        {
+          "id": "t:brca1",
+          "element": "BRCA1",
+          "tip": "termen",
+          "sens": "Genă supresoare tumorală la care s-a observat inactivarea prin hipermetilare în cancere, alături de APC. [lotul 23] Localizată la 17q21; proteina ei participă la repararea rupturilor bicatenare prin recombinare omoloagă; mutată în cancerul de sân ereditar.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#22",
+          "data": "2026-12-13",
+          "ordine": 1347,
+          "forma_lunga": "breast cancer 1",
+          "sursa": "Bănescu 2015, p. 73 (PDF 79)",
+          "glosa": "genă supresoare a cancerului mamar ereditar",
+          "definitie": "Genă supresoare tumorală de pe cromozomul 17 a cărei proteină repară rupturile ambelor catene; inactivată în unele cancere.",
+          "clasa": "material genetic",
+          "categorie": "Oncogenetică",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#23",
+              "ordine": 1512,
+              "adaos": " [lotul 23] Localizată la 17q21; proteina ei participă la repararea rupturilor bicatenare prin recombinare omoloagă; mutată în cancerul de sân ereditar.",
+              "sursa": "Bănescu 2015, pp. 120–121 (PDF 126–127) · banescu2015:c5:s5"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:variabilitate genetica"
+        ],
+        null,
+        {
+          "id": "t:variabilitate genetica",
+          "element": "variabilitate genetică",
+          "tip": "notiune",
+          "sens": "Capacitatea indivizilor aceleiași specii de a se deosebi genetic unii de alții și de părinți, prin caractere noi; arată cât de mult tinde să varieze un genotip sau un caracter. Nu există două persoane identice.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-13",
+          "ordine": 1366,
+          "sursa": "Bănescu 2015, p. 84 (PDF 90) · banescu2015:c5:s1",
+          "clasa": "noțiune și mărime",
+          "categorie": "Genetică populațională",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:diversitate genetica"
+        ],
+        null,
+        {
+          "id": "t:diversitate genetica",
+          "element": "diversitate genetică",
+          "tip": "notiune",
+          "sens": "Numită și variație genetică: numărul efectiv de diferențe genetice măsurate într-o populație.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-13",
+          "ordine": 1367,
+          "sursa": "Bănescu 2015, p. 84 (PDF 90) · banescu2015:c5:s1",
+          "clasa": "noțiune și mărime",
+          "categorie": "Genetică populațională",
+          "sinonime": [
+            "variație genetică"
+          ],
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:recombinare genetica"
+        ],
+        null,
+        {
+          "id": "t:recombinare genetica",
+          "element": "recombinare genetică",
+          "tip": "notiune",
+          "sens": "Apariția unor combinații genetice noi prin rearanjarea, reasortarea sau redistribuirea materialului genetic din două unități genetice diferite; are loc mai ales în reproducerea sexuată (meioză și fecundare). După cantitatea de material implicat, cartea descrie trei forme: genomică, cromozomială și genică. Alături de mutații și de migrații, e o sursă a variabilității genetice.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-13",
+          "ordine": 1368,
+          "sursa": "Bănescu 2015, pp. 84–85 (PDF 90–91), figura 9 · banescu2015:c5:s1",
+          "clasa": "proces normal",
+          "categorie": "schimb de material genetic",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:diversitate genetica ↔ variabilitate genetica"
+        ],
+        null,
+        {
+          "id": "c:diversitate genetica ↔ variabilitate genetica",
+          "element": "variabilitate genetică ↔ diversitate genetică",
+          "tip": "capcana",
+          "sens": "Variabilitatea e tendința unui genotip sau a unui caracter de a varia (capacitatea indivizilor de a se deosebi). Diversitatea (variația) e numărul efectiv de diferențe măsurate într-o populație.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-13",
+          "ordine": 1373,
+          "sursa": "Bănescu 2015, p. 84 (PDF 90) · banescu2015:c5:s1"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:intracromozomiala ↔ recombinare intercromozomiala"
+        ],
+        null,
+        {
+          "id": "c:intracromozomiala ↔ recombinare intercromozomiala",
+          "element": "recombinare intercromozomială ↔ intracromozomială",
+          "tip": "capcana",
+          "sens": "Inter-: cromozomi întregi, neomologi, distribuiți independent în anafaza I („dansul cromozomilor”). Intra-: schimb de fragmente între omologi în profaza I (crossing over). La Pașcanu, „recombinare cromozomială” înseamnă doar forma inter-.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-13",
+          "ordine": 1374,
+          "sursa": "Bănescu 2015, pp. 86–88 (PDF 92–94), tabelul XIV · banescu2015:c5:s1"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:gena mutator"
+        ],
+        null,
+        {
+          "id": "t:gena mutator",
+          "element": "genă mutator",
+          "tip": "termen",
+          "sens": "Genă care crește rata mutațiilor spontane ale uneia sau mai multor gene.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1375,
+          "descompunere": "mut- „schimbare” + -tor „cel care face acțiunea” → „cea care produce schimbări”",
+          "sursa": "Bănescu 2015, p. 89 (PDF 95) · banescu2015:c5:s2",
+          "glosa": "înmulțește schimbările ereditare ale ADN-ului",
+          "definitie": "Variantă ereditară care ridică frecvența schimbărilor spontane ale ADN-ului la unul sau mai mulți loci.",
+          "clasa": "material genetic",
+          "categorie": "genă care modifică rata mutațiilor"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:gena antimutator"
+        ],
+        null,
+        {
+          "id": "t:gena antimutator",
+          "element": "genă antimutator",
+          "tip": "termen",
+          "sens": "Genă (în carte, o genă mutantă) care scade rata mutațiilor altor gene.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1376,
+          "descompunere": "anti- „contra” + mut- „schimbare” + -tor „cel care face acțiunea” → „cea care se opune schimbărilor”",
+          "sursa": "Bănescu 2015, p. 89 (PDF 95) · banescu2015:c5:s2",
+          "glosa": "reduce schimbările ereditare ale ADN-ului",
+          "definitie": "Variantă ereditară care coboară frecvența schimbărilor spontane ale ADN-ului la alți loci.",
+          "clasa": "material genetic",
+          "categorie": "genă care modifică rata mutațiilor"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:distrofia musculara duchenne (dmd)"
+        ],
+        null,
+        {
+          "id": "t:distrofia musculara duchenne (dmd)",
+          "element": "distrofia musculară Duchenne (DMD)",
+          "tip": "termen",
+          "sens": "Boală musculară progresivă legată de X; gena ei e cea mai mare genă umană (79 de exoni), iar 60% din cazuri sunt produse prin deleții genice extinse.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1377,
+          "origine": "eponim: Guillaume Duchenne de Boulogne, neurolog francez (sec. XIX)",
+          "descompunere": "dis- (dys-) „rău, anormal” + -trof „care hrănește” + -ie „stare” → „hrănire (dezvoltare) anormală” a mușchiului; Duchenne: eponim",
+          "sursa": "Bănescu 2015, pp. 97–98 (PDF 103–104) · banescu2015:c5:s2",
+          "glosa": "slăbire progresivă a mușchilor la băieți",
+          "definitie": "Afecțiune progresivă a mușchilor, legată de X, produsă mai ales prin pierderea unor porțiuni mari dintr-o genă foarte lungă.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală monogenică",
+          "forma_lunga": "Duchenne muscular dystrophy (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie extinsa"
+        ],
+        null,
+        {
+          "id": "t:mutatie extinsa",
+          "element": "mutație extinsă",
+          "tip": "notiune",
+          "sens": "Mutație genică ce privește mai multe nucleotide, un fragment de genă sau o genă întreagă: inserție, deleție, duplicație sau inversie. Exemple din carte: deleții extinse în distrofia musculară Duchenne, deleția genei întregi în ichtioză și în alfa-talasemii, duplicații în hipercolesterolemia familială.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1382,
+          "sursa": "Bănescu 2015, pp. 91, 97 (PDF 97, 103) · banescu2015:c5:s2",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "schimbare de secvență",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:tranzitie"
+        ],
+        null,
+        {
+          "id": "t:tranzitie",
+          "element": "tranziție",
+          "tip": "notiune",
+          "sens": "Substituție în care o bază e înlocuită cu una de același tip: purină cu purină (A↔G) sau pirimidină cu pirimidină (C↔T).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1383,
+          "origine": "lat. transitio „trecere”",
+          "sursa": "Bănescu 2015, pp. 91, 93 (PDF 97, 99), figura 12 · banescu2015:c5:s2",
+          "glosa": "o bază înlocuită cu una de același tip",
+          "definitie": "Substituție în care o purină trece în altă purină sau o pirimidină în altă pirimidină.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "schimbare de secvență",
+          "nume_lexic": "tranziție (mutație)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:transversie"
+        ],
+        null,
+        {
+          "id": "t:transversie",
+          "element": "transversie",
+          "tip": "notiune",
+          "sens": "Substituție în care o purină (A sau G) e înlocuită cu o pirimidină (T sau C) sau invers.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1384,
+          "origine": "lat. transversus „așezat de-a curmezișul”",
+          "sursa": "Bănescu 2015, pp. 91, 94 (PDF 97, 100), figura 12 · banescu2015:c5:s2",
+          "glosa": "o bază înlocuită cu una de alt tip",
+          "definitie": "Substituție în care o purină e înlocuită cu o pirimidină sau o pirimidină cu o purină.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "schimbare de secvență"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:punct fierbinte (hot spot)"
+        ],
+        null,
+        {
+          "id": "t:punct fierbinte (hot spot)",
+          "element": "punct fierbinte (hot spot)",
+          "tip": "notiune",
+          "sens": "Zonă a ADN-ului în care mutațiile apar cu frecvență crescută; se poate afla în secvențe reglatoare, necodante sau codante. Numărul lor într-o genă îi crește rata mutației.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1386,
+          "origine": "engl. hot spot",
+          "sursa": "Bănescu 2015, pp. 94, 108 (PDF 100, 114) · banescu2015:c5:s2",
+          "glosa": "zonă a ADN-ului unde mutațiile sunt dese",
+          "definitie": "Regiune a unei gene sau a genomului în care mutațiile apar mult mai des decât în rest.",
+          "clasa": "material genetic",
+          "categorie": "loc pe cromozom",
+          "sinonime": [
+            "hot spot"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie cu sens gresit (missense)"
+        ],
+        null,
+        {
+          "id": "t:mutatie cu sens gresit (missense)",
+          "element": "mutație cu sens greșit (missense)",
+          "tip": "notiune",
+          "sens": "Substituție care transformă un codon sens într-un codon pentru alt aminoacid (de exemplu UGC, Cys → UGG, Trp); secvența proteinei se schimbă. În figura 13, cartea o numește și mutație nesinonimă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1388,
+          "origine": "engl. missense mutation (mis- „greșit” + sense „sens”)",
+          "sursa": "Bănescu 2015, pp. 95, 103 (PDF 101, 109), figura 13 · banescu2015:c5:s2",
+          "glosa": "tripletul schimbat cere alt aminoacid",
+          "definitie": "Substituție care schimbă un triplet pentru un aminoacid în unul pentru alt aminoacid, cu proteină de lungime normală, dar alterată.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "anomalie de expresie genică",
+          "forma_lunga": "missense mutation (engl.)",
+          "sinonime": [
+            "missense",
+            "mutație nesinonimă"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie nonsens"
+        ],
+        null,
+        {
+          "id": "t:mutatie nonsens",
+          "element": "mutație nonsens",
+          "tip": "notiune",
+          "sens": "Substituție care transformă un codon sens într-un codon stop (de exemplu UGC → UGA): sinteza proteinei se oprește devreme și rezultă o proteină trunchiată.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1389,
+          "origine": "engl. nonsense mutation",
+          "sursa": "Bănescu 2015, pp. 95, 103 (PDF 101, 109), figura 13 · banescu2015:c5:s2",
+          "glosa": "schimbare care scurtează prematur proteina",
+          "definitie": "Substituție care transformă un codon sens într-un codon de oprire, astfel încât proteina rămâne trunchiată.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "anomalie de expresie genică"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:fibroza chistica (cf)"
+        ],
+        null,
+        {
+          "id": "t:fibroza chistica (cf)",
+          "element": "fibroză chistică (CF)",
+          "tip": "notiune",
+          "sens": "Boală monogenică a genei CF, care produce proteina CFTR; frecventă în populația europeană.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1391,
+          "origine": "CF: engl. cystic fibrosis",
+          "sursa": "Bănescu 2015, pp. 95–96 (PDF 101–102) · banescu2015:c5:s2",
+          "glosa": "boală ereditară cu secreții vâscoase",
+          "definitie": "Boală autozomal recesivă a proteinei CFTR, frecventă la europeni, cu secreții groase în plămâni și pancreas.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală monogenică",
+          "forma_lunga": "cystic fibrosis (engl.)",
+          "sinonime": [
+            "mucoviscidoză"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:f508del"
+        ],
+        null,
+        {
+          "id": "t:f508del",
+          "element": "F508del",
+          "tip": "notiune",
+          "sens": "Deleția a trei perechi de nucleotide din gena CF, cu pierderea fenilalaninei din poziția 508 a proteinei CFTR, fără decalarea cadrului de lectură; produce peste 70% din cazurile de fibroză chistică în Europa.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1392,
+          "origine": "F = fenilalanina (simbolul ei dintr-o literă) + 508 = poziția în proteină + del = deleție; notată inițial ΔF508",
+          "sursa": "Bănescu 2015, pp. 95–96 (PDF 101–102) · banescu2015:c5:s2",
+          "glosa": "lipsa unui aminoacid din proteina CFTR",
+          "definitie": "Pierderea a trei nucleotide din gena fibrozei chistice, care scoate o fenilalanină din proteină fără a decala cadrul.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "schimbare de secvență",
+          "forma_lunga": "fenilalanina (F) din poziția 508, deletată (del)",
+          "sinonime": [
+            "ΔF508"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:azf"
+        ],
+        null,
+        {
+          "id": "t:azf",
+          "element": "AZF",
+          "tip": "notiune",
+          "sens": "Regiune de pe cromozomul Y în care deleții mici produc infertilitate masculină.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1394,
+          "origine": "engl. azoospermia factor",
+          "sursa": "Bănescu 2015, p. 95 (PDF 101) · banescu2015:c5:s2",
+          "glosa": "regiune a cromozomului Y necesară spermatogenezei",
+          "definitie": "Regiune de pe brațul lung al cromozomului Y ale cărei microdeleții produc infertilitate masculină.",
+          "clasa": "material genetic",
+          "categorie": "regiune pe X și Y",
+          "forma_lunga": "azoospermia factor (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:recombinare neomologa nealelica"
+        ],
+        null,
+        {
+          "id": "t:recombinare neomologa nealelica",
+          "element": "recombinare neomologă nealelică",
+          "tip": "notiune",
+          "sens": "Numită și recombinare nelegitimă: recombinare între secvențe fără omologie; unul dintre mecanismele mutațiilor extinse.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1395,
+          "sursa": "Bănescu 2015, p. 97 (PDF 103) · banescu2015:c5:s2",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "eroare a meiozei",
+          "sinonime": [
+            "recombinare nelegitimă"
+          ],
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:recombinare omologa nealelica (ron)"
+        ],
+        null,
+        {
+          "id": "t:recombinare omologa nealelica (ron)",
+          "element": "recombinare omologă nealelică (RON)",
+          "tip": "notiune",
+          "sens": "Recombinare în profaza I între secvențe identice sau aproape identice aflate în locuri diferite ale genomului; produce mutații extinse și bolile genomice.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1396,
+          "origine": "engl. NAHR, non-allelic homologous recombination",
+          "sursa": "Bănescu 2015, p. 97 (PDF 103) · banescu2015:c5:s2",
+          "glosa": "schimb greșit între copii asemănătoare din locuri diferite",
+          "definitie": "Schimb în meioză între secvențe aproape identice situate în locuri diferite, care produce deleții sau duplicații.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "eroare a meiozei",
+          "forma_lunga": "recombinare omologă nealelică; engl. non-allelic homologous recombination (NAHR)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:boala genomica"
+        ],
+        null,
+        {
+          "id": "t:boala genomica",
+          "element": "boală genomică",
+          "tip": "notiune",
+          "sens": "Boală produsă prin recombinare omologă nealelică; după mărimea segmentului și numărul genelor implicate poate fi o boală monogenică, un sindrom al genelor contigue sau o anomalie a unui braț cromozomial întreg.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1397,
+          "sursa": "Bănescu 2015, pp. 97–98 (PDF 103–104) · banescu2015:c5:s2",
+          "clasa": "boală și sindrom",
+          "categorie": "termen clinic",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:transversie ↔ tranzitie"
+        ],
+        null,
+        {
+          "id": "c:transversie ↔ tranzitie",
+          "element": "tranziție ↔ transversie",
+          "tip": "capcana",
+          "sens": "Tranziția înlocuiește o bază cu una de același tip (purină cu purină, pirimidină cu pirimidină). Transversia schimbă tipul (purină cu pirimidină). C→T e tranziție; la p. 107 cartea o numește greșit transversie.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1398,
+          "sursa": "Bănescu 2015, pp. 93–94, 107 (PDF 99–100, 113) · banescu2015:c5:s2"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:mutatie extinsa ↔ mutatie punctiforma"
+        ],
+        null,
+        {
+          "id": "c:mutatie extinsa ↔ mutatie punctiforma",
+          "element": "mutație punctiformă ↔ mutație extinsă",
+          "tip": "capcana",
+          "sens": "Mutația punctiformă privește un singur nucleotid. Cea extinsă privește mai multe nucleotide, un fragment de genă sau o genă întreagă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1399,
+          "sursa": "Bănescu 2015, p. 91 (PDF 97) · banescu2015:c5:s2"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:mutatie cu sens gresit (missense) ↔ mutatie nonsens"
+        ],
+        null,
+        {
+          "id": "c:mutatie cu sens gresit (missense) ↔ mutatie nonsens",
+          "element": "mutație cu sens greșit (missense) ↔ mutație nonsens",
+          "tip": "capcana",
+          "sens": "Missense: codonul nou cere alt aminoacid, proteina are lungime normală, dar secvență schimbată. Nonsens: codonul nou e stop, proteina e trunchiată.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1400,
+          "sursa": "Bănescu 2015, p. 95 (PDF 101), figura 13 · banescu2015:c5:s2"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:mutatie cu sens gresit (missense) ↔ mutatie sinonima"
+        ],
+        null,
+        {
+          "id": "c:mutatie cu sens gresit (missense) ↔ mutatie sinonima",
+          "element": "mutație sinonimă ↔ mutație cu sens greșit (missense)",
+          "tip": "capcana",
+          "sens": "Sinonima (silențioasă) păstrează aminoacidul, deci și proteina. Cea cu sens greșit (nesinonimă) schimbă aminoacidul.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1401,
+          "sursa": "Bănescu 2015, p. 95 (PDF 101), figura 13 · banescu2015:c5:s2"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:recombinare neomologa nealelica ↔ recombinare omologa nealelica (ron)"
+        ],
+        null,
+        {
+          "id": "c:recombinare neomologa nealelica ↔ recombinare omologa nealelica (ron)",
+          "element": "recombinare omologă nealelică (RON) ↔ recombinare neomologă nealelică",
+          "tip": "capcana",
+          "sens": "RON are loc între secvențe identice sau aproape identice aflate în locuri diferite și produce bolile genomice. Cea neomologă (nelegitimă) are loc între secvențe fără omologie.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1402,
+          "sursa": "Bănescu 2015, p. 97 (PDF 103) · banescu2015:c5:s2"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "p:exo-"
+        ],
+        null,
+        {
+          "id": "p:exo-",
+          "element": "exo-",
+          "tip": "parte",
+          "sens": "afară, în exterior",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1403,
+          "subtip": "prefix",
+          "origine": "gr. exō „afară”",
+          "sursa": "Bănescu 2015, pp. 107, 114 (PDF 113, 120) · banescu2015:c5:s2",
+          "glosa": "afară, în exterior (gr.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:haploinsuficienta"
+        ],
+        null,
+        {
+          "id": "t:haploinsuficienta",
+          "element": "haploinsuficiență",
+          "tip": "termen",
+          "sens": "Situația în care proteina produsă de singura alelă normală (50%) nu ajunge pentru funcția normală, deși cealaltă alelă e pierdută sau mutantă; explică fenotipul sindroamelor cu microdeleție.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1404,
+          "descompunere": "haplo- „simplu, unic” + insuficiență „care nu ajunge” → „o singură copie nu ajunge”",
+          "sursa": "Bănescu 2015, pp. 98, 112 (PDF 104, 118) · banescu2015:c5:s2",
+          "glosa": "o singură copie funcțională nu ajunge",
+          "definitie": "Fenotip anormal apărut pentru că proteina produsă de alela normală rămasă nu acoperă necesarul celulei.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "efect al mutației"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:neurofibromatoza tip 1 (nf1)"
+        ],
+        null,
+        {
+          "id": "t:neurofibromatoza tip 1 (nf1)",
+          "element": "neurofibromatoză tip 1 (NF1)",
+          "tip": "termen",
+          "sens": "Boală monogenică dată ca exemplu de rată foarte mare a mutațiilor de novo și de mozaicism al celulelor corpului.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1405,
+          "descompunere": "neur- „nerv” + fibr- „filament” + -om „tumoră” + -oză „proces” → „boală cu tumori fibroase ale nervilor”",
+          "sursa": "Bănescu 2015, pp. 98, 102, 107 (PDF 104, 108, 113) · banescu2015:c5:s2",
+          "glosa": "boală ereditară cu tumori ale nervilor",
+          "definitie": "Boală autozomal dominantă cu tumori benigne pe traiectul nervilor, apărută frecvent prin mutații noi.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală monogenică",
+          "forma_lunga": "neurofibromatoză tip 1"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:tautomerie"
+        ],
+        null,
+        {
+          "id": "t:tautomerie",
+          "element": "tautomerie",
+          "tip": "termen",
+          "sens": "Deplasarea unui atom de hidrogen într-o bază azotată, care îi dă o formă alternativă ce se împerechează greșit la replicare; principala sursă a erorilor de replicare.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1406,
+          "descompunere": "tauto- (gr. tauto „același”) + -mer „parte” + -ie „stare” → „aceleași părți, altfel așezate”",
+          "sursa": "Bănescu 2015, p. 105 (PDF 111) · banescu2015:c5:s2",
+          "glosa": "mutarea unui hidrogen schimbă împerecherea bazei",
+          "definitie": "Trecerea unei baze azotate într-o formă alternativă, prin deplasarea unui atom de hidrogen, care se împerechează greșit la copiere.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "eroare a replicării"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:hipoxantina"
+        ],
+        null,
+        {
+          "id": "t:hipoxantina",
+          "element": "hipoxantină",
+          "tip": "termen",
+          "sens": "Bază care apare în ADN prin dezaminarea spontană a adeninei.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1407,
+          "descompunere": "hipo- „sub” + xantină → „cu un oxigen mai puțin decât xantina”",
+          "sursa": "Bănescu 2015, p. 105 (PDF 111) · banescu2015:c5:s2",
+          "glosa": "baza rezultată din adenină prin dezaminare",
+          "definitie": "Bază purinică apărută în ADN când adenina își pierde spontan gruparea amino.",
+          "clasa": "substanță endogenă",
+          "categorie": "bază azotată"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:situs abazic"
+        ],
+        null,
+        {
+          "id": "t:situs abazic",
+          "element": "situs abazic",
+          "tip": "termen",
+          "sens": "Loc din ADN în care nucleotidul și-a pierdut baza azotată; apare spontan prin hidroliză (favorizată de temperatură) sau în cursul reparării, după scoaterea unei baze alterate.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1408,
+          "descompunere": "situs „loc” + a- „fără” + bază → „loc fără bază”",
+          "sursa": "Bănescu 2015, pp. 105, 117 (PDF 111, 123) · banescu2015:c5:s2",
+          "glosa": "nucleotid căruia îi lipsește partea azotată",
+          "definitie": "Poziție din catena de ADN în care zahărul a rămas fără partea azotată, prin hidroliză spontană sau în cursul reparării.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "modificare a ADN-ului"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:exogen"
+        ],
+        null,
+        {
+          "id": "t:exogen",
+          "element": "exogen",
+          "tip": "termen",
+          "sens": "Venit din afara organismului; în carte, despre agenții mutageni externi.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1409,
+          "descompunere": "exo- „afară” + -gen „care produce” → „produs în afară”",
+          "sursa": "Bănescu 2015, p. 107 (PDF 113) · banescu2015:c5:s2",
+          "glosa": "venit din afara organismului",
+          "definitie": "Provenit din mediul exterior, nu produs de organismul însuși.",
+          "clasa": "calificativ",
+          "categorie": "atribut al originii"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:genotoxic"
+        ],
+        null,
+        {
+          "id": "t:genotoxic",
+          "element": "genotoxic",
+          "tip": "termen",
+          "sens": "Care lezează materialul genetic; în carte, despre agenții chimici: citostatice, hidrocarburi policiclice aromatice, agenți alchilanți.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1410,
+          "descompunere": "gen(o)- „genă, material genetic” + tox- „otravă” + -ic „care ține de” → „otrăvitor pentru materialul genetic”",
+          "sursa": "Bănescu 2015, p. 107 (PDF 113) · banescu2015:c5:s2",
+          "glosa": "care lezează materialul ereditar",
+          "definitie": "Despre un agent care afectează structura ADN-ului sau a cromozomilor și poate produce mutații.",
+          "clasa": "calificativ",
+          "categorie": "proprietate a unei substanțe"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:varianta structurala"
+        ],
+        null,
+        {
+          "id": "t:varianta structurala",
+          "element": "variantă structurală",
+          "tip": "notiune",
+          "sens": "Porțiune amplă a genomului care diferă de la un individ la altul; proiectul 1000 Genomes a identificat aproximativ 28.000.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1411,
+          "sursa": "Bănescu 2015, p. 98 (PDF 104) · banescu2015:c5:s2",
+          "clasa": "material genetic",
+          "categorie": "variantă structurală a ADN-ului",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:hemofilia a"
+        ],
+        null,
+        {
+          "id": "t:hemofilia a",
+          "element": "hemofilia A",
+          "tip": "notiune",
+          "sens": "Boală legată de X, dată ca exemplu de rată mare a mutațiilor de novo și de mozaicism al celulelor corpului.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1416,
+          "origine": "gr. haima „sânge” + philia „înclinație”: „înclinație spre sângerare” (sensul literal e doar tradițional)",
+          "sursa": "Bănescu 2015, pp. 98, 102, 108 (PDF 104, 108, 114) · banescu2015:c5:s2",
+          "glosa": "tulburare ereditară a coagulării sângelui",
+          "definitie": "Boală legată de X prin lipsa unui factor al coagulării, cu sângerări prelungite.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală monogenică"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie germinala"
+        ],
+        null,
+        {
+          "id": "t:mutatie germinala",
+          "element": "mutație germinală",
+          "tip": "notiune",
+          "sens": "Mutație în celulele din gonade care vor forma gameți; gametul anormal o transmite generației următoare, iar descendentul are mutația în toate celulele.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1417,
+          "sursa": "Bănescu 2015, p. 102 (PDF 108), figura 11 · banescu2015:c5:s2",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "distribuție celulară a anomaliei",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mozaicism somatic"
+        ],
+        null,
+        {
+          "id": "t:mozaicism somatic",
+          "element": "mozaicism somatic",
+          "tip": "notiune",
+          "sens": "Prezența unei mutații doar în unele celule ale corpului, sub forma unei clone anormale în anumite țesuturi; nu se transmite copiilor. Cauză majoră a multor cancere, semnalată și în NF1, hemofilia A și distrofia musculară Duchenne.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1418,
+          "sursa": "Bănescu 2015, p. 102 (PDF 108) · banescu2015:c5:s2",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "distribuție celulară a anomaliei",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie neutra"
+        ],
+        null,
+        {
+          "id": "t:mutatie neutra",
+          "element": "mutație neutră",
+          "tip": "notiune",
+          "sens": "Cea mai frecventă mutație: de obicei într-o regiune dintre gene, fără efect asupra fenotipului și fără schimbarea cantității de material genetic; produce polimorfisme. La nivel cromozomial, cartea include aici translocațiile reciproce echilibrate și inversiile.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1423,
+          "sursa": "Bănescu 2015, pp. 102–103 (PDF 108–109) · banescu2015:c5:s2",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "efect al mutației",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie favorabila"
+        ],
+        null,
+        {
+          "id": "t:mutatie favorabila",
+          "element": "mutație favorabilă",
+          "tip": "notiune",
+          "sens": "Mutație rară care a permis adaptarea la mediu și rezistența la unele boli.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1427,
+          "sursa": "Bănescu 2015, p. 103 (PDF 109) · banescu2015:c5:s2",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "efect al mutației",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie nefavorabila (patogena)"
+        ],
+        null,
+        {
+          "id": "t:mutatie nefavorabila (patogena)",
+          "element": "mutație nefavorabilă (patogenă)",
+          "tip": "notiune",
+          "sens": "Mutație care produce boală; după felul în care apare, cu pierdere sau cu câștig de funcție.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1428,
+          "sursa": "Bănescu 2015, p. 103 (PDF 109) · banescu2015:c5:s2",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "efect al mutației",
+          "sinonime": [
+            "mutație patogenă"
+          ],
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie cu pierdere de functie"
+        ],
+        null,
+        {
+          "id": "t:mutatie cu pierdere de functie",
+          "element": "mutație cu pierdere de funcție",
+          "tip": "notiune",
+          "sens": "Mutație prin care proteina își pierde sau își reduce funcția; cea mai frecventă cauză de boală: deleții și inserții care decalează cadrul de lectură, mutații nonsens și cu sens greșit. Dă de obicei fenotipuri recesive.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1429,
+          "sursa": "Bănescu 2015, pp. 103, 112 (PDF 109, 118) · banescu2015:c5:s2",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "efect al mutației",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie cu castig de functie"
+        ],
+        null,
+        {
+          "id": "t:mutatie cu castig de functie",
+          "element": "mutație cu câștig de funcție",
+          "tip": "notiune",
+          "sens": "Mutație care crește sinteza sau activitatea proteinei ori îi dă o funcție nouă; de exemplu, scoate de sub control o protooncogenă și duce la înmulțirea necontrolată a celulelor.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1430,
+          "sursa": "Bănescu 2015, pp. 104, 112 (PDF 110, 118) · banescu2015:c5:s2",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "efect al mutației",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie spontana"
+        ],
+        null,
+        {
+          "id": "t:mutatie spontana",
+          "element": "mutație spontană",
+          "tip": "notiune",
+          "sens": "Mutație apărută natural, fără o cauză recunoscută; principalele mecanisme sunt erorile de replicare (prin tautomerie) și dezaminarea spontană a bazelor.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1431,
+          "sursa": "Bănescu 2015, p. 105 (PDF 111) · banescu2015:c5:s2",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "cauză a mutației",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:imperechere gresita (mismatch)"
+        ],
+        null,
+        {
+          "id": "t:imperechere gresita (mismatch)",
+          "element": "împerechere greșită (mismatch)",
+          "tip": "notiune",
+          "sens": "Pereche de baze care nu respectă complementaritatea A–T și G–C (cel mai des G–T), rămasă după replicare.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1432,
+          "origine": "engl. mismatch „potrivire greșită”",
+          "sursa": "Bănescu 2015, pp. 105, 115 (PDF 111, 121) · banescu2015:c5:s2",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "eroare a replicării",
+          "sinonime": [
+            "mismatch"
+          ],
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie indusa"
+        ],
+        null,
+        {
+          "id": "t:mutatie indusa",
+          "element": "mutație indusă",
+          "tip": "notiune",
+          "sens": "Numită și artificială: mutație produsă de agenți mutageni externi sau interni, fizici sau chimici, la care organismul a fost expus o perioadă (radioterapie, chimioterapie, expunere profesională).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1434,
+          "sursa": "Bănescu 2015, pp. 105–107 (PDF 111–113), tabelul XIX · banescu2015:c5:s2",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "cauză a mutației",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:specii reactive de oxigen"
+        ],
+        null,
+        {
+          "id": "t:specii reactive de oxigen",
+          "element": "specii reactive de oxigen",
+          "tip": "notiune",
+          "sens": "Molecule derivate din oxigen, foarte reactive, produse în organism; agenți mutageni endogeni care alterează bazele ADN și produc rupturi ale unei catene.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1435,
+          "origine": "engl. reactive oxygen species (ROS)",
+          "sursa": "Bănescu 2015, pp. 107, 119 (PDF 113, 125) · banescu2015:c5:s2",
+          "clasa": "substanță endogenă",
+          "categorie": "specie reactivă a oxigenului",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:radiatie ionizanta"
+        ],
+        null,
+        {
+          "id": "t:radiatie ionizanta",
+          "element": "radiație ionizantă",
+          "tip": "notiune",
+          "sens": "Radiație X sau gama, cu energie mare; agent mutagen fizic care produce mai ales rupturi ale ambelor catene ale ADN-ului și rupturi cromozomiale.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1437,
+          "sursa": "Bănescu 2015, pp. 106–107, 120 (PDF 112–113, 126), tabelul XIX · banescu2015:c5:s2",
+          "clasa": "substanță exogenă",
+          "categorie": "factor nociv",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:radiatie neionizanta"
+        ],
+        null,
+        {
+          "id": "t:radiatie neionizanta",
+          "element": "radiație neionizantă",
+          "tip": "notiune",
+          "sens": "În carte, radiația ultravioletă: agent mutagen fizic care produce mai ales dimeri de timină, reparați prin NER.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1438,
+          "sursa": "Bănescu 2015, pp. 107, 118 (PDF 113, 124) · banescu2015:c5:s2",
+          "clasa": "substanță exogenă",
+          "categorie": "factor nociv",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:rata a mutatiei"
+        ],
+        null,
+        {
+          "id": "t:rata a mutatiei",
+          "element": "rată a mutației",
+          "tip": "notiune",
+          "sens": "Frecvența mutațiilor, exprimată ca număr de mutații de novo pe locus și pe generație; crește cu mărimea genei și cu numărul punctelor fierbinți, e mai mare în spermatogeneză decât în ovogeneză și în celulele somatice.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1440,
+          "sursa": "Bănescu 2015, pp. 107–108 (PDF 113–114) · banescu2015:c5:s2",
+          "clasa": "noțiune și mărime",
+          "categorie": "Genetică populațională",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:gena letala"
+        ],
+        null,
+        {
+          "id": "t:gena letala",
+          "element": "genă letală",
+          "tip": "notiune",
+          "sens": "Genă a cărei formă mutantă produce moartea; la cele recesive, doar în starea homozigotă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1443,
+          "origine": "lat. letalis „aducător de moarte”",
+          "sursa": "Bănescu 2015, p. 108 (PDF 114) · banescu2015:c5:s2",
+          "clasa": "material genetic",
+          "categorie": "variantă a genei",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:povara genetica"
+        ],
+        null,
+        {
+          "id": "t:povara genetica",
+          "element": "povară genetică",
+          "tip": "notiune",
+          "sens": "Încărcătura de alele dăunătoare a unei populații (fiecare om e heterozigot pentru câteva gene recesive, unele letale), măsurată prin numărul de boli și decese pe care le produce.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1444,
+          "sursa": "Bănescu 2015, p. 108 (PDF 114) · banescu2015:c5:s2",
+          "clasa": "noțiune și mărime",
+          "categorie": "Genetică populațională",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:mutatie germinala ↔ mutatie somatica"
+        ],
+        null,
+        {
+          "id": "c:mutatie germinala ↔ mutatie somatica",
+          "element": "mutație germinală ↔ mutație somatică",
+          "tip": "capcana",
+          "sens": "Germinala apare în celulele care vor da gameți, se transmite și e prezentă în toate celulele urmașului. Somatica apare în celulele corpului, rămâne la o clonă și nu se transmite.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1445,
+          "sursa": "Bănescu 2015, p. 102 (PDF 108) · banescu2015:c5:s2"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:mozaicism germinal ↔ mozaicism somatic"
+        ],
+        null,
+        {
+          "id": "c:mozaicism germinal ↔ mozaicism somatic",
+          "element": "mozaicism germinal ↔ mozaicism somatic",
+          "tip": "capcana",
+          "sens": "Germinal: o parte dintre gameți poartă mutația, deci părinți sănătoși pot avea mai mulți copii bolnavi. Somatic: mutația e doar în unele celule ale corpului și nu trece la copii.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1446,
+          "sursa": "Bănescu 2015, p. 102 (PDF 108) · banescu2015:c5:s2"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:mutatie cu castig de functie ↔ mutatie cu pierdere de functie"
+        ],
+        null,
+        {
+          "id": "c:mutatie cu castig de functie ↔ mutatie cu pierdere de functie",
+          "element": "mutație cu pierdere de funcție ↔ mutație cu câștig de funcție",
+          "tip": "capcana",
+          "sens": "Pierderea: proteina lucrează mai puțin sau deloc (de obicei fenotip recesiv, prin haploinsuficiență). Câștigul: proteina e produsă sau lucrează mai mult ori capătă o funcție nouă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1447,
+          "sursa": "Bănescu 2015, pp. 103–104, 112 (PDF 109–110, 118) · banescu2015:c5:s2"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:mutatie indusa ↔ mutatie spontana"
+        ],
+        null,
+        {
+          "id": "c:mutatie indusa ↔ mutatie spontana",
+          "element": "mutație spontană ↔ mutație indusă",
+          "tip": "capcana",
+          "sens": "Spontana apare natural, fără cauză recunoscută (erori de replicare, dezaminare). Cea indusă are o cauză: un agent mutagen la care organismul a fost expus.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1448,
+          "sursa": "Bănescu 2015, p. 105 (PDF 111) · banescu2015:c5:s2"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:radiatie ionizanta ↔ radiatie neionizanta"
+        ],
+        null,
+        {
+          "id": "c:radiatie ionizanta ↔ radiatie neionizanta",
+          "element": "radiație ionizantă ↔ radiație neionizantă",
+          "tip": "capcana",
+          "sens": "Ionizanta (X, gama) produce mai ales rupturi ale ambelor catene. Neionizanta (ultravioletele) produce mai ales dimeri de timină, reparați prin NER.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1449,
+          "sursa": "Bănescu 2015, pp. 107, 118–120 (PDF 113, 124–126) · banescu2015:c5:s2"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:repetitie trinucleotidica"
+        ],
+        null,
+        {
+          "id": "t:repetitie trinucleotidica",
+          "element": "repetiție trinucleotidică",
+          "tip": "termen",
+          "sens": "Grup de trei nucleotide repetat în tandem într-o genă (cel mai des CAG, CTG, CGG, GAA), în regiunea codantă sau necodantă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1450,
+          "descompunere": "tri- „trei” + nucleotid „unitatea ADN-ului” → „grup de trei nucleotide” (repetat la rând)",
+          "sursa": "Bănescu 2015, pp. 108–109 (PDF 114–115) · banescu2015:c5:s3",
+          "glosa": "triplet de baze prezent de multe ori la rând",
+          "definitie": "Grup de trei baze prezent de multe ori la rând într-o genă; numărul copiilor poate crește instabil.",
+          "clasa": "material genetic",
+          "categorie": "ADN repetat în tandem"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:lant poliglutaminic"
+        ],
+        null,
+        {
+          "id": "t:lant poliglutaminic",
+          "element": "lanț poliglutaminic",
+          "tip": "termen",
+          "sens": "Șir de glutamine dintr-o proteină, codificat de repetițiile CAG; se alungește când repetițiile cresc.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1451,
+          "descompunere": "poli- „numeroși” + glutamină → „multe glutamine la rând”",
+          "sursa": "Bănescu 2015, p. 109 (PDF 115), figura 17 · banescu2015:c5:s3",
+          "glosa": "șir lung de unități identice în proteină",
+          "definitie": "Segment proteic format din aceeași unitate repetată, codificat de repetiții CAG, care se lungește odată cu ele.",
+          "clasa": "substanță endogenă",
+          "categorie": "clasă de molecule"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:premutatie"
+        ],
+        null,
+        {
+          "id": "t:premutatie",
+          "element": "premutație",
+          "tip": "termen",
+          "sens": "Număr de repetiții trinucleotidice peste normal, dar sub pragul critic (numărul de la care apare boala): nu produce boală, însă secvența devine instabilă, iar în generația următoare poate trece peste prag (mutație completă).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1452,
+          "descompunere": "pre- „înainte” + mutație → „starea dinaintea mutației”",
+          "sursa": "Bănescu 2015, pp. 109–110 (PDF 115–116), tabelul XX · banescu2015:c5:s3",
+          "glosa": "repetiții crescute, încă fără boală",
+          "definitie": "Număr de repetiții peste normal, dar sub prag, fără boală, care poate crește la generația următoare.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "stadiu al mutației dinamice"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie dinamica"
+        ],
+        null,
+        {
+          "id": "t:mutatie dinamica",
+          "element": "mutație dinamică",
+          "tip": "notiune",
+          "sens": "Mutație instabilă, în care numărul repetițiilor trinucleotidice crește de la o generație la alta, de obicei în meioză (mai ales în ovogeneză); spre deosebire de mutațiile clasice, nu se transmite nemodificată.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1453,
+          "sursa": "Bănescu 2015, pp. 108–109 (PDF 114–115) · banescu2015:c5:s3",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "modificare a ADN-ului",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:glisare replicativa"
+        ],
+        null,
+        {
+          "id": "t:glisare replicativa",
+          "element": "glisare replicativă",
+          "tip": "notiune",
+          "sens": "Alunecarea ADN polimerazei pe o secvență repetitivă, cu aliniere greșită și împerechere decalată a repetițiilor: alunecarea înapoi crește numărul de copii, cea înainte îl scade.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1454,
+          "origine": "engl. replication slippage; cartea spune și derapare replicativă",
+          "sursa": "Bănescu 2015, pp. 109–110, 115 (PDF 115–116, 121), figura 18 · banescu2015:c5:s3",
+          "glosa": "alunecarea enzimei de copiere pe secvențe repetate",
+          "definitie": "Alunecarea polimerazei pe o secvență repetată, cu aliniere decalată, care adaugă sau scoate copii ale repetiției.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "eroare a replicării",
+          "sinonime": [
+            "derapare replicativă",
+            "replication slippage"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:expansiunea repetitiilor trinucleotidice"
+        ],
+        null,
+        {
+          "id": "t:expansiunea repetitiilor trinucleotidice",
+          "element": "expansiunea repetițiilor trinucleotidice",
+          "tip": "notiune",
+          "sens": "Creșterea numărului de repetiții trinucleotidice dintr-o genă, prin glisare replicativă; mecanismul mutațiilor dinamice.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1455,
+          "sursa": "Bănescu 2015, p. 109 (PDF 115), figura 17 · banescu2015:c5:s3",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "modificare a ADN-ului",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:prag critic"
+        ],
+        null,
+        {
+          "id": "t:prag critic",
+          "element": "prag critic",
+          "tip": "notiune",
+          "sens": "Numărul de repetiții trinucleotidice peste care instabilitatea produce boală; diferă de la o genă la alta. Sub el, variațiile sunt polimorfisme benigne.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1456,
+          "sursa": "Bănescu 2015, p. 109 (PDF 115), tabelul XX · banescu2015:c5:s3",
+          "clasa": "noțiune și mărime",
+          "categorie": "Genetică formală",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutatie completa"
+        ],
+        null,
+        {
+          "id": "t:mutatie completa",
+          "element": "mutație completă",
+          "tip": "notiune",
+          "sens": "Număr de repetiții trinucleotidice peste pragul critic, care produce boala.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1457,
+          "sursa": "Bănescu 2015, pp. 110–111 (PDF 116–117), tabelul XX · banescu2015:c5:s3",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "stadiu al mutației dinamice",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:anticipatie"
+        ],
+        null,
+        {
+          "id": "t:anticipatie",
+          "element": "anticipație",
+          "tip": "notiune",
+          "sens": "În bolile prin mutații dinamice, debutul tot mai precoce și gravitatea tot mai mare a bolii în generațiile succesive, pe măsură ce numărul repetițiilor crește.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1458,
+          "origine": "lat. anticipatio „luare înainte”",
+          "sursa": "Bănescu 2015, pp. 110–111 (PDF 116–117) · banescu2015:c5:s3",
+          "glosa": "debut tot mai precoce în generațiile următoare",
+          "definitie": "Agravarea și debutul tot mai timpuriu al unei boli în generațiile succesive, prin creșterea numărului de repetiții.",
+          "clasa": "noțiune și mărime",
+          "categorie": "Genetică formală",
+          "nume_lexic": "anticipație genetică"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:boala huntington"
+        ],
+        null,
+        {
+          "id": "t:boala huntington",
+          "element": "boala Huntington",
+          "tip": "notiune",
+          "sens": "Boală autozomal dominantă (4p16.3) prin expansiunea repetițiilor CAG: normal 6–28, premutație 29–37, mutație completă peste 38; formele juvenile vin de obicei pe linie paternă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1459,
+          "origine": "eponim: George Huntington, medic american (1872)",
+          "sursa": "Bănescu 2015, pp. 108, 111 (PDF 114, 117), tabelul XX · banescu2015:c5:s3",
+          "glosa": "afectare neurodegenerativă prin repetiții CAG",
+          "definitie": "Afecțiune autozomal dominantă a creierului, produsă prin creșterea repetițiilor CAG, cu forme juvenile transmise mai ales patern.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală prin mutație dinamică"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sindromul x fragil"
+        ],
+        null,
+        {
+          "id": "t:sindromul x fragil",
+          "element": "sindromul X fragil",
+          "tip": "notiune",
+          "sens": "Boală dominantă legată de X (Xq27.3) prin expansiunea repetițiilor CGG: normal sub 50, premutație 50–200, mutație completă peste 200; expansiunile sunt de origine maternă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1460,
+          "sursa": "Bănescu 2015, pp. 108, 111 (PDF 114, 117), tabelul XX · banescu2015:c5:s3",
+          "glosa": "deficit intelectual prin repetiții CGG, transmis matern",
+          "definitie": "Boală dominantă legată de X, prin creșterea repetițiilor CGG, a căror expansiune vine de la mamă.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală prin mutație dinamică"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ataxia friedreich"
+        ],
+        null,
+        {
+          "id": "t:ataxia friedreich",
+          "element": "ataxia Friedreich",
+          "tip": "notiune",
+          "sens": "Boală autozomal recesivă (9q13) prin expansiunea repetițiilor GAA: normal 5–30, premutație 31–100, mutație completă peste 100.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1461,
+          "origine": "eponim: Nikolaus Friedreich, medic german (1863)",
+          "sursa": "Bănescu 2015, p. 111 (PDF 117), tabelul XX · banescu2015:c5:s3",
+          "glosa": "boală recesivă a coordonării, prin repetiții GAA",
+          "definitie": "Boală autozomal recesivă a coordonării mișcărilor, prin creșterea repetițiilor GAA.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală prin mutație dinamică"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:distrofia miotonica tip 1"
+        ],
+        null,
+        {
+          "id": "t:distrofia miotonica tip 1",
+          "element": "distrofia miotonică tip 1",
+          "tip": "notiune",
+          "sens": "Boală autozomal dominantă (19q13.3) prin expansiunea repetițiilor CTG: normal sub 37, premutație 37–50, mutație completă peste 50.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1462,
+          "origine": "gr. mys, myos „mușchi” + tonos „tensiune”: mușchi care rămâne contractat",
+          "sursa": "Bănescu 2015, p. 111 (PDF 117), tabelul XX · banescu2015:c5:s3",
+          "glosa": "boală musculară dominantă prin repetiții CTG",
+          "definitie": "Boală musculară autozomal dominantă, cu mușchi care se relaxează greu, prin creșterea repetițiilor CTG.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală prin mutație dinamică"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:efect parental"
+        ],
+        null,
+        {
+          "id": "t:efect parental",
+          "element": "efect parental",
+          "tip": "notiune",
+          "sens": "Dependența gravității unei boli prin mutație dinamică de sexul părintelui care o transmite: expansiunile CAG din boala Huntington sunt de obicei de origine paternă, cele CGG din sindromul X fragil, de origine maternă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1463,
+          "sursa": "Bănescu 2015, pp. 108, 111 (PDF 114, 117) · banescu2015:c5:s3",
+          "clasa": "noțiune și mărime",
+          "categorie": "Genetică formală",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:mutatie completa ↔ premutatie"
+        ],
+        null,
+        {
+          "id": "c:mutatie completa ↔ premutatie",
+          "element": "premutație ↔ mutație completă",
+          "tip": "capcana",
+          "sens": "Premutația are repetiții peste normal, dar sub pragul critic: fără boală, dar instabilă. Mutația completă depășește pragul și produce boala.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1465,
+          "sursa": "Bănescu 2015, pp. 109–111 (PDF 115–117), tabelul XX · banescu2015:c5:s3"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:mutatie ↔ mutatie dinamica"
+        ],
+        null,
+        {
+          "id": "c:mutatie ↔ mutatie dinamica",
+          "element": "mutație dinamică ↔ mutație",
+          "tip": "capcana",
+          "sens": "Mutația clasică e stabilă și trece nemodificată la urmași. Cea dinamică e instabilă: numărul repetițiilor crește de la o generație la alta.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1466,
+          "sursa": "Bănescu 2015, p. 108 (PDF 114) · banescu2015:c5:s3"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:anticipatie ↔ efect parental"
+        ],
+        null,
+        {
+          "id": "c:anticipatie ↔ efect parental",
+          "element": "anticipație ↔ efect parental",
+          "tip": "capcana",
+          "sens": "Anticipația privește generațiile: boala începe tot mai devreme și e tot mai gravă. Efectul parental privește sexul părintelui care transmite expansiunea.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1467,
+          "sursa": "Bănescu 2015, pp. 110–111 (PDF 116–117) · banescu2015:c5:s3"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:glisare replicativa inapoi ↔ inainte"
+        ],
+        null,
+        {
+          "id": "c:glisare replicativa inapoi ↔ inainte",
+          "element": "glisare replicativă înapoi ↔ înainte",
+          "tip": "capcana",
+          "sens": "Alunecarea înapoi adaugă copii ale repetiției (inserție, expansiune). Alunecarea înainte scade numărul lor (deleție, contracție).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1468,
+          "sursa": "Bănescu 2015, pp. 109–110 (PDF 115–116), figura 18 · banescu2015:c5:s3"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:distrofia miotonica tip 1 ↔ distrofia musculara duchenne (dmd)"
+        ],
+        null,
+        {
+          "id": "c:distrofia miotonica tip 1 ↔ distrofia musculara duchenne (dmd)",
+          "element": "distrofia musculară Duchenne (DMD) ↔ distrofia miotonică tip 1",
+          "tip": "capcana",
+          "sens": "Duchenne: legată de X, produsă mai ales prin deleții extinse ale unei gene foarte mari. Miotonica tip 1: autozomal dominantă, produsă prin expansiunea repetițiilor CTG.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1469,
+          "sursa": "Bănescu 2015, pp. 97, 111 (PDF 103, 117) · banescu2015:c5:s3"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:fraxe ↔ sindromul x fragil"
+        ],
+        null,
+        {
+          "id": "c:fraxe ↔ sindromul x fragil",
+          "element": "sindromul X fragil ↔ FRAXE",
+          "tip": "capcana",
+          "sens": "Sindromul X fragil: expansiune CGG la Xq27.3 (situsul numit în literatură FRAXA). FRAXE e alt situs fragil, la Xq28; Pașcanu numește FRAXE situsul de la Xq27.3.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1470,
+          "sursa": "Bănescu 2015, p. 111 (PDF 117), tabelul XX · banescu2015:c5:s3"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:migratie populationala"
+        ],
+        null,
+        {
+          "id": "t:migratie populationala",
+          "element": "migrație populațională",
+          "tip": "notiune",
+          "sens": "Deplasarea unei populații dintr-o regiune geografică în alta, cu schimb de gene între populații diferite; crește numărul heterozigoților și e o sursă a variabilității genetice. Markerii ADNmt și ai cromozomului Y arată originea africană a omului modern.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1471,
+          "sursa": "Bănescu 2015, pp. 112–113 (PDF 118–119) · banescu2015:c5:s4",
+          "clasa": "noțiune și mărime",
+          "categorie": "Genetică populațională",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:populatie hibrida"
+        ],
+        null,
+        {
+          "id": "t:populatie hibrida",
+          "element": "populație hibridă",
+          "tip": "notiune",
+          "sens": "Populație formată prin amestecul genetic a două populații diferite, în urma migrației.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1472,
+          "sursa": "Bănescu 2015, p. 112 (PDF 118) · banescu2015:c5:s4",
+          "clasa": "noțiune și mărime",
+          "categorie": "Genetică populațională",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:flux genic"
+        ],
+        null,
+        {
+          "id": "t:flux genic",
+          "element": "flux genic",
+          "tip": "notiune",
+          "sens": "Trecerea lentă a genelor dintr-o populație în alta; scade proporția homozigoților și, cu ea, frecvența bolilor recesive favorizate de consangvinitate.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1473,
+          "sursa": "Bănescu 2015, p. 112 (PDF 118) · banescu2015:c5:s4",
+          "glosa": "amestec treptat de alele între populații",
+          "definitie": "Difuzarea lentă a alelelor dintr-o populație în alta, care scade homozigoția și bolile recesive.",
+          "clasa": "noțiune și mărime",
+          "categorie": "Genetică populațională"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:heterozis"
+        ],
+        null,
+        {
+          "id": "t:heterozis",
+          "element": "heterozis",
+          "tip": "notiune",
+          "sens": "Creșterea viabilității, vigorii sau fertilității la indivizii heterozigoți rezultați din amestecul a două populații; efect al fluxului genic.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1474,
+          "origine": "gr. heteroiōsis „schimbare, alterare” (termen introdus de G. H. Shull, 1914)",
+          "sursa": "Bănescu 2015, p. 112 (PDF 118) · banescu2015:c5:s4",
+          "glosa": "vigoare mai mare a urmașilor hibrizi",
+          "definitie": "Creșterea viabilității, vigorii sau fertilității la urmașii rezultați din încrucișarea unor populații diferite.",
+          "clasa": "noțiune și mărime",
+          "categorie": "Genetică populațională"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:flux genic ↔ migratie populationala"
+        ],
+        null,
+        {
+          "id": "c:flux genic ↔ migratie populationala",
+          "element": "migrație populațională ↔ flux genic",
+          "tip": "capcana",
+          "sens": "Migrația e deplasarea oamenilor dintr-o regiune în alta. Fluxul genic e trecerea treptată a genelor între populații, una dintre urmările ei.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1475,
+          "sursa": "Bănescu 2015, p. 112 (PDF 118) · banescu2015:c5:s4"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "p:foto-"
+        ],
+        null,
+        {
+          "id": "p:foto-",
+          "element": "foto-",
+          "tip": "parte",
+          "sens": "lumină",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1476,
+          "subtip": "prefix",
+          "origine": "gr. phōs, phōtos „lumină”",
+          "sursa": "Bănescu 2015, pp. 119, 121 (PDF 125, 127) · banescu2015:c5:s5",
+          "glosa": "lumină (gr.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:exonucleaza"
+        ],
+        null,
+        {
+          "id": "t:exonucleaza",
+          "element": "exonuclează",
+          "tip": "termen",
+          "sens": "Enzimă care îndepărtează nucleotide unul câte unul de la capătul unei catene; degradează fragmentul tăiat în timpul reparării.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1477,
+          "descompunere": "exo- „afară” + nucle- „acid nucleic” + -ază „enzimă” → „enzimă care taie acidul nucleic dinspre exterior”",
+          "sursa": "Bănescu 2015, pp. 114–115 (PDF 120–121) · banescu2015:c5:s5",
+          "glosa": "enzimă care taie catena de la capăt",
+          "definitie": "Enzimă care scoate pe rând nucleotidele de la capătul unei catene de acid nucleic.",
+          "clasa": "substanță endogenă",
+          "categorie": "enzimă care modifică macromolecule"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:adn-glicozilaza"
+        ],
+        null,
+        {
+          "id": "t:adn-glicozilaza",
+          "element": "ADN-glicozilază",
+          "tip": "termen",
+          "sens": "Enzima care recunoaște o bază alterată și o scoate din ADN, lăsând un situs abazic; prima etapă a BER.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1478,
+          "descompunere": "glic- „dulce, zahăr” + -ozil (legătura glicozidică dintre bază și zahăr) + -ază „enzimă” → „enzima care rupe legătura bazei de zahăr”",
+          "sursa": "Bănescu 2015, p. 117 (PDF 123) · banescu2015:c5:s5",
+          "glosa": "enzimă care scoate o bază alterată",
+          "definitie": "Enzimă care rupe legătura dintre o bază modificată și zahăr, lăsând în ADN un loc gol.",
+          "clasa": "substanță endogenă",
+          "categorie": "enzimă care modifică macromolecule"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:xeroderma pigmentosum (xp)"
+        ],
+        null,
+        {
+          "id": "t:xeroderma pigmentosum (xp)",
+          "element": "xeroderma pigmentosum (XP)",
+          "tip": "termen",
+          "sens": "Boală autozomal recesivă prin defectul NER: pielea expusă la soare face eritem, pete pigmentare și atrofice, cu risc de cancer cutanat de aproximativ 2000 de ori mai mare; apare adesea la copiii unor părinți consangvini.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1479,
+          "descompunere": "xero- (gr. xēros „uscat”) + derma (gr. „piele”) + lat. pigmentosum „pigmentat” → „piele uscată și pigmentată”",
+          "sursa": "Bănescu 2015, p. 119 (PDF 125) · banescu2015:c5:s5",
+          "glosa": "piele foarte sensibilă la soare, cu cancere",
+          "definitie": "Boală autozomal recesivă prin defectul reparării leziunilor ultraviolete, cu leziuni pe pielea expusă și risc foarte mare de cancer cutanat.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală a reparării ADN-ului",
+          "forma_lunga": "xeroderma pigmentosum (lat.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:tricotiodistrofie"
+        ],
+        null,
+        {
+          "id": "t:tricotiodistrofie",
+          "element": "tricotiodistrofie",
+          "tip": "termen",
+          "sens": "Boală rară produsă de mutațiile unor gene ale NER; cartea pomenește o formă cu sensibilitate la soare.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1480,
+          "descompunere": "trico- (gr. thrix, trichos „păr”) + tio- (gr. theion „sulf”) + dis- (dys-) „anormal” + -trof „care hrănește” + -ie „stare” → „păr sărac în sulf, crescut anormal”",
+          "sursa": "Bănescu 2015, p. 119 (PDF 125) · banescu2015:c5:s5",
+          "glosa": "păr fragil, sărac în sulf",
+          "definitie": "Boală rară prin defectul reparării leziunilor ultraviolete, cu fire de păr fragile; unele forme sunt sensibile la soare.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală a reparării ADN-ului"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:fotosensibilitate"
+        ],
+        null,
+        {
+          "id": "t:fotosensibilitate",
+          "element": "fotosensibilitate",
+          "tip": "termen",
+          "sens": "Reacție anormală a pielii la lumina soarelui (la ultraviolete); trăsătura comună a bolilor prin defectul NER, prezentă și în sindromul Bloom.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1481,
+          "descompunere": "foto- „lumină” + sensibilitate → „sensibilitate la lumină”",
+          "sursa": "Bănescu 2015, pp. 119, 121 (PDF 125, 127) · banescu2015:c5:s5",
+          "glosa": "reacție anormală a pielii la soare",
+          "definitie": "Reacție exagerată a pielii la lumina solară, cu eritem sau erupție pe zonele expuse.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "sensibilitate anormală"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:fotoprotectie"
+        ],
+        null,
+        {
+          "id": "t:fotoprotectie",
+          "element": "fotoprotecție",
+          "tip": "termen",
+          "sens": "Protejarea pielii de lumina soarelui; tratamentul local al xerodermei pigmentosum.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1482,
+          "descompunere": "foto- „lumină” + protecție → „apărare de lumină”",
+          "sursa": "Bănescu 2015, p. 119 (PDF 125) · banescu2015:c5:s5",
+          "glosa": "ferirea pielii de razele soarelui",
+          "definitie": "Măsuri care împiedică razele solare să ajungă la piele, folosite ca tratament local în bolile agravate de soare.",
+          "clasa": "metodă",
+          "categorie": "măsură de prevenție"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:telangiectazie"
+        ],
+        null,
+        {
+          "id": "t:telangiectazie",
+          "element": "telangiectazie",
+          "tip": "termen",
+          "sens": "Dilatare a vaselor sangvine mici, vizibilă pe piele sau pe mucoase.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1483,
+          "descompunere": "tel- „capăt” + angi- (gr. angeion „vas”) + -ectazie (gr. ektasis „dilatare”) → „dilatarea capetelor vaselor”",
+          "sursa": "Bănescu 2015, p. 121 (PDF 127) · banescu2015:c5:s5",
+          "glosa": "vase mici dilatate, vizibile",
+          "definitie": "Dilatare permanentă a vaselor sangvine mici, vizibilă pe piele sau pe mucoase.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "Semiologie genetică"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:radiosensibilitate"
+        ],
+        null,
+        {
+          "id": "t:radiosensibilitate",
+          "element": "radiosensibilitate",
+          "tip": "termen",
+          "sens": "Sensibilitate anormală a celulelor la radiațiile ionizante, când repararea rupturilor ADN-ului e defectă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1484,
+          "descompunere": "radio- (lat. radius „rază”) + sensibilitate → „sensibilitate la radiații”",
+          "sursa": "Bănescu 2015, p. 121 (PDF 127) · banescu2015:c5:s5",
+          "glosa": "celule prea afectate de raze X sau gama",
+          "definitie": "Afectare anormal de mare a celulelor de radiațiile ionizante, când repararea ADN-ului e defectă.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "sensibilitate anormală"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:imunodeficienta"
+        ],
+        null,
+        {
+          "id": "t:imunodeficienta",
+          "element": "imunodeficiență",
+          "tip": "termen",
+          "sens": "Apărare imunitară insuficientă, cu infecții frecvente.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1485,
+          "descompunere": "imuno- (lat. immunis „scutit”) + deficiență „lipsă” → „lipsa apărării”",
+          "sursa": "Bănescu 2015, p. 121 (PDF 127) · banescu2015:c5:s5",
+          "glosa": "apărare slabă împotriva infecțiilor",
+          "definitie": "Scăderea capacității organismului de a se apăra de infecții.",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "tulburare imunitară"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:hipostatura"
+        ],
+        null,
+        {
+          "id": "t:hipostatura",
+          "element": "hipostatură",
+          "tip": "termen",
+          "sens": "Înălțime sub normal pentru vârstă și sex; armonică (cu proporții păstrate) în sindromul Bloom.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1486,
+          "descompunere": "hipo- „sub” + statură → „statură sub normal”",
+          "sursa": "Bănescu 2015, pp. 121–122 (PDF 127–128) · banescu2015:c5:s5",
+          "glosa": "înălțime sub normal",
+          "definitie": "Înălțime sub valorile obișnuite pentru vârstă și sex.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "semn de creștere"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:pancitopenie"
+        ],
+        null,
+        {
+          "id": "t:pancitopenie",
+          "element": "pancitopenie",
+          "tip": "termen",
+          "sens": "Scăderea tuturor celulelor sângelui: anemie, scăderea trombocitelor și a leucocitelor; apare prin insuficiența măduvei osoase.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1487,
+          "descompunere": "pan- (gr. pan „tot”) + cit- „celulă” + -penie (gr. penia „sărăcie, lipsă”) → „lipsa tuturor celulelor (din sânge)”",
+          "sursa": "Bănescu 2015, p. 122 (PDF 128) · banescu2015:c5:s5",
+          "glosa": "scăderea tuturor celulelor sângelui",
+          "definitie": "Scăderea simultană a globulelor roșii, a globulelor albe și a trombocitelor, de obicei prin insuficiența măduvei osoase.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "modificare a hemoleucogramei"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:excizie"
+        ],
+        null,
+        {
+          "id": "t:excizie",
+          "element": "excizie",
+          "tip": "notiune",
+          "sens": "Tăierea, prin endonucleaze, a fragmentului de ADN care conține leziunea; urmată de resinteză după catena complementară și de legarea capetelor de către ligază. E calea comună a BER, NER și MMR.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1488,
+          "origine": "lat. excisio „tăiere afară”",
+          "sursa": "Bănescu 2015, pp. 113–114 (PDF 119–120) · banescu2015:c5:s5",
+          "glosa": "tăierea porțiunii de ADN lezate",
+          "definitie": "Îndepărtarea fragmentului de ADN care conține leziunea, urmată de refacerea lui după catena complementară.",
+          "clasa": "proces normal",
+          "categorie": "etapă a reparării ADN-ului",
+          "nume_lexic": "excizie (repararea ADN)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:adndc"
+        ],
+        null,
+        {
+          "id": "t:adndc",
+          "element": "ADNdc",
+          "tip": "notiune",
+          "sens": "ADN bicatenar; la reparare, helicaza îl desface în cele două catene.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1489,
+          "origine": "ADN dublu catenar (dc = dublu catenar)",
+          "sursa": "Bănescu 2015, pp. 114, 121 (PDF 120, 127) · banescu2015:c5:s5",
+          "glosa": "molecula ereditară cu două lanțuri",
+          "definitie": "Forma obișnuită a acidului dezoxiribonucleic, din două catene complementare împerecheate.",
+          "clasa": "material genetic",
+          "categorie": "conformație a ADN",
+          "forma_lunga": "ADN dublu catenar"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:activitate de autocorectie"
+        ],
+        null,
+        {
+          "id": "t:activitate de autocorectie",
+          "element": "activitate de autocorecție",
+          "tip": "notiune",
+          "sens": "Capacitatea ADN polimerazei de a verifica perechea abia formată și de a scoate nucleotidul greșit (prin activitatea exonucleazică 3′→5′), înlocuindu-l cu cel corect.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1490,
+          "origine": "engl. proofreading",
+          "sursa": "Bănescu 2015, p. 115 (PDF 121) · banescu2015:c5:s5",
+          "clasa": "proces normal",
+          "categorie": "etapă a reparării ADN-ului",
+          "sinonime": [
+            "proofreading"
+          ],
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:msh2"
+        ],
+        null,
+        {
+          "id": "t:msh2",
+          "element": "MSH2",
+          "tip": "notiune",
+          "sens": "Proteină a sistemului MMR care recunoaște erorile de replicare (împreună cu MSH3 și MSH6).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1491,
+          "origine": "engl. MutS homolog 2 (MutS, proteina bacteriană înrudită)",
+          "sursa": "Bănescu 2015, pp. 116–117 (PDF 122–123) · banescu2015:c5:s5",
+          "glosa": "proteină care recunoaște perechile greșite",
+          "definitie": "Proteină a sistemului de reparare a împerecherilor greșite care identifică eroarea; mutată în cancerul colorectal ereditar.",
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a reparării ADN-ului",
+          "forma_lunga": "MutS homolog 2 (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mlh1"
+        ],
+        null,
+        {
+          "id": "t:mlh1",
+          "element": "MLH1",
+          "tip": "notiune",
+          "sens": "Proteină a sistemului MMR care participă la îndepărtarea erorilor de replicare (împreună cu PMS1 și PMS2).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1492,
+          "origine": "engl. MutL homolog 1 (MutL, proteina bacteriană înrudită)",
+          "sursa": "Bănescu 2015, pp. 116–117 (PDF 122–123) · banescu2015:c5:s5",
+          "glosa": "proteină care îndepărtează perechile greșite",
+          "definitie": "Proteină a sistemului de reparare a împerecherilor greșite care participă la scoaterea erorii; mutată în cancerul colorectal ereditar.",
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a reparării ADN-ului",
+          "forma_lunga": "MutL homolog 1 (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:instabilitatea microsatelitilor"
+        ],
+        null,
+        {
+          "id": "t:instabilitatea microsatelitilor",
+          "element": "instabilitatea microsateliților",
+          "tip": "notiune",
+          "sens": "Schimbarea anormală a lungimii microsateliților (repetiții di-, tri- sau tetranucleotidice), când sistemul MMR nu funcționează.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1494,
+          "origine": "engl. microsatellite instability (MSI)",
+          "sursa": "Bănescu 2015, p. 117 (PDF 123) · banescu2015:c5:s5",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "modificare a ADN-ului",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cancer colorectal non-polipozic ereditar (hnpcc)"
+        ],
+        null,
+        {
+          "id": "t:cancer colorectal non-polipozic ereditar (hnpcc)",
+          "element": "cancer colorectal non-polipozic ereditar (HNPCC)",
+          "tip": "notiune",
+          "sens": "Cancer ereditar prin defectul MMR, cu mecanism mixt: sunt afectate și recunoașterea erorilor (MSH2), și îndepărtarea lor (MLH1). Produce 5% din cancerele colorectale și crește riscul altor cancere; markerul principal e instabilitatea microsateliților.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1495,
+          "origine": "engl. hereditary non-polyposis colorectal cancer; numit și sindrom Lynch",
+          "sursa": "Bănescu 2015, pp. 98, 117 (PDF 104, 123) · banescu2015:c5:s5",
+          "glosa": "tumoră de colon moștenită, fără multe excrescențe",
+          "definitie": "Predispoziție moștenită la tumori maligne ale intestinului gros, fără numeroase excrescențe, prin defectul reparării împerecherilor greșite.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală a reparării ADN-ului",
+          "forma_lunga": "hereditary non-polyposis colorectal cancer (engl.)",
+          "sinonime": [
+            "sindromul Lynch",
+            "HNPCC"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ape1"
+        ],
+        null,
+        {
+          "id": "t:ape1",
+          "element": "APE1",
+          "tip": "notiune",
+          "sens": "Endonucleaza din BER care recunoaște situsul abazic și taie catena pe partea lui 5′.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1497,
+          "origine": "engl. apurinic/apyrimidinic endonuclease 1",
+          "sursa": "Bănescu 2015, p. 117 (PDF 123) · banescu2015:c5:s5",
+          "glosa": "taie catena la locul rămas gol",
+          "definitie": "Endonuclează care recunoaște locul din ADN rămas fără bază și taie catena lângă el.",
+          "clasa": "substanță endogenă",
+          "categorie": "enzimă care modifică macromolecule",
+          "forma_lunga": "apurinic/apyrimidinic endonuclease 1 (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:adn polimeraza beta"
+        ],
+        null,
+        {
+          "id": "t:adn polimeraza beta",
+          "element": "ADN polimeraza beta",
+          "tip": "notiune",
+          "sens": "ADN polimeraza din BER care îndepărtează restul de zahăr-fosfat rămas și inserează nucleotidul corect.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1498,
+          "sursa": "Bănescu 2015, p. 117 (PDF 123) · banescu2015:c5:s5",
+          "glosa": "enzima care umple golul în BER",
+          "definitie": "Enzimă de sinteză a ADN-ului care, în repararea prin excizia bazei, curăță capătul și inserează nucleotidul corect.",
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a reparării ADN-ului",
+          "forma_lunga": "DNA polymerase beta (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sindromul cockayne"
+        ],
+        null,
+        {
+          "id": "t:sindromul cockayne",
+          "element": "sindromul Cockayne",
+          "tip": "notiune",
+          "sens": "Boală rară prin defectul NER, cu sensibilitate la lumina soarelui.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1500,
+          "origine": "eponim: Edward Alfred Cockayne, medic englez (1936)",
+          "sursa": "Bănescu 2015, p. 119 (PDF 125) · banescu2015:c5:s5",
+          "glosa": "sensibilitate la soare, creștere slabă, afectare nervoasă",
+          "definitie": "Boală rară prin defectul reparării leziunilor ultraviolete, cu sensibilitate la soare, creștere deficitară și afectare neurologică, fără risc crescut de cancer cutanat.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală a reparării ADN-ului"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ruptura monocatenara"
+        ],
+        null,
+        {
+          "id": "t:ruptura monocatenara",
+          "element": "ruptură monocatenară",
+          "tip": "notiune",
+          "sens": "Întreruperea unei singure catene a ADN-ului, produsă mai ales de speciile reactive de oxigen; reparată de enzimele ultimelor etape ale BER.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1501,
+          "sursa": "Bănescu 2015, pp. 107, 119 (PDF 113, 125), figura 19 · banescu2015:c5:s5",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "modificare a ADN-ului",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ruptura bicatenara"
+        ],
+        null,
+        {
+          "id": "t:ruptura bicatenara",
+          "element": "ruptură bicatenară",
+          "tip": "notiune",
+          "sens": "Întreruperea ambelor catene ale ADN-ului, apărută spontan sau prin radiații ionizante.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1502,
+          "sursa": "Bănescu 2015, pp. 119–121 (PDF 125–127), figura 22 · banescu2015:c5:s5",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "modificare a ADN-ului",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:basc"
+        ],
+        null,
+        {
+          "id": "t:basc",
+          "element": "BASC",
+          "tip": "notiune",
+          "sens": "Complex de mai multe proteine care sesizează ruptura bicatenară; primul pas al reparării ei.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1503,
+          "origine": "engl. BRCA1-associated genome surveillance complex",
+          "sursa": "Bănescu 2015, p. 120 (PDF 126) · banescu2015:c5:s5",
+          "glosa": "complex care detectează ruperea ambelor catene",
+          "definitie": "Complex de proteine care sesizează ruperea ambelor catene ale ADN-ului și pornește repararea.",
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a reparării ADN-ului",
+          "forma_lunga": "BRCA1-associated genome surveillance complex (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:p53"
+        ],
+        null,
+        {
+          "id": "t:p53",
+          "element": "p53",
+          "tip": "notiune",
+          "sens": "Proteină care oprește ciclul celular când ADN-ul e lezat, ca să poată fi reparat; e reglată de MDM2.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1504,
+          "origine": "p = proteină + 53 = masa ei aparentă, aproximativ 53 kDa",
+          "sursa": "Bănescu 2015, p. 120 (PDF 126) · banescu2015:c5:s5",
+          "glosa": "proteină care oprește diviziunea la ADN lezat",
+          "definitie": "Proteină care oprește ciclul celular când ADN-ul e lezat, lăsând timp pentru reparare.",
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a reparării ADN-ului",
+          "forma_lunga": "protein 53 (engl.): proteină de aproximativ 53 kDa"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:punct de control al ciclului celular"
+        ],
+        null,
+        {
+          "id": "t:punct de control al ciclului celular",
+          "element": "punct de control al ciclului celular",
+          "tip": "notiune",
+          "sens": "Moment al ciclului celular în care celula se oprește dacă ADN-ul e lezat, ca să-l poată repara; după o ruptură bicatenară, oprirea trece prin MDM2 și p53.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1505,
+          "sursa": "Bănescu 2015, pp. 120–121 (PDF 126–127) · banescu2015:c5:s5",
+          "clasa": "proces normal",
+          "categorie": "succesiunea etapelor celulei",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:atm"
+        ],
+        null,
+        {
+          "id": "t:atm",
+          "element": "ATM",
+          "tip": "notiune",
+          "sens": "Genă a unei protein-kinaze care, după o ruptură bicatenară, activează proteinele de reparare (NBS1, BRCA1) sau oprește ciclul celular la punctul de control; mutată în ataxia-teleangiectazia. Lucrează împreună cu kinaza ATR.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1506,
+          "origine": "engl. ataxia telangiectasia mutated",
+          "sursa": "Bănescu 2015, pp. 120–121 (PDF 126–127) · banescu2015:c5:s5",
+          "glosa": "genă a kinazei care semnalează rupturile ADN",
+          "definitie": "Genă a unei protein-kinaze care, la ruperea ambelor catene, activează repararea sau oprește ciclul celular.",
+          "clasa": "material genetic",
+          "categorie": "Oncogenetică",
+          "forma_lunga": "ataxia telangiectasia mutated (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:recombinare omoloaga"
+        ],
+        null,
+        {
+          "id": "t:recombinare omoloaga",
+          "element": "recombinare omoloagă",
+          "tip": "notiune",
+          "sens": "Repararea rupturii bicatenare după o catenă intactă de pe cromatida soră sau de pe cromozomul omolog; e calea cea mai folosită și repară exact, fără erori. În ea lucrează BRCA1.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1507,
+          "sursa": "Bănescu 2015, pp. 120–121 (PDF 126–127), figura 22 · banescu2015:c5:s5",
+          "glosa": "reparare exactă după cromatida soră",
+          "definitie": "Repararea rupturii ambelor catene după o copie intactă de pe cromatida soră sau de pe perechea cromozomului, fără erori.",
+          "clasa": "proces normal",
+          "categorie": "mecanism de reparare a ADN-ului",
+          "nume_lexic": "recombinare omoloagă (repararea ADN)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:unirea neomoloaga a capetelor"
+        ],
+        null,
+        {
+          "id": "t:unirea neomoloaga a capetelor",
+          "element": "unirea neomoloagă a capetelor",
+          "tip": "notiune",
+          "sens": "Repararea rupturii bicatenare prin lipirea directă a capetelor rupte, fără model omolog; capetele se degradează puțin, deci pot rămâne mici inserții sau deleții.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1508,
+          "origine": "engl. non-homologous end joining (NHEJ)",
+          "sursa": "Bănescu 2015, pp. 120–121 (PDF 126–127), figura 22 · banescu2015:c5:s5",
+          "glosa": "lipire directă, fără model, a rupturii",
+          "definitie": "Repararea rupturii ambelor catene prin legarea directă a fragmentelor, fără copie model, cu posibile mici pierderi sau adaosuri.",
+          "clasa": "proces normal",
+          "categorie": "mecanism de reparare a ADN-ului",
+          "sinonime": [
+            "NHEJ"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:brca2"
+        ],
+        null,
+        {
+          "id": "t:brca2",
+          "element": "BRCA2",
+          "tip": "notiune",
+          "sens": "Genă de la 13q12 a cărei proteină participă la repararea rupturilor bicatenare prin recombinare omoloagă; mutațiile ei predispun la cancer de sân și ovarian.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1510,
+          "origine": "engl. breast cancer 2",
+          "sursa": "Bănescu 2015, p. 121 (PDF 127) · banescu2015:c5:s5",
+          "glosa": "genă de reparare ADN, de pe cromozomul 13",
+          "definitie": "Genă de pe cromozomul 13 a cărei proteină repară rupturile ambelor catene; mutată în cancerul mamar și ovarian ereditar.",
+          "clasa": "material genetic",
+          "categorie": "Oncogenetică",
+          "forma_lunga": "breast cancer 2 (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cancer de san ereditar"
+        ],
+        null,
+        {
+          "id": "t:cancer de san ereditar",
+          "element": "cancer de sân ereditar",
+          "tip": "notiune",
+          "sens": "Boală genetică frecventă care predispune la cancer mamar, adesea bilateral, și ovarian; produsă de mutațiile BRCA1 și BRCA2, gene ale reparării rupturilor bicatenare prin recombinare omoloagă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1511,
+          "sursa": "Bănescu 2015, p. 121 (PDF 127) · banescu2015:c5:s5",
+          "clasa": "boală și sindrom",
+          "categorie": "boală a reparării ADN-ului",
+          "lexic": false
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:anemia fanconi"
+        ],
+        null,
+        {
+          "id": "t:anemia fanconi",
+          "element": "anemia Fanconi",
+          "tip": "notiune",
+          "sens": "Boală a reparării rupturilor bicatenare cu hipostatură, malformații și insuficiență progresivă a măduvei osoase (pancitopenie); poate apărea leucemia acută mieloidă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1514,
+          "origine": "eponim: Guido Fanconi, pediatru elvețian (1927)",
+          "sursa": "Bănescu 2015, pp. 121–122 (PDF 127–128) · banescu2015:c5:s5",
+          "glosa": "insuficiența măduvei, cu malformații și statură mică",
+          "definitie": "Boală moștenită a reparării ADN-ului cu statură mică, malformații și pierderea progresivă a celulelor sangvine produse de măduvă.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală a reparării ADN-ului"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:endonucleaza ↔ exonucleaza"
+        ],
+        null,
+        {
+          "id": "c:endonucleaza ↔ exonucleaza",
+          "element": "endonuclează ↔ exonuclează",
+          "tip": "capcana",
+          "sens": "Endonucleaza taie catena în interior (în reparare, delimitează fragmentul). Exonucleaza scoate nucleotidele de la un capăt (degradează fragmentul tăiat).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1515,
+          "sursa": "Bănescu 2015, pp. 114–115 (PDF 120–121) · banescu2015:c5:s5"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:activitate de autocorectie ↔ mmr"
+        ],
+        null,
+        {
+          "id": "c:activitate de autocorectie ↔ mmr",
+          "element": "activitate de autocorecție ↔ MMR",
+          "tip": "capcana",
+          "sens": "Autocorecția o face ADN polimeraza însăși, pe loc, scoțând un singur nucleotid greșit. MMR e un sistem separat, care repară după replicare erorile scăpate, scoțând un fragment întreg.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1516,
+          "sursa": "Bănescu 2015, p. 115 (PDF 121) · banescu2015:c5:s5"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:mlh1 ↔ msh2"
+        ],
+        null,
+        {
+          "id": "c:mlh1 ↔ msh2",
+          "element": "MSH2 ↔ MLH1",
+          "tip": "capcana",
+          "sens": "MSH2 (cu MSH3, MSH6) recunoaște eroarea. MLH1 (cu PMS1, PMS2) o îndepărtează. În HNPCC sunt afectate ambele.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1517,
+          "sursa": "Bănescu 2015, pp. 116–117 (PDF 122–123) · banescu2015:c5:s5"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:ber ↔ ner"
+        ],
+        null,
+        {
+          "id": "c:ber ↔ ner",
+          "element": "BER ↔ NER",
+          "tip": "capcana",
+          "sens": "BER scoate o singură bază modificată de agenți endogeni (cu ADN-glicozilaza). NER scoate un fragment de 24–32 de nucleotide cu o leziune exogenă care deformează dublul helix (UV).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1518,
+          "sursa": "Bănescu 2015, pp. 117–118 (PDF 123–124), figura 21 · banescu2015:c5:s5"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:ruptura bicatenara ↔ ruptura monocatenara"
+        ],
+        null,
+        {
+          "id": "c:ruptura bicatenara ↔ ruptura monocatenara",
+          "element": "ruptură monocatenară ↔ ruptură bicatenară",
+          "tip": "capcana",
+          "sens": "Monocatenara (o catenă, de obicei prin stres oxidativ) se repară cu enzimele de la finalul BER. Bicatenara (ambele catene, de obicei prin radiații ionizante) se repară prin recombinare omoloagă sau prin unirea neomoloagă a capetelor.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1519,
+          "sursa": "Bănescu 2015, pp. 119–121 (PDF 125–127), figura 19 · banescu2015:c5:s5"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:recombinare omoloaga ↔ unirea neomoloaga a capetelor"
+        ],
+        null,
+        {
+          "id": "c:recombinare omoloaga ↔ unirea neomoloaga a capetelor",
+          "element": "recombinare omoloagă ↔ unirea neomoloagă a capetelor",
+          "tip": "capcana",
+          "sens": "Recombinarea omoloagă copiază după cromatida soră sau omolog și repară fără erori. Unirea neomoloagă lipește capetele fără model și poate lăsa mici inserții sau deleții.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1520,
+          "sursa": "Bănescu 2015, pp. 120–121 (PDF 126–127), figura 22 · banescu2015:c5:s5"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:recombinare omoloaga ↔ recombinare omologa nealelica (ron)"
+        ],
+        null,
+        {
+          "id": "c:recombinare omoloaga ↔ recombinare omologa nealelica (ron)",
+          "element": "recombinare omoloagă ↔ recombinare omologă nealelică (RON)",
+          "tip": "capcana",
+          "sens": "Recombinarea omoloagă e o cale de reparare a rupturilor bicatenare, exactă. RON e o eroare în meioză între secvențe asemănătoare din locuri diferite, care produce boli genomice.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1521,
+          "sursa": "Bănescu 2015, pp. 97, 120 (PDF 103, 126) · banescu2015:c5:s5"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:brca1 ↔ brca2"
+        ],
+        null,
+        {
+          "id": "c:brca1 ↔ brca2",
+          "element": "BRCA1 ↔ BRCA2",
+          "tip": "capcana",
+          "sens": "Ambele repară rupturile bicatenare prin recombinare omoloagă și dau cancer de sân ereditar; se deosebesc prin localizare: BRCA1 la 17q21, BRCA2 la 13q12.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1522,
+          "sursa": "Bănescu 2015, p. 121 (PDF 127) · banescu2015:c5:s5"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:sindromul bloom ↔ xeroderma pigmentosum (xp)"
+        ],
+        null,
+        {
+          "id": "c:sindromul bloom ↔ xeroderma pigmentosum (xp)",
+          "element": "xeroderma pigmentosum (XP) ↔ sindromul Bloom",
+          "tip": "capcana",
+          "sens": "Ambele au fotosensibilitate. XP e un defect al NER, cu leziuni cutanate și cancer de piele. Bloom e un defect al helicazei BLM, cu hipostatură armonică, imunodeficiență și instabilitate cromozomială.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#23",
+          "data": "2026-12-14",
+          "ordine": 1523,
+          "sursa": "Bănescu 2015, pp. 119, 121–122 (PDF 125, 127–128) · banescu2015:c5:s5"
+        }
+      ],
+      [
+        [
+          "loturi",
+          "Genetică medicală#23"
+        ],
+        null,
+        {
+          "materie": "Genetică medicală",
+          "nr": 23,
+          "data": "2026-12-13",
+          "creat": "2026-12-13T22:36:03",
+          "surse": "Bănescu 2015, cap. 5, pp. 84–121 (PDF 90–127)",
+          "presupune": ""
+        }
+      ]
+    ]
+  }
+}
