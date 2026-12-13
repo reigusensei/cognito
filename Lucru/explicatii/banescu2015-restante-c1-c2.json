@@ -1,0 +1,52 @@
+[
+  {
+    "id": "banescu2015-c1-g12",
+    "de_ce": "Cele două catene ale dublului helix sunt antiparalele: merg una lângă alta în sensuri opuse, astfel că în dreptul capătului 5′ al uneia stă capătul 3′ al celeilalte. De aici orientarea 5′→3′ a catenei sens și 3′→5′ a catenei antisens, iar cartea leagă antiparalelismul de împerecherea corectă purină-pirimidină și de respectarea legăturilor stereochimice (așezarea în spațiu a atomilor). Bazele azotate sunt hidrofobe (resping apa), de aceea stau în interior, perpendicular pe ax, iar lanțurile de dezoxiriboză și fosfat (axele fosfoglucidice) formează scheletul de la exterior. Cartea spune că antisensul este „polimerizat 3′→5′”: este orientarea catenei în helix, nu sensul sintezei, care merge numai 5′→3′.",
+    "capcana": "Catenele complementare nu sunt orientate la fel: dacă ai ales „ambele 5′→3′ în același sens”, ai confundat complementaritatea cu paralelismul. Cealaltă inversare posibilă este a locurilor: scheletul zahăr-fosfat stă la exterior, iar bazele în interior, nu invers."
+  },
+  {
+    "id": "banescu2015-c1-g32",
+    "de_ce": "Heterocromatina este cromatina care rămâne condensată și inactivă genetic. Cele două tipuri se deosebesc după cât de fixă este: cea constitutivă este aceeași în toate celulele și la toți indivizii speciei și ocupă regiuni stabile ale cromozomilor (centromer, telomere, cele două treimi distale ale cromozomului Y, sateliți, constricții secundare). Cea facultativă diferă de la un organism la altul, de la o celulă la alta sau de la o perioadă a vieții la alta, iar exemplul din carte este cromatina sexuală, adică un cromozom X inactivat.",
+    "capcana": "Faptul că fenomenul apare în toate celulele organismului feminin nu face din cromatina sexuală heterocromatină constitutivă: bărbații XY nu o au, iar de la o celulă la alta poate fi inactivat X-ul matern sau cel patern. „Identică la toți indivizii speciei” este trăsătura heterocromatinei constitutive, nu a celei facultative."
+  },
+  {
+    "id": "banescu2015-c1-g33",
+    "de_ce": "Cromocentrii sunt mase de cromatină condensată care se văd în nucleu în interfază (perioada dintre două diviziuni), iar cartea îi identifică drept cromatina sexuală. Aspectul nucleului diferă după cromozomii sexuali pe care îi are celula, de aceea se pot stabili numărul lor, sexul genetic (XX sau XY) și anomaliile numerice. Pentru corpusculul Barr, regula este că rămâne activ un singur X, iar fiecare X în plus se condensează.",
+    "capcana": "„Compensare de doză” nu înseamnă că ambii X lucrează și își împart sarcina, ci că unul dintre ei este inactivat, ca femeia să aibă în funcțiune o doză apropiată de a bărbatului. Cartea spune că inactivarea este totală (forma pentru examen); în literatură, unele gene de pe X-ul inactivat rămân active. Centromerele sunt într-adevăr heterocromatină, dar constitutivă, pe când cromatina sexuală este facultativă."
+  },
+  {
+    "id": "banescu2015-c1-g37",
+    "de_ce": "Fiecare nivel se obține prin împachetarea celui dinainte, așa că fibra se îngroașă: filamentul cu nucleozomi (10 nm) se răsucește în cromonemă (30 nm), cromonema se pliază în bucle laterale (300 nm), buclele se compactează în cromatidă (700 nm), iar cromozomul la compactare maximă, format din două cromatide, ajunge la 1400 nm. Cartea numește ultimul nivel „cromozom metacentric”; în literatură este cromozomul metafazic, iar „metacentric” descrie forma cromozomului după poziția centromerului.",
+    "capcana": "Variantele greșite mută câte un singur lucru. Buclele laterale nu pot veni înaintea cromonemei, pentru că sunt chiar cromonema pliată, iar cromatida nu poate veni înaintea buclelor, pentru că rezultă din compactarea lor. La diametre, nucleofilamentul are 10 nm și cromonema 30 nm, iar o singură cromatidă (700 nm) este mai subțire decât cromozomul întreg (1400 nm)."
+  },
+  {
+    "id": "banescu2015-c1-g38",
+    "de_ce": "Fiecare factor spune de câte ori se scurtează fibra față de nivelul imediat anterior, nu față de dublul helix liber, deci factorii se înmulțesc: 10 în filamentul cu nucleozomi, 10 × 5 = 50 în cromonemă, 50 × 10 = 500 în buclele laterale și 500 × 20 = 10.000 în cromatidă. Aceasta este valoarea pe care cartea o dă pentru cel mai înalt grad de compactare.",
+    "capcana": "Suma 45 tratează nivelurile ca pe niște scurtări independente, deși fiecare pliază o fibră deja compactată. Cei 20 ai cromatidei sunt față de fibra cu bucle laterale; față de dublul helix liber, cromatida este compactată de 10.000 de ori."
+  },
+  {
+    "id": "banescu2015-c1-g39",
+    "de_ce": "Cromonema (30 nm) se formează când filamentul cu nucleozomi se răsucește în solenoid (o spirală cu șase nucleozomi pe tur), cu ajutorul histonei H1; cartea o numește unitatea fundamentală de organizare a cromatinei în interfază. Următorul nivel, buclele laterale, apare prin plierea cromonemei în domenii de 10–100 kb (mii de baze), ținute de topoizomeraza II. Compactarea merge mai departe când celula intră în diviziune: cromatida se formează în profază, iar la sfârșit, în telofază, cromozomii se desfac din nou.",
+    "capcana": "Telofaza este capătul opus al diviziunii: atunci cromozomii se decondensează (se despiralizează). Nici condensarea maximă, nici formarea cromatidei nu au loc în telofază; cartea pune formarea cromatidei în profază."
+  },
+  {
+    "id": "banescu2015-c2-grila-11",
+    "de_ce": "Transcripția începe la situsul Inr, dar translația începe mai încolo, la codonul start. Porțiunea dintre ele, 5′UTR, se copiază în ARN fără să fie tradusă în proteină și ajută la stabilitatea ARNm și la inițierea translației; la limita ei cu secvența codantă se află o secvență consens (un motiv comun genelor) care include codonul start ATG, AUG în ARN. La capătul 5′ al ARNm se adaugă boneta, o guanină care îl apără de exonucleaza 5′, enzima care ar degrada ARN-ul pornind de la acel capăt.",
+    "capcana": "AUG este primul codon tradus și aduce metionină, dar metionina aceasta este de cele mai multe ori tăiată apoi din lanț, deci un polipeptid matur nu începe neapărat cu ea. Situsul de inițiere a transcripției nu este codonul start: unul marchează începutul ARN-ului, celălalt începutul proteinei, iar între ele se află 5′UTR."
+  },
+  {
+    "id": "banescu2015-c2-grila-17",
+    "de_ce": "ARN polimeraza nu se așază singură pe promotor. Mai întâi TBP, proteina care recunoaște cutia TATA (o secvență scurtă aflată la circa 25 pb în amonte de Inr), se leagă de ea; TBP atrage complexul de factori de transcripție și abia la final se fixează și se activează polimeraza.",
+    "capcana": "Polimeraza face sinteza, dar ajunge ultima și nu fără factori. Separarea catenelor cu adiția nucleotidelor este elongarea, iar boneta ține de maturarea unui ARN deja început. Factorul care recunoaște codonul STOP este trecut de carte la terminarea transcripției (ține minte pentru examen), deși în literatură el oprește translația; în niciun caz nu este un eveniment al inițierii."
+  },
+  {
+    "id": "banescu2015-c2-grila-20",
+    "de_ce": "Matisarea înseamnă scoaterea intronilor și lipirea exonilor, făcută de spliceozom, un agregat de ARN nuclear mic (cinci tipuri: U1, U2, U4, U5, U6) și peste 50 de proteine. El recunoaște capetele intronilor după secvențe foarte conservate (păstrate aproape neschimbate de la un intron la altul). Tăietura trebuie să fie exactă la nucleotid, pentru că ARNm se citește din trei în trei: o bază în plus sau în minus mută toate tripletele care urmează și schimbă proteina.",
+    "capcana": "La capete, ordinea este GU la începutul intronului (donor, 5′) și AG la sfârșit (acceptor, 3′); „5′AG și 3′GU” le inversează. Semnalele de tăiere recunoscute sunt ale intronilor, nu ale exonilor, iar dacă ar fi slab conservate, spliceozomul n-ar avea după ce să găsească locul exact."
+  },
+  {
+    "id": "banescu2015-c2-grila-42",
+    "de_ce": "GT de la începutul intronului este situsul donor, semnalul după care spliceozomul știe unde să taie; schimbat în AT, semnalul normal se pierde. Aparatul de matisare are atunci două ieșiri, ambele văzute aici: folosește o secvență asemănătoare din apropiere, ignorată în mod normal (situs criptic), aflată la 47 de nucleotide în intron, sau nu mai recunoaște exonul 3 și unește exonul 2 cu exonul 4. Cele 47 de nucleotide reținute nu se împart exact la trei, deci în secvența codantă decalează citirea codonilor din aval.",
+    "capcana": "Lipsa transcriptului normal nu dovedește homozigoția: a doua alelă poate fi deletată sau poate să nu dea un ARN detectabil, iar rezultatul ar arăta la fel. Sărirea exonului 3 nu cere un situs acceptor nou în acel exon, ci se explică prin pierderea donorului de la capătul lui; un acceptor nou în exon l-ar scurta, nu l-ar scoate cu totul."
+  }
+]
