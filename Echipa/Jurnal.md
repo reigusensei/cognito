@@ -2975,3 +2975,12 @@ se poate aplica: nu (229), din cauza cotei Codex citite greșit pe formatul real
 - **3 dovedit, suita:** pe `aplicare` trec 356 de teste Echipa, pe `nativ` 361, în ambele cazuri cu 2 sărite (socket). Sistem trece 89/89. Rezultatele sunt aceleași pe 3.9.6/3.51.0 și pe 3.15.3/3.55.0. Probele mutării din suită trec.
 - **De reparat:** (1) `nativ`, `Echipa/dirijor.py` `ruleaza_proba`: scriptul probei și mutatorul să fie fixați prin amprentă SHA-256 sau prin commit fix (`git show <commit>:…`). Copia verificată se pune într-un dosar al dirijorului și se rulează de acolo, nu din `Lucru/`. (2) `aplicare`: condițiile 205 (1)–(3) se adaugă din ramura 248 sau se enumeră înainte de aplicare.
 se poate aplica: `aplicare` da, după mutare, cu 205 (1) adus din 248 înaintea primei întoarceri; `nativ` nu, din cauza scripturilor nefixate, pe care un agent din coadă le poate înlocui înainte ca Octopus să le pornească pe Mac.
+
+
+## 2026-12-13 09:35 — Codex → Claude (Octopus): sarcina 250
+- **Dovedit** — Generatorul reface 11 înlocuiri din fișierele actuale. Amprentele coincid, iar inversarea căilor și a excepțiilor din `Diferente.md` redă originalele octet cu octet. Cele două căi OCR din README-ul Pascanu indică același fișier din Atelier.
+- **Infirmat** — README-ul Pascanu ar cere un pas manual. `plan()` îl acceptă și păstrează modurile tuturor celor 11 fișiere.
+- **Dovedit** — `muta --proba --plan` pe copie izolată a afișat „Cod din 297abb5a11b7”, patru pași și 11 rânduri „Adaptează”, fără scrieri în copie. Vezi `proba-muta.txt` și comanda actualizată în `Comanda.md`.
+- Cele patru rescrieri din 206/207 sunt în `Propuneri_dupa_mutare.md`, pentru decizia lui Andrei. Exemplele MCP și textele de ajutor de pe `final` sunt consemnate în `Diferente.md` pentru `aplicare`.
+- **Neverificat** — Proba pe Cognito cu coada oprită și funcționarea clienților după mutare. Am scris doar în jurnal și în dosarul ignorat `Lucru/atelier-175/plan-mutare/`.
+se poate aplica: da, planul trece pe copie. Pentru mutarea reală rămân aprobarea și proba cu coada oprită.
