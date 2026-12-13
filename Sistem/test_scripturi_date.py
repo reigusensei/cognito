@@ -1060,5 +1060,95 @@ class ProbeSectiuniDinCuprins(Baza):
         self.assertIn("Secțiunile din registru", pregateste.reguli_suplimentare())
 
 
+# ------------------------------------------------------------------ sarcina 304
+
+class ProbeLotRenumerotat(Baza):
+    """Două copii pornite din același registru deschid fiecare un lot nou al aceleiași materii."""
+
+    APIS = "registru_apis.json"
+
+    def setUp(self):
+        super().setUp()
+        import import_copie
+        self.import_copie = import_copie
+        self.tmp = self.tmp.resolve()
+        self.dosar = dosar_cognito(self.tmp / "Cognito")
+        (self.dosar / "Harta" / apis.NUME_HARTA).write_text("# Harta\n", encoding="utf-8")
+        subprocess.run([sys.executable, "-B", str(AICI / "registru.py"), "--dosar", str(self.dosar), "init"],
+                       check=True, capture_output=True)
+        lot = apis.lot_id("Probă", 1)
+        scrie_json(self.dosar / "Sistem" / self.APIS, {
+            "elemente": [{"id": "t:vechi", "element": "Vechi", "tip": "termen", "materie": "Probă", "sens": "Probă",
+                          "lot": lot, "ordine": 1}],
+            "loturi": {lot: {"materie": "Probă", "nr": 1, "surse": "Cartea, p. 1", "presupune": ""}}})
+
+    def lucrare(self, nume, termeni, surse="Cartea, p. 2", aparitie=False):
+        baza, lucru = self.tmp / f"baza-{nume}", self.tmp / f"lucru-{nume}"
+        lucru.mkdir()
+        self.import_copie.instantaneu(self.dosar, baza, lucru, [self.APIS])
+        reg = importa.citeste(lucru / self.APIS)
+        with contextlib.redirect_stdout(io.StringIO()):
+            detalii = apis.lot_nou(reg, "Probă", surse, "")
+        lot = apis.lot_id("Probă", detalii["nr"])
+        for i, t in enumerate(termeni, 1):
+            reg["elemente"].append({"id": f"t:{t}", "element": t, "tip": "termen", "materie": "Probă", "sens": "Probă",
+                                    "lot": lot, "ordine": i})
+        if aparitie:
+            vechi = next(e for e in reg["elemente"] if e["id"] == "t:vechi")
+            vechi["aparitii"] = [{"lot": lot, "ordine": len(termeni) + 1, "sursa": surse}]
+        apis.ordoneaza_registru(reg)
+        importa.scrie_atomic(lucru / self.APIS, importa.codifica(reg))
+        doc = self.import_copie.diferente_fisiere(baza, lucru, nume * 32, [self.APIS])
+        cale = self.tmp / f"diferenta-{nume}.json"
+        cale.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+        return cale
+
+    def importa(self, cale):
+        iesire = io.StringIO()
+        with contextlib.redirect_stdout(iesire):
+            self.assertTrue(self.import_copie.importa(self.dosar, cale))
+        return iesire.getvalue()
+
+    def verifica(self):
+        r = subprocess.run([sys.executable, "-B", str(AICI / "apis.py"), "--dosar", str(self.dosar), "verifica"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("Glosele trec controlul.", r.stdout)
+        return importa.citeste(self.dosar / "Sistem" / self.APIS)
+
+    def test_a_doua_copie_primeste_numarul_urmator(self):
+        a, b = self.lucrare("a", ["alfa"]), self.lucrare("b", ["beta", "gama"], surse="Cartea, p. 3", aparitie=True)
+        self.assertEqual(self.importa(a), "")
+        raport = self.importa(b)
+        self.assertIn("lotul Probă#2 din copie a devenit Probă#3", raport)
+        reg = self.verifica()
+        self.assertEqual(sorted(reg["loturi"]), ["Probă#1", "Probă#2", "Probă#3"])
+        self.assertEqual(reg["loturi"]["Probă#3"]["nr"], 3)
+        self.assertEqual(reg["loturi"]["Probă#3"]["surse"], "Cartea, p. 3")
+        dupa_id = {e["id"]: e for e in reg["elemente"]}
+        self.assertEqual(dupa_id["t:alfa"]["lot"], "Probă#2")
+        self.assertEqual((dupa_id["t:beta"]["lot"], dupa_id["t:gama"]["lot"]), ("Probă#3", "Probă#3"))
+        self.assertEqual([e["id"] for e in reg["elemente"]], ["t:vechi", "t:alfa", "t:beta", "t:gama"])
+        # Apariția adăugată termenului vechi de a doua copie indică lotul renumerotat.
+        self.assertEqual([x["lot"] for x in dupa_id["t:vechi"]["aparitii"]], ["Probă#3"])
+
+    def test_aparitiile_din_ambele_copii(self):
+        a, b = self.lucrare("a", ["alfa"], aparitie=True), self.lucrare("b", ["beta"], aparitie=True)
+        self.importa(a)
+        # Ambele copii adaugă o apariție aceluiași termen vechi: rămâne conflict, ca înainte.
+        with self.assertRaisesRegex(registru.Eroare, "Conflict"), contextlib.redirect_stdout(io.StringIO()):
+            self.import_copie.importa(self.dosar, b)
+        self.assertEqual(sorted(importa.citeste(self.dosar / "Sistem" / self.APIS)["loturi"]), ["Probă#1", "Probă#2"])
+
+    def test_lotul_identic_nu_se_dubleaza(self):
+        a, b = self.lucrare("a", ["alfa"], aparitie=True), self.lucrare("b", ["alfa"], aparitie=True)
+        self.importa(a)
+        inainte = (self.dosar / "Sistem" / self.APIS).read_bytes()
+        self.assertIn("era deja importat", self.importa(b))
+        self.verifica()
+        self.assertEqual((self.dosar / "Sistem" / self.APIS).read_bytes(), inainte)
+        self.assertFalse(self.import_copie.importa(self.dosar, b))
+
+
 if __name__ == "__main__":
     unittest.main()

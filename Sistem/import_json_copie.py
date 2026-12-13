@@ -189,7 +189,102 @@ def aseaza_pozitii(doc, curent, chei_schimbate):
             ultima = ordine
 
 
+def leaga_lotul(rand, lot):
+    return isinstance(rand, dict) and (rand.get("lot") == lot or any(
+        isinstance(a, dict) and a.get("lot") == lot for a in rand.get("aparitii") or []))
+
+
+def fara_ordine(element):
+    """Elementul fără pozițiile din lot, pe care importul le poate muta."""
+    copie = {k: v for k, v in element.items() if k != "ordine"}
+    if isinstance(copie.get("aparitii"), list):
+        copie["aparitii"] = [{k: v for k, v in a.items() if k != "ordine"} if isinstance(a, dict) else a
+                             for a in copie["aparitii"]]
+    return amprenta(copie)
+
+
+def lot_deja_importat(curent, delta, lot, nou):
+    """Lotul din real are aceeași sursă și exact elementele pe care diferența le leagă de lot."""
+    vechi = curent.get("loturi", {})[lot]
+    if any(vechi.get(k) != nou.get(k) for k in ("materie", "surse")):
+        return False
+    real = {e.get("id"): fara_ordine(e) for e in curent.get("elemente", []) if leaga_lotul(e, lot)}
+    propus = {cale[1]: fara_ordine(dupa) for cale, _, dupa in delta
+              if cale[:1] == ["elemente"] and len(cale) == 2 and leaga_lotul(dupa, lot)}
+    return bool(real) and real == propus
+
+
+def renumeroteaza_loturi(curent, delta):
+    """Loturile noi din diferență al căror număr a fost luat între timp în registrul real.
+
+    Un lot identic cu cel din real (aceeași sursă, aceleași elemente) e deja importat: rândurile lui ies din
+    diferență. Altfel, loturile noi ale materiei primesc, în ordine, numerele de după ultimul lot din real,
+    iar elementele din diferență care le numesc se rescriu la fel."""
+    if not isinstance(delta, list) or not all(isinstance(r, list) and len(r) == 3 for r in delta):
+        return delta, []
+    reale = curent.get("loturi", {})
+    noi = {}
+    for cale, inainte, dupa in delta:
+        if (isinstance(cale, list) and len(cale) == 2 and cale[0] == "loturi" and inainte is None
+                and isinstance(dupa, dict) and isinstance(dupa.get("materie"), str) and type(dupa.get("nr")) is int):
+            noi[cale[1]] = dupa
+    if not noi.keys() & reale.keys():
+        return delta, []
+    mesaje, scoase = [], set()
+    for lot in sorted(noi.keys() & reale.keys()):
+        if lot_deja_importat(curent, delta, lot, noi[lot]):
+            scoase.add(lot)
+            mesaje.append(f"lotul {lot} era deja importat, cu aceeași sursă și aceleași elemente; nu îl dublez")
+    if scoase:
+        # lot_deja_importat a cerut ca fiecare element legat de lot să fie, fără poziții, identic cu realul.
+        delta = [r for r in delta if not (
+            (r[0][:1] == ["loturi"] and r[0][1:] in [[l] for l in scoase])
+            or (r[0][:1] == ["elemente"] and any(leaga_lotul(r[2], l) for l in scoase)))]
+        for l in scoase:
+            del noi[l]
+    nume = {}
+    for materie in sorted({lot["materie"] for lot in noi.values()}):
+        ale_materiei = sorted((k for k, v in noi.items() if v["materie"] == materie), key=lambda k: noi[k]["nr"])
+        if not any(k in reale for k in ale_materiei):
+            continue
+        urmator = max([v["nr"] for v in reale.values() if v.get("materie") == materie and type(v.get("nr")) is int],
+                      default=0) + 1
+        for k in ale_materiei:
+            nume[k] = apis.lot_id(materie, urmator)
+            urmator += 1
+    nume = {k: v for k, v in nume.items() if k != v}
+    if not nume:
+        return delta, mesaje
+
+    def rescrie(rand):
+        if not isinstance(rand, dict):
+            return rand
+        rand = deepcopy(rand)
+        if rand.get("lot") in nume:
+            rand["lot"] = nume[rand["lot"]]
+        for a in rand.get("aparitii") or []:
+            if isinstance(a, dict) and a.get("lot") in nume:
+                a["lot"] = nume[a["lot"]]
+        return rand
+
+    rezultat = []
+    for cale, inainte, dupa in delta:
+        if cale[:1] == ["loturi"] and len(cale) == 2 and cale[1] in nume:
+            dupa = {**dupa, "nr": int(nume[cale[1]].rsplit("#", 1)[1])}
+            cale = ["loturi", nume[cale[1]]]
+        elif cale[:1] == ["elemente"]:
+            dupa = rescrie(dupa)
+        rezultat.append([cale, inainte, dupa])
+    mesaje.extend(f"lotul {k} din copie a devenit {v}, fiindcă numărul fusese luat între timp"
+                  for k, v in sorted(nume.items(), key=lambda p: p[1]))
+    return rezultat, mesaje
+
+
 def imbina(nume, curent, delta):
+    if nume == APIS:
+        delta, mesaje = renumeroteaza_loturi(curent, delta)
+        for m in mesaje:
+            print(f"Import Apis: {m}.")
     randuri = intrari(nume, curent)
     conflicte, vazute = [], set()
     for cale, inainte, dupa in delta:
