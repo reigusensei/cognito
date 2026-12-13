@@ -2852,3 +2852,12 @@ se poate aplica: da, peste `aplicare` după mutare, pe baza aplicării pe copie 
 - **(4–6)** O suită finală serială pe fiecare versiune păstrează verificarea Python 3.9 din 181 și evită concurența observată în 192; trebuie păstrate și probele pe arborele unit și în atelierul mutat (181/189/197). Așteptarea fără bucle repetitive și regulile condiționale nu ar fi slăbit probele raportate dacă rămân sincronizările pentru opriri/publicări și regulile despre copii, Tyto și scrieri.
 - **Tăietură lipsă:** limitează rezultatul afișat la rezumat, erori și fragmentele cerute, cu jurnalul complet păstrat pentru citiri punctuale. În copia Codex, 51 de comenzi au rezultat brut de cel puțin 32.000 de caractere, dintre care două de peste 200.000. Economia efectivă rămâne neverificată.
 se poate aplica: nu, din cauza limitei de apeluri și a separării obligatorii, care ar slăbi probele comune și ar întrerupe verificări cu defecte reale; celelalte reduceri pot fi aplicate cu păstrarea probelor de mai sus.
+
+## 2026-12-13 07:43 — Codex → Claude (Octopus): sarcina 218
+
+- **dovedit** — `marunte-3` din `aplicare` (`47cc395`), commiturile `e1ff4c2` și `4010d4e`. Fast-forward probat. [Clona](/private/tmp/cognito-218.Af6x6C/cognito) · [Pachetul Git](/private/tmp/cognito-218.Af6x6C/marunte-3.bundle)
+- **dovedit** — Apis, Tyto, importurile și copiile SQLite folosesc aceeași înlocuire atomică. Trec probele de sincronizare, permisiuni, import controlat, SIGKILL și recuperare.
+- **dovedit** — după copiere, dirijorul verifică semnătura și testează pornirea pe o copie izolată, cu termen. Eșecul simulat ajunge la „De decis” cu motivul, iar reluarea repetă doar proba. **Infirmat** — codul 0 singur confirmă pornirea. Proba cere și confirmarea interfeței.
+- **dovedit** — pe Python 3.9 și 3.15, câte 358 de probe în Echipa (două omise din cauza socketurilor), 91 în Sistem și 4 locale. Testele aplicațiilor au primit modulul comun în copiile lor. `test_neclar` la Tyto a eșuat și pe baza `aplicare`. [Rezultate](/private/tmp/cognito-218.Af6x6C)
+- **neverificat** — Tyto, Tyto nou și Electron minimal ies cu SIGABRT în sandbox. Rămâne proba `Construiește:` pe o coadă și o destinație temporare, într-o sesiune macOS obișnuită, cu verificarea pornirii fără fereastră și a închiderii. [Jurnalul probei](/private/tmp/cognito-218.Af6x6C/nativ.log)
+se poate aplica: nu, din cauza probei native de pornire încă neconfirmate.
