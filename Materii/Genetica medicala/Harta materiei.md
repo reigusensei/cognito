@@ -160,3 +160,15 @@ Când defectul e o enzimă lipsă, tratamentul țintește cauza: substituție, i
 77. Strategiile tratamentului etiopatogenic
 78. Tratamentul bolilor lizozomale: Gaucher, Fabry, mucopolizaharidoza I, Pompe — memorare
 Sursa: Pașcanu 2005, cap. XIII, p. 159–165 (PDF 162–168).
+
+### 19. Expresia genei (79–86)
+Informația din genă ajunge proteină în doi pași, transcripția și translația, iar celula reglează fiecare pas; de aici diferențierea celulară și o parte din bolile genetice.
+79. Dogma centrală și expresia informației genice
+80. Transcripția: ARN polimerazele, promotorul, inițierea, elongarea, terminarea
+81. Maturarea ARN-ului mesager: capul 5′, coada poli-A, matisarea constitutivă și alternativă
+82. Codul genetic: proprietățile
+83. Aparatul de translație: ARN-ul de transfer, ribozomul, ARN-ul mesager
+84. Translația: inițierea, elongarea, terminarea
+85. Reglarea expresiei: transcripțională, factorii de transcripție, excluzia alelică
+86. Reglarea posttranscripțională, translațională și posttranslațională
+Sursa: Bănescu 2015, cap. 2, p. 25–44 (PDF 31–50). Ramura a adăugat-o Octopus pe 13.12, din cuprinsul capitolului, ca datele capitolului să aibă modulele lor; s1–s2 (gena, structura ei) cad pe modulele 41–45.
