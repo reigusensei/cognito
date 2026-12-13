@@ -1,7 +1,7 @@
 [
   {
     "id": "banescu2015-c1-g01",
-    "de_ce": "Un dezoxiribonucleotid, adică unitatea din care se construiește ADN-ul, are trei componente legate covalent: o bază azotată (un inel care conține azot), un glucid cu cinci atomi de carbon și o grupare fosforică. În ADN glucidul este D-2-dezoxiriboza, care în poziția 2 nu are gruparea hidroxil pe care o are riboza.",
+    "de_ce": "Un dezoxiribonucleotid, unitatea din care se construiește ADN-ul, are trei componente legate covalent: o bază azotată, un glucid și o grupare fosforică. Baza azotată este o moleculă construită din heterocicluri cu azot (inele care conțin atomi de azot): două la purine (adenina și guanina), unul la pirimidine (timina și citozina). Glucidul ADN-ului este D-2-dezoxiriboza, o pentoză (glucid cu cinci atomi de carbon) căreia, în poziția 2, îi lipsește gruparea hidroxil pe care o are riboza.",
     "capcana": "Riboza și dezoxiriboza sunt amândouă pentoze și au nume apropiate, dar riboza este glucidul din ARN. Aminoacizii sunt unitățile proteinelor: ADN-ul codifică ordinea lor, dar nu îi conține."
   },
   {
@@ -17,7 +17,7 @@
   {
     "id": "banescu2015-c1-g04",
     "de_ce": "Gruparea fosfat este un rest al acidului ortofosforic: de aici vine caracterul de acid al ADN-ului și tot ea îi dă sarcini negative. O sarcină negativă se neutralizează cu una pozitivă, iar aceasta o aduc histonele, proteine bazice (alcaline) care se fixează pe ADN.",
-    "capcana": "Numele de baze azotate sugerează chimie acid-bază, dar aciditatea moleculei nu vine de la ele, ci de la fosfat. Proteinele acide au și ele sarcină negativă, așa că ar fi respinse de ADN și nu i-ar putea neutraliza sarcina."
+    "capcana": "Numele de baze azotate sugerează chimie acid-bază, dar aciditatea moleculei nu vine de la ele, ci de la fosfat. Cartea atribuie neutralizarea sarcinilor numai histonelor, proteine puternic alcaline fixate în incizura mică. Proteinele nehistonice, neutre sau acide, se leagă și ele de ADN, dar în incizura mare și cu rol de reglare a genelor, nu de neutralizare."
   },
   {
     "id": "banescu2015-c1-g05",
@@ -31,7 +31,7 @@
   },
   {
     "id": "banescu2015-c1-g07",
-    "de_ce": "ADN-ul păstrează informația genetică, iar acesta este rolul lui principal; el o și transmite și o exprimă. Cantitatea de ADN ține de specie: este aceeași la indivizii unei specii și în celulele lor somatice diploide (celulele corpului, cu două seturi de cromozomi), dar diferă de la o specie la alta.",
+    "de_ce": "Informația genetică este stocată în ordinea nucleotidelor de-a lungul catenei; acesta este rolul principal al ADN-ului, care o și transmite și o exprimă. Fiecare specie are un genom propriu, iar celulele somatice diploide (celulele corpului, cu două seturi de cromozomi) ale unui individ primesc toate același genom prin replicare și diviziune. De aceea cantitatea de ADN este aceeași la indivizii unei specii și în celulele lor somatice, dar diferă de la o specie la alta. Constanța se compară între celule aflate în aceeași etapă a ciclului: în faza S, când ADN-ul se replică, cantitatea dintr-o celulă se dublează temporar, fără ca celula să-și schimbe ploidia.",
     "capcana": "Faptul că toate speciile folosesc aceleași patru baze nu înseamnă că au și aceeași cantitate de ADN. Între specii diferă atât cantitatea, cât și secvența; constanța este valabilă în interiorul unei specii."
   },
   {
@@ -41,8 +41,8 @@
   },
   {
     "id": "banescu2015-c1-g09",
-    "de_ce": "Cele două catene se țin prin punți de hidrogen, legături electrostatice slabe, între baze complementare. Adenina și timina formează două, iar guanina și citozina trei. Fiind slabe, punțile permit desfacerea catenelor, de exemplu la replicare, fără ruperea axului fiecărei catene.",
-    "capcana": "Punțile de hidrogen nu sunt legături covalente; covalente sunt legăturile din interiorul catenei. Numerele se inversează ușor: perechea G–C este cea cu trei punți, iar perechea A–T cea cu două."
+    "de_ce": "Cele două catene se țin prin punți de hidrogen, legături electrostatice slabe între grupările bazelor care stau față în față. Guanina și citozina au trei astfel de grupări care se potrivesc, adenina și timina doar două, de aceea G–C formează trei punți, iar A–T două. Pentru că sunt slabe, punțile permit desfacerea catenelor, de exemplu la replicare, fără ruperea axului fiecărei catene.",
+    "capcana": "Punțile de hidrogen nu sunt legături covalente: covalente sunt legăturile fosfodiesterice din axul fiecărei catene. Cine inversează numerele se poate verifica prin temperatura de topire: cartea spune că mai multe perechi G–C ridică temperatura la care se desfac catenele, deci G–C este perechea legată mai puternic, cu trei punți, iar A–T cea cu două."
   },
   {
     "id": "banescu2015-c1-g10",
@@ -51,7 +51,7 @@
   },
   {
     "id": "banescu2015-c1-g11",
-    "de_ce": "Watson și Crick au pornit de la studii de difracție cu raze X și au propus două catene unite prin baze complementare. Ele sunt înfășurate plectonemic, adică împletite una în jurul celeilalte și în jurul unui ax imaginar, într-un dublu helix orientat spre dreapta. Acest model corespunde formei B.",
+    "de_ce": "Difracția cu raze X le-a arătat lui Watson și Crick că molecula are o organizare regulată, elicoidală. Din ea au dedus un dublu helix în care cele două catene sunt ținute împreună prin bazele lor: o purină de pe o catenă se împerechează cu o pirimidină de pe cealaltă, prin punți de hidrogen. Catenele sunt înfășurate plectonemic, adică împletite una în jurul celeilalte și împreună în jurul unui ax imaginar, iar helixul se răsucește spre dreapta. Acest model corespunde formei B.",
     "capcana": "Orientarea spre stânga este semnul distinctiv al formei Z, o altă conformație a ADN-ului. Modelul din 1953 este dextrogir (spre dreapta) și nu descrie forma Z."
   },
   {
@@ -61,17 +61,17 @@
   },
   {
     "id": "banescu2015-c1-g14",
-    "de_ce": "Incizurile sunt cele două șanțuri, unul larg și unul îngust, care rămân pe suprafața dublului helix. În cea mare se fixează proteinele care reglează activitatea genelor, iar în cea mică histonele, care stabilizează molecula și au rol mai ales structural. Cartea spune că proteinele reglatoare din incizura mare controlează transcripția și translația; în literatură ele reglează transcripția, translația având loc pe ARN mesager, nu pe ADN.",
+    "de_ce": "Incizurile sunt cele două șanțuri, unul larg și unul îngust, care rămân pe suprafața dublului helix. În incizura mare marginile perechilor de baze sunt mai expuse, așa că proteinele care reglează activitatea genelor pot recunoaște o anumită secvență fără să desfacă helixul. În incizura mică se fixează histonele, proteine puternic alcaline care neutralizează sarcinile negative ale fosfatului și astfel stabilizează molecula. Cartea spune că proteinele din incizura mare reglează transcripția și translația; în literatură ele reglează transcripția, translația având loc pe ARN mesager, nu pe ADN.",
     "capcana": "Confuzia obișnuită este inversarea locurilor: histonele merg în incizura mică, iar proteinele nehistonice reglatoare în cea mare. Neutralizarea sarcinilor acide este rolul histonelor, nu al nehistonicelor. Incizura mare nu este rezervată histonelor."
   },
   {
     "id": "banescu2015-c1-g15",
-    "de_ce": "Toate conformațiile sunt duble elice și diferă prin formă. A, C, D și E se răsucesc spre dreapta, ca B; numai Z se răsucește spre stânga. Față de B, forma A este mai groasă și mai scurtă, iar C, D și E sunt mai subțiri și mai lungi. Forma B poate trece în A sau Z și poate reveni.",
+    "de_ce": "Toate conformațiile descrise în carte (A, B, C, D, E și Z) sunt duble elice și diferă prin pas, diametru și lungime. A, C, D și E se răsucesc spre dreapta, ca B; dintre ele, numai Z se răsucește spre stânga. Față de B, forma A este mai groasă și mai scurtă, iar C, D și E sunt mai subțiri și mai lungi. Forma B poate trece în A sau Z și poate reveni.",
     "capcana": "Orientarea spre stânga aparține numai formei Z, nu tuturor formelor diferite de B. Trecerea în A sau Z este o schimbare de conformație, fără modificarea secvenței, și de aceea este reversibilă."
   },
   {
     "id": "banescu2015-c1-g16",
-    "de_ce": "Bazele azotate absorb radiația ultravioletă, cu risc maxim de leziune la 260 nm. Energia absorbită poate lega covalent două pirimidine vecine din aceeași catenă, formând un dimer, tipic de timină, care deformează ADN-ul. Leziunea este reparată prin NER (repararea prin excizie de nucleotide): se scoate porțiunea afectată și se sintetizează din nou.",
+    "de_ce": "Bazele azotate absorb radiația ultravioletă, cu risc maxim de leziune la 260 nm. Energia absorbită poate lega covalent două pirimidine vecine din aceeași catenă; pirimidinele sunt bazele cu un singur inel, timina și citozina. Rezultă un dimer, tipic de timină, care deformează ADN-ul. Leziunea este reparată prin NER (repararea prin excizie de nucleotide): se scoate porțiunea afectată și se sintetizează din nou.",
     "capcana": "Dimerul de timină nu se formează între catenele opuse și nici prin punți de hidrogen. Este o legătură covalentă intracatenară, între două baze alăturate. Punțile de hidrogen sunt legăturile normale dintre catene."
   },
   {
@@ -86,13 +86,13 @@
   },
   {
     "id": "banescu2015-c1-g19",
-    "de_ce": "Renaturarea este reunirea a două monocatene ale căror baze se potrivesc. Când cele două au origini diferite, procesul se numește hibridizare și poate da molecule ADN-ADN, ADN-ARN sau ARN-ARN. După carte, desfășurarea depinde doar de gradul de complementaritate, nu de sursa catenelor; în laborator contează și temperatura, concentrația de săruri și cea de ADN.",
-    "capcana": "Catenele nu trebuie să provină din aceeași moleculă: este de ajuns să fie complementare. Hibridul nu este obligatoriu ADN-ADN. Sursa diferită nu face stabilitatea independentă de potrivire: cu cât sunt mai multe baze complementare, cu atât hibridul este mai stabil."
+    "de_ce": "Renaturarea este reunirea a două monocatene ale căror baze se potrivesc. Când cele două au origini diferite, procesul se numește hibridizare și poate da molecule ADN-ADN, ADN-ARN sau ARN-ARN. După carte, desfășurarea renaturării depinde doar de gradul de complementaritate, nu de sursa catenelor, iar stabilitatea hibridului crește cu numărul de baze care se potrivesc. Pentru examen se reține forma cărții; în literatură, reasocierea depinde și de temperatură, de concentrația de săruri și de cea de ADN.",
+    "capcana": "Sursa catenelor nu este criteriul: două monocatene din molecule diferite se pot reuni dacă bazele lor se potrivesc. Hibridul nu este obligatoriu ADN-ADN. Originea diferită nu face stabilitatea independentă de potrivire: cu cât sunt mai multe baze complementare, cu atât hibridul este mai stabil."
   },
   {
     "id": "banescu2015-c1-g20",
-    "de_ce": "Ordinea urmează ce are nevoie fiecare etapă de la cea dinainte. Întâi se desfac catenele parentale și apare furca de replicare, o structură în formă de Y; abia pe monocatene poate începe inițierea. Urmează elongarea, adică prelungirea catenei noi în sens 5'→3', apoi terminarea și, la sfârșit, alăturarea catenelor.",
-    "capcana": "Furca nu apare după inițiere, pentru că matrița trebuie să fie deja desfăcută. Elongarea nu se face niciodată 3'→5'. Alăturarea catenelor nu precede terminarea: este ultima etapă din lista cărții."
+    "de_ce": "Ordinea urmează ce are nevoie fiecare etapă de la cea dinainte. Întâi se separă catenele parentale și apare furca de replicare, o structură în formă de Y; abia pe aceste monocatene poate începe inițierea, adică pornirea unei catene noi: primaza face o amorsă scurtă de ARN, pentru că ADN polimeraza nu poate începe singură o catenă. Urmează elongarea: polimeraza adaugă nucleotide la capătul 3′ al amorsei, deci catena crește în sens 5′→3′. Terminarea are loc când bucla de replicare întâlnește buclele vecine, iar alăturarea catenelor încheie lista, după ce sinteza s-a oprit.",
+    "capcana": "Furca nu apare după inițiere, pentru că matrița trebuie să fie deja desfăcută. Elongarea nu poate veni înaintea inițierii: polimeraza doar prelungește o catenă deja începută de amorsă. Elongarea nu se face niciodată 3′→5′. Alăturarea catenelor nu precede terminarea, pentru că are loc abia după ce sinteza s-a oprit."
   },
   {
     "id": "banescu2015-c1-g21",
@@ -101,23 +101,23 @@
   },
   {
     "id": "banescu2015-c1-g22",
-    "de_ce": "ADN polimeraza prelungește catena numai în sens 5'→3', iar cele două catene matriță sunt antiparalele. De aceea catena nouă numită directoare se sintetizează în sensul în care se deschide furca, pe când cealaltă, în întârziere, trebuie făcută în sens opus, pe bucăți de aproximativ 200 de nucleotide, fragmentele Okazaki.",
+    "de_ce": "ADN polimeraza prelungește catena numai în sens 5′→3′, iar cele două catene matriță sunt antiparalele: una merge 5′→3′, cealaltă 3′→5′ în aceeași direcție. De aceea catena nouă numită directoare se sintetizează continuu, în sensul în care se deschide furca, pe când cealaltă, în întârziere, trebuie făcută în sens opus, pe bucăți de aproximativ 200 de nucleotide, fragmentele Okazaki.",
     "capcana": "„În întârziere” nu înseamnă sinteză în sens 3'→5': fiecare fragment este făcut tot 5'→3', iar catena nu este continuă. Semidiscontinuu (o catenă continuă, cealaltă în fragmente) se confundă cu semiconservativ (fiecare moleculă fiică păstrează o catenă veche)."
   },
   {
     "id": "banescu2015-c1-g23",
     "de_ce": "Asincron înseamnă că nu toate regiunile genomului se replică în același moment al fazei S, faza ciclului celular în care se copiază ADN-ul. Eucromatina, slab condensată și activă, se replică la început, iar heterocromatina, înalt condensată, la sfârșit.",
-    "capcana": "Pornirea din mai multe origini este caracterul multicentric, chiar dacă sună ca o descriere a timpului replicării. Sinteza continuă pe o catenă și în fragmente pe cealaltă este caracterul semidiscontinuu. Ordinea nu se inversează: heterocromatina este cea târzie, iar un replicon se replică o singură dată pe ciclu."
+    "capcana": "Pornirea din mai multe origini este caracterul multicentric, chiar dacă sună ca o descriere a timpului replicării. Sinteza continuă pe o catenă și în fragmente pe cealaltă este caracterul semidiscontinuu. Ordinea nu se inversează: heterocromatina este cea târzie. Asincronismul înseamnă că regiuni diferite se copiază la momente diferite, nu că aceeași regiune se copiază de două ori: fiecare replicon se replică o singură dată pe ciclu."
   },
   {
     "id": "banescu2015-c1-g24",
-    "de_ce": "Replicarea pornește din aproximativ 30.000 de origini răspândite pe toată lungimea cromozomilor. De la fiecare, o buclă de replicare (replicon) crește în ambele sensuri până le întâlnește pe cele vecine. Munca fiind împărțită, durează 6–8 ore, față de aproximativ 500 de ore dacă un cromozom s-ar copia de la un capăt la celălalt.",
+    "de_ce": "După carte, genomul uman are aproximativ 30.000 de origini ale replicării, răspândite pe toată lungimea cromozomilor. De la fiecare origine, o buclă de replicare (replicon) crește în ambele sensuri până le întâlnește pe cele vecine. Fiindcă multe porțiuni se copiază în același timp, replicarea durează 6–8 ore, față de aproximativ 500 de ore dacă un cromozom s-ar copia de la un capăt la celălalt.",
     "capcana": "Originile de replicare nu se confundă cu centromerul, regiunea unică de unde cromozomul este tras în diviziune. Dacă originile ar fi strânse într-un singur loc, avantajul replicării multicentrice s-ar pierde."
   },
   {
     "id": "banescu2015-c1-g25",
-    "de_ce": "Sintezomul este complexul de proteine și enzime care face replicarea, fiecare cu o sarcină. Helicazele desfac catenele rupând punțile de hidrogen, proteinele SSB (care se leagă de ADN monocatenar) le țin despărțite, primaza face amorsele de ARN, iar ligaza unește fragmentele de ADN nou sintetizate.",
-    "capcana": "Ligaza și primaza se confundă pentru că amândouă intervin la fragmentele de pe catena în întârziere. Primaza le începe, sintetizând amorsa de ARN, iar ligaza le leagă la sfârșit și nu sintetizează amorse."
+    "de_ce": "Sintezomul este complexul de proteine și enzime care face replicarea, fiecare cu o sarcină. Helicazele desfac catenele rupând punțile de hidrogen. Proteinele SSB (care se leagă de ADN monocatenar) le țin despărțite, astfel încât matrițele să nu se reîmperecheze sau să se recombine înainte de a fi copiate. Primaza face amorsele de ARN, fragmente scurte care dau polimerazei capătul 3′ de la care poate adăuga nucleotide, iar ligaza unește fragmentele de ADN nou sintetizate.",
+    "capcana": "Ligaza și primaza se confundă pentru că amândouă intervin la fragmentele de pe catena în întârziere. Primaza începe fiecare fragment, sintetizând amorsa de ARN, iar ligaza le leagă la sfârșit și nu sintetizează amorse."
   },
   {
     "id": "banescu2015-c1-g26",
@@ -141,18 +141,18 @@
   },
   {
     "id": "banescu2015-c1-g30",
-    "de_ce": "Proteinele nehistonice sunt tot ce se asociază ADN-ului în afara histonelor: puține în nucleu, dar de tipuri diferite (heterogene), neutre sau acide. Cele mai multe se fixează în incizura mare și reglează specific activitatea genelor, iar un grup restrâns are rol structural, în matricea cromozomului (scheletul lui proteic).",
-    "capcana": "Incizura mică și neutralizarea sarcinilor acide aparțin histonelor, care sunt alcaline. O proteină neutră sau acidă nu poate neutraliza sarcinile negative ale ADN-ului."
+    "de_ce": "Proteinele nehistonice sunt proteinele asociate ADN-ului în afara histonelor: puține în nucleu, dar de tipuri diferite (heterogene), neutre sau acide. Rolul lor funcțional îl îndeplinesc fixându-se în incizura mare, unde reglează specific activitatea genelor, iar un grup restrâns are rol structural, în matricea cromozomului (scheletul lui proteic).",
+    "capcana": "Fixarea în incizura mică și neutralizarea sarcinilor acide ale ADN-ului sunt descrise în carte pentru histone, proteine puternic alcaline. Proteinele nehistonice, neutre sau acide, se leagă și ele de ADN, dar în incizura mare și pentru reglarea genelor."
   },
   {
     "id": "banescu2015-c1-g31",
-    "de_ce": "Heterocromatina este cromatina înalt condensată și inactivă genetic. Se replică târziu, este bogată în ADN repetitiv, iar în ea predomină perechile A–T și histonele. Are roluri de susținere: stabilizează centromerul și telomerele (capetele cromozomului), participă în meioză și modulează diferențierea celulară.",
+    "de_ce": "Heterocromatina este cromatina înalt condensată și inactivă genetic. Se replică târziu, este bogată în ADN repetitiv, iar în ea predomină perechile A–T și histonele. Rolurile ei decurg din locul în care se află: heterocromatina constitutivă stă chiar la centromer și la telomere (capetele cromozomului), de aceea le stabilizează. Cartea îi mai atribuie participarea în meioză și modularea diferențierii celulare.",
     "capcana": "Replicarea precoce, perechile G–C, proteinele nehistonice și transcripția activă formează profilul eucromatinei. Se rețin în pereche: eucromatina este laxă și activă, heterocromatina compactă și inactivă."
   },
   {
     "id": "banescu2015-c1-g34",
-    "de_ce": "La femeie, în fiecare celulă este inactivat unul dintre cei doi cromozomi X (ipoteza Lyon). Alegerea se face în perioada embrionară, la întâmplare și independent în fiecare celulă, iar apoi este definitivă: celulele descendente o moștenesc. O heterozigotă (cu o copie normală și una mutantă) are deci grupuri de celule care folosesc X-ul normal și grupuri care folosesc X-ul mutant, adică un mozaic.",
-    "capcana": "Lipsa enzimei nu arată că X-ul normal s-a pierdut: el este în celulă, dar inactivat. Nici nu sunt ambii X activi câte puțin în fiecare celulă, caz în care toate celulele ar arăta la fel, nu pe grupuri distincte."
+    "de_ce": "La femeie, în fiecare celulă este inactivat unul dintre cei doi cromozomi X (ipoteza Lyon). Alegerea se face în perioada embrionară, la întâmplare și independent în fiecare celulă, iar apoi este definitivă: celulele descendente moștenesc același X inactiv. O heterozigotă (cu o copie normală și una mutantă) are deci grupuri de celule care folosesc X-ul normal și grupuri care folosesc X-ul mutant, adică un mozaic. Pentru examen se reține forma cărții; în literatură, inactivarea este stabilă în celulele somatice, dar în linia germinală X-ul inactiv se reactivează.",
+    "capcana": "Lipsa enzimei nu arată că X-ul normal s-a pierdut: el este în celulă, dar inactivat. Dacă ambii X ar fi activi câte puțin în fiecare celulă, fiecare celulă ar avea și copia normală și ar produce enzima, deci nu ar exista grupuri care să nu o exprime deloc."
   },
   {
     "id": "banescu2015-c1-g35",

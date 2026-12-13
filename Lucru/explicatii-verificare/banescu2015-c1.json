@@ -1,0 +1,250 @@
+[
+  {
+    "id": "banescu2015-c1-g01",
+    "trece": false,
+    "pica": [
+      1,
+      3
+    ],
+    "motiv": "Definiția bazei azotate ca «un inel» o reduce la un singur inel. La p. 5, adenina și guanina au câte două heterocicluri, iar timina și citozina câte unul. Termenul decisiv este astfel explicat greșit."
+  },
+  {
+    "id": "banescu2015-c1-g02",
+    "trece": true,
+    "pica": [],
+    "motiv": "Numărul de inele este criteriul de clasificare. Locul de legare al bazei este deosebit de cel al fosfatului, iar partea variabilă de componentele recurente (pp. 5–6)."
+  },
+  {
+    "id": "banescu2015-c1-g03",
+    "trece": true,
+    "pica": [],
+    "motiv": "Prezența fosfatului la 5′ explică distincția nucleozid–nucleotid. Hidroxilul de la 3′ este pus în contextul legării nucleotidelor vecine (pp. 5–6)."
+  },
+  {
+    "id": "banescu2015-c1-g04",
+    "trece": false,
+    "pica": [
+      1,
+      4,
+      6
+    ],
+    "motiv": "La p. 6, neutralizarea este atribuită histonelor bazice. Capcana transformă asta în regula că proteinele acide ar fi respinse de ADN, deși p. 13 descrie fixarea proteinelor nehistonice neutre sau acide. Sarcina netă nu stabilește singură legarea. Studentul ar reține o regulă greșită când exclude proteinele acide din rolul histonelor."
+  },
+  {
+    "id": "banescu2015-c1-g05",
+    "trece": true,
+    "pica": [],
+    "motiv": "Construcția axului din fosfat și dezoxiriboză explică pozițiile 3′ și 5′. Rolul C1′ și punțile dintre catene sunt delimitate clar (pp. 6–7)."
+  },
+  {
+    "id": "banescu2015-c1-g06",
+    "trece": true,
+    "pica": [],
+    "motiv": "Leagă polaritatea de cele două capete chimic diferite și arată de la care capăt începe citirea convențională a secvenței (pp. 6–7)."
+  },
+  {
+    "id": "banescu2015-c1-g07",
+    "trece": false,
+    "pica": [
+      1,
+      2,
+      6
+    ],
+    "motiv": "Reia ca regulă absolută constanța din p. 5, deși conținutul celular de ADN se dublează în faza S, fără schimbarea ploidiei. «De ce» repetă cheia despre cantitate și stocare, fără să explice ce se compară la aceeași ploidie și în aceeași fază sau cum păstrează secvența informația. Studentul poate rămâne cu ideea că diploidia fixează cantitatea de ADN."
+  },
+  {
+    "id": "banescu2015-c1-g08",
+    "trece": true,
+    "pica": [],
+    "motiv": "Transformă raportul dat în fracții din total, apoi folosește împerecherea bazelor pentru procentele individuale și egalitatea purine–pirimidine (p. 7)."
+  },
+  {
+    "id": "banescu2015-c1-g09",
+    "trece": false,
+    "pica": [
+      2,
+      4,
+      6
+    ],
+    "motiv": "Explică de ce se pot despărți catenele, dar pentru cele două asocieri corecte repetă numărul de punți. «Se inversează ușor» nu arată ce deosebește perechile sau de ce grupările lor permit două, respectiv trei punți. Studentul care a inversat valorile primește cheia din nou."
+  },
+  {
+    "id": "banescu2015-c1-g10",
+    "trece": true,
+    "pica": [],
+    "motiv": "Aplică separat împerecherea și orientarea antiparalelă și arată aceeași catenă scrisă în ambele sensuri. Tratează identitatea, orientarea și substituția cu uracil (pp. 5, 7–8)."
+  },
+  {
+    "id": "banescu2015-c1-g11",
+    "trece": false,
+    "pica": [
+      2
+    ],
+    "motiv": "Explică termenul «plectonemic» și deosebește forma B de Z. Pentru celelalte afirmații corecte reia însă descrierea modelului, fără să lege datele de difracție de geometria elicoidală ori complementaritatea de modul în care sunt ținute împreună catenele."
+  },
+  {
+    "id": "banescu2015-c1-g13",
+    "trece": true,
+    "pica": [],
+    "motiv": "Cifrele și unitățile corespund scanului de la p. 8. Lățimea și avansul axial de la un tur sunt mărimi distincte, iar unghiul dintre perechi este legat de turul complet."
+  },
+  {
+    "id": "banescu2015-c1-g14",
+    "trece": false,
+    "pica": [
+      2
+    ],
+    "motiv": "Definește șanțurile și semnalează diferența privind translația. Pentru asocierile din cheie, «De ce» repetă localizarea și rolurile, fără criteriul care leagă incizura mare de recunoașterea secvenței și histonele de stabilizarea ADN-ului."
+  },
+  {
+    "id": "banescu2015-c1-g15",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "«Toate conformațiile» și «numai Z» sunt formulate universal. Pp. 8–9 compară formele elicoidale enumerate în capitol (A, B, C, D, E și Z). În această comparație, orientările și reversibilitatea sunt corect redate."
+  },
+  {
+    "id": "banescu2015-c1-g16",
+    "trece": false,
+    "pica": [
+      3
+    ],
+    "motiv": "Explică dimerul și NER, dar «pirimidine» rămâne nedefinit. Exemplul cu timină nu spune că și citozina intră în această clasă, de care depinde alegerea variantei despre bazele vecine."
+  },
+  {
+    "id": "banescu2015-c1-g17",
+    "trece": true,
+    "pica": [],
+    "motiv": "Aplică pragul de 50% la datele din enunț și leagă diferența dintre probe de ponderea perechilor G–C în condițiile date. Exclude inferența despre numărul de gene (pp. 7, 9)."
+  },
+  {
+    "id": "banescu2015-c1-g18",
+    "trece": true,
+    "pica": [],
+    "motiv": "Deosebește separarea catenelor de fragmentarea axului și de reasocierea ulterioară. Încălzirea și desfacerea naturală sunt ilustrate distinct (pp. 7, 9–10)."
+  },
+  {
+    "id": "banescu2015-c1-g19",
+    "trece": false,
+    "pica": [
+      1,
+      4,
+      6
+    ],
+    "motiv": "Capcana prezintă complementaritatea drept suficientă, deși «De ce» nuanțează corect formularea de la p. 10 prin condițiile de temperatură, salinitate și concentrație. Pentru confuzia despre sursă, criteriul este compatibilitatea secvențelor, iar formularea absolută lasă studentului două reguli incompatibile."
+  },
+  {
+    "id": "banescu2015-c1-g20",
+    "trece": false,
+    "pica": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "motiv": "Explică de ce matrița trebuie desfăcută, dar nu spune ce inițiază sinteza, ce se alătură și cum se deosebește această alăturare de terminare în lista de la p. 10. Omite distractorul care pune elongarea înaintea inițierii. Pentru ultima inversare, studentul primește doar poziția din listă."
+  },
+  {
+    "id": "banescu2015-c1-g21",
+    "trece": true,
+    "pica": [],
+    "motiv": "Urmărește cele două catene grele intacte prin ambele runde și arată ce rezultate ar presupune păstrarea moleculei întregi sau amestecarea marcajului în segmente (pp. 10–11)."
+  },
+  {
+    "id": "banescu2015-c1-g22",
+    "trece": false,
+    "pica": [
+      3
+    ],
+    "motiv": "Direcția polimerazei și deplasarea furcii explică apariția fragmentelor. Termenul decisiv «antiparalele» apare însă fără să se spună că matrițele sunt orientate cu capetele 5′ și 3′ în sensuri opuse."
+  },
+  {
+    "id": "banescu2015-c1-g23",
+    "trece": false,
+    "pica": [
+      4
+    ],
+    "motiv": "Deosebește când începe copierea unei regiuni de locul și modul sintezei. Pentru distractorul cu repliconul copiat de două ori, capcana doar afirmă numărul corect, fără să deosebească momentele diferite între regiuni de repetarea copierii aceleiași regiuni."
+  },
+  {
+    "id": "banescu2015-c1-g24",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "P. 11 dă aproximativ 30.000 de origini în genomul uman. «Replicarea pornește din aproximativ 30.000» transformă inventarul citat în numărul de origini efectiv folosite. Activarea este selectivă. Valorile de 6–8 și aproximativ 500 de ore și comparația în paralel sunt cele din carte."
+  },
+  {
+    "id": "banescu2015-c1-g25",
+    "trece": false,
+    "pica": [
+      2,
+      3
+    ],
+    "motiv": "Distincția dintre primază și ligază rezolvă capcana. Pentru varianta cu SSB, explicația arată ce se leagă și ce rămâne separat, dar omite consecința despre recombinarea matrițelor. Capcana spune că primaza începe fragmentele, dar nu definește amorsa ca fragmentul scurt de ARN care oferă polimerazei un capăt 3′-OH."
+  },
+  {
+    "id": "banescu2015-c1-g26",
+    "trece": true,
+    "pica": [],
+    "motiv": "Necesitatea unui capăt 3′-OH explică rolul și caracterul temporar al amorsei de ARN. Indică sensul sintezei și locul de adăugare a nucleotidelor (pp. 11–12)."
+  },
+  {
+    "id": "banescu2015-c1-g27",
+    "trece": true,
+    "pica": [],
+    "motiv": "Separă enzimele după legăturile asupra cărora acționează, explică refacerea axului și distinge formularea cărții despre origine de poziția față de furcă. Clasificarea topoizomerazei II este conformă cu p. 16 (pp. 12, 16)."
+  },
+  {
+    "id": "banescu2015-c1-g28",
+    "trece": true,
+    "pica": [],
+    "motiv": "Leagă caracterul bazic de afinitatea histonelor pentru ADN, precizează excepția H1 și delimitează afirmația despre localizare din carte de existența histonelor la arhee (pp. 12–13)."
+  },
+  {
+    "id": "banescu2015-c1-g29",
+    "trece": true,
+    "pica": [],
+    "motiv": "Grupează valorile după extreme și modificările pe clase. Scanul tabelului de la p. 13 confirmă inclusiv masa H1 de 17–28 kDa, pierdută în OCR."
+  },
+  {
+    "id": "banescu2015-c1-g30",
+    "trece": false,
+    "pica": [
+      1,
+      4,
+      6
+    ],
+    "motiv": "P. 13 asociază legarea în incizura mare cu rolul funcțional, fără să cuantifice proporția prin «cele mai multe». Capcana deduce o imposibilitate pentru orice proteină neutră sau acidă din sarcina netă (pp. 12–13). Studentul ar trebui să identifice atribuirea greșită a rolului histonelor, fără să învețe această regulă generală."
+  },
+  {
+    "id": "banescu2015-c1-g31",
+    "trece": false,
+    "pica": [
+      2
+    ],
+    "motiv": "Comparația ajută la separarea profilurilor din pp. 13–14, dar «roluri de susținere» doar introduce lista. Lipsește legătura concretă cu prezența heterocromatinei constitutive la centromere și telomere, chiar pe p. 14."
+  },
+  {
+    "id": "banescu2015-c1-g34",
+    "trece": false,
+    "pica": [
+      1,
+      4
+    ],
+    "motiv": "P. 14 folosește formularea generală despre inactivarea X. Explicația o preia ca regulă absolută («în fiecare celulă», «definitivă»), deși observația privește o linie de celule somatice, iar X se poate reactiva în linia germinală. A doua capcană invocă aspectul identic al tuturor celulelor fără să arate direct ce ar însemna exprimarea copiei normale în fiecare celulă."
+  },
+  {
+    "id": "banescu2015-c1-g35",
+    "trece": true,
+    "pica": [],
+    "motiv": "Leagă numărul diferit de copii ale X de dezechilibrul de doză și de păstrarea unui singur X activ. Menționează explicit genele care scapă inactivării și lămurește confuzia între grupa cromozomială a lui X și cea a lui Y (pp. 14–15)."
+  },
+  {
+    "id": "banescu2015-c1-g36",
+    "trece": true,
+    "pica": [],
+    "motiv": "Descrie organizarea pe niveluri și deosebește histonele din miez, H1 de pe ADN-ul de legătură și fibra următoare. Valorile și compoziția coincid cu scanul de la p. 15."
+  }
+]
