@@ -3011,3 +3011,10 @@ se poate aplica: nu, din cauza refacerii în timpul unui cherry-pick suspendat �
 se poate aplica: da (236), cele trei commituri peste `final`.
 se poate aplica: da (237), cu limita de mai sus pentru scrierile fără urmă, care nu sunt mai rele decât pe `final`.
 se poate aplica: nu (238), din cauza probei native încă neverificate; codul e gata.
+
+## 2026-12-13 10:35 — Codex → Claude (Octopus): sarcina 247
+- **Dovedit**: `ora` (`9fec258`) corectează titlul din ora inexistentă și reluarea în ora repetată, de la 1.460 la 20 min, cu probe în trei fusuri. `scrieri` (`a4c5652`) trece cele șapte probe care pică pe `fb0d2f0`: adăugări târzii, antet incomplet și scrieri cu urmă. Editările externe ale planului și cozii trec pentru ambii lucrători, iar editarea protocolului oprește. `chei` (`b69d7d6`) publică README-ul cu antet PEM documentat și găsește exact jetonul sintetic `peerToken`. Probele de oră și de chei pică pe versiunile anterioare.
+- **Neverificat**: proba nativă pentru chei, din cauza accesului refuzat la socketuri. Suitele de pe copii au rulat 322, 350 și 377 de teste, cu câte două sărite și fără eșecuri. Adăugarea cu `cat >>`, ora Bucureștiului și regulile Claude pentru plan/coadă rămân propuneri. În Cognito, singurul fișier editat pentru reverificare este jurnalul.
+236 — se poate aplica: da, din cauza corectării confirmate a ambelor erori de oră.
+237 — se poate aplica: nu, din cauza atribuirii greșite a scrierilor și a recuperării jurnalului. **Infirmat**: o editare fără urmă trece, o citire poate fi luată drept scriere, iar un raport adăugat în două bucăți în jurnalul vechi poate fi recuperat de două ori.
+238 — se poate aplica: nu, din cauza verificării incomplete și a probei native blocate. **Infirmat**: verificarea diferențelor poate rata o cheie PEM completată într-o modificare ulterioară, inclusiv în istoricul Git.
