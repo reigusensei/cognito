@@ -1,0 +1,2709 @@
+{
+  "format": 2,
+  "id": "44734a1e276543988427151132b33f5e",
+  "sqlite": null,
+  "fisiere": {
+    "registru_apis.json": [
+      [
+        [
+          "elemente",
+          "t:nucleozid"
+        ],
+        {
+          "id": "t:nucleozid",
+          "element": "nucleozid",
+          "tip": "termen",
+          "sens": "moleculă formată dintr-o bază azotată legată de un zahăr, fără grupare fosfat; adenozina este nucleozidul adeninei cu riboza",
+          "materie": "Farmacologie",
+          "data": "2026-12-03",
+          "ordine": 321,
+          "descompunere": "nucle- „bază azotată” + -ozid „legat de un zahăr” → „bază azotată cu un zahăr”",
+          "glosa": "bază azotată legată de un zahăr, fără fosfat",
+          "definitie": "molecula formată dintr-o bază azotată și un zahăr, fără fosfat",
+          "categorie": "clasă de molecule",
+          "clasa": "substanță endogenă",
+          "lot": "Farmacologie#1"
+        },
+        {
+          "id": "t:nucleozid",
+          "element": "nucleozid",
+          "tip": "termen",
+          "sens": "moleculă formată dintr-o bază azotată legată de un zahăr, fără grupare fosfat; adenozina este nucleozidul adeninei cu riboza [Genetică medicală, lotul 15] în ADN, baza azotată se leagă la carbonul 1′ al dezoxiribozei; cartea îl numește și „grupare nucleozidică”",
+          "materie": "Farmacologie",
+          "data": "2026-12-03",
+          "ordine": 321,
+          "descompunere": "nucle- „bază azotată” + -ozid „legat de un zahăr” → „bază azotată cu un zahăr”",
+          "glosa": "bază azotată legată de un zahăr, fără fosfat",
+          "definitie": "molecula formată dintr-o bază azotată și un zahăr, fără fosfat",
+          "categorie": "clasă de molecule",
+          "clasa": "substanță endogenă",
+          "lot": "Farmacologie#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 839,
+              "adaos": " [Genetică medicală, lotul 15] în ADN, baza azotată se leagă la carbonul 1′ al dezoxiribozei; cartea îl numește și „grupare nucleozidică”",
+              "sursa": "Bănescu 2015, p. 5 (PDF 11)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:adenina"
+        ],
+        {
+          "id": "t:adenina",
+          "element": "adenină",
+          "tip": "notiune",
+          "sens": "baza azotată purinică din structura adenozinei, a AMP-ului și a ATP-ului",
+          "materie": "Farmacologie",
+          "data": "2026-12-03",
+          "ordine": 334,
+          "origine": "gr. aden „glandă”: a fost izolată din pancreas",
+          "glosa": "baza azotată din ATP și AMP",
+          "definitie": "baza cu două inele care, legată de riboză, formează nucleozidul somnului",
+          "categorie": "precursor sau metabolit",
+          "clasa": "substanță endogenă",
+          "lot": "Farmacologie#1"
+        },
+        {
+          "id": "t:adenina",
+          "element": "adenină",
+          "tip": "notiune",
+          "sens": "baza azotată purinică din structura adenozinei, a AMP-ului și a ATP-ului [Genetică medicală, lotul 15] în ADN, purina notată A, care se împerechează cu timina prin două punți de hidrogen (A=T)",
+          "materie": "Farmacologie",
+          "data": "2026-12-03",
+          "ordine": 334,
+          "origine": "gr. aden „glandă”: a fost izolată din pancreas",
+          "glosa": "purina cu două punți, prezentă și în ATP",
+          "definitie": "baza cu inel dublu care în ADN se împerechează prin două punți și intră în ATP și adenozină",
+          "categorie": "bază azotată",
+          "clasa": "substanță endogenă",
+          "lot": "Farmacologie#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 849,
+              "adaos": " [Genetică medicală, lotul 15] în ADN, purina notată A, care se împerechează cu timina prin două punți de hidrogen (A=T)",
+              "sursa": "Bănescu 2015, pp. 5, 7 (PDF 11, 13)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cromatida"
+        ],
+        {
+          "id": "t:cromatida",
+          "element": "cromatidă",
+          "tip": "termen",
+          "sens": "fiecare dintre cele două jumătăți longitudinale ale cromozomului din diviziune (notată cht); fiecare e o singură moleculă de ADN dublu catenar, continuă, legată de proteine; cele două sunt identice și se numesc cromatide surori",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "descompunere": "crom- „culoare” + -idă „care ține de” → „parte a corpului colorat”",
+          "glosa": "una dintre cele două jumătăți ale cromozomului",
+          "categorie": "parte a cromozomului",
+          "definitie": "fiecare dintre cele două jumătăți longitudinale, identice, ale cromozomului din diviziune; fiecare e o singură moleculă de ADN dublu catenar",
+          "ordine": 28,
+          "clasa": "material genetic",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:cromatida",
+          "element": "cromatidă",
+          "tip": "termen",
+          "sens": "fiecare dintre cele două jumătăți longitudinale ale cromozomului din diviziune (notată cht); fiecare e o singură moleculă de ADN dublu catenar, continuă, legată de proteine; cele două sunt identice și se numesc cromatide surori [lotul 15] ca nivel de împachetare: buclele laterale se compactează încă de 20 de ori, în profază; diametrul fibrei, 700 nm",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "descompunere": "crom- „culoare” + -idă „care ține de” → „parte a corpului colorat”",
+          "glosa": "una dintre cele două jumătăți ale cromozomului",
+          "categorie": "parte a cromozomului",
+          "definitie": "fiecare dintre cele două jumătăți longitudinale, identice, ale cromozomului din diviziune; fiecare e o singură moleculă de ADN dublu catenar",
+          "ordine": 28,
+          "clasa": "material genetic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 937,
+              "adaos": " [lotul 15] ca nivel de împachetare: buclele laterale se compactează încă de 20 de ori, în profază; diametrul fibrei, 700 nm",
+              "sursa": "Bănescu 2015, p. 16 (PDF 22)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "p:-oza"
+        ],
+        {
+          "id": "p:-oza",
+          "element": "-oză",
+          "tip": "parte",
+          "sens": "proces",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "subtip": "sufix",
+          "origine": "gr. -ōsis",
+          "glosa": "proces",
+          "ordine": 84,
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "p:-oza",
+          "element": "-oză",
+          "tip": "parte",
+          "sens": "proces [lotul 15] în chimie, și sufixul zaharurilor (pentoză, dezoxiriboză), din fr. -ose, după glucose",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "subtip": "sufix",
+          "origine": "gr. -ōsis",
+          "glosa": "proces; în chimie, zahăr",
+          "ordine": 84,
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 835,
+              "adaos": " [lotul 15] în chimie, și sufixul zaharurilor (pentoză, dezoxiriboză), din fr. -ose, după glucose",
+              "sursa": "Bănescu 2015, p. 6 (PDF 12)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mutagen"
+        ],
+        {
+          "id": "t:mutagen",
+          "element": "mutagen",
+          "tip": "termen",
+          "sens": "factor (substanță, radiație) care modifică materialul genetic, adică produce mutații; mutagenii cresc numărul schimburilor dintre cromatidele surori și al micronucleilor",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "descompunere": "mut- „schimbare” + -gen „care produce” → „care produce schimbări”",
+          "glosa": "care produce modificări ale materialului genetic",
+          "categorie": "factor nociv",
+          "definitie": "factor (substanță, radiație) care modifică materialul genetic",
+          "ordine": 156,
+          "clasa": "substanță exogenă",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:mutagen",
+          "element": "mutagen",
+          "tip": "termen",
+          "sens": "factor (substanță, radiație) care modifică materialul genetic, adică produce mutații; mutagenii cresc numărul schimburilor dintre cromatidele surori și al micronucleilor [lotul 15] razele ultraviolete sunt mutagene: bazele azotate le absorb, cu risc maxim la 260 nm; leziunea tipică e dimerul de timină",
+          "materie": "Genetică medicală",
+          "data": "2026-12-01",
+          "descompunere": "mut- „schimbare” + -gen „care produce” → „care produce schimbări”",
+          "glosa": "care produce modificări ale materialului genetic",
+          "categorie": "factor nociv",
+          "definitie": "factor (substanță, radiație) care modifică materialul genetic",
+          "ordine": 156,
+          "clasa": "substanță exogenă",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 895,
+              "adaos": " [lotul 15] razele ultraviolete sunt mutagene: bazele azotate le absorb, cu risc maxim la 260 nm; leziunea tipică e dimerul de timină",
+              "sursa": "Bănescu 2015, p. 9 (PDF 15)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:eucromatina"
+        ],
+        {
+          "id": "t:eucromatina",
+          "element": "eucromatină",
+          "tip": "termen",
+          "sens": "cromatina puțin condensată, accesibilă, cu genele active; la bandare corespunde regiunilor bogate în perechi G–C",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "descompunere": "eu- „adevărat” + cromatină → „cromatina adevărată”",
+          "ordine": 372,
+          "glosa": "cromatina laxă, cu gene active",
+          "definitie": "partea puțin condensată, accesibilă a materialului din nucleu, cu gene active; la bandare, regiunile bogate în G–C",
+          "categorie": "tip de cromatină",
+          "clasa": "material genetic",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:eucromatina",
+          "element": "eucromatină",
+          "tip": "termen",
+          "sens": "cromatina puțin condensată, accesibilă, cu genele active; la bandare corespunde regiunilor bogate în perechi G–C [lotul 15] se replică precoce, la începutul fazei S; e bogată în ADN nerepetitiv, în perechi G≡C și în proteine nehistonice; e partea activă transcripțional",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "descompunere": "eu- „adevărat” + cromatină → „cromatina adevărată”",
+          "ordine": 372,
+          "glosa": "cromatina laxă, cu gene active",
+          "definitie": "partea puțin condensată, accesibilă a materialului din nucleu, cu gene active; la bandare, regiunile bogate în G–C",
+          "categorie": "tip de cromatină",
+          "clasa": "material genetic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 917,
+              "adaos": " [lotul 15] se replică precoce, la începutul fazei S; e bogată în ADN nerepetitiv, în perechi G≡C și în proteine nehistonice; e partea activă transcripțional",
+              "sursa": "Bănescu 2015, p. 13 (PDF 19)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:heterocromatina"
+        ],
+        {
+          "id": "t:heterocromatina",
+          "element": "heterocromatină",
+          "tip": "termen",
+          "sens": "cromatina compactă, condensată și în celula care nu se divide, inactivă genetic; în curs, la bandare corespunde regiunilor bogate în perechi A–T",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "descompunere": "hetero- „diferit” + cromatină → „cromatina diferită”",
+          "ordine": 373,
+          "glosa": "cromatina compactă, inactivă genetic",
+          "definitie": "partea condensată și în interfază a materialului din nucleu, inactivă genetic; în curs, regiunile bogate în A–T",
+          "categorie": "tip de cromatină",
+          "clasa": "material genetic",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:heterocromatina",
+          "element": "heterocromatină",
+          "tip": "termen",
+          "sens": "cromatina compactă, condensată și în celula care nu se divide, inactivă genetic; în curs, la bandare corespunde regiunilor bogate în perechi A–T [lotul 15] se replică tardiv, la sfârșitul fazei S; e bogată în ADN repetitiv, în perechi A=T și în histone; stabilizează centromerul și telomerele, participă la meioză și modulează diferențierea celulară",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "descompunere": "hetero- „diferit” + cromatină → „cromatina diferită”",
+          "ordine": 373,
+          "glosa": "cromatina compactă, inactivă genetic",
+          "definitie": "partea condensată și în interfază a materialului din nucleu, inactivă genetic; în curs, regiunile bogate în A–T",
+          "categorie": "tip de cromatină",
+          "clasa": "material genetic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 918,
+              "adaos": " [lotul 15] se replică tardiv, la sfârșitul fazei S; e bogată în ADN repetitiv, în perechi A=T și în histone; stabilizează centromerul și telomerele, participă la meioză și modulează diferențierea celulară",
+              "sursa": "Bănescu 2015, pp. 13–14 (PDF 19–20)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:heterocromatina constitutiva"
+        ],
+        {
+          "id": "t:heterocromatina constitutiva",
+          "element": "heterocromatină constitutivă",
+          "tip": "notiune",
+          "sens": "heterocromatina condensată mereu, în toate celulele, mai ales în jurul centromerului",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "origine": "lat. constituere „a alcătui”: parte permanentă a cromozomului",
+          "lexic": false,
+          "ordine": 377,
+          "clasa": "material genetic",
+          "lot": "Genetică medicală#1"
+        },
+        {
+          "id": "t:heterocromatina constitutiva",
+          "element": "heterocromatină constitutivă",
+          "tip": "notiune",
+          "sens": "heterocromatina condensată mereu, în toate celulele, mai ales în jurul centromerului [lotul 15] e prezentă în toate celulele și la toți indivizii speciei; pe cromozomi: centromerii, telomerele, cele două treimi distale ale cromozomului Y, sateliții și constricțiile secundare intercalare și terminale",
+          "materie": "Genetică medicală",
+          "data": "2026-12-02",
+          "origine": "lat. constituere „a alcătui”: parte permanentă a cromozomului",
+          "lexic": false,
+          "ordine": 377,
+          "clasa": "material genetic",
+          "lot": "Genetică medicală#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 919,
+              "adaos": " [lotul 15] e prezentă în toate celulele și la toți indivizii speciei; pe cromozomi: centromerii, telomerele, cele două treimi distale ale cromozomului Y, sateliții și constricțiile secundare intercalare și terminale",
+              "sursa": "Bănescu 2015, p. 14 (PDF 20)"
+            }
+          ],
+          "categorie": "tip de cromatină"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:replicare"
+        ],
+        {
+          "id": "t:replicare",
+          "element": "replicare",
+          "tip": "notiune",
+          "sens": "copierea moleculei de ADN înaintea diviziunii, în faza S: după ea, fiecare cromozom are două cromatide",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#2",
+          "data": "2026-12-09",
+          "ordine": 454,
+          "origine": "lat. replicare „a îndoi înapoi; a repeta”",
+          "sursa": "Pascanu 2005, p. 11 (PDF 14)",
+          "glosa": "dublarea ADN-ului înaintea diviziunii",
+          "definitie": "copierea moleculei de ADN în faza S, după care fiecare cromozom are două cromatide",
+          "clasa": "proces normal",
+          "categorie": "proces"
+        },
+        {
+          "id": "t:replicare",
+          "element": "replicare",
+          "tip": "notiune",
+          "sens": "copierea moleculei de ADN înaintea diviziunii, în faza S: după ea, fiecare cromozom are două cromatide [lotul 15] dă o moleculă identică celei inițiale; etapele: furca de replicare, inițierea, elongarea 5′→3′, terminarea, alăturarea catenelor; e semiconservativă, semidiscontinuă, asincronă și multicentrică",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#2",
+          "data": "2026-12-09",
+          "ordine": 454,
+          "origine": "lat. replicare „a îndoi înapoi; a repeta”",
+          "sursa": "Pascanu 2005, p. 11 (PDF 14)",
+          "glosa": "dublarea ADN-ului înaintea diviziunii",
+          "definitie": "copierea moleculei de ADN în faza S, după care fiecare cromozom are două cromatide",
+          "clasa": "proces normal",
+          "categorie": "proces",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 900,
+              "adaos": " [lotul 15] dă o moleculă identică celei inițiale; etapele: furca de replicare, inițierea, elongarea 5′→3′, terminarea, alăturarea catenelor; e semiconservativă, semidiscontinuă, asincronă și multicentrică",
+              "sursa": "Bănescu 2015, pp. 10–11 (PDF 16–17)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:hibridizare"
+        ],
+        {
+          "id": "t:hibridizare",
+          "element": "hibridizare",
+          "tip": "termen",
+          "sens": "Împerecherea a două secvențe complementare de acizi nucleici, de exemplu o sondă și ținta ei.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#3",
+          "data": "2026-12-10",
+          "ordine": 482,
+          "origine": "lat. hybrida „hibrid”",
+          "descompunere": "hibrid „produs din două surse” + -izare „proces” → „formarea unui produs din două surse”",
+          "sursa": "Pascanu 2005, p. 26 (PDF 29)",
+          "glosa": "împerecherea catenelor nucleice complementare",
+          "definitie": "Asocierea a două catene de acizi nucleici prin împerecherea bazelor complementare.",
+          "clasa": "metodă",
+          "categorie": "etapă de laborator"
+        },
+        {
+          "id": "t:hibridizare",
+          "element": "hibridizare",
+          "tip": "termen",
+          "sens": "Împerecherea a două secvențe complementare de acizi nucleici, de exemplu o sondă și ținta ei. [lotul 15] e renaturarea unor secvențe de origine diferită; dă molecule bicatenare hibride ADN–ADN, ADN–ARN sau ARN–ARN, cu atât mai stabile cu cât complementaritatea e mai mare",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#3",
+          "data": "2026-12-10",
+          "ordine": 482,
+          "origine": "lat. hybrida „hibrid”",
+          "descompunere": "hibrid „produs din două surse” + -izare „proces” → „formarea unui produs din două surse”",
+          "sursa": "Pascanu 2005, p. 26 (PDF 29)",
+          "glosa": "împerecherea catenelor nucleice complementare",
+          "definitie": "Asocierea a două catene de acizi nucleici prin împerecherea bazelor complementare.",
+          "clasa": "metodă",
+          "categorie": "etapă de laborator",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 898,
+              "adaos": " [lotul 15] e renaturarea unor secvențe de origine diferită; dă molecule bicatenare hibride ADN–ADN, ADN–ARN sau ARN–ARN, cu atât mai stabile cu cât complementaritatea e mai mare",
+              "sursa": "Bănescu 2015, p. 10 (PDF 16)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cromozomul x"
+        ],
+        {
+          "id": "t:cromozomul x",
+          "element": "cromozomul X",
+          "tip": "notiune",
+          "sens": "Heterozom prezent în formulele normale XX și XY. În clasificarea morfologică intră în grupa C.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#4",
+          "data": "2026-12-10",
+          "ordine": 489,
+          "sursa": "Pascanu 2005, p. 30 (PDF 33)",
+          "lexic": false,
+          "glosa": "heterozomul comun formulelor XX și XY",
+          "definitie": "Heterozom din grupa C, prezent atât în perechea sexuală cu doi omologi, cât și în perechea sexuală mixtă.",
+          "clasa": "material genetic",
+          "categorie": "tip de cromozom"
+        },
+        {
+          "id": "t:cromozomul x",
+          "element": "cromozomul X",
+          "tip": "notiune",
+          "sens": "Heterozom prezent în formulele normale XX și XY. În clasificarea morfologică intră în grupa C. [lotul 15] are multe gene, implicate în sexualizare și în dezvoltarea unor caractere somatice; de aceea, la femei, unul dintre cei doi se inactivează (compensare de doză)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#4",
+          "data": "2026-12-10",
+          "ordine": 489,
+          "sursa": "Pascanu 2005, p. 30 (PDF 33)",
+          "lexic": false,
+          "glosa": "heterozomul comun formulelor XX și XY",
+          "definitie": "Heterozom din grupa C, prezent atât în perechea sexuală cu doi omologi, cât și în perechea sexuală mixtă.",
+          "clasa": "material genetic",
+          "categorie": "tip de cromozom",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 925,
+              "adaos": " [lotul 15] are multe gene, implicate în sexualizare și în dezvoltarea unor caractere somatice; de aceea, la femei, unul dintre cei doi se inactivează (compensare de doză)",
+              "sursa": "Bănescu 2015, p. 15 (PDF 21)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cromozomul y"
+        ],
+        {
+          "id": "t:cromozomul y",
+          "element": "cromozomul Y",
+          "tip": "notiune",
+          "sens": "Heterozom al perechii XY. În clasificarea morfologică intră în grupa G.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#4",
+          "data": "2026-12-10",
+          "ordine": 490,
+          "sursa": "Pascanu 2005, p. 30 (PDF 33)",
+          "lexic": false,
+          "glosa": "heterozomul specific perechii sexuale mixte",
+          "definitie": "Heterozom mic și acrocentric din grupa G, cu braț scurt lipsit de satelit.",
+          "clasa": "material genetic",
+          "categorie": "tip de cromozom"
+        },
+        {
+          "id": "t:cromozomul y",
+          "element": "cromozomul Y",
+          "tip": "notiune",
+          "sens": "Heterozom al perechii XY. În clasificarea morfologică intră în grupa G. [lotul 15] e sărac în eucromatină și are puține gene, implicate în sexualizarea masculină; cele două treimi distale sunt heterocromatină constitutivă",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#4",
+          "data": "2026-12-10",
+          "ordine": 490,
+          "sursa": "Pascanu 2005, p. 30 (PDF 33)",
+          "lexic": false,
+          "glosa": "heterozomul specific perechii sexuale mixte",
+          "definitie": "Heterozom mic și acrocentric din grupa G, cu braț scurt lipsit de satelit.",
+          "clasa": "material genetic",
+          "categorie": "tip de cromozom",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 924,
+              "adaos": " [lotul 15] e sărac în eucromatină și are puține gene, implicate în sexualizarea masculină; cele două treimi distale sunt heterocromatină constitutivă",
+              "sursa": "Bănescu 2015, pp. 14–15 (PDF 20–21)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cromatina sexuala"
+        ],
+        {
+          "id": "t:cromatina sexuala",
+          "element": "cromatină sexuală",
+          "tip": "notiune",
+          "sens": "Corpuscul de heterocromatină prezent în nucleii celulelor în interfază, cu morfologie definită, ce permite determinarea sexului genetic și a anomaliilor numerice ale gonozomilor.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#9",
+          "data": "2026-12-11",
+          "ordine": 645,
+          "sursa": "Pașcanu 2005, p. 86",
+          "glosa": "corpuscul nuclear interfazic indicator al gonozomilor",
+          "definitie": "Masă compactă nucleară vizibilă între diviziuni, cu mecanism distinct la cele două sexe, care permite evaluarea numărului de gonozomi.",
+          "clasa": "structură",
+          "categorie": "Citogenetică"
+        },
+        {
+          "id": "t:cromatina sexuala",
+          "element": "cromatină sexuală",
+          "tip": "notiune",
+          "sens": "Corpuscul de heterocromatină prezent în nucleii celulelor în interfază, cu morfologie definită, ce permite determinarea sexului genetic și a anomaliilor numerice ale gonozomilor. [lotul 15] e exemplul tipic de heterocromatină facultativă: cromozomul X inactivat",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#9",
+          "data": "2026-12-11",
+          "ordine": 645,
+          "sursa": "Pașcanu 2005, p. 86",
+          "glosa": "corpuscul nuclear interfazic indicator al gonozomilor",
+          "definitie": "Masă compactă nucleară vizibilă între diviziuni, cu mecanism distinct la cele două sexe, care permite evaluarea numărului de gonozomi.",
+          "clasa": "structură",
+          "categorie": "Citogenetică",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 921,
+              "adaos": " [lotul 15] e exemplul tipic de heterocromatină facultativă: cromozomul X inactivat",
+              "sursa": "Bănescu 2015, p. 14 (PDF 20)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ipoteza lyon"
+        ],
+        {
+          "id": "t:ipoteza lyon",
+          "element": "ipoteza Lyon",
+          "tip": "notiune",
+          "sens": "Model formulat în 1961 conform căruia unul dintre cei doi cromozomi X la femeile 46,XX se inactivează total, precoce, întâmplător, independent și definitiv.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#9",
+          "data": "2026-12-11",
+          "ordine": 650,
+          "sursa": "Pașcanu 2005, p. 89",
+          "glosa": "principiul inactivării aleatorii a unui gonozom X",
+          "definitie": "Principiu genetic ce explică egalizarea dozei genice la femei prin oprirea precoce, aleatorie, independentă și ireversibilă a unui gonozom X.",
+          "clasa": "noțiune și mărime",
+          "categorie": "Citogenetică"
+        },
+        {
+          "id": "t:ipoteza lyon",
+          "element": "ipoteza Lyon",
+          "tip": "notiune",
+          "sens": "Model formulat în 1961 conform căruia unul dintre cei doi cromozomi X la femeile 46,XX se inactivează total, precoce, întâmplător, independent și definitiv. [lotul 15] inactivarea se produce în perioada embrionară; X-ul inactivat e în unele celule cel patern, în altele cel matern, deci femeia e un mozaic pentru genele de pe cromozomul X",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#9",
+          "data": "2026-12-11",
+          "ordine": 650,
+          "sursa": "Pașcanu 2005, p. 89",
+          "glosa": "principiul inactivării aleatorii a unui gonozom X",
+          "definitie": "Principiu genetic ce explică egalizarea dozei genice la femei prin oprirea precoce, aleatorie, independentă și ireversibilă a unui gonozom X.",
+          "clasa": "noțiune și mărime",
+          "categorie": "Citogenetică",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 923,
+              "adaos": " [lotul 15] inactivarea se produce în perioada embrionară; X-ul inactivat e în unele celule cel patern, în altele cel matern, deci femeia e un mozaic pentru genele de pe cromozomul X",
+              "sursa": "Bănescu 2015, p. 14 (PDF 20)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:amorsa"
+        ],
+        {
+          "id": "t:amorsa",
+          "element": "amorsă",
+          "tip": "termen",
+          "sens": "Oligonucleotid scurt (15–25 pb) complementar cu capătul 3' al secvenței de amplificat, necesar inițierii sintezei în PCR și în secvențierea Sanger.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#12",
+          "data": "2026-12-11",
+          "ordine": 728,
+          "sursa": "Pașcanu 2005, pp. 131, 133, 141",
+          "sinonime": [
+            "primer"
+          ],
+          "glosa": "oligonucleotid scurt de inițiere a sintezei catenei noi",
+          "definitie": "Secvență scurtă de nucleotide complementară capătului lanțului matriță, indispensabilă pentru pornirea sintezei enzimatice a catenei complementare.",
+          "clasa": "material genetic",
+          "categorie": "Analiză moleculară"
+        },
+        {
+          "id": "t:amorsa",
+          "element": "amorsă",
+          "tip": "termen",
+          "sens": "Oligonucleotid scurt (15–25 pb) complementar cu capătul 3' al secvenței de amplificat, necesar inițierii sintezei în PCR și în secvențierea Sanger. [lotul 15] în replicarea din celulă, amorsa (primer) e o secvență scurtă de ARN, făcută de primază; apoi o îndepărtează enzime de degradare",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#12",
+          "data": "2026-12-11",
+          "ordine": 728,
+          "sursa": "Pașcanu 2005, pp. 131, 133, 141",
+          "sinonime": [
+            "primer"
+          ],
+          "glosa": "oligonucleotid scurt de inițiere a sintezei catenei noi",
+          "definitie": "Secvență scurtă de nucleotide complementară capătului lanțului matriță, indispensabilă pentru pornirea sintezei enzimatice a catenei complementare.",
+          "clasa": "material genetic",
+          "categorie": "Analiză moleculară",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#15",
+              "ordine": 887,
+              "adaos": " [lotul 15] în replicarea din celulă, amorsa (primer) e o secvență scurtă de ARN, făcută de primază; apoi o îndepărtează enzime de degradare",
+              "sursa": "Bănescu 2015, pp. 11–12 (PDF 17–18)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "p:ribo-"
+        ],
+        null,
+        {
+          "id": "p:ribo-",
+          "element": "ribo-",
+          "tip": "parte",
+          "sens": "riboza, zahărul cu cinci atomi de carbon al acizilor nucleici",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 836,
+          "subtip": "rădăcină",
+          "origine": "germ. Ribose, nume dat de E. Fischer (1891) prin schimbarea literelor din „arabinoză” (incert: e explicația tradițională, autorul n-a lăsat-o scrisă)",
+          "sursa": "Bănescu 2015, pp. 5–6 (PDF 11–12)",
+          "glosa": "zahărul cu cinci carboni al acizilor nucleici"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:pentoza"
+        ],
+        null,
+        {
+          "id": "t:pentoza",
+          "element": "pentoză",
+          "tip": "termen",
+          "sens": "zahăr cu cinci atomi de carbon; din această clasă face parte zahărul acizilor nucleici",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 837,
+          "descompunere": "pent- „cinci” (gr. pente) + -oză „zahăr” → „zahăr cu cinci [atomi de carbon]”",
+          "sursa": "Bănescu 2015, p. 6 (PDF 12)",
+          "glosa": "zahăr cu cinci atomi de carbon",
+          "definitie": "zahăr al cărui schelet are cinci atomi de carbon, ca cel din acizii nucleici",
+          "clasa": "substanță endogenă",
+          "categorie": "clasă de molecule"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:dezoxiriboza"
+        ],
+        null,
+        {
+          "id": "t:dezoxiriboza",
+          "element": "dezoxiriboză",
+          "tip": "termen",
+          "sens": "pentoza din ADN (în carte: D-2-deoxiriboză, în formă furanozică, cu inel de cinci atomi): față de riboză îi lipsește oxigenul de la carbonul 2′; baza azotată se leagă la carbonul 1′, fosfatul la carbonul 5′, iar prin carbonul 3′ se leagă nucleotidul următor",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 838,
+          "descompunere": "dez- „înlăturare” + oxi- „oxigen” + ribo- „riboză” + -oză „zahăr” → „riboza căreia i s-a luat un oxigen”",
+          "sursa": "Bănescu 2015, pp. 5–6 (PDF 11–12)",
+          "glosa": "zahărul din ADN",
+          "definitie": "zahărul cu cinci carboni al ADN-ului, căruia îi lipsește oxigenul de la al doilea carbon",
+          "clasa": "substanță endogenă",
+          "categorie": "componentă a acizilor nucleici"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:dezoxiribonucleotid"
+        ],
+        null,
+        {
+          "id": "t:dezoxiribonucleotid",
+          "element": "dezoxiribonucleotid",
+          "tip": "termen",
+          "sens": "unitatea de bază a ADN-ului: o bază azotată, dezoxiriboza și o grupare fosfat, unite prin legături covalente; după bază sunt patru: acidul dezoxiadenilic, dezoxiguanilic, dezoxicitidilic și dezoxitimidilic (în carte: deoxi-)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 840,
+          "descompunere": "dez- „înlăturare” + oxi- „oxigen” + ribo- „riboză” + nucleotid „unitatea acizilor nucleici” → „unitatea cu riboză fără un oxigen”",
+          "sursa": "Bănescu 2015, pp. 5–6 (PDF 11–12)",
+          "glosa": "unitatea ADN-ului, cu zahărul fără un oxigen",
+          "definitie": "varianta din ADN a unității acizilor: are zahărul lipsit de oxigen la al doilea carbon; există patru tipuri, după bază",
+          "clasa": "substanță endogenă",
+          "categorie": "componentă a acizilor nucleici"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:acid dezoxiribonucleic (adn)"
+        ],
+        null,
+        {
+          "id": "t:acid dezoxiribonucleic (adn)",
+          "element": "acid dezoxiribonucleic (ADN)",
+          "tip": "termen",
+          "sens": "macromolecula care stochează, transmite și exprimă informația ereditară: un polimer liniar, foarte lung, de dezoxiribonucleotide; caracterul acid îl dau grupările fosfat; cantitatea lui e constantă la indivizii aceleiași specii și în celulele somatice ale unui individ",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 841,
+          "origine": "ADN = acid dezoxiribonucleic (engl. DNA, deoxyribonucleic acid)",
+          "descompunere": "dez- „înlăturare” + oxi- „oxigen” + ribo- „riboză” + nucle- „nucleu” + -ic „care ține de” → „acidul din nucleu, cu riboză fără un oxigen”",
+          "sursa": "Bănescu 2015, pp. 5–6 (PDF 11–12)",
+          "glosa": "molecula care poartă informația ereditară",
+          "definitie": "polimer liniar și foarte lung de nucleotide, care stochează, transmite și exprimă informația ereditară",
+          "clasa": "material genetic",
+          "categorie": "material genetic din nucleu",
+          "forma_lunga": "acid dezoxiribonucleic"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:legatura fosfodiesterica"
+        ],
+        null,
+        {
+          "id": "t:legatura fosfodiesterica",
+          "element": "legătură fosfodiesterică",
+          "tip": "termen",
+          "sens": "legătura covalentă 3′–5′ care unește nucleotidele aceleiași catene: gruparea –OH de la carbonul 3′ al unei dezoxiriboze cu fosfatul de la carbonul 5′ al nucleotidului următor",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 842,
+          "descompunere": "fosf- „fosfat” + di- „doi” + ester „legătura dintre un acid și un alcool” + -ic „care ține de” → „fosfatul prins prin două legături ester”",
+          "sursa": "Bănescu 2015, p. 6 (PDF 12)",
+          "glosa": "puntea prin fosfat dintre nucleotidele vecine",
+          "definitie": "unirea covalentă, prin fosfat, dintre zahărul unui nucleotid și zahărul nucleotidului următor din aceeași catenă",
+          "clasa": "material genetic",
+          "categorie": "parte a moleculei de ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ax fosfoglucidic"
+        ],
+        null,
+        {
+          "id": "t:ax fosfoglucidic",
+          "element": "ax fosfoglucidic",
+          "tip": "termen",
+          "sens": "scheletul catenei de ADN, partea ei invariabilă: dezoxiriboză și fosfat, alternând; bazele azotate se prind lateral, perpendicular pe el; în dublul helix, cele două axe stau la exterior",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 843,
+          "descompunere": "fosf- „fosfat” + glic- (gluc-) „zahăr” + -ic „care ține de” → „axul din fosfat și zahăr”",
+          "sursa": "Bănescu 2015, pp. 6, 8 (PDF 12, 14)",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "parte a moleculei de ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:baza azotata"
+        ],
+        null,
+        {
+          "id": "t:baza azotata",
+          "element": "bază azotată",
+          "tip": "notiune",
+          "sens": "moleculă cu unul sau două inele care conțin azot, partea variabilă a nucleotidului: ordinea bazelor poartă informația; în ADN sunt patru, A, G, T și C; în aceeași catenă bazele nu se leagă între ele",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 844,
+          "sursa": "Bănescu 2015, p. 5 (PDF 11)",
+          "lexic": false,
+          "clasa": "substanță endogenă",
+          "categorie": "componentă a acizilor nucleici"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:pirimidina"
+        ],
+        null,
+        {
+          "id": "t:pirimidina",
+          "element": "pirimidină",
+          "tip": "notiune",
+          "sens": "clasa de baze azotate cu un singur inel care conține azot; în ADN, timina (T) și citozina (C)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 845,
+          "origine": "germ. Pyrimidin (A. Pinner, 1884), din pirid(ină) + (a)midină, două substanțe înrudite (incert ca alcătuire exactă)",
+          "sursa": "Bănescu 2015, p. 5 (PDF 11)",
+          "glosa": "baze azotate cu un singur inel",
+          "definitie": "clasa de baze azotate cu un singur inel; în dublul helix, fiecare are în față o bază cu inel dublu",
+          "clasa": "substanță endogenă",
+          "categorie": "clasă de molecule"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:guanina"
+        ],
+        null,
+        {
+          "id": "t:guanina",
+          "element": "guanină",
+          "tip": "notiune",
+          "sens": "baza azotată purinică notată G; în ADN se împerechează cu citozina",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 846,
+          "origine": "sp. guano „îngrășământ din excrementele păsărilor marine”, din care a fost izolată (1844)",
+          "sursa": "Bănescu 2015, p. 5 (PDF 11)",
+          "glosa": "baza cu inel dublu, prinsă prin trei punți",
+          "definitie": "baza cu inel dublu care își ține perechea prin trei legături de hidrogen",
+          "clasa": "substanță endogenă",
+          "categorie": "bază azotată"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:timina"
+        ],
+        null,
+        {
+          "id": "t:timina",
+          "element": "timină",
+          "tip": "notiune",
+          "sens": "baza azotată pirimidinică notată T, proprie ADN-ului; se împerechează cu adenina, prin două punți de hidrogen (A=T)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 847,
+          "origine": "gr. thymos „timus”: a fost izolată din timus (A. Kossel și A. Neumann, 1893)",
+          "sursa": "Bănescu 2015, pp. 5, 7 (PDF 11, 13)",
+          "glosa": "pirimidina cu două punți, doar în ADN",
+          "definitie": "pirimidina proprie ADN-ului, prinsă de baza pereche prin două punți",
+          "clasa": "substanță endogenă",
+          "categorie": "bază azotată"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:citozina"
+        ],
+        null,
+        {
+          "id": "t:citozina",
+          "element": "citozină",
+          "tip": "notiune",
+          "sens": "baza azotată pirimidinică notată C; se împerechează cu guanina, prin trei punți de hidrogen (G≡C)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 848,
+          "origine": "gr. kytos „celulă” (cit-) + -ozină, nume dat de Kossel și Neumann (1894)",
+          "sursa": "Bănescu 2015, pp. 5, 7 (PDF 11, 13)",
+          "glosa": "pirimidina din ADN și ARN, cu trei punți",
+          "definitie": "baza cu un singur inel, comună ADN-ului și ARN-ului, cu trei legături spre pereche",
+          "clasa": "substanță endogenă",
+          "categorie": "bază azotată"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:nucleotid"
+        ],
+        null,
+        {
+          "id": "t:nucleotid",
+          "element": "nucleotid",
+          "tip": "notiune",
+          "sens": "unitatea acizilor nucleici: un nucleozid (bază azotată + pentoză) la care se leagă o grupare fosfat, la carbonul 5′ al pentozei; unitatea fundamentală a catenei de ADN",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 850,
+          "origine": "engl. nucleotide (P. Levene, 1908), de la nucle(ic) + -tide, terminație fără sens propriu (incert)",
+          "sursa": "Bănescu 2015, p. 6 (PDF 12)",
+          "glosa": "unitatea de construcție a ADN-ului și ARN-ului",
+          "definitie": "unitatea din care se construiesc ADN-ul și ARN-ul: o bază azotată, o pentoză și o grupare fosfat",
+          "clasa": "substanță endogenă",
+          "categorie": "componentă a acizilor nucleici"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:structura primara a adn"
+        ],
+        null,
+        {
+          "id": "t:structura primara a adn",
+          "element": "structura primară a ADN",
+          "tip": "notiune",
+          "sens": "succesiunea neîntreruptă a nucleotidelor într-o catenă liniară, neramificată și polarizată; ordinea lor e informația genetică, care dă ordinea aminoacizilor în proteine",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 851,
+          "sursa": "Bănescu 2015, p. 6 (PDF 12)",
+          "lexic": false,
+          "clasa": "noțiune și mărime",
+          "categorie": "nivel de structură a ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:polaritatea 5′→3′"
+        ],
+        null,
+        {
+          "id": "t:polaritatea 5′→3′",
+          "element": "polaritatea 5′→3′",
+          "tip": "notiune",
+          "sens": "orientarea catenei de ADN, dată de capetele libere: 5′-fosfat la primul nucleotid și 3′-OH la ultimul; o secvență se citește în sensul 5′→3′ și se scrie de la stânga, începând cu capătul 5′",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 852,
+          "sursa": "Bănescu 2015, pp. 6–7 (PDF 12–13)",
+          "lexic": false,
+          "clasa": "noțiune și mărime",
+          "categorie": "principiu al structurii ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:nucleotid ↔ nucleozid"
+        ],
+        null,
+        {
+          "id": "c:nucleotid ↔ nucleozid",
+          "element": "nucleozid ↔ nucleotid",
+          "tip": "capcana",
+          "sens": "nucleozid: bază azotată + pentoză, fără fosfat / nucleotid: nucleozid + grupare fosfat la carbonul 5′, unitatea catenei",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 853
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:pirimidina ↔ purina"
+        ],
+        null,
+        {
+          "id": "c:pirimidina ↔ purina",
+          "element": "purină ↔ pirimidină",
+          "tip": "capcana",
+          "sens": "purină: două inele cu azot, A și G / pirimidină: un singur inel, T și C; în dublul helix, mereu o purină cu o pirimidină",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 854
+        }
+      ],
+      [
+        [
+          "elemente",
+          "p:helic- (elic-)"
+        ],
+        null,
+        {
+          "id": "p:helic- (elic-)",
+          "element": "helic- (elic-)",
+          "tip": "parte",
+          "sens": "spirală, răsucire (dublu helix, elice, helicază)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 855,
+          "subtip": "rădăcină",
+          "origine": "gr. helix, helikos „spirală, răsucire”",
+          "sursa": "Bănescu 2015, pp. 7–8, 12 (PDF 13–14, 18)",
+          "glosa": "spirală, răsucire"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:dublu helix"
+        ],
+        null,
+        {
+          "id": "t:dublu helix",
+          "element": "dublu helix",
+          "tip": "termen",
+          "sens": "forma moleculei de ADN (structura ei secundară): două catene complementare înfășurate una în jurul celeilalte și împreună în jurul unui ax imaginar, spre dreapta; axele fosfoglucidice la exterior, bazele azotate la interior, perpendiculare pe ax; numit și „elicea vieții”",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 856,
+          "descompunere": "dublu „de două ori” + helic- „spirală” → „spirală dublă”",
+          "sursa": "Bănescu 2015, pp. 7–8 (PDF 13–14)",
+          "glosa": "cele două catene răsucite împreună",
+          "definitie": "forma ADN-ului: două catene complementare înfășurate una în jurul celeilalte, spre dreapta, în jurul unui ax comun",
+          "clasa": "material genetic",
+          "categorie": "conformație a ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:bicatenar"
+        ],
+        null,
+        {
+          "id": "t:bicatenar",
+          "element": "bicatenar",
+          "tip": "termen",
+          "sens": "ADN alcătuit din două catene complementare, împerecheate (în carte și „dublucatenar”)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 857,
+          "descompunere": "bi- „doi” + caten- „lanț” → „cu două lanțuri”",
+          "sursa": "Bănescu 2015, pp. 7, 9–10 (PDF 13, 15–16)",
+          "glosa": "cu două catene",
+          "definitie": "despre ADN: format din două catene complementare, împerecheate",
+          "clasa": "calificativ",
+          "categorie": "stare a ADN-ului",
+          "sinonime": [
+            "dublucatenar"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:plectonemic"
+        ],
+        null,
+        {
+          "id": "t:plectonemic",
+          "element": "plectonemic",
+          "tip": "termen",
+          "sens": "felul în care se înfășoară cele două catene ale ADN-ului: una în jurul celeilalte, încât nu se pot despărți fără să se desfacă spirala",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 858,
+          "descompunere": "plect- „împletit” (gr. plektos) + -nem- „fir” + -ic „care ține de” → „cu firele împletite”",
+          "sursa": "Bănescu 2015, p. 7 (PDF 13)",
+          "glosa": "cu catenele împletite una în jurul celeilalte",
+          "definitie": "despre catenele ADN-ului: înfășurate una în jurul celeilalte, încât nu se pot separa fără desfacerea spiralei",
+          "clasa": "calificativ",
+          "categorie": "proprietate a dublului helix"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:antiparalel"
+        ],
+        null,
+        {
+          "id": "t:antiparalel",
+          "element": "antiparalel",
+          "tip": "termen",
+          "sens": "orientarea celor două catene ale ADN-ului: alăturate, dar cu polaritate opusă, una 5′→3′, cealaltă 3′→5′",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 859,
+          "descompunere": "anti- „contra” + para- „pe lângă” + -lel (gr. allēlōn „unul altuia”) → „unul lângă altul, în sens contrar”",
+          "sursa": "Bănescu 2015, p. 8 (PDF 14)",
+          "glosa": "alăturate, dar orientate în sens opus",
+          "definitie": "despre cele două catene ale ADN-ului: așezate una lângă alta, dar cu capetele orientate invers",
+          "clasa": "calificativ",
+          "categorie": "proprietate a dublului helix"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:dextrogir"
+        ],
+        null,
+        {
+          "id": "t:dextrogir",
+          "element": "dextrogir",
+          "tip": "termen",
+          "sens": "răsucit spre dreapta: așa e spirala ADN-ului în forma B (și în formele A, C, D, E)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 860,
+          "descompunere": "dextr- „dreapta” (lat. dexter) + -gir „a se roti” (lat. gyrare) → „care se rotește spre dreapta”",
+          "sursa": "Bănescu 2015, pp. 7–9 (PDF 13–15)",
+          "glosa": "răsucit spre dreapta",
+          "definitie": "despre o spirală: care se rotește spre dreapta, ca forma obișnuită a ADN-ului",
+          "clasa": "calificativ",
+          "categorie": "proprietate a dublului helix"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:structura secundara a adn"
+        ],
+        null,
+        {
+          "id": "t:structura secundara a adn",
+          "element": "structura secundară a ADN",
+          "tip": "notiune",
+          "sens": "configurația spațială a moleculei de ADN: dublul helix format de două catene complementare și antiparalele",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 861,
+          "sursa": "Bănescu 2015, p. 7 (PDF 13)",
+          "lexic": false,
+          "clasa": "noțiune și mărime",
+          "categorie": "nivel de structură a ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:modelul watson-crick"
+        ],
+        null,
+        {
+          "id": "t:modelul watson-crick",
+          "element": "modelul Watson-Crick",
+          "tip": "notiune",
+          "sens": "modelul dublului helix al ADN-ului, propus în 1953; corespunde formei B, predominantă în condiții fiziologice",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 862,
+          "origine": "James D. Watson (biolog american) și Francis Crick (biolog britanic), care l-au propus în 1953, pe baza difracției cu raze X; Nobel 1962",
+          "sursa": "Bănescu 2015, pp. 7–8 (PDF 13–14)",
+          "glosa": "structura ADN propusă în 1953, după raze X",
+          "definitie": "reprezentarea ADN-ului ca două catene complementare înfășurate spre dreapta, dedusă din difracția cu raze X",
+          "clasa": "noțiune și mărime",
+          "categorie": "principiu al structurii ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:complementaritate"
+        ],
+        null,
+        {
+          "id": "t:complementaritate",
+          "element": "complementaritate",
+          "tip": "notiune",
+          "sens": "împerecherea preferențială a bazelor de pe catenele opuse, o purină cu o pirimidină, prin punți de hidrogen: A=T (două), G≡C (trei); de aceea o catenă determină secvența celeilalte (catenele sunt complementare, nu identice); pe ea se bazează replicarea, recombinarea, repararea și transcripția",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 863,
+          "origine": "lat. complementum „ceea ce completează”",
+          "sursa": "Bănescu 2015, pp. 7–8 (PDF 13–14)",
+          "glosa": "potrivirea fixă a bazelor pe perechi",
+          "definitie": "împerecherea obligatorie a unei purine cu o anumită pirimidină, prin punți de hidrogen, prin care o catenă o determină pe cealaltă",
+          "clasa": "noțiune și mărime",
+          "categorie": "principiu al structurii ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:raportul (a+t)/(g+c)"
+        ],
+        null,
+        {
+          "id": "t:raportul (a+t)/(g+c)",
+          "element": "raportul (A+T)/(G+C)",
+          "tip": "notiune",
+          "sens": "raportul dintre bazele perechilor A–T și cele ale perechilor G–C: diferit de 1 și caracteristic fiecărei specii (la om, 1,7)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 864,
+          "sursa": "Bănescu 2015, p. 7 (PDF 13; verificat pe scan)",
+          "lexic": false,
+          "clasa": "noțiune și mărime",
+          "categorie": "principiu al structurii ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:catena sens"
+        ],
+        null,
+        {
+          "id": "t:catena sens",
+          "element": "catena sens",
+          "tip": "notiune",
+          "sens": "în carte, catena dublului helix polimerizată în direcția 5′→3′ (cartea le deosebește aici doar prin orientare)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 865,
+          "sursa": "Bănescu 2015, p. 8 (PDF 14)",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "parte a moleculei de ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:catena antisens"
+        ],
+        null,
+        {
+          "id": "t:catena antisens",
+          "element": "catena antisens",
+          "tip": "notiune",
+          "sens": "în carte, catena complementară a catenei sens, polimerizată în direcția 3′→5′",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 866,
+          "sursa": "Bănescu 2015, p. 8 (PDF 14)",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "parte a moleculei de ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:forma b a adn"
+        ],
+        null,
+        {
+          "id": "t:forma b a adn",
+          "element": "forma B a ADN",
+          "tip": "notiune",
+          "sens": "conformația descrisă de Watson și Crick, predominantă în condiții fiziologice: dublu helix dextrogir, perfect regulat, cu diametrul de 2 nm (20 Å), pasul de 3,4 nm (34 Å), 10 perechi de baze pe tur, fiecare pereche rotită cu 36° față de vecinele ei",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 867,
+          "sursa": "Bănescu 2015, pp. 8–9 (PDF 14–15; verificat pe scan)",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "conformație a ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:incizura mare"
+        ],
+        null,
+        {
+          "id": "t:incizura mare",
+          "element": "incizura mare",
+          "tip": "notiune",
+          "sens": "șanțul larg dintre catenele dublului helix, locul unde se fixează proteinele care reglează transcripția și translația (proteinele nehistonice)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 868,
+          "origine": "lat. incisura „tăietură”",
+          "sursa": "Bănescu 2015, pp. 8, 13 (PDF 14, 19)",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "parte a moleculei de ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:incizura mica"
+        ],
+        null,
+        {
+          "id": "t:incizura mica",
+          "element": "incizura mică",
+          "tip": "notiune",
+          "sens": "șanțul îngust dintre catenele dublului helix, locul unde se fixează histonele, care stabilizează molecula",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 869,
+          "origine": "lat. incisura „tăietură”",
+          "sursa": "Bănescu 2015, pp. 8, 12 (PDF 14, 18)",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "parte a moleculei de ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:(a+g)/(t+c) ↔ (a+t)/(g+c)"
+        ],
+        null,
+        {
+          "id": "c:(a+g)/(t+c) ↔ (a+t)/(g+c)",
+          "element": "(A+G)/(T+C) ↔ (A+T)/(G+C)",
+          "tip": "capcana",
+          "sens": "purine / pirimidine: mereu 1, fiindcă fiecare purină are pereche o pirimidină / A–T față de G–C: diferit de 1, specific speciei (1,7 la om)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 870
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:catena antisens ↔ catena sens"
+        ],
+        null,
+        {
+          "id": "c:catena antisens ↔ catena sens",
+          "element": "catena sens ↔ catena antisens",
+          "tip": "capcana",
+          "sens": "în carte: sens, polimerizată 5′→3′ / antisens, cea complementară, polimerizată 3′→5′",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 871
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:incizura mare ↔ incizura mica"
+        ],
+        null,
+        {
+          "id": "c:incizura mare ↔ incizura mica",
+          "element": "incizura mare ↔ incizura mică",
+          "tip": "capcana",
+          "sens": "mare: proteinele reglatoare ale transcripției și translației (nehistonice) / mică: histonele, care stabilizează ADN-ul",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 872
+        }
+      ],
+      [
+        [
+          "elemente",
+          "p:natur-"
+        ],
+        null,
+        {
+          "id": "p:natur-",
+          "element": "natur-",
+          "tip": "parte",
+          "sens": "forma naturală, nativă a unei molecule (denaturare, renaturare)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 873,
+          "subtip": "rădăcină",
+          "origine": "lat. natura „fire, natură”",
+          "sursa": "Bănescu 2015, pp. 9–10 (PDF 15–16)",
+          "glosa": "forma nativă a unei molecule"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "p:semi-"
+        ],
+        null,
+        {
+          "id": "p:semi-",
+          "element": "semi-",
+          "tip": "parte",
+          "sens": "pe jumătate (semiconservativ, semidiscontinuu)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 874,
+          "subtip": "prefix",
+          "origine": "lat. semi- „jumătate”",
+          "sursa": "Bănescu 2015, pp. 10–11 (PDF 16–17)",
+          "glosa": "pe jumătate (lat.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:dimer de timina"
+        ],
+        null,
+        {
+          "id": "t:dimer de timina",
+          "element": "dimer de timină",
+          "tip": "termen",
+          "sens": "leziunea tipică produsă de razele ultraviolete: două pirimidine vecine din aceeași catenă (de obicei timine) legate covalent între ele; e recunoscută și reparată prin excizie",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 875,
+          "descompunere": "di- „doi” + -mer „parte” → „din două părți”; aici, două timine legate",
+          "sursa": "Bănescu 2015, p. 9 (PDF 15)",
+          "glosa": "leziune UV: două baze vecine lipite",
+          "definitie": "leziunea produsă de ultraviolete: două pirimidine vecine din aceeași catenă unite covalent între ele",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "modificare a ADN-ului"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:denaturare"
+        ],
+        null,
+        {
+          "id": "t:denaturare",
+          "element": "denaturare",
+          "tip": "termen",
+          "sens": "desfacerea parțială sau totală a celor două catene ale ADN-ului, prin ruperea punților de hidrogen, în condiții naturale sau de laborator; în laborator, cel mai des prin căldură („topire”)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 876,
+          "descompunere": "de- „invers, înlăturare” + natur- „forma nativă” + -are „acțiunea” → „pierderea formei native”",
+          "sursa": "Bănescu 2015, p. 9 (PDF 15)",
+          "glosa": "despărțirea celor două catene ale ADN",
+          "definitie": "desfacerea parțială sau totală a dublului helix prin ruperea punților de hidrogen, natural sau în laborator",
+          "clasa": "proces normal",
+          "categorie": "proces fizic al ADN-ului",
+          "nume_lexic": "denaturare (a ADN)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:renaturare"
+        ],
+        null,
+        {
+          "id": "t:renaturare",
+          "element": "renaturare",
+          "tip": "termen",
+          "sens": "reasocierea a două monocatene complementare după denaturare: întâi se împerechează câteva baze, apoi restul, rapid; depinde doar de gradul de complementaritate, nu și de sursa catenelor",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 877,
+          "descompunere": "re- „din nou” + natur- „forma nativă” + -are „acțiunea” → „revenirea la forma nativă”",
+          "sursa": "Bănescu 2015, p. 10 (PDF 16)",
+          "glosa": "reunirea a două catene complementare",
+          "definitie": "reîmperecherea a două catene complementare după ce au fost despărțite; depinde doar de cât de bine se potrivesc",
+          "clasa": "proces normal",
+          "categorie": "proces fizic al ADN-ului",
+          "nume_lexic": "renaturare (a ADN)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:nucleatie"
+        ],
+        null,
+        {
+          "id": "t:nucleatie",
+          "element": "nucleație",
+          "tip": "termen",
+          "sens": "primul pas al renaturării: câteva baze complementare se împerechează și formează un punct de pornire, de la care asocierea continuă rapid",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 878,
+          "descompunere": "nucle- „miez” + -ație „acțiunea” → „formarea unui miez”",
+          "sursa": "Bănescu 2015, p. 10 (PDF 16)",
+          "glosa": "prima prindere a câtorva baze",
+          "definitie": "primul pas al reîmperecherii catenelor: câteva baze complementare se unesc și formează un punct de pornire",
+          "clasa": "proces normal",
+          "categorie": "proces fizic al ADN-ului",
+          "nume_lexic": "nucleație (la reîmperecherea catenelor)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:elongare"
+        ],
+        null,
+        {
+          "id": "t:elongare",
+          "element": "elongare",
+          "tip": "termen",
+          "sens": "etapa replicării în care catena nouă se alungește, în direcția 5′→3′, prin adăugarea nucleotidelor complementare celor de pe matriță",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 879,
+          "descompunere": "e- „în afară, până la capăt” (lat. ex) + long- „lung” (lat. longus) + -are „acțiunea” → „prelungirea”",
+          "sursa": "Bănescu 2015, p. 10 (PDF 16)",
+          "glosa": "alungirea catenei noi",
+          "definitie": "etapa în care catena nouă crește prin adăugarea nucleotidelor complementare celor de pe matriță",
+          "clasa": "proces normal",
+          "categorie": "etapă a replicării",
+          "nume_lexic": "elongare (în replicare)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:semiconservativ"
+        ],
+        null,
+        {
+          "id": "t:semiconservativ",
+          "element": "semiconservativ",
+          "tip": "termen",
+          "sens": "caracterul replicării: fiecare dintre cele două molecule noi are o catenă din molecula inițială și una nou sintetizată",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 880,
+          "descompunere": "semi- „pe jumătate” + conservativ „care păstrează” (lat. conservare) → „care păstrează o jumătate”",
+          "sursa": "Bănescu 2015, pp. 10–11 (PDF 16–17)",
+          "glosa": "fiecare copie păstrează o catenă veche",
+          "definitie": "despre copierea ADN-ului: fiecare moleculă nouă e formată dintr-o catenă veche și una nou construită",
+          "clasa": "calificativ",
+          "categorie": "caracter al replicării",
+          "nume_lexic": "semiconservativ (despre replicare)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:semidiscontinuu"
+        ],
+        null,
+        {
+          "id": "t:semidiscontinuu",
+          "element": "semidiscontinuu",
+          "tip": "termen",
+          "sens": "caracterul replicării: o catenă nouă se sintetizează continuu, cealaltă pe bucăți scurte, de aproximativ 200 de nucleotide, fiindcă sinteza merge doar în sensul 5′→3′",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 881,
+          "descompunere": "semi- „pe jumătate” + dis- „separat” + continuu „neîntrerupt” → „pe jumătate întrerupt”",
+          "sursa": "Bănescu 2015, p. 11 (PDF 17)",
+          "glosa": "o catenă continuu, cealaltă pe bucăți",
+          "definitie": "despre copierea ADN-ului: o catenă nouă crește fără întrerupere, cealaltă în fragmente scurte, legate apoi",
+          "clasa": "calificativ",
+          "categorie": "caracter al replicării",
+          "nume_lexic": "semidiscontinuu (despre replicare)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:asincronism"
+        ],
+        null,
+        {
+          "id": "t:asincronism",
+          "element": "asincronism",
+          "tip": "termen",
+          "sens": "caracterul replicării: eucromatina se replică la începutul fazei S, heterocromatina la sfârșitul ei",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 882,
+          "descompunere": "a- „fără” + sin- „împreună” + cron- „timp” (gr. chronos) + -ism „fenomen” → „lipsa simultaneității”",
+          "sursa": "Bănescu 2015, p. 11 (PDF 17)",
+          "glosa": "regiuni copiate la momente diferite",
+          "definitie": "despre copierea ADN-ului: eucromatina se copiază la începutul fazei S, heterocromatina la sfârșitul ei",
+          "clasa": "calificativ",
+          "categorie": "caracter al replicării",
+          "nume_lexic": "asincronism (al replicării)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:multicentric"
+        ],
+        null,
+        {
+          "id": "t:multicentric",
+          "element": "multicentric",
+          "tip": "termen",
+          "sens": "caracterul replicării: pe aceeași moleculă, replicarea începe simultan în multe puncte de inițiere, ceea ce o scurtează la 6–8 ore",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 883,
+          "descompunere": "multi- „numeroși” + centr- „punctul din mijloc” + -ic „care ține de” → „cu mai multe centre”",
+          "sursa": "Bănescu 2015, p. 11 (PDF 17)",
+          "glosa": "copierea pornește din multe puncte deodată",
+          "definitie": "despre copierea ADN-ului: pe aceeași moleculă pornește simultan din numeroase puncte de inițiere, ceea ce o scurtează",
+          "clasa": "calificativ",
+          "categorie": "caracter al replicării",
+          "nume_lexic": "multicentric (despre replicare)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:replicon"
+        ],
+        null,
+        {
+          "id": "t:replicon",
+          "element": "replicon",
+          "tip": "termen",
+          "sens": "bucla de replicare pornită dintr-un singur punct de inițiere, care se extinde în ambele sensuri până întâlnește buclele vecine; se replică o singură dată pe ciclu celular",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 884,
+          "descompunere": "replic(are) „copiere” + -on „unitate” → „unitate de copiere”",
+          "sursa": "Bănescu 2015, p. 11 (PDF 17)",
+          "glosa": "unitatea de copiere pornită dintr-o origine",
+          "definitie": "bucla de copiere pornită dintr-un singur punct de inițiere, care crește în ambele sensuri până la buclele vecine",
+          "clasa": "material genetic",
+          "categorie": "element al replicării"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:adn polimeraza"
+        ],
+        null,
+        {
+          "id": "t:adn polimeraza",
+          "element": "ADN polimerază",
+          "tip": "termen",
+          "sens": "enzima care sintetizează catena nouă după catena veche, folosită ca matriță: adaugă nucleotide complementare doar la un capăt 3′-OH liber, deci doar în sensul 5′→3′; nu poate începe singură o catenă, are nevoie de o amorsă",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 885,
+          "descompunere": "poli- „numeroși” + -mer „parte” + -ază „enzimă” → „enzima care face lanțuri din multe părți”",
+          "sursa": "Bănescu 2015, pp. 11–12 (PDF 17–18)",
+          "glosa": "enzima care construiește catena nouă",
+          "definitie": "enzima care adaugă nucleotide complementare la capătul liber al catenei noi, după matriță; nu poate porni singură",
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a replicării",
+          "forma_lunga": "ADN = acid dezoxiribonucleic"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:primaza"
+        ],
+        null,
+        {
+          "id": "t:primaza",
+          "element": "primază",
+          "tip": "termen",
+          "sens": "enzima (ADN primaza) care sintetizează amorsele de ARN de la care ADN polimeraza poate începe catena nouă",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 886,
+          "descompunere": "prim- „primul, început” (lat. primus) + -ază „enzimă” → „enzima începutului”",
+          "sursa": "Bănescu 2015, p. 12 (PDF 18)",
+          "glosa": "enzima care face amorsa de ARN",
+          "definitie": "enzima care construiește scurta secvență de ARN de la care poate începe catena nouă de ADN",
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a replicării"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:topoizomeraza"
+        ],
+        null,
+        {
+          "id": "t:topoizomeraza",
+          "element": "topoizomerază",
+          "tip": "termen",
+          "sens": "enzima care taie temporar catena la nivelul unei grupări fosfat, ca ADN-ul să se poată despiraliza sau spiraliza, apoi reface legătura fosfodiesterică; în replicare lucrează în fața originii",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 888,
+          "descompunere": "topo- „loc, așezare” (gr. topos) + izo- „egal” + -mer „parte” + -ază „enzimă” → „enzima care schimbă așezarea în spațiu a aceleiași molecule”",
+          "sursa": "Bănescu 2015, pp. 12, 16 (PDF 18, 22)",
+          "glosa": "enzima care taie temporar ADN-ul, ca să-l desrăsucească",
+          "definitie": "enzima care rupe temporar o legătură din schelet, ca ADN-ul să se poată răsuci sau desrăsuci, apoi o reface",
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a replicării"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:helicaza"
+        ],
+        null,
+        {
+          "id": "t:helicaza",
+          "element": "helicază",
+          "tip": "termen",
+          "sens": "enzima care rupe punțile de hidrogen dintre baze și desface catenele, ca replicarea să înainteze (ajutată de proteinele destabilizatoare)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 889,
+          "descompunere": "helic- „spirală” + -ază „enzimă” → „enzima spiralei”",
+          "sursa": "Bănescu 2015, p. 12 (PDF 18)",
+          "glosa": "enzima care desparte catenele, rupând punțile",
+          "definitie": "enzima care rupe punțile de hidrogen dintre baze și desparte cele două catene, în fața copierii",
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a replicării"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ligaza"
+        ],
+        null,
+        {
+          "id": "t:ligaza",
+          "element": "ligază",
+          "tip": "termen",
+          "sens": "enzima (ADN ligaza) care leagă între ele bucățile de ADN nou sintetizate; în ADN-ul bicatenar poate repara o catenă ruptă",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 890,
+          "descompunere": "lig- „a lega” (lat. ligare) + -ază „enzimă” → „enzima care leagă”",
+          "sursa": "Bănescu 2015, p. 12 (PDF 18)",
+          "glosa": "enzima care lipește bucățile de ADN",
+          "definitie": "enzima care unește între ele fragmentele de ADN nou construite și poate închide ruptura unei catene",
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a replicării"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:sintezom"
+        ],
+        null,
+        {
+          "id": "t:sintezom",
+          "element": "sintezom",
+          "tip": "termen",
+          "sens": "complexul de proteine și enzime care conduce replicarea (ADN polimeraza, primaza, topoizomeraza, helicazele, ligaza și proteinele care țin catenele despărțite); în carte, „sintesom”; în literatură, replizom",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 891,
+          "descompunere": "sintez(ă) „alcătuire” + -som- „corp” → „corpul care face sinteza”",
+          "sursa": "Bănescu 2015, p. 11 (PDF 17)",
+          "glosa": "complexul de enzime care copiază ADN-ul",
+          "definitie": "ansamblul de proteine și enzime care conduce copierea ADN-ului, de la desfacerea catenelor la unirea fragmentelor",
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a replicării",
+          "sinonime": [
+            "replizom"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:polimorfismul structurii adn"
+        ],
+        null,
+        {
+          "id": "t:polimorfismul structurii adn",
+          "element": "polimorfismul structurii ADN",
+          "tip": "notiune",
+          "sens": "existența mai multor conformații ale dublului helix (A, B, C, D, E, Z), care diferă prin pas, numărul de nucleotide pe tur, diametru, lungime și sensul răsucirii; formele C, D și E sunt dextrogire, mai subțiri și mai lungi decât B",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 892,
+          "sursa": "Bănescu 2015, pp. 8–9 (PDF 14–15)",
+          "lexic": false,
+          "clasa": "noțiune și mărime",
+          "categorie": "principiu al structurii ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:forma a a adn"
+        ],
+        null,
+        {
+          "id": "t:forma a a adn",
+          "element": "forma A a ADN",
+          "tip": "notiune",
+          "sens": "conformație dextrogiră mai groasă și mai scurtă decât forma B; forma B poate trece reversibil în ea",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 893,
+          "sursa": "Bănescu 2015, p. 9 (PDF 15)",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "conformație a ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:forma z a adn"
+        ],
+        null,
+        {
+          "id": "t:forma z a adn",
+          "element": "forma Z a ADN",
+          "tip": "notiune",
+          "sens": "singura conformație bicatenară, elicoidală, răsucită spre stânga; forma B poate trece reversibil în ea",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 894,
+          "origine": "Z, de la zigzag: axul fosfoglucidic are în ea un traseu în zigzag",
+          "sursa": "Bănescu 2015, p. 9 (PDF 15)",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "conformație a ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ner"
+        ],
+        null,
+        {
+          "id": "t:ner",
+          "element": "NER",
+          "tip": "notiune",
+          "sens": "mecanismul care recunoaște și repară leziunile produse de ultraviolete, ca dimerii de timină: porțiunea de catenă lezată e tăiată și refăcută după catena opusă",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 896,
+          "origine": "engl. nucleotide excision repair „repararea prin excizia nucleotidelor”",
+          "sursa": "Bănescu 2015, p. 9 (PDF 15)",
+          "glosa": "repararea prin tăierea porțiunii lezate",
+          "definitie": "mecanismul care recunoaște o leziune ce deformează dublul helix, taie porțiunea afectată și o reface după catena opusă",
+          "clasa": "proces normal",
+          "categorie": "mecanism de reparare a ADN-ului",
+          "forma_lunga": "nucleotide excision repair (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:tm (temperatura de topire)"
+        ],
+        null,
+        {
+          "id": "t:tm (temperatura de topire)",
+          "element": "Tm (temperatura de topire)",
+          "tip": "notiune",
+          "sens": "temperatura la care jumătate din ADN-ul bicatenar e denaturat; e cu atât mai mare cu cât ADN-ul are mai multe perechi G≡C (trei punți de hidrogen)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 897,
+          "origine": "engl. melting temperature: T = temperatură, m = melting „topire”",
+          "sursa": "Bănescu 2015, p. 9 (PDF 15)",
+          "glosa": "căldura la care jumătate din ADN se desface",
+          "definitie": "temperatura la care jumătate din ADN-ul cu două catene s-a desfăcut; crește cu proporția perechilor G–C",
+          "clasa": "noțiune și mărime",
+          "categorie": "proprietate fizică a ADN-ului",
+          "forma_lunga": "melting temperature (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:furca de replicare"
+        ],
+        null,
+        {
+          "id": "t:furca de replicare",
+          "element": "furcă de replicare",
+          "tip": "notiune",
+          "sens": "structura în formă de Y în care catenele parentale sunt separate și ținute monocatenare, iar sinteza catenelor noi înaintează",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 899,
+          "sursa": "Bănescu 2015, pp. 10, 12 (PDF 16, 18)",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "element al replicării"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:catena directoare"
+        ],
+        null,
+        {
+          "id": "t:catena directoare",
+          "element": "catenă directoare",
+          "tip": "notiune",
+          "sens": "catena nouă sintetizată continuu, în direcția 5′→3′, în sensul în care înaintează furca de replicare",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 901,
+          "sursa": "Bănescu 2015, p. 11 (PDF 17)",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "element al replicării"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:catena intarziata"
+        ],
+        null,
+        {
+          "id": "t:catena intarziata",
+          "element": "catenă întârziată",
+          "tip": "notiune",
+          "sens": "catena nouă care nu se poate sintetiza în sensul 3′→5′: se face tot 5′→3′, dar pe bucăți scurte, în sens opus înaintării furcii (în carte, „catena în întârziere”)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 902,
+          "sursa": "Bănescu 2015, p. 11 (PDF 17)",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "element al replicării"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:fragmente okazaki"
+        ],
+        null,
+        {
+          "id": "t:fragmente okazaki",
+          "element": "fragmente Okazaki",
+          "tip": "notiune",
+          "sens": "bucățile de aproximativ 200 de nucleotide, sintetizate 5′→3′, din care se face catena întârziată; ligaza le leagă apoi între ele",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 903,
+          "origine": "Reiji și Tsuneko Okazaki, biologi japonezi care le-au descris (1968)",
+          "sursa": "Bănescu 2015, p. 11 (PDF 17)",
+          "glosa": "bucățile scurte ale catenei care crește întrerupt",
+          "definitie": "segmente scurte de ADN nou, construite tot în sensul obișnuit, din care se formează catena care crește pe bucăți",
+          "clasa": "material genetic",
+          "categorie": "element al replicării"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:ori (origine a replicarii)"
+        ],
+        null,
+        {
+          "id": "t:ori (origine a replicarii)",
+          "element": "ori (origine a replicării)",
+          "tip": "notiune",
+          "sens": "punctul în care începe replicarea; genomul uman are aproximativ 30 000, de-a lungul cromozomilor, așa că replicarea durează 6–8 ore, nu aproximativ 500, cât ar dura pornind de la un capăt",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 904,
+          "origine": "engl. origin of replication",
+          "sursa": "Bănescu 2015, p. 11 (PDF 17)",
+          "glosa": "punctul de pornire a copierii ADN-ului",
+          "definitie": "locul de pe moleculă din care începe copierea ADN-ului; genomul uman are zeci de mii",
+          "clasa": "material genetic",
+          "categorie": "element al replicării",
+          "forma_lunga": "origin of replication (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:proteine ssb"
+        ],
+        null,
+        {
+          "id": "t:proteine ssb",
+          "element": "proteine SSB",
+          "tip": "notiune",
+          "sens": "proteinele care se leagă de monocatenele separate și le țin despărțite, împiedicând reîmperecherea lor",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 905,
+          "origine": "engl. single strand binding proteins „proteine care leagă monocatena”",
+          "sursa": "Bănescu 2015, p. 12 (PDF 18)",
+          "glosa": "țin despărțite catenele desfăcute",
+          "definitie": "molecule care se lipesc de catenele separate și le împiedică să se reîmperecheze în timpul copierii",
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a replicării",
+          "forma_lunga": "single strand binding (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:forma a ↔ forma b ↔ forma z (adn)"
+        ],
+        null,
+        {
+          "id": "c:forma a ↔ forma b ↔ forma z (adn)",
+          "element": "forma A ↔ forma B ↔ forma Z (ADN)",
+          "tip": "capcana",
+          "sens": "A: spre dreapta, mai groasă și mai scurtă / B: spre dreapta, forma fiziologică, de referință / Z: singura spre stânga",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 906
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:denaturare ↔ hibridizare ↔ renaturare"
+        ],
+        null,
+        {
+          "id": "c:denaturare ↔ hibridizare ↔ renaturare",
+          "element": "denaturare ↔ renaturare ↔ hibridizare",
+          "tip": "capcana",
+          "sens": "de- „invers”: catenele se despart / re- „din nou”: catene complementare se reunesc / hibridizare: se unesc catene de origine diferită",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 907
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:semiconservativ ↔ semidiscontinuu"
+        ],
+        null,
+        {
+          "id": "c:semiconservativ ↔ semidiscontinuu",
+          "element": "semiconservativ ↔ semidiscontinuu",
+          "tip": "capcana",
+          "sens": "semiconservativ: fiecare moleculă nouă păstrează o catenă veche / semidiscontinuu: o catenă nouă se face continuu, cealaltă pe fragmente Okazaki",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 908
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:catena directoare ↔ catena intarziata"
+        ],
+        null,
+        {
+          "id": "c:catena directoare ↔ catena intarziata",
+          "element": "catenă directoare ↔ catenă întârziată",
+          "tip": "capcana",
+          "sens": "directoare: continuu, în sensul înaintării furcii / întârziată: pe fragmente Okazaki, în sens opus; amândouă cresc 5′→3′",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 909
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:adn polimeraza ↔ primaza"
+        ],
+        null,
+        {
+          "id": "c:adn polimeraza ↔ primaza",
+          "element": "ADN polimerază ↔ primază",
+          "tip": "capcana",
+          "sens": "polimeraza alungește catena, dar are nevoie de un capăt 3′-OH / primaza face amorsa de ARN cu care sinteza începe",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 910
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:helicaza ↔ topoizomeraza"
+        ],
+        null,
+        {
+          "id": "c:helicaza ↔ topoizomeraza",
+          "element": "helicază ↔ topoizomerază",
+          "tip": "capcana",
+          "sens": "helicaza rupe punțile de hidrogen și desparte catenele / topoizomeraza taie și reface o legătură fosfodiesterică, ca să elibereze răsucirea",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 911
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:eucariot"
+        ],
+        null,
+        {
+          "id": "t:eucariot",
+          "element": "eucariot",
+          "tip": "termen",
+          "sens": "organism ale cărui celule au nucleu delimitat de membrană; doar la eucariote ADN-ul e împachetat cu histone",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 912,
+          "descompunere": "eu- „adevărat” + cario- „nucleu” → „cu nucleu adevărat”",
+          "sursa": "Bănescu 2015, pp. 12, 15 (PDF 18, 21)",
+          "glosa": "organism cu celule care au nucleu",
+          "definitie": "organism ale cărui celule au nucleul închis într-o membrană, cu ADN-ul împachetat pe histone",
+          "clasa": "organism",
+          "categorie": "tip de organism"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:histona"
+        ],
+        null,
+        {
+          "id": "t:histona",
+          "element": "histonă",
+          "tip": "notiune",
+          "sens": "proteină puternic bazică (alcalină), cu mare afinitate pentru ADN, prezentă doar în nucleul eucariotelor: se fixează în incizura mică și neutralizează sarcinile negative ale fosfaților; din interacțiunea histone–ADN rezultă structura supramoleculară a cromatinei",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 913,
+          "origine": "germ. Histon (A. Kossel, 1884), probabil din gr. histos „țesătură” (incert)",
+          "sursa": "Bănescu 2015, pp. 6, 12–13 (PDF 12, 18–19)",
+          "glosa": "proteină bazică pe care se înfășoară ADN-ul",
+          "definitie": "proteină puternic bazică din nucleu, care se leagă de ADN în incizura mică și îi neutralizează sarcinile negative",
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a cromatinei"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:clasele de histone (h1, h2a, h2b, h3, h4)"
+        ],
+        null,
+        {
+          "id": "t:clasele de histone (h1, h2a, h2b, h3, h4)",
+          "element": "clasele de histone (H1, H2A, H2B, H3, H4)",
+          "tip": "notiune",
+          "sens": "cele cinci clase de histone, cu structură constantă în evoluție, cu excepția H1. Tabelul I: H1, 200–265 de aminoacizi, 17–28 kDa, fosforilare; H2A, 129–155, 13,9 kDa, ubiquitinizare; H2B, 121–148, 13,8 kDa, ubiquitinizare; H3, 135, 15,3 kDa, metilare, fosforilare, acetilare; H4, 102, 11,3 kDa, metilare, fosforilare, acetilare",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 914,
+          "sursa": "Bănescu 2015, pp. 12–13 (PDF 18–19), tabelul I, verificat pe scan",
+          "lexic": false,
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a cromatinei"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:proteine nehistonice"
+        ],
+        null,
+        {
+          "id": "t:proteine nehistonice",
+          "element": "proteine nehistonice",
+          "tip": "notiune",
+          "sens": "proteinele cromatinei care nu sunt histone: heterogene, neutre sau acide, puțin reprezentate în nucleu; se fixează în incizura mare și reglează activitatea genelor; un grup mic are rol structural (matricea cromozomială)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 915,
+          "sursa": "Bănescu 2015, p. 13 (PDF 19)",
+          "lexic": false,
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a cromatinei"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:adn nerepetitiv"
+        ],
+        null,
+        {
+          "id": "t:adn nerepetitiv",
+          "element": "ADN nerepetitiv",
+          "tip": "notiune",
+          "sens": "ADN ale cărui secvențe apar o singură dată sau de puține ori în genom; predomină în eucromatină (opusul ADN-ului repetitiv, din heterocromatină)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 916,
+          "sursa": "Bănescu 2015, p. 13 (PDF 19)",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN",
+          "forma_lunga": "ADN = acid dezoxiribonucleic"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:heterocromatina facultativa"
+        ],
+        null,
+        {
+          "id": "t:heterocromatina facultativa",
+          "element": "heterocromatină facultativă",
+          "tip": "notiune",
+          "sens": "heterocromatina care diferă de la un organism la altul, între celulele aceluiași organism sau între perioadele vieții; exemplul tipic e cromatina sexuală",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 920,
+          "origine": "lat. facultas „posibilitate”: condensată doar uneori",
+          "sursa": "Bănescu 2015, p. 14 (PDF 20)",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "tip de cromatină"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:compensare de doza"
+        ],
+        null,
+        {
+          "id": "t:compensare de doza",
+          "element": "compensare de doză",
+          "tip": "notiune",
+          "sens": "inactivarea totală a unuia dintre cei doi cromozomi X, în toate celulele organismului feminin, ca doza genelor de pe X să fie aceeași la cele două sexe; e necesară fiindcă X are multe gene, iar Y puține",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 922,
+          "sursa": "Bănescu 2015, pp. 14–15 (PDF 20–21)",
+          "lexic": false,
+          "clasa": "proces normal",
+          "categorie": "reglare a dozei genice"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:histona ↔ proteine nehistonice"
+        ],
+        null,
+        {
+          "id": "c:histona ↔ proteine nehistonice",
+          "element": "histonă ↔ proteine nehistonice",
+          "tip": "capcana",
+          "sens": "histone: bazice, în incizura mică, neutralizează și împachetează ADN-ul / nehistonice: neutre sau acide, în incizura mare, reglează activitatea genelor",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 926
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:heterocromatina constitutiva ↔ heterocromatina facultativa"
+        ],
+        null,
+        {
+          "id": "c:heterocromatina constitutiva ↔ heterocromatina facultativa",
+          "element": "heterocromatină constitutivă ↔ heterocromatină facultativă",
+          "tip": "capcana",
+          "sens": "constitutivă: condensată mereu, în toate celulele și la toți indivizii (centromer, telomere, Yq distal) / facultativă: condensată doar în unele celule sau perioade (X inactivat, cromatina sexuală)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 927
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:nucleozom"
+        ],
+        null,
+        {
+          "id": "t:nucleozom",
+          "element": "nucleozom",
+          "tip": "termen",
+          "sens": "unitatea structurală de bază a cromatinei: un miez cilindric de opt histone (câte două H2A, H2B, H3 și H4), în jurul căruia se înfășoară, de o tură și trei sferturi, 146 de perechi de baze de ADN",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 928,
+          "descompunere": "nucle- „miez” + -som- „corp” → „corpusculul cu miez”",
+          "sursa": "Bănescu 2015, p. 15 (PDF 21; verificat pe scan)",
+          "glosa": "mărgea de ADN înfășurat pe proteine",
+          "definitie": "unitatea de bază a cromatinei: ADN înfășurat de aproape două ori în jurul unui miez de opt proteine bazice",
+          "clasa": "material genetic",
+          "categorie": "nivel de organizare a cromatinei"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:octamer histonic"
+        ],
+        null,
+        {
+          "id": "t:octamer histonic",
+          "element": "octamer histonic",
+          "tip": "termen",
+          "sens": "miezul nucleozomului (în carte, „miezul histonic”): opt histone, câte două din clasele H2A, H2B, H3 și H4, într-o formă cilindrică",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 929,
+          "descompunere": "octa- „opt” (gr. oktō) + -mer „parte” → „din opt părți”",
+          "sursa": "Bănescu 2015, p. 15 (PDF 21)",
+          "glosa": "miezul de opt proteine al mărgelei de cromatină",
+          "definitie": "miezul cilindric pe care se înfășoară ADN-ul, format din câte două molecule din patru clase de proteine bazice",
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a cromatinei",
+          "sinonime": [
+            "miez histonic"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:nucleofilament"
+        ],
+        null,
+        {
+          "id": "t:nucleofilament",
+          "element": "nucleofilament",
+          "tip": "termen",
+          "sens": "filamentul cu nucleozomi: primul nivel de organizare a cromatinei, nucleozomi legați prin ADN liber, ca un „șirag de mărgele”, cu diametrul de 10 nm; împachetează ADN-ul de 10 ori",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 930,
+          "descompunere": "nucleo(zom) „corpusculul cu miez” + filament „fir subțire” (lat. filum „fir”) → „firul de nucleozomi”",
+          "sursa": "Bănescu 2015, p. 15 (PDF 21)",
+          "glosa": "șiragul de mărgele al cromatinei",
+          "definitie": "primul nivel de împachetare a cromatinei: mărgele de ADN înfășurat pe proteine, legate prin ADN liber",
+          "clasa": "material genetic",
+          "categorie": "nivel de organizare a cromatinei",
+          "sinonime": [
+            "filament cu nucleozomi"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:solenoid"
+        ],
+        null,
+        {
+          "id": "t:solenoid",
+          "element": "solenoid",
+          "tip": "termen",
+          "sens": "spirala în care se răsucește nucleofilamentul, cu șase nucleozomi pe tur, cu ajutorul histonei H1; așa se formează fibra de 30 nm",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 931,
+          "descompunere": "sōlēn „tub” (gr.) + -oid „asemănător” → „în formă de tub”",
+          "sursa": "Bănescu 2015, p. 15 (PDF 21)",
+          "glosa": "spirala în care se strânge șiragul de mărgele",
+          "definitie": "spirala formată prin răsucirea șiragului de mărgele al cromatinei, câte șase mărgele pe tur",
+          "clasa": "material genetic",
+          "categorie": "nivel de organizare a cromatinei",
+          "nume_lexic": "solenoid (al cromatinei)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cromonema"
+        ],
+        null,
+        {
+          "id": "t:cromonema",
+          "element": "cromonemă",
+          "tip": "termen",
+          "sens": "fibra groasă de cromatină, de 30 nm: al doilea nivel de organizare, nucleofilamentul răsucit în solenoid; e unitatea de organizare a cromatinei în interfază și compactează de încă 5 ori",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 932,
+          "descompunere": "crom- „culoare” + -nem- „fir” → „fir colorat”",
+          "sursa": "Bănescu 2015, pp. 15–16 (PDF 21–22)",
+          "glosa": "fibra groasă de cromatină, din interfază",
+          "definitie": "al doilea nivel de împachetare a cromatinei: șiragul de mărgele răsucit în spirală, forma de bază din interfază",
+          "clasa": "material genetic",
+          "categorie": "nivel de organizare a cromatinei",
+          "sinonime": [
+            "fibra de 30 nm"
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:structura tertiara a adn"
+        ],
+        null,
+        {
+          "id": "t:structura tertiara a adn",
+          "element": "structura terțiară a ADN",
+          "tip": "notiune",
+          "sens": "împachetarea ADN-ului cu proteine în nucleul eucariotelor, prin spiralizări succesive, de la nucleofilament la cromozomul metafazic; numită și structura supramoleculară a cromatinei",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 933,
+          "sursa": "Bănescu 2015, pp. 15–16 (PDF 21–22)",
+          "lexic": false,
+          "clasa": "noțiune și mărime",
+          "categorie": "nivel de structură a ADN"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:adn linker"
+        ],
+        null,
+        {
+          "id": "t:adn linker",
+          "element": "ADN linker",
+          "tip": "notiune",
+          "sens": "segmentul de ADN liber dintre doi nucleozomi, de aproximativ 60 de perechi de baze, de care se atașează histona H1",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 934,
+          "origine": "engl. linker „care leagă”; sinonim: ADN spacer (engl. „distanțier”)",
+          "sursa": "Bănescu 2015, p. 15 (PDF 21)",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "secvență de ADN",
+          "forma_lunga": "ADN = acid dezoxiribonucleic"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:histona h1"
+        ],
+        null,
+        {
+          "id": "t:histona h1",
+          "element": "histona H1",
+          "tip": "notiune",
+          "sens": "histona care nu intră în miezul nucleozomului: se atașează de ADN-ul linker și intermediază răsucirea nucleofilamentului în fibra de 30 nm; cea mai mare (17–28 kDa) și singura variabilă în evoluție; se modifică prin fosforilare",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 935,
+          "origine": "H = histonă; 1 = prima dintre cele cinci clase",
+          "sursa": "Bănescu 2015, pp. 12–13, 15–16 (PDF 18–19, 21–22; tabelul I verificat pe scan)",
+          "glosa": "proteina de legătură dintre nucleozomi",
+          "definitie": "proteina bazică, cea mai mare și mai variabilă din clasa ei, care se prinde de ADN-ul dintre nucleozomi și strânge fibra",
+          "clasa": "substanță endogenă",
+          "categorie": "proteină a cromatinei"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:bucle laterale"
+        ],
+        null,
+        {
+          "id": "t:bucle laterale",
+          "element": "bucle laterale",
+          "tip": "notiune",
+          "sens": "al treilea nivel de organizare: cromonema se pliază în bucle (domenii de 10–100 kb), cu diametrul de 300 nm, încă de 10 ori mai compacte; structura e menținută de o proteină nehistonică, topoizomeraza II",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 936,
+          "sursa": "Bănescu 2015, p. 16 (PDF 22)",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "nivel de organizare a cromatinei"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cromozom metafazic"
+        ],
+        null,
+        {
+          "id": "t:cromozom metafazic",
+          "element": "cromozom metafazic",
+          "tip": "notiune",
+          "sens": "cel mai înalt grad de compactare a cromatinei, în metafază: diametrul de 1400 nm, ADN-ul compactat de 10 000 de ori; asigură împărțirea precisă a materialului genetic la diviziune; se decondensează în telofază",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 938,
+          "sursa": "Bănescu 2015, p. 16 (PDF 22; cartea scrie „cromozomul metacentric”)",
+          "lexic": false,
+          "clasa": "material genetic",
+          "categorie": "nivel de organizare a cromatinei"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:secundara ↔ structura primara ↔ tertiara a adn"
+        ],
+        null,
+        {
+          "id": "c:secundara ↔ structura primara ↔ tertiara a adn",
+          "element": "structura primară ↔ secundară ↔ terțiară a ADN",
+          "tip": "capcana",
+          "sens": "primară: ordinea nucleotidelor într-o catenă / secundară: dublul helix al celor două catene / terțiară: împachetarea cu histone, de la nucleozom la cromozom",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 939
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:nucleozid ↔ nucleozom"
+        ],
+        null,
+        {
+          "id": "c:nucleozid ↔ nucleozom",
+          "element": "nucleozid ↔ nucleozom",
+          "tip": "capcana",
+          "sens": "nucleozid: o moleculă mică, bază azotată + pentoză / nucleozom: corpuscul de opt histone cu ADN înfășurat, unitatea cromatinei",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 940
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:cromonema ↔ nucleofilament"
+        ],
+        null,
+        {
+          "id": "c:cromonema ↔ nucleofilament",
+          "element": "nucleofilament ↔ cromonemă",
+          "tip": "capcana",
+          "sens": "nucleofilament: primul nivel, 10 nm, șirag de nucleozomi, ADN scurtat de 10 ori / cromonemă: al doilea, 30 nm, solenoid cu H1, încă de 5 ori; atenție, 10 nm (grosimea) nu e același lucru cu „de 10 ori” (compactarea)",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 941
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:cromozom metafazic ↔ metacentric"
+        ],
+        null,
+        {
+          "id": "c:cromozom metafazic ↔ metacentric",
+          "element": "cromozom metafazic ↔ metacentric",
+          "tip": "capcana",
+          "sens": "metafazic: momentul diviziunii, cel mai condensat (1400 nm) / metacentric: forma, cu centromerul la mijloc; cartea (p. 16) scrie „metacentric” unde e vorba de cromozomul metafazic",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#15",
+          "data": "2026-12-13",
+          "ordine": 942
+        }
+      ],
+      [
+        [
+          "loturi",
+          "Genetică medicală#15"
+        ],
+        null,
+        {
+          "materie": "Genetică medicală",
+          "nr": 15,
+          "data": "2026-12-13",
+          "creat": "2026-12-13T17:55:19",
+          "surse": "Bănescu 2015, cap. 1, pp. 5–16 (PDF 11–22)",
+          "presupune": ""
+        }
+      ]
+    ]
+  }
+}
