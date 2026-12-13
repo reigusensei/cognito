@@ -1,0 +1,4897 @@
+{
+ "format": 2,
+ "id": "0fb620948ac6487dbfe0a29bc58dd1f6",
+ "sqlite": null,
+ "fisiere": {
+  "registru_apis.json": [
+   [
+    [
+     "elemente",
+     "t:triptofan"
+    ],
+    {
+     "id": "t:triptofan",
+     "element": "triptofan",
+     "tip": "termen",
+     "sens": "aminoacid esențial (luat din hrană), din care se sintetizează serotonina",
+     "materie": "Farmacologie",
+     "data": "2026-12-03",
+     "ordine": 115,
+     "descompunere": "tript- „din digestia cu tripsină” + fen- (-fan) „a se arăta” → „care apare la digestia cu tripsină”",
+     "glosa": "aminoacidul din hrană, precursorul serotoninei",
+     "definitie": "aminoacid esențial, luat din alimente, din care se face serotonina",
+     "categorie": "aminoacid-precursor",
+     "clasa": "substanță endogenă",
+     "lot": "Farmacologie#1"
+    },
+    {
+     "id": "t:triptofan",
+     "element": "triptofan",
+     "tip": "termen",
+     "sens": "aminoacid esențial (luat din hrană), din care se sintetizează serotonina [Genetică medicală, lotul 17] În codul genetic standard are un singur codon, UGG. Figura îl notează Trp sau W.",
+     "materie": "Farmacologie",
+     "data": "2026-12-03",
+     "ordine": 115,
+     "descompunere": "tript- „din digestia cu tripsină” + fen- (-fan) „a se arăta” → „care apare la digestia cu tripsină”",
+     "glosa": "aminoacidul din hrană, precursorul serotoninei",
+     "definitie": "aminoacid esențial, luat din alimente, din care se face serotonina",
+     "categorie": "aminoacid-precursor",
+     "clasa": "substanță endogenă",
+     "lot": "Farmacologie#1",
+     "aparitii": [
+      {
+       "lot": "Genetică medicală#17",
+       "ordine": 1055,
+       "adaos": " [Genetică medicală, lotul 17] În codul genetic standard are un singur codon, UGG. Figura îl notează Trp sau W.",
+       "sursa": "Bănescu 2015, pp. 32–33 (PDF 38–39) · banescu2015:c2:s5"
+      }
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:hexanucleotid"
+    ],
+    {
+     "id": "t:hexanucleotid",
+     "element": "hexanucleotid",
+     "tip": "termen",
+     "sens": "secvență de 6 nucleotide; telomerele sunt făcute din hexanucleotidul TTAGGG, repetat",
+     "materie": "Genetică medicală",
+     "data": "2026-12-01",
+     "descompunere": "hexa- „șase” + nucleotid → „șase nucleotide”",
+     "glosa": "secvență de șase nucleotide",
+     "categorie": "secvență de ADN",
+     "definitie": "secvență de șase nucleotide; din una singură, repetată, sunt făcute telomerele",
+     "ordine": 42,
+     "clasa": "material genetic",
+     "lot": "Genetică medicală#1"
+    },
+    {
+     "id": "t:hexanucleotid",
+     "element": "hexanucleotid",
+     "tip": "termen",
+     "sens": "secvență de 6 nucleotide; telomerele sunt făcute din hexanucleotidul TTAGGG, repetat [lotul 17] La multe gene, AATAAA în ADN corespunde semnalului AAUAAA din ARN, situat înaintea tăieturii care permite adăugarea unui șir de adenozine la capăt.",
+     "materie": "Genetică medicală",
+     "data": "2026-12-01",
+     "descompunere": "hexa- „șase” + nucleotid → „șase nucleotide”",
+     "glosa": "secvență de șase nucleotide",
+     "categorie": "secvență de ADN",
+     "definitie": "secvență de șase nucleotide; din una singură, repetată, sunt făcute telomerele",
+     "ordine": 42,
+     "clasa": "material genetic",
+     "lot": "Genetică medicală#1",
+     "aparitii": [
+      {
+       "lot": "Genetică medicală#17",
+       "ordine": 970,
+       "adaos": " [lotul 17] La multe gene, AATAAA în ADN corespunde semnalului AAUAAA din ARN, situat înaintea tăieturii care permite adăugarea unui șir de adenozine la capăt.",
+       "sursa": "Bănescu 2015, p. 25 (PDF 31) · banescu2015:c2:s2"
+      }
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:serie polialelica"
+    ],
+    {
+     "id": "t:serie polialelica",
+     "element": "serie polialelică",
+     "tip": "notiune",
+     "sens": "Existența în populație a mai mult de două alele ale aceleiași gene la același locus (de ex. A1, A2, A3, A4, A5 și B, B3).",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#11",
+     "data": "2026-12-11",
+     "ordine": 702,
+     "sursa": "Pașcanu 2005, p. 116",
+     "glosa": "mulțime de variante ale aceleiași gene",
+     "definitie": "Ansamblu format din mai mult de două forme alternative ale aceleiași unități ereditare prezente în populație la același locus.",
+     "clasa": "material genetic",
+     "categorie": "Genetică formală"
+    },
+    {
+     "id": "t:serie polialelica",
+     "element": "serie polialelică",
+     "tip": "notiune",
+     "sens": "Existența în populație a mai mult de două alele ale aceleiași gene la același locus (de ex. A1, A2, A3, A4, A5 și B, B3). [lotul 17] Capitolul numește fenomenul polialelie și îl ilustrează prin sistemul ABO (clasificarea grupelor sanguine după antigenele A și B) și complexul major de histocompatibilitate (MHC).",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#11",
+     "data": "2026-12-11",
+     "ordine": 702,
+     "sursa": "Pașcanu 2005, p. 116",
+     "glosa": "mulțime de variante ale aceleiași gene",
+     "definitie": "Ansamblu format din mai mult de două forme alternative ale aceleiași unități ereditare prezente în populație la același locus.",
+     "clasa": "material genetic",
+     "categorie": "Genetică formală",
+     "aparitii": [
+      {
+       "lot": "Genetică medicală#17",
+       "ordine": 955,
+       "adaos": " [lotul 17] Capitolul numește fenomenul polialelie și îl ilustrează prin sistemul ABO (clasificarea grupelor sanguine după antigenele A și B) și complexul major de histocompatibilitate (MHC).",
+       "sursa": "Bănescu 2015, pp. 20–21 (PDF 26–27) · banescu2015:c2:s1"
+      }
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:mhc"
+    ],
+    {
+     "id": "t:mhc",
+     "element": "MHC",
+     "tip": "termen",
+     "sens": "Complexul major de histocompatibilitate, ansamblu multigenic pleiotrop de proteine membranare cu rol în histocompatibilitate și reglare imună.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#11",
+     "data": "2026-12-11",
+     "ordine": 709,
+     "forma_lunga": "Major Histocompatibility Complex",
+     "sursa": "Pașcanu 2005, pp. 122–124",
+     "glosa": "complexul major de histocompatibilitate",
+     "definitie": "Ansamblu multigenic pleiotrop care codifică proteine membranare implicate în compatibilitatea tisulară și reglarea răspunsului imun.",
+     "clasa": "material genetic",
+     "categorie": "Imunogenetică"
+    },
+    {
+     "id": "t:mhc",
+     "element": "MHC",
+     "tip": "termen",
+     "sens": "Complexul major de histocompatibilitate, ansamblu multigenic pleiotrop de proteine membranare cu rol în histocompatibilitate și reglare imună. [lotul 17] Cartea folosește abrevierea românească CMH și citează complexul ca exemplu de polialelie.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#11",
+     "data": "2026-12-11",
+     "ordine": 709,
+     "forma_lunga": "major histocompatibility complex (engl.)",
+     "sursa": "Pașcanu 2005, pp. 122–124",
+     "glosa": "ansamblu genic pentru recunoașterea imună",
+     "definitie": "Ansamblu multigenic care codifică proteine membranare implicate în compatibilitatea tisulară și reglarea răspunsului imun.",
+     "clasa": "material genetic",
+     "categorie": "Imunogenetică",
+     "aparitii": [
+      {
+       "lot": "Genetică medicală#17",
+       "ordine": 951,
+       "adaos": " [lotul 17] Cartea folosește abrevierea românească CMH și citează complexul ca exemplu de polialelie.",
+       "sursa": "Bănescu 2015, p. 21 (PDF 27) · banescu2015:c2:s1"
+      }
+     ],
+     "sinonime": [
+      "CMH",
+      "complex major de histocompatibilitate",
+      "complexul major de histocompatibilitate"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:complementaritate"
+    ],
+    {
+     "id": "t:complementaritate",
+     "element": "complementaritate",
+     "tip": "notiune",
+     "sens": "împerecherea preferențială a bazelor de pe catenele opuse, o purină cu o pirimidină, prin punți de hidrogen: A=T (două), G≡C (trei); de aceea o catenă determină secvența celeilalte (catenele sunt complementare, nu identice); pe ea se bazează replicarea, recombinarea, repararea și transcripția",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#15",
+     "data": "2026-12-13",
+     "ordine": 863,
+     "origine": "lat. complementum „ceea ce completează”",
+     "sursa": "Bănescu 2015, pp. 7–8 (PDF 13–14)",
+     "glosa": "potrivirea fixă a bazelor pe perechi",
+     "definitie": "împerecherea obligatorie a unei purine cu o anumită pirimidină, prin punți de hidrogen, prin care o catenă o determină pe cealaltă",
+     "clasa": "noțiune și mărime",
+     "categorie": "principiu al structurii ADN"
+    },
+    {
+     "id": "t:complementaritate",
+     "element": "complementaritate",
+     "tip": "notiune",
+     "sens": "împerecherea preferențială a bazelor de pe catenele opuse, o purină cu o pirimidină, prin punți de hidrogen: A=T (două), G≡C (trei); de aceea o catenă determină secvența celeilalte (catenele sunt complementare, nu identice); pe ea se bazează replicarea, recombinarea, repararea și transcripția [lotul 17] În perechea ADN–ARN formată în timpul transcripției, adeninei din matrița ADN îi corespunde uracilul din ARN. G se împerechează cu C, iar T din ADN cu A din ARN.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#15",
+     "data": "2026-12-13",
+     "ordine": 863,
+     "origine": "lat. complementum „ceea ce completează”",
+     "sursa": "Bănescu 2015, pp. 7–8 (PDF 13–14)",
+     "glosa": "potrivirea fixă a bazelor pe perechi",
+     "definitie": "împerecherea obligatorie a unei purine cu o anumită pirimidină, prin punți de hidrogen, prin care o catenă o determină pe cealaltă",
+     "clasa": "noțiune și mărime",
+     "categorie": "principiu al structurii ADN",
+     "aparitii": [
+      {
+       "lot": "Genetică medicală#17",
+       "ordine": 1028,
+       "adaos": " [lotul 17] În perechea ADN–ARN formată în timpul transcripției, adeninei din matrița ADN îi corespunde uracilul din ARN. G se împerechează cu C, iar T din ADN cu A din ARN.",
+       "sursa": "Bănescu 2015, p. 27 (PDF 33) · banescu2015:c2:s4"
+      }
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:catena sens"
+    ],
+    {
+     "id": "t:catena sens",
+     "element": "catena sens",
+     "tip": "notiune",
+     "sens": "în carte, catena dublului helix polimerizată în direcția 5′→3′ (cartea le deosebește aici doar prin orientare)",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#15",
+     "data": "2026-12-13",
+     "ordine": 865,
+     "sursa": "Bănescu 2015, p. 8 (PDF 14)",
+     "lexic": false,
+     "clasa": "material genetic",
+     "categorie": "parte a moleculei de ADN"
+    },
+    {
+     "id": "t:catena sens",
+     "element": "catena sens",
+     "tip": "notiune",
+     "sens": "în carte, catena dublului helix polimerizată în direcția 5′→3′ (cartea le deosebește aici doar prin orientare) [lotul 17] Pentru o genă transcrisă, este catena codantă: secvența ei, citită 5′→3′, coincide cu cea a ARN-ului nou, cu T în ADN în loc de U.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#15",
+     "data": "2026-12-13",
+     "ordine": 865,
+     "sursa": "Bănescu 2015, p. 8 (PDF 14)",
+     "lexic": false,
+     "clasa": "material genetic",
+     "categorie": "parte a moleculei de ADN",
+     "aparitii": [
+      {
+       "lot": "Genetică medicală#17",
+       "ordine": 1015,
+       "adaos": " [lotul 17] Pentru o genă transcrisă, este catena codantă: secvența ei, citită 5′→3′, coincide cu cea a ARN-ului nou, cu T în ADN în loc de U.",
+       "sursa": "Bănescu 2015, pp. 25–27 (PDF 31–33) · banescu2015:c2:s3"
+      }
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:catena antisens"
+    ],
+    {
+     "id": "t:catena antisens",
+     "element": "catena antisens",
+     "tip": "notiune",
+     "sens": "în carte, catena complementară a catenei sens, polimerizată în direcția 3′→5′",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#15",
+     "data": "2026-12-13",
+     "ordine": 866,
+     "sursa": "Bănescu 2015, p. 8 (PDF 14)",
+     "lexic": false,
+     "clasa": "material genetic",
+     "categorie": "parte a moleculei de ADN"
+    },
+    {
+     "id": "t:catena antisens",
+     "element": "catena antisens",
+     "tip": "notiune",
+     "sens": "în carte, catena complementară a catenei sens, polimerizată în direcția 3′→5′ [lotul 17] La transcripție este matrița: ARN polimeraza o citește în sensul 3′→5′, iar ARN-ul rezultat îi este complementar.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#15",
+     "data": "2026-12-13",
+     "ordine": 866,
+     "sursa": "Bănescu 2015, p. 8 (PDF 14)",
+     "lexic": false,
+     "clasa": "material genetic",
+     "categorie": "parte a moleculei de ADN",
+     "aparitii": [
+      {
+       "lot": "Genetică medicală#17",
+       "ordine": 1014,
+       "adaos": " [lotul 17] La transcripție este matrița: ARN polimeraza o citește în sensul 3′→5′, iar ARN-ul rezultat îi este complementar.",
+       "sursa": "Bănescu 2015, pp. 25–27 (PDF 31–33) · banescu2015:c2:s3"
+      }
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "p:-zigot"
+    ],
+    null,
+    {
+     "id": "p:-zigot",
+     "element": "-zigot",
+     "tip": "parte",
+     "sens": "format prin unire; în genetică indică relația dintre alelele de la același locus",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 946,
+     "subtip": "rădăcină",
+     "origine": "gr. zygōtós „înjugat, unit”, din zygón „jug”",
+     "sursa": "Bănescu 2015, pp. 20–21 (PDF 26–27) · banescu2015:c2:s1",
+     "glosa": "unit (gr.), despre perechi de alele"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "p:-tip"
+    ],
+    null,
+    {
+     "id": "p:-tip",
+     "element": "-tip",
+     "tip": "parte",
+     "sens": "formă, model sau tipar",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 947,
+     "subtip": "rădăcină",
+     "origine": "gr. týpos „amprentă, model”, prin fr. type",
+     "sursa": "Bănescu 2015, pp. 19–20 (PDF 25–26) · banescu2015:c2:s1",
+     "glosa": "formă sau model (gr.)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:homozigot"
+    ],
+    null,
+    {
+     "id": "t:homozigot",
+     "element": "homozigot",
+     "tip": "termen",
+     "sens": "Are două alele identice la locusul considerat.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 948,
+     "descompunere": "homo- „același” + -zigot „unit” → „unit cu unul la fel”",
+     "sursa": "Bănescu 2015, pp. 20–21 (PDF 26–27) · banescu2015:c2:s1",
+     "glosa": "ambele copii poartă aceeași alelă",
+     "definitie": "Are aceeași variantă a unei gene pe ambii cromozomi omologi.",
+     "clasa": "calificativ",
+     "categorie": "stare a alelelor la un locus"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:heterozigot"
+    ],
+    null,
+    {
+     "id": "t:heterozigot",
+     "element": "heterozigot",
+     "tip": "termen",
+     "sens": "Are două alele diferite la locusul considerat.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 949,
+     "descompunere": "hetero- „diferit” + -zigot „unit” → „unit cu unul diferit”",
+     "sursa": "Bănescu 2015, pp. 20–21 (PDF 26–27) · banescu2015:c2:s1",
+     "glosa": "variante diferite la același locus",
+     "definitie": "Pe fiecare cromozom omolog se află o variantă distinctă a aceleiași gene.",
+     "clasa": "calificativ",
+     "categorie": "stare a alelelor la un locus"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:genotip"
+    ],
+    null,
+    {
+     "id": "t:genotip",
+     "element": "genotip",
+     "tip": "termen",
+     "sens": "Constituția genetică a unui individ sau, pentru un caracter studiat, combinația de alele de la locusurile relevante.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 950,
+     "descompunere": "geno- „origine, înrudire, constituție ereditară” + -tip „formă” → „tip de constituție ereditară”",
+     "sursa": "Bănescu 2015, p. 20 (PDF 26) · banescu2015:c2:s1",
+     "glosa": "combinația de alele a unui individ",
+     "definitie": "Constituția ereditară descrisă prin variantele de ADN ale unui individ, în ansamblu sau pentru un caracter.",
+     "clasa": "noțiune și mărime",
+     "categorie": "constituție genetică"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:gena"
+    ],
+    null,
+    {
+     "id": "t:gena",
+     "element": "genă",
+     "tip": "notiune",
+     "sens": "Unitate a eredității reprezentată de o secvență de ADN a cărei expresie produce un ARN (acid ribonucleic) cu funcție proprie în celulă sau, printr-un mesaj intermediar, un polipeptid (lanț de aminoacizi).",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 952,
+     "sursa": "Bănescu 2015, p. 19 (PDF 25) · banescu2015:c2:s1",
+     "glosa": "unitate ereditară cu produs funcțional",
+     "definitie": "Secvență de ADN a cărei informație dă un ARN funcțional sau un polipeptid.",
+     "clasa": "material genetic",
+     "categorie": "secvență de ADN"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:teoria cromozomiala a ereditatii"
+    ],
+    null,
+    {
+     "id": "t:teoria cromozomiala a ereditatii",
+     "element": "teoria cromozomială a eredității",
+     "tip": "notiune",
+     "sens": "Explică transmiterea caracterelor prin localizarea genelor pe cromozomi și prin distribuirea acestor cromozomi în timpul diviziunii celulare.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 953,
+     "sursa": "Bănescu 2015, p. 19 (PDF 25) · banescu2015:c2:s1",
+     "lexic": false,
+     "glosa": "transmiterea genelor odată cu cromozomii",
+     "clasa": "noțiune și mărime",
+     "categorie": "principiu de genetică"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:encode"
+    ],
+    null,
+    {
+     "id": "t:encode",
+     "element": "ENCODE",
+     "tip": "notiune",
+     "sens": "Proiect de cartografiere a elementelor funcționale din genom, inclusiv a regiunilor cu rol în reglare.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 954,
+     "origine": "encyclopedia of DNA elements (engl.)",
+     "sursa": "Bănescu 2015, p. 19 (PDF 25) · banescu2015:c2:s1",
+     "glosa": "proiect de inventariere a elementelor genomului",
+     "definitie": "Proiect de identificare a regiunilor genomului cu activitate sau rol biologic.",
+     "clasa": "noțiune și mărime",
+     "categorie": "proiect de genomică",
+     "forma_lunga": "encyclopedia of DNA elements (engl.)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:sistem abo"
+    ],
+    null,
+    {
+     "id": "t:sistem abo",
+     "element": "sistem ABO",
+     "tip": "notiune",
+     "sens": "Sistem de grupe sanguine bazat pe prezența antigenelor A și B la suprafața hematiilor. Alelele A și B se exprimă ambele când coexistă.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 956,
+     "origine": "sistemul grupelor sanguine A, B și O (simbolurile antigenelor A și B și ale grupei O)",
+     "sursa": "Bănescu 2015, p. 21 (PDF 27) · banescu2015:c2:s1",
+     "glosa": "grupe sanguine după antigenele hematiilor",
+     "definitie": "Clasifică sângele după prezența antigenului A, a antigenului B, a ambelor sau a niciunuia pe hematii.",
+     "clasa": "noțiune și mărime",
+     "categorie": "sistem de grupe sanguine",
+     "forma_lunga": "sistemul grupelor sanguine A, B și O (simbolurile antigenelor A și B și ale grupei O)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:heterozigot compus"
+    ],
+    null,
+    {
+     "id": "t:heterozigot compus",
+     "element": "heterozigot compus",
+     "tip": "notiune",
+     "sens": "Are două alele patogene diferite ale aceleiași gene, câte una pe fiecare cromozom omolog.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 957,
+     "sursa": "Bănescu 2015, p. 21 (PDF 27) · banescu2015:c2:s1",
+     "lexic": false,
+     "glosa": "două variante patogene diferite, în aceeași genă",
+     "definitie": "Fiecare dintre cromozomii omologi poartă, la același locus, câte o variantă patogenă distinctă.",
+     "clasa": "calificativ",
+     "categorie": "stare a alelelor la un locus"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:recesiv"
+    ],
+    null,
+    {
+     "id": "t:recesiv",
+     "element": "recesiv",
+     "tip": "notiune",
+     "sens": "Despre o alelă sau un caracter: efectul fenotipic poate fi mascat de o alelă dominantă într-un heterozigot.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 958,
+     "sursa": "Bănescu 2015, p. 21 (PDF 27) · banescu2015:c2:s1",
+     "glosa": "mascat de o altă alelă",
+     "definitie": "Efectul asupra caracterului este mascat când la același locus se află și o variantă dominantă.",
+     "clasa": "calificativ",
+     "categorie": "mod de moștenire",
+     "nume_lexic": "recesiv (genetică)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:codominanta"
+    ],
+    null,
+    {
+     "id": "t:codominanta",
+     "element": "codominanță",
+     "tip": "notiune",
+     "sens": "Relație între alele în care contribuțiile ambelor variante se disting în fenotipul heterozigotului.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 959,
+     "sursa": "Bănescu 2015, p. 21 (PDF 27) · banescu2015:c2:s1",
+     "glosa": "ambele alele se manifestă distinct",
+     "definitie": "La un heterozigot se pot distinge în același timp efectele fiecăreia dintre alelele de la același locus.",
+     "clasa": "proces normal",
+     "categorie": "relație de expresie între alele",
+     "sinonime": [
+      "codominant"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:fenotip ↔ genotip"
+    ],
+    null,
+    {
+     "id": "c:fenotip ↔ genotip",
+     "element": "genotip ↔ fenotip",
+     "tip": "capcana",
+     "sens": "Genotipul este constituția genetică; fenotipul este felul în care se manifestă caracterul, sub influența genotipului și a mediului.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 960,
+     "sursa": "Bănescu 2015, p. 20 (PDF 26) · banescu2015:c2:s1"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:heterozigot ↔ homozigot"
+    ],
+    null,
+    {
+     "id": "c:heterozigot ↔ homozigot",
+     "element": "homozigot ↔ heterozigot",
+     "tip": "capcana",
+     "sens": "Se compară cele două alele de la același locus: identice la homozigot, diferite la heterozigot.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 961,
+     "sursa": "Bănescu 2015, pp. 20–21 (PDF 26–27) · banescu2015:c2:s1"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:hemizigot ↔ homozigot"
+    ],
+    null,
+    {
+     "id": "c:hemizigot ↔ homozigot",
+     "element": "hemizigot ↔ homozigot",
+     "tip": "capcana",
+     "sens": "La locusul considerat, hemizigotul are o singură copie; homozigotul are două copii ale aceleiași alele.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 962,
+     "sursa": "Bănescu 2015, p. 21 (PDF 27) · banescu2015:c2:s1"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:dominant ↔ recesiv"
+    ],
+    null,
+    {
+     "id": "c:dominant ↔ recesiv",
+     "element": "dominant ↔ recesiv",
+     "tip": "capcana",
+     "sens": "La heterozigot, efectul variantei dominante se manifestă, iar efectul variantei recesive poate fi mascat.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 963,
+     "sursa": "Bănescu 2015, p. 21 (PDF 27) · banescu2015:c2:s1"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "p:peptid-"
+    ],
+    null,
+    {
+     "id": "p:peptid-",
+     "element": "peptid-",
+     "tip": "parte",
+     "sens": "lanț de aminoacizi uniți prin legături peptidice",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 964,
+     "subtip": "rădăcină",
+     "origine": "fr. peptide, din gr. peptós „digerat”; numele a fost folosit pentru produși ai descompunerii proteinelor",
+     "sursa": "Bănescu 2015, pp. 19–24 (PDF 25–30) · banescu2015:c2:s2",
+     "glosa": "lanț de aminoacizi (rădăcină)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "p:cod-"
+    ],
+    null,
+    {
+     "id": "p:cod-",
+     "element": "cod-",
+     "tip": "parte",
+     "sens": "reprezentare printr-un sistem de semne; aici, unitățile instrucțiunii de sinteză a unei proteine",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 965,
+     "subtip": "rădăcină",
+     "origine": "fr. code „sistem de semne și reguli”, din lat. codex „carte”",
+     "sursa": "Bănescu 2015, pp. 21–25 (PDF 27–31) · banescu2015:c2:s2",
+     "glosa": "sistem de semne pentru un mesaj"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:acid ribonucleic (arn)"
+    ],
+    null,
+    {
+     "id": "t:acid ribonucleic (arn)",
+     "element": "acid ribonucleic (ARN)",
+     "tip": "termen",
+     "sens": "Lanț de ribonucleotide (unități care conțin riboză), de obicei cu o singură catenă, care poate transmite informația genetică sau îndeplini direct alte funcții celulare.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 966,
+     "origine": "acid ribonucleic",
+     "descompunere": "acid „compus acid” + ribo- „riboză” + nucleic „al acizilor din nucleu” → „acid nucleic cu riboză”",
+     "sursa": "Bănescu 2015, pp. 19–25 (PDF 25–31) · banescu2015:c2:s2",
+     "glosa": "lanț genetic cu uracil și riboză",
+     "definitie": "Polimer care conține riboză și, între bazele sale obișnuite, uracil în loc de timină.",
+     "clasa": "material genetic",
+     "categorie": "tip de acid nucleic",
+     "forma_lunga": "acid ribonucleic",
+     "sinonime": [
+      "ARN"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:polipeptid"
+    ],
+    null,
+    {
+     "id": "t:polipeptid",
+     "element": "polipeptid",
+     "tip": "termen",
+     "sens": "Lanț de aminoacizi uniți prin legături peptidice (legăturile care îi înlănțuie).",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 967,
+     "descompunere": "poli- „mai mulți” + peptid- „lanț de aminoacizi” → „lanț de mai mulți aminoacizi”",
+     "sursa": "Bănescu 2015, pp. 19–24 (PDF 25–30) · banescu2015:c2:s2",
+     "glosa": "lanț lung, alcătuit din aminoacizi",
+     "definitie": "Lanț de resturi de aminoacizi unite prin legături covalente între grupările lor amino și carboxil.",
+     "clasa": "substanță endogenă",
+     "categorie": "clasă de molecule"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:codon"
+    ],
+    null,
+    {
+     "id": "t:codon",
+     "element": "codon",
+     "tip": "termen",
+     "sens": "Grup de trei nucleotide citit ca o unitate pentru a specifica un aminoacid sau un semnal de oprire.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 968,
+     "descompunere": "cod- „sistem de semne” + -on „unitate” → „unitate a codului”",
+     "sursa": "Bănescu 2015, pp. 23–25 (PDF 29–31) · banescu2015:c2:s2",
+     "glosa": "triplet cu instrucțiune pentru sinteza proteică",
+     "definitie": "Grup de trei nucleotide citit ca unitate pentru a adăuga un aminoacid ori pentru a opri sinteza proteică.",
+     "clasa": "material genetic",
+     "categorie": "element al codului genetic"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:dinucleotid"
+    ],
+    null,
+    {
+     "id": "t:dinucleotid",
+     "element": "dinucleotid",
+     "tip": "termen",
+     "sens": "Secvență de două nucleotide alăturate; în acest capitol apar, de exemplu, GT și AG.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 969,
+     "descompunere": "di- „doi” + nucleotid „unitate a ADN-ului sau a ARN-ului” → „două nucleotide”",
+     "sursa": "Bănescu 2015, pp. 24–25 (PDF 30–31) · banescu2015:c2:s2",
+     "glosa": "pereche de nucleotide vecine",
+     "definitie": "Fragment alcătuit din două unități consecutive, fiecare cu o bază azotată, un zahăr și un fosfat.",
+     "clasa": "material genetic",
+     "categorie": "secvență de nucleotide"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:transcriptie"
+    ],
+    null,
+    {
+     "id": "t:transcriptie",
+     "element": "transcripție",
+     "tip": "notiune",
+     "sens": "Sinteza unei catene de ARN pe baza secvenței unei catene-matriță de ADN.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 971,
+     "origine": "lat. transcribere „a scrie din nou, a copia”",
+     "sursa": "Bănescu 2015, pp. 23–25 (PDF 29–31) · banescu2015:c2:s2",
+     "glosa": "copierea mesajului din ADN în ARN",
+     "definitie": "Proces prin care ordinea bazelor unei catene de ADN dirijează formarea unui lanț complementar de ARN.",
+     "clasa": "proces normal",
+     "categorie": "proces"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:translatie"
+    ],
+    null,
+    {
+     "id": "t:translatie",
+     "element": "translație",
+     "tip": "notiune",
+     "sens": "Sinteza unui lanț de aminoacizi prin citirea în ordine a tripletelor unui ARN mesager (ARN care poartă instrucțiunea).",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 972,
+     "origine": "lat. translatio „trecere, transfer”",
+     "sursa": "Bănescu 2015, pp. 23–25 (PDF 29–31) · banescu2015:c2:s2",
+     "glosa": "citirea ARN-ului pentru a construi proteine",
+     "definitie": "Citirea codonilor mesajului pentru a asambla un lanț de aminoacizi pe un ribozom (ansamblu celular de sinteză).",
+     "clasa": "proces normal",
+     "categorie": "proces",
+     "nume_lexic": "translație (genetică)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:promotor"
+    ],
+    null,
+    {
+     "id": "t:promotor",
+     "element": "promotor",
+     "tip": "notiune",
+     "sens": "Regiune de ADN unde se adună aparatul care inițiază copierea genei în ARN; poziția și orientarea ei contribuie la stabilirea punctului de pornire.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 973,
+     "sursa": "Bănescu 2015, pp. 22–23 (PDF 28–29) · banescu2015:c2:s2",
+     "glosa": "regiune de pornire a transcripției",
+     "definitie": "Regiune de ADN pe care se adună proteinele ce stabilesc inițierea sintezei de ARN.",
+     "clasa": "material genetic",
+     "categorie": "secvență de ADN reglatoare",
+     "nume_lexic": "promotor genic"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:enhancer"
+    ],
+    null,
+    {
+     "id": "t:enhancer",
+     "element": "enhancer",
+     "tip": "notiune",
+     "sens": "Secvență reglatoare de ADN care intensifică producerea ARN-ului de la un promotor, uneori de la distanță, prin proteine care se leagă de ea.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 974,
+     "origine": "engl. enhance „a intensifica”",
+     "sursa": "Bănescu 2015, p. 22 (PDF 28) · banescu2015:c2:s2",
+     "glosa": "secvență care intensifică transcripția",
+     "definitie": "Element de ADN de care se leagă proteine ce cresc transcripția unui promotor, inclusiv de la distanță.",
+     "clasa": "material genetic",
+     "categorie": "secvență de ADN reglatoare",
+     "sinonime": [
+      "activator de transcripție (secvență)"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:silencer"
+    ],
+    null,
+    {
+     "id": "t:silencer",
+     "element": "silencer",
+     "tip": "notiune",
+     "sens": "Secvență reglatoare de ADN care reduce producerea ARN-ului de la un promotor prin recrutarea unor proteine reglatoare.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 975,
+     "origine": "engl. silence „a reduce la tăcere”",
+     "sursa": "Bănescu 2015, p. 22 (PDF 28) · banescu2015:c2:s2",
+     "glosa": "frână pentru activitatea promotorului",
+     "definitie": "Element de ADN pe care se leagă factori care scad activitatea unui promotor.",
+     "clasa": "material genetic",
+     "categorie": "secvență de ADN reglatoare"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:regiune de control a locusului (lcr)"
+    ],
+    null,
+    {
+     "id": "t:regiune de control a locusului (lcr)",
+     "element": "regiune de control a locusului (LCR)",
+     "tip": "notiune",
+     "sens": "Regiune reglatoare a ADN-ului care coordonează expresia genelor unui locus, în funcție de țesut și de stadiul dezvoltării.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 976,
+     "origine": "locus control region (engl.)",
+     "sursa": "Bănescu 2015, p. 22 (PDF 28) · banescu2015:c2:s2",
+     "glosa": "coordonarea genelor din aceeași zonă cromozomială",
+     "definitie": "Ansamblu de secvențe de ADN care permite activitatea coordonată, în anumite țesuturi, a genelor din aceeași zonă.",
+     "clasa": "material genetic",
+     "categorie": "secvență de ADN reglatoare",
+     "forma_lunga": "locus control region (engl.)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:secventa izolatoare"
+    ],
+    null,
+    {
+     "id": "t:secventa izolatoare",
+     "element": "secvență izolatoare",
+     "tip": "notiune",
+     "sens": "Element de ADN care delimitează regiuni reglate separat, de pildă împiedicând un enhancer să acționeze asupra unui promotor dincolo de el.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 977,
+     "sursa": "Bănescu 2015, p. 22 (PDF 28) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "barieră între regiuni reglate separat",
+     "clasa": "material genetic",
+     "categorie": "secvență de ADN reglatoare"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:factor de transcriptie"
+    ],
+    null,
+    {
+     "id": "t:factor de transcriptie",
+     "element": "factor de transcripție",
+     "tip": "notiune",
+     "sens": "Proteină care participă la inițierea sau reglarea sintezei de ARN; unii factori acționează specific prin recunoașterea unor secvențe de ADN.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 978,
+     "sursa": "Bănescu 2015, pp. 22–23 (PDF 28–29) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "proteină care reglează sinteza ARN-ului",
+     "clasa": "substanță endogenă",
+     "categorie": "proteină a transcripției",
+     "sinonime": [
+      "factor transcripțional"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:factori generali de transcriptie"
+    ],
+    null,
+    {
+     "id": "t:factori generali de transcriptie",
+     "element": "factori generali de transcripție",
+     "tip": "notiune",
+     "sens": "Proteine care se asamblează, împreună cu ARN polimeraza (enzima de sinteză a ARN-ului), la promotor și permit inițierea de bază a transcripției.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 979,
+     "sursa": "Bănescu 2015, pp. 22–23 (PDF 28–29) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "proteine necesare pornirii copierii în ARN",
+     "clasa": "substanță endogenă",
+     "categorie": "proteină a transcripției"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:arn polimeraza ii"
+    ],
+    null,
+    {
+     "id": "t:arn polimeraza ii",
+     "element": "ARN polimerază II",
+     "tip": "notiune",
+     "sens": "Enzimă nucleară care copiază în ARN genele eucariote ce codifică proteine, precum și unele gene pentru ARN necodant.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 980,
+     "origine": "polimeraza de tipul II pentru acid ribonucleic",
+     "sursa": "Bănescu 2015, pp. 23–27 (PDF 29–33) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "enzima care produce precursorii ARN-ului mesager",
+     "definitie": "Enzima nucleară care sintetizează precursorii mesajelor citite ulterior de ribozomi și unele molecule de ARN necodant.",
+     "clasa": "substanță endogenă",
+     "categorie": "proteină a transcripției",
+     "forma_lunga": "polimeraza de tipul II pentru acid ribonucleic",
+     "sinonime": [
+      "ARN pol II"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:complex transcriptional bazal"
+    ],
+    null,
+    {
+     "id": "t:complex transcriptional bazal",
+     "element": "complex transcripțional bazal",
+     "tip": "notiune",
+     "sens": "Ansamblu format la promotor din ARN polimerază și factorii generali de transcripție, necesar pentru a porni sinteza de ARN.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 981,
+     "sursa": "Bănescu 2015, pp. 22–23 (PDF 28–29) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "aparatul minim de pornire a transcripției",
+     "clasa": "substanță endogenă",
+     "categorie": "proteină a transcripției"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:element cis-reglator"
+    ],
+    null,
+    {
+     "id": "t:element cis-reglator",
+     "element": "element cis-reglator",
+     "tip": "notiune",
+     "sens": "Secvență de ADN ce influențează o genă aflată pe aceeași moleculă de ADN, prin legarea proteinelor reglatoare.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 982,
+     "origine": "lat. cis „de aceeași parte”",
+     "sursa": "Bănescu 2015, pp. 22–23 (PDF 28–29) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "control local pe aceeași moleculă",
+     "clasa": "material genetic",
+     "categorie": "secvență de ADN reglatoare"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:factor trans-activator"
+    ],
+    null,
+    {
+     "id": "t:factor trans-activator",
+     "element": "factor trans-activator",
+     "tip": "notiune",
+     "sens": "Factor de transcripție capabil să crească expresia unei gene prin legare la un element cis-reglator; factorul poate proveni de la un alt locus.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 983,
+     "origine": "lat. trans „dincolo”",
+     "sursa": "Bănescu 2015, p. 23 (PDF 29) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "proteină mobilă care crește expresia genică",
+     "clasa": "substanță endogenă",
+     "categorie": "proteină a transcripției"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:element de raspuns"
+    ],
+    null,
+    {
+     "id": "t:element de raspuns",
+     "element": "element de răspuns",
+     "tip": "notiune",
+     "sens": "Secvență reglatoare de ADN la care se leagă factori activați de un semnal celular, modificând cantitatea de ARN produsă.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 984,
+     "sursa": "Bănescu 2015, pp. 22–23 (PDF 28–29) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "legătură între semnal și transcripție",
+     "clasa": "material genetic",
+     "categorie": "secvență de ADN reglatoare"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:cutia gc"
+    ],
+    null,
+    {
+     "id": "t:cutia gc",
+     "element": "cutia GC",
+     "tip": "notiune",
+     "sens": "Motiv de promotor bogat în guanină și citozină, recunoscut de factorul Sp1 (o proteină reglatoare). Figura și textul îl redau ca „CG box”.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 985,
+     "origine": "G = guanină, C = citozină; engl. GC box",
+     "sursa": "Bănescu 2015, pp. 22–23 (PDF 28–29) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "motiv bogat în guanină și citozină",
+     "clasa": "material genetic",
+     "categorie": "motiv de promotor",
+     "sinonime": [
+      "CG box",
+      "cutia CG",
+      "GC box"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:sp1"
+    ],
+    null,
+    {
+     "id": "t:sp1",
+     "element": "Sp1",
+     "tip": "notiune",
+     "sens": "Factor de transcripție care recunoaște motivele GC din promotori și contribuie la activitatea bazală a unor gene.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 986,
+     "origine": "specificity protein 1 (engl.)",
+     "sursa": "Bănescu 2015, p. 23 (PDF 29) · banescu2015:c2:s2",
+     "glosa": "factor de transcripție care leagă cutia GC",
+     "definitie": "Proteină reglatoare care se leagă de motivul din promotor bogat în guanină și citozină.",
+     "clasa": "substanță endogenă",
+     "categorie": "proteină a transcripției",
+     "forma_lunga": "specificity protein 1 (engl.)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:gena de intretinere"
+    ],
+    null,
+    {
+     "id": "t:gena de intretinere",
+     "element": "genă de întreținere",
+     "tip": "notiune",
+     "sens": "Genă exprimată în multe tipuri celulare, care asigură funcții de bază ale acestora.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 987,
+     "origine": "engl. housekeeping gene",
+     "sursa": "Bănescu 2015, p. 23 (PDF 29) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "asigură funcții de bază în multe celule",
+     "clasa": "material genetic",
+     "categorie": "secvență de ADN",
+     "sinonime": [
+      "genă housekeeping"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:cutia caat"
+    ],
+    null,
+    {
+     "id": "t:cutia caat",
+     "element": "cutia CAAT",
+     "tip": "notiune",
+     "sens": "Motiv din regiunea promotorului care leagă proteine ce modulează activitatea de bază a transcripției; este frecvent în amonte de punctul de pornire.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 988,
+     "origine": "C = citozină, A = adenină, T = timină; engl. CAAT box",
+     "sursa": "Bănescu 2015, pp. 22–23 (PDF 28–29) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "motiv CAAT care modulează transcripția",
+     "clasa": "material genetic",
+     "categorie": "motiv de promotor",
+     "sinonime": [
+      "CAAT box"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:cutia tata"
+    ],
+    null,
+    {
+     "id": "t:cutia tata",
+     "element": "cutia TATA",
+     "tip": "notiune",
+     "sens": "Motiv de promotor bogat în timină și adenină, recunoscut de o proteină care ajută la poziționarea precisă a ARN polimerazei II.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 989,
+     "origine": "T = timină, A = adenină; engl. TATA box",
+     "sursa": "Bănescu 2015, pp. 22–23 (PDF 28–29) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "motiv care poziționează aparatul transcripției",
+     "clasa": "material genetic",
+     "categorie": "motiv de promotor",
+     "sinonime": [
+      "TATA box"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:inr"
+    ],
+    null,
+    {
+     "id": "t:inr",
+     "element": "Inr",
+     "tip": "notiune",
+     "sens": "Element de promotor care cuprinde poziția de la care începe sinteza ARN-ului în genele care au acest motiv.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 990,
+     "origine": "initiator element (engl.)",
+     "sursa": "Bănescu 2015, pp. 22–24 (PDF 28–30) · banescu2015:c2:s2",
+     "glosa": "motiv în jurul startului transcripției",
+     "definitie": "Secvență de promotor suprapusă peste locul de unde începe copierea ADN-ului în ARN.",
+     "clasa": "material genetic",
+     "categorie": "motiv de promotor",
+     "forma_lunga": "initiator element (engl.)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:situs de initiere a transcriptiei"
+    ],
+    null,
+    {
+     "id": "t:situs de initiere a transcriptiei",
+     "element": "situs de inițiere a transcripției",
+     "tip": "notiune",
+     "sens": "Poziția din ADN corespunzătoare primei nucleotide copiate în ARN.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 991,
+     "sursa": "Bănescu 2015, pp. 23–24 (PDF 29–30) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "prima poziție copiată în ARN",
+     "clasa": "material genetic",
+     "categorie": "situs al genei",
+     "sinonime": [
+      "punct de start al transcripției"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:regiune 5′ netranslatata (5′ utr)"
+    ],
+    null,
+    {
+     "id": "t:regiune 5′ netranslatata (5′ utr)",
+     "element": "regiune 5′ netranslatată (5′ UTR)",
+     "tip": "notiune",
+     "sens": "Segment de ARN mesager (ARN care poartă instrucțiunea pentru sinteza proteinei) dinaintea tripletului care pornește traducerea, copiat în ARN și rămas netradus; poate influența stabilitatea ARN-ului și inițierea sintezei proteinei.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 992,
+     "origine": "5 prime untranslated region (engl.)",
+     "sursa": "Bănescu 2015, pp. 22–24 (PDF 28–30) · banescu2015:c2:s2",
+     "glosa": "segment netradus înainte de start",
+     "definitie": "Porțiune din ARN-ul mesager aflată înaintea primului triplet tradus, importantă în controlul sintezei proteice.",
+     "clasa": "material genetic",
+     "categorie": "segment de transcris",
+     "forma_lunga": "5 prime untranslated region (engl.)",
+     "nume_lexic": "5′ UTR",
+     "sinonime": [
+      "5′ UTR",
+      "5′UTR",
+      "secvență lider (ARNm)"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:secventa consens"
+    ],
+    null,
+    {
+     "id": "t:secventa consens",
+     "element": "secvență consens",
+     "tip": "notiune",
+     "sens": "Reprezentarea unui motiv de nucleotide prin bazele cele mai frecvente la fiecare poziție, obținută prin compararea mai multor secvențe.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 993,
+     "sursa": "Bănescu 2015, p. 24 (PDF 30) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "model al bazelor întâlnite frecvent",
+     "clasa": "material genetic",
+     "categorie": "secvență de nucleotide"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:codon de start"
+    ],
+    null,
+    {
+     "id": "t:codon de start",
+     "element": "codon de start",
+     "tip": "notiune",
+     "sens": "Triplet care stabilește începutul și cadrul citirii ARN-ului mesager; în schema capitolului, AUG în ARN corespunde lui ATG în catena codantă a ADN-ului.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 994,
+     "sursa": "Bănescu 2015, pp. 22–24 (PDF 28–30) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "triplet care fixează începutul traducerii",
+     "clasa": "material genetic",
+     "categorie": "element al codului genetic",
+     "sinonime": [
+      "codon inițiator",
+      "codon start"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:exon"
+    ],
+    null,
+    {
+     "id": "t:exon",
+     "element": "exon",
+     "tip": "notiune",
+     "sens": "Segment transcris care rămâne în ARN-ul matur după îndepărtarea segmentelor intercalate; poate include porțiuni traduse și netraduse.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 995,
+     "sursa": "Bănescu 2015, pp. 22–25 (PDF 28–31) · banescu2015:c2:s2",
+     "glosa": "segment păstrat în ARN-ul matur",
+     "definitie": "Porțiune păstrată în produsul matur după ce segmentele intercalate sunt îndepărtate și porțiunile rămase unite.",
+     "clasa": "material genetic",
+     "categorie": "segment de transcris"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:intron"
+    ],
+    null,
+    {
+     "id": "t:intron",
+     "element": "intron",
+     "tip": "notiune",
+     "sens": "Segment transcris prezent în precursorul ARN, care se îndepărtează la maturarea lui.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 996,
+     "sursa": "Bănescu 2015, pp. 22–25 (PDF 28–31) · banescu2015:c2:s2",
+     "glosa": "segment scos din ARN la maturare",
+     "definitie": "Porțiune dintre segmente păstrate, îndepărtată din precursor pe măsură ce se formează ARN-ul matur.",
+     "clasa": "material genetic",
+     "categorie": "segment de transcris"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:situs donor de matisare"
+    ],
+    null,
+    {
+     "id": "t:situs donor de matisare",
+     "element": "situs donor de matisare",
+     "tip": "notiune",
+     "sens": "Limita de la capătul 5′ al intronului. La majoritatea intronilor nucleari, începe cu GT în ADN și GU în ARN.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 997,
+     "sursa": "Bănescu 2015, pp. 24–25 (PDF 30–31) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "margine de intron dinspre început",
+     "clasa": "material genetic",
+     "categorie": "situs al genei",
+     "sinonime": [
+      "situs donor"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:situs acceptor de matisare"
+    ],
+    null,
+    {
+     "id": "t:situs acceptor de matisare",
+     "element": "situs acceptor de matisare",
+     "tip": "notiune",
+     "sens": "Limita de la capătul 3′ al intronului. La majoritatea intronilor nucleari, se încheie cu AG atât în reprezentarea ADN, cât și în ARN.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 998,
+     "sursa": "Bănescu 2015, pp. 24–25 (PDF 30–31) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "margine de intron dinspre sfârșit",
+     "clasa": "material genetic",
+     "categorie": "situs al genei",
+     "sinonime": [
+      "situs acceptor"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:codon stop"
+    ],
+    null,
+    {
+     "id": "t:codon stop",
+     "element": "codon stop",
+     "tip": "notiune",
+     "sens": "Triplet ce oprește sinteza proteinei în cadrul citit. În codul standard, UAA, UAG și UGA corespund lui TAA, TAG și TGA în catena codantă a ADN-ului.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 999,
+     "sursa": "Bănescu 2015, pp. 24–25 (PDF 30–31) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "triplet care oprește sinteza proteinei",
+     "clasa": "material genetic",
+     "categorie": "element al codului genetic",
+     "sinonime": [
+      "codon de oprire",
+      "codon nonsens"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:cadru deschis de lectura (orf)"
+    ],
+    null,
+    {
+     "id": "t:cadru deschis de lectura (orf)",
+     "element": "cadru deschis de lectură (ORF)",
+     "tip": "notiune",
+     "sens": "Șir de codoni care poate specifica un polipeptid, cu un start și un stop în același cadru și fără stop intermediar.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1000,
+     "origine": "open reading frame (engl.)",
+     "sursa": "Bănescu 2015, pp. 21–25 (PDF 27–31) · banescu2015:c2:s2",
+     "glosa": "șir de triplete cu potențial de traducere",
+     "definitie": "Șir de triplete între un semnal de început și unul de sfârșit, fără oprire prematură pe aceeași fază de citire.",
+     "clasa": "material genetic",
+     "categorie": "element al codului genetic",
+     "forma_lunga": "open reading frame (engl.)",
+     "sinonime": [
+      "ORF"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:regiune 3′ netranslatata (3′ utr)"
+    ],
+    null,
+    {
+     "id": "t:regiune 3′ netranslatata (3′ utr)",
+     "element": "regiune 3′ netranslatată (3′ UTR)",
+     "tip": "notiune",
+     "sens": "Segment din mesajul ARN de după codonul stop, transcris și rămas netradus; cuprinde semnale care pot regla maturarea și stabilitatea mesajului.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1001,
+     "origine": "3 prime untranslated region (engl.)",
+     "sursa": "Bănescu 2015, pp. 22–25 (PDF 28–31) · banescu2015:c2:s2",
+     "glosa": "segment netradus după oprirea sintezei",
+     "definitie": "Porțiune din ARN-ul mesager aflată după semnalul de oprire, unde se găsesc elemente care controlează soarta mesajului.",
+     "clasa": "material genetic",
+     "categorie": "segment de transcris",
+     "forma_lunga": "3 prime untranslated region (engl.)",
+     "nume_lexic": "3′ UTR",
+     "sinonime": [
+      "3′ UTR",
+      "3′UTR"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:semnal de poliadenilare"
+    ],
+    null,
+    {
+     "id": "t:semnal de poliadenilare",
+     "element": "semnal de poliadenilare",
+     "tip": "notiune",
+     "sens": "Secvență din ARN care orientează tăierea precursorului înainte de adăugarea șirului terminal de adenozine; în schema cărții, semnalul din ADN este separat de locul de adiție.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1002,
+     "sursa": "Bănescu 2015, pp. 22–25 (PDF 28–31) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "semnal care precedă tăierea ARN-ului",
+     "clasa": "material genetic",
+     "categorie": "situs al genei"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:situs de clivare si poliadenilare"
+    ],
+    null,
+    {
+     "id": "t:situs de clivare si poliadenilare",
+     "element": "situs de clivare și poliadenilare",
+     "tip": "notiune",
+     "sens": "Locul din precursor unde ARN-ul este tăiat pentru ca la noul capăt 3′ să se adauge adenozine. Figura îl marchează separat de semnalul AATAAA.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1003,
+     "sursa": "Bănescu 2015, pp. 22–25 (PDF 28–31) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "punctul de tăiere înaintea adaosului terminal",
+     "clasa": "material genetic",
+     "categorie": "situs al genei",
+     "sinonime": [
+      "situs de adiție A(n)",
+      "situs de poliadenilare"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:coada poli(a)"
+    ],
+    null,
+    {
+     "id": "t:coada poli(a)",
+     "element": "coadă poli(A)",
+     "tip": "notiune",
+     "sens": "Șir de adenozine adăugat după tăiere la capătul 3′ al ARN-ului mesager, important pentru stabilitate, transport și traducere.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1004,
+     "sursa": "Bănescu 2015, pp. 25–28 (PDF 31–34) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "șir terminal protector de adenozine",
+     "definitie": "Șir de adenozine adăugat la extremitatea din aval a mesajului după tăierea precursorului.",
+     "clasa": "material genetic",
+     "categorie": "segment de transcris",
+     "sinonime": [
+      "coadă poliadenilică",
+      "coadă poliA"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:microarn"
+    ],
+    null,
+    {
+     "id": "t:microarn",
+     "element": "microARN",
+     "tip": "notiune",
+     "sens": "ARN scurt, necodant, care se poate lega de o secvență complementară din mesajul pentru sinteza unei proteine și îi poate reduce stabilitatea sau traducerea.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1005,
+     "origine": "micro acid ribonucleic (microRNA în engl.)",
+     "sursa": "Bănescu 2015, p. 25 (PDF 31) · banescu2015:c2:s2",
+     "glosa": "ARN scurt care frânează un mesaj",
+     "definitie": "Moleculă scurtă care recunoaște o secvență din ARN-ul mesager și poate reduce durata sau folosirea mesajului.",
+     "clasa": "material genetic",
+     "categorie": "tip de ARN funcțional",
+     "forma_lunga": "micro acid ribonucleic (microRNA în engl.)",
+     "sinonime": [
+      "miARN",
+      "miRNA",
+      "ARNmi"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:regiune transcrisa a genei"
+    ],
+    null,
+    {
+     "id": "t:regiune transcrisa a genei",
+     "element": "regiune transcrisă a genei",
+     "tip": "notiune",
+     "sens": "Întinderea ADN-ului copiată în ARN, de la începutul transcripției până la terminarea ei. La o genă cu introni, include și porțiuni care nu ajung în lanțul de aminoacizi.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1006,
+     "sursa": "Bănescu 2015, pp. 21–25 (PDF 27–31) · banescu2015:c2:s2",
+     "lexic": false,
+     "glosa": "segmentul copiat integral în ARN",
+     "clasa": "material genetic",
+     "categorie": "secvență de ADN"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:cadru deschis de lectura (orf) ↔ regiune transcrisa a genei"
+    ],
+    null,
+    {
+     "id": "c:cadru deschis de lectura (orf) ↔ regiune transcrisa a genei",
+     "element": "cadru deschis de lectură (ORF) ↔ regiune transcrisă a genei",
+     "tip": "capcana",
+     "sens": "Cadrul grupează tripletele traduse până la oprire. Regiunea copiată în ARN poate cuprinde și introni, și segmente netraduse de la capete.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1007,
+     "sursa": "Bănescu 2015, pp. 21–25 (PDF 27–31) · banescu2015:c2:s2"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:enhancer ↔ silencer"
+    ],
+    null,
+    {
+     "id": "c:enhancer ↔ silencer",
+     "element": "enhancer ↔ silencer",
+     "tip": "capcana",
+     "sens": "Ambele sunt secvențe de reglare din ADN: enhancerul crește, iar silencerul reduce transcripția genei țintă.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1008,
+     "sursa": "Bănescu 2015, p. 22 (PDF 28) · banescu2015:c2:s2"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:element cis-reglator ↔ factor trans-activator"
+    ],
+    null,
+    {
+     "id": "c:element cis-reglator ↔ factor trans-activator",
+     "element": "element cis-reglator ↔ factor trans-activator",
+     "tip": "capcana",
+     "sens": "Elementul cis este o secvență fixă a ADN-ului; factorul trans este o proteină care ajunge la secvența reglatoare și favorizează expresia.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1009,
+     "sursa": "Bănescu 2015, pp. 22–23 (PDF 28–29) · banescu2015:c2:s2"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:exon ↔ intron"
+    ],
+    null,
+    {
+     "id": "c:exon ↔ intron",
+     "element": "exon ↔ intron",
+     "tip": "capcana",
+     "sens": "Ambele pot fi transcrise. Exonul rămâne în ARN-ul matur, inclusiv când cuprinde secvență netradusă; intronul este eliminat.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1010,
+     "sursa": "Bănescu 2015, p. 24 (PDF 30) · banescu2015:c2:s2"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:codon de start ↔ situs de initiere a transcriptiei"
+    ],
+    null,
+    {
+     "id": "c:codon de start ↔ situs de initiere a transcriptiei",
+     "element": "situs de inițiere a transcripției ↔ codon de start",
+     "tip": "capcana",
+     "sens": "Primul marchează de unde începe copierea în ARN; al doilea stabilește începutul citirii mesajului pentru proteină. Între ele se poate întinde regiunea 5′ UTR.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1011,
+     "sursa": "Bănescu 2015, pp. 22–24 (PDF 28–30) · banescu2015:c2:s2"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:coada poli(a) ↔ semnal de poliadenilare"
+    ],
+    null,
+    {
+     "id": "c:coada poli(a) ↔ semnal de poliadenilare",
+     "element": "semnal de poliadenilare ↔ coadă poli(A)",
+     "tip": "capcana",
+     "sens": "Semnalul face parte din ARN-ul copiat de pe ADN și indică prelucrarea capătului; coada se adaugă după tăiere.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1012,
+     "sursa": "Bănescu 2015, pp. 22–25 (PDF 28–31) · banescu2015:c2:s2"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:expresie genica"
+    ],
+    null,
+    {
+     "id": "t:expresie genica",
+     "element": "expresie genică",
+     "tip": "notiune",
+     "sens": "Utilizarea informației unei gene pentru a obține un produs funcțional, ARN sau proteină.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1013,
+     "sursa": "Bănescu 2015, pp. 25–26 (PDF 31–32) · banescu2015:c2:s3",
+     "lexic": false,
+     "glosa": "folosirea informației stocate într-o genă",
+     "clasa": "proces normal",
+     "categorie": "proces",
+     "sinonime": [
+      "expresia informației genice"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:arn mesager (arnm)"
+    ],
+    null,
+    {
+     "id": "t:arn mesager (arnm)",
+     "element": "ARN mesager (ARNm)",
+     "tip": "notiune",
+     "sens": "Tipul de ARN a cărui secvență de codoni este citită pentru a construi un lanț de aminoacizi.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1016,
+     "origine": "acid ribonucleic mesager",
+     "sursa": "Bănescu 2015, pp. 25–26 (PDF 31–32) · banescu2015:c2:s3",
+     "glosa": "mesajul citit la sinteza proteinei",
+     "definitie": "Moleculă care poartă șirul de codoni din care ribozomul citește ordinea aminoacizilor.",
+     "clasa": "material genetic",
+     "categorie": "tip de ARN funcțional",
+     "forma_lunga": "acid ribonucleic mesager",
+     "sinonime": [
+      "ARNm"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:arn de transfer (arnt)"
+    ],
+    null,
+    {
+     "id": "t:arn de transfer (arnt)",
+     "element": "ARN de transfer (ARNt)",
+     "tip": "notiune",
+     "sens": "ARN care aduce aminoacidul potrivit și îl pune în corespondență cu un codon al ARN-ului mesager.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1017,
+     "origine": "acid ribonucleic de transfer",
+     "sursa": "Bănescu 2015, p. 26 (PDF 32) · banescu2015:c2:s3",
+     "glosa": "aduce aminoacidul potrivit în timpul traducerii",
+     "definitie": "Adaptor molecular care transportă un aminoacid și recunoaște tripletul corespunzător din mesaj.",
+     "clasa": "material genetic",
+     "categorie": "tip de ARN funcțional",
+     "forma_lunga": "acid ribonucleic de transfer",
+     "nume_lexic": "ARNt",
+     "sinonime": [
+      "ARNt",
+      "ARN transfer"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:arn ribozomal (arnr)"
+    ],
+    null,
+    {
+     "id": "t:arn ribozomal (arnr)",
+     "element": "ARN ribozomal (ARNr)",
+     "tip": "notiune",
+     "sens": "ARN care intră în alcătuirea ribozomului (ansamblul celular care traduce mesajul) și contribuie la formarea legăturilor dintre aminoacizi.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1018,
+     "origine": "acid ribonucleic ribozomal",
+     "sursa": "Bănescu 2015, p. 26 (PDF 32) · banescu2015:c2:s3",
+     "glosa": "componentă structurală și catalitică a ribozomului",
+     "definitie": "Moleculă ce formează scheletul și centrul catalitic al ansamblului care unește aminoacizii în timpul traducerii.",
+     "clasa": "material genetic",
+     "categorie": "tip de ARN funcțional",
+     "forma_lunga": "acid ribonucleic ribozomal",
+     "nume_lexic": "ARNr",
+     "sinonime": [
+      "ARNr",
+      "ARN ribozomic"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:dogma centrala a geneticii"
+    ],
+    null,
+    {
+     "id": "t:dogma centrala a geneticii",
+     "element": "dogma centrală a geneticii",
+     "tip": "notiune",
+     "sens": "În schema expresiei unei gene care codifică o proteină, informația trece din ADN în ARN prin transcripție și din ARN în ordinea aminoacizilor prin translație.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1019,
+     "sursa": "Bănescu 2015, pp. 25–26 (PDF 31–32) · banescu2015:c2:s3",
+     "lexic": false,
+     "glosa": "traseul informației de la ADN la proteine",
+     "clasa": "noțiune și mărime",
+     "categorie": "principiu de genetică",
+     "sinonime": [
+      "dogma centrală a biologiei moleculare"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:transcriptie ↔ translatie"
+    ],
+    null,
+    {
+     "id": "c:transcriptie ↔ translatie",
+     "element": "transcripție ↔ translație",
+     "tip": "capcana",
+     "sens": "Transcripția copiază o secvență de ADN în ARN; translația folosește un ARN mesager pentru a ordona aminoacizii într-un polipeptid.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1020,
+     "sursa": "Bănescu 2015, pp. 25–26 (PDF 31–32) · banescu2015:c2:s3"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:arn de transfer ↔ arn mesager"
+    ],
+    null,
+    {
+     "id": "c:arn de transfer ↔ arn mesager",
+     "element": "ARN mesager ↔ ARN de transfer",
+     "tip": "capcana",
+     "sens": "ARNm aduce ordinea codonilor, iar ARNt recunoaște codonii și aduce aminoacizii corespunzători.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1021,
+     "sursa": "Bănescu 2015, p. 26 (PDF 32) · banescu2015:c2:s3"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:arn de transfer ↔ arn ribozomal"
+    ],
+    null,
+    {
+     "id": "c:arn de transfer ↔ arn ribozomal",
+     "element": "ARN de transfer ↔ ARN ribozomal",
+     "tip": "capcana",
+     "sens": "ARNt aduce aminoacidul; ARNr intră în aparatul care citește mesajul și unește aminoacizii.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1022,
+     "sursa": "Bănescu 2015, p. 26 (PDF 32) · banescu2015:c2:s3"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "p:-are"
+    ],
+    null,
+    {
+     "id": "p:-are",
+     "element": "-are",
+     "tip": "parte",
+     "sens": "formează numele unei acțiuni sau al unui proces",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1023,
+     "subtip": "sufix",
+     "origine": "rom. -are, din infinitivul lung al verbelor de conjugarea I, continuator al lat. -āre",
+     "sursa": "Bănescu 2015, pp. 25–29 (PDF 31–35) · banescu2015:c2:s4",
+     "glosa": "acțiune sau proces (la final de cuvânt)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:poliadenilare"
+    ],
+    null,
+    {
+     "id": "t:poliadenilare",
+     "element": "poliadenilare",
+     "tip": "termen",
+     "sens": "Adăugarea unui șir de adenozine la capătul 3′ al ARN-ului după tăierea precursorului.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1024,
+     "descompunere": "poli- „mai mulți” + adenil- „restul de adenină cu riboză și fosfat” + -are „acțiune” → „adăugarea multor resturi adenilice”",
+     "sursa": "Bănescu 2015, pp. 25–28 (PDF 31–34) · banescu2015:c2:s4",
+     "glosa": "adăugarea cozii terminale cu adenozine",
+     "definitie": "Formarea unei extensii de adenozine după tăierea capătului din aval al precursorului unui mesaj.",
+     "clasa": "proces normal",
+     "categorie": "etapă a maturării ARN-ului"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:spliceozom"
+    ],
+    null,
+    {
+     "id": "t:spliceozom",
+     "element": "spliceozom",
+     "tip": "termen",
+     "sens": "Complex de ARN-uri nucleare mici (ARN-uri scurte din nucleu) și proteine care excizează intronii și unește exonii.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1025,
+     "descompunere": "engl. splice „a îmbina” + -ozom „corp” (gr. sôma) → „ansamblul de îmbinare”",
+     "sursa": "Bănescu 2015, p. 29 (PDF 35) · banescu2015:c2:s4",
+     "glosa": "aparatul care scoate intronii",
+     "definitie": "Ansamblu de ARN-uri nucleare mici și proteine care taie precursorul la marginile intronilor și leagă segmentele rămase.",
+     "clasa": "structură",
+     "categorie": "complex molecular celular",
+     "sinonime": [
+      "spliceosom"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:transmatisare"
+    ],
+    null,
+    {
+     "id": "t:transmatisare",
+     "element": "transmatisare",
+     "tip": "termen",
+     "sens": "Unirea, într-un singur ARN matur, a unor exoni proveniți din molecule precursoare distincte.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1026,
+     "descompunere": "trans- „dincolo” + matisare „unire a segmentelor păstrate ale ARN” → „îmbinare între transcrise”",
+     "sursa": "Bănescu 2015, p. 30 (PDF 36) · banescu2015:c2:s4",
+     "glosa": "îmbină exoni din precursori separați",
+     "definitie": "Asamblarea unui ARN matur prin îmbinarea unor segmente provenite din molecule precursor diferite.",
+     "clasa": "proces normal",
+     "categorie": "tip de matisare",
+     "sinonime": [
+      "trans-splicing"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:uracil"
+    ],
+    null,
+    {
+     "id": "t:uracil",
+     "element": "uracil",
+     "tip": "notiune",
+     "sens": "Bază azotată de tip pirimidină, care în ARN ocupă locul timinei și se împerechează cu adenina.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1027,
+     "sursa": "Bănescu 2015, p. 27 (PDF 33) · banescu2015:c2:s4",
+     "glosa": "pirimidina caracteristică ARN-ului",
+     "definitie": "Bază caracteristică ARN-ului care ia locul pirimidinei metilate din ADN.",
+     "clasa": "substanță endogenă",
+     "categorie": "bază azotată"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:arn premesager"
+    ],
+    null,
+    {
+     "id": "t:arn premesager",
+     "element": "ARN premesager",
+     "tip": "notiune",
+     "sens": "Produsul inițial al transcripției unei gene ce codifică o proteină, care mai trebuie prelucrat până la ARN mesager matur.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1029,
+     "origine": "acid ribonucleic premesager",
+     "sursa": "Bănescu 2015, pp. 23–29 (PDF 29–35) · banescu2015:c2:s4",
+     "lexic": false,
+     "glosa": "mesajul inițial, înainte de prelucrare",
+     "clasa": "material genetic",
+     "categorie": "stadiu al ARN-ului mesager",
+     "forma_lunga": "acid ribonucleic premesager",
+     "sinonime": [
+      "pre-ARNm",
+      "ARN mesager precursor",
+      "ARN pre-mesager"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:initierea transcriptiei"
+    ],
+    null,
+    {
+     "id": "t:initierea transcriptiei",
+     "element": "inițierea transcripției",
+     "tip": "notiune",
+     "sens": "Asamblarea aparatului de transcripție la promotor și formarea primelor legături din noul ARN.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1030,
+     "sursa": "Bănescu 2015, pp. 27–28 (PDF 33–34) · banescu2015:c2:s4",
+     "lexic": false,
+     "glosa": "pornirea sintezei ARN la promotor",
+     "clasa": "proces normal",
+     "categorie": "etapă a transcripției"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:tbp"
+    ],
+    null,
+    {
+     "id": "t:tbp",
+     "element": "TBP",
+     "tip": "notiune",
+     "sens": "Factor de transcripție care recunoaște cutia TATA și ajută la recrutarea aparatului de inițiere.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1031,
+     "origine": "TATA-binding protein (engl.)",
+     "sursa": "Bănescu 2015, pp. 27–28 (PDF 33–34) · banescu2015:c2:s4",
+     "glosa": "proteina care recunoaște cutia TATA",
+     "definitie": "Factor general care recunoaște motivul bogat în timină și adenină din promotor și ajută la asamblarea aparatului de inițiere.",
+     "clasa": "substanță endogenă",
+     "categorie": "proteină a transcripției",
+     "forma_lunga": "TATA-binding protein (engl.)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:elongarea transcriptiei"
+    ],
+    null,
+    {
+     "id": "t:elongarea transcriptiei",
+     "element": "elongarea transcripției",
+     "tip": "notiune",
+     "sens": "Alungirea ARN-ului prin adăugarea nucleotidelor la capătul 3′, pe măsură ce polimeraza înaintează pe matrița ADN.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1032,
+     "sursa": "Bănescu 2015, pp. 27–28 (PDF 33–34) · banescu2015:c2:s4",
+     "lexic": false,
+     "glosa": "prelungirea ARN-ului în curs de sinteză",
+     "clasa": "proces normal",
+     "categorie": "etapă a transcripției"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:terminarea transcriptiei"
+    ],
+    null,
+    {
+     "id": "t:terminarea transcriptiei",
+     "element": "terminarea transcripției",
+     "tip": "notiune",
+     "sens": "Încheierea sintezei ARN-ului: aparatul de transcripție se desprinde de ADN după semnale specifice procesului.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1033,
+     "sursa": "Bănescu 2015, p. 27 (PDF 33) · banescu2015:c2:s4",
+     "lexic": false,
+     "glosa": "încheierea copierii ADN-ului în ARN",
+     "clasa": "proces normal",
+     "categorie": "etapă a transcripției"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:maturarea arn-ului mesager"
+    ],
+    null,
+    {
+     "id": "t:maturarea arn-ului mesager",
+     "element": "maturarea ARN-ului mesager",
+     "tip": "notiune",
+     "sens": "Prelucrarea precursorului prin modificarea capetelor și îmbinarea segmentelor păstrate, pentru a produce un mesaj utilizabil de celulă.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1034,
+     "sursa": "Bănescu 2015, pp. 27–30 (PDF 33–36) · banescu2015:c2:s4",
+     "lexic": false,
+     "glosa": "prelucrarea prin care mesajul devine utilizabil",
+     "clasa": "proces normal",
+     "categorie": "etapă a maturării ARN-ului"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:boneta 5′"
+    ],
+    null,
+    {
+     "id": "t:boneta 5′",
+     "element": "bonetă 5′",
+     "tip": "notiune",
+     "sens": "Guanină modificată atașată la primul capăt al ARN-ului mesager; protejează ARN-ul și ajută la recunoașterea lui pentru traducere.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1035,
+     "origine": "engl. 5′ cap „capac al capătului 5′”",
+     "sursa": "Bănescu 2015, pp. 24–30 (PDF 30–36) · banescu2015:c2:s4",
+     "lexic": false,
+     "glosa": "protecție la capătul de început al mesajului",
+     "clasa": "material genetic",
+     "categorie": "segment de transcris",
+     "sinonime": [
+      "cap 5′",
+      "cap 5′ al ARNm"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:matisare"
+    ],
+    null,
+    {
+     "id": "t:matisare",
+     "element": "matisare",
+     "tip": "notiune",
+     "sens": "Îndepărtarea intronilor din ARN-ul precursor și legarea exonilor în ARN-ul matur.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1036,
+     "origine": "engl. splicing „îmbinare”",
+     "sursa": "Bănescu 2015, pp. 28–29 (PDF 34–35) · banescu2015:c2:s4",
+     "glosa": "scoaterea intronilor și reunirea exonilor",
+     "definitie": "Prelucrarea ARN-ului prin excizia segmentelor intercalate și îmbinarea celor păstrate.",
+     "clasa": "proces normal",
+     "categorie": "etapă a maturării ARN-ului",
+     "nume_lexic": "matisare (ARN)",
+     "sinonime": [
+      "splicing"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:arn nuclear mic (snrna)"
+    ],
+    null,
+    {
+     "id": "t:arn nuclear mic (snrna)",
+     "element": "ARN nuclear mic (snRNA)",
+     "tip": "notiune",
+     "sens": "ARN scurt din nucleu; o parte dintre aceste ARN-uri se asociază cu proteine pentru a recunoaște joncțiunile din ARN-ul precursor și a cataliza matisarea.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1037,
+     "origine": "small nuclear RNA (engl.)",
+     "sursa": "Bănescu 2015, p. 29 (PDF 35) · banescu2015:c2:s4",
+     "glosa": "ARN scurt implicat în îmbinarea exonilor",
+     "definitie": "Moleculă scurtă asociată proteinelor care recunosc marginile intronilor și participă la tăierea precursorului.",
+     "clasa": "material genetic",
+     "categorie": "tip de ARN funcțional",
+     "forma_lunga": "small nuclear RNA (engl.)",
+     "sinonime": [
+      "snRNA",
+      "ARNsn"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:matisare constitutiva"
+    ],
+    null,
+    {
+     "id": "t:matisare constitutiva",
+     "element": "matisare constitutivă",
+     "tip": "notiune",
+     "sens": "Matisare în care intronii sunt eliminați, iar exonii sunt păstrați și îmbinați în ordinea lor obișnuită.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1038,
+     "sursa": "Bănescu 2015, pp. 29–30 (PDF 35–36) · banescu2015:c2:s4",
+     "lexic": false,
+     "glosa": "păstrează exonii în ordinea obișnuită",
+     "clasa": "proces normal",
+     "categorie": "tip de matisare"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:matisare alternativa"
+    ],
+    null,
+    {
+     "id": "t:matisare alternativa",
+     "element": "matisare alternativă",
+     "tip": "notiune",
+     "sens": "Alegerea unor combinații diferite de segmente din același ARN premesager, rezultând mai multe forme de ARN matur.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1039,
+     "sursa": "Bănescu 2015, pp. 29–30 (PDF 35–36) · banescu2015:c2:s4",
+     "lexic": false,
+     "glosa": "variază exonii păstrați în mesaj",
+     "clasa": "proces normal",
+     "categorie": "tip de matisare",
+     "sinonime": [
+      "matisare diferențiată"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:amestecarea exonilor"
+    ],
+    null,
+    {
+     "id": "t:amestecarea exonilor",
+     "element": "amestecarea exonilor",
+     "tip": "notiune",
+     "sens": "În schema capitolului, reunirea exonilor într-o ordine diferită de cea din precursor.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1040,
+     "sursa": "Bănescu 2015, p. 30 (PDF 36) · banescu2015:c2:s4",
+     "lexic": false,
+     "glosa": "rearanjarea ordinii exonilor",
+     "clasa": "proces normal",
+     "categorie": "tip de matisare"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:calcitonina"
+    ],
+    null,
+    {
+     "id": "t:calcitonina",
+     "element": "calcitonină",
+     "tip": "notiune",
+     "sens": "Hormon secretat de celulele C tiroidiene; transcrisul genei sale este prelucrat diferit în unele celule nervoase, unde poate da naștere peptidei CGRP (un mesager înrudit).",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1041,
+     "sursa": "Bănescu 2015, p. 29 (PDF 35) · banescu2015:c2:s4",
+     "glosa": "hormon tiroidian care scade calcemia",
+     "definitie": "Hormon produs de celulele C ale tiroidei care poate reduce calcemia.",
+     "clasa": "substanță endogenă",
+     "categorie": "hormon"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:cgrp"
+    ],
+    null,
+    {
+     "id": "t:cgrp",
+     "element": "CGRP",
+     "tip": "notiune",
+     "sens": "Peptidă înrudită cu calcitonina obținută prin prelucrarea alternativă a transcrisului genei calcitoninei în țesutul nervos.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1042,
+     "origine": "engl. calcitonin gene-related peptide; în text, „calcitonin-related peptide”",
+     "sursa": "Bănescu 2015, p. 29 (PDF 35) · banescu2015:c2:s4",
+     "glosa": "peptidă nervoasă înrudită cu calcitonina",
+     "definitie": "Peptidă cu funcție de semnal în țesutul nervos, generată prin prelucrarea diferită a transcrisului genei calcitoninei.",
+     "clasa": "substanță endogenă",
+     "categorie": "tip de moleculă-semnal",
+     "forma_lunga": "calcitonin gene-related peptide (engl.)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:situs criptic de matisare"
+    ],
+    null,
+    {
+     "id": "t:situs criptic de matisare",
+     "element": "situs criptic de matisare",
+     "tip": "notiune",
+     "sens": "Loc dintr-un ARN precursor pe care aparatul de matisare îl poate folosi în locul joncțiunii obișnuite, de pildă dacă aceasta a fost alterată de o mutație.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1043,
+     "sursa": "Bănescu 2015, p. 31 (PDF 37) · banescu2015:c2:s4",
+     "lexic": false,
+     "glosa": "loc ascuns de tăiere a ARN-ului",
+     "clasa": "material genetic",
+     "categorie": "situs al genei",
+     "sinonime": [
+      "situs criptic"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:mutatie de matisare"
+    ],
+    null,
+    {
+     "id": "t:mutatie de matisare",
+     "element": "mutație de matisare",
+     "tip": "notiune",
+     "sens": "Variantă genetică ce modifică felul în care sunt alăturate segmentele ARN-ului precursor: un exon poate lipsi, un intron poate fi păstrat sau se poate folosi altă margine.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1044,
+     "sursa": "Bănescu 2015, p. 31 (PDF 37) · banescu2015:c2:s4",
+     "lexic": false,
+     "glosa": "schimbare ereditară care dereglează îmbinarea ARN-ului",
+     "clasa": "anomalie și proces patologic",
+     "categorie": "anomalie de expresie genică"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:situs acceptor de matisare ↔ situs donor de matisare"
+    ],
+    null,
+    {
+     "id": "c:situs acceptor de matisare ↔ situs donor de matisare",
+     "element": "situs donor de matisare ↔ situs acceptor de matisare",
+     "tip": "capcana",
+     "sens": "Donorul este marginea dinspre 5′ a intronului, de obicei GU în ARN; acceptorul este marginea dinspre 3′, de obicei AG.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1045,
+     "sursa": "Bănescu 2015, pp. 25–29 (PDF 31–35) · banescu2015:c2:s4"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:matisare ↔ maturarea arn-ului mesager"
+    ],
+    null,
+    {
+     "id": "c:matisare ↔ maturarea arn-ului mesager",
+     "element": "maturarea ARN-ului mesager ↔ matisare",
+     "tip": "capcana",
+     "sens": "Maturarea include prelucrarea capetelor și matisarea; matisarea excizează intronii și îmbină segmentele păstrate.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1046,
+     "sursa": "Bănescu 2015, pp. 28–30 (PDF 34–36) · banescu2015:c2:s4"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:matisare alternativa ↔ matisare constitutiva"
+    ],
+    null,
+    {
+     "id": "c:matisare alternativa ↔ matisare constitutiva",
+     "element": "matisare constitutivă ↔ matisare alternativă",
+     "tip": "capcana",
+     "sens": "Cea constitutivă dă îmbinarea obișnuită a exonilor, iar cea alternativă permite variante de ARN matur din același precursor.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1047,
+     "sursa": "Bănescu 2015, pp. 29–30 (PDF 35–36) · banescu2015:c2:s4"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:matisare alternativa ↔ transmatisare"
+    ],
+    null,
+    {
+     "id": "c:matisare alternativa ↔ transmatisare",
+     "element": "matisare alternativă ↔ transmatisare",
+     "tip": "capcana",
+     "sens": "La matisarea alternativă din schemă, variantele sunt alese din același precursor. La transmatisare se unesc exoni din precursori diferiți.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1048,
+     "sursa": "Bănescu 2015, pp. 29–30 (PDF 35–36) · banescu2015:c2:s4"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:anticodon"
+    ],
+    null,
+    {
+     "id": "t:anticodon",
+     "element": "anticodon",
+     "tip": "termen",
+     "sens": "Triplet din ARN-ul de transfer care se împerechează cu codonul corespunzător din ARN-ul mesager.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1049,
+     "descompunere": "anti- „în fața, corespondent” + codon „triplet al mesajului” → „tripletul pus în fața celui din mesaj”",
+     "sursa": "Bănescu 2015, pp. 33–35 (PDF 39–41) · banescu2015:c2:s5",
+     "glosa": "tripletul cu care ARNt recunoaște mesajul",
+     "definitie": "Triplet de pe ARN-ul de transfer care recunoaște o secvență complementară din mesaj.",
+     "clasa": "material genetic",
+     "categorie": "element al codului genetic"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:ribozom"
+    ],
+    null,
+    {
+     "id": "t:ribozom",
+     "element": "ribozom",
+     "tip": "termen",
+     "sens": "Complex alcătuit din ARN ribozomal și proteine, format din două subunități, care citește ARN-ul mesager și asamblează polipeptidul.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1050,
+     "descompunere": "ribo- „ARN” + -zom „corp” (gr. sôma) → „corp cu ARN”",
+     "sursa": "Bănescu 2015, pp. 31–34 (PDF 37–40) · banescu2015:c2:s5",
+     "glosa": "aparatul celular de asamblare a proteinelor",
+     "definitie": "Ansamblu cu ARN și proteine, în care mesajul este citit și aminoacizii sunt legați în ordinea prescrisă.",
+     "clasa": "structură",
+     "categorie": "complex molecular celular"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:poliribozom"
+    ],
+    null,
+    {
+     "id": "t:poliribozom",
+     "element": "poliribozom",
+     "tip": "termen",
+     "sens": "Ansamblu de ribozomi care traduc simultan aceeași moleculă de ARN mesager, fiecare aflat la altă poziție pe mesaj.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1051,
+     "descompunere": "poli- „mai mulți” + ribozom „ansamblul care sintetizează proteine” → „mai mulți ribozomi împreună”",
+     "sursa": "Bănescu 2015, p. 34 (PDF 40) · banescu2015:c2:s5",
+     "glosa": "mai multe mașini de traducere per mesaj",
+     "definitie": "Ansamblu de complexe de sinteză care citesc simultan același ARN mesager din poziții diferite.",
+     "clasa": "structură",
+     "categorie": "complex molecular celular",
+     "sinonime": [
+      "polizom"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:dipeptid"
+    ],
+    null,
+    {
+     "id": "t:dipeptid",
+     "element": "dipeptid",
+     "tip": "termen",
+     "sens": "Compus format din două resturi de aminoacizi unite printr-o legătură peptidică (unirea grupărilor carboxil și amino).",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1052,
+     "descompunere": "di- „doi” + peptid- „lanț de aminoacizi” → „lanț din doi aminoacizi”",
+     "sursa": "Bănescu 2015, p. 37 (PDF 43) · banescu2015:c2:s5",
+     "glosa": "doi aminoacizi legați între ei",
+     "definitie": "Compus alcătuit din două resturi unite covalent prin grupările amino și carboxil.",
+     "clasa": "substanță endogenă",
+     "categorie": "clasă de molecule",
+     "sinonime": [
+      "dipeptidă"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:aminoacil-arnt sintetaza"
+    ],
+    null,
+    {
+     "id": "t:aminoacil-arnt sintetaza",
+     "element": "aminoacil-ARNt sintetază",
+     "tip": "termen",
+     "sens": "Enzimă care atașează un aminoacid la ARN-ul de transfer corespunzător; unele asemenea enzime corectează cuplările greșite.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1053,
+     "origine": "sintetază pentru aminoacil–acid ribonucleic de transfer",
+     "descompunere": "aminoacil „rest de aminoacid” + ARNt „ARN de transfer” + sintet- „a reuni” + -ază „enzimă” → „enzimă care unește aminoacidul cu ARNt”",
+     "sursa": "Bănescu 2015, pp. 35–36 (PDF 41–42) · banescu2015:c2:s5",
+     "glosa": "încarcă adaptorul cu molecula potrivită",
+     "definitie": "Enzimă care alege un constituent al viitoarei proteine și îl cuplează cu adaptorul specific înainte ca acesta să ajungă la ribozom.",
+     "clasa": "substanță endogenă",
+     "categorie": "enzimă de sinteză",
+     "forma_lunga": "sintetază pentru aminoacil–acid ribonucleic de transfer",
+     "sinonime": [
+      "aminoacil ARNt sintetază"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:peptidil-transferaza"
+    ],
+    null,
+    {
+     "id": "t:peptidil-transferaza",
+     "element": "peptidil-transferază",
+     "tip": "termen",
+     "sens": "Activitate catalitică a ribozomului, asigurată de ARN-ul ribozomal din subunitatea mare, care unește lanțul în creștere cu aminoacidul nou.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1054,
+     "descompunere": "peptidil „rest de peptidă” + transfer- „a trece de la unul la altul” + -ază „enzimă” → „catalizatorul transferului lanțului peptidic”",
+     "sursa": "Bănescu 2015, pp. 35–37 (PDF 41–43) · banescu2015:c2:s5",
+     "glosa": "formează legătura dintre aminoacizi la ribozom",
+     "definitie": "Activitate a subunității mari care mută lanțul în creștere pe aminoacidul adus la locul de intrare.",
+     "clasa": "substanță endogenă",
+     "categorie": "enzimă de sinteză",
+     "sinonime": [
+      "peptidil transferază"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:cod genetic"
+    ],
+    null,
+    {
+     "id": "t:cod genetic",
+     "element": "cod genetic",
+     "tip": "notiune",
+     "sens": "Corespondența dintre codoni și aminoacizi sau semnale de oprire. În codul standard, patru baze în triplete dau 4³ = 64 de codoni: 61 sens și 3 stop. Citirea se face în triplete consecutive, fără suprapuneri ori separatori. Codul este aproape universal, cu variante precum cea mitocondrială.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1056,
+     "sursa": "Bănescu 2015, pp. 32–34 (PDF 38–40) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "corespondența tripletelor cu aminoacizii și oprirea",
+     "clasa": "noțiune și mărime",
+     "categorie": "principiu de genetică"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:codon sens"
+    ],
+    null,
+    {
+     "id": "t:codon sens",
+     "element": "codon sens",
+     "tip": "notiune",
+     "sens": "Triplet din cadrul citit care specifică adăugarea unui aminoacid.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1057,
+     "sursa": "Bănescu 2015, p. 32 (PDF 38) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "triplet cu instrucțiune de adăugare",
+     "clasa": "material genetic",
+     "categorie": "element al codului genetic"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:metionina"
+    ],
+    null,
+    {
+     "id": "t:metionina",
+     "element": "metionină",
+     "tip": "notiune",
+     "sens": "Aminoacidul indicat de AUG în codul standard și adus de ARN-ul de transfer inițiator la începutul translației la eucariote.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1058,
+     "sursa": "Bănescu 2015, pp. 24–37 (PDF 30–43) · banescu2015:c2:s5",
+     "glosa": "aminoacid adus la startul translației",
+     "definitie": "Aminoacid cu sulf purtat de ARN-ul de transfer care începe sinteza proteică în citoplasma eucariotelor.",
+     "clasa": "substanță endogenă",
+     "categorie": "aminoacid proteic",
+     "sinonime": [
+      "Met"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:notatia aminoacizilor"
+    ],
+    null,
+    {
+     "id": "t:notatia aminoacizilor",
+     "element": "notația aminoacizilor",
+     "tip": "notiune",
+     "sens": "Figura folosește notații cu trei litere și cu o literă: glicină Gly/G, alanină Ala/A, valină Val/V, leucină Leu/L, izoleucină Ile/I, fenilalanină Phe/F, metionină Met/M, serină Ser/S, treonină Thr/T, cisteină Cys/C, tirozină Tyr/Y, asparagină Asn/N, glutamină Gln/Q, acid aspartic Asp/D, acid glutamic Glu/E, lizină Lys/K, arginină Arg/R, histidină His/H, prolină Pro/P, triptofan Trp/W.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1059,
+     "sursa": "Bănescu 2015, p. 32 (PDF 38) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "simboluri de o literă sau trei",
+     "clasa": "noțiune și mărime",
+     "categorie": "notație biochimică"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:codoni sinonimi"
+    ],
+    null,
+    {
+     "id": "t:codoni sinonimi",
+     "element": "codoni sinonimi",
+     "tip": "notiune",
+     "sens": "Codoni diferiți care specifică același aminoacid în cadrul aceluiași cod genetic.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1060,
+     "sursa": "Bănescu 2015, p. 33 (PDF 39) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "triplete diferite, același aminoacid",
+     "clasa": "material genetic",
+     "categorie": "element al codului genetic"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:degenerarea codului genetic"
+    ],
+    null,
+    {
+     "id": "t:degenerarea codului genetic",
+     "element": "degenerarea codului genetic",
+     "tip": "notiune",
+     "sens": "Proprietatea prin care mai mulți codoni pot specifica același aminoacid; în codul standard, metionina și triptofanul au fiecare un singur codon.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1061,
+     "sursa": "Bănescu 2015, p. 33 (PDF 39) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "mai multe triplete pentru același aminoacid",
+     "clasa": "noțiune și mărime",
+     "categorie": "principiu de genetică",
+     "sinonime": [
+      "cod genetic degenerat",
+      "degenerescența codului genetic"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:mutatie sinonima"
+    ],
+    null,
+    {
+     "id": "t:mutatie sinonima",
+     "element": "mutație sinonimă",
+     "tip": "notiune",
+     "sens": "Schimbare a unui codon în altul care specifică același aminoacid; în acest context, cartea o numește și mutație silențioasă.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1062,
+     "sursa": "Bănescu 2015, p. 33 (PDF 39) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "schimbă tripletul, păstrează aminoacidul",
+     "clasa": "anomalie și proces patologic",
+     "categorie": "anomalie de expresie genică",
+     "sinonime": [
+      "mutație silențioasă"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:imperechere flexibila codon–anticodon"
+    ],
+    null,
+    {
+     "id": "t:imperechere flexibila codon–anticodon",
+     "element": "împerechere flexibilă codon–anticodon",
+     "tip": "notiune",
+     "sens": "Împerechere mai permisivă la ultima bază a codonului și prima a anticodonului, care permite unui ARNt să recunoască mai mulți codoni.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1063,
+     "origine": "engl. wobble pairing „împerechere flexibilă”",
+     "sursa": "Bănescu 2015, pp. 33–35 (PDF 39–41) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "un ARNt poate citi triplete diferite",
+     "clasa": "noțiune și mărime",
+     "categorie": "principiu de genetică",
+     "sinonime": [
+      "wobble"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:cod genetic mitocondrial"
+    ],
+    null,
+    {
+     "id": "t:cod genetic mitocondrial",
+     "element": "cod genetic mitocondrial",
+     "tip": "notiune",
+     "sens": "Varianta codului genetic folosită de mitocondrii, unde unele triplete au altă semnificație decât în codul standard.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1064,
+     "sursa": "Bănescu 2015, p. 33 (PDF 39) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "corespondențe proprii traducerii în mitocondrii",
+     "clasa": "noțiune și mărime",
+     "categorie": "principiu de genetică"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:substitutie nucleotidica"
+    ],
+    null,
+    {
+     "id": "t:substitutie nucleotidica",
+     "element": "substituție nucleotidică",
+     "tip": "notiune",
+     "sens": "Înlocuirea unei nucleotide cu alta în aceeași poziție a secvenței.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1065,
+     "sursa": "Bănescu 2015, p. 34 (PDF 40) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "înlocuirea unei litere din secvență",
+     "clasa": "anomalie și proces patologic",
+     "categorie": "schimbare de secvență",
+     "sinonime": [
+      "substituție (ADN)"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:insertie nucleotidica"
+    ],
+    null,
+    {
+     "id": "t:insertie nucleotidica",
+     "element": "inserție nucleotidică",
+     "tip": "notiune",
+     "sens": "Adăugarea uneia sau mai multor nucleotide între poziții ale unei secvențe existente.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1066,
+     "sursa": "Bănescu 2015, p. 34 (PDF 40) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "adăugarea de litere într-o secvență",
+     "clasa": "anomalie și proces patologic",
+     "categorie": "schimbare de secvență",
+     "sinonime": [
+      "inserție (ADN)"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:decalarea cadrului de lectura"
+    ],
+    null,
+    {
+     "id": "t:decalarea cadrului de lectura",
+     "element": "decalarea cadrului de lectură",
+     "tip": "notiune",
+     "sens": "Schimbarea grupării nucleotidelor în triplete de la un anumit punct; poate urma unei inserții, deleții sau unei matisări defectuoase dacă lungimea se schimbă cu un număr de nucleotide care nu e multiplu de trei.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1067,
+     "sursa": "Bănescu 2015, pp. 29–34 (PDF 35–40) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "triplete regrupate după schimbarea lungimii",
+     "clasa": "anomalie și proces patologic",
+     "categorie": "anomalie de expresie genică",
+     "sinonime": [
+      "schimbarea cadrului de lectură",
+      "frameshift"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:subunitate ribozomala mica (40s)"
+    ],
+    null,
+    {
+     "id": "t:subunitate ribozomala mica (40s)",
+     "element": "subunitate ribozomală mică (40S)",
+     "tip": "notiune",
+     "sens": "Partea ribozomului citoplasmatic eucariot care leagă ARN-ul mesager și asigură citirea codonilor împreună cu ARNt.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1068,
+     "origine": "patruzeci de unități Svedberg (coeficient de sedimentare)",
+     "sursa": "Bănescu 2015, pp. 31–36 (PDF 37–42) · banescu2015:c2:s5",
+     "glosa": "partea care verifică potrivirea tripletelor",
+     "definitie": "Partea ribozomului care leagă mesajul și verifică împerecherea dintre tripletul citit și cel adus de ARN-ul de transfer.",
+     "clasa": "structură",
+     "categorie": "componentă a ribozomului",
+     "forma_lunga": "patruzeci de unități Svedberg (coeficient de sedimentare)",
+     "nume_lexic": "40S (ribozom)",
+     "sinonime": [
+      "40S"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:subunitate ribozomala mare (60s)"
+    ],
+    null,
+    {
+     "id": "t:subunitate ribozomala mare (60s)",
+     "element": "subunitate ribozomală mare (60S)",
+     "tip": "notiune",
+     "sens": "Partea ribozomului citoplasmatic eucariot care catalizează legarea aminoacizilor și contribuie la formarea situsurilor pentru ARNt.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1069,
+     "origine": "șaizeci de unități Svedberg (coeficient de sedimentare)",
+     "sursa": "Bănescu 2015, pp. 31–36 (PDF 37–42) · banescu2015:c2:s5",
+     "glosa": "partea catalitică ce unește aminoacizii",
+     "definitie": "Partea ribozomului unde se formează legăturile dintre aminoacizi în cursul traducerii mesajului.",
+     "clasa": "structură",
+     "categorie": "componentă a ribozomului",
+     "forma_lunga": "șaizeci de unități Svedberg (coeficient de sedimentare)",
+     "nume_lexic": "60S (ribozom)",
+     "sinonime": [
+      "60S"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:situs a al ribozomului"
+    ],
+    null,
+    {
+     "id": "t:situs a al ribozomului",
+     "element": "situs A al ribozomului",
+     "tip": "notiune",
+     "sens": "Locul aminoacil din ribozom, care primește de regulă ARN-ul de transfer nou, încărcat cu aminoacidul următor.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1070,
+     "origine": "A = engl. aminoacyl „cu restul aminoacidului”",
+     "sursa": "Bănescu 2015, pp. 34–37 (PDF 40–43) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "locul de intrare al ARNt încărcat",
+     "clasa": "structură",
+     "categorie": "situs ribozomal",
+     "sinonime": [
+      "situs aminoacil"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:situs p al ribozomului"
+    ],
+    null,
+    {
+     "id": "t:situs p al ribozomului",
+     "element": "situs P al ribozomului",
+     "tip": "notiune",
+     "sens": "Locul peptidil din ribozom, care ține ARNt inițiator (care aduce primul aminoacid) sau ARNt care poartă lanțul în curs de sinteză.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1071,
+     "origine": "P = engl. peptidyl „cu restul peptidei”",
+     "sursa": "Bănescu 2015, pp. 34–37 (PDF 40–43) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "locul care ține lanțul în creștere",
+     "clasa": "structură",
+     "categorie": "situs ribozomal",
+     "sinonime": [
+      "situs peptidil"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:situs e al ribozomului"
+    ],
+    null,
+    {
+     "id": "t:situs e al ribozomului",
+     "element": "situs E al ribozomului",
+     "tip": "notiune",
+     "sens": "Locul pe unde iese ARN-ul de transfer care și-a cedat aminoacidul sau lanțul de aminoacizi.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1072,
+     "origine": "E = engl. exit „ieșire”",
+     "sursa": "Bănescu 2015, pp. 34–37 (PDF 40–43) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "locul de ieșire al ARNt descărcat",
+     "clasa": "structură",
+     "categorie": "situs ribozomal",
+     "sinonime": [
+      "situs de ieșire"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:atp"
+    ],
+    null,
+    {
+     "id": "t:atp",
+     "element": "ATP",
+     "tip": "notiune",
+     "sens": "Nucleotid care furnizează energie pentru activarea aminoacizilor înainte de încărcarea lor pe ARNt.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1073,
+     "origine": "adenozin trifosfat",
+     "sursa": "Bănescu 2015, pp. 35–36 (PDF 41–42) · banescu2015:c2:s5",
+     "glosa": "energie pentru încărcarea ARN-ului de transfer",
+     "definitie": "Nucleotid cu adenină și trei fosfați, a cărui hidroliză furnizează energie pentru reacții celulare.",
+     "clasa": "substanță endogenă",
+     "categorie": "nucleotid energetic",
+     "forma_lunga": "adenozin trifosfat"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:gtp"
+    ],
+    null,
+    {
+     "id": "t:gtp",
+     "element": "GTP",
+     "tip": "notiune",
+     "sens": "Nucleotid a cărui hidroliză alimentează mai multe etape ale translației, inclusiv înaintarea ribozomului pe ARN-ul mesager.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1074,
+     "origine": "guanozin trifosfat",
+     "sursa": "Bănescu 2015, pp. 36–37 (PDF 42–43) · banescu2015:c2:s5",
+     "glosa": "energie pentru înaintarea ribozomului",
+     "definitie": "Nucleotid cu guanină și trei fosfați, folosit de factori care schimbă poziția ribozomului pe mesaj.",
+     "clasa": "substanță endogenă",
+     "categorie": "nucleotid energetic",
+     "forma_lunga": "guanozin trifosfat"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:legatura peptidica"
+    ],
+    null,
+    {
+     "id": "t:legatura peptidica",
+     "element": "legătură peptidică",
+     "tip": "notiune",
+     "sens": "Legătura covalentă dintre capătul carboxil al unui aminoacid și gruparea amino a următorului; prin repetare formează lanțul.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1075,
+     "sursa": "Bănescu 2015, pp. 35–37 (PDF 41–43) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "ține aminoacizii uniți în lanț",
+     "clasa": "noțiune și mărime",
+     "categorie": "legătură chimică"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:factor de initiere a translatiei (eif)"
+    ],
+    null,
+    {
+     "id": "t:factor de initiere a translatiei (eif)",
+     "element": "factor de inițiere a translației (eIF)",
+     "tip": "notiune",
+     "sens": "Proteină care participă la recrutarea mesajului, a ARNt inițiator (adaptorul care aduce primul aminoacid) sau la asamblarea ribozomului pentru începerea sintezei proteice.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1076,
+     "origine": "eukaryotic initiation factor (engl.)",
+     "sursa": "Bănescu 2015, pp. 34–36 (PDF 40–42) · banescu2015:c2:s5",
+     "glosa": "ajută la pornirea sintezei proteice",
+     "definitie": "Proteină care participă la asamblarea aparatului de traducere la începutul porțiunii citite a mesajului.",
+     "clasa": "substanță endogenă",
+     "categorie": "factor al translației",
+     "forma_lunga": "eukaryotic initiation factor (engl.)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:factor de elongare a translatiei (ef)"
+    ],
+    null,
+    {
+     "id": "t:factor de elongare a translatiei (ef)",
+     "element": "factor de elongare a translației (EF)",
+     "tip": "notiune",
+     "sens": "Proteină care ajută ribozomul să primească ARN-ul de transfer sau să avanseze pe mesaj pe măsură ce lanțul crește.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1077,
+     "origine": "elongation factor (engl.)",
+     "sursa": "Bănescu 2015, pp. 34–37 (PDF 40–43) · banescu2015:c2:s5",
+     "glosa": "ajută adăugarea aminoacizilor și înaintarea ribozomului",
+     "definitie": "Proteină necesară livrării adaptorilor încărcați ori deplasării ribozomului pe mesaj în timpul construirii lanțului.",
+     "clasa": "substanță endogenă",
+     "categorie": "factor al translației",
+     "forma_lunga": "elongation factor (engl.)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:factor de eliberare (rf)"
+    ],
+    null,
+    {
+     "id": "t:factor de eliberare (rf)",
+     "element": "factor de eliberare (RF)",
+     "tip": "notiune",
+     "sens": "Proteină care recunoaște semnalul de oprire din ARN-ul mesager și favorizează desprinderea polipeptidului de ARNt.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1078,
+     "origine": "release factor (engl.)",
+     "sursa": "Bănescu 2015, pp. 35–37 (PDF 41–43) · banescu2015:c2:s5",
+     "glosa": "desprinde proteina la semnalul de oprire",
+     "definitie": "Proteină care răspunde la un triplet stop și promovează desprinderea lanțului de pe adaptorul rămas în ribozom.",
+     "clasa": "substanță endogenă",
+     "categorie": "factor al translației",
+     "forma_lunga": "release factor (engl.)",
+     "sinonime": [
+      "factor de terminare a translației",
+      "RF"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:activarea aminoacidului pentru translatie"
+    ],
+    null,
+    {
+     "id": "t:activarea aminoacidului pentru translatie",
+     "element": "activarea aminoacidului pentru translație",
+     "tip": "notiune",
+     "sens": "Etapa care precedă cuplarea aminoacidului potrivit la ARNt; enzima folosește ATP pentru a face posibil transferul.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1079,
+     "sursa": "Bănescu 2015, pp. 35–36 (PDF 41–42) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "pregătirea aminoacidului pentru legarea de ARNt",
+     "clasa": "proces normal",
+     "categorie": "etapă a translației"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:arnt initiator"
+    ],
+    null,
+    {
+     "id": "t:arnt initiator",
+     "element": "ARNt inițiator",
+     "tip": "notiune",
+     "sens": "ARN de transfer specializat care introduce metionina la startul translației și se așază direct în situsul P.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1080,
+     "origine": "acid ribonucleic de transfer inițiator",
+     "sursa": "Bănescu 2015, p. 36 (PDF 42) · banescu2015:c2:s5",
+     "glosa": "adaptorul care aduce primul aminoacid",
+     "definitie": "Adaptor care duce metionina la tripletul de pornire și ocupă locul unde va fi ținut lanțul în timpul sintezei.",
+     "clasa": "material genetic",
+     "categorie": "tip de ARN funcțional",
+     "forma_lunga": "acid ribonucleic de transfer inițiator"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:initierea translatiei"
+    ],
+    null,
+    {
+     "id": "t:initierea translatiei",
+     "element": "inițierea translației",
+     "tip": "notiune",
+     "sens": "Asamblarea complexului de început din ARN mesager, ARN de transfer inițiator și subunități ribozomale la codonul de start.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1081,
+     "sursa": "Bănescu 2015, p. 36 (PDF 42) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "asamblarea ribozomului la tripletul de start",
+     "clasa": "proces normal",
+     "categorie": "etapă a translației"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:complex de initiere a translatiei"
+    ],
+    null,
+    {
+     "id": "t:complex de initiere a translatiei",
+     "element": "complex de inițiere a translației",
+     "tip": "notiune",
+     "sens": "Ansamblu format la începutul translației, în care ARN-ul mesager, ARNt inițiator și subunitățile ribozomului sunt aliniate la codonul de start.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1082,
+     "sursa": "Bănescu 2015, p. 36 (PDF 42) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "ansamblul aliniat la tripletul de pornire",
+     "clasa": "structură",
+     "categorie": "complex molecular celular",
+     "sinonime": [
+      "complex inițiator"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:elongarea translatiei"
+    ],
+    null,
+    {
+     "id": "t:elongarea translatiei",
+     "element": "elongarea translației",
+     "tip": "notiune",
+     "sens": "Creșterea polipeptidului prin adăugarea repetată a aminoacizilor, pe măsură ce ribozomul avansează pe ARN-ul mesager în sensul 5′→3′.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1083,
+     "sursa": "Bănescu 2015, pp. 35–37 (PDF 41–43) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "adăugarea repetată de aminoacizi la lanț",
+     "clasa": "proces normal",
+     "categorie": "etapă a translației"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:translocare ribozomala"
+    ],
+    null,
+    {
+     "id": "t:translocare ribozomala",
+     "element": "translocare ribozomală",
+     "tip": "notiune",
+     "sens": "Trecerea ribozomului la următorul codon al ARN-ului mesager, cu mutarea ARNt din A în P și din P în E.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1084,
+     "sursa": "Bănescu 2015, pp. 34–37 (PDF 40–43) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "înaintarea ribozomului cu un triplet",
+     "clasa": "proces normal",
+     "categorie": "etapă a translației"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:terminarea translatiei"
+    ],
+    null,
+    {
+     "id": "t:terminarea translatiei",
+     "element": "terminarea translației",
+     "tip": "notiune",
+     "sens": "Etapă în care un factor de eliberare răspunde la codonul stop și lanțul terminat se desprinde din ribozom.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1085,
+     "sursa": "Bănescu 2015, pp. 36–37 (PDF 42–43) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "oprirea sintezei și eliberarea lanțului",
+     "clasa": "proces normal",
+     "categorie": "etapă a translației"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:proteina saperon"
+    ],
+    null,
+    {
+     "id": "t:proteina saperon",
+     "element": "proteină șaperon",
+     "tip": "notiune",
+     "sens": "Proteină care asistă plierea altor proteine, previne agregarea lor sau le menține temporar într-o formă compatibilă cu transportul.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1086,
+     "origine": "engl. chaperone „însoțitor”",
+     "sursa": "Bănescu 2015, p. 37 (PDF 43) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "ajută alte proteine să se plieze",
+     "definitie": "Însoțește lanțurile de aminoacizi în pliere, protejându-le de asocieri nepotrivite și facilitând forma funcțională.",
+     "clasa": "substanță endogenă",
+     "categorie": "proteină de maturare",
+     "sinonime": [
+      "șaperon molecular",
+      "chaperonă"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:peptida semnal"
+    ],
+    null,
+    {
+     "id": "t:peptida semnal",
+     "element": "peptidă semnal",
+     "tip": "notiune",
+     "sens": "Segment dintr-o proteină nou sintetizată care indică destinația celulară; de exemplu, o poate dirija spre reticulul endoplasmatic.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1087,
+     "sursa": "Bănescu 2015, p. 38 (PDF 44) · banescu2015:c2:s5",
+     "lexic": false,
+     "glosa": "adresă de livrare în lanțul proteic",
+     "clasa": "substanță endogenă",
+     "categorie": "element de sortare a proteinelor",
+     "sinonime": [
+      "semnal peptidic",
+      "secvență semnal (proteină)"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:srp"
+    ],
+    null,
+    {
+     "id": "t:srp",
+     "element": "SRP",
+     "tip": "notiune",
+     "sens": "Ansamblu de ARN și proteine care recunoaște peptida semnal a unui lanț în formare și dirijează ribozomul către reticulul endoplasmatic.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1088,
+     "origine": "signal recognition particle (engl.)",
+     "sursa": "Bănescu 2015, p. 38 (PDF 44) · banescu2015:c2:s5",
+     "glosa": "duce sinteza la reticulul endoplasmatic",
+     "definitie": "Ansamblu de ARN și proteine care recunoaște semnalul de adresare și transportă complexul de sinteză către reticulul endoplasmatic.",
+     "clasa": "structură",
+     "categorie": "complex molecular celular",
+     "forma_lunga": "signal recognition particle (engl.)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:nls"
+    ],
+    null,
+    {
+     "id": "t:nls",
+     "element": "NLS",
+     "tip": "notiune",
+     "sens": "Secvență de aminoacizi care permite recunoașterea unei proteine pentru transportul ei în nucleu.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1089,
+     "origine": "nuclear localization signal (engl.)",
+     "sursa": "Bănescu 2015, p. 38 (PDF 44) · banescu2015:c2:s5",
+     "glosa": "adresă de livrare către nucleu",
+     "definitie": "Porțiune din lanț recunoscută de proteinele ce permit intrarea încărcăturii prin porii nucleari.",
+     "clasa": "substanță endogenă",
+     "categorie": "element de sortare a proteinelor",
+     "forma_lunga": "nuclear localization signal (engl.)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:anticodon ↔ codon"
+    ],
+    null,
+    {
+     "id": "c:anticodon ↔ codon",
+     "element": "codon ↔ anticodon",
+     "tip": "capcana",
+     "sens": "Codonul este tripletul citit de pe ARN-ul mesager. Anticodonul este tripletul din ARN-ul de transfer care i se potrivește.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1090,
+     "sursa": "Bănescu 2015, pp. 33–35 (PDF 39–41) · banescu2015:c2:s5"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:aminoacil-arnt sintetaza ↔ peptidil-transferaza"
+    ],
+    null,
+    {
+     "id": "c:aminoacil-arnt sintetaza ↔ peptidil-transferaza",
+     "element": "aminoacil-ARNt sintetază ↔ peptidil-transferază",
+     "tip": "capcana",
+     "sens": "Sintetaza încarcă ARNt cu aminoacidul potrivit înainte de citire. Peptidil-transferaza formează legătura din lanț în ribozom.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1091,
+     "sursa": "Bănescu 2015, pp. 35–37 (PDF 41–43) · banescu2015:c2:s5"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:situs a al ribozomului ↔ situs p al ribozomului"
+    ],
+    null,
+    {
+     "id": "c:situs a al ribozomului ↔ situs p al ribozomului",
+     "element": "situs A al ribozomului ↔ situs P al ribozomului",
+     "tip": "capcana",
+     "sens": "A primește în elongare noul ARNt încărcat, iar P ține ARNt care poartă lanțul. La inițiere, ARNt inițiator intră direct în P.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1092,
+     "sursa": "Bănescu 2015, pp. 34–37 (PDF 40–43) · banescu2015:c2:s5"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:situs e al ribozomului ↔ situs p al ribozomului"
+    ],
+    null,
+    {
+     "id": "c:situs e al ribozomului ↔ situs p al ribozomului",
+     "element": "situs P al ribozomului ↔ situs E al ribozomului",
+     "tip": "capcana",
+     "sens": "P ține ARNt cu lanțul în creștere, iar E este locul de ieșire al ARNt care și-a cedat încărcătura.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1093,
+     "sursa": "Bănescu 2015, pp. 34–37 (PDF 40–43) · banescu2015:c2:s5"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:peptida semnal ↔ regiune 5′ netranslatata (5′ utr)"
+    ],
+    null,
+    {
+     "id": "c:peptida semnal ↔ regiune 5′ netranslatata (5′ utr)",
+     "element": "regiune 5′ netranslatată (5′ UTR) ↔ peptidă semnal",
+     "tip": "capcana",
+     "sens": "Secvența lider a mesajului rămâne netradusă. Secvența lider a unei proteine este tradusă și poate fi îndepărtată după ce dirijează proteina.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1094,
+     "sursa": "Bănescu 2015, pp. 36–38 (PDF 42–44) · banescu2015:c2:s5"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "p:metil-"
+    ],
+    null,
+    {
+     "id": "p:metil-",
+     "element": "metil-",
+     "tip": "parte",
+     "sens": "gruparea –CH₃ adăugată sau îndepărtată în anumite modificări chimice",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1095,
+     "subtip": "rădăcină",
+     "origine": "fr. méthyle, din gr. méthy „vin” și hýlē „lemn”; denumire legată de alcoolul de lemn",
+     "sursa": "Bănescu 2015, pp. 39–44 (PDF 45–50) · banescu2015:c2:s6",
+     "glosa": "grupă cu un carbon și trei hidrogeni"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "p:acetil-"
+    ],
+    null,
+    {
+     "id": "p:acetil-",
+     "element": "acetil-",
+     "tip": "parte",
+     "sens": "restul –COCH₃ derivat din acidul acetic",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1096,
+     "subtip": "rădăcină",
+     "origine": "fr. acétyle, de la acide acétique, din lat. acetum „oțet”",
+     "sursa": "Bănescu 2015, pp. 39–44 (PDF 45–50) · banescu2015:c2:s6",
+     "glosa": "grupă chimică de tip –COCH₃"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "p:carboxil-"
+    ],
+    null,
+    {
+     "id": "p:carboxil-",
+     "element": "carboxil-",
+     "tip": "parte",
+     "sens": "gruparea acidă –COOH",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1097,
+     "subtip": "rădăcină",
+     "origine": "engl. carboxyl, din carbonyl „carbonil” și hydroxyl „hidroxil”",
+     "sursa": "Bănescu 2015, p. 44 (PDF 50) · banescu2015:c2:s6",
+     "glosa": "grupa acidă care cedează un proton"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:epigenetica"
+    ],
+    null,
+    {
+     "id": "t:epigenetica",
+     "element": "epigenetică",
+     "tip": "termen",
+     "sens": "Studiul modificărilor în activitatea genelor care se pot menține prin diviziune fără o schimbare a secvenței ADN, de exemplu prin modificarea cromatinei.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1098,
+     "descompunere": "epi- „peste, în plus față de” + genetică „studiul eredității” → „mecanisme suprapuse informației genetice”",
+     "sursa": "Bănescu 2015, pp. 38–39 (PDF 44–45) · banescu2015:c2:s6",
+     "glosa": "reglare de durată fără schimbarea secvenței ADN",
+     "definitie": "Studiul stărilor de activitate a genelor care se pot păstra după diviziune fără schimbarea ordinii nucleotidelor.",
+     "clasa": "noțiune și mărime",
+     "categorie": "disciplină"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:protooncogena"
+    ],
+    null,
+    {
+     "id": "t:protooncogena",
+     "element": "protooncogenă",
+     "tip": "termen",
+     "sens": "Genă normală care contribuie la controlul creșterii sau diviziunii celulei și poate deveni oncogenă (genă a cărei activitate favorizează cancerul) când este activată anormal.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1099,
+     "descompunere": "proto- „prim, precursor” + onco- „tumoră” + genă „unitate ereditară” → „precursor al unei gene oncogene”",
+     "sursa": "Bănescu 2015, p. 38 (PDF 44) · banescu2015:c2:s6",
+     "glosa": "genă normală cu potențial oncogen",
+     "definitie": "Unitate ereditară ce participă la controlul creșterii și poate favoriza cancerul dacă este modificată sau exprimată excesiv.",
+     "clasa": "material genetic",
+     "categorie": "genă implicată în cancer"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:oncogena"
+    ],
+    null,
+    {
+     "id": "t:oncogena",
+     "element": "oncogenă",
+     "tip": "termen",
+     "sens": "Genă a cărei activare nepotrivită favorizează apariția sau dezvoltarea cancerului; poate rezulta din activarea anormală a unei protooncogene.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1100,
+     "descompunere": "onco- „tumoră” + genă „unitate ereditară” → „genă care favorizează tumora”",
+     "sursa": "Bănescu 2015, p. 43 (PDF 49) · banescu2015:c2:s6",
+     "glosa": "genă activă care favorizează cancerul",
+     "definitie": "Unitate ereditară a cărei activitate crescută sau anormală împinge celula spre proliferare necontrolată ori o ajută să supraviețuiască.",
+     "clasa": "material genetic",
+     "categorie": "genă implicată în cancer"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:acetilare"
+    ],
+    null,
+    {
+     "id": "t:acetilare",
+     "element": "acetilare",
+     "tip": "termen",
+     "sens": "Adăugarea unei grupări acetil. Pe histone, acetilarea lizinei este adesea asociată cu acces mai ușor la ADN și cu transcripție activă.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1101,
+     "descompunere": "acetil- „rest de acid acetic” + -are „acțiune” → „atașarea unei grupe acetil”",
+     "sursa": "Bănescu 2015, pp. 39–44 (PDF 45–50) · banescu2015:c2:s6",
+     "glosa": "atașarea grupării –COCH₃",
+     "definitie": "Fixarea grupării –COCH₃; pe histone, poate face ADN-ul mai ușor accesibil.",
+     "clasa": "proces normal",
+     "categorie": "reacție chimică"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:dezacetilare"
+    ],
+    null,
+    {
+     "id": "t:dezacetilare",
+     "element": "dezacetilare",
+     "tip": "termen",
+     "sens": "Îndepărtarea unei grupări acetil. În capitol, îndepărtarea acesteia de pe histone se asociază cu reducerea transcripției.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1102,
+     "descompunere": "dez- „îndepărtare” + acetil- „rest de acid acetic” + -are „acțiune” → „scoaterea unei grupe acetil”",
+     "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+     "glosa": "înlăturarea restului –COCH₃ de pe molecule",
+     "definitie": "Înlăturarea grupării derivate din acidul acetic; de pe histone, favorizează frecvent închiderea cromatinei.",
+     "clasa": "proces normal",
+     "categorie": "reacție chimică"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:metilare"
+    ],
+    null,
+    {
+     "id": "t:metilare",
+     "element": "metilare",
+     "tip": "termen",
+     "sens": "Adăugarea unei grupări metil la o moleculă. Histonele pot fi modificate cu efecte diferite în funcție de loc. La promotori, modificarea ADN-ului este adesea asociată cu reducerea transcripției.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1103,
+     "descompunere": "metil- „gruparea –CH₃” + -are „acțiune” → „adăugarea unei grupe metil”",
+     "sursa": "Bănescu 2015, pp. 39–44 (PDF 45–50) · banescu2015:c2:s6",
+     "glosa": "adaugă la moleculă gruparea –CH₃",
+     "definitie": "Atașarea unei grupări formate dintr-un atom de carbon și trei de hidrogen, de exemplu la ADN sau la o proteină.",
+     "clasa": "proces normal",
+     "categorie": "reacție chimică"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:demetilare"
+    ],
+    null,
+    {
+     "id": "t:demetilare",
+     "element": "demetilare",
+     "tip": "termen",
+     "sens": "Îndepărtarea unei grupări metil; reducerea metilării unui promotor poate permite reluarea transcripției.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1104,
+     "descompunere": "de- „îndepărtare” + metil- „gruparea –CH₃” + -are „acțiune” → „înlăturarea unei grupe metil”",
+     "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+     "glosa": "ștergerea marcajului chimic –CH₃",
+     "definitie": "Înlăturarea grupării formate dintr-un atom de carbon și trei de hidrogen dintr-o moleculă care o purta.",
+     "clasa": "proces normal",
+     "categorie": "reacție chimică"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:adn-metiltransferaza"
+    ],
+    null,
+    {
+     "id": "t:adn-metiltransferaza",
+     "element": "ADN-metiltransferază",
+     "tip": "termen",
+     "sens": "Enzimă care transferă grupări metil pe ADN; în contextul capitolului, la citozina din dinucleotidele CpG (citozină urmată de guanină).",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1105,
+     "descompunere": "ADN „acid dezoxiribonucleic” + metil- „gruparea –CH₃” + transfer- „mutare” + -ază „enzimă” → „enzimă care transferă metil pe ADN”",
+     "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "adaugă semne chimice de reprimare pe ADN",
+     "definitie": "Enzimă care depune marcaje formate din carbon și trei hidrogeni pe citozine, adesea în poziții învecinate cu guanine.",
+     "clasa": "substanță endogenă",
+     "categorie": "enzimă care modifică macromolecule"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:heterocromatinizare"
+    ],
+    null,
+    {
+     "id": "t:heterocromatinizare",
+     "element": "heterocromatinizare",
+     "tip": "termen",
+     "sens": "Trecerea unei regiuni cromozomiale într-o stare mai compactă și mai puțin accesibilă transcripției; efectul se poate extinde la gene învecinate.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1106,
+     "descompunere": "heterocromatină „cromatină compactată” + -izare „transformare” → „trecere în heterocromatină”",
+     "sursa": "Bănescu 2015, p. 41 (PDF 47) · banescu2015:c2:s6",
+     "glosa": "compactarea cromatinei cu reducerea activității genelor",
+     "definitie": "Proces prin care un segment cromozomial devine compact și limitează accesul aparatului ce copiază ADN-ul în ARN.",
+     "clasa": "proces normal",
+     "categorie": "proces fizic al cromatinei"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:recombinare somatica"
+    ],
+    null,
+    {
+     "id": "t:recombinare somatica",
+     "element": "recombinare somatică",
+     "tip": "termen",
+     "sens": "Rearanjarea ADN-ului în anumite celule ale corpului; în linia limfocitelor B contribuie la formarea și diversitatea anticorpilor.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1107,
+     "descompunere": "recombinare „rearanjarea materialului genetic” + somatic „al corpului” → „rearanjare genetică în celulele corpului”",
+     "sursa": "Bănescu 2015, p. 40 (PDF 46) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "rearanjări ale ADN-ului în celulele corpului",
+     "clasa": "proces normal",
+     "categorie": "schimb de material genetic"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:poliadenilare alternativa"
+    ],
+    null,
+    {
+     "id": "t:poliadenilare alternativa",
+     "element": "poliadenilare alternativă",
+     "tip": "termen",
+     "sens": "Alegerea unor locuri diferite de tăiere și de adăugare a cozii poli(A), astfel încât ARN-urile mature să aibă capete diferite.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1108,
+     "descompunere": "poliadenilare „adăugarea unei cozi cu adenozine” + alternativ „prin alegerea unei variante” → „adăugarea cozii în locuri diferite”",
+     "sursa": "Bănescu 2015, p. 43 (PDF 49) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "produce mesaje cu capete diferite",
+     "clasa": "proces normal",
+     "categorie": "etapă a maturării ARN-ului"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:fosforilare"
+    ],
+    null,
+    {
+     "id": "t:fosforilare",
+     "element": "fosforilare",
+     "tip": "termen",
+     "sens": "Adăugarea unei grupări fosfat. Tabelul ilustrează fosforilarea proteinelor la resturi de serină, treonină sau tirozină, prin acțiunea kinazelor.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1109,
+     "descompunere": "fosforil- „grupare derivată din acidul fosforic” + -are „acțiune” → „atașarea unei grupe fosfat”",
+     "sursa": "Bănescu 2015, p. 44 (PDF 50) · banescu2015:c2:s6",
+     "glosa": "adăugarea unei grupe fosfat",
+     "definitie": "Transferul unei grupări fosfat la o moleculă; pe proteine poate modifica activitatea sau interacțiunile.",
+     "clasa": "proces normal",
+     "categorie": "reacție chimică"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:hidroxilare"
+    ],
+    null,
+    {
+     "id": "t:hidroxilare",
+     "element": "hidroxilare",
+     "tip": "termen",
+     "sens": "Adăugarea unei grupări –OH. În colagen, pot fi modificate astfel două dintre componentele colagenului, prolina și lizina.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1110,
+     "descompunere": "hidroxil „gruparea –OH” + -are „acțiune” → „adăugarea unui hidroxil”",
+     "sursa": "Bănescu 2015, p. 44 (PDF 50) · banescu2015:c2:s6",
+     "glosa": "adăugarea grupării –OH",
+     "definitie": "Adăugarea grupării –OH pe o moleculă, de pildă pe resturile de prolină din colagen.",
+     "clasa": "proces normal",
+     "categorie": "reacție chimică"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:carboxilare"
+    ],
+    null,
+    {
+     "id": "t:carboxilare",
+     "element": "carboxilare",
+     "tip": "termen",
+     "sens": "Adăugarea unei grupări –COOH. Tabelul ilustrează modificarea resturilor de acid glutamic din proteine prin gama-carboxilază (enzima care schimbă aceste resturi).",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1111,
+     "descompunere": "carboxil- „gruparea –COOH” + -are „acțiune” → „atașarea unei grupe carboxil”",
+     "sursa": "Bănescu 2015, p. 44 (PDF 50) · banescu2015:c2:s6",
+     "glosa": "fixarea grupării acide –COOH",
+     "definitie": "Introducerea unei grupări acide capabile să cedeze un proton, inclusiv în resturile unor aminoacizi din proteine.",
+     "clasa": "proces normal",
+     "categorie": "reacție chimică"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:hidroxiprolina"
+    ],
+    null,
+    {
+     "id": "t:hidroxiprolina",
+     "element": "hidroxiprolină",
+     "tip": "termen",
+     "sens": "Aminoacid rezultat din hidroxilarea prolinei în lanțuri de colagen.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1112,
+     "descompunere": "hidroxi- „cu o grupare –OH” + prolină „aminoacid din lanț” → „prolină cu un hidroxil”",
+     "sursa": "Bănescu 2015, p. 44 (PDF 50) · banescu2015:c2:s6",
+     "glosa": "prolină cu un –OH suplimentar",
+     "definitie": "Derivat al prolinei cu o grupare –OH adăugată în cursul formării colagenului.",
+     "clasa": "substanță endogenă",
+     "categorie": "aminoacid modificat"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:hidroxilizina"
+    ],
+    null,
+    {
+     "id": "t:hidroxilizina",
+     "element": "hidroxilizină",
+     "tip": "termen",
+     "sens": "Aminoacid rezultat din hidroxilarea lizinei în lanțuri de colagen.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1113,
+     "descompunere": "hidroxi- „cu o grupare –OH” + lizină „aminoacid din lanț” → „lizină cu un hidroxil”",
+     "sursa": "Bănescu 2015, p. 44 (PDF 50) · banescu2015:c2:s6",
+     "glosa": "lizină cu un –OH în colagen",
+     "definitie": "Lizină modificată prin fixarea unei grupe –OH într-un lanț de colagen.",
+     "clasa": "substanță endogenă",
+     "categorie": "aminoacid modificat"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:gama-carboxilaza"
+    ],
+    null,
+    {
+     "id": "t:gama-carboxilaza",
+     "element": "gama-carboxilază",
+     "tip": "termen",
+     "sens": "Enzimă care adaugă o grupare carboxil pe carbonul gama al unor resturi de glutamat din proteine.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1114,
+     "descompunere": "gama „poziția carbonului modificat” + carboxil- „gruparea –COOH” + -ază „enzimă” → „enzimă care adaugă carboxil în poziția gama”",
+     "sursa": "Bănescu 2015, p. 44 (PDF 50) · banescu2015:c2:s6",
+     "glosa": "modifică glutamatul din lanțurile proteice",
+     "definitie": "Enzimă care modifică anumite resturi de glutamat din proteine prin atașarea unei grupe acide pe catena lor laterală.",
+     "clasa": "substanță endogenă",
+     "categorie": "enzimă care modifică macromolecule",
+     "sinonime": [
+      "gamma carboxilază",
+      "γ-glutamil carboxilază"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:preproinsulina"
+    ],
+    null,
+    {
+     "id": "t:preproinsulina",
+     "element": "preproinsulină",
+     "tip": "termen",
+     "sens": "Precursorul insulinei produs direct prin translație; prin îndepărtarea peptidei semnal ia naștere proinsulina, care este prelucrată în continuare.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1115,
+     "descompunere": "pre- „înainte de” + pro- „precursor al” + insulină „hormon care reglează glicemia” → „precursor dinaintea proinsulinei”",
+     "sursa": "Bănescu 2015, p. 44 (PDF 50) · banescu2015:c2:s6",
+     "glosa": "precursor hormonal care încă poartă adresa",
+     "definitie": "Produsul inițial al sintezei hormonului pancreatic pentru reglarea glicemiei, înainte de tăierea secvenței de adresare.",
+     "clasa": "substanță endogenă",
+     "categorie": "precursor sau metabolit"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:reglare pretranscriptionala"
+    ],
+    null,
+    {
+     "id": "t:reglare pretranscriptionala",
+     "element": "reglare pretranscripțională",
+     "tip": "notiune",
+     "sens": "Controlul accesului la ADN înainte de formarea ARN-ului, de exemplu prin schimbarea gradului de împachetare a cromatinei.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1116,
+     "sursa": "Bănescu 2015, pp. 38–41 (PDF 44–47) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "controlează accesul la ADN înaintea copierii",
+     "clasa": "proces normal",
+     "categorie": "nivel de reglare a expresiei"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:tetrada de guanina"
+    ],
+    null,
+    {
+     "id": "t:tetrada de guanina",
+     "element": "tetradă de guanină",
+     "tip": "notiune",
+     "sens": "Grup plan de patru guanine unite prin legături de hidrogen; suprapunerea unor asemenea planuri poate forma un G-cvadruplex, o structură a secvențelor bogate în guanină.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1117,
+     "sursa": "Bănescu 2015, p. 38 (PDF 44) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "patru guanine într-un plan",
+     "clasa": "material genetic",
+     "categorie": "conformație a ADN",
+     "sinonime": [
+      "tetradă G",
+      "G-tetradă"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:remodelarea cromatinei"
+    ],
+    null,
+    {
+     "id": "t:remodelarea cromatinei",
+     "element": "remodelarea cromatinei",
+     "tip": "notiune",
+     "sens": "Modificare a poziției nucleozomilor, realizată de ansambluri proteice, care poate expune sau ascunde secvențe de ADN.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1118,
+     "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "mutarea nucleozomilor schimbă accesul la ADN",
+     "clasa": "proces normal",
+     "categorie": "proces fizic al cromatinei"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:cpg"
+    ],
+    null,
+    {
+     "id": "t:cpg",
+     "element": "CpG",
+     "tip": "notiune",
+     "sens": "Dinucleotid din aceeași catenă de ADN, format din citozină urmată de guanină, cu fosfatul legăturii dintre ele redat prin p.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1119,
+     "origine": "citozină–fosfat–guanină",
+     "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+     "glosa": "citozină urmată de guanină pe aceeași catenă",
+     "definitie": "Două baze vecine pe aceeași catenă de ADN: citozină spre capătul din amonte și guanină imediat după ea.",
+     "clasa": "material genetic",
+     "categorie": "secvență de nucleotide",
+     "forma_lunga": "citozină–fosfat–guanină"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:metilarea adn-ului"
+    ],
+    null,
+    {
+     "id": "t:metilarea adn-ului",
+     "element": "metilarea ADN-ului",
+     "tip": "notiune",
+     "sens": "Adăugarea grupărilor metil pe ADN, în capitol mai ales pe citozinele din CpG. Metilarea unui promotor se asociază frecvent cu reducerea transcripției.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1120,
+     "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "marcarea chimică a citozinelor din ADN",
+     "clasa": "proces normal",
+     "categorie": "reacție chimică",
+     "sinonime": [
+      "metilarea ADN"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:metilarea histonelor"
+    ],
+    null,
+    {
+     "id": "t:metilarea histonelor",
+     "element": "metilarea histonelor",
+     "tip": "notiune",
+     "sens": "Adăugarea unei grupări metil la anumite resturi ale histonelor. Efectul asupra transcripției depinde de poziția modificării.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1121,
+     "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "marcarea chimică a proteinelor cromatinei",
+     "clasa": "proces normal",
+     "categorie": "reacție chimică"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:acetilarea histonelor"
+    ],
+    null,
+    {
+     "id": "t:acetilarea histonelor",
+     "element": "acetilarea histonelor",
+     "tip": "notiune",
+     "sens": "Adăugarea de grupări acetil pe histone, frecvent asociată cu accesibilitatea cromatinei și cu transcripția.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1122,
+     "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "modificare care favorizează accesul la ADN",
+     "clasa": "proces normal",
+     "categorie": "reacție chimică"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:insula cpg"
+    ],
+    null,
+    {
+     "id": "t:insula cpg",
+     "element": "insulă CpG",
+     "tip": "notiune",
+     "sens": "Regiune de ADN cu densitate ridicată de dinucleotide CpG, întâlnită frecvent în vecinătatea promotorilor.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1123,
+     "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "regiune bogată în vecinătăți C–G",
+     "clasa": "material genetic",
+     "categorie": "secvență de ADN reglatoare",
+     "sinonime": [
+      "insulă de CpG"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:mbd"
+    ],
+    null,
+    {
+     "id": "t:mbd",
+     "element": "MBD",
+     "tip": "notiune",
+     "sens": "Domeniu proteic (parte funcțională a unei proteine) care recunoaște citozine metilate în dinucleotide CpG și poate lega semnul chimic de reprimarea transcripției.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1124,
+     "origine": "methyl-CpG-binding domain (engl.)",
+     "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6",
+     "glosa": "domeniu care recunoaște semne metil pe ADN",
+     "definitie": "Parte a unei proteine care recunoaște dinucleotidele cu citozină metilată și ajută la recrutarea unor factori care modifică activitatea genică.",
+     "clasa": "structură",
+     "categorie": "motiv structural al unei proteine",
+     "forma_lunga": "methyl-CpG-binding domain (engl.)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:efect de pozitie"
+    ],
+    null,
+    {
+     "id": "t:efect de pozitie",
+     "element": "efect de poziție",
+     "tip": "notiune",
+     "sens": "Modificarea expresiei unei gene datorită vecinătății cromozomiale, de exemplu când cromatina compactă se extinde într-o zonă din apropiere.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1125,
+     "sursa": "Bănescu 2015, p. 41 (PDF 47) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "vecinătatea cromozomială schimbă activitatea genei",
+     "clasa": "proces normal",
+     "categorie": "reglare a cromatinei"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:expresie monoalelica"
+    ],
+    null,
+    {
+     "id": "t:expresie monoalelica",
+     "element": "expresie monoalelică",
+     "tip": "notiune",
+     "sens": "Într-o celulă, numai una dintre cele două alele este exprimată. Alegerea poate depinde de originea parentală sau poate fi independentă de aceasta.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1126,
+     "sursa": "Bănescu 2015, pp. 40–41 (PDF 46–47) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "expresia unei singure copii alelice",
+     "clasa": "proces normal",
+     "categorie": "reglare a dozei genice",
+     "sinonime": [
+      "excluzie alelică"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:amprentare genomica"
+    ],
+    null,
+    {
+     "id": "t:amprentare genomica",
+     "element": "amprentare genomică",
+     "tip": "notiune",
+     "sens": "Reglare epigenetică prin care originea maternă sau paternă a unei copii genice determină diferențe de expresie între alele.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1127,
+     "sursa": "Bănescu 2015, pp. 40–41 (PDF 46–47) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "activitatea alelei depinde de părintele de origine",
+     "clasa": "proces normal",
+     "categorie": "reglare a dozei genice",
+     "sinonime": [
+      "imprinting genomic",
+      "imprinting"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:igf2"
+    ],
+    null,
+    {
+     "id": "t:igf2",
+     "element": "IGF2",
+     "tip": "notiune",
+     "sens": "Genă amprentată care codifică un factor de creștere; în perechea cu H19 (o genă vecină) este exprimată de pe copia paternă.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1128,
+     "origine": "insulin-like growth factor 2 (engl.)",
+     "sursa": "Bănescu 2015, p. 40 (PDF 46) · banescu2015:c2:s6",
+     "glosa": "factor de creștere, copie paternă activă",
+     "definitie": "Genă amprentată care produce un factor de creștere și este exprimată de pe copia transmisă de tată.",
+     "clasa": "material genetic",
+     "categorie": "genă amprentată",
+     "forma_lunga": "insulin-like growth factor 2 (engl.)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:h19"
+    ],
+    null,
+    {
+     "id": "t:h19",
+     "element": "H19",
+     "tip": "notiune",
+     "sens": "Genă amprentată din vecinătatea IGF2, exprimată de pe copia maternă în exemplul capitolului; produsul este ARN necodant.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1129,
+     "origine": "H19 imprinted maternally expressed transcript (engl.; simbol al genei)",
+     "sursa": "Bănescu 2015, p. 40 (PDF 46) · banescu2015:c2:s6",
+     "glosa": "ARN necodant, copie maternă activă",
+     "definitie": "Genă amprentată ai cărei transcriși necodanți provin de pe copia maternă la locusul ilustrat în tabel.",
+     "clasa": "material genetic",
+     "categorie": "genă amprentată",
+     "forma_lunga": "H19 imprinted maternally expressed transcript (engl.; simbol al genei)"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:reglare transcriptionala"
+    ],
+    null,
+    {
+     "id": "t:reglare transcriptionala",
+     "element": "reglare transcripțională",
+     "tip": "notiune",
+     "sens": "Controlul ratei la care se sintetizează ARN, de pildă prin legarea la ADN a factorilor de transcripție.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1130,
+     "sursa": "Bănescu 2015, pp. 38–42 (PDF 44–48) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "controlează cât ARN se sintetizează",
+     "clasa": "proces normal",
+     "categorie": "nivel de reglare a expresiei"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:elice–rasucire–elice"
+    ],
+    null,
+    {
+     "id": "t:elice–rasucire–elice",
+     "element": "elice–răsucire–elice",
+     "tip": "notiune",
+     "sens": "Motiv proteic cu două elice alfa legate printr-o întoarcere scurtă; una dintre elice poate recunoaște o secvență din ADN.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1131,
+     "sursa": "Bănescu 2015, p. 42 (PDF 48) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "două spirale unite printr-un cot scurt",
+     "clasa": "structură",
+     "categorie": "motiv structural al unei proteine",
+     "sinonime": [
+      "helix-turn-helix",
+      "HTH"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:elice–bucla–elice"
+    ],
+    null,
+    {
+     "id": "t:elice–bucla–elice",
+     "element": "elice–buclă–elice",
+     "tip": "notiune",
+     "sens": "Motiv proteic cu două elice alfa unite printr-o buclă flexibilă, întâlnit la factori de transcripție care se asociază în perechi.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1132,
+     "sursa": "Bănescu 2015, p. 42 (PDF 48) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "două spirale unite printr-o legătură flexibilă",
+     "clasa": "structură",
+     "categorie": "motiv structural al unei proteine",
+     "sinonime": [
+      "helix-loop-helix",
+      "HLH"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:deget de zinc"
+    ],
+    null,
+    {
+     "id": "t:deget de zinc",
+     "element": "deget de zinc",
+     "tip": "notiune",
+     "sens": "Motiv proteic mic, stabilizat de un ion de zinc, care poate ajuta o proteină să recunoască ADN-ul.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1133,
+     "sursa": "Bănescu 2015, p. 42 (PDF 48) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "ion metalic care stabilizează un motiv",
+     "clasa": "structură",
+     "categorie": "motiv structural al unei proteine",
+     "sinonime": [
+      "zinc finger"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:fermoar de leucina"
+    ],
+    null,
+    {
+     "id": "t:fermoar de leucina",
+     "element": "fermoar de leucină",
+     "tip": "notiune",
+     "sens": "Motiv de asociere a proteinelor în care resturi repetitive de leucină de pe două elice alfa ajută elicele să se împerecheze.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1134,
+     "sursa": "Bănescu 2015, p. 42 (PDF 48) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "spirale împerecheate prin resturi de leucină",
+     "clasa": "structură",
+     "categorie": "motiv structural al unei proteine",
+     "sinonime": [
+      "leucine zipper"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:reglare posttranscriptionala"
+    ],
+    null,
+    {
+     "id": "t:reglare posttranscriptionala",
+     "element": "reglare posttranscripțională",
+     "tip": "notiune",
+     "sens": "Control al ARN-ului deja transcris, prin prelucrare, localizare, stocare sau schimbarea duratei lui de viață.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1135,
+     "sursa": "Bănescu 2015, pp. 42–43 (PDF 48–49) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "controlează soarta ARN-ului după copiere",
+     "clasa": "proces normal",
+     "categorie": "nivel de reglare a expresiei"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:editare a arn-ului"
+    ],
+    null,
+    {
+     "id": "t:editare a arn-ului",
+     "element": "editare a ARN-ului",
+     "tip": "notiune",
+     "sens": "Modificare a secvenței unei molecule de ARN după transcripție, de pildă conversia unei baze în alta.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1136,
+     "sursa": "Bănescu 2015, p. 43 (PDF 49) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "schimbă litere din ARN după copiere",
+     "clasa": "proces normal",
+     "categorie": "etapă a maturării ARN-ului",
+     "sinonime": [
+      "editare ARN"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:reglare translationala"
+    ],
+    null,
+    {
+     "id": "t:reglare translationala",
+     "element": "reglare translațională",
+     "tip": "notiune",
+     "sens": "Controlul cantității de proteină obținute prin schimbarea eficienței cu care este tradus ARN-ul mesager.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1137,
+     "sursa": "Bănescu 2015, pp. 38–43 (PDF 44–49) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "controlează citirea ARN-ului pentru proteină",
+     "clasa": "proces normal",
+     "categorie": "nivel de reglare a expresiei"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:reglare posttranslationala"
+    ],
+    null,
+    {
+     "id": "t:reglare posttranslationala",
+     "element": "reglare posttranslațională",
+     "tip": "notiune",
+     "sens": "Controlul formei, activității sau destinației unui polipeptid după sinteză, prin tăiere, modificări chimice sau alte prelucrări.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1138,
+     "sursa": "Bănescu 2015, pp. 43–44 (PDF 49–50) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "controlează proteina după sinteză",
+     "clasa": "proces normal",
+     "categorie": "nivel de reglare a expresiei"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:modificare posttranslationala"
+    ],
+    null,
+    {
+     "id": "t:modificare posttranslationala",
+     "element": "modificare posttranslațională",
+     "tip": "notiune",
+     "sens": "Schimbare a unui polipeptid după formarea lui: tăiere, adăugarea unor grupări chimice sau atașarea unui component necesar pentru funcție.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1139,
+     "sursa": "Bănescu 2015, pp. 37–44 (PDF 43–50) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "prelucrare chimică sau tăiere după sinteză",
+     "clasa": "proces normal",
+     "categorie": "prelucrare a proteinelor"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:grupare prostetica"
+    ],
+    null,
+    {
+     "id": "t:grupare prostetica",
+     "element": "grupare prostetică",
+     "tip": "notiune",
+     "sens": "Component neproteic legat strâns de o proteină, necesar pentru structura sau funcția ei.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1140,
+     "sursa": "Bănescu 2015, p. 44 (PDF 50) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "component neproteic legat stabil",
+     "clasa": "substanță endogenă",
+     "categorie": "componentă neproteică"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "t:clivare posttranslationala"
+    ],
+    null,
+    {
+     "id": "t:clivare posttranslationala",
+     "element": "clivare posttranslațională",
+     "tip": "notiune",
+     "sens": "Tăierea unei legături dintr-un polipeptid după sinteză, pentru activare, maturare sau îndepărtarea unei secvențe semnal.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1141,
+     "sursa": "Bănescu 2015, p. 44 (PDF 50) · banescu2015:c2:s6",
+     "lexic": false,
+     "glosa": "tăiere a lanțului proteic după sinteză",
+     "clasa": "proces normal",
+     "categorie": "prelucrare a proteinelor",
+     "sinonime": [
+      "clivaj posttranslațional"
+     ]
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:oncogena ↔ protooncogena"
+    ],
+    null,
+    {
+     "id": "c:oncogena ↔ protooncogena",
+     "element": "protooncogenă ↔ oncogenă",
+     "tip": "capcana",
+     "sens": "Protooncogena îndeplinește în mod normal un rol celular, de exemplu în creștere. Oncogena are activitate anormală care poate favoriza cancerul.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1142,
+     "sursa": "Bănescu 2015, pp. 38–43 (PDF 44–49) · banescu2015:c2:s6"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:cpg ↔ insula cpg"
+    ],
+    null,
+    {
+     "id": "c:cpg ↔ insula cpg",
+     "element": "CpG ↔ insulă CpG",
+     "tip": "capcana",
+     "sens": "CpG este o pereche de nucleotide vecine de pe aceeași catenă; o insulă CpG este o regiune în care asemenea perechi se găsesc des.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1143,
+     "sursa": "Bănescu 2015, p. 39 (PDF 45) · banescu2015:c2:s6"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:amprentare genomica ↔ expresie monoalelica"
+    ],
+    null,
+    {
+     "id": "c:amprentare genomica ↔ expresie monoalelica",
+     "element": "expresie monoalelică ↔ amprentare genomică",
+     "tip": "capcana",
+     "sens": "Expresia monoalelică descrie rezultatul observat în celulă. Amprentarea este una dintre cauze și implică originea parentală a alelei.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1144,
+     "sursa": "Bănescu 2015, pp. 40–41 (PDF 46–47) · banescu2015:c2:s6"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:amprentare genomica ↔ ipoteza lyon"
+    ],
+    null,
+    {
+     "id": "c:amprentare genomica ↔ ipoteza lyon",
+     "element": "amprentare genomică ↔ ipoteza Lyon",
+     "tip": "capcana",
+     "sens": "La amprentare, alegerea alelei depinde de părintele de origine. În inactivarea aleatorie a X-ului, alegerea poate privi fie copia maternă, fie pe cea paternă.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1145,
+     "sursa": "Bănescu 2015, pp. 40–41 (PDF 46–47) · banescu2015:c2:s6"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:elice–bucla–elice ↔ elice–rasucire–elice"
+    ],
+    null,
+    {
+     "id": "c:elice–bucla–elice ↔ elice–rasucire–elice",
+     "element": "elice–răsucire–elice ↔ elice–buclă–elice",
+     "tip": "capcana",
+     "sens": "În primul motiv, o întoarcere scurtă leagă elicele, iar una recunoaște ADN-ul. În celălalt, o buclă flexibilă le unește și motivul favorizează asocierea în perechi.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1146,
+     "sursa": "Bănescu 2015, p. 42 (PDF 48) · banescu2015:c2:s6"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:matisare alternativa ↔ poliadenilare alternativa"
+    ],
+    null,
+    {
+     "id": "c:matisare alternativa ↔ poliadenilare alternativa",
+     "element": "matisare alternativă ↔ poliadenilare alternativă",
+     "tip": "capcana",
+     "sens": "Matisarea alternativă schimbă ce segmente sunt îmbinate. Poliadenilarea alternativă schimbă locul unde este tăiat și terminat mesajul.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1147,
+     "sursa": "Bănescu 2015, p. 43 (PDF 49) · banescu2015:c2:s6"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:reglare posttranscriptionala ↔ reglare transcriptionala"
+    ],
+    null,
+    {
+     "id": "c:reglare posttranscriptionala ↔ reglare transcriptionala",
+     "element": "reglare transcripțională ↔ reglare posttranscripțională",
+     "tip": "capcana",
+     "sens": "Prima schimbă cât ARN este transcris. A doua schimbă prelucrarea, distribuția sau durata de viață a ARN-ului produs.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1148,
+     "sursa": "Bănescu 2015, pp. 41–43 (PDF 47–49) · banescu2015:c2:s6"
+    }
+   ],
+   [
+    [
+     "elemente",
+     "c:reglare posttranslationala ↔ reglare translationala"
+    ],
+    null,
+    {
+     "id": "c:reglare posttranslationala ↔ reglare translationala",
+     "element": "reglare translațională ↔ reglare posttranslațională",
+     "tip": "capcana",
+     "sens": "Prima schimbă câtă proteină se sintetizează din mesaj. Cea de-a doua intervine asupra polipeptidului deja sintetizat.",
+     "materie": "Genetică medicală",
+     "lot": "Genetică medicală#17",
+     "data": "2026-12-13",
+     "ordine": 1149,
+     "sursa": "Bănescu 2015, pp. 43–44 (PDF 49–50) · banescu2015:c2:s6"
+    }
+   ],
+   [
+    [
+     "loturi",
+     "Genetică medicală#17"
+    ],
+    null,
+    {
+     "materie": "Genetică medicală",
+     "nr": 17,
+     "data": "2026-12-13",
+     "creat": "2026-12-13T20:13:15",
+     "surse": "Bănescu 2015, cap. 2, pp. 19–44 (PDF 25–50)",
+     "presupune": ""
+    }
+   ]
+  ]
+ }
+}
