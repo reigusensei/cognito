@@ -197,3 +197,25 @@ Aceeași secvență de ADN poate fi citită sau redusă la tăcere prin metilare
 102. Sindromul Beckwith-Wiedemann
 103. Sindromul Angelman
 Sursa: Bănescu 2015, cap. 4, p. 67–82 (PDF 73–88). Ramura a adăugat-o Octopus pe 13.12, din titlurile capitolului; titlurile se pot preciza la predare, numerele nu se schimbă. Compensarea de doză și ipoteza Lyon rămân la modulul 33b.
+
+### 22. Variabilitatea genetică (104–113)
+Variabilitatea vine din recombinări, mutații și migrații; mutațiile se clasifică după locul, celula, efectul și cauza lor, iar celula are sisteme care repară leziunile ADN-ului.
+104. Sursele variabilității genetice: recombinările, mutațiile, migrațiile populaționale
+105. Recombinarea genetică: genomică, cromozomială și genică; caracteristicile recombinării cromozomiale
+106. Clasificarea mutațiilor: nucleare și mitocondriale; genice și cromozomiale; germinale și somatice (omogene, în mozaic); spontane și induse; după efectul fenotipic — memorare
+107. Mutațiile punctiforme: substituțiile (tranziții, transversii), inserțiile și delețiile; efectele: sinonime, cu sens greșit, nonsens, decalarea cadrului de lectură
+108. Mutațiile în secvențele de reglare și de matisare; consecințele funcționale ale mutațiilor (pierderea și câștigul de funcție)
+109. Polimorfismele ADN: SNP-urile și efectul lor după localizare (exon, intron, promotor)
+110. Factorii mutageni (fizici, chimici, biologici) și frecvența mutațiilor genice
+111. Mutațiile dinamice: expansiunea repetițiilor, anticipația; bolile prin mutații dinamice (Huntington, X fragil, Friedreich, distrofia miotonică) — memorare
+112. Migrațiile populaționale și variabilitatea
+113. Repararea ADN-ului nuclear: leziunile endogene și exogene; repararea prin excizia bazelor și a nucleotidelor, repararea rupturilor duble (recombinarea omoloagă, unirea neomoloagă a capetelor), tolerarea leziunilor; bolile prin defecte de reparare (xeroderma pigmentosum, ataxia telangiectazia)
+Sursa: Bănescu 2015, cap. 5, p. 84–121 (PDF 90–127). Ramura a adăugat-o Octopus pe 13.12, din titlurile capitolului; titlurile se pot preciza la predare, numerele nu se schimbă. Mutațiile cromozomiale rămân la modulele 54–58, repararea erorilor de împerechere (MMR) și sindromul Lynch la modulul 40, crossing over-ul la modulul 7, definiția și clasificarea generală a mutațiilor la modulul 50.
+
+### 23. Farmacogenetica (114–117)
+Răspunsul la medicamente depinde de variantele genelor enzimelor de metabolizare și ale țintelor; testarea farmacogenetică alege medicamentul și doza.
+114. Farmacogenetica și farmacogenomica: definițiile, scopul testării farmacogenetice
+115. Polimorfismele enzimelor de metabolizare: CYP2D6, CYP2C9 și VKORC1 (warfarina); metabolizatorii lenți și rapizi
+116. Răspunsurile anormale la medicamente determinate genetic: deficitul de G6PD, deficitul de pseudocolinesterază (miorelaxantele), hipertermia malignă (anestezicele), acetilarea lentă (izoniazida), porfiriile, hemocromatoza, hemofilia și aspirina — memorare
+117. Farmacogenomica în tratamentul cancerelor
+Sursa: Bănescu 2015, cap. 6, p. 125–132 (PDF 131–138). Ramura a adăugat-o Octopus pe 13.12, din titlurile și tabelele capitolului; titlurile se pot preciza la predare, numerele nu se schimbă.
