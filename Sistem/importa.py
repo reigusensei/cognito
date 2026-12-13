@@ -478,6 +478,28 @@ def cheie_distributie(con, itemi):
     return f"Chei după numărul de corecte ({n}), după poziție ({p})"
 
 
+def sectiuni_de_scris(con, sectiuni):
+    """Secțiunile capitolului care lipsesc din registru. O carte intrată în registru cu cuprinsul ei (Bănescu 2015,
+    sarcina 265) are deja capitolul și subcapitolele: producția le trimite cu același id, iar importul le păstrează
+    pe cele din registru. Sursa, părintele și paginile trebuie să fie aceleași; un titlu diferit doar se semnalează."""
+    noi = []
+    for s in sectiuni:
+        i = s.get("id")
+        r = con.execute("SELECT sursa, parinte, titlu, pagina_de, pagina_la FROM sectiuni WHERE id = ?",
+                        (i,)).fetchone() if isinstance(i, str) else None
+        if r is None:
+            noi.append(s)
+            continue
+        diferite = [k for k in ("sursa", "parinte", "pagina_de", "pagina_la") if s.get(k) != r[k]]
+        if diferite:
+            raise Eroare(f"Secțiunea {i} există în registru cu "
+                         + ", ".join(f"{k} = {json.dumps(r[k], ensure_ascii=False)}" for k in diferite)
+                         + "; trimite-o cu aceleași valori sau folosește alt id.")
+        if s.get("titlu") != r["titlu"]:
+            print(f"Avertisment: secțiunea {i} rămâne cu titlul din registru („{r['titlu']}”).")
+    return noi
+
+
 def pregateste_capitol(con, dosar, reg, date, d):
     obiect(d, "Capitol", ("materie", "surse", "sectiuni", "lot", "cerinte", "date", "grile", "profil", "texte"))
     materie = registru.text_cerut(d, "materie", "Capitol")
@@ -518,7 +540,7 @@ def pregateste_capitol(con, dosar, reg, date, d):
             raise Eroare(f"Textul {t.get('sursa')}, p. {t.get('pagina')} există deja în index.")
     if len({(t.get("sursa"), t.get("pagina")) for t in texte}) != len(texte):
         raise Eroare("Două texte din capitol au aceeași sursă și pagină.")
-    registru.importa(con, {"surse": randuri(d, "surse"), "sectiuni": sectiuni, "cerinte": cerinte,
+    registru.importa(con, {"surse": randuri(d, "surse"), "sectiuni": sectiuni_de_scris(con, sectiuni), "cerinte": cerinte,
                            "itemi": itemi, "profiluri": [profil], "texte": texte})
     p = profil["id"]
     for tabel, camp, lista in (("profil_cerinte", "cerinta", cerinte), ("profil_itemi", "item", itemi)):

@@ -1026,5 +1026,39 @@ class ProbeTexteCarte(Baza):
         self.assertEqual([], registru.verifica_tot(con))
 
 
+class ProbeSectiuniDinCuprins(Baza):
+    """Sarcina 265: o carte intră în registru cu cuprinsul, apoi producția trimite aceleași secțiuni."""
+    def setUp(self):
+        super().setUp()
+        self.dosar = baza_de_proba(self.tmp / "cognito", grile=1)
+
+    def test_sectiunea_identica_ramane_cea_din_registru(self):
+        sectiuni = [{"id": "s1:c1", "sursa": "s1", "titlu": "C1", "pagina_de": 1, "pagina_la": 10},
+                    {"id": "s1:c1:s1", "sursa": "s1", "parinte": "s1:c1", "titlu": "Alt titlu", "pagina_de": 1, "pagina_la": 5},
+                    {"id": "s1:c1:s2", "sursa": "s1", "parinte": "s1:c1", "titlu": "S2", "pagina_de": 6, "pagina_la": 10}]
+        with registru.Scriere(self.dosar) as con:
+            iesire = io.StringIO()
+            with contextlib.redirect_stdout(iesire):
+                noi = importa.sectiuni_de_scris(con, sectiuni)
+            self.assertEqual(["s1:c1:s2"], [s["id"] for s in noi])
+            registru.importa(con, {"sectiuni": noi})
+        self.assertIn("s1:c1:s1 rămâne cu titlul din registru („S1”)", iesire.getvalue())
+        con = registru.deschide(self.dosar)
+        self.assertEqual("S1", con.execute("SELECT titlu FROM sectiuni WHERE id = 's1:c1:s1'").fetchone()[0])
+        self.assertEqual([], registru.verifica_tot(con))
+
+    def test_paginile_sau_parintele_diferite_opresc_importul(self):
+        for schimbare in ({"pagina_la": 6}, {"parinte": None}, {"sursa": "s2"}):
+            s = {"id": "s1:c1:s1", "sursa": "s1", "parinte": "s1:c1", "titlu": "S1", "pagina_de": 1, "pagina_la": 5, **schimbare}
+            with self.subTest(schimbare=schimbare):
+                with self.assertRaisesRegex(registru.Eroare, "s1:c1:s1 există în registru cu " + next(iter(schimbare))):
+                    with registru.Scriere(self.dosar) as con:
+                        importa.sectiuni_de_scris(con, [s])
+
+    def test_pachetul_cere_aceleasi_valori(self):
+        import pregateste
+        self.assertIn("Secțiunile din registru", pregateste.reguli_suplimentare())
+
+
 if __name__ == "__main__":
     unittest.main()
