@@ -1,0 +1,92 @@
+[
+  {
+    "id": "banescu2015-c4-g01",
+    "de_ce": "Epigenetica studiază modificări care schimbă cât de activă este o genă fără să îi schimbe secvența ADN: metilarea citozinei din ADN și modificările chimice ale histonelor, proteinele pe care se înfășoară ADN-ul. Aceste semne sunt puse și scoase de enzime, a căror activitate poate fi influențată de factori din afara genei, de exemplu dietetici sau metabolici. Ele decid cât de compactă este cromatina și, prin aceasta, dacă gena poate fi transcrisă, iar modelul se poate păstra prin diviziunile celulare.",
+    "capcana": "Ereditar nu înseamnă definitiv: modelul se transmite celulelor fiice, dar poate fi șters sau refăcut, pentru că nu este scris în secvență. O schimbare a secvenței unui promotor este o mutație, nu o modificare epigenetică, chiar dacă și ea poate schimba expresia genei."
+  },
+  {
+    "id": "banescu2015-c4-g02",
+    "de_ce": "Histon-deacetilazele (HDAC) sunt enzimele care scot grupările acetil de pe histone, iar histon-acetiltransferazele (HAT) le pun. Dacă HDAC sunt blocate, histonele rămân acetilate: acetilarea le reduce sarcina pozitivă, ele țin mai slab de ADN-ul încărcat negativ și cromatina se relaxează. Factorii de transcripție ajung mai ușor la genă, deci transcripția tinde să crească.",
+    "capcana": "Compactarea este ce produc HDAC când lucrează, nu când sunt blocate. HDAC acționează asupra histonelor: nu metilează citozina din ADN (aceasta este treaba ADN-metiltransferazelor) și nu schimbă secvența promotorului."
+  },
+  {
+    "id": "banescu2015-c4-g03",
+    "de_ce": "Metilarea ADN-ului o fac ADN-metiltransferazele (DNMT), cu roluri împărțite. DNMT1 copiază după replicare modelul care există deja pe catena veche, iar DNMT3 pune grupări metil acolo unde nu exista un model de copiat, deci creează un model nou.",
+    "capcana": "DNMT1 păcălește pentru că metilează tot ADN-ul, dar ca să mențină un model, nu ca să producă unul nou. Histon-acetiltransferaza, histon-deacetilaza și histon-metiltransferaza lucrează asupra histonelor, nu asupra ADN-ului."
+  },
+  {
+    "id": "banescu2015-c4-g04",
+    "de_ce": "Modificările post-translaționale sunt grupări chimice adăugate pe histone după ce proteina a fost sintetizată; sunt de mai multe feluri și în multe poziții, deci greu de inventariat. Cartea pune rămânerea în urmă mai ales pe seama tehnicilor disponibile. Western blot, care identifică proteinele cu ajutorul anticorpilor și a fost mult timp metoda folosită, nu poate evidenția ușor un număr mare de modificări.",
+    "capcana": "Cauza este în limitele metodelor, nu în natura modificărilor: ele nu schimbă secvența ADN, deci nu se confundă cu mutațiile, iar H2A, H2B, H3 și H4 sunt tocmai histonele care se modifică. Metilarea ADN-ului are legătură cu histonele, cele două fiind interdependente."
+  },
+  {
+    "id": "banescu2015-c4-g05",
+    "de_ce": "La 46,XX, unul dintre cei doi cromozomi X este inactivat devreme în dezvoltare, la întâmplare în fiecare celulă, cel matern sau cel patern. Rămâne astfel un singur X activ, ca la bărbat, ceea ce se numește compensare de dozaj genic. Alegerea se păstrează în toate celulele somatice care descind din celula respectivă, de aceea inactivarea este numită ireversibilă.",
+    "capcana": "Cromozomul inactiv nu este complet mut: unele gene scapă inactivării, de exemplu cele din regiunea pseudoautozomală, care au o copie omoloagă pe Y. Transmiterea la celulele fiice nu este transmitere la copii: în celulele germinale feminine X-ul inactiv este reactivat, iar în zigot ambii X sunt activi."
+  },
+  {
+    "id": "banescu2015-c4-g09",
+    "de_ce": "Genomul matern și cel patern nu sunt echivalente din cauza amprentării, un marcaj epigenetic care face ca unele gene să se exprime numai de pe copia primită de la un anumit părinte. De aceea două seturi paterne nu pot înlocui un set matern și unul patern. Când un ovocit fără nucleu este fecundat și setul patern se dedublează, rezultă 2n cromozomi, toți paterni, și apare mola hidatiformă.",
+    "capcana": "Teratomul ovarian este situația-pereche, cu genom exclusiv matern, pe când aici originea este paternă. Numărul 2n nu ajunge pentru o dezvoltare normală, fiindcă lipsește expresia genelor care se exprimă numai de pe alela maternă."
+  },
+  {
+    "id": "banescu2015-c4-g11",
+    "de_ce": "La o genă amprentată este activă numai copia de la un anumit părinte, așa că pierderea sau defectul acelei copii produce boala. Asocierile se țin minte pe perechi: Prader–Willi și Angelman au aceeași regiune, 15q11-q13, dar gene diferite (SNRPN, respectiv UBE3A); Beckwith–Wiedemann și Silver–Russell au în comun regiunea 11p15.5 cu H19 și IGF2. Separat, Silver–Russell mai are 7p11.2 cu GRB10, iar pseudohipoparatiroidismul 1A ține de GNAS1, la 20q13.2.",
+    "capcana": "7p11.2 și GRB10 aparțin în tabel numai sindromului Silver–Russell. Faptul că cele două sindroame împart regiunea 11p15.5 nu face ca 7p11.2 să fie și a sindromului Beckwith–Wiedemann, care ține numai de 11p15.5 (H19, IGF2, KCNQ1OT1)."
+  },
+  {
+    "id": "banescu2015-c4-g12",
+    "de_ce": "O genă amprentată se exprimă monoalelic, adică de pe una singură dintre cele două copii, stabilită după părintele de la care provine. Marcajul ține de metilarea dinucleotidelor CpG (citozină urmată de guanină) din promotor, care depinde de originea maternă sau paternă. La unele gene, expresia de pe o singură alelă există numai în anumite țesuturi sau etape ale dezvoltării.",
+    "capcana": "Monoalelic nu înseamnă neapărat peste tot și permanent și nici mereu de pe alela maternă: la unele gene este activă cea maternă, la altele cea paternă (IGF2, de exemplu). ARN-ul antisens se transcrie de pe catena opusă, nu de pe aceeași, și are rol important în reglarea expresiei."
+  },
+  {
+    "id": "banescu2015-c4-g13",
+    "de_ce": "La replicare, catena veche își păstrează grupările metil, iar cea nouă este sintetizată fără ele. Metiltransferazele recunosc CpG metilate de pe matriță și metilează citozina din CpG aflat vizavi, pe catena nouă; unde matrița nu este metilată, nu adaugă nimic. Așa primesc celulele fiice același model ca celula mamă.",
+    "capcana": "Copierea este selectivă, deci nu se metilează toate CpG de pe catena nouă. Gruparea metil se pune pe citozină (poziția 5), nu pe guanina care îi urmează, și stă în marea incizură a dublului helix, unde proteinele o pot recunoaște, nu în cea mică."
+  },
+  {
+    "id": "banescu2015-c4-g14",
+    "de_ce": "Represia apare când ambele semne închid gena: ADN-ul este metilat, iar histonele pierd grupările acetil. Cele două sunt legate, pentru că ADN-ul metilat fixează proteine care modifică histonele. Fără grupări acetil, cromatina se compactează și gena este greu de transcris.",
+    "capcana": "Se verifică fiecare jumătate a perechii: acetilarea histonelor relaxează cromatina, iar hipometilarea ADN-ului favorizează și ea transcripția, deci o combinație care conține una dintre ele nu este mecanismul de represie. Fosforilarea histonelor împreună cu demetilarea ADN-ului nu este perechea indicată de carte."
+  },
+  {
+    "id": "banescu2015-c4-g15",
+    "de_ce": "Bisulfitul transformă citozina nemetilată în uracil, care după PCR se citește ca timină; 5-metilcitozina rezistă și se citește tot ca citozină. Comparând ACGTTCGA cu ATGTTCGA, citozina din primul CpG a devenit T, deci era nemetilată. Citozina din al doilea CpG a rămas C, deci era metilată.",
+    "capcana": "T-ul nu este o mutație: ADN-ul genomic din enunț are C în acel loc, iar schimbarea apare prin tratare și amplificare. Bisulfitul acționează și în dinucleotidele CpG, iar enzimele de restricție sensibile la metilare taie numai situsul nemetilat, deci metilarea l-ar fi protejat."
+  },
+  {
+    "id": "banescu2015-c4-g16",
+    "de_ce": "Genele supresoare tumorale frânează proliferarea, iar oncogenele o stimulează. Hipermetilarea, asociată cu dezacetilarea histonelor, compactează cromatina și oprește genele supresoare, de exemplu BRCA1 și APC, iar hipometilarea poate activa oncogene. Sunt afectate și gene amprentate: IGF2, exprimată normal numai de pe alela paternă, poate ajunge exprimată de pe ambele (pierderea amprentării).",
+    "capcana": "BRCA1 și APC sunt gene supresoare tumorale, nu oncogene: în cancer sunt oprite prin hipermetilare, nu activate prin hipometilare."
+  },
+  {
+    "id": "banescu2015-c4-g20",
+    "de_ce": "Scorul adună 1 punct pentru fiecare criteriu major și ½ punct pentru fiecare criteriu minor. Majore sunt aici hipotonia neonatală cu supt slab, dificultățile de alimentare, faciesul caracteristic (cu cel puțin 3 trăsături) și organele genitale hipoplazice, adică 4 puncte; minore sunt strabismul și mâinile mici, încă 1 punct. Pragul este de cel puțin 5 puncte până la 3 ani inclusiv și de cel puțin 8 peste 3 ani, deci totalul de 5 ajunge la 2 ani, dar nu ar ajunge la 5 ani.",
+    "capcana": "Strabismul și mâinile mici sunt criterii minore, de câte ½ punct, nu de 1. Pragul ridicat la durere este criteriu suplimentar și valorează 0 puncte, deși este trăsătură a sindromului."
+  },
+  {
+    "id": "banescu2015-c4-g21",
+    "de_ce": "În regiunea 15q11-q13, copia maternă este în mod normal metilată, iar genele legate de Prader–Willi, de exemplu SNRPN, se exprimă de pe cea paternă. În sindromul Prader–Willi lipsește contribuția paternă (prin deleție, prin disomie uniparentală maternă, adică ambii cromozomi 15 de la mamă, sau prin defect de amprentare), iar testul de metilare găsește numai modelul matern; de aceea prinde circa 90–99% din cazuri și este prima investigație. FISH și array CGH caută material genetic lipsă, deci pot găsi deleția, dar nu disomia, în care există două copii.",
+    "capcana": "Cariotipul vede numai modificări cromozomiale destul de mari, iar disomia și defectele de metilare nu schimbă aspectul cromozomilor, deci un cariotip normal nu exclude boala. În deleția paternă testul de metilare iese anormal, așa că un rezultat normal nu o poate confirma."
+  },
+  {
+    "id": "banescu2015-c4-g22",
+    "de_ce": "Tratamentul este simptomatic: acționează asupra urmărilor bolii, nu asupra cauzei genetice. Dieta și exercițiile începute devreme previn obezitatea favorizată de hiperfagie, hormonul de creștere îmbunătățește talia și masa musculară, iar osteoporoza, diabetul și celelalte boli asociate se tratează și ele.",
+    "capcana": "Faptul că se cunoaște mecanismul (lipsește expresia de pe cromozomul patern, iar copia maternă este oprită prin metilare) nu înseamnă că tratamentul îl repară: măsurile recomandate nu schimbă metilarea regiunii 15q11-q13."
+  },
+  {
+    "id": "banescu2015-c4-g24",
+    "de_ce": "Cel mai frecvent mecanism (50–60%) este hipometilarea KvDMR1, o regiune din gena KCNQ1OT1 care ține de centrul de amprentare 2 și a cărei metilare controlează genele vecine. Disomia uniparentală paternă, adesea în mozaic (10–20%), înseamnă că unele celule au ambele copii ale regiunii 11p15 de la tată, deci două alele IGF2 active și creștere excesivă. Atenție la p. 77: acoladele IC1 și IC2 din schemă contrazic textul de pe aceeași pagină, după care CDKN1C și KCNQ1OT1 țin de IC2, iar H19 și IGF2 de IC1.",
+    "capcana": "Procentul de 50–60% aparține hipometilării KvDMR1, nu hipermetilării H19DMR, care are doar 2–7%. Disomia din acest sindrom este paternă, nu maternă, pentru că două copii paterne dublează expresia IGF2. La mutațiile CDKN1C, 40% se referă la formele familiale autozomal dominante; din toate cazurile ele reprezintă doar 5–10%."
+  },
+  {
+    "id": "banescu2015-c4-g25",
+    "de_ce": "Cartea cere pentru diagnosticul clinic cel puțin 3 semne majore sau cel puțin 2 majore și 1 minor. Aici macroglosia este semn major, iar hemihiperplazia și hipoglicemia neonatală sunt minore, deci 1 major și 2 minore nu ajung; omfalocelul, fiind major, ar completa criteriile. Aceasta este regula pentru examen: consensul internațional din 2018 folosește un alt punctaj, după care macroglosia, hemihiperplazia și hipoglicemia tranzitorie ar susține deja diagnosticul clinic.",
+    "capcana": "Trei semne sugestive nu înseamnă criterii îndeplinite, pentru că contează câte sunt majore, iar hemihiperplazia, deși bătătoare la ochi, este în tabel la minore. Și cardiomegalia este minoră (majoră este visceromegalia), deci adăugarea ei nu completează diagnosticul."
+  },
+  {
+    "id": "banescu2015-c4-g28",
+    "de_ce": "Riscul de recurență depinde de felul în care a apărut defectul și de posibilitatea ca un părinte să îl transmită. Hipometilarea IC2 și disomia uniparentală apar sporadic, deci riscul pentru o nouă sarcină este scăzut, respectiv foarte scăzut. Mutația CDKN1C se transmite aproape exclusiv pe linie maternă: dacă mama este afectată, riscul este de 50% la fiecare sarcină.",
+    "capcana": "dup(11)(p15.5) nu este sporadică în tabelul cărții: are transmitere paternă și risc crescut. La hipermetilarea H19, riscul de 50% este valabil numai când există o deleție pe care o are mama; fără deleție este sporadică, cu risc scăzut."
+  }
+]
