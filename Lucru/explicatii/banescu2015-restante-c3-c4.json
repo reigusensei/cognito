@@ -1,0 +1,72 @@
+[
+  {
+    "id": "banescu2015-c3-g05",
+    "de_ce": "Termenii vechi grupau ADN-ul după cât de mult se repetă o secvență, iar cei actuali spun și cum sunt așezate copiile. ADN-ul moderat repetitiv (30%) corespunde repetițiilor dispersate: ele apar prin transpoziție, adică prin inserarea de copii ale unei secvențe în alte locuri din genom, de aceea sunt răspândite. ADN-ul înalt repetitiv (10%) corespunde repetițiilor în tandem, adică unor copii așezate una după alta. ADN-ul nerepetitiv (60%) corespunde secvențelor unice sau cu număr mic de copii.",
+    "capcana": "Cele două feluri de repetiții se încurcă ușor între ele: cele dispersate țin de ADN-ul moderat repetitiv, cele în tandem de cel înalt repetitiv. Se încurcă și procentele, care în ordinea nerepetitiv, moderat, înalt repetitiv scad: 60%, 30%, 10%; deci 10% nu este al ADN-ului nerepetitiv, iar 30% nu este al celui înalt repetitiv."
+  },
+  {
+    "id": "banescu2015-c3-g32",
+    "de_ce": "ADN-ul mitocondrial (ADNmt) se află în mitocondriile din citoplasmă, iar după fecundare citoplasma zigotului provine din ovul. De aceea mama cu mutația o dă tuturor copiilor, băieți și fete. La generația următoare o transmit mai departe numai fetele: copiii fiicei o primesc, copiii fiului nu. Cartea spune „toți copiii”; în literatură, cantitatea de ADNmt mutant primită poate diferi mult de la un copil la altul, deci și gravitatea bolii.",
+    "capcana": "A primi mutația și a o transmite sunt lucruri diferite: fiul o primește de la mamă, dar nu o dă copiilor lui, așa că nu doar fiica o moștenește. Explicația nu este că spermatozoidul n-ar avea mitocondrii: are, dar în mod normal ele nu se păstrează în zigot."
+  },
+  {
+    "id": "banescu2015-c4-g06",
+    "de_ce": "Gena XIST, din Xq13, produce un ARN care nu se traduce în proteină, ci învelește chiar cromozomul X de pe care provine; acesta este semnalul prin care cromatina lui își schimbă conformația și genele nu se mai exprimă. De aceea XIST este exprimată numai de cromozomul X inactiv. Ciclul se reia în fiecare generație: în zigot ambii cromozomi X sunt activi, apoi în fiecare celulă se inactivează la întâmplare unul, matern sau patern, iar în celulele germinale feminine X-ul inactiv este reactivat.",
+    "capcana": "O genă care „inactivează” pare că ar trebui să lucreze de pe cromozomul activ, dar ARN-ul XIST acționează asupra cromozomului care îl produce. Inactivarea se păstrează de la o celulă la celulele ei fiice, însă nu trece la descendenți, iar zigotul nu pornește cu un X deja inactiv."
+  },
+  {
+    "id": "banescu2015-c4-g07",
+    "de_ce": "Regiunea pseudoautozomală este o secvență de circa 2,6 Mb (milioane de perechi de baze) de pe brațul scurt al cromozomului X, care are o secvență similară pe brațul scurt al cromozomului Y. Genele ei scapă inactivării, astfel că ambele sexe au câte două copii active: femeile pe cei doi X, bărbații pe X și pe Y. Fiindcă există în două copii la ambele sexe, se transmit ca genele de pe autozomi (cromozomii nesexuali), de unde și numele.",
+    "capcana": "Regulile obișnuite ale cromozomului X (inactivare la femei, o singură copie la bărbați, transmitere legată de X) nu se aplică aici. Regiunea descrisă de carte este pe brațul scurt, nu lângă XIST, care se află pe brațul lung; literatura descrie și o a doua regiune, mai mică, la capătul brațului lung, dar nici ea lângă XIST."
+  },
+  {
+    "id": "banescu2015-c4-g08",
+    "de_ce": "Amprentarea genomică înseamnă că, la anumite gene, se exprimă doar una dintre cele două alele, care este aleasă după părintele de la care provine. Este un fenomen epigenetic: schimbă expresia genei fără să schimbe secvența ADN. Marcajul (de exemplu metilarea ADN) se copiază la diviziunea celulară, deci se păstrează în celulele fiice, dar poate fi șters și pus din nou cu fiecare generație.",
+    "capcana": "Faptul că fiecare om are diferențe între componentele materne și paterne ale genomului nu înseamnă că majoritatea genelor sunt amprentate: la majoritatea se exprimă ambele alele. „Persistă la diviziune” și „reversibilă” nu se contrazic, pentru că prima privește celulele aceluiași organism, iar a doua trecerea de la o generație la alta."
+  },
+  {
+    "id": "banescu2015-c4-g10",
+    "de_ce": "Disomia uniparentală (UPD) înseamnă că într-o pereche sunt doi cromozomi, ca în mod normal, dar amândoi vin de la același părinte. Poate apărea când un număr greșit de cromozomi este corectat: numărul revine la normal, însă perechea rămasă poate să nu mai conțină câte unul de la fiecare părinte.",
+    "capcana": "Trisomia și monosomia descriu un număr greșit (un cromozom în plus, respectiv unul lipsă). Amprentarea și pierderea amprentării descriu felul în care se exprimă alelele, nu de la cine provin cromozomii; UPD poate duce la boală tocmai la genele amprentate, dar nu este același lucru cu amprentarea."
+  },
+  {
+    "id": "banescu2015-c4-g17",
+    "de_ce": "IGF2, gena unui factor de creștere, se exprimă în mod normal numai de pe alela paternă, deci monoalelic. Dacă un defect de metilare (un marcaj chimic pe ADN care controlează expresia) activează și alela maternă, expresia devine bialelică: aceasta este pierderea amprentării, iar produsul IGF2 crește fără ca secvența genei să se schimbe. Același exces de factor de creștere explică macrosomia (creșterea exagerată) din sindromul Beckwith–Wiedemann.",
+    "capcana": "Nu este o mutație, pentru că secvența codantă rămâne aceeași. Hipermetilarea care inactivează gene supresoare tumorale (BRCA1, APC) este și ea un defect epigenetic întâlnit în cancer, dar are efect opus: o genă care trebuia să lucreze este oprită, pe când aici pornește o alelă care trebuia să tacă."
+  },
+  {
+    "id": "banescu2015-c4-g18",
+    "de_ce": "În regiunea 15q11-q13 unele gene se exprimă numai de pe cromozomul patern, cel matern fiind represat prin metilare. Sindromul Prader–Willi apare când această contribuție paternă lipsește: prin deleția regiunii de pe cromozomul patern (circa 70% din cazuri), prin disomie uniparentală maternă, adică ambii cromozomi 15 de la mamă (circa 25%), sau prin defecte ale centrului de amprentare, zona care comandă marcajul parental (1–2%).",
+    "capcana": "Regula este „lipsește partea paternă”: la deleție cuvântul potrivit este „paternă”, iar la disomia uniparentală „maternă”. Combinația inversă (deleție maternă, disomie paternă) corespunde sindromului Angelman, iar 3–5% este frecvența defectelor de centru de amprentare tot din Angelman."
+  },
+  {
+    "id": "banescu2015-c4-g19",
+    "de_ce": "Tabloul sindromului Prader–Willi se schimbă cu vârsta. La nou-născut și sugar domină hipotonia (tonus muscular scăzut) și dificultățile de alimentare, uneori atât de mari încât e nevoie de alimentare enterală (prin sondă, direct în tubul digestiv). Mai târziu, adesea pe la 1–3 ani, apare treptat obezitatea, prin hiperfagie (mâncat excesiv) de cauză hipotalamică: lipsește senzația de sațietate.",
+    "capcana": "Obezitatea este semnul cel mai cunoscut, dar la naștere nu există: copilul începe cu greutăți de alimentare. Hipogonadismul se vede încă de la naștere prin hipoplazia (dezvoltarea redusă a) organelor genitale, nu apare abia la adult. Retardul mintal este ușor sau moderat; cel sever, cu absența vorbirii, ține de sindromul Angelman."
+  },
+  {
+    "id": "banescu2015-c4-g23",
+    "de_ce": "În 11p15 sunt două centre de amprentare, adică două zone de ADN care comandă expresia în funcție de părinte, fiecare pentru grupul ei de gene. Centrul 1 (IC1) controlează IGF2 și H19, iar centrul 2 (IC2) controlează CDKN1C, KCNQ1 și KCNQ1OT1. La IC2 se țin minte împreună cele două nume care încep cu KCNQ1, plus CDKN1C.",
+    "capcana": "IGF2 și H19 sunt tot în 11p15, dar țin de IC1. SNRPN, necdina și UBE3A sunt în 15q11-q13 (regiunea sindroamelor Prader–Willi și Angelman), iar GRB10, de pe cromozomul 7, este asociată cu sindromul Silver–Russell."
+  },
+  {
+    "id": "banescu2015-c4-g26",
+    "de_ce": "La ambele centre de amprentare din 11p15, cromozomul matern și cel patern au modele de metilare diferite. Când la amândouă centrele apare modelul patern (H19 hipermetilat și KvDMR1 hipometilat), explicația este disomia uniparentală paternă: în acele celule ambele copii ale regiunii sunt de tip patern, iar prezența doar într-o parte din celule se numește mozaicism. Ea se asociază cu hemihiperplazie (creștere mai mare a unei jumătăți de corp), visceromegalie (organe mărite) și risc crescut de tumori solide, de aceea se fac ecografie abdominală și dozare de AFP (alfa-fetoproteină, marker tumoral). Fiind sporadică (apărută întâmplător, nu moștenită), riscul ca un frate să aibă boala este foarte scăzut.",
+    "capcana": "O mutație CDKN1C nu schimbă metilarea, iar după carte nu se asociază cu hemihiperplazie. Riscul de recurență de 50% aparține situațiilor transmise de mamă (mutația CDKN1C sau hipermetilarea H19 cu deleție), nu disomiei uniparentale."
+  },
+  {
+    "id": "banescu2015-c4-g27",
+    "de_ce": "Cariotipul vede doar modificările mari ale cromozomilor, iar în sindromul Beckwith–Wiedemann translocațiile sau inversiile din 11p15 apar doar în 1–2% din cazuri. Defectele de metilare se caută cu MS-MLPA, o tehnică ce măsoară metilarea ADN, iar din profilul obținut se recunoaște și disomia uniparentală. Urmărirea vizează două riscuri: hipoglicemia la nou-născut, care poate da convulsii și leziuni cerebrale, și neoplaziile, căutate prin examen clinic, ecografie abdominală și dozare de AFP (alfa-fetoproteină).",
+    "capcana": "Un cariotip normal nu exclude sindromul: cele mai multe cazuri au defecte de metilare, disomie uniparentală sau mutații, care nu se văd pe cariotip."
+  },
+  {
+    "id": "banescu2015-c4-g29",
+    "de_ce": "Sindromul Angelman apare când lipsește contribuția maternă din regiunea 15q11-q13, unde se află gena UBE3A. Calea cea mai frecventă este deleția regiunii de pe cromozomul matern (65–75% din cazuri); urmează mutațiile UBE3A (10–11%), iar defectele centrului de amprentare (3–5%) și disomia uniparentală paternă (3–7%) sunt mai rare.",
+    "capcana": "Angelman și Prader–Willi privesc aceeași regiune, dar în oglindă: în Angelman lipsește partea maternă, în Prader–Willi cea paternă. Deleția paternă și disomia uniparentală maternă sunt, de aceea, mecanismele sindromului Prader–Willi."
+  },
+  {
+    "id": "banescu2015-c4-g30",
+    "de_ce": "Sindromul Angelman are un tablou mai ales neurologic și de comportament: retard mintal sever, absența vorbirii, mers ataxic (nesigur, necoordonat), convulsii, microcefalie (cap mic), crize de râs și comportament hiperkinetic (agitație motorie permanentă). Convulsiile apar în tabelul cărții atât la copilul mic, cât și la copilul mare și adult. În limbaj, copilul înțelege mai mult decât poate exprima: limbajul receptiv (înțelegerea) este mai dezvoltat decât cel expresiv (vorbirea și exprimarea).",
+    "capcana": "Raportul dintre cele două feluri de limbaj se inversează ușor: deficitul mare este la exprimare, nu la înțelegere."
+  }
+]
