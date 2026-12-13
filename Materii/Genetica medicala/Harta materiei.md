@@ -172,3 +172,16 @@ Informația din genă ajunge proteină în doi pași, transcripția și transla�
 85. Reglarea expresiei: transcripțională, factorii de transcripție, excluzia alelică
 86. Reglarea posttranscripțională, translațională și posttranslațională
 Sursa: Bănescu 2015, cap. 2, p. 25–44 (PDF 31–50). Ramura a adăugat-o Octopus pe 13.12, din cuprinsul capitolului, ca datele capitolului să aibă modulele lor; s1–s2 (gena, structura ei) cad pe modulele 41–45.
+
+### 20. Genomul uman (87–95)
+Genomul nuclear e alcătuit în mică parte din gene și în cea mai mare parte din secvențe necodante și repetitive; genomul mitocondrial e mic, circular, dens în gene și se transmite doar pe linie maternă.
+87. Genomul nuclear: alcătuirea
+88. Genele care codifică proteine și secvențele necodante ale ADN-ului genic
+89. Genele ARN
+90. Duplicațiile segmentare
+91. Repetițiile în tandem
+92. Repetițiile dispersate: SINE (Alu), LINE, transpozonii ADN
+93. Genomul mitocondrial și comparația cu genomul nuclear
+94. Transmiterea mutațiilor ADN-ului mitocondrial
+95. Bolile produse prin mutații ale ADN-ului mitocondrial — memorare
+Sursa: Bănescu 2015, cap. 3, p. 47–64 (PDF 53–70). Ramura a adăugat-o Octopus pe 13.12, din titlurile capitolului; titlurile se pot preciza la predare, numerele nu se schimbă. Proiectul Genomului Uman rămâne la modulul 49.
