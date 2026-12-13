@@ -870,6 +870,24 @@ def scrie_item(con, o, corectare=False):
     return i
 
 
+def chei_evaluare_egale(a, b):
+    if not isinstance(a, str) or not isinstance(b, str):
+        return False
+
+    def forma(cheie):
+        continut = decodifica_json(cheie, "Cheia evaluării")
+        if isinstance(continut, dict) and isinstance(continut.get("variante"), str):
+            # În funcție de versiunea SQLite, vederea poate include lista ca text JSON.
+            continut["variante"] = decodifica_json(continut["variante"], "Variantele din cheie")
+        # Păstrează ordinea și numărul variantelor, precum și tipurile valorilor (de ex. 1 și true).
+        return json.dumps(continut, sort_keys=True)
+
+    try:
+        return forma(a) == forma(b)
+    except (Eroare, RecursionError):
+        return False
+
+
 def revizie_item(con, i, revizie_veche, motiv=None):
     """Un item nou primește revizia 1. La o corectare, dacă s-a schimbat cheia evaluării (itemi_cheie), item primește
     revizia următoare: id-ul și încercările vechi rămân, starea (verificat o dată, confirmat) pornește de la zero."""
@@ -878,7 +896,7 @@ def revizie_item(con, i, revizie_veche, motiv=None):
         con.execute("INSERT INTO item_revizii (item, revizie, cheie, creat, motiv) VALUES (?, 1, ?, ?, 'revizia inițială')", (i, cheie, acum()))
         return 1
     r = con.execute("SELECT cheie FROM item_revizii WHERE item = ? AND revizie = ?", (i, revizie_veche)).fetchone()
-    if r is not None and r[0] == cheie:
+    if r is not None and chei_evaluare_egale(r[0], cheie):
         return revizie_veche
     noua = revizie_veche + 1
     con.execute("INSERT INTO item_revizii (item, revizie, cheie, creat, motiv) VALUES (?, ?, ?, ?, ?)",
@@ -1093,7 +1111,7 @@ def verifica_tot(con):
                          "LEFT JOIN item_revizii r ON r.item = i.id AND r.revizie = i.revizie"):
         if r["cheie_rev"] is None:
             e.append(f"itemul {r['id']}: revizia {r['revizie']} lipsește din item_revizii")
-        elif r["cheie_rev"] != r["cheie"]:
+        elif not chei_evaluare_egale(r["cheie_rev"], r["cheie"]):
             e.append(f"itemul {r['id']}: cheia s-a schimbat fără o revizie nouă (corectează itemul cu registru.py)")
     for r in con.execute("SELECT x.id, x.revizie, i.revizie AS curenta FROM incercari x JOIN itemi i ON i.id = x.item WHERE x.revizie > i.revizie"):
         e.append(f"încercarea {r['id']}: revizia {r['revizie']} e după revizia curentă a itemului ({r['curenta']})")
@@ -1271,17 +1289,21 @@ def citeste_json(fisier):
         t = sys.stdin.read() if fisier == "-" else Path(fisier).expanduser().read_text(encoding="utf-8")
     except OSError as e:
         raise Eroare(f"Nu pot citi {fisier}: {e}")
+    return decodifica_json(t, fisier)
+
+
+def decodifica_json(t, sursa):
     def obiect(perechi):
         rezultat = {}
         for cheie, valoare in perechi:
             if cheie in rezultat:
-                raise Eroare(f"{fisier}: câmpul {cheie!r} apare de două ori în același obiect.")
+                raise Eroare(f"{sursa}: câmpul {cheie!r} apare de două ori în același obiect.")
             rezultat[cheie] = valoare
         return rezultat
     try:
         return json.loads(t, object_pairs_hook=obiect)
     except json.JSONDecodeError as e:
-        raise Eroare(f"{fisier} nu e JSON valid: {e}")
+        raise Eroare(f"{sursa} nu e JSON valid: {e}")
 
 
 def lista_de(x):

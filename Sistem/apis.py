@@ -231,6 +231,9 @@ def scrie_json_sigur(dosar, cale, valoare):
     """Scrie un JSON din Sistem/ sub lacătul comun, după copia de siguranță, doar dacă fișierul e cel citit."""
     cale = Path(cale)
     with lacat_sistem(dosar):
+        # Un import pe copii poate avea deja fișiere publicate și aștepta recuperarea.
+        if any((Path(dosar) / "Sistem" / ".copii").glob("import-copie-*/in_curs")):
+            sys.exit("EROARE: există un import întrerupt. Rulează întâi importa.py --recupereaza.")
         cheie = cale.resolve()
         if cheie in _CITIT:
             acum = cale.read_bytes() if cale.is_file() else None

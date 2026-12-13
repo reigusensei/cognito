@@ -112,6 +112,9 @@ def pendinte(sistem):
 
 def rezolva(con, sistem, jurnal):
     copie = jurnal.parent
+    if copie.name.startswith("import-copie-"):
+        from import_copie import rezolva_fisiere
+        return rezolva_fisiere(con, sistem, jurnal)
     rand = con.execute("SELECT valoare FROM meta WHERE cheie = ?", (MARCA,)).fetchone()
     confirmat = bool(rand and rand[0] == copie.name)
     inlocuiri = []

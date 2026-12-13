@@ -5,6 +5,7 @@ import argparse
 from collections import Counter, defaultdict
 from contextlib import closing
 import csv
+import os
 from pathlib import Path
 import re
 import shlex
@@ -431,8 +432,29 @@ def reguli_suplimentare():
     ])
 
 
+# Sarcina 179: Echipa/ a dirijorului, când stă în atelier (o pune dirijorul în mediu), și marcajul lăsat în
+# Cognito/Echipa la mutare (primul rând: calea Echipa/ din atelier). Aceleași nume ca în Echipa/dirijor.py.
+VAR_ECHIPA = "COGNITO_ECHIPA"
+MARCAJ_MUTARE = "MUTAT_IN_ATELIER.md"
+
+
+def dosar_echipa(dosar):
+    """Echipa/ din care se ia fișa de import: COGNITO_ECHIPA (pusă de dirijor), altfel ținta marcajului de mutare
+    din Cognito/Echipa, altfel Cognito/Echipa."""
+    if os.environ.get(VAR_ECHIPA):
+        return Path(os.environ[VAR_ECHIPA]).expanduser()
+    echipa = Path(dosar) / "Echipa"
+    marcaj = echipa / MARCAJ_MUTARE
+    if marcaj.is_file():
+        tinta = Path(marcaj.read_text(encoding="utf-8").partition("\n")[0].strip()).expanduser()
+        if not tinta.is_absolute():
+            raise registru.Eroare(f"Marcajul {marcaj} nu începe cu calea absolută a Echipa/ din atelier.")
+        return tinta
+    return echipa
+
+
 def scrie_pachet(dosar, args, sursa, intervale_pag, mod, antet, context, pagini, semnale):
-    fisa = (dosar / "Echipa/Import/FISA.md").read_text(encoding="utf-8").rstrip()
+    fisa = (dosar_echipa(dosar) / "Import/FISA.md").read_text(encoding="utf-8").rstrip()
     nume_tyto, text_ranguri = criterii_ranguri(dosar)
     lucru = dosar / "Lucru"
     final = lucru / f"{sursa['id']}-p{formateaza_pagini_dosar(intervale_pag)}"

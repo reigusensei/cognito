@@ -43,6 +43,7 @@ import random
 import re
 import socket
 import sys
+import threading
 import time
 import unicodedata
 from pathlib import Path
@@ -589,7 +590,7 @@ def _scoate_lacat_parasit(lacat, text):
 
 
 @contextlib.contextmanager
-def lacat_lexic(dosar):
+def lacat_lexic(dosar, *, reinnoieste=False):
     lacat = cale_lexic(dosar).with_name("lexic.json.lock")
     text = json.dumps({"pid": os.getpid(), "host": socket.gethostname(), "cine": "tyto.py",
                        "moment": _dt.datetime.now().isoformat(timespec="seconds")})
@@ -607,12 +608,29 @@ def lacat_lexic(dosar):
                          f"{LACAT_ASTEPTARE_S} secunde. Nu am scris nimic; încearcă din nou.")
             time.sleep(0.04 + random.random() * 0.04)
             continue
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            f.write(text)
         break
+    oprire = threading.Event() if reinnoieste else None
+    fir = None
+
+    def reinnoire():
+        while not oprire.wait(LACAT_VECHI_S / 4):
+            try:
+                os.utime(fd, None)
+            except OSError:
+                return
+
     try:
+        os.write(fd, text.encode("utf-8"))
+        if oprire is not None:
+            # Importul mixt poate aștepta discul. Reînnoim doar inode-ul lacătului nostru.
+            fir = threading.Thread(target=reinnoire, daemon=True)
+            fir.start()
         yield
     finally:
+        if fir is not None:
+            oprire.set()
+            fir.join()
+        os.close(fd)
         try:
             if lacat.read_text(encoding="utf-8") == text:   # doar lacătul nostru
                 os.unlink(lacat)
