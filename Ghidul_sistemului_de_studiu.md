@@ -87,7 +87,7 @@ Materialele de curs nu intră în proiect: le atașezi în chatul în care le lu
 Cognito/
 ├── Ghidul_sistemului_de_studiu.pdf (+ .md)
 ├── Protocoale/   Nucleu, Apis, Corvus, Tyto, Principii_invatare, Octopus_instructiuni, Changelog_sistem.md
-├── Echipa/       Stare.md, De_facut.md, Jurnal.md (între asistenți), Coada/
+├── ~/Desktop/Medicina/Atelier/Echipa/       Stare.md, De_facut.md, Jurnal.md (între asistenți), Coada/
 ├── Harta/        Harta_cunoasterii.md (jurnalul), Harta_consolidata.md
 ├── Materii/
 │   └── Genetica medicala/        ← un folder pe materie, cu trei fișiere
@@ -110,15 +110,15 @@ Cognito/
 **Coada și legătura MCP.** Coada și panoul de control (`http://127.0.0.1:8747/`) pornesc împreună, din folderul Cognito:
 
 ```
-python3 Echipa/dirijor.py porneste
+COGNITO_ROOT="$HOME/Desktop/Medicina/Cognito" python3 ~/Desktop/Medicina/Atelier/Echipa/dirijor.py porneste
 ```
 
-Dacă vrei doar să pornești panoul și să-i vezi adresa, rulezi `python3 Echipa/dirijor.py panou`.
+Dacă vrei doar să pornești panoul și să-i vezi adresa, rulezi `COGNITO_ROOT="$HOME/Desktop/Medicina/Cognito" python3 ~/Desktop/Medicina/Atelier/Echipa/dirijor.py panou`.
 
 Ca asistenții să poată vedea starea cozii, să pregătească ciorne și să acționeze cu acordul tău, legi MCP Cognito o singură dată (merge doar din aplicațiile de pe Mac, nu din browser):
 
-- **Claude Code:** `claude mcp add -s user cognito -e PATH=/opt/homebrew/bin:/Users/andrei/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin -- /usr/bin/python3 /Users/andrei/Desktop/Medicina/Cognito/Echipa/mcp_cognito.py`
-- **Claude Desktop** (prin puntea locală, după ce panoul e pornit): `/usr/bin/python3 ~/.cognito/punte_mcp.py --leaga`, apoi închizi complet Claude Desktop (`⌘Q`) și îl redeschizi. Copia configurării de dinainte se păstrează automat.
+- **Claude Code:** `claude mcp add -s user cognito -e COGNITO_ROOT=/Users/andrei/Desktop/Medicina/Cognito -e PATH=/opt/homebrew/bin:/Users/andrei/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin -- /usr/bin/python3 /Users/andrei/Desktop/Medicina/Atelier/Echipa/mcp_cognito.py`
+- **Claude Desktop** (prin puntea locală, după ce panoul e pornit): `/usr/bin/python3 ~/.cognito-6159b908f8b7a7c6/punte_mcp.py --leaga`, apoi închizi complet Claude Desktop (`⌘Q`) și îl redeschizi. Copia configurării de dinainte se păstrează automat.
 
 **O copie de siguranță** a folderului Cognito o faci din când în când, în alt loc de pe calculator: harta e singura memorie a sistemului. Scripturile folosesc mereu harta din folderul în care stau, nu copia.
 
@@ -220,7 +220,7 @@ Rangul spune ce cere întrebarea; profilul de surse (cărțile, edițiile, pagin
 
 Nu trebuie să copiezi texte de la un asistent la altul. Dacă doi asistenți nu sunt de acord, primești ambele argumente și decizi tu. O grilă o verifică orb un model de la alt furnizor decât producătorul: dacă cheile se potrivesc și nu sunt semne de format sau de pagină, intră singură la verificate; altfel intră la arbitraj. Poți rula și comparații între verificatori pe un capitol deja verificat, fără să atingi datele, ca să vezi cât de exact și cât de scump lucrează fiecare.
 
-**Cum ceri o lucrare.** O spui o singură dată lui Octopus, în chat. El pregătește fișierul lucrării: ce stă în `Echipa/Coada/` pornește singur cât timp coada e pornită, iar ce stă în `Echipa/Coada/ciorne/` așteaptă să-i dai tu drumul. Poți porni o ciornă din panou sau dându-i acordul lui Octopus prin legătura MCP. Prin MCP (în Claude Code și, prin puntea locală, în Claude Desktop), asistenții pot citi starea, pot scrie ciorne și pot chema aceleași acțiuni ca butoanele din panou, mereu cu acordul tău.
+**Cum ceri o lucrare.** O spui o singură dată lui Octopus, în chat. El pregătește fișierul lucrării: ce stă în `~/Desktop/Medicina/Atelier/Echipa/Coada/` pornește singur cât timp coada e pornită, iar ce stă în `~/Desktop/Medicina/Atelier/Echipa/Coada/ciorne/` așteaptă să-i dai tu drumul. Poți porni o ciornă din panou sau dându-i acordul lui Octopus prin legătura MCP. Prin MCP (în Claude Code și, prin puntea locală, în Claude Desktop), asistenții pot citi starea, pot scrie ciorne și pot chema aceleași acțiuni ca butoanele din panou, mereu cu acordul tău.
 
 Agenții diferiți lucrează în paralel, câte o lucrare odată pentru fiecare. Lucrările care scriu în date trec una câte una; după fiecare scriere, coada verifică baza și, dacă găsește o problemă, se oprește singură și păstrează copiile automate. Când o lucrare schimbă aplicația, tot coada o construiește, o instalează (după ce închizi Tyto și Tyto nou), salvează schimbările în Git și rulează probele cu capturi.
 
@@ -232,7 +232,7 @@ Agenții diferiți lucrează în paralel, câte o lucrare odată pentru fiecare.
 - **De făcut de tine:** lucrările care așteaptă un pas sau o decizie de la tine. Când nu e nimic, scrie „Nimic. Coada merge singură.” Pentru fiecare lucru nou primești o notificare pe Mac.
 - **Agenții:** ce face fiecare acum și cota lui pe sesiune și pe săptămână (citită prin CodexBar, cu ora resetării). Sub ei apare, când există evidență, rândul cu cifrele RTK din coadă (câte comenzi au trecut prin filtru și câți tokeni au fost scutiți).
 - **Coada:** ce rulează, ce urmează și **Ciorne**, unde fiecare ciornă are butonul **Pornește** (o mută în coadă și îi dă drumul când îi vine rândul).
-- **Ultimele lucrări, pe scurt:** fiecare lucrare terminată lasă cel mult două propoziții pe înțelesul tău, despre ce s-a schimbat și dacă ai ceva de făcut (aceleași rânduri apar și în `Echipa/Stare.md`).
+- **Ultimele lucrări, pe scurt:** fiecare lucrare terminată lasă cel mult două propoziții pe înțelesul tău, despre ce s-a schimbat și dacă ai ceva de făcut (aceleași rânduri apar și în `~/Desktop/Medicina/Atelier/Echipa/Stare.md`).
 
 **Cardurile de la „De făcut de tine”.** Fiecare card explică situația pe scurt și are dedesubt **Detalii**, dacă vrei să vezi fișierele sau mesajul tehnic:
 
@@ -247,9 +247,9 @@ Agenții diferiți lucrează în paralel, câte o lucrare odată pentru fiecare.
 
 **Ce nu trebuie făcut cu mâna.**
 
-- Nu șterge și nu edita fișierele din `Echipa/Coada/stare/` și nici fișierele de date din `Sistem/`.
-- Nu muta fișiere direct în `Echipa/Coada/` dacă nu vrei să pornească imediat; pentru pregătire există `Echipa/Coada/ciorne/`.
-- Nu edita `Echipa/Stare.md` — îl rescrie singură coada.
+- Nu șterge și nu edita fișierele din `~/Desktop/Medicina/Atelier/Echipa/Coada/stare/` și nici fișierele de date din `Sistem/`.
+- Nu muta fișiere direct în `~/Desktop/Medicina/Atelier/Echipa/Coada/` dacă nu vrei să pornească imediat; pentru pregătire există `~/Desktop/Medicina/Atelier/Echipa/Coada/ciorne/`.
+- Nu edita `~/Desktop/Medicina/Atelier/Echipa/Stare.md` — îl rescrie singură coada.
 - Nu lăsa Tyto sau Tyto nou deschise când o lucrare trebuie să scrie în date sau să instaleze aplicația.
 
 **Biblioteca.** Cărțile și cursurile stau în `Biblioteca/`, lângă folderul Cognito, organizate cum vrei tu (acum `Biblioteca/Anul II/[materie]/`); asistentul găsește materia după nume. Atunci nu mai atașezi nimic: în comandă numești sursa și partea, de exemplu `Corvus: Genetică medicală, cartea Pașcanu, p. 31–40`. Paginile sunt cele tipărite în carte; pagina din PDF o găsește asistentul. Cărțile scanate merită trecute prin OCR (de exemplu PDF24, cu limba română, rezultatul fiind un PDF cu text căutabil), ca asistentul să poată căuta în ele; cifrele și tabelele le verifică totuși pe imaginea paginii. Dacă folderul nu e conectat în chat, asistentul îți cere întâi acces. De acum, fiecare termen și fiecare dată nouă rețin cartea și pagina din care vin. Dacă sunt două surse sau două ediții și nu e clar care, asistentul te întreabă. Lucrul rămâne pe capitole sau pe pagini; tematica decide ce intră, iar datele de examen urmează cursul.

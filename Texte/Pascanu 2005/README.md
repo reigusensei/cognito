@@ -14,7 +14,7 @@ Textele disponibile provin din stratul **PDF24 Tools - OCR** al PDF-ului. `Semna
 
 ## Rulare locală cu Apple Vision
 
-Programul [ocr_pascanu.m](../../Echipa/Import/ocr_pascanu.m) decupează jumătatea paginii, cere recunoaștere în română și engleză și semnalează cifrele, formulele și rândurile cu încredere sub 0,80. Vision a eșuat în mediul de execuție înainte de prima pagină. Proba în modul rapid a indicat eroarea CoreVideo `-6662` la alocarea unui buffer de imagine. Tabelul consemnează verificarea vizuală a PDF24. Comparația Vision–PDF24 rămâne de făcut după o rulare Vision reușită.
+Programul [ocr_pascanu.m](../../../Atelier/Echipa/Import/ocr_pascanu.m) decupează jumătatea paginii, cere recunoaștere în română și engleză și semnalează cifrele, formulele și rândurile cu încredere sub 0,80. Vision a eșuat în mediul de execuție înainte de prima pagină. Proba în modul rapid a indicat eroarea CoreVideo `-6662` la alocarea unui buffer de imagine. Tabelul consemnează verificarea vizuală a PDF24. Comparația Vision–PDF24 rămâne de făcut după o rulare Vision reușită.
 
 De la rădăcina Cognito, folosește un folder gol pentru rezultatele Vision.
 
@@ -23,7 +23,7 @@ lucru_ocr=$(mktemp -d)
 mkdir "$lucru_ocr/vision" "$lucru_ocr/pdf24"
 clang -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk \
   -fobjc-arc -framework Foundation -framework AppKit -framework PDFKit \
-  -framework Vision -framework CoreML Echipa/Import/ocr_pascanu.m -o "$lucru_ocr/ocr_pascanu"
+  -framework Vision -framework CoreML ../Atelier/Echipa/Import/ocr_pascanu.m -o "$lucru_ocr/ocr_pascanu"
 "$lucru_ocr/ocr_pascanu" \
   '../Biblioteca/Anul II/Genetica/Pascanu 2005 - Aplicatii practice in genetica umana.pdf' \
   "$lucru_ocr/vision" "$lucru_ocr/pdf24"
