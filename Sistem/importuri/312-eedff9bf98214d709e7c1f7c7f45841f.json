@@ -1,0 +1,1902 @@
+{
+  "format": 2,
+  "id": "eedff9bf98214d709e7c1f7c7f45841f",
+  "sqlite": null,
+  "fisiere": {
+    "registru_apis.json": [
+      [
+        [
+          "elemente",
+          "t:catecol-o-metiltransferaza (comt)"
+        ],
+        {
+          "id": "t:catecol-o-metiltransferaza (comt)",
+          "element": "catecol-O-metiltransferază (COMT)",
+          "tip": "termen",
+          "sens": "enzima din fanta sinaptică și din spațiul extracelular care degradează catecolaminele",
+          "materie": "Farmacologie",
+          "data": "2026-12-03",
+          "ordine": 204,
+          "origine": "engl. Catechol-O-MethylTransferase",
+          "descompunere": "catecol- „nucleu catecol” + O „pe atomul de oxigen” + metil „gruparea –CH₃” + transferază „enzima care mută o grupare” → „enzima care pune un metil pe oxigenul catecolului”",
+          "glosa": "enzima din fantă care inactivează dopamina, noradrenalina și adrenalina",
+          "definitie": "enzima care inactivează dopamina, noradrenalina și adrenalina în fantă și în spațiul dintre celule, nu în mitocondrii",
+          "categorie": "enzimă de degradare",
+          "clasa": "substanță endogenă",
+          "lot": "Farmacologie#1"
+        },
+        {
+          "id": "t:catecol-o-metiltransferaza (comt)",
+          "element": "catecol-O-metiltransferază (COMT)",
+          "tip": "termen",
+          "sens": "enzima din fanta sinaptică și din spațiul extracelular care degradează catecolaminele [Genetică medicală, lotul 25] Gena care codifică enzima este menționată între genele candidate investigate pentru contribuția la durerea neuropată.",
+          "materie": "Farmacologie",
+          "data": "2026-12-03",
+          "ordine": 204,
+          "origine": "engl. Catechol-O-MethylTransferase",
+          "descompunere": "catecol- „nucleu catecol” + O „pe atomul de oxigen” + metil „gruparea –CH₃” + transferază „enzima care mută o grupare” → „enzima care pune un metil pe oxigenul catecolului”",
+          "glosa": "enzimă care inactivează dopamina și noradrenalina",
+          "definitie": "Inactivează dopamina, noradrenalina și adrenalina prin modificarea uneia dintre grupările lor hidroxil.",
+          "categorie": "enzimă de degradare",
+          "clasa": "substanță endogenă",
+          "lot": "Farmacologie#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#25",
+              "ordine": 1586,
+              "adaos": " [Genetică medicală, lotul 25] Gena care codifică enzima este menționată între genele candidate investigate pentru contribuția la durerea neuropată.",
+              "sursa": "Bănescu 2015, cap. 6, p. 130 (PDF 136)"
+            }
+          ],
+          "forma_lunga": "catechol-O-methyltransferase (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:butirilcolinesteraza (bche)"
+        ],
+        {
+          "id": "t:butirilcolinesteraza (bche)",
+          "element": "butirilcolinesterază (BChE)",
+          "tip": "termen",
+          "sens": "colinesteraza din plasmă, mai puțin specifică; contribuie la degradarea acetilcolinei",
+          "materie": "Farmacologie",
+          "data": "2026-12-03",
+          "ordine": 312,
+          "origine": "engl. ButyrylCholinEsterase",
+          "descompunere": "butiril „gruparea acidului butiric” + colin(ă) „colina” + ester „legătura acid–alcool” + -ază „enzimă” → „enzima care rupe esterii colinei”",
+          "glosa": "enzima din plasmă care desface și acetilcolina",
+          "definitie": "enzima circulantă, nespecifică, care contribuie la ruperea acetilcolinei fără să fie enzima ei proprie",
+          "categorie": "enzimă de degradare",
+          "sinonime": [
+            "pseudocolinesterază"
+          ],
+          "clasa": "substanță endogenă",
+          "lot": "Farmacologie#1"
+        },
+        {
+          "id": "t:butirilcolinesteraza (bche)",
+          "element": "butirilcolinesterază (BChE)",
+          "tip": "termen",
+          "sens": "colinesteraza din plasmă, mai puțin specifică; contribuie la degradarea acetilcolinei [Genetică medicală, lotul 25] Enzima plasmatică inactivează succinilcolina (miorelaxant folosit în anestezie). Activitatea redusă prelungește paralizia și poate împiedica respirația.",
+          "materie": "Farmacologie",
+          "data": "2026-12-03",
+          "ordine": 312,
+          "origine": "engl. ButyrylCholinEsterase",
+          "descompunere": "butiril „gruparea acidului butiric” + colin(ă) „colina” + ester „legătura acid–alcool” + -ază „enzimă” → „enzima care rupe esterii colinei”",
+          "glosa": "enzimă plasmatică ce inactivează succinilcolina",
+          "definitie": "Enzimă circulantă care hidrolizează succinilcolina și poate desface și acetilcolina.",
+          "categorie": "enzimă de degradare",
+          "sinonime": [
+            "pseudocolinesterază"
+          ],
+          "clasa": "substanță endogenă",
+          "lot": "Farmacologie#1",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#25",
+              "ordine": 1597,
+              "adaos": " [Genetică medicală, lotul 25] Enzima plasmatică inactivează succinilcolina (miorelaxant folosit în anestezie). Activitatea redusă prelungește paralizia și poate împiedica respirația.",
+              "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)"
+            }
+          ],
+          "forma_lunga": "butyrylcholinesterase (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:g-6-pd"
+        ],
+        {
+          "id": "t:g-6-pd",
+          "element": "G-6-PD",
+          "tip": "termen",
+          "sens": "Enzimă codificată de o genă de pe cromozomul X, a cărei cantitate egală la ambele sexe și la indivizii poli-X dovedește compensarea de doză; deficitul ei poate apărea variabil la femei heterozigote.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#9",
+          "data": "2026-12-11",
+          "ordine": 651,
+          "forma_lunga": "glucozo-6-fosfat dehidrogenază",
+          "sursa": "Pașcanu 2005, p. 89",
+          "glosa": "enzimă eritrocitară codificată pe gonozomul X",
+          "definitie": "Enzimă metabolică codificată pe gonozomul X al cărei nivel rămâne constant indiferent de numărul de copii ale acestui gonozom.",
+          "clasa": "substanță endogenă",
+          "categorie": "Genetica biochimică"
+        },
+        {
+          "id": "t:g-6-pd",
+          "element": "G-6-PD",
+          "tip": "termen",
+          "sens": "Enzimă codificată de o genă de pe cromozomul X, a cărei cantitate egală la ambele sexe și la indivizii poli-X dovedește compensarea de doză; deficitul ei poate apărea variabil la femei heterozigote. [lotul 25] Activitatea redusă poate predispune la hemoliză după expunerea la unele medicamente oxidante, inclusiv unele sulfamide.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#9",
+          "data": "2026-12-11",
+          "ordine": 651,
+          "forma_lunga": "glucozo-6-fosfat dehidrogenază",
+          "sursa": "Pașcanu 2005, p. 89",
+          "glosa": "enzimă care apără eritrocitele de oxidare",
+          "definitie": "Protejează globulele roșii de stresul oxidativ prin susținerea mecanismelor lor antioxidante.",
+          "clasa": "substanță endogenă",
+          "categorie": "Genetica biochimică",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#25",
+              "ordine": 1594,
+              "adaos": " [lotul 25] Activitatea redusă poate predispune la hemoliză după expunerea la unele medicamente oxidante, inclusiv unele sulfamide.",
+              "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:haplotip"
+        ],
+        {
+          "id": "t:haplotip",
+          "element": "haplotip",
+          "tip": "termen",
+          "sens": "Combinație de alele situate pe loci genetici înlănțuiți de pe același cromozom care se transmit împreună, în bloc (de ex. în sistemele Rh, MNSs sau HLA).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#11",
+          "data": "2026-12-11",
+          "ordine": 705,
+          "sursa": "Pașcanu 2005, pp. 118, 120, 124",
+          "glosa": "set de alele înlănțuite transmise împreună",
+          "definitie": "Combinație de variante genetice situate pe loci apropiați ai aceluiași cromozom, moștenită de regulă în bloc ca o unitate.",
+          "clasa": "material genetic",
+          "categorie": "Genetică formală"
+        },
+        {
+          "id": "t:haplotip",
+          "element": "haplotip",
+          "tip": "termen",
+          "sens": "Combinație de alele situate pe loci genetici înlănțuiți de pe același cromozom care se transmit împreună, în bloc (de ex. în sistemele Rh, MNSs sau HLA). [lotul 25] Variantele mononucleotidice ale VKORC1 delimitează haplotipuri relevante pentru răspunsul la anticoagulante orale. Capitolul evidențiază pozițiile −1639 G>A și 1173 C>T.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#11",
+          "data": "2026-12-11",
+          "ordine": 705,
+          "sursa": "Pașcanu 2005, pp. 118, 120, 124",
+          "glosa": "set de alele înlănțuite transmise împreună",
+          "definitie": "Combinație de variante genetice situate pe loci apropiați ai aceluiași cromozom, moștenită de regulă în bloc ca o unitate.",
+          "clasa": "material genetic",
+          "categorie": "Genetică formală",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#25",
+              "ordine": 1573,
+              "adaos": " [lotul 25] Variantele mononucleotidice ale VKORC1 delimitează haplotipuri relevante pentru răspunsul la anticoagulante orale. Capitolul evidențiază pozițiile −1639 G>A și 1173 C>T.",
+              "sursa": "Bănescu 2015, cap. 6, p. 128 (PDF 134)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:heterozigot compus"
+        ],
+        {
+          "id": "t:heterozigot compus",
+          "element": "heterozigot compus",
+          "tip": "notiune",
+          "sens": "Are două alele patogene diferite ale aceleiași gene, câte una pe fiecare cromozom omolog.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 957,
+          "sursa": "Bănescu 2015, p. 21 (PDF 27) · banescu2015:c2:s1",
+          "lexic": false,
+          "glosa": "două variante patogene diferite, în aceeași genă",
+          "definitie": "Fiecare dintre cromozomii omologi poartă, la același locus, câte o variantă patogenă distinctă.",
+          "clasa": "calificativ",
+          "categorie": "stare a alelelor la un locus"
+        },
+        {
+          "id": "t:heterozigot compus",
+          "element": "heterozigot compus",
+          "tip": "notiune",
+          "sens": "Are două alele patogene diferite ale aceleiași gene, câte una pe fiecare cromozom omolog. [lotul 25] CYP2C9*2/*3 ilustrează două alele cu funcție redusă, diferite între ele, la același locus. Capitolul îl include în grupa metabolizatorilor lenți.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#17",
+          "data": "2026-12-13",
+          "ordine": 957,
+          "sursa": "Bănescu 2015, p. 21 (PDF 27) · banescu2015:c2:s1",
+          "lexic": false,
+          "glosa": "două alele distincte, ambele cu funcție afectată",
+          "definitie": "Poartă la același locus două alele distincte care modifică funcția genei, câte una pe fiecare cromozom omolog.",
+          "clasa": "calificativ",
+          "categorie": "stare a alelelor la un locus",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#25",
+              "ordine": 1572,
+              "adaos": " [lotul 25] CYP2C9*2/*3 ilustrează două alele cu funcție redusă, diferite între ele, la același locus. Capitolul îl include în grupa metabolizatorilor lenți.",
+              "sursa": "Bănescu 2015, cap. 6, p. 128 (PDF 134)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:alela salbatica"
+        ],
+        {
+          "id": "t:alela salbatica",
+          "element": "alelă sălbatică",
+          "tip": "termen",
+          "sens": "Gena tipică, standard („wild type”), din a cărei mutație rezultă alelele; acestea ocupă același locus și determină același caracter.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#18",
+          "data": "2026-12-13",
+          "ordine": 1150,
+          "sursa": "Bănescu 2015, p. 20",
+          "sinonime": [
+            "alelă de tip sălbatic",
+            "wild type",
+            "genă standard"
+          ],
+          "glosa": "forma standard, nemutantă, a unei gene",
+          "definitie": "Forma tipică, nemodificată, a unei gene la un locus, din care derivă prin mutație variantele care determină același caracter.",
+          "clasa": "material genetic",
+          "categorie": "Gena și genotipul"
+        },
+        {
+          "id": "t:alela salbatica",
+          "element": "alelă sălbatică",
+          "tip": "termen",
+          "sens": "Gena tipică, standard („wild type”), din a cărei mutație rezultă alelele; acestea ocupă același locus și determină același caracter. [lotul 25] În nomenclatura CYP2C9, *1 este alela de referință cu funcție enzimatică normală.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#18",
+          "data": "2026-12-13",
+          "ordine": 1150,
+          "sursa": "Bănescu 2015, p. 20",
+          "sinonime": [
+            "alelă de tip sălbatic",
+            "wild type",
+            "genă standard"
+          ],
+          "glosa": "forma standard, nemutantă, a unei gene",
+          "definitie": "Forma tipică, nemodificată, a unei gene la un locus, din care derivă prin mutație variantele care determină același caracter.",
+          "clasa": "material genetic",
+          "categorie": "Gena și genotipul",
+          "aparitii": [
+            {
+              "lot": "Genetică medicală#25",
+              "ordine": 1569,
+              "adaos": " [lotul 25] În nomenclatura CYP2C9, *1 este alela de referință cu funcție enzimatică normală.",
+              "sursa": "Bănescu 2015, cap. 6, p. 128 (PDF 134)"
+            }
+          ]
+        }
+      ],
+      [
+        [
+          "elemente",
+          "p:farmaco-"
+        ],
+        null,
+        {
+          "id": "p:farmaco-",
+          "element": "farmaco-",
+          "tip": "parte",
+          "sens": "medicament, substanță cu efect asupra organismului",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1536,
+          "subtip": "rădăcină",
+          "origine": "gr. phármakon „leac, drog, otravă”",
+          "sursa": "Bănescu 2015, cap. 6, p. 125 (PDF 131)",
+          "glosa": "medicament (gr.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:farmacogenetica"
+        ],
+        null,
+        {
+          "id": "t:farmacogenetica",
+          "element": "farmacogenetică",
+          "tip": "termen",
+          "sens": "Studiază cum influențează variațiile moștenite ale ADN-ului răspunsul individual la medicamente.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1537,
+          "descompunere": "farmaco- „medicament” + genetică „studiul eredității” → „studiul eredității în răspunsul la medicament”",
+          "sursa": "Bănescu 2015, cap. 6, p. 125 (PDF 131)",
+          "glosa": "efectul variantelor genice asupra tratamentului",
+          "definitie": "Studiază cum anumite variante ale ADN-ului schimbă prelucrarea unui medicament sau efectul lui asupra organismului.",
+          "clasa": "noțiune și mărime",
+          "categorie": "disciplină"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:farmacogenomica"
+        ],
+        null,
+        {
+          "id": "t:farmacogenomica",
+          "element": "farmacogenomică",
+          "tip": "termen",
+          "sens": "Studiază relația dintre genom și răspunsul la medicamente la scara întregului genom, inclusiv schimbările de expresie genică produse de tratament.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1538,
+          "descompunere": "farmaco- „medicament” + genom- „ansamblul materialului genetic” + -ică „domeniu de studiu” → „studiul genomului în raport cu medicamentele”",
+          "sursa": "Bănescu 2015, cap. 6, p. 125 (PDF 131)",
+          "glosa": "răspuns la tratament studiat la scara genomului",
+          "definitie": "Cercetează la scară genomică variația răspunsului la medicamente și schimbările de expresie genică pe care acestea le induc.",
+          "clasa": "noțiune și mărime",
+          "categorie": "disciplină"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:farmacocinetica"
+        ],
+        null,
+        {
+          "id": "t:farmacocinetica",
+          "element": "farmacocinetică",
+          "tip": "termen",
+          "sens": "Studiază parcursul medicamentului în organism: intrarea în circulație, răspândirea în țesuturi, transformarea și eliminarea.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1539,
+          "descompunere": "farmaco- „medicament” + cinetică (gr. kínēsis „mișcare”) „evoluție în timp” → „evoluția medicamentului în organism”",
+          "sursa": "Bănescu 2015, cap. 6, p. 125 (PDF 131)",
+          "glosa": "parcursul medicamentului prin organism",
+          "definitie": "Urmărește cum se schimbă în timp cantitatea unui medicament în corp prin absorbție, distribuție, transformare și eliminare.",
+          "clasa": "noțiune și mărime",
+          "categorie": "răspuns la medicament"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:farmacodinamica"
+        ],
+        null,
+        {
+          "id": "t:farmacodinamica",
+          "element": "farmacodinamică",
+          "tip": "termen",
+          "sens": "Studiază efectele medicamentului asupra organismului și felul în care iau naștere.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1540,
+          "descompunere": "farmaco- „medicament” + dinamică (gr. dýnamis „putere”) „acțiunea exercitată” → „acțiunea medicamentului”",
+          "sursa": "Bănescu 2015, cap. 6, p. 125 (PDF 131)",
+          "glosa": "acțiunea medicamentului asupra organismului",
+          "definitie": "Leagă efectul unui medicament de felul în care acționează asupra țintei sale.",
+          "clasa": "noțiune și mărime",
+          "categorie": "răspuns la medicament"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:gena candidata"
+        ],
+        null,
+        {
+          "id": "t:gena candidata",
+          "element": "genă candidată",
+          "tip": "notiune",
+          "sens": "Genă aleasă pentru a verifica dacă variațiile sale contribuie la un caracter sau la răspunsul la tratament.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1541,
+          "sursa": "Bănescu 2015, cap. 6, p. 125 (PDF 131)",
+          "lexic": false,
+          "glosa": "genă suspectată că influențează un caracter",
+          "definitie": "Este selectată pentru studiu fiindcă există motive să se creadă că variantele sale contribuie la un anumit răspuns.",
+          "clasa": "material genetic",
+          "categorie": "genă investigată"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:testare farmacogenomica"
+        ],
+        null,
+        {
+          "id": "t:testare farmacogenomica",
+          "element": "testare farmacogenomică",
+          "tip": "notiune",
+          "sens": "Examinarea variantelor la scara genomului sau în gene candidate, a haplotipurilor ori a expresiei genice, pentru a anticipa răspunsul la tratament.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1542,
+          "sursa": "Bănescu 2015, cap. 6, p. 125 (PDF 131)",
+          "lexic": false,
+          "glosa": "analiza genomului pentru anticiparea răspunsului la medicament",
+          "definitie": "Caută în datele despre genom și expresia genică indicii despre eficacitatea ori efectele nedorite ale tratamentului.",
+          "clasa": "metodă",
+          "categorie": "evaluarea răspunsului la medicament"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:farmacogenetica ↔ farmacogenomica"
+        ],
+        null,
+        {
+          "id": "c:farmacogenetica ↔ farmacogenomica",
+          "element": "farmacogenetică ↔ farmacogenomică",
+          "tip": "capcana",
+          "sens": "Prima pornește de la efectul unor variante genetice asupra răspunsului individual. A doua extinde studiul la scara genomului și include efectul tratamentului asupra expresiei genice. Domeniile se suprapun.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1543,
+          "sursa": "Bănescu 2015, cap. 6, p. 125 (PDF 131)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:farmacocinetica ↔ farmacodinamica"
+        ],
+        null,
+        {
+          "id": "c:farmacocinetica ↔ farmacodinamica",
+          "element": "farmacocinetică ↔ farmacodinamică",
+          "tip": "capcana",
+          "sens": "Prima urmărește ce face organismul cu medicamentul, de la intrare până la eliminare. A doua urmărește efectele medicamentului asupra organismului și mecanismul lor.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1544,
+          "sursa": "Bănescu 2015, cap. 6, p. 125 (PDF 131)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:metabolizare"
+        ],
+        null,
+        {
+          "id": "t:metabolizare",
+          "element": "metabolizare",
+          "tip": "termen",
+          "sens": "Transformarea chimică a unui medicament în organism sub acțiunea enzimelor. Produșii rezultați pot fi activi, inactivi sau toxici.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1545,
+          "descompunere": "metabol- (gr. metabolḗ „schimbare”) + -izare „proces” → „proces de transformare”",
+          "sursa": "Bănescu 2015, cap. 6, p. 126 (PDF 132)",
+          "glosa": "transformarea chimică a medicamentului în organism",
+          "definitie": "Enzimele schimbă structura substanței administrate și pot astfel să îi modifice activitatea sau să îi faciliteze eliminarea.",
+          "clasa": "proces normal",
+          "categorie": "transformarea medicamentelor"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:citocrom p450 (cyp)"
+        ],
+        null,
+        {
+          "id": "t:citocrom p450 (cyp)",
+          "element": "citocrom P450 (CYP)",
+          "tip": "notiune",
+          "sens": "Familie de enzime care transformă chimic numeroase medicamente. Diferențele dintre alelele care codifică aceste enzime pot schimba viteza transformării.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1546,
+          "origine": "engl. cytochrome P450, simbol de familie CYP",
+          "sursa": "Bănescu 2015, cap. 6, p. 126 (PDF 132)",
+          "sinonime": [
+            "CYP450",
+            "CYP"
+          ],
+          "glosa": "familie de enzime care oxidează medicamente",
+          "definitie": "Familie de enzime cu hem (grup chimic care conține fier) care oxidează multe substanțe, inclusiv medicamente.",
+          "clasa": "substanță endogenă",
+          "categorie": "enzimă care prelucrează medicamente",
+          "forma_lunga": "cytochrome P450 (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:marker genetic predictiv"
+        ],
+        null,
+        {
+          "id": "t:marker genetic predictiv",
+          "element": "marker genetic predictiv",
+          "tip": "notiune",
+          "sens": "Caracteristică măsurabilă a ADN-ului asociată cu eficacitatea ori cu efectele nedorite ale unui anumit tratament.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1547,
+          "sursa": "Bănescu 2015, cap. 6, p. 126 (PDF 132)",
+          "lexic": false,
+          "glosa": "semn în ADN care anticipează răspunsul terapeutic",
+          "definitie": "O caracteristică măsurabilă a ADN-ului diferențiază persoanele cu probabilități diferite de răspuns la același medicament.",
+          "clasa": "material genetic",
+          "categorie": "genă investigată"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cyp2c9"
+        ],
+        null,
+        {
+          "id": "t:cyp2c9",
+          "element": "CYP2C9",
+          "tip": "notiune",
+          "sens": "Genă din familia citocromului P450 care codifică o enzimă ce inactivează anumite medicamente care frânează coagularea.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1548,
+          "origine": "cytochrome P450 family 2 subfamily C member 9 (engl.)",
+          "sursa": "Bănescu 2015, cap. 6, pp. 126–128 (PDF 132–134)",
+          "glosa": "genă pentru enzima care inactivează warfarina",
+          "definitie": "Codifică o enzimă hepatică a cărei activitate redusă prelungește prezența în organism a formei mai active a warfarinei.",
+          "clasa": "material genetic",
+          "categorie": "genă de răspuns la medicament",
+          "forma_lunga": "cytochrome P450 family 2 subfamily C member 9 (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:anticoagulante orale (ao)"
+        ],
+        null,
+        {
+          "id": "t:anticoagulante orale (ao)",
+          "element": "anticoagulante orale (AO)",
+          "tip": "notiune",
+          "sens": "Medicamente administrate pe gură care frânează coagularea sângelui, folosite pentru prevenirea sau tratarea bolilor cu formare de cheaguri.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1549,
+          "origine": "anticoagulante orale (rom.)",
+          "sursa": "Bănescu 2015, cap. 6, p. 126 (PDF 132)",
+          "glosa": "frânează coagularea, administrate pe gură",
+          "definitie": "Clasă de medicamente care, administrate pe gură, reduc capacitatea sângelui de a forma fibrină (proteina care stabilizează cheagul).",
+          "clasa": "substanță exogenă",
+          "categorie": "anticoagulant",
+          "forma_lunga": "anticoagulante orale (rom.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:warfarina"
+        ],
+        null,
+        {
+          "id": "t:warfarina",
+          "element": "warfarină",
+          "tip": "notiune",
+          "sens": "Medicament din grupa AO care împiedică refolosirea vitaminei K. Răspunsul variază cu metabolizarea și cu activitatea țintei medicamentului.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1550,
+          "origine": "engl. warfarin, de la Wisconsin Alumni Research Foundation și coumarin",
+          "sursa": "Bănescu 2015, cap. 6, pp. 126–128 (PDF 132–134)",
+          "glosa": "anticoagulant cumarinic metabolizat de CYP2C9",
+          "definitie": "Derivat cumarinic cu acțiune prelungită, folosit ca anticoagulant deoarece blochează reciclarea vitaminei K.",
+          "clasa": "substanță exogenă",
+          "categorie": "anticoagulant"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:vkorc1"
+        ],
+        null,
+        {
+          "id": "t:vkorc1",
+          "element": "VKORC1",
+          "tip": "notiune",
+          "sens": "Genă care codifică subunitatea principală a enzimei care reciclează vitamina K și asupra căreia acționează warfarina. Capitolul descrie atât rezistența, cât și variante cu expresie redusă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1551,
+          "origine": "vitamin K epoxide reductase complex subunit 1 (engl.)",
+          "sursa": "Bănescu 2015, cap. 6, pp. 126–129 (PDF 132–135)",
+          "glosa": "genă pentru ținta warfarinei",
+          "definitie": "Codifică subunitatea enzimei care reciclează vitamina K necesară maturării unor factori ai coagulării.",
+          "clasa": "material genetic",
+          "categorie": "genă de răspuns la medicament",
+          "forma_lunga": "vitamin K epoxide reductase complex subunit 1 (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cyp2c19"
+        ],
+        null,
+        {
+          "id": "t:cyp2c19",
+          "element": "CYP2C19",
+          "tip": "notiune",
+          "sens": "Genă pentru o enzimă din familia citocromului P450. Variațiile ei schimbă metabolizarea medicamentelor care scad aciditatea gastrică și activarea unor medicamente care limitează formarea cheagurilor.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1552,
+          "origine": "cytochrome P450 family 2 subfamily C member 19 (engl.)",
+          "sursa": "Bănescu 2015, cap. 6, pp. 126–129 (PDF 132–135)",
+          "glosa": "genă implicată în activarea clopidogrelului",
+          "definitie": "Codifică o enzimă care prelucrează inhibitori ai pompei de protoni și contribuie la activarea clopidogrelului.",
+          "clasa": "material genetic",
+          "categorie": "genă de răspuns la medicament",
+          "forma_lunga": "cytochrome P450 family 2 subfamily C member 19 (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:inhibitori ai pompei de protoni (ppi)"
+        ],
+        null,
+        {
+          "id": "t:inhibitori ai pompei de protoni (ppi)",
+          "element": "inhibitori ai pompei de protoni (PPI)",
+          "tip": "notiune",
+          "sens": "Medicamente care reduc secreția de acid în stomac prin blocarea pompei ce transferă protoni în interiorul stomacului. Tabelul leagă variația răspunsului de CYP2C19.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1553,
+          "origine": "proton pump inhibitors (engl.)",
+          "sursa": "Bănescu 2015, cap. 6, pp. 126–127 (PDF 132–133)",
+          "sinonime": [
+            "inhibitori de pompă de protoni",
+            "IPP"
+          ],
+          "glosa": "blocanți ai secreției de acid gastric",
+          "definitie": "Reduc aciditatea stomacului prin blocarea enzimei care schimbă ioni de hidrogen cu ioni de potasiu.",
+          "clasa": "substanță exogenă",
+          "categorie": "clasă de medicamente",
+          "forma_lunga": "proton pump inhibitors (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:omeprazol"
+        ],
+        null,
+        {
+          "id": "t:omeprazol",
+          "element": "omeprazol",
+          "tip": "notiune",
+          "sens": "Medicament care reduce secreția de acid gastric. Tabelul XXI îl folosește pentru a ilustra variația răspunsului la PPI în funcție de CYP2C19.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1554,
+          "sursa": "Bănescu 2015, cap. 6, pp. 127–129 (PDF 133–135)",
+          "glosa": "blocant al pompei gastrice, substrat CYP2C19",
+          "definitie": "Compusul de referință din clasa PPI, activat în mediul acid al celulelor care secretă acid gastric.",
+          "clasa": "substanță exogenă",
+          "categorie": "medicament antisecretor gastric"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cyp2d6"
+        ],
+        null,
+        {
+          "id": "t:cyp2d6",
+          "element": "CYP2D6",
+          "tip": "notiune",
+          "sens": "Genă pentru o enzimă din familia citocromului P450, implicată în metabolizarea multor medicamente și în formarea produșilor activi ai unor analgezice și medicamente anticanceroase.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1555,
+          "origine": "cytochrome P450 family 2 subfamily D member 6 (engl.)",
+          "sursa": "Bănescu 2015, cap. 6, pp. 127–130 (PDF 133–136)",
+          "glosa": "genă pentru conversia codeinei în morfină",
+          "definitie": "Codifică enzima implicată în formarea morfinei din codeină și a endoxifenului din tamoxifen.",
+          "clasa": "material genetic",
+          "categorie": "genă de răspuns la medicament",
+          "forma_lunga": "cytochrome P450 family 2 subfamily D member 6 (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:metabolizator lent"
+        ],
+        null,
+        {
+          "id": "t:metabolizator lent",
+          "element": "metabolizator lent",
+          "tip": "notiune",
+          "sens": "Persoană care transformă încet un medicament pe calea unei anumite enzime. Efectul scade dacă transformarea produce forma activă și toxicitatea poate crește dacă transformarea inactivează medicamentul.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1556,
+          "sursa": "Bănescu 2015, cap. 6, pp. 127–128 (PDF 133–134)",
+          "sinonime": [
+            "metabolizator slab"
+          ],
+          "lexic": false,
+          "glosa": "activitate enzimatică foarte redusă sau absentă",
+          "definitie": "Transformă substanța foarte încet sau deloc pe calea enzimatică evaluată.",
+          "clasa": "calificativ",
+          "categorie": "fenotip de metabolizare"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:metabolizator ultrarapid"
+        ],
+        null,
+        {
+          "id": "t:metabolizator ultrarapid",
+          "element": "metabolizator ultrarapid",
+          "tip": "notiune",
+          "sens": "Persoană care transformă mult mai repede decât de obicei un medicament pe calea enzimatică evaluată. În exemplul codeinei rezultă un răspuns exagerat.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1557,
+          "sursa": "Bănescu 2015, cap. 6, p. 127 (PDF 133)",
+          "lexic": false,
+          "glosa": "activitate enzimatică mult peste nivelul obișnuit",
+          "definitie": "Produce foarte repede forma activă sau inactivează foarte repede substanța, în funcție de rolul enzimei evaluate.",
+          "clasa": "calificativ",
+          "categorie": "fenotip de metabolizare"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:codeina"
+        ],
+        null,
+        {
+          "id": "t:codeina",
+          "element": "codeină",
+          "tip": "notiune",
+          "sens": "Analgezic opioid a cărui acțiune depinde în parte de transformarea în morfină (analgezic opioid activ) prin enzima CYP2D6.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1558,
+          "sursa": "Bănescu 2015, cap. 6, p. 127 (PDF 133)",
+          "glosa": "analgezic opioid transformat parțial în morfină",
+          "definitie": "Opioid cu efect analgezic dependent în parte de transformarea sa în morfină.",
+          "clasa": "substanță exogenă",
+          "categorie": "opioid"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:tamoxifen"
+        ],
+        null,
+        {
+          "id": "t:tamoxifen",
+          "element": "tamoxifen",
+          "tip": "notiune",
+          "sens": "Medicament folosit în cancerul de sân sensibil la estrogeni (hormoni sexuali). CYP2D6 contribuie la formarea unuia dintre produșii activi.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1559,
+          "sursa": "Bănescu 2015, cap. 6, p. 127 (PDF 133)",
+          "glosa": "blocant al efectului estrogenilor în sân",
+          "definitie": "Medicament care se opune acțiunii estrogenilor în sân și este transformat în produși care contribuie la efectul terapeutic.",
+          "clasa": "substanță exogenă",
+          "categorie": "medicament antitumoral"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:metabolit activ"
+        ],
+        null,
+        {
+          "id": "t:metabolit activ",
+          "element": "metabolit activ",
+          "tip": "notiune",
+          "sens": "Produs al transformării unui medicament care păstrează ori dobândește capacitatea de a produce un efect farmacologic.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1560,
+          "sursa": "Bănescu 2015, cap. 6, p. 127 (PDF 133)",
+          "lexic": false,
+          "glosa": "produs de transformare cu efect propriu",
+          "definitie": "Rezultă din prelucrarea unei substanțe și poate produce el însuși un efect terapeutic sau nedorit.",
+          "clasa": "substanță endogenă",
+          "categorie": "precursor sau metabolit"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:endoxifen"
+        ],
+        null,
+        {
+          "id": "t:endoxifen",
+          "element": "endoxifen",
+          "tip": "notiune",
+          "sens": "Produs activ al transformării tamoxifenului, format cu participarea enzimei CYP2D6.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1561,
+          "sursa": "Bănescu 2015, cap. 6, p. 127 (PDF 133)",
+          "glosa": "produs activ rezultat din tamoxifen",
+          "definitie": "Derivat hidroxilat al tamoxifenului care inhibă răspunsul la estrogeni în țesutul mamar.",
+          "clasa": "substanță endogenă",
+          "categorie": "precursor sau metabolit"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:tpmt"
+        ],
+        null,
+        {
+          "id": "t:tpmt",
+          "element": "TPMT",
+          "tip": "notiune",
+          "sens": "Enzimă care adaugă o grupare metil la tiopurine (medicamente înrudite cu bazele din ADN). Tabelul leagă alelele *2, *3A, *3B și *3C de intoleranța la aceste medicamente.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1562,
+          "origine": "thiopurine S-methyltransferase (engl.)",
+          "sursa": "Bănescu 2015, cap. 6, p. 127 (PDF 133)",
+          "glosa": "enzimă care inactivează tiopurine prin metilare",
+          "definitie": "Adaugă grupări metil la medicamente precum mercaptopurina, iar activitatea scăzută favorizează acumularea produșilor toxici.",
+          "clasa": "substanță endogenă",
+          "categorie": "enzimă care prelucrează medicamente",
+          "forma_lunga": "thiopurine S-methyltransferase (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:6-mercaptopurina"
+        ],
+        null,
+        {
+          "id": "t:6-mercaptopurina",
+          "element": "6-mercaptopurină",
+          "tip": "notiune",
+          "sens": "Medicament din familia tiopurinelor folosit în tratamentul leucemiilor. Activitatea redusă a TPMT crește riscul de toxicitate.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1563,
+          "sursa": "Bănescu 2015, cap. 6, p. 127 (PDF 133)",
+          "sinonime": [
+            "mercaptopurină"
+          ],
+          "glosa": "tiopurină folosită direct în tratamentul leucemiei",
+          "definitie": "Antimetabolit din grupa tiopurinelor, folosit în leucemii, care poate rezulta și din transformarea azatioprinei.",
+          "clasa": "substanță exogenă",
+          "categorie": "tiopurină"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:azatioprina"
+        ],
+        null,
+        {
+          "id": "t:azatioprina",
+          "element": "azatioprină",
+          "tip": "notiune",
+          "sens": "Medicament din familia tiopurinelor care scade răspunsul imun și eliberează 6-mercaptopurină după transformare. Activitatea redusă a TPMT crește riscul de toxicitate.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1564,
+          "sursa": "Bănescu 2015, cap. 6, p. 127 (PDF 133)",
+          "glosa": "tiopurină imunosupresoare care eliberează mercaptopurină",
+          "definitie": "Scade răspunsul imun după transformarea într-o altă tiopurină, cea utilizată și ca medicament antileucemic.",
+          "clasa": "substanță exogenă",
+          "categorie": "tiopurină"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:dpd"
+        ],
+        null,
+        {
+          "id": "t:dpd",
+          "element": "DPD",
+          "tip": "notiune",
+          "sens": "Enzimă care începe degradarea unor pirimidine, inclusiv uracilul și substanțe antitumorale care îi seamănă. Tabelul asociază varianta IVS14+1 G>A a genei enzimei cu toxicitatea severă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1565,
+          "origine": "dihydropyrimidine dehydrogenase (engl.)",
+          "sursa": "Bănescu 2015, cap. 6, p. 127 (PDF 133)",
+          "glosa": "enzima care începe inactivarea fluorouracilului",
+          "definitie": "Reduce uracilul, timina și fluorouracilul în prima etapă a degradării lor.",
+          "clasa": "substanță endogenă",
+          "categorie": "enzimă care prelucrează medicamente",
+          "forma_lunga": "dihydropyrimidine dehydrogenase (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:5-fluorouracil (5-fu)"
+        ],
+        null,
+        {
+          "id": "t:5-fluorouracil (5-fu)",
+          "element": "5-fluorouracil (5-FU)",
+          "tip": "notiune",
+          "sens": "Medicament antitumoral înrudit cu uracilul, degradat de DPD. Activitatea enzimatică scăzută favorizează acumularea și toxicitatea.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1566,
+          "origine": "5-fluorouracil (engl.)",
+          "sursa": "Bănescu 2015, cap. 6, p. 127 (PDF 133)",
+          "sinonime": [
+            "5-FU"
+          ],
+          "glosa": "analog al uracilului degradat de DPD",
+          "definitie": "Medicament antitumoral care perturbă sinteza acizilor nucleici și a cărui inactivare depinde de DPD.",
+          "clasa": "substanță exogenă",
+          "categorie": "medicament antitumoral",
+          "forma_lunga": "5-fluorouracil (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:metabolizator intermediar"
+        ],
+        null,
+        {
+          "id": "t:metabolizator intermediar",
+          "element": "metabolizator intermediar",
+          "tip": "notiune",
+          "sens": "Persoană cu activitate a enzimei redusă față de cea obișnuită, dar mai mare decât în categoria lentă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1567,
+          "sursa": "Bănescu 2015, cap. 6, p. 128 (PDF 134)",
+          "lexic": false,
+          "glosa": "activitate enzimatică parțial păstrată",
+          "definitie": "Prezintă o transformare redusă a substanței, cu activitate reziduală peste intervalul clasei lente.",
+          "clasa": "calificativ",
+          "categorie": "fenotip de metabolizare"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:metabolizator normal"
+        ],
+        null,
+        {
+          "id": "t:metabolizator normal",
+          "element": "metabolizator normal",
+          "tip": "notiune",
+          "sens": "Persoană cu activitate obișnuită pentru enzima evaluată. Pentru CYP2C9, textul numește genotipul *1/*1 «rapid» în comparație cu genotipurile cu activitate redusă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1568,
+          "sursa": "Bănescu 2015, cap. 6, pp. 128–130 (PDF 134–136)",
+          "lexic": false,
+          "glosa": "activitate enzimatică în intervalul de referință",
+          "definitie": "Transformă substanța la viteza obișnuită pentru calea enzimatică evaluată.",
+          "clasa": "calificativ",
+          "categorie": "fenotip de metabolizare"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cyp2c9*2"
+        ],
+        null,
+        {
+          "id": "t:cyp2c9*2",
+          "element": "CYP2C9*2",
+          "tip": "notiune",
+          "sens": "Alelă CYP2C9 cu activitate redusă, caracterizată prin substituția c.430C>T. Asteriscul precedă identificatorul alelei, iar notația c. indică poziția în secvența codantă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1570,
+          "origine": "CYP2C9 = engl. cytochrome P450 family 2 subfamily C member 9, *2 = alela 2",
+          "sursa": "Bănescu 2015, cap. 6, p. 128 (PDF 134)",
+          "glosa": "citozină înlocuită cu timină, activitate redusă",
+          "definitie": "Alela cu funcție redusă identificată prin schimbarea din citozină în timină la poziția 430 a secvenței codante.",
+          "clasa": "material genetic",
+          "categorie": "variantă de răspuns la medicament",
+          "forma_lunga": "cytochrome P450 family 2 subfamily C member 9, star allele 2 (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cyp2c9*3"
+        ],
+        null,
+        {
+          "id": "t:cyp2c9*3",
+          "element": "CYP2C9*3",
+          "tip": "notiune",
+          "sens": "Alelă CYP2C9 cu activitate redusă, caracterizată prin substituția c.1075A>C.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1571,
+          "origine": "CYP2C9 = engl. cytochrome P450 family 2 subfamily C member 9, *3 = alela 3",
+          "sursa": "Bănescu 2015, cap. 6, p. 128 (PDF 134)",
+          "glosa": "adenină schimbată cu citozină, metabolizare diminuată",
+          "definitie": "La poziția 1075 a secvenței codante, citozina înlocuiește adenina și scade activitatea enzimei.",
+          "clasa": "material genetic",
+          "categorie": "variantă de răspuns la medicament",
+          "forma_lunga": "cytochrome P450 family 2 subfamily C member 9, star allele 3 (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:acenocumarol"
+        ],
+        null,
+        {
+          "id": "t:acenocumarol",
+          "element": "acenocumarol",
+          "tip": "notiune",
+          "sens": "Anticoagulant oral din aceeași familie cu warfarina. Capitolul îl menționează între medicamentele al căror răspuns variază cu polimorfismele VKORC1.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1574,
+          "sursa": "Bănescu 2015, cap. 6, p. 128 (PDF 134)",
+          "glosa": "anticoagulant cumarinic cu durată mai scurtă",
+          "definitie": "Derivat cumarinic cu durată scurtă de acțiune, care împiedică refolosirea vitaminei K.",
+          "clasa": "substanță exogenă",
+          "categorie": "anticoagulant"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:cyp2c9 ↔ vkorc1"
+        ],
+        null,
+        {
+          "id": "c:cyp2c9 ↔ vkorc1",
+          "element": "CYP2C9 ↔ VKORC1",
+          "tip": "capcana",
+          "sens": "CYP2C9 schimbă viteza metabolizării warfarinei, deci cât medicament ajunge la țintă. VKORC1 schimbă ținta asupra căreia acționează warfarina. Direcția efectului depinde de varianta concretă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1575,
+          "sursa": "Bănescu 2015, cap. 6, pp. 126–129 (PDF 132–135)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:metabolizator intermediar ↔ metabolizator lent"
+        ],
+        null,
+        {
+          "id": "c:metabolizator intermediar ↔ metabolizator lent",
+          "element": "metabolizator lent ↔ metabolizator intermediar",
+          "tip": "capcana",
+          "sens": "Activitatea enzimei este foarte mică sau absentă la primul și parțial păstrată la al doilea. Activitatea se apreciază pentru enzima și medicamentul discutate.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1576,
+          "sursa": "Bănescu 2015, cap. 6, pp. 127–128 (PDF 133–134)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:antiagregant plachetar"
+        ],
+        null,
+        {
+          "id": "t:antiagregant plachetar",
+          "element": "antiagregant plachetar",
+          "tip": "termen",
+          "sens": "Medicament care împiedică alipirea trombocitelor între ele, reducând formarea cheagului bogat în trombocite.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1577,
+          "descompunere": "anti- „contra” + agregant „care adună” + plachetar „al trombocitelor” → „împotriva alipirii trombocitelor”",
+          "sursa": "Bănescu 2015, cap. 6, p. 129 (PDF 135)",
+          "glosa": "medicament care împiedică alipirea trombocitelor",
+          "definitie": "Reduce participarea trombocitelor la formarea cheagului prin frânarea activării ori a alipirii lor.",
+          "clasa": "substanță exogenă",
+          "categorie": "clasă de medicamente"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:inhibitie enzimatica"
+        ],
+        null,
+        {
+          "id": "t:inhibitie enzimatica",
+          "element": "inhibiție enzimatică",
+          "tip": "notiune",
+          "sens": "Scăderea activității unei enzime prin acțiunea unei alte substanțe. Poate încetini metabolizarea unui medicament folosit în același timp.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1578,
+          "sursa": "Bănescu 2015, cap. 6, p. 129 (PDF 135)",
+          "lexic": false,
+          "glosa": "frânarea activității unei enzime",
+          "definitie": "Substanța inhibitoare reduce viteza reacției catalizate, putând schimba cât timp persistă un medicament în organism.",
+          "clasa": "proces normal",
+          "categorie": "transformarea medicamentelor"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:testare farmacogenetica preterapeutica"
+        ],
+        null,
+        {
+          "id": "t:testare farmacogenetica preterapeutica",
+          "element": "testare farmacogenetică preterapeutică",
+          "tip": "notiune",
+          "sens": "Analiza variantelor genetice înainte de începerea tratamentului, pentru a anticipa răspunsul și riscul de reacții adverse.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1579,
+          "sursa": "Bănescu 2015, cap. 6, p. 129 (PDF 135)",
+          "lexic": false,
+          "glosa": "analiză genetică înainte de alegerea tratamentului",
+          "definitie": "Examinează înaintea tratamentului variante ADN care pot influența alegerea medicamentului sau a dozei.",
+          "clasa": "metodă",
+          "categorie": "evaluarea răspunsului la medicament"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:clopidogrel"
+        ],
+        null,
+        {
+          "id": "t:clopidogrel",
+          "element": "clopidogrel",
+          "tip": "notiune",
+          "sens": "Antiagregant plachetar care trebuie transformat în organism în forma activă, cu participarea enzimei CYP2C19.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1580,
+          "sursa": "Bănescu 2015, cap. 6, p. 129 (PDF 135)",
+          "glosa": "antiagregant care necesită activare prin CYP2C19",
+          "definitie": "După activare enzimatică blochează receptorul plachetar pentru ADP (mesager care stimulează alipirea trombocitelor).",
+          "clasa": "substanță exogenă",
+          "categorie": "inhibitor al agregării plachetare"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:cyp2c19*2"
+        ],
+        null,
+        {
+          "id": "t:cyp2c19*2",
+          "element": "CYP2C19*2",
+          "tip": "notiune",
+          "sens": "Alelă CYP2C19 fără funcție. Activarea clopidogrelului scade, iar efectul antiagregant poate fi mai mic.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1581,
+          "origine": "CYP2C19 = engl. cytochrome P450 family 2 subfamily C member 19, *2 = alela 2",
+          "sursa": "Bănescu 2015, cap. 6, p. 129 (PDF 135)",
+          "glosa": "alelă nefuncțională care reduce activarea clopidogrelului",
+          "definitie": "Varianta schimbă matisarea ARN-ului genei implicate în activarea clopidogrelului și duce la pierderea funcției enzimei.",
+          "clasa": "material genetic",
+          "categorie": "variantă de răspuns la medicament",
+          "forma_lunga": "cytochrome P450 family 2 subfamily C member 19, star allele 2 (engl.)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:rezistenta la tratament"
+        ],
+        null,
+        {
+          "id": "t:rezistenta la tratament",
+          "element": "rezistență la tratament",
+          "tip": "notiune",
+          "sens": "Răspuns terapeutic insuficient. Exemplul capitolului este efectul antiagregant mai slab când activarea clopidogrelului este redusă.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1582,
+          "sursa": "Bănescu 2015, cap. 6, p. 129 (PDF 135)",
+          "lexic": false,
+          "glosa": "efect terapeutic sub cel așteptat",
+          "definitie": "Tratamentul produce un efect prea slab pentru răspunsul scontat, de pildă dacă substanța activă se formează insuficient.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "răspuns terapeutic"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:antiagregant plachetar ↔ anticoagulante orale (ao)"
+        ],
+        null,
+        {
+          "id": "c:antiagregant plachetar ↔ anticoagulante orale (ao)",
+          "element": "anticoagulante orale (AO) ↔ antiagregant plachetar",
+          "tip": "capcana",
+          "sens": "Anticoagulantele orale frânează formarea fibrinei prin coagulare. Antiagregantele împiedică activarea sau alipirea trombocitelor.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1583,
+          "sursa": "Bănescu 2015, cap. 6, p. 129 (PDF 135)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:metabolizator rapid"
+        ],
+        null,
+        {
+          "id": "t:metabolizator rapid",
+          "element": "metabolizator rapid",
+          "tip": "notiune",
+          "sens": "Persoană care transformă medicamentul mai repede decât nivelul obișnuit pentru calea enzimatică studiată. Capitolul folosește etichetele de viteză contextual.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1584,
+          "sursa": "Bănescu 2015, cap. 6, p. 130 (PDF 136)",
+          "lexic": false,
+          "glosa": "activitate enzimatică peste nivelul normal",
+          "definitie": "Transformă substanța mai repede decât clasa normală, sub intervalul ultrarapid când cele două clase sunt separate.",
+          "clasa": "calificativ",
+          "categorie": "fenotip de metabolizare"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:durere neuropata"
+        ],
+        null,
+        {
+          "id": "t:durere neuropata",
+          "element": "durere neuropată",
+          "tip": "notiune",
+          "sens": "Durere care rezultă dintr-o leziune ori o boală a căilor nervoase ce transmit sensibilitatea.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1585,
+          "sursa": "Bănescu 2015, cap. 6, p. 130 (PDF 136)",
+          "lexic": false,
+          "glosa": "durere cauzată de afectarea căilor senzitive",
+          "definitie": "Apare când o leziune sau o boală afectează sistemul nervos care transmite și prelucrează senzațiile.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "tip de durere"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:medicina personalizata"
+        ],
+        null,
+        {
+          "id": "t:medicina personalizata",
+          "element": "medicină personalizată",
+          "tip": "notiune",
+          "sens": "Abordare care adaptează îngrijirea la caracteristicile persoanei. În capitol vizează alegerea tratamentului ținând seama de profilul genetic.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1587,
+          "sursa": "Bănescu 2015, cap. 6, p. 130 (PDF 136)",
+          "lexic": false,
+          "glosa": "tratament adaptat caracteristicilor fiecărui pacient",
+          "definitie": "Alege strategia de îngrijire în funcție de particularități individuale, inclusiv de datele genetice când sunt relevante.",
+          "clasa": "metodă",
+          "categorie": "evaluarea răspunsului la medicament"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "p:-urie"
+        ],
+        null,
+        {
+          "id": "p:-urie",
+          "element": "-urie",
+          "tip": "parte",
+          "sens": "prezența unei substanțe în urină sau particularitate a urinării",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1588,
+          "subtip": "sufix",
+          "origine": "gr. oûron „urină”, prin -ouría",
+          "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)",
+          "glosa": "prezență în urină (sufix)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:hemoliza"
+        ],
+        null,
+        {
+          "id": "t:hemoliza",
+          "element": "hemoliză",
+          "tip": "termen",
+          "sens": "Distrugerea globulelor roșii. În deficitul de enzimă G-6-PD, unele medicamente pot favoriza distrugerea lor în vase și apariția anemiei.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1589,
+          "descompunere": "hem- „sânge” + -liză „desfacere” → „desfacerea globulelor roșii”",
+          "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)",
+          "glosa": "distrugerea globulelor roșii",
+          "definitie": "Globulele roșii sunt distruse prematur și eliberează hemoglobina (proteina care transportă oxigenul).",
+          "clasa": "anomalie și proces patologic",
+          "categorie": "distrugere celulară"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:hematurie"
+        ],
+        null,
+        {
+          "id": "t:hematurie",
+          "element": "hematurie",
+          "tip": "termen",
+          "sens": "Prezența globulelor roșii în urină. Tabelul o enumeră între manifestările raportate după administrarea unor medicamente în deficitul de G-6-PD.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1590,
+          "descompunere": "hemat- „sânge” + -urie „prezență în urină” → „sânge în urină”",
+          "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)",
+          "glosa": "globule roșii în urină",
+          "definitie": "Urina conține eritrocite, vizibile fie prin schimbarea culorii, fie numai la examinarea microscopică.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "modificare a urinei"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:mioglobinurie"
+        ],
+        null,
+        {
+          "id": "t:mioglobinurie",
+          "element": "mioglobinurie",
+          "tip": "termen",
+          "sens": "Prezența în urină a mioglobinei (proteina care leagă oxigenul în mușchi), eliberată în urma lezării mușchilor.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1591,
+          "descompunere": "mioglobină „proteină musculară care leagă oxigenul” + -urie „prezență în urină” → „mioglobină în urină”",
+          "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)",
+          "glosa": "proteină musculară eliberată în urină",
+          "definitie": "O proteină musculară care leagă oxigenul este eliminată prin rinichi după lezarea fibrelor musculare.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "modificare a urinei"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:acetiltransferaza"
+        ],
+        null,
+        {
+          "id": "t:acetiltransferaza",
+          "element": "acetiltransferază",
+          "tip": "termen",
+          "sens": "Enzimă care transferă o grupare acetil. În tabel este vorba de enzima care metabolizează anumite arilamine (compuși cu azot legat de un inel aromatic) și un medicament antituberculos.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1592,
+          "descompunere": "acetil- „gruparea derivată din acid acetic” + transferază „enzimă care mută o grupare” → „enzimă care transferă acetil”",
+          "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)",
+          "glosa": "enzimă care mută gruparea –COCH₃ între molecule",
+          "definitie": "Mută gruparea –COCH₃ de la o moleculă donatoare la una acceptoare.",
+          "clasa": "substanță endogenă",
+          "categorie": "clasă de enzime"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:hiperuricemie"
+        ],
+        null,
+        {
+          "id": "t:hiperuricemie",
+          "element": "hiperuricemie",
+          "tip": "termen",
+          "sens": "Concentrație crescută de acid uric în sânge. Tabelul o leagă de eliminarea urinară redusă sub unele diuretice (medicamente care cresc producția de urină).",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1593,
+          "descompunere": "hiper- „peste normal” + uric „privitor la acidul uric” + -emie „în sânge” → „acid uric crescut în sânge”",
+          "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)",
+          "glosa": "nivel sanguin crescut de acid uric",
+          "definitie": "Concentrația acidului uric în sânge este peste intervalul de referință.",
+          "clasa": "semn, simptom, efect",
+          "categorie": "tulburare metabolică"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:deficit de g-6-pd"
+        ],
+        null,
+        {
+          "id": "t:deficit de g-6-pd",
+          "element": "deficit de G-6-PD",
+          "tip": "notiune",
+          "sens": "Activitate scăzută a enzimei G-6-PD, care face globulele roșii vulnerabile la hemoliză după expunerea la anumite medicamente.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1595,
+          "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)",
+          "lexic": false,
+          "glosa": "vulnerabilitate ereditară a globulelor roșii la oxidare",
+          "definitie": "Globulele roșii sunt mai ușor distruse deoarece capacitatea de apărare împotriva oxidării este redusă.",
+          "clasa": "boală și sindrom",
+          "categorie": "deficit enzimatic cu sensibilitate medicamentoasă"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:succinilcolina"
+        ],
+        null,
+        {
+          "id": "t:succinilcolina",
+          "element": "succinilcolină",
+          "tip": "notiune",
+          "sens": "Miorelaxant (medicament care relaxează mușchii) folosit la anestezie. Efectul său dispare prin metabolizarea de către enzima plasmatică butirilcolinesterază.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1596,
+          "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)",
+          "glosa": "medicament cu blocaj muscular prin depolarizare",
+          "definitie": "Produce depolarizarea prelungită la joncțiunea neuromusculară și astfel relaxează mușchii scheletici.",
+          "clasa": "substanță exogenă",
+          "categorie": "blocant neuromuscular"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:deficit de butirilcolinesteraza"
+        ],
+        null,
+        {
+          "id": "t:deficit de butirilcolinesteraza",
+          "element": "deficit de butirilcolinesterază",
+          "tip": "notiune",
+          "sens": "Activitate plasmatică redusă a enzimei care inactivează succinilcolina (medicament care relaxează mușchii). Efectul de paralizie se poate prelungi, inclusiv la mușchii respirației.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1598,
+          "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)",
+          "lexic": false,
+          "glosa": "inactivare insuficientă a succinilcolinei",
+          "definitie": "Activitatea redusă a enzimei plasmatice prelungește paralizia după administrarea succinilcolinei.",
+          "clasa": "boală și sindrom",
+          "categorie": "deficit enzimatic cu sensibilitate medicamentoasă"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:hipertermie maligna"
+        ],
+        null,
+        {
+          "id": "t:hipertermie maligna",
+          "element": "hipertermie malignă",
+          "tip": "termen",
+          "sens": "Criză acută la persoane cu predispoziție ereditară, declanșată de unele anestezice inhalatorii sau de succinilcolină. Mușchii devin rigizi, produc mult dioxid de carbon și temperatura crește.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1599,
+          "descompunere": "hiper- „peste normal” + term- (gr. thermós „cald”) + -ie „stare” + malignă „gravă” → „creștere gravă a temperaturii”",
+          "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)",
+          "glosa": "criză musculară gravă declanșată de anestezice",
+          "definitie": "În persoanele susceptibile, anumite anestezice declanșează metabolism muscular accelerat, rigiditate și creșterea temperaturii.",
+          "clasa": "boală și sindrom",
+          "categorie": "reacție la anestezie"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:acetilator lent"
+        ],
+        null,
+        {
+          "id": "t:acetilator lent",
+          "element": "acetilator lent",
+          "tip": "notiune",
+          "sens": "Persoană care transformă încet anumite medicamente prin transferul unei grupări acetil. În tabel, această activitate redusă explică predispoziția la neuropatie periferică (afectarea nervilor periferici) după un tratament antituberculos.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1600,
+          "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)",
+          "lexic": false,
+          "glosa": "activitate scăzută a acetiltransferazei",
+          "definitie": "Transferă mai încet grupări acetil pe anumite medicamente, ceea ce le poate prelungi prezența în organism.",
+          "clasa": "calificativ",
+          "categorie": "fenotip de metabolizare"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:izoniazida"
+        ],
+        null,
+        {
+          "id": "t:izoniazida",
+          "element": "izoniazidă",
+          "tip": "notiune",
+          "sens": "Medicament folosit în tratamentul tuberculozei. La acetilatorii lenți crește riscul de neuropatie periferică.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1601,
+          "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)",
+          "glosa": "antituberculos prelucrat de acetiltransferază",
+          "definitie": "Medicament care împiedică formarea unor componente ale peretelui bacilului tuberculozei și este inactivat prin acetilare.",
+          "clasa": "substanță exogenă",
+          "categorie": "medicament antituberculos"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:benzidina"
+        ],
+        null,
+        {
+          "id": "t:benzidina",
+          "element": "benzidină",
+          "tip": "notiune",
+          "sens": "Arilamină cancerigenă. Tabelul o menționează ca expunere relevantă pentru riscul de cancer, inclusiv vezical, în contextul activității acetiltransferazei.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1602,
+          "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)",
+          "glosa": "arilamină cancerigenă asociată cu tumori vezicale",
+          "definitie": "Compus aromatic cu două grupe amino, folosit istoric la fabricarea coloranților, asociat cu riscul de cancer de vezică.",
+          "clasa": "substanță exogenă",
+          "categorie": "factor nociv"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:guta"
+        ],
+        null,
+        {
+          "id": "t:guta",
+          "element": "gută",
+          "tip": "notiune",
+          "sens": "Boală prin depunerea cristalelor formate din acid uric, mai ales în articulații. Unele diuretice pot favoriza agravarea prin reducerea eliminării acidului uric.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1603,
+          "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)",
+          "glosa": "artrită provocată de cristale de urat",
+          "definitie": "Depunerea cristalelor de urat (sarea acidului uric) declanșează episoade de inflamație articulară.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală prin acumulare metabolică"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:diuretic"
+        ],
+        null,
+        {
+          "id": "t:diuretic",
+          "element": "diuretic",
+          "tip": "termen",
+          "sens": "Medicament care crește formarea urinei. Unele diuretice reduc eliminarea acidului uric și pot agrava guta.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1604,
+          "descompunere": "di- (gr. diá „prin”) + ur- (gr. oûron „urină”) + -etic „care favorizează” → „care favorizează urinarea”",
+          "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)",
+          "glosa": "medicament care crește producția de urină",
+          "definitie": "Crește eliminarea apei prin rinichi, de obicei prin sporirea eliminării de sodiu.",
+          "clasa": "substanță exogenă",
+          "categorie": "clasă de medicamente"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:hemocromatoza"
+        ],
+        null,
+        {
+          "id": "t:hemocromatoza",
+          "element": "hemocromatoză",
+          "tip": "notiune",
+          "sens": "Boală cu acumulare excesivă de fier, care poate leza ficatul și alte organe.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1605,
+          "sursa": "Bănescu 2015, cap. 6, pp. 131–132 (PDF 137–138)",
+          "glosa": "supraîncărcare cu fier care lezează organele",
+          "definitie": "Acumularea treptată a fierului în țesuturi poate leza ficatul, pancreasul, inima și articulațiile.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală prin acumulare metabolică"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:hemofilie"
+        ],
+        null,
+        {
+          "id": "t:hemofilie",
+          "element": "hemofilie",
+          "tip": "termen",
+          "sens": "Tulburare ereditară a coagulării care favorizează sângerarea. Riscul de sângerare crește dacă este frânată și alipirea trombocitelor.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1606,
+          "descompunere": "hem- „sânge” + -filie (gr. philía „înclinație”) → „înclinație la sângerare”",
+          "sursa": "Bănescu 2015, cap. 6, p. 132 (PDF 138)",
+          "glosa": "sângerare prin deficit ereditar de coagulare",
+          "definitie": "Deficitul ereditar al unui factor de coagulare poate provoca sângerări prelungite și hemoragii în articulații.",
+          "clasa": "boală și sindrom",
+          "categorie": "tulburare de coagulare"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:aspirina"
+        ],
+        null,
+        {
+          "id": "t:aspirina",
+          "element": "aspirină",
+          "tip": "notiune",
+          "sens": "Acid acetilsalicilic, cu efect antiagregant plachetar. Tabelul o asociază cu accentuarea sângerărilor la persoanele cu hemofilie.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1607,
+          "sursa": "Bănescu 2015, cap. 6, p. 132 (PDF 138)",
+          "sinonime": [
+            "acid acetilsalicilic"
+          ],
+          "glosa": "analgezic și antiagregant cu efect plachetar ireversibil",
+          "definitie": "Inhibă ireversibil o enzimă din trombocite și astfel reduce producția semnalului care le favorizează alipirea.",
+          "clasa": "substanță exogenă",
+          "categorie": "inhibitor al agregării plachetare"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:porfirie"
+        ],
+        null,
+        {
+          "id": "t:porfirie",
+          "element": "porfirie",
+          "tip": "notiune",
+          "sens": "Boală dintr-un grup produs de tulburări ale sintezei hemului (grupă cu fier din hemoglobină). În unele forme, anumite medicamente pot declanșa manifestări.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1608,
+          "sursa": "Bănescu 2015, cap. 6, p. 132 (PDF 138)",
+          "glosa": "boală prin blocarea fabricării hemului",
+          "definitie": "Un defect al sintezei hemului face să se acumuleze produși intermediari, cu manifestări neurologice, abdominale sau cutanate, după formă.",
+          "clasa": "boală și sindrom",
+          "categorie": "boală prin acumulare metabolică"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "t:barbituric"
+        ],
+        null,
+        {
+          "id": "t:barbituric",
+          "element": "barbituric",
+          "tip": "notiune",
+          "sens": "Medicament dintr-o clasă de sedative (substanțe care reduc activitatea sistemului nervos). Tabelul include clasa între factorii de agravare ai unor porfirii.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1609,
+          "sursa": "Bănescu 2015, cap. 6, p. 132 (PDF 138)",
+          "glosa": "sedativ ce prelungește deschiderea canalului GABA-A",
+          "definitie": "Derivat care amplifică inhibiția prin receptorul GABA-A și poate declanșa manifestări în unele porfirii.",
+          "clasa": "substanță exogenă",
+          "categorie": "clasă de medicamente"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:deficit de butirilcolinesteraza ↔ hipertermie maligna"
+        ],
+        null,
+        {
+          "id": "c:deficit de butirilcolinesteraza ↔ hipertermie maligna",
+          "element": "deficit de butirilcolinesterază ↔ hipertermie malignă",
+          "tip": "capcana",
+          "sens": "După succinilcolină, deficitul prelungește blocajul mușchilor și poate produce apnee (oprirea respirației). Criza de hipertermie malignă produce rigiditate și o creștere rapidă a dioxidului de carbon.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1610,
+          "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)"
+        }
+      ],
+      [
+        [
+          "elemente",
+          "c:guta ↔ hiperuricemie"
+        ],
+        null,
+        {
+          "id": "c:guta ↔ hiperuricemie",
+          "element": "hiperuricemie ↔ gută",
+          "tip": "capcana",
+          "sens": "Hiperuricemia este nivelul crescut de acid uric în sânge. Guta este boala provocată de depunerea cristalelor de urat; un nivel crescut poate exista fără gută.",
+          "materie": "Genetică medicală",
+          "lot": "Genetică medicală#25",
+          "data": "2026-12-14",
+          "ordine": 1611,
+          "sursa": "Bănescu 2015, cap. 6, p. 131 (PDF 137)"
+        }
+      ],
+      [
+        [
+          "loturi",
+          "Genetică medicală#25"
+        ],
+        null,
+        {
+          "materie": "Genetică medicală",
+          "nr": 25,
+          "data": "2026-12-14",
+          "creat": "2026-12-14T02:49:06",
+          "surse": "Bănescu 2015, cap. 6, pp. 125–132 (PDF 131–138)",
+          "presupune": ""
+        }
+      ]
+    ]
+  }
+}
