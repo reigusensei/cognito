@@ -156,8 +156,8 @@
 },
 {
 "id": "pascanu2005:c2:g032",
-"de_ce": "O sondă FISH este un fragment marcat de ADN care recunoaște o secvență complementară. Pentru sonda descrisă aici, cartea dă circa 40 kb, adică aproximativ 40 000 de nucleotide pe catena sondei. Este dimensiunea exemplului din curs, iar sondele folosite în practică au lungimi diferite.",
-"capcana": "Cifra din grilă privește lungimea sondei, distinctă de lungimea regiunii lipsă sau de limita de rezoluție a microscopului. 4 și 400 kb mută valoarea cu un ordin de mărime, iar 20 și 80 kb sunt jumătatea și dublul celor 40 kb din pagină."
+"de_ce": "În hibridizarea fluorescentă in situ (FISH), sonda este un fragment de ADN marcat care se leagă de secvența complementară din cromozom. Cei 40 kb din descrierea sondei înseamnă circa 40 000 de nucleotide în singura ei catenă.",
+"capcana": "În exemplul cu deleția, sonda rămâne fără secvența cromozomială de care s-ar lega, iar semnalul fluorescent lipsește. Aici semnalul arată dacă ținta este prezentă, pe când valoarea în kb din curs arată lungimea fragmentului de ADN folosit drept sondă."
 },
 {
 "id": "pascanu2005:c2:g033",
