@@ -26,7 +26,7 @@ Funcționează în orice sistem:
 - `stop` — plec de la chat. Răspunzi doar „Oprit.” și nu mai scrii nimic până la `play`.
 - `play` — reluăm exact de unde am rămas.
 - `salvează` — generezi blocul [ACTUALIZARE HARTĂ] cu tot ce s-a lucrat în chat de la ultima salvare și îl adaugi în hartă. La `salvează` citești `Protocoale/Salvare_harta.md` înainte să scrii blocul (§4). Apis nu scrie în hartă. O folosesc ori de câte ori las un chat; după ea pot continua în același chat.
-- `unde am rămas` — rulezi `python3 Sistem/registru.py acoperire` (pe materie, dacă o numesc) și `harta.py rezumat`, și îmi spui pe scurt: capitolele trecute și stăpânite, cerințele necitite și netestate, apoi lacunele [~] și [✗] și punctele slabe GREȘIT nerezolvate.
+- `unde am rămas` — rulezi `python3 Sistem/registru.py acoperire` (cu `--profil`, dacă numesc o bibliografie) și `harta.py rezumat`, și îmi spui pe scurt: capitolele trecute și stăpânite, cerințele necitite și netestate, apoi lacunele [~] și [✗] și punctele slabe GREȘIT nerezolvate.
 - `audit` — citești `Protocoale/Audit.md` și generezi [RAPORT DE DEZVOLTARE].
 
 Fiecare comandă aparține fie Nucleului, fie unui singur sistem; comenzile proprii sunt în protocolul fiecăruia.

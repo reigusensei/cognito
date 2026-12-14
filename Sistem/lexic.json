@@ -28,9 +28,9 @@
    "motiv_neclar": "ce inseamna anti folic",
    "neclar_rezolvat": "2026-12-09",
    "neclar_nota": "corectat 2026-12-08: nota spune ce înseamnă antifolic; reprodus în aplicație 2026-12-09",
-   "treapta": 1,
+   "treapta": 2,
    "stapanit": null,
-   "ultima": "2026-12-10T16:13:07"
+   "ultima": "2026-12-11T22:55:40"
   },
   "date:gen-lp12-1-03": {
    "element": "1, 3, 16, 19, 20",
@@ -731,9 +731,9 @@
   },
   "p:-emie": {
    "element": "-emie",
-   "treapta": 1,
+   "treapta": 2,
    "stapanit": null,
-   "ultima": "2026-12-09T19:13:38"
+   "ultima": "2026-12-11T22:54:56"
   },
   "p:-ida": {
    "element": "-idă",
@@ -1129,6 +1129,30 @@
    "treapta": 1,
    "stapanit": null,
    "ultima": "2026-12-10T16:13:37"
+  },
+  "fl:t:ptc": {
+   "element": "PTC",
+   "treapta": 1,
+   "stapanit": null,
+   "ultima": "2026-12-11T22:55:10"
+  },
+  "date:gen-pascanu-c3-13b-03": {
+   "element": "Cei doi coloranți menționați pentru marcajul R",
+   "treapta": 1,
+   "stapanit": null,
+   "ultima": "2026-12-11T22:56:15"
+  },
+  "date:pascanu2005-c12-d3": {
+   "element": "Cum se modifică parametrii triplului test în trisomia 18?",
+   "treapta": 1,
+   "stapanit": null,
+   "ultima": "2026-12-11T22:58:48"
+  },
+  "date:gen-lp12-13a-11": {
+   "element": "Bandările cu benzi pe toată lungimea cromozomului",
+   "treapta": 1,
+   "stapanit": null,
+   "ultima": "2026-12-13T14:09:20"
   }
  },
  "istoric": [
@@ -2108,92 +2132,108 @@
    "Genetică medicală#2": "t:testul micronucleilor"
   },
   "runda": {
-   "id": "24240bd0-b2cc-463b-8fc8-f0256a179b75",
+   "id": "08c0c3c5-fa24-4233-a948-cf2869f61f69",
    "test": {
     "scope": {
      "k": "tot"
     },
-    "mod": "nume"
+    "mod": "liste"
    },
-   "numar": 4,
-   "i": 0,
-   "raspunsuri": {},
+   "numar": 7,
+   "i": 3,
+   "raspunsuri": {
+    "0": {
+     "res": {
+      "ok": false
+     },
+     "raw": "",
+     "alegere": 2
+    },
+    "1": {
+     "res": {
+      "ok": false
+     },
+     "raw": "",
+     "alegere": 3
+    },
+    "2": {
+     "res": {
+      "ok": false
+     },
+     "raw": "",
+     "alegere": 0
+    }
+   },
    "itemi": [
     {
-     "key": "date:gen-lp12-3-09",
-     "id": "gen-lp12-3-09",
+     "key": "date:gen-pascanu-c3-13b-03",
+     "id": "gen-pascanu-c3-13b-03",
      "d": {
-      "id": "gen-lp12-3-09",
-      "modul": "3",
-      "titlu_modul": "Criteriile de identificare: cantitative și calitative",
-      "tip": "nume",
-      "intrebare": "Exemplu de agent cromozomoclazic folosit la evidențierea situsurilor fragile",
-      "raspuns": "substanțele antifolice",
+      "id": "gen-pascanu-c3-13b-03",
+      "modul": "13b",
+      "tip": "lista",
+      "intrebare": "Cei doi coloranți menționați pentru marcajul R",
+      "raspuns": "Giemsa, acridin orange",
       "variante": [
-       "colchicina",
-       "heparina",
-       "tripsina"
+       "Giemsa, quinacrină",
+       "acridin orange, nitrat de argint",
+       "quinacrină, nitrat de argint"
       ],
+      "context": "După denaturare și tratamentul salin, marcajul R folosește Giemsa sau acridin orange.",
+      "leg": "t:marcaj r",
+      "sursa": "Pascanu 2005, p. 34 (PDF 37)",
       "accepta": [
-       "antifolice"
-      ],
-      "context": "Criteriile calitative: Situsurile fragile: regiuni cu rupturi mult mai frecvente; evidențiate prin culturi speciale, în medii restrictive sau cu agenți cromozomoclazici (ex.: substanțe antifolice); de obicei fără manifestări fenotipice; excepția: Xq27.3, asociat frecvent cu dizabilitatea intelectuală (cartea îl numește FRAXE; în literatură, Xq27.3 = FRAXA, iar FRAXE e în Xq28); posibil implicate în progresia tumorală, prin …",
-      "leg": "t:cromozomoclazic",
-      "nota": "Antifolic = care blochează folosirea acidului folic (vitamina B9), de care celula are nevoie ca să-și facă nucleotidele ADN-ului. În cultură, lipsa lui face să se rupă situsurile fragile sensibile la folat.",
-      "sursa": "Pascanu 2005, p. 31 (PDF 34)"
+       "Giemsa, acridină oranj",
+       "soluție Giemsa, acridin orange"
+      ]
      },
-     "leg": "t:cromozomoclazic",
+     "leg": "t:marcaj r",
      "materii": {},
      "module": [
       {
        "materie": "Genetică medicală",
-       "modul": "3",
-       "titlu": "Criteriile de identificare: cantitative și calitative"
+       "modul": "13b",
+       "titlu": "Marcajul G și marcajul Q"
       }
      ],
      "kind": "data",
      "t": 1,
-     "mod": "nume",
+     "mod": "liste",
      "opts": [
       {
-       "txt": "tripsina"
+       "txt": "Giemsa, quinacrină"
       },
       {
-       "txt": "heparina"
-      },
-      {
-       "txt": "substanțele antifolice",
+       "txt": "Giemsa, acridin orange",
        "right": true
       },
       {
-       "txt": "colchicina"
+       "txt": "acridin orange, nitrat de argint"
+      },
+      {
+       "txt": "quinacrină, nitrat de argint"
       }
      ]
     },
     {
-     "key": "date:gen-lp12-14-08",
-     "id": "gen-lp12-14-08",
+     "key": "date:pascanu2005-c12-d3",
+     "id": "pascanu2005-c12-d3",
      "d": {
-      "id": "gen-lp12-14-08",
+      "id": "pascanu2005-c12-d3",
       "modul": "14",
-      "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
-      "tip": "nume",
-      "intrebare": "Malformațiile unice de cauză multifactorială (cord, membre): indicație de cariotip",
-      "raspuns": "nu",
+      "tip": "lista",
+      "intrebare": "Cum se modifică parametrii triplului test în trisomia 18?",
+      "raspuns": "AFP↓, E3↓, hCG↓",
       "variante": [
-       "da, mereu",
-       "doar prenatal",
-       "doar dacă sunt grave"
+       "AFP↓, E3↓, hCG↑",
+       "AFP↑, E3↑, hCG↑",
+       "AFP↑, E3↓, hCG↓"
       ],
-      "accepta": [
-       "nu au",
-       "nu au indicatie"
-      ],
-      "context": "Limitele (carte, p. 40): cariotipul e inutil în afecțiunile monogenice sau poligenice (gena sau genele anormale necesită tehnici de genetică moleculară); malformațiile unice, chiar grave, de cauză multifactorială (malformații de cord, anomalii ale membrelor) nu au indicație de examen citogenetic.",
-      "leg": "t:multifactorial",
-      "sursa": "Pascanu 2005, p. 40 (PDF 43)"
+      "leg": "t:sindromul edwards",
+      "context": "Spre deosebire de trisomia 21, în trisomia 18 (sindromul Edwards) toți parametrii triplului test sunt scăzuți.",
+      "sursa": "Pașcanu 2005, p. 149"
      },
-     "leg": "t:multifactorial",
+     "leg": "t:sindromul edwards",
      "materii": {},
      "module": [
       {
@@ -2204,214 +2244,43 @@
      ],
      "kind": "data",
      "t": 1,
-     "mod": "nume",
+     "mod": "liste",
      "opts": [
       {
-       "txt": "doar prenatal"
-      },
-      {
-       "txt": "nu",
+       "txt": "AFP↓, E3↓, hCG↓",
        "right": true
       },
       {
-       "txt": "doar dacă sunt grave"
+       "txt": "AFP↓, E3↓, hCG↑"
       },
       {
-       "txt": "da, mereu"
+       "txt": "AFP↑, E3↑, hCG↑"
+      },
+      {
+       "txt": "AFP↑, E3↓, hCG↓"
       }
      ]
     },
     {
-     "key": "date:gen-pascanu-c2-069",
-     "id": "gen-pascanu-c2-069",
+     "key": "date:gen-lp12-13a-11",
+     "id": "gen-lp12-13a-11",
      "d": {
-      "id": "gen-pascanu-c2-069",
-      "modul": "18a",
-      "titlu_modul": "CGH și array-CGH",
-      "tip": "nume",
-      "intrebare": "Culoarea în exces pentru pierderea de material la pacient, conform convenției din carte",
-      "raspuns": "roșu",
-      "variante": [
-       "verde",
-       "galben",
-       "albastru"
-      ],
-      "leg": "t:cgh",
-      "context": "Excesul de roșu corespunde deficitului de ADN al pacientului față de martor.",
-      "sursa": "Pascanu 2005, p. 29 (PDF 32)"
-     },
-     "leg": "t:cgh",
-     "materii": {},
-     "module": [
-      {
-       "materie": "Genetică medicală",
-       "modul": "18a",
-       "titlu": "CGH și array-CGH"
-      }
-     ],
-     "kind": "data",
-     "t": 1,
-     "mod": "nume",
-     "opts": [
-      {
-       "txt": "albastru"
-      },
-      {
-       "txt": "galben"
-      },
-      {
-       "txt": "roșu",
-       "right": true
-      },
-      {
-       "txt": "verde"
-      }
-     ]
-    },
-    {
-     "key": "date:gen-pascanu-c4-011",
-     "id": "gen-pascanu-c4-011",
-     "d": {
-      "id": "gen-pascanu-c4-011",
-      "modul": "50",
-      "tip": "nume",
-      "sursa": "Pascanu 2005, p. 41 (PDF 44)",
-      "leg": "t:triploidie",
-      "intrebare": "Care este eroarea de fecundare dată de Pașcanu drept cauza cea mai frecventă a triploidiei?",
-      "raspuns": "dispermie",
-      "variante": [
-       "diginie",
-       "endoreduplicare",
-       "nondisjuncție mitotică"
-      ],
-      "context": "În schema cărții două contribuții spermatice și un complement ovular dau trei seturi."
-     },
-     "leg": "t:triploidie",
-     "materii": {},
-     "module": [
-      {
-       "materie": "Genetică medicală",
-       "modul": "50",
-       "titlu": "Mutațiile: definiție și clasificare"
-      }
-     ],
-     "kind": "data",
-     "t": 1,
-     "mod": "nume",
-     "opts": [
-      {
-       "txt": "diginie"
-      },
-      {
-       "txt": "dispermie",
-       "right": true
-      },
-      {
-       "txt": "nondisjuncție mitotică"
-      },
-      {
-       "txt": "endoreduplicare"
-      }
-     ]
-    },
-    {
-     "key": "date:gen-lp12-11b-04",
-     "id": "gen-lp12-11b-04",
-     "d": {
-      "id": "gen-lp12-11b-04",
-      "modul": "11b",
-      "titlu_modul": "Fecundarea",
-      "tip": "nume",
-      "intrebare": "La vârste înaintate, ce sex predomină",
-      "raspuns": "feminin",
-      "variante": [
-       "masculin",
-       "niciunul: raportul e 1:1",
-       "depinde de regiune"
-      ],
-      "accepta": [
-       "femei",
-       "mai multe femei",
-       "sex feminin"
-      ],
-      "nota": "Organismele 46,XY se pierd mai des, încă din viața intrauterină, așa că raportul de la naștere se inversează.",
-      "context": "Raportul sexelor la naștere nu este 1:1: rezultă mai mulți produși de concepție de sex masculin; pierderea progresivă mai accentuată a organismelor 46,XY, începând cu viața intrauterină, inversează raportul la vârste înaintate.",
-      "leg": "t:sex genetic"
-     },
-     "leg": "t:sex genetic",
-     "materii": {},
-     "module": [
-      {
-       "materie": "Genetică medicală",
-       "modul": "11b",
-       "titlu": "Fecundarea"
-      }
-     ],
-     "kind": "data",
-     "t": 2,
-     "mod": "nume",
-     "hint": "f _ m _ n _ n"
-    },
-    {
-     "key": "date:gen-lp12-16-08",
-     "id": "gen-lp12-16-08",
-     "d": {
-      "id": "gen-lp12-16-08",
-      "modul": "16",
-      "titlu_modul": "Grupele A–G și heteromorfismul",
-      "tip": "nume",
-      "intrebare": "Grupa cromozomului X",
-      "raspuns": "C",
-      "variante": [
-       "G",
-       "B",
-       "E"
-      ],
-      "accepta": [
-       "grupa c"
-      ],
-      "nota": "X e mijlociu și submetacentric, ca 6–12, deci intră în grupa lor (C).",
-      "context": "Grupa C: 6–12 și X (mijlocii, submetacentrici); 9: constricție secundară interstițială pe brațul lung.",
-      "leg": "t:grupele de cromozomi (a–g)",
-      "sursa": "Pascanu 2005, p. 30 (PDF 33)"
-     },
-     "leg": "t:grupele de cromozomi (a–g)",
-     "materii": {},
-     "module": [
-      {
-       "materie": "Genetică medicală",
-       "modul": "16",
-       "titlu": "Grupele A–G și heteromorfismul"
-      }
-     ],
-     "kind": "data",
-     "t": 2,
-     "mod": "nume",
-     "hint": "răspuns scurt: un singur caracter"
-    },
-    {
-     "key": "date:gen-lp12-13a-06",
-     "id": "gen-lp12-13a-06",
-     "d": {
-      "id": "gen-lp12-13a-06",
+      "id": "gen-lp12-13a-11",
       "modul": "13a",
       "titlu_modul": "Colorarea Giemsa și generațiile tehnicilor de bandare",
-      "tip": "nume",
-      "intrebare": "Tehnica generației a IV-a",
-      "raspuns": "FISH",
+      "tip": "lista",
+      "intrebare": "Bandările cu benzi pe toată lungimea cromozomului",
+      "raspuns": "G, Q, R",
       "variante": [
-       "bandarea G",
-       "bandarea de înaltă rezoluție",
-       "colorarea uniformă"
+       "G, Q, C",
+       "C, NOR, G",
+       "Q, R, NOR"
       ],
-      "accepta": [
-       "hibridizarea fluorescenta in situ"
-      ],
-      "context": "Generațiile tehnicilor de analiză cromozomială: Generația a IV-a (1991): tehnicile de citogenetică moleculară, FISH (fluorescent in situ hybridization).",
-      "leg": "t:generatiile tehnicilor de analiza cromozomiala",
+      "context": "Clasificarea tehnicilor de bandare: (a) cu număr mare de benzi pe toată lungimea cromozomilor: G, Q, R; (b) care colorează doar anumite benzi sau regiuni: C (regiunile centromerice), NOR (organizatorii nucleolari ai acrocentricilor, cu nitrat de argint).",
+      "leg": "t:bandare (marcaj)",
       "sursa": "Pascanu 2005, p. 33 (PDF 36)"
      },
-     "leg": "t:generatiile tehnicilor de analiza cromozomiala",
+     "leg": "t:bandare (marcaj)",
      "materii": {},
      "module": [
       {
@@ -2421,160 +2290,357 @@
       }
      ],
      "kind": "data",
-     "t": 3,
-     "mod": "nume"
-    },
-    {
-     "key": "date:gen-lp12-18a-02",
-     "id": "gen-lp12-18a-02",
-     "d": {
-      "id": "gen-lp12-18a-02",
-      "modul": "18a",
-      "titlu_modul": "CGH și array-CGH",
-      "tip": "nume",
-      "intrebare": "Ce detectează CGH",
-      "raspuns": "anomalii cantitative (CNV)",
-      "variante": [
-       "translocații echilibrate",
-       "inversii",
-       "mutații punctiforme"
-      ],
-      "accepta": [
-       "anomalii cantitative",
-       "cnv",
-       "variatia numarului de copii",
-       "microdeletii si microduplicatii"
-      ],
-      "nota": "CGH nu vede rearanjările echilibrate: nu se pierde și nu se câștigă material.",
-      "context": "Hibridizarea genomică comparativă (CGH, comparative genome hybridization), „cariotipul molecular”: principiul metodei este hibridizarea a 2 probe, genomul control (normal) și genomul pacientului; permite o analiză a întregului genom; rezoluție și sensibilitate mai bune; detectează anomalii genomice cantitative, variația numărului de copii (CNV, copy number variants), microdeleții / microduplicații.",
-      "leg": "t:cgh",
-      "sursa": "Pascanu 2005, p. 29 (PDF 32)"
-     },
-     "leg": "t:cgh",
-     "materii": {},
-     "module": [
-      {
-       "materie": "Genetică medicală",
-       "modul": "18a",
-       "titlu": "CGH și array-CGH"
-      }
-     ],
-     "kind": "data",
      "t": 1,
-     "mod": "nume",
+     "mod": "liste",
      "opts": [
       {
-       "txt": "mutații punctiforme"
+       "txt": "G, Q, C"
       },
       {
-       "txt": "anomalii cantitative (CNV)",
+       "txt": "C, NOR, G"
+      },
+      {
+       "txt": "Q, R, NOR"
+      },
+      {
+       "txt": "G, Q, R",
        "right": true
-      },
-      {
-       "txt": "inversii"
-      },
-      {
-       "txt": "translocații echilibrate"
       }
      ]
     },
     {
-     "key": "date:gen-lp12-17-07",
-     "id": "gen-lp12-17-07",
+     "key": "date:pascanu2005-c12-d23",
+     "id": "pascanu2005-c12-d23",
      "d": {
-      "id": "gen-lp12-17-07",
-      "modul": "17",
-      "titlu_modul": "FISH: principiul, sondele, indicațiile",
-      "tip": "nume",
-      "intrebare": "Tipul de analiză pe care îl permite FISH",
-      "raspuns": "țintită",
+      "id": "pascanu2005-c12-d23",
+      "modul": "48",
+      "tip": "lista",
+      "intrebare": "Care sunt cele cinci categorii calitative ale riscului de recurență în sfatul genetic?",
+      "raspuns": "Total, foarte mare, mare, moderat, mic",
       "variante": [
-       "a întregului genom",
-       "genotiparea",
-       "secvențierea"
+       "Absolut, sever, intermediar, redus, neglijabil",
+       "Major, mediu, minor, nul",
+       "Dominant, recesiv, intermediar, scăzut, absent"
       ],
-      "accepta": [
-       "tintita",
-       "analiza tintita"
-      ],
-      "context": "FISH (hibridizarea fluorescentă in situ): principiul este hibridizarea unui fragment de ADN marcat cu substanțe fluorescente (sonda ADN) cu o secvență ADN țintă (de la pacient, din cromozomi metafazici sau nuclei interfazici), pentru a identifica regiunea de interes a genomului; permite analiza țintită; nu permite o analiză eficientă a întregului genom.",
-      "leg": "t:fish"
+      "leg": "t:risc de recurenta",
+      "context": "Riscul de recurență calculat în sfatul genetic poate fi total, foarte mare, mare, moderat sau mic.",
+      "sursa": "Pașcanu 2005, p. 158"
      },
-     "leg": "t:fish",
+     "leg": "t:risc de recurenta",
      "materii": {},
      "module": [
       {
        "materie": "Genetică medicală",
-       "modul": "17",
-       "titlu": "FISH: principiul, sondele, indicațiile"
+       "modul": "48",
+       "titlu": "Bolile genetice: impactul și clasificarea — memorare"
       }
      ],
      "kind": "data",
      "t": 1,
-     "mod": "nume",
+     "mod": "liste",
      "opts": [
       {
-       "txt": "secvențierea"
+       "txt": "Major, mediu, minor, nul"
       },
       {
-       "txt": "țintită",
+       "txt": "Total, foarte mare, mare, moderat, mic",
        "right": true
       },
       {
-       "txt": "a întregului genom"
+       "txt": "Absolut, sever, intermediar, redus, neglijabil"
       },
       {
-       "txt": "genotiparea"
+       "txt": "Dominant, recesiv, intermediar, scăzut, absent"
       }
      ]
     },
     {
-     "key": "date:gen-lp12-1-09",
-     "id": "gen-lp12-1-09",
+     "key": "date:gen-lp12-11a-02",
+     "id": "gen-lp12-11a-02",
      "d": {
-      "id": "gen-lp12-1-09",
-      "modul": "1",
-      "titlu_modul": "Elementele facultative și tipurile morfologice",
-      "tip": "nume",
-      "intrebare": "Cromozomii telocentrici, în cariotipul uman normal",
-      "raspuns": "nu există",
+      "id": "gen-lp12-11a-02",
+      "modul": "11a",
+      "titlu_modul": "Erorile meiozei",
+      "tip": "lista",
+      "intrebare": "Ce produce crossing over-ul inegal",
+      "raspuns": "deleții, duplicații",
       "variante": [
-       "doar Y",
-       "13, 14, 15",
-       "doar la femei"
+       "inversii, translocații",
+       "deleții, inversii",
+       "duplicații, izocromozomi"
       ],
-      "accepta": [
-       "niciunul",
-       "nu exista"
-      ],
-      "context": "Telocentrici: centromer terminal; nu există în cariotipul uman normal.",
-      "leg": "t:telocentric"
+      "context": "Erorile de recombinare și distribuție a materialului genetic în meioză: Crossing over inegal: schimb inegal de material genetic, prin alinierea greșită a omologilor de origine paternă și maternă; pierderea unor secvențe de pe un cromozom și dedublarea lor pe celălalt: deleții, respectiv duplicații.",
+      "leg": "t:crossing over inegal"
      },
-     "leg": "t:telocentric",
+     "leg": "t:crossing over inegal",
      "materii": {},
      "module": [
       {
        "materie": "Genetică medicală",
-       "modul": "1",
-       "titlu": "Elementele facultative și tipurile morfologice"
+       "modul": "11a",
+       "titlu": "Erorile meiozei"
       }
      ],
      "kind": "data",
      "t": 1,
-     "mod": "nume",
+     "mod": "liste",
      "opts": [
       {
-       "txt": "13, 14, 15"
-      },
-      {
-       "txt": "doar la femei"
-      },
-      {
-       "txt": "nu există",
+       "txt": "deleții, duplicații",
        "right": true
       },
       {
-       "txt": "doar Y"
+       "txt": "duplicații, izocromozomi"
+      },
+      {
+       "txt": "deleții, inversii"
+      },
+      {
+       "txt": "inversii, translocații"
+      }
+     ]
+    },
+    {
+     "key": "date:pascanu2005-c6-data-rob-frecv",
+     "id": "pascanu2005-c6-data-rob-frecv",
+     "d": {
+      "id": "pascanu2005-c6-data-rob-frecv",
+      "modul": "15",
+      "tip": "lista",
+      "intrebare": "Ce pereche este descrisă frecvent în fuziunile robertsoniene fără implicarea cromozomului 21?",
+      "raspuns": "13 și 14",
+      "variante": [
+       "9 și 22",
+       "11 și 22",
+       "14 și 18"
+      ],
+      "leg": "t:translocatie robertsoniana",
+      "context": "Fuziune centrică des întâlnită între doi autozomi acrocentrici, fără implicarea perechii 21.",
+      "sursa": "Pașcanu, Csép și Mureșan (2005), p. 68 (PDF 71)"
+     },
+     "leg": "t:translocatie robertsoniana",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "15",
+       "titlu": "Cariograma, idiograma și cariotipul"
+      }
+     ],
+     "kind": "data",
+     "t": 1,
+     "mod": "liste",
+     "opts": [
+      {
+       "txt": "9 și 22"
+      },
+      {
+       "txt": "13 și 14",
+       "right": true
+      },
+      {
+       "txt": "14 și 18"
+      },
+      {
+       "txt": "11 și 22"
+      }
+     ]
+    },
+    {
+     "key": "date:gen-pascanu-c2-003",
+     "id": "gen-pascanu-c2-003",
+     "d": {
+      "id": "gen-pascanu-c2-003",
+      "modul": "12",
+      "titlu_modul": "Etapele obținerii preparatului cromozomial",
+      "tip": "lista",
+      "intrebare": "Cele trei categorii de probe pentru culturi de lungă durată la Pașcanu",
+      "raspuns": "fibroblaste conjunctive, lichid amniotic, vilozități coriale",
+      "variante": [
+       "limfocite periferice, lichid amniotic, vilozități coriale",
+       "fibroblaste conjunctive, măduvă osoasă, vilozități coriale",
+       "fibroblaste conjunctive, lichid amniotic, sânge periferic"
+      ],
+      "leg": "t:culturi de lunga durata",
+      "context": "Culturile lungi folosesc fibroblaste conjunctive, celule epiteliale fetale din lichidul amniotic sau material din vilozități coriale.",
+      "sursa": "Pascanu 2005, p. 21 (PDF 24)",
+      "accepta": [
+       "fibroblaste, lichid amniotic, vilozități coriale"
+      ]
+     },
+     "leg": "t:culturi de lunga durata",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "12",
+       "titlu": "Etapele obținerii preparatului cromozomial"
+      }
+     ],
+     "kind": "data",
+     "t": 1,
+     "mod": "liste",
+     "opts": [
+      {
+       "txt": "fibroblaste conjunctive, măduvă osoasă, vilozități coriale"
+      },
+      {
+       "txt": "fibroblaste conjunctive, lichid amniotic, sânge periferic"
+      },
+      {
+       "txt": "limfocite periferice, lichid amniotic, vilozități coriale"
+      },
+      {
+       "txt": "fibroblaste conjunctive, lichid amniotic, vilozități coriale",
+       "right": true
+      }
+     ]
+    },
+    {
+     "key": "date:gen-pascanu-c3-15-08",
+     "id": "gen-pascanu-c3-15-08",
+     "d": {
+      "id": "gen-pascanu-c3-15-08",
+      "modul": "15",
+      "tip": "lista",
+      "intrebare": "Care sunt cele trei criterii de calitate ale preparatului la exercițiul de microscopie?",
+      "raspuns": "numărul de metafaze, dispersia, claritatea",
+      "variante": [
+       "numărul de metafaze, dimensiunea medie, claritatea",
+       "numărul de lame, dispersia, claritatea",
+       "numărul de metafaze, dispersia, numărul de sateliți"
+      ],
+      "context": "Calitatea culturii se apreciază prin numărul de metafaze, dispersia și claritatea cromozomilor.",
+      "leg": "t:metafaza",
+      "sursa": "Pascanu 2005, p. 40 (PDF 43)",
+      "accepta": [
+       "numărul de metafaze, dispersia cromozomilor, claritatea cromozomilor"
+      ]
+     },
+     "leg": "t:metafaza",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "15",
+       "titlu": "Cariograma, idiograma și cariotipul"
+      }
+     ],
+     "kind": "data",
+     "t": 1,
+     "mod": "liste",
+     "opts": [
+      {
+       "txt": "numărul de lame, dispersia, claritatea"
+      },
+      {
+       "txt": "numărul de metafaze, dispersia, claritatea",
+       "right": true
+      },
+      {
+       "txt": "numărul de metafaze, dimensiunea medie, claritatea"
+      },
+      {
+       "txt": "numărul de metafaze, dispersia, numărul de sateliți"
+      }
+     ]
+    },
+    {
+     "key": "date:gen-lp12-4-06",
+     "id": "gen-lp12-4-06",
+     "d": {
+      "id": "gen-lp12-4-06",
+      "modul": "4",
+      "titlu_modul": "Ciclul celular: interfaza și SCE",
+      "tip": "lista",
+      "intrebare": "Sindroamele de instabilitate genetică din curs",
+      "raspuns": "sindromul Bloom, ataxia-teleangiectazia",
+      "variante": [
+       "sindromul Down, sindromul Bloom",
+       "ataxia-teleangiectazia, sindromul Turner",
+       "sindromul Klinefelter, sindromul Bloom"
+      ],
+      "accepta": [
+       "Bloom, ataxia-teleangiectazia"
+      ],
+      "context": "SCE: normal 1–10; peste 10, periculoase pentru stabilitatea genomică; peste 100, în sindroamele de instabilitate genetică (sindromul Bloom, ataxia-teleangiectazia etc.).",
+      "leg": "t:sindromul bloom"
+     },
+     "leg": "t:sindromul bloom",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "4",
+       "titlu": "Ciclul celular: interfaza și SCE"
+      }
+     ],
+     "kind": "data",
+     "t": 1,
+     "mod": "liste",
+     "opts": [
+      {
+       "txt": "sindromul Klinefelter, sindromul Bloom"
+      },
+      {
+       "txt": "sindromul Down, sindromul Bloom"
+      },
+      {
+       "txt": "sindromul Bloom, ataxia-teleangiectazia",
+       "right": true
+      },
+      {
+       "txt": "ataxia-teleangiectazia, sindromul Turner"
+      }
+     ]
+    },
+    {
+     "key": "date:gen-pascanu-c2-056",
+     "id": "gen-pascanu-c2-056",
+     "d": {
+      "id": "gen-pascanu-c2-056",
+      "modul": "14",
+      "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
+      "tip": "lista",
+      "intrebare": "Perechea obiectivelor puternice pentru examinarea mitozelor la imersie",
+      "raspuns": "90×, 100×",
+      "variante": [
+       "10×, 20×",
+       "20×, 40×",
+       "40×, 90×"
+      ],
+      "leg": "t:obiectiv cu imersie",
+      "context": "Sunt enumerate obiectivele puternice de 90× și 100×, la imersie.",
+      "sursa": "Pascanu 2005, p. 26 (PDF 29)",
+      "accepta": [
+       "90, 100"
+      ]
+     },
+     "leg": "t:obiectiv cu imersie",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "14",
+       "titlu": "Analiza la microscop; indicațiile și limitele studiului cromozomial"
+      }
+     ],
+     "kind": "data",
+     "t": 1,
+     "mod": "liste",
+     "opts": [
+      {
+       "txt": "90×, 100×",
+       "right": true
+      },
+      {
+       "txt": "40×, 90×"
+      },
+      {
+       "txt": "10×, 20×"
+      },
+      {
+       "txt": "20×, 40×"
       }
      ]
     }
