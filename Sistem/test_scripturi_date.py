@@ -440,11 +440,13 @@ class ProbeUnireBanca(unittest.TestCase):
 
     def test_144_omonimul_cu_alt_leg_nu_ascunde_itemul_cu_acelasi_leg(self):
         """Sarcina 144: căutarea nu se mai oprește la primul item cu aceeași întrebare, dar alt `leg`."""
-        exist = [self.item("alfa-1-01", "t:cariotip"), self.item("alfa-1-02", "t:cromozom")]
-        noi, unite, _, posibile = tyto.uneste_itemii_bancii(
-            {"materie": "Beta", "itemi": [self.item("beta-1-01", "t:cromozom")]}, exist, {})
+        exist = [self.item("alfa-1-01", "t:cariotip"), self.item("gama-1-01", "t:cromozom")]
+        noi, unite, conflicte, posibile = tyto.uneste_itemii_bancii(
+            {"materie": "Beta", "itemi": [self.item("beta-1-01", "t:cromozom")]}, exist,
+            {"alfa-1-01": "Alfa", "gama-1-01": "Gama"})
         self.assertEqual(1, unite)
-        self.assertEqual({"id": "beta-1-01", "modul": "1", "ref": "alfa-1-02"}, noi[0])
+        self.assertEqual({"id": "beta-1-01", "modul": "1", "ref": "gama-1-01"}, noi[0])
+        self.assertEqual([], conflicte)
         self.assertEqual([], posibile)                         # unit: avertismentul despre omonim nu mai are rost
 
 
