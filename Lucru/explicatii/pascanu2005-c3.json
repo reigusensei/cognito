@@ -11,8 +11,8 @@
 },
 {
 "id": "pascanu2005:c3:g003",
-"de_ce": "Prima regulă este lungimea: cromozomii se așază descrescător, cel mai lung primul. Când doi cromozomi au aceeași lungime, decide poziția centromerului (strangularea care împarte cromozomul în două brațe): cartea trece primul metacentricul, cu centromerul la mijloc și brațele egale, înaintea submetacentricului, la care un braț e mai scurt. Grupele urmează aceeași hartă a mărimilor: A și B sunt cromozomi mari, C, D și E mijlocii, iar E, F și G mici. E apare în ambele liste pentru că are un cromozom mijlociu (16) și doi mici (17, 18), de aceea este excepția de la „aceeași mărime în grupă”.",
-"capcana": "Departajarea la lungime egală favorizează centromerul aflat la mijloc. Acrocentricul are centromerul aproape de un capăt, adică exact opusul metacentricului, deci nu poate trece înaintea lui; varianta cu acrocentricul primul inversează regula."
+"de_ce": "Cartea ordonează cromozomii după lungime descrescătoare și folosește poziția centromerului, îngustarea dintre brațe, pentru a-i departaja la lungimi egale. Metacentricul are centromerul mai aproape de mijloc decât submetacentricul și este pus primul la egalitate. Grupele A și B reunesc cromozomi mari. Grupa E cuprinde atât 16, mijlociu, cât și 17 și 18, mici, deci mărimea descrie grupa doar aproximativ.",
+"capcana": "Acrocentricul are centromerul aproape de un capăt, iar la aceeași lungime precedența revine metacentricului, cu centromerul aproape median. A alege acrocentricul primul ar inversa criteriul de departajare din carte."
 },
 {
 "id": "pascanu2005:c3:g004",
@@ -21,13 +21,13 @@
 },
 {
 "id": "pascanu2005:c3:g005",
-"de_ce": "Criteriile cantitative sunt cele care se obțin prin măsurare și calcul din lungimile brațelor, p (brațul scurt) și q (brațul lung): lungimea absolută, lungimea relativă, raportul brațelor, indicele centromeric și indicele morfologic. Criteriile calitative sunt detalii care se constată prin observare: sateliții, constricțiile secundare și situsurile fragile.",
-"capcana": "Sateliții și constricțiile secundare sunt repere morfologice reale, de aceea par măsurabile; cartea le pune însă la criteriile calitative, pentru că se constată dacă există și unde sunt, nu se exprimă printr-un număr."
+"de_ce": "Un criteriu cantitativ poate fi calculat din lungimea brațului scurt p și a brațului lung q. Suma lor dă lungimea absolută, care devine relativă când e raportată la lungimea setului de referință. Raportul brațelor și indicele centromeric măsoară cât de asimetrică este împărțirea în brațe, iar indicele morfologic raportează lungimea totală la raportul brațelor.",
+"capcana": "Un satelit este un mic segment terminal, iar o constricție secundară este o îngustare distinctă de centromer. Prezența sau localizarea lor descrie aspectul cromozomului, așa că manualul le clasifică drept criterii calitative."
 },
 {
 "id": "pascanu2005:c3:g006",
-"de_ce": "Lungimea absolută este lungimea măsurată în microni, deci scade când cromozomii se condensează. Lungimea relativă este lungimea cromozomului (p + q) împărțită la lungimea setului haploid de referință (22 de autozomi + X) și înmulțită cu 1000. Dacă toți cromozomii se scurtează în aceeași proporție, scad la fel numărătorul și numitorul, iar raportul rămâne același.",
-"capcana": "Varianta în care scad amândouă tratează lungimea relativă ca pe o măsurătoare; ea este un raport, iar factorul comun se simplifică. Ca lungimea relativă să crească, setul de referință ar trebui să scadă mai mult decât cromozomul, ceea ce contrazice ipoteza unei scăderi egale."
+"de_ce": "Lungimea absolută este măsurarea directă a cromozomului, în micrometri. Lungimea relativă este ponderea lui în lungimea setului haploid de referință, alcătuit din 22 de autozomi și un X, exprimată la mie. Condensarea proporțională scurtează lungimea măsurată, dar reduce cu același factor și suma de la numitor, astfel că ponderea rămâne egală.",
+"capcana": "Dacă lași lungimea absolută neschimbată, ignori scurtarea fizică a cromozomului. Dacă micșorezi și lungimea relativă, tratezi lungimea setului drept constantă. Raportul ar crește doar dacă setul s-ar scurta proporțional mai mult decât cromozomul."
 },
 {
 "id": "pascanu2005:c3:g007",
@@ -46,8 +46,8 @@
 },
 {
 "id": "pascanu2005:c3:g010",
-"de_ce": "Situsul fragil este o regiune a cromozomului în care se produc rupturi mult mai des decât în rest. El se evidențiază prin culturi speciale: în medii restrictive sau cu agenți care rup cromozomii (agenți cromozomoclazici), de exemplu substanțele antifolice. În majoritatea cazurilor situsul fragil nu are nicio manifestare fenotipică, deci o ruptură văzută pe preparat nu înseamnă boală.",
-"capcana": "Imaginea rupturii arată doar unde se află situsul; ea nu măsoară gravitatea unei dizabilități. Rolul situsurilor fragile în progresia tumorală, prin inactivarea unor gene supresoare, este în carte doar o sugestie a unor studii recente, nu ceva ce demonstrează imaginea de pe lamă."
+"de_ce": "Un situs fragil este o regiune unde, în anumite condiții de cultură, cromozomul poate arăta o lacună sau o ruptură. Mediul restrictiv ori un antifolat, o substanță care interferează cu utilizarea folatului, poate îngreuna replicarea ADN-ului și face vizibilă fragilitatea la microscop. O astfel de observație pe lamă poate apărea și fără manifestări la persoana de la care provin celulele.",
+"capcana": "O ruptură vizibilă indică locul fragil, dar nu stabilește cauza sau gradul unei dizabilități intelectuale. Legătura posibilă dintre unele situsuri și genele supresoare tumorale necesită dovezi moleculare, fiindcă aspectul de pe lamă nu arată ce genă funcționează sau a fost inactivată."
 },
 {
 "id": "pascanu2005:c3:g012",
@@ -56,8 +56,8 @@
 },
 {
 "id": "pascanu2005:c3:g013",
-"de_ce": "Cartea împarte tehnicile în patru generații, fiecare cu mai multe detalii decât cea dinainte: I (1956), colorare uniformă; II (1970), bandarea cromozomilor metafazici, cu 300–400 de benzi; III (1977), bandarea de înaltă rezoluție pe cromozomi prometafazici sau profazici, cu 550–850 de benzi; IV (1991), citogenetica moleculară, adică FISH (hibridizare fluorescentă in situ, în care o sondă de ADN marcată fluorescent se leagă pe cromozom de secvența căutată).",
-"capcana": "1970 este anul bandării obișnuite (generația a II-a); înalta rezoluție vine abia în 1977. Confuzia apare pentru că amândouă sunt tehnici de bandare."
+"de_ce": "În cronologia cărții, tipul de reper distinge generațiile: în 1956 colorarea uniformă arată conturul, iar în 1970 benzile transversale permit recunoașterea fiecărui cromozom. În 1977, examinarea cromozomilor mai puțin condensați face vizibile subbenzi și crește rezoluția. Generația datată 1991 adaugă FISH, în care o sondă fluorescentă localizează o secvență complementară din ADN.",
+"capcana": "1970 și 1977 se pot confunda pentru că ambele marchează tehnici de bandare. Anul 1970 este al benzilor de pe cromozomii metafazici, iar înalta rezoluție din 1977 folosește cromozomi mai lungi, din faze mai timpurii ale diviziunii."
 },
 {
 "id": "pascanu2005:c3:g014",
@@ -71,8 +71,8 @@
 },
 {
 "id": "pascanu2005:c3:g016",
-"de_ce": "Cartea împarte tehnicile de bandare în două: unele dau benzi pe toată lungimea cromozomului (G, Q, R), altele colorează doar anumite regiuni. Dintre cele regionale, marcajul C arată regiunile centromerice, iar nitratul de argint arată organizatorii nucleolari (NOR), regiunile de pe brațele scurte ale acrocentricilor unde se află genele ARN-ului ribozomal.",
-"capcana": "C și argintul sunt amândouă tehnici regionale, de aceea se confundă, dar țintesc locuri diferite: C colorează regiunile centromerice, nu NOR. Pentru NOR se folosește nitratul de argint."
+"de_ce": "Marcajele Q și R produc un profil de benzi succesive pe toată lungimea cromozomului prin colorarea diferențiată a regiunilor. Pentru un reper local se alege după structură: marcajul C evidențiază heterocromatina constitutivă, ADN permanent compactat, mai ales în jurul centromerului. Nitratul de argint pune în evidență organizatorii nucleolari activi, regiuni de pe brațele scurte ale acrocentricilor cu gene pentru ARN ribozomal.",
+"capcana": "Marcajul C și argintul dau ambele repere locale, dar semnalul lor vine din structuri diferite. Organizatorul nucleolar se află în zona care leagă satelitul de brațul scurt, iar marcajul C evidențiază în principal heterocromatina din jurul centromerului."
 },
 {
 "id": "pascanu2005:c3:g017",
@@ -86,13 +86,13 @@
 },
 {
 "id": "pascanu2005:c3:g019",
-"de_ce": "Benzile G și Q au aceeași dispunere pentru că ambele metode evidențiază aceleași regiuni: cele bogate în perechi de baze AT, descrise în carte ca heterocromatice. O bandă G intens colorată cu Giemsa corespunde deci, în aceeași poziție, unei benzi Q fluorescente. Benzile R au dispunerea inversă și corespund eucromatinei (cromatina mai puțin condensată) bogate în GC.",
-"capcana": "Banda Q întunecată și regiunea eucromatică bogată în GC descriu inversul, adică ce arată marcajul R. Pe cromozomii omologi benzile Q au dispunere identică, deci suprapunerea nu cere mutarea vreunei benzi."
+"de_ce": "Banda G pozitivă este o regiune care se colorează intens cu Giemsa. Cartea asociază benzile G intense și benzile Q luminoase cu aceleași regiuni bogate în perechi A–T, descrise aici drept heterocromatice, adică mai compacte. Semnalul arată diferit la microscop fiindcă în Q se citește fluorescența, în timp ce în G se citește intensitatea colorării în lumină transmisă.",
+"capcana": "O bandă Q întunecată corespunde de regulă unei benzi G palide. Regiunile mai bogate în G–C se evidențiază la marcajul R, cu profil invers față de G și Q. Pentru a compara omologii, aliniază aceleași brațe și folosește centromerul ca reper: benzile echivalente ocupă poziții corespunzătoare."
 },
 {
 "id": "pascanu2005:c3:g020",
-"de_ce": "Marcajul R se obține prin denaturare termică a ADN-ului (85 °C, soluție salină la pH 6,5), apoi colorare cu Giemsa sau acridin orange. ADN-ul bogat în AT are mai puține legături între catene și se denaturează mai ușor, așa că rămân colorate regiunile bogate în GC, adică eucromatina. De aceea benzile R au dispunerea inversă față de G și Q, care marchează regiunile bogate în AT.",
-"capcana": "Giemsa se folosește și la G, și la R, deci colorantul singur nu arată metoda; o arată pretratamentul și modelul benzilor. Fiindcă R este inversul lui G, unei benzi G intense îi corespunde o bandă R palidă, nu una intensă."
+"de_ce": "Denaturarea termică înseamnă separarea catenelor ADN prin încălzire. În pretratamentul R din carte, la 85 °C și pH 6,5, regiunile bogate în A–T se denaturează preferențial. După colorare cu Giemsa sau acridin orange, benzile R intense corespund predominant regiunilor mai bogate în G–C, asociate cu eucromatina, adică partea mai puțin compactă a cromatinei.",
+"capcana": "Giemsa este folosită și la R și la G, deci numele colorantului nu identifică bandarea. În această grilă, decisiv este pretratamentul termic care dă contrastul invers: unde banda G este intensă, banda R corespunzătoare este de obicei palidă."
 },
 {
 "id": "pascanu2005:c3:g021",
@@ -101,18 +101,18 @@
 },
 {
 "id": "pascanu2005:c3:g022",
-"de_ce": "Corpusculul F este porțiunea distală a cromozomului Y (capătul brațului lung, cel mai depărtat de centromer), care în marcajul Q are o fluorescență deosebit de intensă. Un semnal Q puternic în acest loc este deci corpusculul F.",
-"capcana": "Semnalul este la capăt, nu la centromer (constricția primară). Organizatorii nucleolari se arată cu nitrat de argint și stau pe acrocentricii cu sateliți; Y nu are sateliți. Preparatele Q nu sunt permanente și se citesc în ultraviolet, nu în lumină obișnuită după Giemsa."
+"de_ce": "Corpusculul F este semnalul fluorescent intens al heterocromatinei din partea distală a brațului lung al lui Y. Distal înseamnă departe de centromer, spre capătul brațului. Banda devine evidentă când fluorocromul folosit în marcajul Q este excitat cu lumină ultravioletă.",
+"capcana": "Constricția primară este centromerul, deci are altă poziție. Organizatorii nucleolari sunt asociați cu sateliții de pe brațele scurte ale autozomilor acrocentrici și se evidențiază cu argint, iar Y nu are sateliți. Lumina transmisă după Giemsa descrie citirea marcajului G, iar intensitatea inițială a fluorescenței Q nu împiedică estomparea ei în timp."
 },
 {
 "id": "pascanu2005:c3:g023",
-"de_ce": "Idiograma este o reprezentare desenată a cromozomilor, în ordinea descrescătoare a mărimii, cu benzile numerotate (figura 9, cromozomi prometafazici). Cariograma este imaginea cromozomilor reali ai unui preparat, aranjați în perechi (figura 8, cariotip 46,XY cu marcaj G). Cariograma se construiește comparând fiecare cromozom al preparatului cu idiograma, după mărime și după poziția benzilor; X și Y apar în aceeași cariogramă, dar fiecare se compară cu desenul lui.",
-"capcana": "Idiograma este un desen schematic, nu fotografia neprelucrată a metafazei; într-o metafază neprelucrată cromozomii sunt răspândiți dezordonat, ca în figura 7."
+"de_ce": "Idiograma este desenul de referință care arată cromozomii ordonați și pozițiile standard ale benzilor. Cromozomii prometafazici sunt mai puțin condensați, astfel că desenul arată mai multe repere pentru compararea benzilor. În cariogramă, cromozomii fotografiați dintr-o singură celulă sunt așezați după ce au fost identificați: modelul 46,XY bandat G arată rezultatul, iar X și Y se compară fiecare cu propriul profil.",
+"capcana": "Figura 9 este desenul prometafazic standardizat. Figura 7 arată cromozomii unui preparat metafazic bandat G, înainte de a fi ordonați, iar figura 8 arată cromozomii deja aranjați în cariogramă."
 },
 {
 "id": "pascanu2005:c3:g024",
-"de_ce": "Grupa A cuprinde perechile 1–3, cromozomi mari: 1 este cel mai mare și metacentric (centromer median), 2 este mai mic și submetacentric (centromer deplasat de la mijloc), 3 este mai mic decât primii doi și metacentric. Grupa B cuprinde perechile 4 și 5, mari și submetacentrice. Pentru recunoaștere, 2 este excepția submetacentrică din grupa A.",
-"capcana": "Cel mai mare cromozom este 1, nu 2, iar 2 este submetacentric, nu metacentric. Perechile 4 și 5 nu sunt metacentrice: grupa B se deosebește de cromozomii 1 și 3 tocmai prin forma submetacentrică."
+"de_ce": "Ambele grupe conțin cromozomi mari, astfel că mărimea restrânge identificarea la perechile 1–5, dar mai trebuie privit centromerul. În grupa A, perechile 1 și 3 au brațe aproximativ egale, deci sunt metacentrice, iar perechea 2 are brațe inegale. Toți cromozomii din grupa B au centromerul deplasat față de mijloc, trăsătura submetacentricilor.",
+"capcana": "Cromozomul 2 seamănă cu 1 prin mărime, dar 1 este cel mai lung și are centromer median. Cromozomii 4 și 5 nu se încadrează cu metacentricii 1 și 3: centromerul lor lasă un braț vizibil mai scurt."
 },
 {
 "id": "pascanu2005:c3:g025",
@@ -126,8 +126,8 @@
 },
 {
 "id": "pascanu2005:c3:g027",
-"de_ce": "Grupa D cuprinde perechile 13–15, cromozomi mijlocii și acrocentrici (centromer aproape de un capăt, braț scurt foarte mic); toți pot avea sateliți pe brațul scurt. Acrocentricii umani sunt în două grupe, despărțite după mărime: mijlocii în D, mici în G (21, 22 și Y).",
-"capcana": "21–22 sunt tot acrocentrici cu sateliți posibili, dar mici, din grupa G. 16–18 formează grupa E, fără acrocentrici. 13–15 nu sunt nici submetacentrici, nici mici."
+"de_ce": "Pentru grupa D cauți combinația dintre mărimea mijlocie și centromerul aproape de capăt, care lasă un braț foarte scurt: acesta este aspectul acrocentric. Perechile 13–15 pot avea la capătul acelui braț un satelit, adică un mic segment separat de o îngustare. Satelitul singur nu stabilește grupa, fiindcă îl poți vedea și la alți acrocentrici.",
+"capcana": "Perechile 21 și 22 pot avea sateliți, dar sunt mici și intră în grupa G. Perechile 16–18 sunt din grupa E, care cuprinde un metacentric și doi submetacentrici. Pentru 13–15, „submetacentric” ar plasa centromerul prea aproape de mijloc, iar „mic” le-ar muta în clasa de lungime a grupei G."
 },
 {
 "id": "pascanu2005:c3:g028",
@@ -136,33 +136,33 @@
 },
 {
 "id": "pascanu2005:c3:g029",
-"de_ce": "Grupa F cuprinde perechile 19 și 20, cromozomi mici și metacentrici. Sunt singurii cromozomi mici cu centromerul la mijloc, ceea ce îi deosebește de vecinii lor: 17 și 18 (grupa E) sunt submetacentrici, iar 21 și 22 (grupa G) sunt acrocentrici.",
-"capcana": "21 și 22 sunt tot mici, dar acrocentrici; 17 și 18 sunt mici, dar submetacentrici. Perechile 19 și 20 nu sunt nici acrocentrice, nici mijlocii."
+"de_ce": "Pentru a recunoaște grupa F, verifici două repere simultan: cromozomul este mic, iar centromerul stă aproape la mijloc, astfel încât brațele sunt de lungimi apropiate. În clasificarea cărții, perechile 19 și 20 sunt singurele care reunesc aceste trăsături.",
+"capcana": "Perechile 17 și 18 au tot lungime mică, dar sunt submetacentrice, cu brațe inegale. Perechile 21 și 22 sunt acrocentrice, cu un braț foarte scurt. A descrie 19 și 20 ca acrocentrici confundă forma cu a vecinilor din G, iar a-i numi mijlocii confundă mărimea cu a metacentricului 16."
 },
 {
 "id": "pascanu2005:c3:g030",
-"de_ce": "Grupa G cuprinde cromozomii mici acrocentrici (centromer aproape de un capăt, brațe scurte foarte mici): 21, 22 și Y. 21 și 22 pot avea sateliți, mici segmente atașate la capătul brațelor scurte, ca acrocentricii din grupa D. Y nu are sateliți, are cromatidele (cele două jumătăți ale cromozomului metafazic) mai puțin depărtate una de alta și poate avea o constricție pericentromerică, adică o îngustare lângă centromer, pe brațul lung. La lungime, cartea notează o excepție de la numerotare: 21 este mai mic decât 22, deși are numărul mai mic, iar Y este cel mai mare dintre ei.",
-"capcana": "Y este acrocentric ca 21 și 22, de aceea pare firesc să aibă și sateliți; tocmai lipsa sateliților este unul dintre reperele după care Y se deosebește de 21 și 22."
+"de_ce": "În grupa G, centromerul este aproape de un capăt la toți cei trei cromozomi, așa că identificarea continuă după lungime și reperele de pe brațe. Cartea îi ordonează crescător 21, 22, Y, cu 21 mai mic decât 22 în ciuda numerotării generale descrescătoare. Pe brațul scurt al lui 21 sau 22 se poate vedea un satelit, mic segment terminal legat printr-o îngustare. La Y te orientezi după cromatidele-surori mai apropiate între ele și după posibila îngustare de lângă centromer pe brațul lung.",
+"capcana": "Y seamănă cu 21 și 22 prin forma acrocentrică, dar nu are sateliți. O îngustare de pe brațul lung al lui Y, lângă centromer, are altă poziție decât cea care separă un satelit terminal de brațul scurt."
 },
 {
 "id": "pascanu2005:c3:g031",
-"de_ce": "Grupa G conține autozomii 21 și 22, câte o pereche din fiecare, deci patru cromozomi la ambele sexe, plus cromozomul Y. Bărbatul XY are în plus Y-ul, deci cinci cromozomi în G; femeia XX are patru. X este mijlociu și stă în grupa C.",
-"capcana": "Y se adaugă la cei patru autozomi, nu ia locul unui 22: autozomii sunt aceiași la ambele sexe. Cei doi X ai femeii merg în grupa C, nu în G."
+"de_ce": "Grupa G cuprinde doi autozomi mici acrocentrici, cu centromerul aproape de capăt: 21 și 22. Fiecare este prezent în două copii, ceea ce dă patru cromozomi de bază atât în XX, cât și în XY. Y are aceeași clasă de mărime și formă și adaugă al cincilea cromozom la inventarul XY.",
+"capcana": "Y este cromozom sexual și nu înlocuiește niciuna dintre copiile autozomului 22. În XX rămân ambele perechi autozomale din G, iar cei doi X, mijlocii și submetacentrici, se numără în grupa C."
 },
 {
 "id": "pascanu2005:c3:g032",
-"de_ce": "Idiograma este un desen schematic al cromozomilor, nu o fotografie. Idiograma de înaltă rezoluție (figura 9) desenează cromozomii prometafazici, mai puțin condensați decât cei metafazici, cu benzile numerotate după nomenclatură: brațul (p sau q), regiunea, banda și subbanda. Ea servește ca reper la care se compară cromozomii reali.",
-"capcana": "Fotografiile sunt alte figuri: metafaza neordonată cu marcaj G este figura 7, iar cariotipul 46,XY fotografiat este figura 8. Etichetele idiogramei numesc benzi, nu originea parentală a cromozomilor și nici organizatorii nucleolari."
+"de_ce": "Idiograma este un desen standardizat care poziționează și denumește benzile, regiunile care se colorează diferit de cele vecine. Cromozomii din prometafază sunt mai puțin condensați, astfel că reprezentarea de la figura 9 poate distinge subbenzi și le poate eticheta pentru comparația dintre preparate.",
+"capcana": "Atât metafaza răspândită pe lamă, cât și cariograma aranjată provin din fotografii ale unui preparat. Idiograma este desenată și etichetată după benzi. Ea nu urmărește nici originea parentală, nici doar organizatorii nucleolari, care sunt repere limitate la anumite regiuni."
 },
 {
 "id": "pascanu2005:c3:g033",
-"de_ce": "Heteromorfismul cromozomial este o diferență de formă sau de mărime între cromozomii omologi ai unui individ sau între persoane din aceeași familie ori populație, considerată fără semnificație clinică. Apare în regiuni de heterocromatină (cromatină condensată, inactivă genetic) bogate în ADN repetitiv; o variație a cantității acestui ADN schimbă mărimea cromozomului fără să schimbe vreo genă activă, de aceea nu dă anomalii fenotipice. Unele studii au găsit aceste variante mai des la cupluri cu avorturi spontane repetate, în unele leucemii sau la copii cu anomalii congenitale, dar semnificația asocierii nu se cunoaște.",
-"capcana": "Diferența de mărime nu dovedește o mutație și nu arată o genă modificată, pentru că regiunea e repetitivă și inactivă. O frecvență crescută într-un grup clinic este o asociere, nu o cauză, deci nu explică un avort anume."
+"de_ce": "Un heteromorfism este o diferență vizibilă de mărime sau de formă între cromozomi omologi. În exemplul cărții, diferența poate proveni din cantitatea de ADN repetitiv din heterocromatină, o regiune compactă cu puține gene active. O frecvență mai mare într-un grup clinic arată că trăsăturile apar împreună mai des, dar această observație nu stabilește mecanismul sau cauza unui caz individual.",
+"capcana": "Mărimea unei benzi de heterocromatină poate varia fără o mutație patogenă. Microscopul nu arată dacă s-a schimbat secvența unei gene active. Mai multe heteromorfisme într-un grup cu avorturi recurente nu arată că ele au provocat pierderile de sarcină."
 },
 {
 "id": "pascanu2005:c3:g034",
-"de_ce": "Heteromorfismele sunt variante de formă ale omologilor la persoane normale, mai ales în regiuni de heterocromatină. Cartea dă patru tipuri: lungimea brațelor lungi ale unor cromozomi (de exemplu Y), sateliții (număr, formă, mărime), benzile C (heterocromatina centromerică sau juxtacentromerică, mai ales la 1, 9, 16) și situsurile fragile induse de antifolați. Toate privesc forma unui cromozom, nu numărul cromozomilor.",
-"capcana": "Un număr total schimbat de cromozomi nu este heteromorfism, ci o anomalie de număr: aneuploidie, când un cromozom întreg e în plus sau lipsește, ori poliploidie, când e în plus un set întreg; acestea de regulă dau boală."
+"de_ce": "Cartea grupează aici variante care schimbă aspectul unui cromozom. Cantitatea de heterocromatină, ADN compact și adesea repetitiv, poate modifica lungimea unui braț sau dimensiunea benzii C de lângă centromer. Sateliții sunt mici segmente terminale care pot varia ca formă, mărime sau număr. Un situs fragil schimbă aspectul local prin lacuna ori ruptura vizibilă după cultura cu antifolat.",
+"capcana": "Numărul sateliților se numără pe un cromozom. Numărul total de cromozomi numără cromozomi întregi, iar modificarea lui este o anomalie numerică, categorie diferită de variația morfologică din listă."
 },
 {
 "id": "pascanu2005:c3:g035",
@@ -171,13 +171,13 @@
 },
 {
 "id": "pascanu2005:c3:g036",
-"de_ce": "Benzile C arată heterocromatina constitutivă de la centromer și din vecinătatea lui (juxtacentromerică). O diferență a acestei benzi între cei doi omologi ai lui 16 este unul din tipurile de heteromorfism din carte, care dă ca exemple caracteristice cromozomii 1, 9 și 16. Fiind heterocromatină inactivă genetic, varianta nu adaugă și nu scoate gene.",
-"capcana": "Situsul fragil este o regiune care se rupe ușor, evidențiată cu antifolați, nu o bandă C diferită. Sateliții stau pe brațul scurt al acrocentricilor, iar 16 nu e acrocentric. O anomalie neechilibrată înseamnă material genetic activ în plus sau în minus, ceea ce o variantă de heterocromatină nu este; variația lui Y e un tip separat."
+"de_ce": "Banda C evidențiază heterocromatina constitutivă, cromatina permanent compactă, în principal la centromer sau în vecinătatea lui. Dacă banda de lângă centromer diferă între doi cromozomi 16, diferența poate reflecta cantitatea de ADN repetitiv și se potrivește heteromorfismului descris la perechile 1, 9 și 16.",
+"capcana": "Un situs fragil apare ca o lacună sau ruptură în anumite condiții de cultură. Satelitul e un segment de la capătul brațului scurt al unui acrocentric, iar 16 este metacentric. La Y reperul comparat în listă este lungimea brațului lung. O diferență de bandă C nu dovedește pierderea sau câștigul unor segmente cu importanță clinică."
 },
 {
 "id": "pascanu2005:c3:g037",
-"de_ce": "Markerul este un cromozom care diferă morfologic de omologul său. Pentru că se vede la microscop și se transmite ca orice cromozom, poate fi urmărit în familie: arată de la care părinte vine cromozomul suplimentar într-o trisomie și poate servi în studiile de paternitate. Utilitatea cere ca markerul să deosebească părinții între ei.",
-"capcana": "Dacă ambii părinți au același reper, el nu arată de la cine vine cromozomul. Markerul este o variantă normală, deci nu cauzează boală. Cartea descrie transmiterea lui ca dominantă (se vede și când e pe un singur cromozom al perechii), nu recesivă."
+"de_ce": "Aici markerul este un detaliu vizibil care deosebește un cromozom de omologul său. Dacă numai unul dintre părinți are acel detaliu, îl poți urmări la descendent, inclusiv pe un cromozom suplimentar într-o trisomie. Același principiu explică utilizarea ca indiciu în studiile de paternitate menționate în carte.",
+"capcana": "Un reper identic la ambii părinți nu permite atribuirea lui unuia singur. Vizibilitatea markerului cu o singură copie corespunde descrierii cărții drept transmitere dominantă. A urmări transmiterea unei variante de aspect nu stabilește că aceasta cauzează o boală."
 },
 {
 "id": "pascanu2005:c3:g038",
@@ -186,43 +186,43 @@
 },
 {
 "id": "pascanu2005:c3:g039",
-"de_ce": "Cariotipul este indicat acolo unde o anomalie cromozomială este o cauză probabilă. O astfel de anomalie atinge multe gene deodată, de aceea dă de obicei mai multe malformații, adesea cu dizabilitate intelectuală. Indicațiile sunt: sindromul plurimalformativ (cel puțin trei malformații, cu sau fără dizabilitate), dizabilitatea intelectuală moderată sau severă de cauză necunoscută și, în lista cărții, comportamentul deviant, agresiv, fără cauză determinată.",
-"capcana": "Pragul pentru sindromul plurimalformativ este de trei malformații, nu două. Dacă dizabilitatea are deja o cauză cunoscută (suferință fetală, infecții meningo-cerebrale, boli metabolice), cariotipul nu mai este indicat."
+"de_ce": "O anomalie cromozomială poate afecta mai multe gene simultan, ceea ce explică de ce un tablou cu mai multe malformații orientează spre studiul cromozomilor. Cartea numește plurimalformativ un sindrom cu cel puțin trei malformații, indiferent dacă se asociază cu dizabilitate intelectuală. Pentru dizabilitate intelectuală moderată sau severă, criteriul istoric este cauza încă neexplicată. Lista din 2005 include și comportamentul agresiv fără cauză determinată.",
+"capcana": "Două malformații nu ating pragul folosit în această listă. O cauză metabolică deja stabilită scoate cazul din categoria dizabilității intelectuale de cauză necunoscută pentru care cartea menționează cariotipul."
 },
 {
 "id": "pascanu2005:c3:g040",
-"de_ce": "Cariotipul nu mai pune diagnosticul, care e deja sigur clinic, ci arată ce anomalie cromozomială stă la baza lui. La sindromul Down, același tablou poate veni dintr-o trisomie 21 liberă, dintr-o translocație sau dintr-un mozaic, iar tipul contează pentru familie: la translocație se cercetează și părinții, iar riscul de recurență diferă.",
-"capcana": "Cariotipul nu măsoară severitatea dizabilității și nu înlocuiește examenul clinic. Nu vede mutații dintr-o singură genă, iar numărul de metafaze ține de calitatea preparatului, nu de evoluția bolii."
+"de_ce": "Trăsăturile clinice sugerează excesul de material din cromozomul 21. Cariotipul arată cum este dispus acel material: poate exista un cromozom 21 suplimentar liber, material de pe 21 atașat altui cromozom sau un mozaic, adică linii celulare cu formule cromozomiale diferite. Aceste tipuri pot avea implicații diferite pentru riscul de recurență în familie.",
+"capcana": "Numărul de metafaze indică cât material celular ai examinat și nu prezice evoluția malformațiilor. Cariotipul descrie numărul și structura cromozomilor, în timp ce o modificare de secvență se caută prin teste moleculare, iar severitatea și malformațiile se stabilesc clinic."
 },
 {
 "id": "pascanu2005:c3:g041",
-"de_ce": "Cromozomii X și Y determină sexul genetic, deci cariotipul este indicat când sexul nu e clar sau dezvoltarea sexuală nu a avut loc normal. În intersexualitate (aspect sexual ambiguu), el stabilește sexul genetic și caută anomalii ale cromozomilor sexuali. La tulburările de diferențiere sexuală, cartea enumeră situațiile în care maturizarea sexuală nu a avut loc: lipsa de dezvoltare a caracterelor sexuale secundare, amenoreea primară (menstruația nu a apărut niciodată) și pubertatea întârziată.",
-"capcana": "Amenoreea secundară (menstruația a apărut, apoi s-a oprit) nu e în lista cărții. Lista de la tulburările de diferențiere sexuală cuprinde doar situații în care maturizarea sexuală nu s-a produs (caractere sexuale secundare nedezvoltate, amenoree primară, pubertate întârziată), deci, pentru examen, la această indicație intră doar amenoreea primară."
+"de_ce": "Cariotipul arată ce cromozomi sexuali sunt prezenți și poate depista anomalii ale numărului sau structurii lor în cazul diferențelor de dezvoltare sexuală. În lista cărții, printre semne sunt pubertatea întârziată și amenoreea primară, adică absența primei menstruații, fiindcă dezvoltarea sau funcția așteptată la pubertate nu s-a instalat la momentul obișnuit.",
+"capcana": "Amenoreea secundară este oprirea menstruațiilor după ce acestea au început. În lista din grilă, semnul menționat explicit este lipsa instalării menstruației, adică amenoreea primară."
 },
 {
 "id": "pascanu2005:c3:g042",
-"de_ce": "O anomalie cromozomială echilibrată la un părinte (material genetic complet, doar rearanjat) nu îl îmbolnăvește, dar îi poate da gameți neechilibrați; rezultatul poate fi sterilitate, avorturi sau copii născuți morți. De aceea fiecare situație este, separat, indicație: sterilitatea primară de cuplu de cauză nedeterminată sau spermograma anormală; avorturile spontane repetate ori copiii născuți morți, malformați sau nemalformați. Cariotipul se face și la produșii de avort și la nou-născuții decedați.",
-"capcana": "Situațiile nu trebuie să coexiste în același cuplu, iar copilul născut mort nu trebuie să aibă malformații. Produșii de avort nu sunt excluși, ci examinați și ei. Sterilitatea secundară cu cauză cunoscută nu îndeplinește condițiile, care cer sterilitate primară de cauză nedeterminată."
+"de_ce": "O rearanjare echilibrată păstrează cantitatea de material cromozomial la purtător, dar la meioză segmentele se pot distribui inegal în gameți. Aceasta explică de ce cartea include separat dificultăți de concepție și pierderi de sarcină. Cariotipul cuplului caută un posibil purtător al rearanjării, iar cariotipul produsului de sarcină caută anomalia prezentă la acesta.",
+"capcana": "Spermograma anormală și avorturile repetate sunt indicații separate, fără condiția de a coexista. Copilul născut mort poate fi malformat sau nemalformat, iar lista îi include și pe produșii de avort. Pentru sterilitatea de cuplu, formularea din carte este primară și de cauză nedeterminată."
 },
 {
 "id": "pascanu2005:c3:g043",
-"de_ce": "O anomalie structurală neechilibrată înseamnă material genetic în plus sau în minus. Ea poate proveni de la un părinte cu o anomalie echilibrată (același material, doar rearanjat), care este sănătos, dar produce gameți neechilibrați. De aceea se face cariotipul la ambii părinți: dacă unul are forma echilibrată, și sarcinile următoare au risc.",
-"capcana": "Indicația cărții este căutarea unei anomalii echilibrate la părinți, purtată de regulă fără semne de boală, din care pot rezulta gameți neechilibrați; a căuta „exclusiv” aceeași anomalie neechilibrată ratează tocmai acest scop. Se examinează amândoi, pentru că din cariotipul copilului nu se știe de la care vine; numărul de malformații sau de metafaze nu alege părintele și nu măsoară riscul."
+"de_ce": "O anomalie structurală neechilibrată înseamnă că lipsește sau există în plus un segment cromozomial. Un părinte poate purta o rearanjare echilibrată, cu segmentele mutate, dar prezente în cantitatea obișnuită. La formarea gameților, cromozomii rearanjați se pot separa astfel încât copilul să primească o combinație cu segmente lipsă sau suplimentare. De aceea se caută rearanjarea echilibrată la ambii părinți.",
+"capcana": "Cariotipul copilului singur nu arată care părinte ar putea fi purtător, iar numărul malformațiilor nu permite alegerea lui. Căutarea exclusivă a anomaliei neechilibrate ar rata forma echilibrată a părintelui. Numărul de metafaze examinate nu măsoară riscul de recurență, care depinde de rearanjarea găsită."
 },
 {
 "id": "pascanu2005:c3:g044",
-"de_ce": "Cromozomul Philadelphia (Ph1) este un cromozom 22 scurtat printr-o translocație între cromozomii 9 și 22, caracteristică leucemiei mieloide cronice. Fiind o anomalie dobândită a celulelor bolnave, prezența lui susține diagnosticul pozitiv, iar urmărirea celulelor care îl poartă servește la prognostic, la monitorizarea bolnavului și la evaluarea eficienței tratamentului.",
-"capcana": "Cartea spune „unele forme” de cancer, cu leucemia mieloidă cronică drept exemplu, nu toate cancerele. Ph1 este un autozom modificat, deci nu spune nimic despre sexul genetic."
+"de_ce": "Cromozomul Philadelphia este cromozomul 22 modificat prin schimbul de segmente dintre 9 și 22. Această translocație formează fuziunea BCR::ABL1, caracteristică leucemiei mieloide cronice. Studiul cromozomial evidențiază clona bolnavă și eventualele anomalii suplimentare cu valoare prognostică. În carte, citogenetica urmărește și răspunsul la tratament. În practica actuală, monitorizarea de rutină cuantifică molecular BCR::ABL1.",
+"capcana": "Cromozomul 22 este un autozom, deci modificarea sa nu stabilește formula sexuală. Indicația oncologică depinde de boala suspectată. Philadelphia este un exemplu pentru leucemia mieloidă cronică, fără valoare ca marker general al tuturor cancerelor."
 },
 {
 "id": "pascanu2005:c3:g045",
-"de_ce": "Radiațiile și unele substanțe chimice pot rupe cromozomii celulelor persoanei expuse. Anomaliile produse astfel apar în cursul vieții, deci sunt dobândite, nu moștenite; cartea indică studiul cromozomial pentru depistarea celor neechilibrate, adică cu material genetic pierdut sau câștigat, pe cromozomii persoanei expuse. Diagnosticul prenatal are o condiție: cartea îl indică doar cuplurilor cu risc crescut.",
-"capcana": "Anomaliile moștenite echilibrate (material rearanjat, fără pierdere sau câștig) se caută în altă indicație, la părinții unui copil cu o anomalie neechilibrată; la expunere se caută ce a produs agentul în celulele persoanei. Studiul se face pe cromozomii persoanei expuse, nu ca estimare de risc prenatal fără analiză. Diagnosticul prenatal „pentru orice cuplu” omite condiția cărții, riscul crescut."
+"de_ce": "Expunerea profesională la radiații sau anumite substanțe chimice poate produce leziuni cromozomiale în celulele persoanei expuse. Cartea indică studiul pentru anomalii dobândite neechilibrate, adică pierderi sau câștiguri de material apărute după expunere. Indicația prenatală este distinctă: în lista cărții, riscul cromozomial crescut al cuplului justifică examinarea înainte de naștere.",
+"capcana": "O rearanjare moștenită echilibrată există dinaintea expunerii și nu explică o leziune dobândită. Examinarea cromozomilor persoanei expuse caută leziuni în acele celule, nu estimează singură riscul unei sarcini. „Pentru orice cuplu” elimină condiția de risc crescut din lista istorică."
 },
 {
 "id": "pascanu2005:c3:g046",
-"de_ce": "Cariotipul vede doar cromozomi întregi și segmente mari de cromozom; mutația dintr-o genă nu schimbă aspectul cromozomului. De aceea, în afecțiunile monogenice sau poligenice, gena anormală se caută prin tehnici de genetică moleculară. Malformația unică de cauză multifactorială (produsă de mai multe gene împreună cu factori de mediu), ca malformațiile de cord sau ale membrelor, nu are indicație de examen citogenetic, oricât de gravă ar fi.",
-"capcana": "Gravitatea nu transformă o malformație unică în sindrom plurimalformativ, care cere cel puțin trei malformații. Limita privește doar malformația unică; la trei sau mai multe malformații se aplică indicația de cariotip."
+"de_ce": "Rezoluția cariotipului este dată de cât de mici sunt segmentele pe care le poți distinge la microscop. El poate arăta modificări ale numărului ori structurii cromozomilor, dar nu stabilește direct secvența unei gene într-o boală monogenică sau a mai multor gene într-una poligenică. Pentru malformația multifactorială, la care contribuie factori genetici și de mediu, limita indicată de carte se referă la defectul izolat, chiar dacă este grav.",
+"capcana": "Identificarea genelor implicate într-o boală poligenică cere teste moleculare. Formularea „indiferent dacă este unică” extinde limita dincolo de cazul descris. Gravitatea unui defect izolat nu îi schimbă numărul: sindromul plurimalformativ din carte presupune cel puțin trei malformații."
 },
 {
 "id": "pascanu2005:c3:g047",
@@ -236,7 +236,7 @@
 },
 {
 "id": "pascanu2005:c3:g049",
-"de_ce": "Notația Xq27.3 se citește: cromozomul X, brațul lung (q), regiunea 2, banda 7, subbanda 3. Situsul fragil este o regiune care se rupe mult mai des decât restul cromozomului; majoritatea situsurilor fragile nu au efecte, dar Xq27.3 este excepția: se asociază frecvent cu dizabilitate intelectuală. Cartea îl numește FRAXE; în literatură, situsul de la Xq27.3 este FRAXA (al sindromului X fragil), iar FRAXE se află la Xq28.",
-"capcana": "Brațul scurt se notează cu p, deci situsul nu e pe brațul scurt. Nu este constricție secundară a acrocentricilor: X nu e acrocentric, iar constricțiile secundare sunt alt criteriu. Spre deosebire de majoritatea situsurilor fragile, acesta se asociază frecvent cu manifestări: dizabilitatea intelectuală."
+"de_ce": "Xq27.3 se citește cromozomul X, brațul lung q, regiunea 2, banda 7, subbanda 3. Un situs fragil este un loc predispus să apară ca lacună sau ruptură în anumite condiții de cultură. La Xq27.3, o expansiune a unei secvențe repetitive poate reduce expresia genei FMR1, ceea ce explică asocierea cu dizabilitatea intelectuală din sindromul X fragil. Cartea numește situsul FRAXE. Literatura îl numește FRAXA și situează FRAXE la Xq28.",
+"capcana": "Brațul scurt se notează p. O constricție secundară a unui autozom acrocentric este alt reper morfologic și nu corespunde adresei Xq27.3. Regula că multe situsuri fragile sunt fără manifestări nu se aplică exemplului FRAXA din această grilă."
 }
 ]
