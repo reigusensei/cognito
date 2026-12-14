@@ -10,11 +10,6 @@
   "capcana": "Acțiunea asupra țintei arată ce face medicamentul în organism. Aceasta este farmacodinamica, chiar dacă intensitatea ei depinde și de concentrația rezultată din farmacocinetică."
  },
  {
-  "id": "banescu2015-c6-g03",
-  "de_ce": "Testarea caută diferențe genetice între indivizi care pot prezice cum va răspunde fiecare la tratament. Le poate căuta în întregul genom sau în gene candidate, adică gene bănuite că influențează răspunsul. Se studiază polimorfismele mononucleotidice (SNP, diferențe de o singură bază), haplotipurile (combinații de variante moștenite împreună) și expresia genică, adică în ce măsură o genă este activă și își produce ARN-ul și proteina.",
-  "capcana": "Dozarea medicamentului în plasmă măsoară ce se întâmplă după administrare, nu genele pacientului. Cariotipul arată numărul și structura cromozomilor, nu variații de o singură bază. O analiză poate ținti anumite gene candidate, dar testarea nu se definește ca studiul unei singure gene: cuprinde și întregul genom, haplotipul și expresia genică."
- },
- {
   "id": "banescu2015-c6-g04",
   "de_ce": "Cartea împarte factorii care fac răspunsul să varieze în factori de mediu, factori genetici și alți factori. Cei de mediu sunt dieta, fumatul și interacțiunile medicamentoase: expuneri venite din afară, care se pot schimba. Fumatul este una dintre ele.",
   "capcana": "Vârsta, sexul, severitatea bolii și patologia asociată influențează și ele răspunsul, dar țin de pacient și de starea lui. Cartea le trece la „alți factori”, nu la cei de mediu."
@@ -83,11 +78,6 @@
   "id": "banescu2015-c6-g19",
   "de_ce": "Fiecare agent agravează un defect deja prezent. În deficitul de glucozo-6-fosfat dehidrogenază (G-6-PD), hematiile se apără slab de oxidare, iar sulfamidele și antimalaricele pot produce hemoliză. În hemofilie, coagularea este deficitară, iar aspirina blochează și agregarea plachetară, deci agravează sângerarea.",
   "capcana": "Fiecare agent dintr-o asociere greșită aparține altei boli: izoniazida ține de deficitul de acetiltransferază, succinilcolina de deficitul de colinesterază și de hipertermia malignă, iar diureticele agravează guta. Hemocromatoza este agravată de fier și alcool, iar porfiriile de barbiturice, sulfamide, tranchilizante, anestezice, hormoni și alcool."
- },
- {
-  "id": "banescu2015-c6-g20",
-  "de_ce": "Hipertermia malignă este o reacție cu predispoziție genetică la anestezice inhalatorii și la succinilcolină: calciul eliberat necontrolat în mușchi întreține contracția și accelerează metabolismul. De aici vin rigiditatea, hipertermia și producția mare de CO2, care duce la acidoză respiratorie (sânge acid prin acumulare de CO2) și la tahipnee (respirație rapidă, când pacientul respiră și singur), iar mușchiul distrus lasă mioglobina să treacă în urină (mioglobinurie), uneori cu stop cardiac. Cartea numește creșterea rapidă a CO2 semn specific și precoce la pacientul intubat și ventilat; în literatură este precoce, dar CO2 poate crește și din alte cauze, așa că se judecă împreună cu anestezicele primite și cu restul tabloului.",
-  "capcana": "Deficitul de colinesterază apare tot la succinilcolină, dar aceasta nu mai este degradată la timp: urmează paralizie musculară prelungită și stop respirator, fără rigiditate și hipertermie marcată. În hipertermia malignă, și anestezicul inhalator poate declanșa reacția, nu numai succinilcolina."
  },
  {
   "id": "banescu2015-c6-g21",
