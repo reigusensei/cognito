@@ -216,8 +216,8 @@
   },
   {
     "id": "banescu2015-c5-g45",
-    "de_ce": "Microsateliții sunt secvențe scurte repetate în tandem. La copiere, catenele se pot realinia decalat, adăugând sau pierzând unități de repetiție. Dacă repararea erorilor de împerechere (MMR) e deficitară, aceste erori se acumulează, astfel că ADN-ul tumoral conține repetiții cu alte lungimi decât ADN-ul netumoral. Această instabilitate a microsateliților este un marker asociat și sindromului Lynch.",
-    "capcana": "Dimerii de timină sunt leziuni UV reparate prin NER, pe când aici se schimbă numărul de repetiții după erori scăpate de MMR. MSH2 și MLH1, menționate la p. 117, ilustrează roluri diferite ale MMR, iar instabilitatea nu indică mutații concomitente în ambele gene. Markerul poate apărea și în tumori sporadice, astfel că suspiciunea de Lynch cere confirmarea cauzei ereditare."
+    "de_ce": "Microsateliții sunt secvențe scurte repetate în tandem. La copiere, catenele se pot realinia decalat, adăugând sau pierzând unități de repetiție. Dacă repararea erorilor de împerechere (MMR, sistemul care recunoaște și îndepărtează greșelile rămase după replicare) e deficitară, aceste erori se acumulează, iar ADN-ul tumoral ajunge să aibă repetiții de alte lungimi decât ADN-ul netumoral. Această instabilitate a microsateliților este un marker al cancerului colorectal non-polipozic ereditar, legat de sindromul Lynch.",
+    "capcana": "Dimerii de timină sunt leziuni produse de UV și reparate prin excizia de nucleotide (NER), pe când aici s-a schimbat numărul de repetiții, o eroare de replicare care ține de MMR. Cartea (p. 117) descrie această boală ca având un mecanism mixt, cu afectate atât recunoașterea erorilor (MSH2), cât și îndepărtarea lor (MLH1): aceasta e forma din carte, pentru examen, dar în literatură un pacient cu Lynch moștenește de regulă un defect într-o singură genă MMR. Instabilitatea arată că repararea nu funcționează în tumoră, nu câte gene sunt afectate, care anume sau dacă defectul e moștenit, fiindcă apare și în tumori neereditare."
   },
   {
     "id": "banescu2015-c5-g46",
