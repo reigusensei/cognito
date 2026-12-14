@@ -19,3 +19,6 @@ node_modules/
 *.db-shm
 *.db-journal
 *.lock
+
+# copiile de lucru ale agenților (sarcina 354)
+.claude/worktrees/
