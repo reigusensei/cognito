@@ -26,7 +26,7 @@
 },
 {
 "id": "pascanu2005:c1:g006",
-"de_ce": "Numărul diploid de cromozomi e caracteristic fiecărei specii și variază mult de la o specie la alta. Valorile din tabelul cărții: om 46, cimpanzeu 48, șoarece 40, cal 64. Numărul nu are legătură cu cât de evoluată e specia: câinele are 78, iar cartoful 48, mai mult decât omul.",
+"de_ce": "Numărul diploid (2n) este numărul de cromozomi din celula somatică, unde fiecare cromozom are o pereche. Fiecare specie are numărul ei, care nu se poate deduce din mărimea ori complexitatea organismului, deci valorile din tabel se țin minte ca atare. Repere: omul are 23 de perechi, adică 46; cimpanzeul are o pereche în plus, 48, pentru că, după literatură, cromozomul 2 uman provine din unirea a doi cromozomi care la cimpanzeu au rămas separați; șoarecele are 40, sub om, iar calul 64, mult peste.",
 "capcana": "Ideea că numărul crește cu dezvoltarea filogenetică (cu poziția speciei în evoluție) pare logică, dar cartea o neagă explicit: calul, câinele, cimpanzeul și chiar cartoful au mai mulți cromozomi decât omul."
 },
 {
@@ -51,8 +51,8 @@
 },
 {
 "id": "pascanu2005:c1:g011",
-"de_ce": "La fiecare replicare, capătul moleculei de ADN nu se copiază complet, așa că telomerele pierd 25–200 bp (perechi de baze) la fiecare ciclu și se scurtează progresiv. Când ajung la lungimea critică de 1,5 kb (1500 bp), celula își pierde capacitatea de a se mai divide.",
-"capcana": "Variantele greșite păstrează cifrele și schimbă unitatea sau virgula: pierderea pe ciclu e de 25–200 bp, nu kb (kb e de o mie de ori mai mare), iar pragul e 1,5 kb, nu 15 kb. Replicarea incompletă scurtează telomerele; nu le alungește."
+"de_ce": "ADN-polimeraza poate doar să prelungească o catenă deja începută de la un mic primer de ARN. La capătul cromozomului, locul rămas după îndepărtarea ultimului primer nu mai poate fi completat, așa că la fiecare ciclu celular telomerul pierde 25–200 bp (perechi de baze). Pierderile se adună, iar când telomerul ajunge la lungimea critică de 1,5 kb (1 kb = 1000 de perechi de baze), celula își pierde capacitatea de a se mai divide.",
+"capcana": "Cifrele seamănă, dar unitatea și virgula decid. O pierdere de 25–200 kb pe ciclu ar depăși întregul telomer, de 5–20 kb, deci pierderea se măsoară în bp. Pragul este 1,5 kb, nu 15 kb, care e încă o lungime normală a telomerului. Replicarea nu alungește telomerul: capătul necopiat îl scurtează."
 },
 {
 "id": "pascanu2005:c1:g012",
@@ -126,7 +126,7 @@
 },
 {
 "id": "pascanu2005:c1:g026",
-"de_ce": "În metafază cromozomii sunt maxim condensați și se aliniază în planul ecuatorial al celulei, formând placa ecuatorială. Fiecare e prins prin kinetocor (placa proteică de pe centromer) de filamentele centriolo-centromerice ale fusului, cele care merg de la centriol la centromer. Centromerii sunt orientați spre interiorul celulei, iar brațele spre exterior; așa cromatidele pot fi trase egal spre cei doi poli.",
+"de_ce": "Fiecare cromozom are doi kinetocori (plăci de proteine pe centromer), câte unul pentru fiecare cromatidă, care se prind de filamente centriolo-centromerice venite din poli opuși. Tras deodată spre ambele părți, cromozomul ajunge la mijlocul dintre poli, iar cromozomii adunați acolo formează placa ecuatorială; de aici, după scindarea centromerului, fiecare cromatidă poate pleca spre alt pol. Condensarea maximă face din fiecare cromozom un corp scurt și compact, ușor de aliniat și de mutat.",
 "capcana": "Orientarea inversă, cu centromerii spre exterior, e greșită: centromerul e partea prinsă de filamentele fusului, care ocupă interiorul celulei, iar brațele, neprinse, rămân spre exterior. Membrana nucleară se dizolvă în profază și se reface abia în telofază."
 },
 {
@@ -176,7 +176,7 @@
 },
 {
 "id": "pascanu2005:c1:g036",
-"de_ce": "Endomitoza (endoreduplicarea selectivă) e o diviziune neterminată: interfaza decurge normal, deci ADN-ul se replică, dar citokineza, cu separarea celulelor fiice, nu are loc. Toți cromozomii monocromatidici rezultați rămân într-o singură celulă, care ajunge la 4n. Procesul poate fi și fiziologic, în regenerare.",
+"de_ce": "În endomitoză ADN-ul se replică în interfază ca de obicei, iar cromatidele surori ajung apoi să se despartă, dar citokineza, adică împărțirea citoplasmei în două celule, nu mai are loc. Toți cromozomii rămân astfel în aceeași celulă, fiecare cu o singură cromatidă: de două ori mai mulți decât într-o celulă fiică obișnuită, deci 4n (la om, 92). Cartea precizează că procesul poate fi și fiziologic, în regenerare.",
 "capcana": "Două celule 2n ar rezulta dintr-o mitoză normală; fără citokineză celula nu se împarte, deci rămâne una singură."
 },
 {
@@ -221,7 +221,7 @@
 },
 {
 "id": "pascanu2005:c1:g045",
-"de_ce": "Gametogeneza masculină începe la pubertate și continuă până la vârste înaintate. Fiecare meioză dă patru spermatide, care prin maturare devin spermatozoizi: pentru că X și Y se separă în meioză, două primesc X (ginospermatozoizi, 23,X) și două Y (androspermatozoizi, 23,Y).",
+"de_ce": "La bărbat, celulele din care provin spermatozoizii (spermatogoniile) încep să intre în meioză abia la pubertate, sub acțiunea hormonilor. Ele se divid și prin mitoză, refăcându-și mereu rezerva, de aceea procesul poate continua până la vârste înaintate. O meioză dă patru spermatide haploide, iar maturarea le transformă în spermatozoizi fără altă diviziune: cum X și Y se despart în meioză, două primesc X (ginospermatozoizi, 23,X) și două Y (androspermatozoizi, 23,Y).",
 "capcana": "Începutul în viața intrauterină e trăsătura gametogenezei feminine, care apoi e discontinuă până la menopauză. Cea masculină începe abia la pubertate."
 }
 ]
