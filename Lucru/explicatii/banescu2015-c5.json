@@ -1,0 +1,262 @@
+[
+  {
+    "id": "banescu2015-c5-g01",
+    "de_ce": "Variabilitatea arată cât de ușor sau cât de mult variază un caracter, aici când se schimbă condițiile. Diversitatea genetică observată se referă la variantele efectiv găsite. Numărând alelele, adică versiunile de ADN de la același locus, al doilea grup măsoară diversitatea la acel locus.",
+    "capcana": "Numărul de alele și sensibilitatea caracterului la mediu răspund la întrebări diferite. Chiar dacă detectezi o singură alelă la locusul cercetat, condițiile de mediu pot schimba manifestarea aceluiași caracter."
+  },
+  {
+    "id": "banescu2015-c5-g02",
+    "de_ce": "Criteriul este ce anume se schimbă. O mutație modifică secvența ADN și poate crea local o alelă nouă. Recombinarea redistribuie alele existente în combinații noi, iar migrația produce flux genic când indivizii veniți din altă populație transmit alelele lor descendenților.",
+    "capcana": "O alelă poate fi nouă pentru populație fiindcă a apărut în ADN-ul unui localnic sau fiindcă exista deja în altă populație și a fost adusă de migranți. Recombinarea poate folosi alele deja prezente local, deci nu presupune sosirea unor indivizi."
+  },
+  {
+    "id": "banescu2015-c5-g03",
+    "de_ce": "Unitatea de material ereditar implicată stabilește nivelul recombinării. Recombinarea genomică reunește seturi haploide întregi la fecundare, cea cromozomială redistribuie cromozomi întregi sau segmente ale lor, iar cea genică privește combinații la nivelul genelor.",
+    "capcana": "„Somatică” și „germinală” precizează tipul de celule în care are loc un eveniment. Pentru clasificarea cerută trebuie să recunoști cât material genetic intră în combinație."
+  },
+  {
+    "id": "banescu2015-c5-g04",
+    "de_ce": "Un set haploid conține câte un cromozom din fiecare pereche. Fecundarea reunește seturile celor doi gameți și reface diploidia, astfel că zigotul are câte un omolog de la fiecare părinte. Părinții mai puțin înrudiți tind să aibă mai puține alele comune prin descendență, ceea ce favorizează combinațiile diferite la urmași.",
+    "capcana": "Asemănarea structurală a omologilor permite asocierea lor în perechi chiar dacă provin de la părinți diferiți. Prima mitoză copiază și distribuie complementul diploid deja format la fecundare. Schimbul de segmente dintre omologi aparține meiozei, înainte de formarea gameților, pe când la fecundare se reunesc două seturi întregi."
+  },
+  {
+    "id": "banescu2015-c5-g05",
+    "de_ce": "Criteriul este unitatea redistribuită. În recombinarea intracromozomială, schimbul de segmente creează pe același cromozom o combinație nouă. În recombinarea intercromozomială, asortarea schimbă cromozomii întregi care ajung împreună în același set.",
+    "capcana": "Schimbul de segmente implică omologi, dar rezultatul se vede în compoziția fiecărui cromozom, de unde „intracromozomială”. Repartizarea cromozomilor întregi în meioză diferă de recombinarea genomică, în care două seturi haploide deja formate se reunesc la fecundare."
+  },
+  {
+    "id": "banescu2015-c5-g06",
+    "de_ce": "În crossing-over, cromatide nesurori ale omologilor schimbă segmente în profaza I, iar o cromatidă recombinantă poate purta segmente de ambele origini. În asortarea independentă, orientarea unei perechi de omologi este independentă de orientarea celorlalte, iar în anafaza I se separă omologii și se formează grupuri cu cromozomi de ambele origini. Tabelul XIV estimează aproximativ 70 de recombinări prin crossing-over pe celulă în meioza feminină și 50 în cea masculină.",
+    "capcana": "Schimbul de segmente din profaza I descrie crossing-overul. Asortarea devine vizibilă la separarea cromozomilor întregi în anafaza I. Valorile de 50 la feminin și 70 la masculin inversează estimările din tabel."
+  },
+  {
+    "id": "banescu2015-c5-g07",
+    "de_ce": "Bivalentul se formează în profaza I din doi cromozomi omologi deja replicați, astfel că fiecare aduce câte două cromatide. În pachiten, etapa profazei I în care omologii sunt împerecheați complet, schimbul reciproc poate avea loc între o cromatidă a omologului matern și una a celui patern.",
+    "capcana": "„Tetradă” numără cele patru cromatide, grupate în doi cromozomi, iar împerecherea cere omologi. În anafaza I omologii se despart după ce schimbul a putut avea loc între cromatidele lor nesurori în profaza I."
+  },
+  {
+    "id": "banescu2015-c5-g08",
+    "de_ce": "Asortarea independentă înseamnă că alegerea omologului matern sau patern dintr-o pereche nu condiționează alegerea din celelalte perechi. Înmulțești cele două posibilități pentru fiecare dintre cele 23 de perechi, obținând 2²³ = 8.388.608 combinații când ignori crossing-overul.",
+    "capcana": "Exponentul numără perechile, așa că cei 46 de cromozomi formează 23 de perechi, fiecare cu o singură alegere. Rezultatul 2²² ar omite o pereche, 23² ar inversa numărul de alegeri cu numărul de opțiuni, iar 46 ar însuma opțiunile în loc să numere combinațiile dintre ele."
+  },
+  {
+    "id": "banescu2015-c5-g09",
+    "de_ce": "O mutație este o schimbare a materialului ereditar și poate să nu modifice fenotipul, adică trăsăturile observabile. Localizarea arată dacă mutația afectează un autozom, adică un cromozom nesexual, sau un gonozom, adică un cromozom sexual. O genă mutator crește rata mutațiilor spontane, adică frecvența cu care apar mutații noi fără o expunere indusă.",
+    "capcana": "O manifestare clinică este o consecință posibilă, iar o schimbare a ADN-ului poate exista și în absența ei. Un efect antimutator scade frecvența mutațiilor, deci se referă la apariția lor, fără să precizeze gravitatea clinică a celor care apar."
+  },
+  {
+    "id": "banescu2015-c5-g10",
+    "de_ce": "Fiecare clasificare răspunde la o întrebare separată. Genomul afectat indică unde este modificarea, în ADN-ul nuclear sau în cel mitocondrial. Scara modificării deosebește nivelul genei, al cromozomului și al ploidiei, adică aici schimbările numărului de cromozomi sau de seturi. Fenotipul separă efectele neutre, favorabile și nefavorabile, iar cauza separă apariția spontană de cea indusă.",
+    "capcana": "„Omogenă” și „în mozaic” descriu câte dintre celulele organismului poartă varianta, toate sau numai o parte. Tipul de celule răspunde unei alte întrebări și separă mutațiile germinale, din linia care formează gameții, de cele somatice."
+  },
+  {
+    "id": "banescu2015-c5-g11",
+    "de_ce": "Criteriul pentru o mutație mitocondrială este localizarea în ADN-ul mitocondrial, genomul propriu al mitocondriilor. În acest ADN pot apărea pierderi de secvență sau rearanjări, printre alte modificări. Deficitul de funcție mitocondrială poate afecta mai multe țesuturi dependente de producerea energiei, iar debutul neuromuscular precoce și afectarea multisistemică sunt compatibile cu tabloul descris.",
+    "capcana": "O variantă din ADN-ul nuclear rămâne nucleară chiar dacă afectează funcția mitocondriilor. În schimb, o inserție în ADN-ul mitocondrial rămâne mitocondrială. Debutul precoce susține compatibilitatea cu tabloul din carte, fără a stabili singur cauza."
+  },
+  {
+    "id": "banescu2015-c5-g12",
+    "de_ce": "Încadrarea folosește două criterii, operația produsă și numărul de nucleotide afectate. Înlocuirea unei singure baze este o substituție punctiformă, iar adăugarea unui fragment cu mai multe nucleotide este o inserție extinsă. Pierderea unei singure baze este o deleție punctiformă.",
+    "capcana": "„Punctiformă” descrie scara și poate însoți atât o substituție, cât și o deleție sau o inserție de o bază. La pierderea unei baze rămâne o poziție mai puțin, pe când la înlocuire o bază ia locul alteia. Când se adaugă un fragment, lungimea crește, deci este inserție."
+  },
+  {
+    "id": "banescu2015-c5-g13",
+    "de_ce": "O tranziție păstrează familia chimică a bazei. Adenina și guanina sunt purine, iar citozina și timina sunt pirimidine. G → A păstrează familia purinelor, iar C → T pe cea a pirimidinelor.",
+    "capcana": "C → A, T → G și A → C schimbă familia chimică și sunt transversii. O schimbare la o singură poziție poate aparține oricăreia dintre cele două clase de substituții."
+  },
+  {
+    "id": "banescu2015-c5-g14",
+    "de_ce": "Un punct fierbinte mutațional este o regiune în care apar mutații mai frecvent decât în alte regiuni comparabile. În condițiile date, excesul repetat de evenimente independente face din X o regiune candidată. O substituție acolo poate schimba felul în care un element reglator controlează transcripția și astfel cantitatea de ARN produsă.",
+    "capcana": "Localizarea reglatoare este compatibilă cu frecvența mutațională crescută, iar o schimbare de reglare poate apărea fără schimbarea unui codon sau a unui aminoacid. „Punct fierbinte” descrie frecvența evenimentelor, iar patogenitatea se stabilește separat pentru fiecare variantă."
+  },
+  {
+    "id": "banescu2015-c5-g15",
+    "de_ce": "La un codon stop, ribozomul încheie sinteza fără să adauge un aminoacid. Dacă UGA devine UAA, semnalul stop rămâne în aceeași poziție și polipeptidul își păstrează lungimea. Dacă UGA devine UGG, ribozomul adaugă triptofan și citește tripletele din aval până la următorul stop din același cadru.",
+    "capcana": "Substituția păstrează atât numărul de nucleotide, cât și limitele tripletelor. La UGG se pierde semnalul de terminare a translației și se traduce o porțiune deja prezentă în ARNm. Formularea de la p. 94 despre un ARNm mai lung confundă lungimea transcriptului cu lungimea polipeptidului."
+  },
+  {
+    "id": "banescu2015-c5-g16",
+    "de_ce": "Încadrarea depinde de ce semnifică noul codon pentru ribozom. UGC păstrează cisteina, deci schimbarea e sinonimă. UGG codifică triptofan în loc de cisteină, deci este o mutație cu sens greșit. UGA introduce un semnal de terminare în interiorul secvenței codante, ceea ce definește o mutație nonsens.",
+    "capcana": "Schimbarea celei de-a treia baze poate păstra aminoacidul sau îl poate înlocui, cum arată UGC și UGG. În UGA există tot trei nucleotide, deci efectul vine din oprirea prematură a translației, cu cadrul de lectură păstrat. Figura 13 atribuie schimbarea lungimii și ARNm-ului, dar stopul prematur trunchiază direct polipeptidul."
+  },
+  {
+    "id": "banescu2015-c5-g17",
+    "de_ce": "Cadrul de lectură este împărțirea secvenței în triplete pornind de la începutul translației. O inserție sau o deleție păstrează gruparea tripletelor din aval când numărul nucleotidelor adăugate ori scoase este multiplu de trei. Astfel, inserția de trei și deleția de șase păstrează cadrul în aval, pe când inserția de una și deleția de două îl deplasează.",
+    "capcana": "Contează restul împărțirii la trei, nu mărimea modificării în sine. Deleția de șase poate afecta secvența proteică fără decalarea cadrului, iar păstrarea cadrului după inserția de trei lasă posibilă schimbarea aminoacizilor în jurul locului inserției."
+  },
+  {
+    "id": "banescu2015-c5-g18",
+    "de_ce": "F508del șterge trei nucleotide din gena CFTR și elimină fenilalanina de la poziția 508 din proteină. Deleția păstrează cadrul de lectură, dar alterarea proteinei CFTR poate contribui la apariția fibrozei chistice. AZF este o regiune a cromozomului Y cu factori necesari spermatogenezei, ceea ce explică asocierea delețiilor sale cu infertilitatea masculină.",
+    "capcana": "În F508del se pierde un aminoacid din proteină, ceea ce poate fi confundat cu pierderea unei singure nucleotide din ADN. Sunt șterse trei nucleotide, deci cadrul se păstrează. Delețiile AZF din exemplu afectează regiunea de pe Y."
+  },
+  {
+    "id": "banescu2015-c5-g19",
+    "de_ce": "Omologia descrie asemănarea dintre secvențe, iar termenul „nealelică” arată că acestea ocupă poziții diferite. În X, secvențele aproape identice se pot alinia la poziții necorespondente în meioză. Schimbul poate modifica structura sau dozajul unui segment, de unde legătura cu bolile genomice.",
+    "capcana": "Pozițiile diferite explică de ce X este nealelică, iar asemănarea secvențelor explică de ce rămâne omologă. Y este neomologă tocmai fiindcă secvențele nu au omologie, indiferent unde sunt așezate."
+  },
+  {
+    "id": "banescu2015-c5-g20",
+    "de_ce": "Genele contigue sunt gene vecine, pierdute împreună aici printr-o microdeleție de 2 Mb. Dacă o singură copie rămasă nu produce suficient pentru funcționarea normală, apare haploinsuficiența, iar deficitul de dozaj al uneia sau mai multor gene poate contribui la fenotip. O sondă FISH, adică un fragment fluorescent care se leagă de regiunea căutată, poate da un singur semnal în loc de două. Array CGH compară dozajul ADN-ului cu o probă de referință și poate evidenția scăderea numărului de copii în segment.",
+    "capcana": "Poți avea un efect de dozaj după pierderea unei singure copii dintr-o genă sensibilă, deci nu trebuie să dispară ambele. Numărul total de cromozomi se poate păstra deoarece lipsește doar un segment, tocmai genul de diferență de dozaj pe care array CGH o poate evidenția."
+  },
+  {
+    "id": "banescu2015-c5-g21",
+    "de_ce": "O deleție este pierderea unui segment, iar fenotipul depinde de regiunea pierdută și de genele care rămân într-o singură copie. Figura 16 leagă deleția brațului scurt 5p de Cri du chat, iar pe cea din 7q11.2, mai precis 7q11.23, de sindromul Williams. La 15q11–q13 contează și originea parentală a copiei pierdute, deoarece unele gene se exprimă diferit după originea lor. Deleția paternă poate produce sindromul Prader–Willi, iar cea maternă sindromul Angelman.",
+    "capcana": "Deleția 11p13 corespunde sindromului WAGR, iar tumora Wilms din denumirea WAGR explică de ce numele poate fi confundat cu sindromul Williams. Pentru neuropatia Charcot–Marie–Tooth ilustrată, 17p12 este regiunea potrivită, dar figura indică o duplicație, adică un câștig de material."
+  },
+  {
+    "id": "banescu2015-c5-g22",
+    "de_ce": "O translocație reciprocă schimbă segmente între doi cromozomi. Ea este aparent echilibrată la purtător când cantitatea totală de material se păstrează. La meioză, cromozomii normali și cei rearanjați se pot separa în combinații care lasă unui gamet un segment în plus și altul în minus. După fecundare, un asemenea dezechilibru poate contribui la pierderea sarcinii.",
+    "capcana": "Echilibrul privește cantitatea materialului chiar dacă segmentele și-au schimbat poziția. Fenotipul obișnuit al purtătorului descrie efectul în propriul organism, iar pierderile de sarcină sunt compatibile cu dezechilibrul unor gameți sau embrioni, fără a-l dovedi."
+  },
+  {
+    "id": "banescu2015-c5-g23",
+    "de_ce": "În X, fragmentul central al unui singur cromozom își unește capetele și formează un inel cu un centromer, iar fragmentele terminale se pot pierde. În Y, fiecare fragment centric aduce câte un centromer, astfel că fuziunea poate produce un dicentric, adică un cromozom cu doi centromeri. Transferul de segmente între cromozomi din Z este o translocație.",
+    "capcana": "În X, fragmentele acentrice sunt tocmai cele lipsite de centromer, iar inelul se formează din fragmentul care îl păstrează. În Y, unirea între fragmente provenite de la doi cromozomi explică prezența celor doi centromeri când ambele fragmente sunt centrice. Forma inelară depinde de închiderea capetelor într-un cerc."
+  },
+  {
+    "id": "banescu2015-c5-g24",
+    "de_ce": "Într-un crossing-over inegal, secvențele se aliniază decalat, iar schimbul lasă același segment în plus într-un produs și în minus în celălalt. În inversie, fragmentul este reintrodus după o rotație de 180°, ceea ce îi inversează orientarea fără a schimba dozajul. Clivarea transversală a centromerului poate produce un izocromozom, adică un cromozom cu două copii ale aceluiași braț.",
+    "capcana": "Rotirea unui segment îi schimbă ordinea, iar apariția unei copii suplimentare definește duplicația. Într-un izocromozom format din două brațe lungi, ambele sunt copii ale brațului lung, cu pierderea brațului scurt din cromozomul respectiv."
+  },
+  {
+    "id": "banescu2015-c5-g25",
+    "de_ce": "Aneuploidia schimbă numărul de copii ale unor cromozomi individuali. De aceea 47,XXY, 45,X și 47,XX,+21 sunt aneuploidii. Poliploidia implică seturi haploide întregi, fiecare de 23 de cromozomi la om, astfel că 69 înseamnă triploidie, iar 92 tetraploidie.",
+    "capcana": "Trei copii ale cromozomului 21 definesc o trisomie, adică un cromozom suplimentar într-un complement altfel diploid. Triploidia adaugă un set complet. La 45,X lipsește un cromozom sexual din complementul diploid, ceea ce explică încadrarea ca monosomie."
+  },
+  {
+    "id": "banescu2015-c5-g26",
+    "de_ce": "Mozaicismul înseamnă că varianta apare doar într-o parte din celulele unei persoane. Dacă este prezentă în precursorii unor gameți, același părinte poate transmite varianta mai multor copii, iar la fiecare copil care o primește ea poate fi prezentă din stadiul de zigot. O schimbare limitată la o clonă cutanată, adică la descendenții unei celule din piele, ilustrează mozaicismul somatic.",
+    "capcana": "Testul negativ din sânge descrie celulele testate, iar linia germinală poate avea altă compoziție genetică. O variantă deja prezentă în zigot este de regulă transmisă liniilor celulare care se formează din el, pe când o clonă cutanată mutantă provine dintr-o schimbare apărută pe parcursul dezvoltării acelei linii."
+  },
+  {
+    "id": "banescu2015-c5-g27",
+    "de_ce": "Un SNP este o variație la o singură poziție din ADN, iar efectul posibil depinde de rolul secvenței. Într-un codon, schimbarea e sinonimă dacă aminoacidul rămâne același. Un SNP intronic poate altera matisarea, adică îndepărtarea intronilor și reunirea exonilor, iar unul din regiunea 3′ netranslatată poate afecta maturarea ARNm fără a schimba direct un codon. La promotor, regiunea care controlează inițierea transcripției, SNP-ul poate modifica cât ARNm se sintetizează.",
+    "capcana": "„Missense” înseamnă înlocuirea unui aminoacid prin modificarea unui codon. Un SNP extragenic îndepărtat afectează o poziție din afara secvenței codante a genei, deci localizarea lui singură nu justifică un astfel de efect."
+  },
+  {
+    "id": "banescu2015-c5-g28",
+    "de_ce": "Pierderea de funcție înseamnă că produsul genei furnizează mai puțină activitate utilă. În X, stopul prematur întrerupe sinteza înainte de capătul normal, iar suplimentarea cu produs normal compensează deficitul, ceea ce susține pierderea de funcție. În Y, activitatea a devenit constitutivă, adică persistă fără semnalul obișnuit. Dacă proteina este produsul unei proto-oncogene care stimulează creșterea sub control, activitatea continuă poate favoriza proliferarea necontrolată.",
+    "capcana": "Apariția unui codon nou descrie schimbarea secvenței, iar în X tocmai funcția lui de stop explică deficitul. În Y, câștigul vine din activitatea la momentul nepotrivit și poate apărea la aceeași cantitate de proteină."
+  },
+  {
+    "id": "banescu2015-c5-g29",
+    "de_ce": "Același număr de baze pierdute poate însemna o pierdere diferită de funcție. Contează ce gene se află în segment, cât de sensibile sunt la pierderea unei copii și cât din segment este eucromatină, de regulă mai bogată în gene, sau heterocromatină, mai compactă. Contează și câte celule poartă deleția, deoarece aceasta determină cât de răspândit este deficitul în țesuturi.",
+    "capcana": "Lungimea măsoară întinderea deleției, iar numărul total de cromozomi poate rămâne același la ambii pacienți. Diferența clinică poate veni din conținutul fragmentului pierdut și din distribuția pierderii între celule."
+  },
+  {
+    "id": "banescu2015-c5-g30",
+    "de_ce": "Tautomeria este o rearanjare temporară a unui proton în bază, care îi poate schimba modelul de împerechere și favoriza o eroare în timpul copierii. Dezaminarea îndepărtează o grupare amino și transformă adenina în hipoxantină chiar în absența replicării. Hidroliza legăturii dintre bază și zahăr poate desprinde baza, lăsând un situs abazic, adică o poziție fără bază azotată.",
+    "capcana": "Timina rezultă din dezaminarea 5-metilcitozinei, pe când citozina nemetilată produce uracil. Guanina dezaminată produce xantină. Aceste reacții pot avea loc și fără replicare, așadar în distractori produsul este elementul care decide."
+  },
+  {
+    "id": "banescu2015-c5-g31",
+    "de_ce": "Un mutagen este un factor care poate favoriza apariția mutațiilor prin leziuni ale ADN-ului. Produșii peroxidării lipidelor sunt endogeni fiindcă se formează în organism și pot modifica baze sau produce rupturi monocatenare. Radiațiile X și gamma sunt agenți fizici ionizanți și pot produce rupturi în ADN. Agenții chimici pot altera baze ori catene, iar leziunile și repararea lor greșită pot duce și la rearanjamente cromozomiale.",
+    "capcana": "UV este un agent fizic neionizant, deși expunerea provine din exterior. Agenții alchilanți sunt substanțe chimice care transferă grupări alchil pe molecule, inclusiv pe baze ale ADN-ului, ceea ce îi deosebește de radiația ionizantă."
+  },
+  {
+    "id": "banescu2015-c5-g33",
+    "de_ce": "În capitol, povara genetică înseamnă numărul de afecțiuni și decese atribuite încărcăturii genetice a unei populații. Criteriul este consecința asupra sănătății. De exemplu, o alelă recesivă poate fi purtată fără simptome și totuși poate contribui la apariția bolii când un copil moștenește două copii patogene.",
+    "capcana": "Mutațiile noi pe locus și pe generație definesc rata mutației. Alelele distincte măsoară diversitatea, punctele fierbinți indică locurile predispuse la mutații, iar variantele recesive ale unui singur purtător descriu încărcătura lui individuală. Pentru povara din grilă numeri afecțiunile și decesele pe care le produce încărcătura la nivelul populației."
+  },
+  {
+    "id": "banescu2015-c5-g34",
+    "de_ce": "Glisarea replicativă apare când repetițiile se realiniază decalat în timpul copierii. În X este copiat încă un CAG, deci șase copii devin șapte și segmentul tradus primește încă o glutamină. În Y, omiterea unui CAG reduce numărul la cinci. Ambele schimbări sunt posibile tocmai fiindcă decalajul poate duce la repetarea sau la omiterea unei copii.",
+    "capcana": "În Y se pierde un codon pentru glutamină, așadar lanțul poliglutaminic se scurtează. CAG adaugă în X exact trei nucleotide, păstrând gruparea tripletelor din aval."
+  },
+  {
+    "id": "banescu2015-c5-g35",
+    "de_ce": "Premutația este o alelă cu un număr de repetiții sub pragul mutației complete, dar suficient de instabilă încât numărul lor să poată crește la transmitere. Când expansiunea trece pragul specific genei, copilul poate avea mutația completă și fenotipul bolii. Anticipația este debutul mai precoce sau severitatea mai mare în generațiile succesive, aici în paralel cu extinderea repetiției.",
+    "capcana": "Absența fenotipului complet la părinte este compatibilă cu o alelă instabilă, iar pragurile de repetare diferă între gene. Anticipația compară manifestările între generații. Efectul parental descrie influența sexului părintelui care transmite alela asupra expansiunii."
+  },
+  {
+    "id": "banescu2015-c5-g36",
+    "de_ce": "Motivul repetitiv este tripletul care apare în copii succesive la locusul implicat. Tabelul XX separă motivul de modul de transmitere și de poziția genei. Expansiunea CAG apare în Huntington, iar cea CTG în distrofia miotonică tip 1, ambele cu transmitere autozomal dominantă, adică o singură copie patogenă poate fi suficientă. În Friedreich, motivul este GAA și transmiterea este autozomal recesivă, cu variante patogene în ambele copii. În sindromul X fragil, expansiunea CGG este la Xq27.3.",
+    "capcana": "Încadrarea autozomal recesivă este corectă pentru Friedreich, însă motivul său este GAA. CTG aparține distrofiei miotonice tip 1, care are și alt mod de transmitere."
+  },
+  {
+    "id": "banescu2015-c5-g37",
+    "de_ce": "Efectul parental înseamnă că probabilitatea sau amploarea expansiunii depinde de sexul părintelui transmițător și de locus. În Huntington, expansiunile CAG mari asociate formelor juvenile au frecvent origine paternă, iar în X fragil, expansiunea CGG de la premutație la mutație completă este asociată transmiterii materne. Pentru anticipație trebuie urmărit dacă la generațiile afectate ulterioare boala debutează mai devreme sau este mai severă.",
+    "capcana": "Tendința paternă privește expansiunile mari din Huntington, în timp ce pentru expansiunea completă în X fragil este caracteristică transmiterea maternă. Identificarea părintelui transmițător arată originea alelei, iar anticipația cere compararea tablourilor clinice din generații diferite."
+  },
+  {
+    "id": "banescu2015-c5-g38",
+    "de_ce": "Haploinsuficiența apare când o singură copie funcțională furnizează mai puțin produs decât are nevoie țesutul, cum se întâmplă în X. În Y, apariția unei activități noi este un câștig de funcție. În Z, produsul unei singure gene poate participa la procese din mai multe organe, iar efectele multiple ale aceleiași gene definesc pleiotropia.",
+    "capcana": "Dacă o singură copie normală acoperă necesarul, criteriul haploinsuficienței lipsește chiar dacă cealaltă copie este inactivă. La p. 112, cartea numește recesiv fenotipul prin haploinsuficiență, însă dacă deficitul de dozaj se manifestă cu o singură alelă inactivată, efectul este dominant. Într-un efect pleiotrop, aceeași variantă poate explica manifestările din toate organele implicate."
+  },
+  {
+    "id": "banescu2015-c5-g39",
+    "de_ce": "Fluxul genic este transmiterea de alele între populații prin reproducere după migrație. La locusul din grilă, descendenții comuni pot primi o alelă patogenă de la un localnic și o alelă normală de la un migrant. Dacă proporția persoanelor cu două copii patogene scade, scade și probabilitatea manifestării recesive. O viabilitate sau fertilitate mai mare la descendenții hibrizi este compatibilă cu heterozisul.",
+    "capcana": "Sosirea fizică a migranților oferă posibilitatea fluxului genic, iar transmiterea către generația următoare cere reproducere. Homozigoția poate scădea prin combinarea unor alele deja existente în cele două populații."
+  },
+  {
+    "id": "banescu2015-c5-g40",
+    "de_ce": "Un marker genetic este o variantă de ADN folosită pentru a urmări o linie de descendență. Markerii mitocondriali urmăresc linia maternă, iar cei ai cromozomului Y urmăresc linia paternă. Istoriile acestor linii pot diferi, astfel că o asemănare maternă și o diferență paternă pot coexista. Markerii autozomali, moșteniți de la ambii părinți, ar testa cât se extinde observația la restul genomului.",
+    "capcana": "Apropierea markerilor mitocondriali privește o singură linie și oferă prea puțină informație despre genomurile nucleare. Datele din întrebare sunt compatibile cu mai multe rute și cronologii de migrație. Pentru direcție și datare ar fi necesare informații suplimentare."
+  },
+  {
+    "id": "banescu2015-c5-g41",
+    "de_ce": "Calea se alege după structura leziunii. MMR repară împerecherile greșite rămase în catena nouă după copiere, iar BER începe cu excizia unei baze alterate chimic, de exemplu prin dezaminare. NER excizează un fragment de nucleotide din jurul unei distorsiuni a helixului, cum produce un dimer de timină, adică două timine vecine legate anormal după UV. Tolerarea leziunii permite continuarea copierii dincolo de porțiunea afectată, în timp ce leziunea persistă.",
+    "capcana": "Momentul observării după replicare poate fi comun celor trei leziuni. MMR corectează o eroare de împerechere, pe când o bază dezaminată sau un dimer de timină prezintă modificări chimice ce cer alte căi."
+  },
+  {
+    "id": "banescu2015-c5-g42",
+    "de_ce": "Excizia înseamnă îndepărtarea porțiunii lezate după ce aceasta a fost recunoscută. ADN-polimeraza umple golul copiind catena complementară intactă. ADN-ligaza închide ultima întrerupere din scheletul catenei și leagă segmentul refăcut de ADN-ul vecin.",
+    "capcana": "Ligaza poate închide legătura după ce polimeraza a pus nucleotidele lipsă, deci ordinea se decide după starea golului. Îndepărtarea ambelor catene ar elimina tocmai matrița intactă de care depinde resinteza."
+  },
+  {
+    "id": "banescu2015-c5-g43",
+    "de_ce": "Autocorecția polimerazei îndepărtează nucleotidul greșit cât timp se află la capătul 3′ al catenei noi. Activitatea exonucleazică 3′→5′ îl scoate, apoi sinteza poate continua. Dacă polimeraza a trecut de poziția greșită, MMR, adică repararea erorilor de împerechere, poate elimina un fragment din catena nouă care conține eroarea și îl poate înlocui după matrița intactă.",
+    "capcana": "Sinteza adaugă nucleotide în sens 5′→3′, pe când autocorecția revine de la capătul 3′ spre 5′ pentru a elimina ultima nucleotidă. ADN-glicozilaza scoate o bază alterată chimic în BER, iar aici problema este o nucleotidă împerecheată greșit."
+  },
+  {
+    "id": "banescu2015-c5-g44",
+    "de_ce": "În MMR, sistemul care corectează împerecherile greșite rămase după replicare, detectarea perechii greșite și îndepărtarea segmentului sunt etape succesive. Complexele cu MSH2 recunosc necomplementaritatea, ceea ce face dintr-un defect de recunoaștere o explicație pentru Y. MLH1 și PMS2 participă ulterior, la inițierea îndepărtării erorii, iar un defect în această etapă explică de ce segmentul poate persista în X după recunoaștere.",
+    "capcana": "Recunoașterea păstrată arată că prima etapă a funcționat, iar segmentul persistent arată că reparația a eșuat ulterior. PMS2 aparține etapei de după recunoaștere. Probele localizează etapa probabil afectată, iar identificarea unei gene cere date suplimentare, deoarece mai multe proteine contribuie la fiecare etapă."
+  },
+  {
+    "id": "banescu2015-c5-g45",
+    "de_ce": "Microsateliții sunt secvențe scurte repetate în tandem. La copiere, catenele se pot realinia decalat, adăugând sau pierzând unități de repetiție. Dacă repararea erorilor de împerechere (MMR) e deficitară, aceste erori se acumulează, astfel că ADN-ul tumoral conține repetiții cu alte lungimi decât ADN-ul netumoral. Această instabilitate a microsateliților este un marker asociat și sindromului Lynch.",
+    "capcana": "Dimerii de timină sunt leziuni UV reparate prin NER, pe când aici se schimbă numărul de repetiții după erori scăpate de MMR. MSH2 și MLH1, menționate la p. 117, ilustrează roluri diferite ale MMR, iar instabilitatea nu indică mutații concomitente în ambele gene. Markerul poate apărea și în tumori sporadice, astfel că suspiciunea de Lynch cere confirmarea cauzei ereditare."
+  },
+  {
+    "id": "banescu2015-c5-g46",
+    "de_ce": "În calea scurtă BER, ADN-glicozilaza desprinde baza alterată, lăsând un situs abazic, adică un zahăr din ADN rămas fără bază. APE1 taie catena pe partea 5′ a acelui situs, iar polimeraza β îndepărtează restul de zahăr-fosfat și introduce nucleotidul corect după catena complementară. Complexul ADN-ligază III–XRCC1 închide întreruperea rămasă.",
+    "capcana": "APE1 acționează abia după ce glicozilaza a desprins baza, deoarece substratul ei este situsul deja abazic. Polimeraza β pune nucleotidul, iar ligaza poate sigila legătura după umplerea golului."
+  },
+  {
+    "id": "banescu2015-c5-g47",
+    "de_ce": "NER este repararea prin excizia unui fragment de nucleotide din jurul unei leziuni care deformează dublul helix. În cazul dimerului T–T, sistemul taie pe ambele flancuri ale dimerului, pe catena lezată, și îndepărtează un fragment de aproximativ 24–32 de nucleotide, conform p. 118. Polimeraza copiază catena intactă pentru a umple golul, iar ligaza închide ultima întrerupere.",
+    "capcana": "Cele două incizii sunt două tăieturi în aceeași catenă, astfel încât cealaltă rămâne disponibilă drept matriță. Îndepărtarea izolată a unei baze de către o glicozilază este începutul căii BER, pe când aici se scoate un fragment care cuprinde întregul dimer."
+  },
+  {
+    "id": "banescu2015-c5-g48",
+    "de_ce": "NER excizează un fragment de ADN din jurul unei leziuni care deformează helixul, cum se întâmplă cu dimerii produși de UV. Când această reparare e deficitară, leziunile se pot acumula în celulele expuse la soare. Tabloul este compatibil cu xeroderma pigmentosum, în care acumularea leziunilor este asociată cu un risc mare de cancer cutanat. Fotosensibilitatea apare și într-o formă de tricotiodistrofie legată de această cale.",
+    "capcana": "Atât xeroderma pigmentosum, cât și sindromul Cockayne pot produce fotosensibilitate, deci reacția la soare singură nu le separă. Autocorecția polimerazei corectează nucleotide greșit adăugate în timpul copierii, pe când leziunea descrisă cere excizia unei distorsiuni induse de UV."
+  },
+  {
+    "id": "banescu2015-c5-g49",
+    "de_ce": "Criteriul este câte catene sunt întrerupte. În X, catena complementară rămâne continuă, astfel că enzimele folosite în etapele finale ale reparării prin excizia bazei (BER) pot procesa capetele, completa eventualele nucleotide lipsă și închide întreruperea. În Y, ruperea ambelor catene poate fi reparată prin copierea unei secvențe intacte omoloage sau prin unirea neomoloagă a capetelor.",
+    "capcana": "Stresul oxidativ descrie cauza, iar în X leziunea rămâne monocatenară. Recombinarea omoloagă implică o altă copie intactă a secvenței și este una dintre căile pentru ruptura bicatenară. O glicozilază îndepărtează o bază alterată și nu poate reuni capetele rupte ale celor două catene din Y."
+  },
+  {
+    "id": "banescu2015-c5-g50",
+    "de_ce": "La p. 120, BASC exemplifică un complex de supraveghere care sesizează leziunea. În mecanismul molecular, complexul MRN leagă capetele rupturii și activează semnalizarea prin ATM. ATM este o kinază, adică transmite semnalul prin fosforilarea altor proteine, ceea ce poate opri temporar ciclul la un punct de control și permite mobilizarea proteinelor de reparare. BRCA1 participă la răspunsul de reparare al rupturilor bicatenare.",
+    "capcana": "Oprirea ciclului arată că semnalul de leziune a fost transmis și poate surveni cât timp ruptura persistă. ATM fosforilează proteinele de răspuns, iar legăturile fosfodiesterice care reunesc ADN-ul sunt realizate de ligaze în cursul reparării."
+  },
+  {
+    "id": "banescu2015-c5-g51",
+    "de_ce": "Recombinarea omoloagă folosește o copie intactă a secvenței drept matriță. În X, cromatida soră furnizează informația necesară pentru refacerea nucleotidelor pierdute la procesarea capetelor. În Y, unirea neomoloagă folosește direct capetele procesate, astfel că lipsa câtorva nucleotide poate rămâne ca deleție la joncțiune.",
+    "capcana": "Pierderea de la capete este intermediară în X, deoarece secvența poate fi recuperată de pe cromatida soră. Y este definită prin unirea fără o matriță omoloagă. Folosirea cromatidei surori în X indică recombinare omoloagă, pe când BER începe cu îndepărtarea unei baze modificate."
+  },
+  {
+    "id": "banescu2015-c5-g52",
+    "de_ce": "Ataxia înseamnă dificultăți de coordonare a mișcărilor, iar telangiectaziile sunt dilatații vizibile ale vaselor mici. Asocierea lor cu imunodeficiența și radiosensibilitatea este caracteristică ataxiei-telangiectaziei. Gena ATM codifică o kinază care transmite semnalul de ruptură bicatenară către proteinele de reparare și punctele de control ale ciclului, explicând sensibilitatea la radiații. BRCA1 și BRCA2 participă la recombinarea omoloagă, adică repararea folosind o copie intactă drept matriță. Alterarea acestei funcții este compatibilă cu predispoziția ereditară la cancere mamare și ovariene.",
+    "capcana": "Recunoașterea împerecherilor greșite revine sistemului MMR, iar BRCA1 și BRCA2 intervin în răspunsul la rupturi bicatenare. Defectul de excizie a dimerilor de timină afectează calea NER și explică în primul rând problemele de reparare după UV, pe când fenotipul din primul caz indică disfuncția semnalizării prin ATM."
+  },
+  {
+    "id": "banescu2015-c5-g53",
+    "de_ce": "În X, hipostatura armonică, adică statura mică și proporționată, se asociază cu erupția fotosensibilă și imunodeficiența în sindromul Bloom. Gena BLM de pe cromozomul 15 codifică o helicază, enzimă care desface structuri ale ADN-ului și contribuie la stabilitatea genomului. În Y, malformațiile și insuficiența progresivă a măduvei, cu scăderea mai multor tipuri de celule sanguine, susțin anemia Fanconi. În această boală poate apărea leucemie acută mieloidă.",
+    "capcana": "Hipostatura apare în ambele sindroame, de aceea în Y contează asocierea cu malformații și pancitopenie. Pancitopenia înseamnă scăderea eritrocitelor, leucocitelor și trombocitelor. Scăderea izolată a eritrocitelor ar explica doar componenta anemică."
+  }
+]
