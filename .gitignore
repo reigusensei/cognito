@@ -22,3 +22,4 @@ node_modules/
 
 # copiile de lucru ale agenților (sarcina 354)
 .claude/worktrees/
+!Lucru/explicatii-verificare/

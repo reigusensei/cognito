@@ -3,270 +3,286 @@
     "id": "pascanu2005:c1:g046",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 17–18. Explică întreruperea meiozei și statutul globulilor polari. Precizează că trei globuli polari reprezintă schema de examen."
   },
   {
     "id": "pascanu2005:c1:g047",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 18. Leagă decalarea omologilor de deleția și duplicația reciproce. Conservarea numărului total de copii respinge fiecare distractor."
   },
   {
     "id": "pascanu2005:c1:g048",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 18. Leagă nesepararea omologilor de gameții cu două copii sau fără acel cromozom. Distinge meioza II și trisomia zigotului."
   },
   {
     "id": "pascanu2005:c1:g049",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 18, cu mecanismul de la p. 17. Definește surorile și le diferențiază de omologi, nesurori și centrozomi."
   },
   {
     "id": "pascanu2005:c1:g050",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 18. Deduce n−1 din pierderea unui singur cromozom și compară cu nondisjuncția, pierderea a doi cromozomi și ploidia somatică."
   },
   {
     "id": "pascanu2005:c1:g051",
-    "trece": true,
-    "pica": [],
-    "motiv": ""
+    "trece": false,
+    "pica": [
+      2
+    ],
+    "motiv": "P. 18. Reunirea a două seturi explică 46 și recombinarea genomică, dar variantele XX și XY sunt doar enumerate. Lipsește legătura dintre X-ul matern și alegerea dintre X-ul și Y-ul patern."
   },
   {
     "id": "pascanu2005:c1:g052",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 18. Leagă formula zigotului de aportul spermatozoidului și explică raportul la naștere și inversarea lui conform paginii."
   },
   {
     "id": "pascanu2005:c1:g053",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 19. Localizează ADN-ul mitocondrial în citoplasmă și explică de ce haploidia, cromozomul X și seturile nucleare nu justifică transmiterea sa."
   },
   {
     "id": "pascanu2005:c1:g054",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 19. Separă cele două fecundări de dispermie și de divizarea unui singur zigot. Definește himera prin originea celor două linii celulare."
   },
   {
     "id": "pascanu2005:c1:g055",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 19. Adună cele trei seturi haploide și separă triploidia de trisomie. Numărarea seturilor exclude și formulele cu unul, două sau patru seturi."
   },
   {
     "id": "pascanu2005:c1:g056",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 19. Leagă excesul de origine paternă de dezvoltarea placentară și diferențiază diandria de diginie și de mola completă."
   },
   {
     "id": "pascanu2005:c1:g057",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 19. Explică dedublarea setului matern, definește teratomul și diferențiază mecanismele celor patru alternative."
   },
   {
     "id": "pascanu2005:c1:g058",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 10. Aplică poziția centromerului și lista sateliților. Diferențiază constricția terminală de cea de pe cromozomii 9 și Y."
   },
   {
     "id": "pascanu2005:c1:g059",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 8 și 13. Numără separat cromozomii prin centromeri și cromatidele prin replicare, apoi interpretează valorile greșite."
   },
   {
     "id": "pascanu2005:c1:g060",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 11 și 13. Urmărește replicarea și posibilitatea SCE și explică păstrarea numărului de cromozomi în ciclul activ."
   },
   {
     "id": "pascanu2005:c1:g061",
-    "trece": false,
-    "pica": [3],
-    "motiv": "Răspunsul depinde de opoziția dintre omologi și cromatidele surori, dar „De ce” explică doar ce sunt omologii, nu și ce sunt cromatidele surori (cele două copii ale aceluiași cromozom formate la replicare)."
+    "trece": true,
+    "pica": [],
+    "motiv": "P. 13 și 17. Spune ce se separă în fiecare anafază și de ce numărul de cromozomi se reduce numai în meioza I."
   },
   {
     "id": "pascanu2005:c1:g062",
-    "trece": false,
-    "pica": [1],
-    "motiv": "Prima frază din „De ce” afirmă greșit că rezultatele nondisjuncției se raportează la numărul normal al „celulei care se divide”: în meioza I celula care se divide e diploidă (2n), pe când gameții rezultați (n+1 și n−1) se raportează la numărul normal al celulelor rezultate (n), nu al celei de plecare (pp. 15, 18)."
+    "trece": true,
+    "pica": [],
+    "motiv": "P. 15 și 18. Explică perechea surplus–deficit și diferența dintre baza 2n a celulelor somatice și baza n a gameților. Lămurește mozaicismul."
   },
   {
     "id": "pascanu2005:c1:g063",
-    "trece": true,
-    "pica": [],
-    "motiv": ""
+    "trece": false,
+    "pica": [
+      2
+    ],
+    "motiv": "P. 15. Formarea micronucleului este explicată, dar folosirea lui ca indicator al mutagenilor rămâne o afirmație. Lipsește relația dintre afectarea materialului cromozomial și creșterea numărului de cromozomi sau fragmente rămase în afara nucleului."
   },
   {
     "id": "pascanu2005:c1:g064",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 16. Numără separat brațele p și q și aplică acest criteriu pentru a respinge atât echilibrul aparent, cât și trisomia completă."
   },
   {
     "id": "pascanu2005:c1:g065",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 11 și 16. Urmărește replicarea, separarea surorilor și lipsa citokinezei. Deosebește 4n monocromatidic de produsul mitozei normale."
   },
   {
     "id": "pascanu2005:c1:g066",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 16. Arată că regiunea comună de la capete permite asocierea X–Y și distinge această împerechere de alinierea autozomilor."
   },
   {
     "id": "pascanu2005:c1:g067",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 16–17. Scanul confirmă 2²³. Explicația justifică înmulțirea posibilităților și deosebește repartizarea omologilor de crossing over și de separarea surorilor."
   },
   {
     "id": "pascanu2005:c1:g068",
-    "trece": false,
-    "pica": [2, 3],
-    "motiv": "„De ce” doar reia și ordonează variantele corecte fără să explice mecanismul (oprirea și reluarea ciclică a meiozei feminine, distribuția inegală a citoplasmei), iar „globulii polari” nu sunt explicați pe înțeles la prima apariție."
+    "trece": true,
+    "pica": [],
+    "motiv": "P. 17–18. Aplică calendarul și repartizarea inegală a citoplasmei pentru a explica produșii din schema cerută și numărul gameților funcționali."
   },
   {
     "id": "pascanu2005:c1:g069",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 7 și 18. Deduce XX și XY din contribuția constantă a ovulului și din separarea X–Y în meioza masculină."
   },
   {
     "id": "pascanu2005:c1:g070",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 19. Explică de ce absența setului matern distinge mola completă de cea parțială și de consecințele excesului matern."
   },
   {
     "id": "pascanu2005:c1:g071",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 10. Scanul confirmă q/p și pragurile. Aplică separat raportul de 1,2 și poziția constricției, cu repere pentru tipurile vecine."
   },
   {
     "id": "pascanu2005:c1:g072",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 7 și 17. Deduce 23 de cromozomi bicromatidici după separarea omologilor și explică diferența dintre numărul autozomilor, ploidie și numărul cromatidelor."
   },
   {
     "id": "pascanu2005:c1:g073",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 13. Definește stările prin reversibilitatea ieșirii din ciclu și exclude atât G2, cât și revenirea neuronilor sub stimularea din enunț."
   },
   {
     "id": "pascanu2005:c1:g074",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 16–17. Leagă schimbul din pahiten de chiasmele vizibile în diploten și lămurește distincția față de schimbul între surori."
   },
   {
     "id": "pascanu2005:c1:g075",
     "trece": false,
-    "pica": [4, 6],
-    "motiv": "„Capcana” acoperă doar mitoza homotipică și pe cea de dediferențiere, dar omite confuzia principală dintre heterotipică (fiice identice între ele, diferite de mamă) și homo-heterotipică (fiice diferite între ele), astfel că un student care alege „heterotipică” pentru cultura I nu înțelege unde a greșit."
+    "pica": [
+      3
+    ],
+    "motiv": "P. 15. Cele două comparații clasifică corect diviziunile, dar termenul decisiv „diferențiată” rămâne nedefinit. Textul nu spune că se referă la specializarea funcțională a celulei."
   },
   {
     "id": "pascanu2005:c1:g076",
-    "trece": true,
-    "pica": [],
-    "motiv": ""
+    "trece": false,
+    "pica": [
+      2
+    ],
+    "motiv": "P. 13–14. Leagă nucleolii de activitatea genelor de ARN ribozomal. Pentru dizolvarea și refacerea membranei nucleare, repetă succesiunea fazelor fără să explice rolul membranei în accesul fusului și formarea nucleelor fiice."
   },
   {
     "id": "pascanu2005:c1:g077",
-    "trece": true,
-    "pica": [],
-    "motiv": ""
+    "trece": false,
+    "pica": [
+      4,
+      6
+    ],
+    "motiv": "P. 15–16. Absența unei linii 47 susține întârzierea, dar explicația o tratează ca și cum ar exclude nondisjuncția. Pagina arată apariția inițială a ambelor celule după nondisjuncție, fără să garanteze că ambele linii persistă într-un mozaic observat ulterior."
   },
   {
     "id": "pascanu2005:c1:g078",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 15. Urmărește soarta materialului în ambele erori și explică atât monosomia comună, cât și diferența dintre fiicele pereche."
   },
   {
     "id": "pascanu2005:c1:g079",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 18. Aplică originea centromerică pentru a deosebi cei doi omologi de surori. Separă pierderea unui cromozom de schimbul de segmente."
   },
   {
     "id": "pascanu2005:c1:g080",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 18. Explică de ce ambele nondisjuncții produc surplus și deficit și de ce întârzierea sau schimbul de segmente nu pot reproduce ambele observații."
   },
   {
     "id": "pascanu2005:c1:g081",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 12 și 17. Urmărește cromatidele de la replicarea premeiotică și arată de ce reducerea ploidiei, puntea și absența replicării nu schimbă explicația."
   },
   {
     "id": "pascanu2005:c1:g082",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 11 și 17. Folosește starea inițială haploidă și recombinarea din meioza I pentru a explica diferențele față de mitoză."
   },
   {
     "id": "pascanu2005:c1:g083",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 8–9. Scanul confirmă secvența și valorile. Explică predicțiile prin replicarea incompletă și activitatea telomerazei, iar pragul este interpretat în sensul corect."
   },
   {
     "id": "pascanu2005:c1:g084",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 10. Aplică separat listele pentru satelit și constricția interstițială, inclusiv perechile în care numai una dintre identificări se potrivește."
   },
   {
     "id": "pascanu2005:c1:g085",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 19. Numărarea seturilor explică toate cele trei situații triploide și deosebește izodisomia și fecundarea a două ovule."
   },
   {
     "id": "pascanu2005:c1:g086",
-    "trece": true,
-    "pica": [],
-    "motiv": ""
+    "trece": false,
+    "pica": [
+      4
+    ],
+    "motiv": "P. 19. Explică originea paternă exclusivă în mola completă, dar respinge dispermia prin lipsa unei asocieri în carte. Pentru acest distractor plauzibil lipsește diferența decisivă de dozaj și origine: dispermia păstrează setul matern și adaugă două seturi paterne."
   },
   {
     "id": "pascanu2005:c1:g087",
-    "trece": true,
-    "pica": [],
-    "motiv": ""
+    "trece": false,
+    "pica": [
+      4,
+      6
+    ],
+    "motiv": "P. 17–18. Numără corect produșii masculini. Respinge însă fără calificare posibilitatea a doi globuli polari folosind schema de trei din carte. În explicația pentru g046 apare chiar situația cu doi, iar enunțul de aici nu fixează schema cărții."
   },
   {
     "id": "pascanu2005:c1:g088",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 11 și 16–17. Definește surorile și nesurorile prin origine și folosește atât perechea implicată, cât și momentul schimbului."
   },
   {
     "id": "pascanu2005:c1:g089",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 7 și 18–19. Urmărește fiecare tip de contribuție, inclusiv X matern și Y patern, și separă moștenirea nucleară de cea mitocondrială."
   },
   {
     "id": "pascanu2005:c1:g090",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 13–14. Aplică numărarea centromerilor după separare și diferențiază întreaga celulă de un singur pol. Interpretează valorile distractoare."
   }
 ]

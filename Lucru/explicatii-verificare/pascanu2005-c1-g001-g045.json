@@ -3,270 +3,292 @@
     "id": "pascanu2005:c1:g001",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 7 și 14. Explică de ce cromozomii sunt permanenți, cum devin vizibili prin condensare și când are loc procesul invers."
   },
   {
     "id": "pascanu2005:c1:g002",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 7. Leagă colorarea bazică de ADN, lămurește originea numelui și redă proporția aproximativă din carte."
   },
   {
     "id": "pascanu2005:c1:g003",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 7. Definește omologii și desparte perechile 1–22 de perechea sexuală, explicând ambii distractori."
   },
   {
     "id": "pascanu2005:c1:g004",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 7. Deduce formulele din cei 22 de autozomi și separarea lui X de Y în meioză. Contrastează cu formula somatică."
   },
   {
     "id": "pascanu2005:c1:g005",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 7–8. Deduce 23 prin reducerea meiotică și explică de ce 22, 44, 46 și 24 numără altceva."
   },
   {
     "id": "pascanu2005:c1:g006",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 7–8. Valorile coincid cu tabelul din scan. Exemplele arată de ce numărul diploid nu se deduce din poziția filogenetică."
   },
   {
     "id": "pascanu2005:c1:g007",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 8 și 13–14. Leagă vizibilitatea de condensarea maximă și explică dezavantajul fiecărui alt stadiu propus."
   },
   {
     "id": "pascanu2005:c1:g008",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 8 și 10. Deosebește două catene ale aceleiași molecule de două molecule și constricția primară de cea care leagă satelitul."
   },
   {
     "id": "pascanu2005:c1:g009",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 8–9 și 13–14. Definește kinetocorii prin prinderea de fus și lămurește atât orientarea p/q, cât și separarea surorilor în anafază."
   },
   {
     "id": "pascanu2005:c1:g010",
     "trece": false,
-    "pica": [2, 6],
-    "motiv": "„De ce” doar reia și parafrazează cele patru variante corecte, fără să explice de ce lungimea telomerelor variază cu vârsta și țesutul (scurtarea la fiecare diviziune), iar „deci” între n = 900–2000 (care dă 5,4–12 kb) și 5–20 kb nu leagă logic valorile."
+    "pica": [
+      1
+    ],
+    "motiv": "P. 8–9. Secvența TTAGGG și valorile coincid cu scanul. Textul generalizează scurtarea la fiecare diviziune și la țesuturile cu multe diviziuni, deși p. 9 descrie contexte în care telomeraza compensează pierderea."
   },
   {
     "id": "pascanu2005:c1:g011",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 8–9. Scanul confirmă 25–200 bp și 1,5 kb. Explică pierderea la replicare și de ce unitatea și virgula schimbă răspunsul."
   },
   {
     "id": "pascanu2005:c1:g012",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 9. Definește telomeraza prin funcție, separă contextele de activare de țesuturile somatice în ansamblu și explică de ce pragul critic nu indică reactivare."
   },
   {
     "id": "pascanu2005:c1:g013",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 10. Localizarea sateliților și lista acrocentricilor coincid cu scanul. Le distinge de constricțiile interstițiale."
   },
   {
     "id": "pascanu2005:c1:g014",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 10. Definește strangularea interstițială și o deosebește de constricția terminală prin poziție, funcție și lista cromozomilor."
   },
   {
     "id": "pascanu2005:c1:g015",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 9–10. Aplică poziția centromerului ca regulă de clasificare și explică de ce telocentricul și dicentricul nu intră în cariotipul normal."
   },
   {
     "id": "pascanu2005:c1:g016",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 10. Scanul confirmă q/p și intervalele. Explicația deduce raportul din lungimea relativă a brațelor și tratează inversarea formulei."
   },
   {
     "id": "pascanu2005:c1:g017",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 11. Definește limitele ciclului și ilustrează evenimentele morfologice și biochimice. Arată ce omit ambele definiții înguste."
   },
   {
     "id": "pascanu2005:c1:g018",
-    "trece": true,
-    "pica": [],
-    "motiv": ""
+    "trece": false,
+    "pica": [
+      3
+    ],
+    "motiv": "P. 11. Duratele și reperul descrescător corespund exemplului din scan, dar G1, S și G2 sunt oferite ca etichete, fără să spună ce se petrece în fiecare fază."
   },
   {
     "id": "pascanu2005:c1:g019",
-    "trece": true,
-    "pica": [],
-    "motiv": ""
+    "trece": false,
+    "pica": [
+      4
+    ],
+    "motiv": "P. 11. Regula raportării la replicare justifică ordinea, dar capcana discută doar G0 și mutarea lui G2 înaintea lui S. Nu explică varianta care pune S înaintea lui G1, stadiul presintetic."
   },
   {
     "id": "pascanu2005:c1:g020",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 11. Leagă cromatina despiralizată de transcripție și translație și explică de ce replicarea și pregătirea fusului sunt atribuite altor faze."
   },
   {
     "id": "pascanu2005:c1:g021",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 11 și 13. Explică replicarea ADN și apariția substratului pentru SCE, precum și sensul efectului mutagenilor și fazele confundate."
   },
   {
     "id": "pascanu2005:c1:g022",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 13. Folosește posibilitatea de reintrare în ciclu pentru a distinge neuronii postmitotici de celulele aflate temporar în G0."
   },
   {
     "id": "pascanu2005:c1:g023",
-    "trece": true,
-    "pica": [],
-    "motiv": ""
+    "trece": false,
+    "pica": [
+      1,
+      6
+    ],
+    "motiv": "P. 11–12. Expresia „replicarea dublase fiecare cromozom” poate fi citită ca o dublare a numărului de cromozomi. Figura arată că ADN-ul se dublează înaintea mitozei, iar numărul cromozomilor rămâne același până la separarea surorilor."
   },
   {
     "id": "pascanu2005:c1:g024",
-    "trece": true,
-    "pica": [],
-    "motiv": ""
+    "trece": false,
+    "pica": [
+      1,
+      2,
+      6
+    ],
+    "motiv": "P. 12 și 17. Explicația pune reducerea la n pe seama numărului de replicări și diviziuni, fără să identifice separarea omologilor în meioza I. O sinteză suplimentară ar schimba cantitatea de ADN, iar asta singură nu stabilește ploidia."
   },
   {
     "id": "pascanu2005:c1:g025",
-    "trece": false,
-    "pica": [2],
-    "motiv": "Pentru dispariția nucleolilor și dizolvarea membranei nucleare, „De ce” doar înșiră evenimentele din carte, fără regula unificatoare a profazei (dezorganizarea nucleului pentru ca fusul de diviziune să poată prinde cromozomii)."
+    "trece": true,
+    "pica": [],
+    "motiv": "P. 13. Explică legătura dintre condensare, reorganizarea nucleului și accesul fusului. Deosebește dublarea din S de separarea din anafază."
   },
   {
     "id": "pascanu2005:c1:g026",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 13–14. Explică prinderea la doi poli și formarea plăcii ecuatoriale. Tratează orientarea inversă și refacerea membranei în telofază."
   },
   {
     "id": "pascanu2005:c1:g027",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 13–15. Distinge planul longitudinal de cel transversal și pune celelalte evenimente în faza sau categoria corectă."
   },
   {
     "id": "pascanu2005:c1:g028",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 14. Leagă modificarea fiecărei categorii de filamente de deplasarea cromozomilor și a polilor. Respinge explicit schimbările în același sens."
   },
   {
     "id": "pascanu2005:c1:g029",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 14. Leagă revenirile din telofază de schimbările din profază și diferențiază separarea citoplasmei de refacerea membranei nucleare."
   },
   {
     "id": "pascanu2005:c1:g030",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 15. Definește diferențierea și aplică atât asemănarea dintre fiice, cât și comparația lor cu mama."
   },
   {
     "id": "pascanu2005:c1:g031",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 15. Urmărește ambele copii și deduce formulele complementare. Definește mozaicismul și arată de ce nu apar două fiice monosomice."
   },
   {
     "id": "pascanu2005:c1:g032",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 15. Urmărește cromozomul întârziat până la pierderea micronucleului și explică de ce lipsește surplusul caracteristic nondisjuncției."
   },
   {
     "id": "pascanu2005:c1:g033",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 15. Definește micronucleul și leagă semnul vizibil de perturbarea mitozei. Diferențiază testul de numărarea cromozomilor, meioză și SCE."
   },
   {
     "id": "pascanu2005:c1:g034",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 15–16. Derivă brațele identice și forma metacentrică din planul clivării și deosebește procesul de separarea normală a surorilor."
   },
   {
     "id": "pascanu2005:c1:g035",
-    "trece": true,
-    "pica": [],
-    "motiv": ""
+    "trece": false,
+    "pica": [
+      2,
+      3,
+      6
+    ],
+    "motiv": "P. 13 și 16. Explicația preia formularea didactică despre diviziunea centrozomului în doi centrioli și tratează centriolii drept poli ai fusului. Nu definește distinct centrozomul și centromerul, tocmai structurile pe care grila cere să le deosebești."
   },
   {
     "id": "pascanu2005:c1:g036",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 16. Explică modelul cărții prin separarea cromatidelor fără împărțirea citoplasmei și deduce de ce rămâne o singură celulă cu 4n."
   },
   {
     "id": "pascanu2005:c1:g037",
-    "trece": false,
-    "pica": [3, 4, 6],
-    "motiv": "„Terminalizarea chiasmelor” nu e explicată (iar „chiasme” apare fără lămurire la prima apariție din „De ce”), iar „Capcana” omite două inversări plauzibile din variante (diakineză–diploten și zigoten–leptoten), astfel că un student care le-a ales nu înțelege unde a greșit."
+    "trece": true,
+    "pica": [],
+    "motiv": "P. 16–17. Leagă ordinea etapelor de aliniere, schimb și desprinderea omologilor. Explică fiecare inversare propusă."
   },
   {
     "id": "pascanu2005:c1:g038",
-    "trece": false,
-    "pica": [3, 4],
-    "motiv": "„Complexul sinaptonemal” nu e explicat pe înțeles (ce este, nu doar când apare), iar „Capcana” expediază crossing over-ul printr-o etichetă de etapă („are loc în pahiten”) fără să arate de ce necesită alinierea prealabilă a omologilor și nu precizează că condensarea maximă aparține metafazei."
+    "trece": true,
+    "pica": [],
+    "motiv": "P. 16. Lămurește cum arată cromozomii la începutul condensării și de ce alinierea, schimbul și condensarea maximă apar mai târziu."
   },
   {
     "id": "pascanu2005:c1:g039",
-    "trece": true,
-    "pica": [],
-    "motiv": ""
+    "trece": false,
+    "pica": [
+      3
+    ],
+    "motiv": "P. 16. Definește complexul sinaptonemal și explică prin regiunea comună asocierea lui X cu Y, dar lasă nedefinită vezicula sexuală, unul dintre răspunsurile corecte."
   },
   {
     "id": "pascanu2005:c1:g040",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 16–17. Definește schimbul între nesurori și îl deosebește de SCE. Explică de ce X și Y nu se pot alinia pe întreaga lungime."
   },
   {
     "id": "pascanu2005:c1:g041",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 16–17. Definește chiasmele și deosebește desprinderea omologilor de separarea ulterioară a surorilor. Plasează formarea complexului în zigoten."
   },
   {
     "id": "pascanu2005:c1:g042",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 17. Scanul confirmă 2²³. Explicația îl deduce din două orientări independente pentru fiecare pereche și arată de ce exponentul nu se inversează."
   },
   {
     "id": "pascanu2005:c1:g043",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "P. 17. Deduce numărul de celule, ploidia și starea bicromatidică. Explică diada și absența unei noi sinteze ADN."
   },
   {
     "id": "pascanu2005:c1:g044",
-    "trece": false,
-    "pica": [4],
-    "motiv": "„Capcana” omite complet varianta greșită plauzibilă „patru celule cu n cromozomi bicromatidici” și nu numește mitoza drept confuzia din spatele variantei cu „două celule cu 2n cromozomi monocromatidici”."
+    "trece": true,
+    "pica": [],
+    "motiv": "P. 17. Pornește de la cele două celule din meioza I și urmărește separarea surorilor. Explică separat toate combinațiile greșite."
   },
   {
     "id": "pascanu2005:c1:g045",
-    "trece": true,
-    "pica": [],
-    "motiv": ""
+    "trece": false,
+    "pica": [
+      1,
+      2
+    ],
+    "motiv": "P. 17. Textul spune că spermatogoniile intră în meioză și continuă să se dividă mitotic pentru a reface rezerva. Intrarea în meioză este a spermatocitelor primare, iar refacerea rezervei este a spermatogoniilor. Numărul produșilor și calendarul din pagină sunt redate corect."
   }
 ]

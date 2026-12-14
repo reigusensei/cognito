@@ -1,194 +1,194 @@
 [
   {
     "id": "pascanu2005-c5-g01",
-    "trece": false,
-    "pica": [1],
-    "motiv": "Definește greșit mozaicul ca anomalie prezentă doar într-una din liniile celulare; în realitate mozaicul înseamnă cel puțin două linii celulare diferite, iar pe p. 51 chiar exemplul 45,X/46,XX/47,XXX are două linii anormale."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. Corespunde p. 51 (numerice/structurale, omogene/mozaic, severitate redusă, disgenezii gonadale); capcana separă gravitatea generală de afectarea gonadelor."
   },
   {
     "id": "pascanu2005-c5-g02",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Calcul pe numitorul de fete și 95% pierderi embrionare, ca la p. 51; 50–60% pentru 45,X corect."
   },
   {
     "id": "pascanu2005-c5-g03",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Barr negativ în 45,X omogen, redus în mozaic și monosomie parțială, cariotip pentru certitudine, ca la p. 51."
   },
   {
     "id": "pascanu2005-c5-g04",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Bara oblică = linii celulare; anomaliile structurale din p. 51 explicate pe scurt."
   },
   {
     "id": "pascanu2005-c5-g05",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Calculul formulei și mecanismul patern din p. 51 corecte; capcana numește confuzia 44/45."
   },
   {
     "id": "pascanu2005-c5-g06",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Xp–hipostatură/malformații, Xq–disfuncție gonadică, ca la p. 52; SHOX din literatură, corect."
   },
   {
     "id": "pascanu2005-c5-g07",
-    "trece": false,
-    "pica": [2],
-    "motiv": "În «De ce», anomaliile compatibile sunt doar înșirate din cheie fără criteriul care le unește și le plasează în tabloul prepubertar (semne de creștere și malformații somatice congenitale prezente înainte de pubertate, spre deosebire de afectarea gonadică)."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. −3 DS, pterygium coli, Archibald, rinichi în potcoavă din p. 52; capcana arată că pubertatea e întârziată, nu precoce. Ar fi putut numi retardul de creștere drept semnul cardinal, dar nu e decisiv."
   },
   {
     "id": "pascanu2005-c5-g08",
-    "trece": false,
-    "pica": [1, 4],
-    "motiv": "Capcana implică greșit că un defect în hipofiză ar da estrogeni crescuți cu LH și FSH scăzute (insuficiența hipofizară scade și estrogenii, nu îi crește; p. 52) și doar neagă proliferarea celulelor germinale fără să explice confuzia."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. Disgenezia ovariană și hipogonadismul hipergonadotrop explicate prin mecanism, ca la p. 52."
   },
   {
     "id": "pascanu2005-c5-g09",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Profilul neuropsihic din p. 53 (inteligență normală, percepție spațială și abstractizare scăzute, deficit auditiv separat)."
   },
   {
     "id": "pascanu2005-c5-g10",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Etapele din p. 53; ordinea GH înaintea estrogenilor explicată prin maturarea osoasă (literatură, corect)."
   },
   {
     "id": "pascanu2005-c5-g11",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Semne ecografice de alarmă și confirmare prin cultură amniotică și cariotip, ca la p. 53."
   },
   {
     "id": "pascanu2005-c5-g12",
-    "trece": false,
-    "pica": [3],
-    "motiv": "Termenii de care depinde diferențierea (gât palmat, hipostatură, stenoză pulmonară, disgenezie gonadală) nu sunt explicați pe înțeles la prima apariție."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. Diagnosticul diferențial Noonan din p. 53; stenoza pulmonară și disgenezia gonadală explicate."
   },
   {
     "id": "pascanu2005-c5-g13",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Corpusculi Barr și mozaic 46,XX/47,XXX, ca la p. 54; capcana arată de ce doar cariotipul deosebește formele."
   },
   {
     "id": "pascanu2005-c5-g14",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Nondisjuncția în MI explicată pas cu pas; 90% din carte (p. 54) și nuanța din literatură marcată ca atare."
   },
   {
     "id": "pascanu2005-c5-g15",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Trăsăturile din p. 54 și necesitatea cariotipului pentru omogen/mozaic."
   },
   {
     "id": "pascanu2005-c5-g16",
-    "trece": false,
-    "pica": [2, 4, 6],
-    "motiv": "«De ce» doar parafrazează cheia fără să explice mecanismul fertilității și al avorturilor în 47,XXX, iar «Capcana» doar neagă că formula impune sterilitatea și că o sarcină anterioară exclude avorturile, fără să numească confuzia cu Turner sau Klinefelter și fără să lămurească unde greșește studentul."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. Fertilitate variabilă, sterilitate și avorturi la unele paciente, ca la p. 54."
   },
   {
     "id": "pascanu2005-c5-g17",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Calcul pe numitorul de băieți și cazurile nediagnosticate, ca la p. 54."
   },
   {
     "id": "pascanu2005-c5-g18",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Nondisjuncție meiotică paternă și mitotică pentru mozaic, ca la p. 54–55."
   },
   {
     "id": "pascanu2005-c5-g19",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Mozaicul 46,XY/47,XXY și limitele testelor de cromatină, ca la p. 55."
   },
   {
     "id": "pascanu2005-c5-g20",
-    "trece": false,
-    "pica": [3],
-    "motiv": "Folosește «se hialinizează» ca explicație pentru testiculele mici și ferme fără să spună pe înțeles ce înseamnă hialinizarea (înlocuirea țesutului tubular cu material fibros, rigid)."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. Testicule mici și ferme (≤3 cm), disociație peno-orhitică, dislexie, ginecomastie la o treime, diagnostic prepubertar dificil, ca la p. 55."
   },
   {
     "id": "pascanu2005-c5-g21",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Leydig–testosteron, tubi–spermatogeneză, gonadotropine crescute, ca la p. 55–56; nuanța despre focare de spermatogeneză e marcată ca practică."
   },
   {
     "id": "pascanu2005-c5-g22",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Localizarea defectului după gonadotropine; Kallmann din diagnosticul diferențial de la p. 56."
   },
   {
     "id": "pascanu2005-c5-g23",
-    "trece": false,
-    "pica": [4, 6],
-    "motiv": "«Capcana» doar neagă cuvânt cu cuvânt variantele greșite (mai frecvent, nu mai rar; la adulți, nu în copilărie), fără să numească confuzia reală sau motivul, astfel că nu lămurește studentul care a greșit."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. Speranță de viață normală, terapie toată viața de la 11–12 ani, diabet și bronșită la adult, ca la p. 56; datele din literatură separate."
   },
   {
     "id": "pascanu2005-c5-g24",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Recurență egală cu populația și 30% corelat cu vârsta maternă, ca la p. 56; capcana separă cele două cifre."
   },
   {
     "id": "pascanu2005-c5-g25",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Calcul pe băieți, fenotip deseori normal, IQ cu 10–15 puncte sub rude, ca la p. 56–57."
   },
   {
     "id": "pascanu2005-c5-g26",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Nondisjuncția cromatidelor Y în meioza II paternă, ca la p. 57; capcana arată de ce MI ar da XXY."
   },
   {
     "id": "pascanu2005-c5-g27",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Cromatina Y pozitivă, Barr negativ, Y suplimentar, ca la p. 57. Testul cromatinei Y e descris doar ca „detectează material Y”, suficient pentru grilă."
   },
   {
     "id": "pascanu2005-c5-g28",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Semnele variabile din p. 57; capcana explică de ce lipsa acneei nu contrazice cariotipul."
   },
   {
     "id": "pascanu2005-c5-g29",
-    "trece": false,
-    "pica": [2, 6],
-    "motiv": "«De ce» parafrazează una după alta cele trei variante corecte fără să explice de ce spermatogeneza se păstrează de obicei în 47,XYY (spre deosebire de Klinefelter) și de ce un tată fertil poate avea totuși descendenți cu anomalii cromozomiale."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. Majoritatea fertili, descendenți cu posibile anomalii, uneori hipofertilitate, ca la p. 57; azoospermia legată corect de Klinefelter."
   },
   {
     "id": "pascanu2005-c5-g30",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Părtinirea de selecție și cohorta prospectivă explicate; concordă cu p. 57."
   },
   {
     "id": "pascanu2005-c5-g31",
-    "trece": false,
-    "pica": [2, 3, 6],
-    "motiv": "«De ce» reia aproape identic variantele corecte fără să explice de ce fiecare combinație trimite la sindromul respectiv, lasă neexplicați termenii-cheie (hipostatură, gât palmat, gonadotropine, insuficiență testiculară primară), iar «Capcana» nu precizează că sindromul Noonan are cariotip normal."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. Fiecare tablou legat de sindromul său (p. 52–57); Noonan ca diferențial pentru Turner."
   },
   {
     "id": "pascanu2005-c5-g32",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Numărarea metafazelor și formula mozaicului 46,XY/47,XXY, cel mai frecvent mozaic la p. 55."
   }
 ]

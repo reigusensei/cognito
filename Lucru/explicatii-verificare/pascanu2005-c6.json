@@ -3,246 +3,246 @@
     "id": "pascanu2005-c6-grila-faze",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Rupturi cromozomice pre-reduplicative și izocromatidice, rupturi cromatidice în S/G2, ca la p. 58."
   },
   {
     "id": "pascanu2005-c6-grila-echilibru",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Inversie echilibrată, excepția genei rupte și riscul de gameți dezechilibrați, ca la p. 59 și 64."
   },
   {
     "id": "pascanu2005-c6-grila-mecanisme",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Produsele cu un cromozom și două rupturi din tabelul 3 (p. 59); capcana separă translocațiile cu doi cromozomi."
   },
   {
     "id": "pascanu2005-c6-grila-practic-benzi",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Comparația ordinii benzilor, deleție interstițială, inversie paracentrică, tandem direct (p. 60–63)."
   },
   {
     "id": "pascanu2005-c6-grila-tip-del",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Deleție terminală față de interstițială, telomer nou, monosomie parțială, ca la p. 60."
   },
   {
     "id": "pascanu2005-c6-grila-metoda-del",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Sondă FISH pentru regiunea presupusă absentă (p. 60–61), prag >5 Mb corect."
   },
   {
     "id": "pascanu2005-c6-grila-dup",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Duplicație în tandem inversat și trisomie parțială, ca la p. 62."
   },
   {
     "id": "pascanu2005-c6-grila-inel",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Inel cu fragment centric, monosomie a segmentelor terminale, instabilitate mitotică, ca la p. 62."
   },
   {
     "id": "pascanu2005-c6-grila-inv-clasa",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Inversie pericentrică și schimbarea morfologiei, ca la p. 63–64."
   },
   {
     "id": "pascanu2005-c6-grila-inv-efect",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Excepțiile fenotipice ale inversiilor (secvență codantă, distanța față de regiunea reglatoare), ca la p. 64."
   },
   {
     "id": "pascanu2005-c6-grila-izo",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Numărarea brațelor pe pereche: trisomie parțială q, monosomie parțială p, ca la p. 64."
   },
   {
     "id": "pascanu2005-c6-grila-marker",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Origine greu de stabilit, mozaic, inele mici, ca la p. 65."
   },
   {
     "id": "pascanu2005-c6-grila-recip",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Doi derivați, complement echilibrat, invizibil la colorare uniformă dacă fragmentele sunt egale, ca la p. 66."
   },
   {
     "id": "pascanu2005-c6-grila-philadelphia",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. t(9;22)(q34;q11), Ph = der(22), ca la p. 67."
   },
   {
     "id": "pascanu2005-c6-grila-recip-segregare",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Segregarea derivaților în MI și diferența risc teoretic/practic prin neviabilitate, ca la p. 67."
   },
   {
     "id": "pascanu2005-c6-grila-practic-rob",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Gameții purtătorilor rob(14q21q) și rob(21q21q), ca la p. 68–69."
   },
   {
     "id": "pascanu2005-c6-grila-rob-fuziune",
-    "trece": false,
-    "pica": [3],
-    "motiv": "Nu explică pe înțeles ce sunt cromozomii acrocentrici și nici nu leagă 13 și 14 de restul grupului (15, 21, 22), deși varianta corectă despre acrocentricii neimplicați depinde de acest termen."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. 45 de cromozomi, ARNr pe acrocentricii neimplicați, fenotip normal, ca la p. 68."
   },
   {
     "id": "pascanu2005-c6-grila-insertie",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Trei rupturi, orientare directă sau inversată, descendenți cu monosomie sau trisomie parțială, ca la p. 69."
   },
   {
     "id": "pascanu2005-c6-grila-rob-hetero",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Numărarea brațelor 14q și 21q pentru fiecare gamet; corespunde celor șase zigoți de la p. 69."
   },
   {
     "id": "pascanu2005-c6-grila-rob-homo",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Gameți disomici și nulisomici, doar trisomie 21 viabilă, ca la p. 69."
   },
   {
     "id": "pascanu2005-c6-grila-dic",
-    "trece": false,
-    "pica": [4],
-    "motiv": "Capcana nu numește confuzia reală a variantei cu două produse centrice echilibrate (translocația reciprocă, produsă tot prin câte o ruptură pe doi cromozomi) și doar contrazice varianta despre cei doi centromeri activi fără a explica rolul inactivării."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. Dicentric cu pierderea fragmentelor acentrice, instabilitate la fus, centromer de obicei inactivat, ca la p. 70."
   },
   {
     "id": "pascanu2005-c6-grila-criduchat",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Deleția 5p, hipoplazie laringiană, plânsul care se atenuează după 2 ani, mărime variabilă, ca la p. 71."
   },
   {
     "id": "pascanu2005-c6-grila-gap",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Criteriul lățimii față de cromatidă și cele două ipoteze despre lacune, ca la p. 70–71."
   },
   {
     "id": "pascanu2005-c6-grila-micronucleu",
-    "trece": false,
-    "pica": [4],
-    "motiv": "Capcana respinge sec variantele despre cele două centromere active și dublarea unui set haploid („nu are legătură”), fără să numească fenomenele reale cu care se confundă (cromozomul dicentric, respectiv poliploidia)."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. Fragment acentric neatașat la fus, micronucleu după telofază, ca la p. 71."
   },
   {
     "id": "pascanu2005-c6-grila-antidown",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. 21q− sau r(21) prin monosomie parțială, ca la p. 72."
   },
   {
     "id": "pascanu2005-c6-grila-practic-fenotip",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. 5p, 4p, 7q11.23 legate de semnele din p. 71–73; capcana separă 22q11.2 prin calciul scăzut (p. 74)."
   },
   {
     "id": "pascanu2005-c6-grila-wolf",
-    "trece": false,
-    "pica": [3],
-    "motiv": "Varianta greșită depinde de termenul „de novo”, însă explicația nu îl definește pe înțeles (apărut nou la copil, nemoștenit de la părinți) și îl înlocuiește în capcană cu alt termen neexplicat („sporadice”)."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. 4p−, FISH și înaltă rezoluție, cazuri sporadice sau din translocație parentală, ca la p. 72–73."
   },
   {
     "id": "pascanu2005-c6-grila-amprenta",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Deleție paternă sau disomie maternă = Prader-Willi; deleție maternă sau disomie paternă = Angelman, ca la p. 73."
   },
   {
     "id": "pascanu2005-c6-grila-microclinic",
-    "trece": false,
-    "pica": [2, 3],
-    "motiv": "„De ce” înșiră semnele din carte fără un criteriu de diferențiere (precum hipercalcemia din Williams față de hipocalcemia din DiGeorge), iar termenii cheie (stenoză aortică supravalvulară, hipoparatiroidism, hipoplazie timică, ataxie) nu sunt explicați pe înțeles."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. Williams 7q11.23, 22q11.2 cu hipocalcemie și cardiopatie neobligatorie, ca la p. 73–74."
   },
   {
     "id": "pascanu2005-c6-grila-microgene",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Sindrom al genelor contigue sub rezoluția convențională, FISH, ca la p. 73."
   },
   {
     "id": "pascanu2005-c6-grila-cancer",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Instabilitate genomică cu aneuploidii, anomalii structurale, amplificări și polimorfism celular, ca la p. 74."
   },
   {
     "id": "pascanu2005-c6-grila-lal",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Lista din p. 75 și progresiunea cariotipică corecte. „t(4;11) implică frecvent KMT2A” e formulat prea prudent (o implică întotdeauna), dar nu e greșit și nu e decisiv."
   },
   {
     "id": "pascanu2005-c6-grila-lam",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. M2 t(8;21), M3 t(15;17), M4eo inv(16), ca la p. 75; fuziunile din literatură corecte."
   },
   {
     "id": "pascanu2005-c6-grila-lams",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. −7, del(5q), del(7q) în LAM secundară, ca la p. 76; capcana plasează corect +12 și t(14;18)."
   },
   {
     "id": "pascanu2005-c6-grila-llc",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. +12 la debut și t(11;14) avansat, ca la p. 76–77; notațiile explicate."
   },
   {
     "id": "pascanu2005-c6-grila-lmc",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. bcr/abl pe der(22), proteinkinază, PCR la Ph-negativi, ca la p. 76."
   },
   {
     "id": "pascanu2005-c6-grila-smd",
-    "trece": false,
-    "pica": [3, 4],
-    "motiv": "Termenul „de novo” (SMD primare, apărute fără tratament anterior) nu este explicat pe înțeles, iar capcana doar neagă varianta despre frecvența anomaliilor postterapie („sunt mai frecvente, nu mai rare”), fără să explice că terapia anterioară induce leziuni cromozomiale."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. Lista primară (del(5q), −7, +8…) și 5/7 în formele postterapie, mai frecvente, ca la p. 76."
   },
   {
     "id": "pascanu2005-c6-grila-benign",
-    "trece": false,
-    "pica": [2, 4, 6],
-    "motiv": "„De ce” înșiră asocierile corecte cu un criteriu incomplet care omite leiomiomul, iar capcana repetă cheia și spune că variantele „doar inversează cele două tumori între ele”, fără să ajute un student care le-a confundat."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. Meningiom −22/del(22q), leiomiom t(12;14), adenom de colon +7 și +13, ca la p. 77."
   },
   {
     "id": "pascanu2005-c6-grila-hodgkin",
-    "trece": false,
-    "pica": [2],
-    "motiv": "„De ce” parafrazează aproape literal cele trei variante corecte și cele două propoziții de la p. 77, fără un criteriu de contrast (de exemplu față de translocațiile caracteristice ale limfoamelor non-Hodgkin)."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. Hiperploidii cu trisomiile 9, 15 etc., 6q fără anomalie specifică, ca la p. 77."
   },
   {
     "id": "pascanu2005-c6-grila-lmnh",
     "trece": true,
     "pica": [],
-    "motiv": ""
+    "motiv": "Trece la toate cele șase întrebări. Translocațiile Burkitt nespecifice, t(14;18) folicular, ca la p. 77; MYC/BCL2 din literatură corecte."
   },
   {
     "id": "pascanu2005-c6-grila-malign",
-    "trece": false,
-    "pica": [2, 4, 6],
-    "motiv": "„De ce” dă un criteriu gol („felul anomaliei și cromozomul”) și înșiră tabelul de la p. 78, iar capcana repetă cheia pentru delețiile greșite ale grilei (Wilms–13q14 și retinoblastom–1p) și dezvoltă în schimb o confuzie (Wilms vs Ewing) absentă din variantele greșite."
+    "trece": true,
+    "pica": [],
+    "motiv": "Trece la toate cele șase întrebări. Wilms 11p13, Ewing t(11;22), retinoblastom 13q14, neuroblastom 1p32–36, ca în tabelul 5 (p. 78)."
   }
 ]
