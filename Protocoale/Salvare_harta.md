@@ -1,5 +1,5 @@
 # SALVAREA ÎN HARTA CUNOAȘTERII
-Se citește la comanda `salvează` sau la finalul unui material, înainte de a scrie blocul [ACTUALIZARE HARTĂ].
+Se citește la comanda `salvează` sau la finalul unui material, înainte de a scrie blocul [ACTUALIZARE HARTĂ]. Harta nu măsoară progresul materiei (Nucleu §1): ea ține conceptele, lanțurile, punctele slabe și locul de unde continuă Corvus.
 
 `harta.py concepte`, fără filtre, dă numele tuturor conceptelor; Corvus îl rulează înainte de scriere, ca să refolosească numele existente (Tyto rulează `harta.py slabe`; Nucleu, §4).
 
@@ -9,7 +9,7 @@ Se citește la comanda `salvează` sau la finalul unui material, înainte de a s
 |---|---|---|
 | `DOMENIU NOU` | Corvus | `DOMENIU NOU \| [nume]` |
 | `CONCEPT` | Corvus | `CONCEPT \| [domeniu] \| [nume] \| [stare] \| [nivel] \| [lanțul] \| [notă]` |
-| `PROGRES` | Corvus | `PROGRES \| [ce s-a parcurs din harta materiei; ce s-a sărit; de unde continui]` |
+| `PROGRES` | Corvus | `PROGRES \| [modulele parcurse din harta materiei; de unde continui]` (acoperirea pe pagini e în registru, nu aici) |
 | `SCOR` | Tyto | `SCOR \| [mod] [rang] \| [scorurile rundelor]` |
 | `GREȘIT` | Tyto | `GREȘIT \| [element verificabil printr-o întrebare] \| [confuzia]` |
 | `REZOLVAT` | Tyto | `REZOLVAT \| [element, exact ca în GREȘIT]` |

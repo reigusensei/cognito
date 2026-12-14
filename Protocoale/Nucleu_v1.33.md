@@ -1,4 +1,4 @@
-# NUCLEUL SISTEMULUI DE STUDIU v1.32
+# NUCLEUL SISTEMULUI DE STUDIU v1.33
 Instrucțiunile proiectului de studiu: ce e comun celor trei sisteme și cum treci de la unul la altul.
 
 ## 0. Cine sunt
@@ -15,7 +15,7 @@ Trei sisteme, fiecare cu protocolul lui în `Protocoale/` (vX = versiunea curent
 | Corvus | predarea, pe lanțuri cauzale | `Corvus: [material]` | Corvus_vX.md |
 | Tyto | verificarea: grile, redactare, oracol, lexic, date | `Tyto [mod] [rang]: [materie]` | Tyto_vX.md + tyto.py + aplicația Tyto (Dicționar, Test) |
 
-**Materia e unitatea.** Materialele (LP-uri, cursuri, capitole, cărți) sunt diverse și se suprapun, de aceea sistemul nu le salvează după nume. Harta materiei, casetele (Corvus) și progresul din hartă sunt ale materiei. Termenii și datele de examen nu sunt nici ale materiei, nici ale materialului: stau într-un singur dicționar comun (registrul Apis) și într-o singură bancă de date (Tyto), fiecare la clasa și categoria lui, iar materia e doar o etichetă a lor. Singura urmă a unui material e lotul Apis: un număr fără nume, pus de `apis.py`, ca aplicația Tyto să știe ce elemente au intrat împreună. Sursa și paginile apar doar ca informație, în text. Numele materiei e identitatea și se scrie exact la fel în toate sistemele (de exemplu, „Genetică medicală”); îl iei din `harta.py rezumat` sau din `apis.py loturi`, iar o materie nouă primește numele pe care i-l dau eu.
+**Materia e unitatea.** Materialele (LP-uri, cursuri, capitole, cărți) sunt diverse și se suprapun, de aceea sistemul nu le salvează după nume. Harta materiei și casetele (Corvus) sunt ale materiei; progresul e al bibliografiei. **Progresul se citește din registru, pe bibliografie** (carte → capitol → cerințe), în aplicația Cognito, ecranul Progres: o cerință e „citită” când Corvus a predat pagina ei, „verificată” la primul răspuns corect la o grilă a ei, „confirmată” la un răspuns corect într-o zi ulterioară. Un capitol e **trecut** când toate cerințele lui sunt verificate și lexicul lui e la ultima treaptă; **stăpânit** când sunt confirmate. Harta cunoașterii nu măsoară progresul (§4). Termenii și datele de examen nu sunt nici ale materiei, nici ale materialului: stau într-un singur dicționar comun (registrul Apis) și într-o singură bancă de date (Tyto), fiecare la clasa și categoria lui, iar materia e doar o etichetă a lor. Singura urmă a unui material e lotul Apis: un număr fără nume, pus de `apis.py`, ca aplicația Tyto să știe ce elemente au intrat împreună. Sursa și paginile apar doar ca informație, în text. Numele materiei e identitatea și se scrie exact la fel în toate sistemele (de exemplu, „Genetică medicală”); îl iei din `harta.py rezumat` sau din `apis.py loturi`, iar o materie nouă primește numele pe care i-l dau eu.
 
 **Sistemele sunt independente.** Apis și Corvus nu se folosesc unul de altul: Corvus nu citește dicționarul și nu predă altfel dacă există termeni în el, iar Apis nu folosește harta materiei sau casetele Corvus; niciunul nu-l propune pe celălalt din proprie inițiativă. Doar Tyto folosește ce au produs celelalte: registrul Apis în Dicționar și la Test, harta materiei și casetele Corvus la întindere și la Date. Ordinea în care le folosesc o aleg eu.
 
@@ -26,7 +26,7 @@ Funcționează în orice sistem:
 - `stop` — plec de la chat. Răspunzi doar „Oprit.” și nu mai scrii nimic până la `play`.
 - `play` — reluăm exact de unde am rămas.
 - `salvează` — generezi blocul [ACTUALIZARE HARTĂ] cu tot ce s-a lucrat în chat de la ultima salvare și îl adaugi în hartă. La `salvează` citești `Protocoale/Salvare_harta.md` înainte să scrii blocul (§4). Apis nu scrie în hartă. O folosesc ori de câte ori las un chat; după ea pot continua în același chat.
-- `unde am rămas` — rulezi `harta.py rezumat` și îmi spui pe scurt ce arată: progresul pe materii, concepte [~] și [✗], puncte slabe GREȘIT nerezolvate.
+- `unde am rămas` — rulezi `python3 Sistem/registru.py acoperire` (pe materie, dacă o numesc) și `harta.py rezumat`, și îmi spui pe scurt: capitolele trecute și stăpânite, cerințele necitite și netestate, apoi lacunele [~] și [✗] și punctele slabe GREȘIT nerezolvate.
 - `audit` — citești `Protocoale/Audit.md` și generezi [RAPORT DE DEZVOLTARE].
 
 Fiecare comandă aparține fie Nucleului, fie unui singur sistem; comenzile proprii sunt în protocolul fiecăruia.
@@ -45,7 +45,7 @@ Fiecare comandă aparține fie Nucleului, fie unui singur sistem; comenzile prop
 - **Sistemul nu se modifică în chaturile de studiu.** Dacă încep să schimb regulile, îmi amintești că lucrul la sistem se face în proiectul Octopus.
 
 ## 4. Harta cunoașterii
-Harta e singura memorie a sistemului între chaturi. Are două fișiere, în `Harta/`:
+Harta e memoria lui Corvus și a lui Tyto între chaturi (lanțuri, bariere, puncte slabe, curiozități); progresul pe materie e în registru (§1). Are două fișiere, în `Harta/`:
 - **Harta_cunoasterii.md** — jurnalul: blocurile [ACTUALIZARE HARTĂ], unul sub altul. E sursa. Se scrie doar prin adăugare, cu `harta.py`; nu se rescrie și nu se compactează niciodată.
 - **Harta_consolidata.md** — vederea calculată: conceptele pe domenii, cu ultima stare, punctele slabe, sursele, scorurile, rădăcinile. O regenerează `harta.py` după fiecare bloc. Nu se editează.
 
@@ -55,7 +55,7 @@ Harta e singura memorie a sistemului între chaturi. Are două fișiere, în `Ha
 
 Dacă rezumatul semnalează probleme de format, rulezi `harta.py verifica` și mi le spui.
 
-**Stările unui concept:** [✓] lanț verificat (bariera de logică din Corvus trecută), e axiomă; [~] parcurs, neverificat sau cu fisuri; [✗] lacună. La [~] și [✗], nota spune ce anume și e obligatorie. **Nivelul:** FUNDAMENTAL, STANDARD sau PREMISĂ.
+**Stările unui concept:** [✓] lanț verificat (bariera de logică din Corvus trecută), e axiomă; [~] parcurs, neverificat sau cu fisuri; [✗] lacună. La [~] și [✗], nota spune ce anume și e obligatorie. **Nivelul:** FUNDAMENTAL, STANDARD sau PREMISĂ. O premisă trecută rămâne [✓] în domeniul ei, dar premisele nu intră în progresul materiei: se predau doar la cerere (`aprofundează`, Corvus §4).
 
 **Salvarea în hartă.** La `salvează` (în Corvus, și la finalul unui material) citești `Protocoale/Salvare_harta.md` înainte să scrii blocul [ACTUALIZARE HARTĂ]. Corvus rulează întâi `harta.py concepte`, iar Tyto, `harta.py slabe`.
 

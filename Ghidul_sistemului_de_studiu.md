@@ -25,7 +25,7 @@ Fiecare chat începe cu comanda unui sistem, iar sistemul rămâne activ până 
 | Tyto | `end cycle` | oprește ciclul de la lexic sau de la date |
 | Toate | `stop` / `play` | pauză: doar „Oprit.” până la `play` |
 | Toate | `salvează` | blocul [ACTUALIZARE HARTĂ], adăugat singur la sfârșitul hărții |
-| Toate | `unde am rămas` | rezumat din hartă: progresul pe materii, lacune, puncte slabe |
+| Toate | `unde am rămas` | progresul pe bibliografie din registru (capitole trecute și stăpânite, cerințe necitite și netestate), apoi lacunele și punctele slabe din hartă |
 | Toate | `audit` | raportul de dezvoltare pentru Octopus |
 
 **Rangurile Tyto:** D nivelul de promovare · C nivelul academic · B excelența academică · A standardul internațional, de tip USMLE · S nivelul de cercetare · SS frontiera cunoașterii. Semnul „!” după rang (B!) înseamnă jumătatea de sus a rangului. La lexic se folosesc doar D, C, B și A; la date, doar D și B.
@@ -261,7 +261,7 @@ Harta e singura memorie a sistemului între chaturi și are două fișiere, în 
 | Linie | Scrisă de | Ce înseamnă |
 |---|---|---|
 | CONCEPT | Corvus | un lanț cauzal, cu starea lui: [✓] verificat, [~] neverificat sau cu fisuri, [✗] lacună |
-| PROGRES | Corvus | ce ai parcurs din harta materiei, ce ai sărit și de unde continui |
+| PROGRES | Corvus | modulele parcurse din harta materiei și de unde continui (acoperirea pe pagini e în registru) |
 | DOMENIU NOU | Corvus | un domeniu de concepte nou (mecanism sau sistem, niciodată materie) |
 | SCOR | Tyto | scorurile rundelor |
 | GREȘIT | Tyto | un punct slab, cu confuzia lui |
@@ -282,6 +282,8 @@ GREȘIT | Toxoplasma: căile de infectare | confund oochistul cu chistul tisular
 **Actualizarea.** La finalul chatului scrii `salvează`: blocul apare în chat, harta.py îi verifică formatul, îl adaugă la sfârșitul jurnalului și recalculează Harta_consolidata.md, iar modelul confirmă cu „Adăugat în hartă: …”. Dacă folderul nu răspunde, lipești tu blocul la sfârșitul Harta_cunoasterii.md, iar chatul următor îl verifică. Nu sortezi nimic: pentru fiecare concept sau element, cea mai recentă linie e cea valabilă.
 
 **Fără compactare.** Jurnalul nu se rescrie niciodată. Ce știi acum e în Harta_consolidata.md, pe care o poți deschide oricând; `unde am rămas` îți dă rezumatul ei în chat.
+
+**Progresul (din 14.12)** se citește din registru, pe carte → capitol → cerințe, în ecranul Progres al aplicației Cognito: o cerință e „citită” când Corvus a predat pagina ei, „verificată” la primul răspuns corect, „confirmată” la un răspuns corect în altă zi; un capitol e „trecut” (toate verificate, lexicul la ultima treaptă) sau „stăpânit” (toate confirmate). Harta rămâne memoria lui Corvus și Tyto (lanțuri, bariere, puncte slabe), nu măsura progresului; premisele se predau doar la `aprofundează`.
 
 **Punctul fragil:** dacă uiți să salvezi, chatul următor nu știe ce ai făcut. Dacă după salvare nu vezi confirmarea „Adăugat în hartă”, blocul n-a ajuns în hartă. Casetele Corvus, registrul Apis și treptele de la lexic se salvează singure, separat de hartă. Liniile RĂDĂCINI și SURSĂ din jurnalul vechi au rămas doar ca istoric: părțile de cuvânt stau acum în registrul Apis, iar progresul se scrie pe materie, cu PROGRES. Ce exersezi în aplicația Tyto nu intră în hartă: aplicația își ține singură progresul și greșelile.
 
@@ -315,9 +317,9 @@ Sistemul crește odată cu tine, în trei faze; treci la următoarea doar când 
 
 | Fișier | Versiune | Locul |
 |---|---|---|
-| Nucleu_v1.32.md | 1.32 | `Protocoale/` (instrucțiunile proiectului de studiu trimit la el) |
-| Corvus_v3.14.md | 3.14 (fostul Prometheus) | `Protocoale/` |
-| Tyto_v1.35.md | 1.35 (fostul ARES) | `Protocoale/` |
+| Nucleu_v1.33.md | 1.33 | `Protocoale/` (instrucțiunile proiectului de studiu trimit la el) |
+| Corvus_v3.15.md | 3.15 (fostul Prometheus) | `Protocoale/` |
+| Tyto_v1.36.md | 1.36 (fostul ARES) | `Protocoale/` |
 | Principii_invatare.md | — | `Protocoale/` (tehnicile de studiu și dovezile lor) |
 | Apis_v1.35.md | 1.35 | `Protocoale/` |
 | Salvare_harta.md, Audit.md | — | `Protocoale/` (citite la `salvează` sau la finalul unui material, respectiv la `audit`) |
