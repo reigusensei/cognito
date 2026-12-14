@@ -46,8 +46,8 @@
 },
 {
 "id": "pascanu2005:c1:g010",
-"de_ce": "Telomerele sunt capetele cromatidelor, alcătuite din aceeași secvență scurtă repetată: hexanucleotidul TTAGGG, de 900–2000 de ori (n = 900–2000). Rolul lor decurge din poziție: acoperă capetele cromozomului, așa că acestea nu sunt tratate ca niște rupturi și nu se lipesc de capetele altor cromozomi; astfel fiecare cromozom își păstrează individualitatea și stabilitatea. Lungimea totală, după carte, este de 5–20 kb (kilobaze, mii de perechi de baze) și variază cu vârsta și cu țesutul, pentru că la fiecare diviziune ADN-polimeraza nu poate copia complet capătul cromozomului, iar telomerul se scurtează puțin; țesuturile cu multe diviziuni și persoanele mai în vârstă au telomere mai scurte.",
-"capcana": "Regiunea centromerică este strangularea unde cele două cromatide sunt legate între ele și unde se prinde fusul de diviziune; ea se află de-a lungul cromozomului, nu la capete. Telomerele sunt, cum spune și numele („telos” = capăt), regiunile terminale."
+"de_ce": "Telomerele sunt regiunile de la capetele cromatidelor. Ele împiedică lipirea capetelor cromozomilor și le mențin astfel stabilitatea. În carte, telomerele umane conțin 900–2000 de repetări ale secvenței de șase baze TTAGGG și măsoară aproximativ 5–20 kb (mii de perechi de baze), în funcție de vârstă și țesut. Copierea capetelor ADN-ului rămâne incompletă după replicare, așa că telomerele se scurtează progresiv în celulele în care această pierdere nu este compensată. Unde este activă, telomeraza, enzima care adaugă repetări telomerice, poate compensa pierderea.",
+"capcana": "Centromerul se află în dreptul constricției primare, unde cromatidele surori rămân unite până în anafază. Telomerele se găsesc la cele două extremități ale fiecărei cromatide."
 },
 {
 "id": "pascanu2005:c1:g011",
@@ -86,13 +86,13 @@
 },
 {
 "id": "pascanu2005:c1:g018",
-"de_ce": "Exemplul din carte: G1 8–10 ore, S 6–8 ore, G2 3–5 ore, mitoza 1 oră. Se rețin ușor în ordine, pentru că fiecare fază e mai scurtă decât cea dinaintea ei. Durata întregului ciclu variază mult între țesuturi, mai ales din cauza lui G1.",
-"capcana": "8–10 ore e durata lui G1, cea mai lungă fază; G2 e mai scurtă decât S, cu 3–5 ore."
+"de_ce": "În exemplul din carte, duratele orientative scad pe măsură ce avansezi prin ciclu. G1, etapa dinaintea copierii ADN-ului, durează 8–10 ore și include sinteza de ARN și proteine. S, etapa în care ADN-ul se copiază, durează 6–8 ore. G2, etapa de pregătire pentru diviziune după copierea ADN-ului, durează 3–5 ore. Mitoza, care distribuie copiile cromozomilor către cele două celule fiice, durează aproximativ o oră.",
+"capcana": "Intervalul de 8–10 ore aparține etapei G1, de dinainte de faza S. G2 vine după S și are intervalul mai scurt, 3–5 ore. Duratele variază între țesuturi mai ales din cauza duratei lui G1."
 },
 {
 "id": "pascanu2005:c1:g019",
 "de_ce": "Stadiile interfazei sunt definite față de sinteza ADN-ului: G1 e presintetic (înaintea ei), S e sinteza propriu-zisă (replicarea), G2 e postsintetic (după ea). De aici ordinea G1, S, G2.",
-"capcana": "G0 nu e primul stadiu al interfazei: e un stadiu de repaus, în care stau celulele care și-au oprit temporar proliferarea. G2 înaintea lui S ar însemna pregătirea pentru diviziune înaintea dublării ADN-ului."
+"capcana": "G0 este o perioadă de repaus în care celula și-a întrerupt temporar proliferarea. Dacă pui S înaintea lui G1, plasezi copierea ADN-ului înaintea stadiului definit tocmai prin faptul că o precedă. Dacă pui G2 înaintea lui S, muți pregătirea pentru diviziune înainte de copierea ADN-ului."
 },
 {
 "id": "pascanu2005:c1:g020",
@@ -111,13 +111,13 @@
 },
 {
 "id": "pascanu2005:c1:g023",
-"de_ce": "Mitoza e diviziunea celulelor somatice: o singură diviziune după o replicare, din care rezultă două celule fiice. Replicarea dublase fiecare cromozom, iar mitoza dă fiecărei fiice câte o cromatidă din fiecare, așa că fiicele au același material genetic ca mama, 2n.",
-"capcana": "Două diviziuni succesive după o singură replicare și reducerea de la 2n la n sunt trăsăturile meiozei. Mitoza păstrează numărul de cromozomi."
+"de_ce": "Înainte de mitoză se dublează cantitatea de ADN. Numărul rămâne 2n, iar fiecare cromozom are acum două cromatide surori, adică două copii unite la centromer. În singura diviziune mitotică, surorile se separă și fiecare dintre cele două celule fiice primește câte o copie din fiecare cromozom. Astfel, fiicele au același număr diploid de cromozomi (2n, două seturi) și aceeași informație genetică precum celula somatică mamă.",
+"capcana": "Două diviziuni după o singură replicare caracterizează meioza. Acolo se separă mai întâi cromozomii omologi, cei doi membri ai fiecărei perechi, astfel încât fiecare celulă primește un singur set, n."
 },
 {
 "id": "pascanu2005:c1:g024",
-"de_ce": "Meioza are loc numai în gametogeneză și reduce numărul de cromozomi de la 2n la n, ca prin fecundare zigotul să refacă 2n. Reducerea vine din faptul că ADN-ul se replică o singură dată, dar urmează două diviziuni succesive, neseparate de interfază, deci fără o nouă sinteză de ADN între ele.",
-"capcana": "Păstrarea lui 2n e trăsătura mitozei. O a doua replicare ar dubla din nou ADN-ul, iar gameții n-ar mai ajunge la cantitatea haploidă; cartea precizează că între diviziuni nu există sinteză de ADN."
+"de_ce": "În timpul formării gameților, meioza I separă cromozomii omologi, adică perechile formate din câte un cromozom matern și unul patern. Fiecare celulă primește un singur cromozom din fiecare pereche și trece astfel de la două seturi (2n) la unul (n), chiar dacă fiecare cromozom are încă două cromatide. Cele două diviziuni se succed fără o nouă interfază cu sinteză de ADN, cum precizează cartea. Meioza II separă cromatidele surori, astfel încât produșii rămân cu câte un set de cromozomi, fiecare cu o singură cromatidă.",
+"capcana": "Menținerea celor două seturi în fiecare celulă fiică este proprie mitozei unei celule diploide. Copierea ADN-ului modifică numărul de cromatide ale fiecărui cromozom. Numărul de seturi se reduce când se separă omologii în meioza I."
 },
 {
 "id": "pascanu2005:c1:g025",
@@ -171,8 +171,8 @@
 },
 {
 "id": "pascanu2005:c1:g035",
-"de_ce": "Normal, în profază centrozomul se divide o singură dată, în doi centrioli care formează cei doi poli ai fusului. Dacă se divide de mai multe ori, apar mai mulți centrioli, fusul are mai mult de doi poli, iar cromozomii prinși pe filamentele lui se distribuie inegal: mitoza multipolară, cu tulburări grave ale numărului de cromozomi.",
-"capcana": "Endomitoza e altă eroare: celula nu se divide deloc, pentru că lipsește citokineza. Clivarea transversală privește centromerul și dă izocromozomi. Nondisjuncția și întârzierea anafazică afectează unul sau câțiva cromozomi, nu numărul polilor."
+"de_ce": "Centrozomul este structura care organizează microtubulii fusului de diviziune. În mitoza normală, cele două centrozomuri rezultate prin duplicare ajung la poli opuși. Când centrozomurile suplimentare organizează mai mult de doi poli, cromozomii sunt trași în mai multe direcții și se pot distribui inegal între celulele fiice. Acesta este mecanismul mitozei multipolare pe care cartea îl descrie drept diviziune multiplă a centrozomului.",
+"capcana": "Centromerul este o regiune a cromozomului unde surorile rămân unite și unde se prind fibrele fusului prin kinetocori. Clivarea sa transversală produce un izocromozom, cu două brațe de același tip. În nondisjuncție surorile rămân împreună, în întârzierea anafazică o cromatidă desprinsă de sora ei rămâne în urmă, iar în endomitoza descrisă în carte lipsește citokineza, adică împărțirea citoplasmei."
 },
 {
 "id": "pascanu2005:c1:g036",
@@ -191,8 +191,8 @@
 },
 {
 "id": "pascanu2005:c1:g039",
-"de_ce": "În zigoten omologii, cel patern și cel matern, se aliniază, iar între ei se formează complexul sinaptonemal, structura proteică ce îi ține împreună. Fiecare pereche arată ca un bivalent, deși conține patru cromatide (tetradă). X și Y, diferiți ca mărime și conținut, au o secvență scurtă omoloagă, regiunea pseudoautozomală; prin ea se unesc cap la cap și formează vezicula sexuală.",
-"capcana": "Crossing over-ul are nevoie de omologii deja aliniați, de aceea vine în etapa următoare, pahitenul."
+"de_ce": "Zigotenul este etapa profazei I în care cromozomii omologi, câte unul de la fiecare părinte, se aliniază. Între autozomii pereche se formează complexul sinaptonemal, o structură proteică ce îi leagă pe lungime. Perechea formează un bivalent cu patru cromatide. Cromozomii X și Y se pot asocia la capete prin regiunea pseudoautozomală, o secvență scurtă comună celor doi. Cartea numește veziculă sexuală regiunea distinctă din nucleu ocupată de perechea X–Y astfel asociată.",
+"capcana": "Crossing over-ul este schimbul de segmente între cromatide ale cromozomilor omologi. Cartea îl plasează în pahiten, după alinierea omologilor în zigoten."
 },
 {
 "id": "pascanu2005:c1:g040",
@@ -221,7 +221,7 @@
 },
 {
 "id": "pascanu2005:c1:g045",
-"de_ce": "La bărbat, celulele din care provin spermatozoizii (spermatogoniile) încep să intre în meioză abia la pubertate, sub acțiunea hormonilor. Ele se divid și prin mitoză, refăcându-și mereu rezerva, de aceea procesul poate continua până la vârste înaintate. O meioză dă patru spermatide haploide, iar maturarea le transformă în spermatozoizi fără altă diviziune: cum X și Y se despart în meioză, două primesc X (ginospermatozoizi, 23,X) și două Y (androspermatozoizi, 23,Y).",
-"capcana": "Începutul în viața intrauterină e trăsătura gametogenezei feminine, care apoi e discontinuă până la menopauză. Cea masculină începe abia la pubertate."
+"de_ce": "Gametogeneza masculină, procesul de formare a spermatozoizilor, începe la pubertate și continuă până la vârste înaintate. X și Y se separă în prima diviziune a meiozei, iar cromatidele surori se separă în a doua. Rezultă patru spermatide, celule cu un singur set de cromozomi, dintre care două au X și două au Y. Fiecare se maturează fără încă o diviziune, rezultând doi ginospermatozoizi (23,X) și doi androspermatozoizi (23,Y).",
+"capcana": "Începerea meiozei în viața intrauterină este proprie gametogenezei feminine. Pubertatea marchează începutul producerii spermatozoizilor."
 }
 ]

@@ -26,8 +26,8 @@
 },
 {
 "id": "pascanu2005:c1:g051",
-"de_ce": "Fecundarea unește doi gameți haploizi (n, câte un set de 23 de cromozomi): ovulul, matern, și spermatozoidul, patern. Zigotul primește astfel un set de la fiecare părinte și reface numărul diploid, 2n = 46: 46,XX sau 46,XY. Cartea numește această reunire recombinare genomică: din două genomuri diferite rezultă o combinație nouă de cromozomi și gene, care face organismul unic din punct de vedere genetic (individualitatea genetică).",
-"capcana": "Diploidia zigotului vine din două seturi diferite, unul matern și unul patern, nu din dublarea unui singur set. Dublarea unui singur set parental e o anomalie, izodisomia globală, care duce la teratom ovarian sau la molă completă."
+"de_ce": "Ovulul și spermatozoidul sunt gameți haploizi, adică au fiecare câte un set de 23 de cromozomi. Prin unirea lor, zigotul primește un set matern și unul patern și devine diploid (2n = 46). Ovulul aduce un X, iar spermatozoidul aduce fie un X, rezultând 46,XX, fie un Y, rezultând 46,XY. Cartea numește recombinare genomică reunirea celor două seturi într-o combinație nouă de cromozomi și gene, care contribuie la individualitatea genetică.",
+"capcana": "Dublarea unui singur set parental ar da tot 46 de cromozomi, însă toate copiile ar proveni de la același părinte. Aceasta este izodisomia globală. În fecundarea normală, cele două seturi au origini parentale diferite."
 },
 {
 "id": "pascanu2005:c1:g052",
@@ -86,8 +86,8 @@
 },
 {
 "id": "pascanu2005:c1:g063",
-"de_ce": "Micronucleul e un nucleu mic, separat de cel principal. Cartea îl descrie la întârzierea anafazică: în anafaza mitozei un cromozom monocromatidic (o cromatidă deja despărțită de sora ei) migrează mai lent, rămâne în citoplasmă și formează micronucleul. Prezența micronucleilor arată deci că mitoza a fost perturbată; prin testul micronucleilor se poate evidenția efectul nociv al mutagenilor, în special al radiațiilor ionizante.",
-"capcana": "Nucleolii sunt structuri din interiorul nucleului, care reapar normal în telofază, nu cromozomi pierduți. Cromozomul întârziat e monocromatidic, pentru că anafaza a despărțit deja surorile; un cromozom bicromatidic nedespărțit ține de nondisjuncție. Testul privește erori de distribuție din mitoză, nu nesepararea omologilor în meioza I."
+"de_ce": "În anafaza mitozei, cromatidele surori se despart și migrează spre poli ca niște cromozomi cu câte o singură cromatidă. Un cromozom rămas în urmă poate fi exclus din nucleul fiicei și învelit separat, formând un micronucleu. Dacă mutagenii, precum radiațiile ionizante, afectează materialul cromozomial și distribuția lui, mai mult material poate rămâne în afara nucleelor fiice. Creșterea frecvenței micronucleilor face astfel vizibil efectul asupra cromozomilor.",
+"capcana": "Nucleolii se refac în interiorul nucleului la sfârșitul mitozei. În exemplul de la p. 15, cromozomul întârziat are o singură cromatidă, fiindcă surorile s-au separat deja. Nesepararea surorilor este nondisjuncție cromatidiană, iar nesepararea omologilor este o eroare a meiozei I."
 },
 {
 "id": "pascanu2005:c1:g064",
@@ -146,18 +146,18 @@
 },
 {
 "id": "pascanu2005:c1:g075",
-"de_ce": "Tipul de mitoză se stabilește după două întrebări: sunt fiicele la fel între ele și sunt mai diferențiate decât mama? Homotipică: două fiice nediferențiate, identice cu mama. Heterotipică: două fiice identice între ele, mai diferențiate decât mama. Homo-heterotipică: fiice diferite între ele, una identică cu mama, nediferențiată, și una diferențiată. Cultura I are fiice diferite, deci e homo-heterotipică; cultura II are fiice identice și mai diferențiate, deci e heterotipică.",
-"capcana": "Heterotipică și homo-heterotipică au în comun o fiică diferențiată; le deosebește prima întrebare. Heterotipică cere ca ambele fiice să fie diferențiate și identice între ele, deci nu se potrivește culturii I, unde o fiică rămâne ca mama; homo-heterotipică cere fiice diferite, deci nu se potrivește culturii II, unde fiicele sunt identice. Homotipică ar cere ca ambele fiice să rămână nediferențiate, ca mama, ceea ce nu se întâmplă în nicio cultură. Mitoza de dediferențiere merge invers, de la o mamă diferențiată la fiice nediferențiate, deci nu se potrivește unei mame nediferențiate."
+"de_ce": "Diferențierea înseamnă dobândirea unor caracteristici prin care celula se specializează pentru o anumită funcție. Compară fiecare fiică atât cu celula mamă, cât și cu sora ei. În cultura I, o fiică rămâne nediferențiată ca mama și cealaltă se specializează, deci mitoza este homo-heterotipică. În cultura II, ambele fiice se specializează la fel și sunt mai diferențiate decât mama, deci mitoza este heterotipică.",
+"capcana": "Faptul că o singură fiică rămâne ca mama în cultura I exclude mitoza homotipică, în care ambele ar rămâne nediferențiate. Pentru a deosebi heterotipica de homo-heterotipică, uită-te dacă fiicele au aceeași stare de diferențiere, ca în cultura II, sau stări diferite, ca în cultura I. Dediferențierea ar porni de la o celulă mamă deja specializată."
 },
 {
 "id": "pascanu2005:c1:g076",
-"de_ce": "Nucleolii și membrana nucleară dispar la începutul mitozei și se refac la sfârșit, odată cu schimbarea stării cromozomilor. În profază cromozomii se condensează, nucleolii dispar, iar membrana nucleară se dizolvă și nucleoplasma se amestecă cu citoplasma (mixoplasma). În telofază cromozomii se decondensează, nucleolii reapar și membrana nucleară se reface în jurul fiecărui nucleu nou. În literatură, legătura e transcripția genelor de ARN ribozomal: nucleolul se formează în jurul lor doar cât cromatina e decondensată și ele sunt active.",
-"capcana": "În metafază nucleolii nu mai există: au dispărut deja în profază. Metafaza e momentul condensării maxime a cromozomilor, nu al dispariției nucleolilor."
+"de_ce": "În profază, în schema cărții, învelișul nuclear se desface, iar fibrele fusului ajung la cromozomi ca să îi poată separa. În telofază, învelișul se reface în jurul fiecărui grup de cromozomi ajuns la un pol și delimitează cele două nuclee fiice. Nucleolul este locul în care se produce ARN ribozomal și încep să se asambleze ribozomii. Nucleolii se desfac când sinteza acestui ARN se oprește la începutul mitozei și se refac în telofază, când sinteza se reia.",
+"capcana": "Cartea plasează dispariția nucleolilor în profază. În metafază, cromozomii sunt deja la condensarea maximă și s-au aliniat în planul ecuatorial."
 },
 {
 "id": "pascanu2005:c1:g077",
-"de_ce": "Criteriul e ce linii celulare există. Nondisjuncția cromatidiană din mitoză trimite ambele cromatide la același pol, deci produce simultan o celulă 2n+1 (47) și una 2n−1 (45). Întârzierea anafazică pierde un cromozom monocromatidic care migrează prea lent și rămâne în citoplasmă, fără să ajungă în altă celulă: apare o linie monosomică (45) alături de cea normală (46). Lipsa liniei cu 47 indică întârzierea anafazică.",
-"capcana": "Nondisjuncția ar lăsa și o linie cu 47. Endomitoza dă celule 4n; clivarea transversală a centromerului dă izocromozomi (un cromozom cu două brațe identice), nu pierderea unui cromozom întreg; mitoza multipolară dă tulburări grave și multiple ale numărului, nu o singură monosomie."
+"de_ce": "Mozaicul are două populații de celule cu număr diferit de cromozomi. În întârzierea anafazică, un cromozom cu o singură cromatidă migrează prea lent și rămâne în afara nucleului fiicei care trebuia să îl primească. Acea fiică devine monosomică, adică are 45 de cromozomi, iar cealaltă își păstrează cei 46. Mecanismul explică direct combinația observată, fără să producă o fiică cu 47 de cromozomi la acea diviziune.",
+"capcana": "Nondisjuncția trimite ambele cromatide surori la același pol și produce inițial o fiică cu 47 și una cu 45. Absența unei linii cu 47 în proba observată favorizează întârzierea anafazică, deoarece linia cu 47 ar fi putut să nu persiste după o nondisjuncție. Endomitoza lasă patru seturi de cromozomi în aceeași celulă, clivarea transversală a centromerului produce un izocromozom, cu două brațe de același tip, iar mitoza multipolară afectează distribuția mai multor cromozomi."
 },
 {
 "id": "pascanu2005:c1:g078",
@@ -201,13 +201,13 @@
 },
 {
 "id": "pascanu2005:c1:g086",
-"de_ce": "Mola hidatiformă e transformarea țesutului placentar în vezicule pline cu lichid. Lipsa completă a embrionului corespunde molei complete, pe care cartea o leagă de izodisomia globală paternă: toți cromozomii zigotului provin de la tată, prin dedublarea setului patern, iar ovulul nu aduce nucleu. Fără niciun set matern se dezvoltă doar țesutul placentar.",
-"capcana": "Diandria are și un set matern, de aceea dă molă parțială, cu embrion slab dezvoltat, nu absent. Diginia dă placentă mică și fibrotică, iar izodisomia globală maternă un teratom ovarian, fără placentă. Dispermia dă un zigot triploid; cartea nu o leagă de mola completă."
+"de_ce": "Placenta veziculară împreună cu absența embrionului indică mola hidatiformă completă descrisă în carte. Aceasta este asociată aici cu izodisomia globală paternă, adică două copii ale aceluiași set de cromozomi primit de la tată. Ovulul nu contribuie cu un set nuclear, iar setul unui spermatozoid se dublează și reface numărul diploid de cromozomi.",
+"capcana": "În dispermia descrisă în carte, ovulul își aduce setul matern și primește câte un set de la doi spermatozoizi, deci rezultă trei seturi. La diandrie, setul suplimentar patern coexistă și el cu setul matern, iar cartea asociază această configurație cu mola parțială și un embrion slab dezvoltat. În diginie, setul suplimentar e matern și placenta e mică și fibrotică, iar în izodisomia globală maternă cartea descrie un teratom ovarian fără țesut placentar."
 },
 {
 "id": "pascanu2005:c1:g087",
-"de_ce": "La bărbat X și Y se separă în meioza I, deci din cele patru spermatide ale unei meioze două au X și două au Y. Maturarea transformă fiecare spermatidă într-un spermatozoid funcțional, deci rămân doi ginospermatozoizi 23,X. Numărate ca spermatide sau ca spermatozoizi, produsele purtătoare de X sunt două.",
-"capcana": "La femeie toți produșii au X, pentru că ea are doar cromozomi X: un ovul și trei globuli polari, toți 23,X. Gamet funcțional e unul singur, ovulul, globuli polari sunt trei, iar produși în total sunt patru: niciun mod de numărare nu dă doi."
+"de_ce": "În meioza masculină, X și Y se separă la prima diviziune. A doua diviziune produce două spermatide cu X și două cu Y. Fiecare spermatidă devine un spermatozoid prin maturare, așa că numărul de produși cu X rămâne doi atât înainte, cât și după maturare.",
+"capcana": "La femeie, ovulul și globulii polari poartă X, dar numai ovulul este un gamet funcțional. Cartea numără trei globuli polari și, împreună cu ovulul, patru produși cu X. Dacă primul globul polar rămâne nedivizat, sunt doi globuli polari și trei produși în total. Cheia grilei folosește schema cărții pentru numărul globulilor polari."
 },
 {
 "id": "pascanu2005:c1:g088",
