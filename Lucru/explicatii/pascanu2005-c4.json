@@ -16,18 +16,18 @@
 },
 {
 "id": "pascanu2005:c4:g004",
-"de_ce": "Cartea dă trei frecvențe, iar ordinea lor urmează mărimea materialului afectat: genomiale 10⁻² pe diviziune, cromozomiale (structurale) 10⁻⁴ pe diviziune, genice 10⁻⁶ pe locus pe generație. Locusul este locul unei gene pe cromozom, de aceea frecvența genică se raportează la o genă anume, transmisă de la o generație la alta, nu la o diviziune celulară.",
-"capcana": "10⁻⁴ este frecvența mutațiilor cromozomiale, nu a celor genomiale (10⁻²). 10⁻⁶ aparține mutațiilor genice și merge doar cu unitatea „pe locus pe generație”: „10⁻⁶ pe diviziune” sau „cromozomiale 10⁻⁶” amestecă două rânduri ale clasificării."
+"de_ce": "Cartea dă trei frecvențe, fiecare cu unitatea ei: mutații genomiale 10⁻² pe diviziune, cromozomiale 10⁻⁴ pe diviziune, genice 10⁻⁶ pe locus pe generație. Se țin minte după mărimea materialului afectat: cu cât e mai mare, cu atât cifra din carte e mai mare. Numai la cele genice unitatea e alta: locusul este locul unei gene pe cromozom, iar frecvența se socotește pentru o genă anume, de la o generație la alta.",
+"capcana": "10⁻⁴ este cifra mutațiilor cromozomiale, nu a celor genomiale (care au 10⁻²). 10⁻⁶ este a mutațiilor genice, dar numai „pe locus pe generație”: cu „pe diviziune” cifra e bună și unitatea greșită. „Cromozomiale, 10⁻⁶ pe locus pe generație” le împrumută și cifra, și unitatea de la cele genice."
 },
 {
 "id": "pascanu2005:c4:g005",
-"de_ce": "Grila cere două clasificări diferite. După mărimea materialului: o copie în plus a unui cromozom întreg schimbă numărul de cromozomi, deci e mutație genomială (o aneuploidie). După numărul de celule afectate: dacă o linie celulară are cromozomul în plus și alta e normală, diploidă, mutația e în mozaic; omogenă ar fi dacă toate celulele organismului l-ar avea.",
+"de_ce": "Grila cere două clasificări diferite. După mărimea materialului: o copie în plus a unui cromozom întreg schimbă numărul de cromozomi, deci e mutație genomială (o aneuploidie, adică se schimbă numărul unui cromozom, nu al seturilor întregi). După numărul de celule afectate: dacă o linie celulară are cromozomul în plus și alta e normală, diploidă, mutația e în mozaic; omogenă ar fi dacă toate celulele organismului l-ar avea.",
 "capcana": "Omogenitatea se judecă pe tot organismul: faptul că linia anormală e uniformă nu face mutația omogenă. Un cromozom întreg în plus nu e mutație genică (nu s-a schimbat secvența unei gene) și nici structurală (niciun segment nu e rearanjat); proporția inegală a liniilor nu spune nimic despre structura cromozomilor."
 },
 {
 "id": "pascanu2005:c4:g006",
-"de_ce": "Un set haploid (n) conține câte un exemplar din fiecare cromozom: 23. Celula normală e diploidă (2n = 46), adică are două seturi. Poliploidia adaugă seturi întregi: un set în plus dă triploidie (3n = 69), două seturi în plus dau tetraploidie (4n = 92).",
-"capcana": "69 = 46 + 23, adică un singur set în plus; două seturi în plus duc la 92."
+"de_ce": "Un set haploid (n) conține câte un exemplar din fiecare cromozom, adică 23. Celula normală e diploidă (2n = 46): are două seturi, unul de la mamă și unul de la tată. Poliploidia adaugă seturi întregi peste acestea două: cu un set în plus sunt trei (triploidie, 3n = 69), cu două în plus sunt patru (tetraploidie, 4n = 92).",
+"capcana": "În „3n = 69”, cifra 3 numără seturile în total, nu pe cele adăugate: 69 = 46 + 23, deci peste complementul normal a venit un singur set. Cu două seturi în plus se ajunge la 92, nu la 69."
 },
 {
 "id": "pascanu2005:c4:g007",
@@ -71,12 +71,12 @@
 },
 {
 "id": "pascanu2005:c4:g015",
-"de_ce": "Cartea dă două reguli separate. Monosomiile sunt mai grave decât trisomiile, iar singura monosomie viabilă la om este cea a cromozomului X. Tetrasomiile și pentasomiile (patru sau cinci copii ale unui cromozom) se descriu numai la cromozomii sexuali, unde X-urile în plus se inactivează.",
-"capcana": "XXX are trei X, deci e trisomie, nu tetrasomie. O tetrasomie (o pereche cu patru copii) nu devine tetraploidie (patru seturi întregi) indiferent de totalul cromozomilor. Faptul că trisomia unui autozom e viabilă nu face viabilă și monosomia lui."
+"de_ce": "Numele spune câte copii are un cromozom: monosomie una, trisomie trei, tetrasomie patru, pentasomie cinci. Lipsa unei copii e mai greu tolerată decât surplusul, pentru că o singură copie nu dă destul produs al genelor ei; X face excepție, fiindcă și în celula normală de femeie doar un X este activ pe deplin. Inactivarea X-urilor în plus explică și de ce tetrasomiile și pentasomiile se descriu numai la cromozomii sexuali.",
+"capcana": "XXX are trei copii de X, deci e trisomie, nu tetrasomie. „-somie” numără copiile unui singur cromozom, „-ploidie” numără seturile întregi: o tetrasomie nu devine tetraploidie doar pentru că totalul trece de 46. Faptul că trisomia unui autozom (cromozom care nu e de sex) e viabilă nu face viabilă și monosomia lui."
 },
 {
 "id": "pascanu2005:c4:g016",
-"de_ce": "Mozaicul înseamnă două sau mai multe linii celulare diferite în același organism, deci eroarea apare după fecundare, într-o mitoză, și ajunge doar în celulele care descind din celula greșită. Cartea dă trei căi: nondisjuncția cromatidiană în mitoză, întârzierea anafazică în mitoză și pierderea cromozomului în plus doar în unele celule ale unui embrion trisomic.",
+"de_ce": "Mozaicul înseamnă două sau mai multe linii celulare diferite în același organism, deci eroarea apare după fecundare, într-o mitoză, și ajunge doar în celulele care descind din celula greșită. Cartea dă trei căi: nondisjuncția cromatidiană în mitoză (ambele copii ale unui cromozom merg în aceeași celulă), întârzierea anafazică (un cromozom rămâne în urmă și se pierde) și pierderea cromozomului în plus doar în unele celule ale unui embrion trisomic.",
 "capcana": "O nondisjuncție în meioza unui părinte (I sau II) produce un gamet anormal înainte de fecundare: zigotul pornește anormal și toate celulele moștenesc anomalia, adică forma omogenă. Singură, ea nu explică mozaicul."
 },
 {
@@ -106,8 +106,8 @@
 },
 {
 "id": "pascanu2005:c4:g022",
-"de_ce": "Cariotipul arată trei forme de sindrom Down: liberă 92% (un cromozom 21 separat în plus, prin nondisjuncție meiotică), mozaic 3% (o linie normală și una trisomică, prin eroare mitotică după fecundare) și translocație 5% (materialul 21 în plus lipit de alt cromozom, de obicei moștenit de la un părinte purtător). În ordinea cerută: 92%, 3%, 5%.",
-"capcana": "Mozaicul e forma cea mai rară (3%), mai rară decât translocația (5%); 92%, 5%, 3% le inversează. 90% și 95% nu sunt ponderea formei libere din carte."
+"de_ce": "Materialul 21 în plus ajunge în celule pe trei căi, cu ponderi foarte diferite. Forma liberă (un cromozom 21 separat, prin nondisjuncție, adică nesepararea perechii în meioză) domină: 92%. Translocația (materialul 21 lipit de alt cromozom, de obicei moștenit de la un părinte purtător) are 5%. Mozaicul (o linie celulară normală și una trisomică, prin eroare mitotică după fecundare) are 3%. Grila cere ordinea liberă, mozaic, translocație: 92%, 3%, 5%.",
+"capcana": "Ordinea cerută nu e ordinea descrescătoare: mozaicul, forma cea mai rară (3%), stă la mijloc, iar „92%, 5%, 3%” îl schimbă cu translocația. Seriile cu 95% sau 90% la forma liberă nu sunt ale cărții. În literatură forma liberă e dată chiar la circa 95%, dar la examen răspunsul este cel din carte: 92%, 3%, 5%."
 },
 {
 "id": "pascanu2005:c4:g023",
@@ -166,12 +166,12 @@
 },
 {
 "id": "pascanu2005:c4:g034",
-"de_ce": "Translocația robertsoniană unește brațele lungi a doi cromozomi acrocentrici. Între acrocentrici neomologi, ca 14;21, purtătorul poate forma și gameți normali sau echilibrați, iar riscul depinde de părinte: aproximativ 10% dacă mama e purtătoare, 1% dacă e tatăl. În t(21;21) ambele brațe 21q stau pe același cromozom, deci fiecare gamet are fie ambele copii, fie niciuna: după fecundare rezultă trisomie 21 sau monosomie 21, care e letală și explică avorturile repetate. De aceea orice copil născut este afectat (100%).",
+"de_ce": "Translocația robertsoniană unește brațele lungi a doi cromozomi acrocentrici (cu centromerul aproape de un capăt, cum sunt 14 și 21). Dacă sunt din perechi diferite (neomologi, ca 14;21), purtătorul poate forma și gameți normali sau echilibrați, iar riscul depinde de părinte: aproximativ 10% dacă poartă mama, 1% dacă poartă tatăl. În t(21;21) sunt uniți chiar doi cromozomi 21, deci fiecare gamet primește fie ambele copii, fie niciuna. După fecundare rezultă trisomie 21 sau monosomie 21; monosomia este letală și explică avorturile repetate, de aceea orice copil născut este afectat (100%).",
 "capcana": "100% e valabil numai pentru t(21;21), unde nu există gameți normali. La o mamă purtătoare 14;21 riscul este de aproximativ 10%, nu 100%."
 },
 {
 "id": "pascanu2005:c4:g035",
-"de_ce": "Cartea numește trei boli în care fenotipul poate semăna cu cel din Down: hipotiroidia congenitală, sindromul Beckwith-Wiedemann și sindromul Zellweger. Le leagă asemănarea clinică (de exemplu hipotonia sau limba mare), de aceea diagnosticul îl lămurește cariotipul.",
+"de_ce": "Diagnosticul diferențial strânge bolile care pot fi confundate cu sindromul Down pentru că arată asemănător, deși au altă cauză. Cartea numește trei: hipotiroidia congenitală (lipsa hormonului tiroidian de la naștere), sindromul Beckwith-Wiedemann și sindromul Zellweger. În literatură, asemănarea vine din semne comune: hipotonie și limbă mare în hipotiroidie, limbă mare în Beckwith-Wiedemann, hipotonie marcată și față plată în Zellweger. Cariotipul lămurește, pentru că în Down arată materialul 21 în plus.",
 "capcana": "Boala Hirschsprung e o malformație asociată sindromului Down, nu un diagnostic diferențial. CHARGE și artrogripoza sunt diagnosticul diferențial al sindromului Edwards. Sindromul Patau nu apare în această listă."
 },
 {
@@ -187,11 +187,11 @@
 {
 "id": "pascanu2005:c4:g038",
 "de_ce": "Mozaicul are două linii, scrise despărțite de bară: linia normală 46,XX și linia trisomică 47,XX,+13. Sexul cromozomial e același în ambele linii, iar la o fată este XX. Cartea dă mozaicului circa 5% din cazurile de Patau; translocația are aproximativ 20%, restul fiind forma liberă.",
-"capcana": "20% este ponderea translocației, nu a mozaicului. 47,XX,+13 descrie o singură linie, deci nu e mozaic; XY este formula unui băiat."
+"capcana": "20% este ponderea translocației, nu a mozaicului. Două linii despărțite prin bară înseamnă mozaic, nu translocație: în translocație cromozomul 13 în plus stă atașat de alt cromozom. 47,XX,+13 descrie o singură linie, deci nu e mozaic, iar XY este formula unui băiat."
 },
 {
 "id": "pascanu2005:c4:g039",
-"de_ce": "Trisomia 13 liberă omogenă vine dintr-o nondisjuncție în meioză: gametul era deja anormal, deci toate celulele au +13; vârsta mamei favorizează această eroare. Formula 46/47,+13 arată două populații de celule, cea cu +13 având un cromozom 13 liber în plus, și vine dintr-o nondisjuncție mitotică după fecundare. Forma prin translocație e a treia, structurală: materialul 13 în plus e atașat de obicei de alt cromozom din grupa D (acrocentricii mari 13, 14, 15).",
+"de_ce": "Nondisjuncția este nesepararea cromozomilor la diviziune; contează în ce diviziune se produce. În meioză, gametul iese deja anormal și toate celulele copilului au +13 (forma liberă omogenă); vârsta mamei favorizează această eroare. Într-o mitoză de după fecundare apar două populații de celule, una normală și una cu un cromozom 13 liber în plus (46/47,+13). Forma prin translocație este a treia, structurală: materialul 13 în plus e atașat de alt cromozom, de obicei din grupa D (acrocentricii mari 13, 14, 15).",
 "capcana": "Vârsta mamei ține de nondisjuncția meiotică din forma liberă, nu de moștenirea unei translocații de la un părinte purtător."
 },
 {
@@ -206,7 +206,7 @@
 },
 {
 "id": "pascanu2005:c4:g042",
-"de_ce": "Cartea dă două modificări hematologice în Patau. Hemoglobina fetală, care în mod normal este înlocuită de cea adultă după naștere, persistă. La polimorfonucleare crește numărul apendicilor nucleari de tip C (mici proeminențe ale nucleului).",
+"de_ce": "Cartea dă două modificări ale sângelui în sindromul Patau, amândouă în plus față de normal. Hemoglobina fetală (hemoglobina de dinaintea nașterii), care în mod obișnuit este înlocuită de cea adultă, persistă. La polimorfonucleare (globule albe cu nucleu lobat) crește numărul apendicilor nucleari de tip C, mici proeminențe ale nucleului.",
 "capcana": "Ambele modificări merg în sus: hemoglobina fetală persistă (nu dispare precoce), iar apendicii cresc (nu scad). Sunt două constatări separate; cartea nu spune că una o explică pe cealaltă."
 },
 {
@@ -246,8 +246,8 @@
 },
 {
 "id": "pascanu2005:c4:g050",
-"de_ce": "În sindromul Edwards mâna stă în pumn încleștat, iar degetele de la margini, 2 (arătătorul) și 5 (degetul mic), le acoperă pe cele din mijloc, 3 și 4. Figura 12b arată această poziție.",
-"capcana": "Degetele din mijloc sunt cele acoperite, nu cele care acoperă; celelalte împerecheri nu sunt cele din carte. Un deget în plus lângă degetul mic este polidactilie postaxială, semn din Patau."
+"de_ce": "Pumnul încleștat din sindromul Edwards are o așezare fixă: degetele de la margine, 2 (arătătorul) și 5 (degetul mic), stau deasupra celor două din mijloc, 3 și 4, adică arătătorul peste mijlociu și degetul mic peste inelar. Figura 12b din carte arată poziția.",
+"capcana": "Degetele care acoperă sunt cele de margine, 2 și 5, nu cele din mijloc. „4 și 5 peste 2 și 3” sau „2 și 3 peste 4 și 5” mută o parte a mâinii peste cealaltă, ceea ce nu e tiparul descris. Un deget în plus lângă degetul mic este polidactilie postaxială, semn din Patau."
 },
 {
 "id": "pascanu2005:c4:g051",
