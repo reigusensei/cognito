@@ -9,7 +9,7 @@ Apis îl citește înainte de un lot nou, ca să nu repete ce există. Aplicați
 
 Comenzi:
   format                         șablonul JSON pentru `adauga`
-  lot "MATERIE" --sursa ID --pagini DE-LA [--sursa ID --pagini DE-LA …] [--surse S] [--presupune P]
+  lot "MATERIE" --sursa ID --pagini DE-LA [--sursa ID --pagini DE-LA …] [--surse S]
                                  deschide lotul nou al materiei (următorul număr); `adauga` scrie în el.
                                  --sursa = id-ul din `surse` (cognito.db, `registru.py sursa lista`),
                                  --pagini = paginile tipărite (51-57; 51 = o pagină): acoperirea lotului;
@@ -416,6 +416,47 @@ TRIMITERE = re.compile(r"^(alt nume|sinonim|vezi|acelasi lucru|la fel ca)\b")
 CLASE = ["structură", "substanță endogenă", "substanță exogenă", "material genetic", "proces normal", "anomalie și proces patologic",
          "boală și sindrom", "semn, simptom, efect", "metodă", "organism", "calificativ", "noțiune și mărime"]
 CLASE_N = {norm(c): c for c in CLASE}
+# Apis §7: categoria e un fel de lucru, nu o disciplină, o materie, o clasă sau un cuvânt generic.
+CATEGORII_GENERICE = set("proces structura metoda boala notiune calificativ enzima proteina molecula substanta termen concept "
+               "altele diverse lucru element tip fel grup grupa clasa".split()) | {"clasa de molecule", "clasa de enzime", "tip de molecula"}
+DISCIPLINA_RE = re.compile(r"(genetic[a]?|logie|logia|nomie|grafie|metrie|terapie|chimie|fizica)$")
+
+
+def categorie_invalida(cat, materii=()):
+    """De ce o categorie nu e un fel de lucru (Apis §7); None dacă e bună."""
+    c = str(cat or "").strip()
+    if not c:
+        return None
+    n = norm(c)
+    if n in CLASE_N:
+        return "e numele unei clase"
+    if n in CATEGORII_GENERICE:
+        return "e un cuvânt generic"
+    for m in materii:
+        if n == norm(m) or (len(n) > 5 and n in norm(m)):
+            return f"e numele materiei „{m}”"
+    cuvinte = n.split()
+    if DISCIPLINA_RE.search(cuvinte[0]):
+        return "e numele unei discipline (spune unde se studiază lucrul, nu ce e)"
+    primul = c.split()[0]
+    if primul[0].isupper() and not primul.isupper():
+        return "începe cu majusculă: o disciplină, un capitol sau un nume propriu, nu un fel de lucru"
+    return None
+
+
+def pagini_din_sursa(sursa):
+    """Paginile tipărite numite într-un câmp `sursa` („p. 44”, „pp. 22–23”, „p. 97, 111”)."""
+    pagini = set()
+    text = re.sub(r"\(PDF[^)]*\)", "", str(sursa or ""))
+    for m in re.finditer(r"\bpp?\.\s*([\d,\s–\-]+)", text):
+        for parte in re.split(r"[,;]", m.group(1)):
+            r = re.match(r"\s*(\d+)\s*(?:[–\-]\s*(\d+))?\s*$", parte)
+            if not r:
+                continue
+            de, la = int(r.group(1)), int(r.group(2) or r.group(1))
+            if 0 < de <= la <= de + 60:
+                pagini.update(range(de, la + 1))
+    return pagini
 
 
 def pare_abreviere(e):
@@ -552,7 +593,7 @@ def adauga_elemente(reg, d, *, doar_verifica=False, salveaza=None):
         sys.exit("Nu am scris nimic în registru.")
     for camp in ("sectiuni", "surse", "presupune", "material", "glosar"):
         if d.get(camp):
-            avert.append(f"„{camp}” nu se mai folosește în bucată: sursele și ce presupune lotul se dau la `apis.py lot`")
+            avert.append(f"„{camp}” nu se mai folosește în bucată: sursele se dau la `apis.py lot`; „presupune” nu mai există (Apis v1.37)")
     reg.setdefault("loturi", {})
     m = potriveste_materie(reg, d["materie"].strip())
     if not m or norm(m) != norm(d["materie"]):
@@ -642,6 +683,8 @@ def adauga_elemente(reg, d, *, doar_verifica=False, salveaza=None):
                 erori.append(f"{eticheta}: clasa „{rec['clasa']}” nu e în listă ({'; '.join(CLASE)})")
             else:
                 rec["clasa"] = CLASE_N[norm(rec["clasa"])]
+        if rec.get("categorie") and (motiv := categorie_invalida(rec["categorie"], materii_registru(reg))):
+            erori.append(f"{eticheta}: categoria „{rec['categorie']}” {motiv}; categoria e un fel de lucru, cu cel puțin trei membri (Apis §7)")
         if isinstance(x.get("sinonime"), list) and x["sinonime"]:
             rec["sinonime"] = [str(v).strip() for v in x["sinonime"] if str(v).strip()]
         if tip != "capcana" and not in_lex:
@@ -651,6 +694,7 @@ def adauga_elemente(reg, d, *, doar_verifica=False, salveaza=None):
         noi.append(rec)
 
     erori += controale(restul + noi, {r["id"] for r in noi})
+    avert += avertisment_densitate(noi, cur)
     for a in avert:
         print(f"avertisment: {a}")
     if erori:
@@ -681,6 +725,34 @@ def adauga_elemente(reg, d, *, doar_verifica=False, salveaza=None):
     fara = [r for r in noi if fisa_lipsa(r)]
     if fara:
         print(f"Fără fișă completă: {len(fara)} elemente. Le completează `Apis tyto` (apis.py fise / completeaza / simuleaza).")
+
+
+DENSITATE_MAX = 3.0  # elemente pe pagină tipărită (Apis §2: semnal, nu limită)
+
+
+def materii_registru(reg):
+    return sorted({v["materie"] for v in reg.get("loturi", {}).values()} | {e["materie"] for e in reg.get("elemente", [])})
+
+
+def avertisment_densitate(noi, lot):
+    """Apis §2: o bucată cu peste ~3 elemente pe pagină se recitește; paginile vin din `sursa` sau din acoperirea lotului."""
+    elemente = [r for r in noi if r["tip"] != "parte"]
+    if not elemente:
+        return []
+    pagini = set()
+    for r in elemente:
+        pagini |= pagini_din_sursa(r.get("sursa"))
+    if not pagini:
+        for a in (lot or {}).get("acoperire") or []:
+            pagini.update(range(int(a.get("pagina_de", 0)), int(a.get("pagina_la", a.get("pagina_de", 0))) + 1))
+    if not pagini:
+        return []
+    dens = len(elemente) / len(pagini)
+    if dens <= DENSITATE_MAX:
+        return []
+    nume = ", ".join(r["element"] for r in elemente[:12]) + (" …" if len(elemente) > 12 else "")
+    return [f"densitate mare: {len(elemente)} elemente pe {len(pagini)} pagini ({dens:.1f} pe pagină, peste {DENSITATE_MAX:g}); "
+            f"recitește bucata cu regula „nume, nu descriere” (Apis §2) înainte să continui: {nume}"]
 
 
 def cmd_lista(dosar, args):
@@ -803,6 +875,8 @@ def completeaza_fise(reg, d, *, doar_verifica=False, salveaza=None):
                 erori.append(f"„{e['element']}”: clasa „{e['clasa']}” nu e în listă ({'; '.join(CLASE)})")
             else:
                 e["clasa"] = CLASE_N[norm(e["clasa"])]
+        if e.get("categorie") and (motiv := categorie_invalida(e["categorie"], materii_registru(reg))):
+            erori.append(f"„{e['element']}”: categoria „{e['categorie']}” {motiv}; categoria e un fel de lucru, cu cel puțin trei membri (Apis §7)")
         if re.search(r"\d", e.get("definitie") or ""):
             avert.append(f"„{e['element']}”: definiția conține o cifră („{e['definitie']}”); rămâne doar dacă e identitatea lucrului (5-HT: carbonul 5)")
         if pare_abreviere(e) and not e.get("forma_lunga"):
@@ -810,6 +884,7 @@ def completeaza_fise(reg, d, *, doar_verifica=False, salveaza=None):
         e.pop("fisa_de_revizuit", None)
         schimbate.add(e["id"])
     erori += controale(reg["elemente"], schimbate)
+    avert += avertisment_categorii_mici(reg["elemente"], schimbate)
     lipsa = [e for e in reg["elemente"] if fisa_lipsa(e)]
     for e in erori:
         print(f"EROARE: {e}")
@@ -823,6 +898,26 @@ def completeaza_fise(reg, d, *, doar_verifica=False, salveaza=None):
     if salveaza is not None:
         salveaza(reg)
     print(f"Fișe completate: {len(schimbate)}; fără fișă completă: {len(lipsa)}." + (" Rulează `apis.py simuleaza`." if not lipsa else " Vezi `apis.py fise`."))
+
+
+def avertisment_categorii_mici(elemente, schimbate):
+    """Apis §7: o categorie nouă are cel puțin trei elemente; altfel se unește cu cea mai apropiată existentă."""
+    pe_cat = {}
+    for e in elemente:
+        if e.get("categorie"):
+            pe_cat.setdefault(norm(e["categorie"]), []).append(e)
+    atinse = {norm(e["categorie"]) for e in elemente if e["id"] in schimbate and e.get("categorie")}
+    mici = {c: v for c, v in pe_cat.items() if c in atinse and len(v) < 3}
+    if not mici:
+        return []
+    cuv = lambda c: {w[:5] for w in re.findall(r"[a-z0-9]+", c) if len(w) >= 4 and w not in FAMGOL}
+    randuri = []
+    for c, v in sorted(mici.items()):
+        vecine = sorted((len(cuv(c) & cuv(alt)), len(pe_cat[alt]), alt) for alt in pe_cat if alt != c and len(pe_cat[alt]) >= 3 and cuv(c) & cuv(alt))
+        sugestie = ", ".join(f"„{pe_cat[alt][0]['categorie']}” ({len(pe_cat[alt])})" for _, _, alt in vecine[-3:][::-1]) if vecine else "niciuna înrudită"
+        randuri.append(f"categoria „{v[0]['categorie']}” are {len(v)} element{'e' if len(v) != 1 else ''} ({', '.join(x['element'] for x in v)}); "
+                       f"adu-i trei sau unește-o cu una existentă (`apis.py categorii`): {sugestie}")
+    return randuri
 
 
 FAMGOL = set("tip tipul fel parte partea grupa grup structura element forma unui unei din care pentru".split())
@@ -1156,7 +1251,7 @@ def _cu_categorie(reg, materie=None):
     return [e for e in reg["elemente"] if e["tip"] in ("termen", "notiune") and (not materie or e["materie"] == materie)]
 
 
-def arata_categorii(el):
+def arata_categorii(el, materii=()):
     arbore = {}
     for e in el:
         if e.get("categorie"):
@@ -1166,17 +1261,26 @@ def arata_categorii(el):
         print(f"{fam or '(fără clasă)'} — {sum(len(v) for v in cats.values())} elemente, {len(cats)} categorii")
         for c in sorted(cats, key=norm):
             v = cats[c]
-            print(f"   {c} ({len(v)}): " + ", ".join(v[:6]) + (" …" if len(v) > 6 else ""))
+            motiv = categorie_invalida(c, materii)
+            print(f"   {c} ({len(v)}): " + ", ".join(v[:6]) + (" …" if len(v) > 6 else "") + (f"   ← de refăcut: {motiv}" if motiv else ""))
     fara = [e["element"] for e in el if not e.get("categorie") and e.get("lexic") is not False]
     if fara:
         print(f"(fără categorie: {len(fara)} termeni și noțiuni; le completează `completeaza`: " + ", ".join(fara[:10]) + (" …)" if len(fara) > 10 else ")"))
+    toate = {}
+    for e in el:
+        if e.get("categorie"):
+            toate.setdefault(norm(e["categorie"]), []).append(e)
+    nepotrivite = sum(1 for c in toate if categorie_invalida(toate[c][0]["categorie"], materii))
+    mici = sum(1 for v in toate.values() if len(v) < 3)
+    if nepotrivite or mici:
+        print(f"(de refăcut, Apis §7: {nepotrivite} categorii care nu sunt un fel de lucru; {mici} categorii cu sub 3 elemente, de unit sau de completat)")
 
 
 def cmd_categorii(dosar, args):
     reg = citeste_registru(dosar)
     el = _cu_categorie(reg, args.materie)
     if not (args.redenumeste or args.uneste or args.familie or args.aplica):
-        arata_categorii(el)
+        arata_categorii(el, materii_registru(reg))
         return
     pe_cat = {}
     for e in el:
@@ -1248,11 +1352,11 @@ def cmd_categorii(dosar, args):
         print("avertisment: categorii cu elemente în clase diferite (pune toată categoria într-o clasă): " + ", ".join(impartite))
     if args.doar_verifica:
         print(f"Corect: s-ar schimba {len(schimbate)} elemente. Nu am scris nimic (--doar-verifica).")
-        arata_categorii(el)
+        arata_categorii(el, materii_registru(reg))
         return
     scrie_registru(dosar, reg)
     print(f"Categorii actualizate: {len(schimbate)} elemente schimbate.")
-    arata_categorii(el)
+    arata_categorii(el, materii_registru(reg))
 
 
 def main():

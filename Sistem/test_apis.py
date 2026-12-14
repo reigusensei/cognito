@@ -129,3 +129,72 @@ class ProbeAcoperire(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ------------------------------------------------------------ Apis v1.37: categoriile și densitatea (§2, §7)
+
+import contextlib  # noqa: E402
+import io  # noqa: E402
+
+import apis  # noqa: E402
+
+
+class ProbeCategoriiSiDensitate(unittest.TestCase):
+    """Apis §7: categoria e un fel de lucru (nu disciplină, materie, clasă, generic), cu cel puțin trei membri.
+    Apis §2: peste ~3 elemente pe pagină e avertisment, nu eroare."""
+
+    def element(self, nume, **x):
+        return {"id": f"t:{nume}", "element": nume, "tip": "termen", "materie": MATERIE, "lot": f"{MATERIE}#1",
+                "ordine": 1, "sens": "s", "glosa": "glosa " + nume[::-1], "definitie": "definiția " + nume[::-1], "clasa": apis.CLASE[0], **x}
+
+    def registru(self, *elemente):
+        return {"loturi": {f"{MATERIE}#1": {"materie": MATERIE, "nr": 1, "data": "2026-12-01", "creat": "", "surse": "",
+                                            "acoperire": [{"sursa": "pascanu2005", "pagina_de": 7, "pagina_la": 8}]}},
+                "elemente": list(elemente)}
+
+    def test_categorie_invalida(self):
+        for cat, motiv in (("Citogenetică", "disciplin"), ("genetică formală", "disciplin"), ("Genetică medicală", "materiei"),
+                           ("structură", "clase"), ("proces", "generic"), ("Diagnostic prenatal", "majusculă")):
+            self.assertIn(motiv, apis.categorie_invalida(cat, [MATERIE]) or "", cat)
+        for cat in ("etapă a profazei I", "anomalie numerică", "enzimă de reparare a ADN-ului", "ADN repetat în tandem", ""):
+            self.assertIsNone(apis.categorie_invalida(cat, [MATERIE]), cat)
+
+    def test_completeaza_refuza_categoria_disciplina(self):
+        reg = self.registru(self.element("haploid"))
+        with contextlib.redirect_stdout(io.StringIO()) as out, self.assertRaises(SystemExit):
+            apis.completeaza_fise(reg, {"materie": MATERIE, "fise": [{"id": "t:haploid", "categorie": "Citogenetică"}]})
+        self.assertIn("nu ce e", out.getvalue())
+
+    def test_completeaza_avertizeaza_categoria_mica(self):
+        reg = self.registru(self.element("haploid"), self.element("diploid"),
+                            *[self.element(f"x{i}", categorie="număr de cromozomi") for i in range(3)])
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            apis.completeaza_fise(reg, {"materie": MATERIE, "fise": [{"id": "t:haploid", "categorie": "set de cromozomi"}]})
+        text = out.getvalue()
+        self.assertIn("„set de cromozomi” are 1 element", text)
+        self.assertIn("„număr de cromozomi” (3)", text)
+
+    def test_adauga_avertizeaza_densitatea(self):
+        reg = self.registru()
+        bucata = {"materie": MATERIE, "elemente": [{"element": f"termen{i}", "tip": "notiune", "sens": f"sensul {i}",
+                                                     "sursa": "Pascanu 2005, p. 7"} for i in range(5)]}
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            apis.adauga_elemente(reg, bucata, doar_verifica=True)
+        self.assertIn("densitate mare: 5 elemente pe 1 pagini", out.getvalue())
+        bucata["elemente"] = bucata["elemente"][:2]
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            apis.adauga_elemente(reg, bucata, doar_verifica=True)
+        self.assertNotIn("densitate mare", out.getvalue())
+
+    def test_adauga_refuza_categoria_generica(self):
+        reg = self.registru()
+        bucata = {"materie": MATERIE, "elemente": [{"element": "haploid", "tip": "termen", "sens": "s", "categorie": "proces",
+                                                     "sursa": "Pascanu 2005, p. 7"}]}
+        with contextlib.redirect_stdout(io.StringIO()) as out, self.assertRaises(SystemExit):
+            apis.adauga_elemente(reg, bucata, doar_verifica=True)
+        self.assertIn("generic", out.getvalue())
+
+    def test_pagini_din_sursa(self):
+        self.assertEqual(apis.pagini_din_sursa("Bănescu 2015, pp. 22–23 (PDF 28–29) · x"), {22, 23})
+        self.assertEqual(apis.pagini_din_sursa("Pașcanu 2005, p. 97, 111"), {97, 111})
+        self.assertEqual(apis.pagini_din_sursa("fără pagină"), set())
