@@ -11,7 +11,8 @@ Cromozomul se studiază în metafază, când e maxim condensat. Poziția centrom
 0. Elementele morfologice obligatorii
 1. Elementele facultative și tipurile morfologice — memorare
 2. Raportul a două lungimi și procentul din total — premisă
-3. Criteriile de identificare: cantitative (L, Lr, R, Ic, Im) și calitative
+3. Criteriile de identificare: cantitative (L, Lr, R, Ic, Im) și calitative (Pașcanu, p. 31–32)
+Sursa: Pașcanu 2005, cap. I, p. 7–10 (PDF 10–13); caietul Csép 2021 (paginile de stabilit, în p. 3–32).
 
 ### 2. Diviziunea celulară și erorile ei (4–11)
 Mitoza împarte cromatidele surori egal între două celule. Meioza separă întâi omologii, apoi cromatidele, și dă gameți haploizi; fecundarea reface 2n. Când separarea greșește, rezultă celule sau gameți cu un cromozom în plus sau în minus, adică originea anomaliilor de număr.
@@ -26,24 +27,28 @@ Mitoza împarte cromatidele surori egal între două celule. Meioza separă înt
 10. Gametogeneza masculină și feminină
 11a. Erorile meiozei
 11b. Fecundarea
+Sursa: Pașcanu 2005, cap. I, p. 11–19 (PDF 14–22); caietul Csép 2021 (paginile de stabilit, în p. 3–32).
 
 ### 3. Obținerea cromozomilor și citogenetica clasică (12–14)
 Cromozomii se văd doar în celulele oprite în metafază. Etapele de laborator opresc diviziunea, umflă celula, o fixează și întind cromozomii pe lamă; colorarea uniformă arată forma, iar bandarea dă fiecărui cromozom un profil propriu.
 12. Etapele obținerii preparatului cromozomial
-13a. Colorarea Giemsa și generațiile tehnicilor de bandare
-13b. Marcajul G și marcajul Q
-14. Analiza la microscop; indicațiile și limitele studiului cromozomial — memorare
+13a. Colorarea Giemsa și generațiile tehnicilor de bandare (Pașcanu, p. 32–34)
+13b. Marcajul G și marcajul Q (Pașcanu, p. 32–34)
+14. Analiza la microscop; indicațiile și limitele studiului cromozomial — memorare (Pașcanu, p. 39–40)
+Sursa: Pașcanu 2005, cap. II, p. 21–26 (PDF 24–29); caietul Csép 2021 (paginile de stabilit, în p. 3–32); cursul (de stabilit care).
 
 ### 4. Cariotipul uman normal (15–16)
 Cromozomii recunoscuți după benzi se aranjează în perechi, după mărime și tip, se compară cu idiograma, iar rezultatul se scrie ca formulă.
 15. Cariograma, idiograma și cariotipul
 16. Grupele A–G și heteromorfismul — memorare
+Sursa: Pașcanu 2005, cap. III, p. 30–38 (PDF 33–41); caietul Csép 2021 (paginile de stabilit, în p. 3–32).
 
 ### 5. Citogenetica moleculară (17–18)
 Sub aproximativ 5 Mb microscopul nu mai distinge modificările. O sondă de ADN marcată fluorescent se hibridizează cu secvența țintă (FISH), iar compararea genomului pacientului cu un genom normal arată pierderile și câștigurile de material (CGH).
 17. FISH: principiul, sondele, indicațiile
 18a. CGH și array-CGH
 18b. SNP-array; citogenetica clasică față de cea moleculară
+Sursa: Pașcanu 2005, cap. II, p. 26–29 (PDF 29–32); caietul Csép 2021 (paginile de stabilit, în p. 3–32); cursul (de stabilit care).
 
 ### 6. Molecula de ADN (19–28)
 Construcția moleculei, de la legături la dublul helix, și proprietățile fizice care decurg din ea.
@@ -58,6 +63,7 @@ Construcția moleculei, de la legături la dublul helix, și proprietățile fiz
 27. Absorbția luminii de către molecule — premisă
 28a. Absorbția UV și dimerii de timină
 28b. Denaturarea, renaturarea și hibridizarea
+Sursa: Bănescu 2015, cap. 1, p. 5–10 (PDF 11–16); cursurile 1–2 (de stabilit care).
 
 ### 7. De la ADN la cromozom (29–35)
 Cum se împachetează molecula în nucleu: histonele neutralizează sarcina negativă, iar plierea în trepte dă cromatina din interfază și cromozomul din diviziune.
@@ -68,8 +74,9 @@ Cum se împachetează molecula în nucleu: histonele neutralizează sarcina nega
 32. Eucromatina și heterocromatina
 33a. Heterocromatina constitutivă și facultativă
 33b. Compensarea de doză și ipoteza Lyon
-34. Cromatina X și cromatina Y
+34. Cromatina X și cromatina Y (Pașcanu, p. 86–93)
 35. Cromozomul: autozomi și heterozomi, 2n și n
+Sursa: Bănescu 2015, cap. 1, p. 12–16 (PDF 18–22); cursurile 1–2 (de stabilit care).
 Urmează, deja acoperite: elementele morfologice obligatorii (= modulul 0); elementele facultative și tipurile morfologice (= modulul 1).
 
 ### 8. Replicarea ADN-ului (36–40)
@@ -79,6 +86,7 @@ Replicarea dublează fiecare cromozom înaintea diviziunii; erorile ei, nerepara
 38. Sintesomul: enzimele replicării
 39. Telomerele și telomeraza
 40. Erorile replicării și repararea (MMR, sindromul Lynch)
+Sursa: Bănescu 2015, cap. 1, p. 10–12 (PDF 16–18); cursurile 1–2 (de stabilit care).
 Urmează, deja acoperite: ciclul celular, mitoza, meioza, gametogeneza, erorile lor și fecundarea (= modulele 4–11b).
 
 ### 9. Gena, variabilitatea și bolile (41–50)
@@ -91,8 +99,9 @@ Gena e segmentul de ADN care se transcrie; variantele ei (alelele) și mutațiil
 46. Ereditatea, variabilitatea, genotipul și fenotipul
 47. Clasificarea etiopatogenică a bolilor și determinismul caracterelor
 48. Bolile genetice: impactul și clasificarea — memorare
-49. Istoric, Proiectul Genomului Uman, omica — memorare
-50. Mutațiile: definiție și clasificare
+49. Istoric, Proiectul Genomului Uman, omica — memorare (Bănescu, p. 47)
+50. Mutațiile: definiție și clasificare (Pașcanu, p. 41–42)
+Sursa: Bănescu 2015, cap. 2, p. 20–25 (PDF 26–31); cursurile 1–2 (de stabilit care).
 Citogenetica în laborator din curs (obținerea cromozomilor, bandarea, FISH, cariotipul, indicațiile) e acoperită de modulele 2–3 și 12–17.
 
 Ramurile 10–18 (modulele 51–78) le-a adăugat Octopus pe 12.12, din cuprinsul cărții Pașcanu (capitolele V–XIII, registrul SQLite), ca să aibă banca de date și grilele produse în coadă modulele lor; până atunci datele acestor capitole stăteau sub module cu alt subiect. Corvus le predă după regulile obișnuite; titlurile se pot preciza la predare, numerele nu se schimbă.
