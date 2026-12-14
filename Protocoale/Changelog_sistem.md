@@ -81,6 +81,7 @@ Istoricul versiunilor tuturor protocoalelor. Îl citește Octopus când modific�
 | 2026-12-09 | v1.33 | Elementele nu știau din ce carte și pagină vin. | Lotul: fiecare element cu `sursa` (Nucleu §3); `apis.py adauga` o păstrează și avertizează când lipsește. |
 | 2026-12-11 | v1.34 | Nucleul descria fișierul registrului și citirea de pornire a lui Apis, deși țin doar de Apis (împărțirea Nucleului, v1.30). | §0, „Registrul”: descrierea lui `Sistem/registru_apis.json` (în locul trimiterii la Nucleu §3) și, la pornire, `harta.py concepte --complet --domeniu` pe domeniile materialului. Text mutat din Nucleu, fără reguli noi. |
 | 2026-12-12 | v1.35 | Proba uscată (sarcina 63): comanda spunea doar „material atașat”, deși Nucleul permite și un material numit din Biblioteca. | §0: `Apis: [material atașat sau numit din Biblioteca]`. |
+| 2026-12-14 | v1.36 | Lotul avea sursele doar ca text liber, deci aplicația nu putea lega lexicul de capitol, iar condiția „capitol trecut = și lotul închis la ultima treaptă” (Nucleu v1.33 §1, Tyto v1.36 §6) nu se putea calcula (verificarea 352). | §6: `apis.py lot` primește și `--sursa [id] --pagini [de-la]` (acoperirea structurată, sarcina 356); `--surse` rămâne descrierea. |
 
 ## Corvus
 
