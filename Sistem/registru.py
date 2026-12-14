@@ -28,6 +28,12 @@ Comenzi (rulate din folderul Cognito: python3 Sistem/registru.py …):
   explicatii lipsa                       grilele verificate fără explicație
   acoperire [--profil ID]                pe secțiuni: cerințele citite, testate și confirmate, pe ranguri
   citiri     lista [--sectiune ID]       cerințele marcate „Am citit” (cu secțiunea, și subsecțiunile ei), cu data
+             marcheaza --sursa ID (--sectiune ID | --pagini DE-LA) [--data AAAA-LL-ZZTHH:MM:SS] [--motiv "…"]
+                                         marchează „Am citit” cerințele neexcluse ale sursei din secțiune (și
+                                         subsecțiunile ei) sau cu pagina în interval; cele deja citite își păstrează
+                                         data; tipărește marcate, deja citite și, pe secțiune, câte au rămas necitite.
+                                         Ca în aplicație, marcarea nu scrie în `modificari` (nu există formă veche);
+                                         motivul doar se afișează
              anuleaza ID [ID …] [--motiv "…"] · anuleaza --sectiune ID [--motiv "…"]
                                          scoate marcajul „Am citit”: rândul din `citiri` trece în `modificari`
                                          (tabel „citiri”, cu data veche); o cerință necitită oprește tot
@@ -1185,6 +1191,82 @@ def citiri_din(con, sectiune=None):
         + " ORDER BY s.sursa, s.pagina_de, s.ordine, c.pagina, c.ordine, c.id", (sectiune,) if sectiune else ())]
 
 
+DATA_CITIRE_RE = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d$")
+
+
+def interval_pagini(text):
+    """„DE-LA” (sau o singură pagină) → (de, la); intervalul invers e o eroare."""
+    m = re.fullmatch(r"\s*(\d+)\s*(?:[-–]\s*(\d+)\s*)?", str(text or ""))
+    if not m:
+        raise Eroare(f"--pagini cere DE-LA (ex.: 12-18), nu {json.dumps(text, ensure_ascii=False)}.")
+    de, la = int(m.group(1)), int(m.group(2) or m.group(1))
+    if de > la:
+        raise Eroare(f"Interval de pagini invers: {de}-{la}.")
+    return de, la
+
+
+def data_citire(data):
+    """Data citirii, AAAA-LL-ZZTHH:MM:SS (ca în aplicație); implicit acum."""
+    if data is None:
+        return acum()
+    try:
+        ok = bool(DATA_CITIRE_RE.match(data)) and _dt.datetime.fromisoformat(data) is not None
+    except ValueError:
+        ok = False
+    if not ok:
+        raise Eroare(f"--data cere AAAA-LL-ZZTHH:MM:SS, nu {json.dumps(data, ensure_ascii=False)}.")
+    return data
+
+
+def cerinte_de_marcat(con, sursa, sectiune=None, pagini=None):
+    """Cerințele neexcluse ale sursei: din secțiune (cu subsecțiunile ei, ca în aplicație) sau cu pagina în interval."""
+    if not sursa or not exista(con, "surse", sursa):
+        raise Eroare(f"Sursa {sursa} nu există.")
+    if (sectiune is None) == (pagini is None):
+        raise Eroare("citiri marcheaza cere fie --sectiune ID, fie --pagini DE-LA.")
+    sql = ("SELECT c.id, c.sectiune FROM cerinte c JOIN sectiuni s ON s.id = c.sectiune"
+           " WHERE s.sursa = ? AND c.exclusa IS NULL")
+    if sectiune is not None:
+        r = con.execute("SELECT sursa FROM sectiuni WHERE id = ?", (sectiune,)).fetchone()
+        if not r:
+            raise Eroare(f"Secțiunea {sectiune} nu există.")
+        if r[0] != sursa:
+            raise Eroare(f"Secțiunea {sectiune} e din sursa {r[0]}, nu din {sursa}.")
+        sql += " AND c.sectiune IN (SELECT sectiune FROM sectiuni_stramosi WHERE stramos = ?)"
+        param = (sursa, sectiune)
+        unde = f"secțiunea {sectiune}"
+    else:
+        de, la = pagini
+        sql += " AND c.pagina BETWEEN ? AND ?"
+        param = (sursa, de, la)
+        unde = f"paginile {de}-{la} din {sursa}"
+    rs = [rand_dict(r) for r in con.execute(sql + " ORDER BY s.pagina_de, s.ordine, c.pagina, c.ordine, c.id", param)]
+    if not rs:
+        raise Eroare(f"Nicio cerință (neexclusă) în {unde}. Nu am marcat nimic.")
+    return rs
+
+
+def necitite_pe_sectiuni(con, sectiuni):
+    """Pe fiecare secțiune (cu subsecțiunile ei): câte cerințe neexcluse sunt și câte au rămas necitite."""
+    out = []
+    for s in sectiuni:
+        r = con.execute(
+            "SELECT COUNT(*), SUM(ci.cerinta IS NULL) FROM cerinte c LEFT JOIN citiri ci ON ci.cerinta = c.id"
+            " WHERE c.exclusa IS NULL AND c.sectiune IN (SELECT sectiune FROM sectiuni_stramosi WHERE stramos = ?)",
+            (s,)).fetchone()
+        t = con.execute("SELECT titlu FROM sectiuni WHERE id = ?", (s,)).fetchone()
+        out.append({"sectiune": s, "titlu": t[0] if t else "", "cerinte": r[0], "necitite": r[1] or 0})
+    return out
+
+
+def marcheaza_citiri(con, cerinte, data):
+    """Marcajul „Am citit” pe cerințele date; o citire veche rămâne cu data ei. Întoarce (noi, deja)."""
+    noi = 0
+    for c in cerinte:
+        noi += con.execute("INSERT OR IGNORE INTO citiri (cerinta, data) VALUES (?, ?)", (c, data)).rowcount
+    return noi, len(cerinte) - noi
+
+
 def anuleaza_citiri(con, cerinte, motiv=None):
     """Scoate marcajul „Am citit” al cerințelor date; fiecare rând trece întâi în `modificari`. Tot sau nimic."""
     cerinte = list(dict.fromkeys(cerinte))
@@ -1352,6 +1434,8 @@ def main(argv=None):
     ap.add_argument("--de")
     ap.add_argument("--motiv")
     ap.add_argument("--nota")
+    ap.add_argument("--pagini", help="DE-LA, pentru citiri marcheaza")
+    ap.add_argument("--data", help="AAAA-LL-ZZTHH:MM:SS, pentru citiri marcheaza (implicit: acum)")
     ap.add_argument("--amprenta", help="versiunea așteptată pentru item verifica sau item corecteaza")
     a = ap.parse_args(argv)
     dosar = dosar_cognito(a.dosar)
@@ -1436,7 +1520,28 @@ def main(argv=None):
                 print(f"anulat: {r['cerinta']} (citită la {r['data']})")
             print(f"OK: {len(anulate)} {'citire anulată' if len(anulate) == 1 else 'citiri anulate'} (forma veche în modificari).")
             return
-        raise Eroare("citiri lista|anuleaza")
+        if act == "marcheaza":
+            if rest:
+                raise Eroare('citiri marcheaza --sursa ID (--sectiune ID | --pagini DE-LA) [--data …] [--motiv "…"]')
+            pagini = interval_pagini(a.pagini) if a.pagini is not None else None
+            data = data_citire(a.data)
+            con = deschide(dosar)
+            cer = cerinte_de_marcat(con, a.sursa, a.sectiune, pagini)
+            deja = sum(1 for c in cer if con.execute("SELECT 1 FROM citiri WHERE cerinta = ?", (c["id"],)).fetchone())
+            noi = 0
+            if deja < len(cer):   # o rulare fără nimic nou nu scrie și nu face copie
+                with Scriere(dosar) as con:
+                    cer = cerinte_de_marcat(con, a.sursa, a.sectiune, pagini)
+                    noi, deja = marcheaza_citiri(con, [c["id"] for c in cer], data)
+                con = deschide(dosar)
+            sectiuni = [a.sectiune] if a.sectiune else list(dict.fromkeys(c["sectiune"] for c in cer))
+            for r in necitite_pe_sectiuni(con, sectiuni):
+                print(f"{r['sectiune']} ({r['titlu']}): {r['cerinte'] - r['necitite']} din {r['cerinte']} citite, "
+                      f"{r['necitite']} {'necitită' if r['necitite'] == 1 else 'necitite'}")
+            print(f"OK: {noi} {'cerință marcată' if noi == 1 else 'cerințe marcate'} citite la {data}"
+                  f"{f' ({a.motiv})' if a.motiv and noi else ''}; {deja} erau deja citite (cu data veche).")
+            return
+        raise Eroare("citiri lista|marcheaza|anuleaza")
     if cmd == "text":
         if act == "adauga":
             if not rest:
