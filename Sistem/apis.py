@@ -9,9 +9,16 @@ Apis îl citește înainte de un lot nou, ca să nu repete ce există. Aplicați
 
 Comenzi:
   format                         șablonul JSON pentru `adauga`
-  lot "MATERIE" [--surse S] [--presupune P]
-                                 deschide lotul nou al materiei (următorul număr); `adauga` scrie în el
-  lot "MATERIE" --reface         golește ultimul lot al materiei, ca să fie scris din nou
+  lot "MATERIE" --sursa ID --pagini DE-LA [--sursa ID --pagini DE-LA …] [--surse S] [--presupune P]
+                                 deschide lotul nou al materiei (următorul număr); `adauga` scrie în el.
+                                 --sursa = id-ul din `surse` (cognito.db, `registru.py sursa lista`),
+                                 --pagini = paginile tipărite (51-57; 51 = o pagină): acoperirea lotului;
+                                 --surse = descrierea în cuvinte
+  lot "MATERIE" --reface [--sursa ID --pagini DE-LA …]
+                                 golește ultimul lot al materiei, ca să fie scris din nou (acoperirea rămâne,
+                                 dacă nu dai alta)
+  lot "MATERIE" --nr N --sursa ID --pagini DE-LA [--surse S]
+                                 pune sau înlocuiește acoperirea lotului N, fără să-i atingă elementele
   adauga FIȘIER.json [--doar-verifica]
                                  verifică o bucată (elementele în ordinea de citire) și o pune la sfârșitul
                                  ultimului lot al materiei
@@ -903,9 +910,111 @@ def cmd_verifica(dosar, args):
     print(f"{len(erori)} probleme." if erori else "Glosele trec controlul.")
 
 
+EXEMPLU_LOT = 'apis.py lot "Genetică medicală" --surse "Pașcanu 2005, cap. V" --sursa pascanu2005 --pagini 51-57'
+
+
+def citeste_surse(dosar):
+    """Sursele din cognito.db: id → (autor, an). None dacă baza lipsește sau nu se poate citi."""
+    if not (Path(dosar) / "Sistem" / "cognito.db").is_file():
+        return None
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import registru
+    try:
+        con = registru.deschide(Path(dosar), doar_citire=True)
+        try:
+            return {r[0]: (r[1], r[2]) for r in con.execute("SELECT id, autor, an FROM surse")}
+        finally:
+            con.close()
+    except (registru.Eroare, registru.sqlite3.Error):
+        return None
+
+
+def interval_pagini(text):
+    m = re.fullmatch(r"\s*(\d+)\s*(?:[-–—]\s*(\d+)\s*)?", text or "")
+    if not m:
+        sys.exit(f"EROARE: --pagini „{text}” nu e un interval de pagini tipărite (ex.: 51-57, sau 51 pentru o pagină).")
+    de, la = int(m.group(1)), int(m.group(2) or m.group(1))
+    if de < 1 or la < de:
+        sys.exit(f"EROARE: --pagini „{text}”: prima pagină trebuie să fie cel puțin 1 și cel mult ultima.")
+    return de, la
+
+
+def acoperire_din(dosar, surse_id, pagini):
+    """Perechile --sursa/--pagini → lista `acoperire`, verificată față de `surse` din cognito.db. [] dacă nu s-a dat nimic."""
+    surse_id, pagini = surse_id or [], pagini or []
+    if len(surse_id) != len(pagini):
+        sys.exit(f"EROARE: fiecare --sursa vrea --pagini după ea ({len(surse_id)} surse, {len(pagini)} intervale). "
+                 f"Ex.: {EXEMPLU_LOT}")
+    if not surse_id:
+        return []
+    cunoscute = citeste_surse(dosar)
+    if cunoscute is None:
+        sys.exit("EROARE: nu pot citi sursele din Sistem/cognito.db, deci nu pot verifica --sursa. Nu am schimbat nimic.")
+    rez = []
+    for s, p in zip(surse_id, pagini):
+        s = s.strip()
+        if s not in cunoscute:
+            sys.exit(f"EROARE: sursa „{s}” nu e în registru (cognito.db). Sursele: {', '.join(sorted(cunoscute)) or '(niciuna)'} "
+                     "(`registru.py sursa lista`). Nu am schimbat nimic.")
+        de, la = interval_pagini(p)
+        rez.append({"sursa": s, "pagina_de": de, "pagina_la": la})
+    return rez
+
+
+def text_acoperire(acoperire, surse=None):
+    """„Pașcanu 2005, p. 51–57; …” (autorul = numele primului autor; fără cognito.db, id-ul sursei)."""
+    bucati, ordine = {}, []
+    for a in acoperire or []:
+        s = a.get("sursa")
+        if s not in bucati:
+            bucati[s] = []
+            ordine.append(s)
+        de, la = a.get("pagina_de"), a.get("pagina_la")
+        bucati[s].append(f"{de}" if de == la or la is None else f"{de}–{la}")
+    parti = []
+    for s in ordine:
+        nume = s
+        if surse and s in surse:
+            autor, an = surse[s]
+            primul = (autor or "").split(",")[0].strip().split()
+            nume = " ".join(x for x in ((primul[-1] if primul else s), str(an) if an else "") if x)
+        parti.append(f"{nume}, p. {', '.join(bucati[s])}")
+    return "; ".join(parti)
+
+
 def cmd_lot(dosar, args):
-    lot_nou(citeste_registru(dosar), args.materie, args.surse, args.presupune,
-            refacere=dosar if args.reface else None, salveaza=lambda reg: scrie_registru(dosar, reg))
+    acoperire = acoperire_din(dosar, args.sursa, args.pagini)
+    reg = citeste_registru(dosar)
+    salveaza = lambda r: scrie_registru(dosar, r)
+    if args.nr is not None:
+        if args.reface or args.presupune:
+            sys.exit("EROARE: --nr schimbă doar acoperirea (și descrierea --surse) unui lot existent; "
+                     "nu merge cu --reface sau --presupune.")
+        return acopera_lot(reg, args.materie, args.nr, acoperire, args.surse, salveaza=salveaza)
+    lot_nou(reg, args.materie, args.surse, args.presupune, acoperire=acoperire, cere_acoperire=True,
+            refacere=dosar if args.reface else None, salveaza=salveaza)
+
+
+def acopera_lot(reg, materie, nr, acoperire, surse=None, *, salveaza=None):
+    """Pune sau înlocuiește acoperirea lotului `nr` al materiei; elementele lui rămân neatinse."""
+    if not acoperire:
+        sys.exit(f"EROARE: --nr cere cel puțin o pereche --sursa ID --pagini DE-LA. "
+                 f'Ex.: apis.py lot "{materie}" --nr {nr} --sursa pascanu2005 --pagini 51-57')
+    exist = potriveste_materie(reg, materie.strip())
+    if not exist or norm(exist) != norm(materie):
+        sys.exit(f"EROARE: materia „{materie}” nu e în registru" + (f" (numele exact e „{exist}”)." if exist else "."))
+    lot = reg.get("loturi", {}).get(lot_id(exist, nr))
+    if not lot:
+        sys.exit(f"EROARE: materia „{exist}” n-are lotul {nr}.")
+    vechi = lot.get("acoperire")
+    lot["acoperire"] = acoperire
+    if surse:
+        lot["surse"] = surse.strip()
+    if salveaza is not None:
+        salveaza(reg)
+    print(f"Lotul {nr} al materiei „{exist}”: acoperirea {'înlocuită' if vechi else 'pusă'} "
+          f"({len(acoperire)} {'interval' if len(acoperire) == 1 else 'intervale'}); elementele au rămas neatinse.")
+    return lot
 
 
 def referinte_externe(dosar, ids):
@@ -934,7 +1043,9 @@ def referinte_externe(dosar, ids):
     return rez
 
 
-def lot_nou(reg, materie, surse, presupune, *, refacere=None, salveaza=None):
+def lot_nou(reg, materie, surse, presupune, *, acoperire=None, cere_acoperire=False, refacere=None, salveaza=None):
+    """Deschide lotul nou (sau reia ultimul, gol) ori, cu `refacere`, golește ultimul lot. `acoperire` = lista
+    {"sursa", "pagina_de", "pagina_la"}; cu `cere_acoperire` (comanda `lot`), un lot nou fără ea e refuzat."""
     reg.setdefault("loturi", {})
     materie = materie.strip()
     if gol(materie):
@@ -970,6 +1081,8 @@ def lot_nou(reg, materie, surse, presupune, *, refacere=None, salveaza=None):
         lex = (citeste_lex(refacere).get("elemente") or {})
         exersate = [e["element"] for e in scoase if any(k == e["id"] or k.endswith(":" + e["id"]) for k in lex)]
         reg["elemente"] = ramase
+        if acoperire:
+            cur["acoperire"] = acoperire
         if surse:
             cur["surse"] = surse.strip()
         if presupune:
@@ -981,7 +1094,13 @@ def lot_nou(reg, materie, surse, presupune, *, refacere=None, salveaza=None):
             print(f"avertisment: {len(exersate)} elemente exersate în Tyto au ieșit: {', '.join(exersate)}. Dacă revin, "
                   f"păstrează-le exact numele vechi: progresul lor rămâne în harta lexicului și se leagă din nou.")
         return
-    if cur and not any(in_lot(e, lot_id(materie, cur["nr"])) for e in reg["elemente"]):
+    reia = cur and not any(in_lot(e, lot_id(materie, cur["nr"])) for e in reg["elemente"])
+    if cere_acoperire and not acoperire and not (reia and cur.get("acoperire")):
+        sys.exit("EROARE: lotul nou cere acoperirea: cel puțin o pereche --sursa ID --pagini DE-LA (Apis §6), "
+                 f"ca aplicația să-l lege de capitol. Ex.: {EXEMPLU_LOT}")
+    if reia:
+        if acoperire:
+            cur["acoperire"] = acoperire
         if surse:
             cur["surse"] = surse.strip()
         if presupune:
@@ -994,7 +1113,8 @@ def lot_nou(reg, materie, surse, presupune, *, refacere=None, salveaza=None):
     if not exist:
         print(f"avertisment: „{materie}” e o materie nouă în registru; verifică dacă numele e exact cel pe care îl vrea utilizatorul.")
     lot = {"materie": materie, "nr": nr, "data": _dt.date.today().isoformat(), "creat": acum,
-                                          "surse": (surse or "").strip(), "presupune": (presupune or "").strip()}
+                                          "surse": (surse or "").strip(), "presupune": (presupune or "").strip(),
+           **({"acoperire": acoperire} if acoperire else {})}
     reg["loturi"][lot_id(materie, nr)] = lot
     if salveaza is not None:
         salveaza(reg)
@@ -1005,6 +1125,7 @@ def lot_nou(reg, materie, surse, presupune, *, refacere=None, salveaza=None):
 def cmd_loturi(dosar, args):
     reg = citeste_registru(dosar)
     st = stare_loturi(reg, citeste_lex(dosar))
+    surse = citeste_surse(dosar) if any(v.get("acoperire") for v in reg.get("loturi", {}).values()) else None
     lot = reg.get("loturi", {})
     if not lot:
         print("(niciun lot)")
@@ -1022,7 +1143,8 @@ def cmd_loturi(dosar, args):
             noi = sum(1 for e in reg["elemente"] if e.get("lot") == L)
             compl = sum(1 for e in reg["elemente"] if any(a.get("lot") == L for a in e.get("aparitii", [])))
             print(f"  lotul {v['nr']} ({v.get('data', '-')}) — {st.get(L, '?')} — {noi} elemente noi"
-                  + (f", {compl} {'completare' if compl == 1 else 'completări'}" if compl else "") + (f" — {v['surse']}" if v.get("surse") else ""))
+                  + (f", {compl} {'completare' if compl == 1 else 'completări'}" if compl else "") + (f" — {text_acoperire(v['acoperire'], surse)}" if v.get("acoperire") else "")
+                  + (f" — {v['surse']}" if v.get("surse") else ""))
 
 
 def _cu_categorie(reg, materie=None):
@@ -1143,6 +1265,9 @@ def main():
     lt.add_argument("--surse")
     lt.add_argument("--presupune")
     lt.add_argument("--reface", action="store_true")
+    lt.add_argument("--sursa", action="append", metavar="ID", help="id-ul sursei din cognito.db (se poate repeta)")
+    lt.add_argument("--pagini", action="append", metavar="DE-LA", help="paginile tipărite ale sursei de dinainte (51-57)")
+    lt.add_argument("--nr", type=int, help="lotul existent căruia îi pui acoperirea")
     a = sub.add_parser("adauga")
     a.add_argument("fisier")
     a.add_argument("--doar-verifica", action="store_true")
