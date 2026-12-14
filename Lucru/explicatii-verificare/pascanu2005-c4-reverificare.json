@@ -1,0 +1,113 @@
+[
+  {
+    "id": "pascanu2005:c4:g003",
+    "trece": true,
+    "pica": [],
+    "motiv": "P. 41: pierderea, câștigul sau rearanjarea unui segment sunt anomalii structurale. Schimbarea numărului de cromozomi întregi este genomială."
+  },
+  {
+    "id": "pascanu2005:c4:g009",
+    "trece": false,
+    "pica": [
+      5
+    ],
+    "motiv": "Pp. 41–42: formulele 2n−1, 2n+1, 2n+2, 2n+3 și 4n sunt corecte. Regula că terminația „-ploidie” privește seturi întregi este greșită: aneuploidia privește cromozomi individuali. Distincția cerută este între tetrasomie și tetraploidie."
+  },
+  {
+    "id": "pascanu2005:c4:g011",
+    "trece": true,
+    "pica": [],
+    "motiv": "P. 42: nondisjuncția cromozomială este atribuită meiozei I, cea cromatidiană meiozei II, iar întârzierea anafazică poate apărea în ambele."
+  },
+  {
+    "id": "pascanu2005:c4:g013",
+    "trece": true,
+    "pica": [],
+    "motiv": "P. 42: sunt corecte procentele și numitorii. La monosomia X, originea paternă desemnează originea gametului fără cromozom sexual, iar procentul de aproape 75% se referă la meioza I în trisomia 21."
+  },
+  {
+    "id": "pascanu2005:c4:g015",
+    "trece": false,
+    "pica": [
+      5
+    ],
+    "motiv": "Pp. 41–42: XXX este o trisomie gonozomială și tetrasomia se deosebește corect de tetraploidie. Regula generală că „-ploidie” privește seturi întregi denumește greșit clasa aneuploidiilor, care cuprinde tocmai anomaliile discutate."
+  },
+  {
+    "id": "pascanu2005:c4:g022",
+    "trece": true,
+    "pica": [],
+    "motiv": "P. 43: 92% pentru forma liberă, 3% pentru mozaic și 5% pentru translocație, în ordinea grilei. Denumirile celor trei forme corespund paginii."
+  },
+  {
+    "id": "pascanu2005:c4:g023",
+    "trece": false,
+    "pica": [
+      1,
+      5
+    ],
+    "motiv": "Pp. 42–43: „+21” identifică forma liberă în formulele de 47 din grilă, dar singur nu exclude translocația și apare chiar în formula cu „rob” dată ulterior în explicație. Afirmația că după o eroare meiotică nu poate apărea o linie normală omite corecția postzigotică descrisă la p. 42."
+  },
+  {
+    "id": "pascanu2005:c4:g024",
+    "trece": true,
+    "pica": [],
+    "motiv": "P. 43: translocația robertsoniană poate da 46 de cromozomi cu trei copii ale brațului 21q. Explicația deosebește corect doza de 21q a persoanei afectate de cea a purtătorului echilibrat."
+  },
+  {
+    "id": "pascanu2005:c4:g026",
+    "trece": false,
+    "pica": [
+      1
+    ],
+    "motiv": "Pp. 43–44: vârsta maternă avansată este un factor de risc pentru non-segregare. Formularea finală că vârsta „explică nondisjuncția” transformă asocierea în explicație cauzală, iar pagina prezintă mecanismele drept ipoteze."
+  },
+  {
+    "id": "pascanu2005:c4:g030",
+    "trece": true,
+    "pica": [],
+    "motiv": "P. 45: sunt corecte asocierile cardiace și digestive, inclusiv canalul atrioventricular comun și boala Hirschsprung. Profilul reproductiv redă corect sensul din carte pentru fiecare sex."
+  },
+  {
+    "id": "pascanu2005:c4:g031",
+    "trece": true,
+    "pica": [],
+    "motiv": "P. 45: statura mică și predispoziția la obezitate țin de dezvoltarea somatică, afecțiunile tiroidiene apar la predispoziții, iar infecțiile, leucemia la copil și Alzheimer la adult apar la prognostic."
+  },
+  {
+    "id": "pascanu2005:c4:g040",
+    "trece": true,
+    "pica": [],
+    "motiv": "Pp. 44, 47 și 49: polidactilia postaxială și holoprozencefalia sunt numite corect și orientează spre Patau. Semnele folosite pentru comparația cu Down și Edwards apar în descrierile respective."
+  },
+  {
+    "id": "pascanu2005:c4:g041",
+    "trece": true,
+    "pica": [],
+    "motiv": "Pp. 47 și 49: colobomul irian, defectele scalpului, displazia chistică renală și pancreatică și semnele extremităților corespund descrierii Patau. Hipoplazia sternală și dolicocefalia cu occiput proeminent apar la Edwards."
+  },
+  {
+    "id": "pascanu2005:c4:g044",
+    "trece": true,
+    "pica": [],
+    "motiv": "P. 48: pragul sub 1%, valoarea de aproximativ 10% și cea de 100% sunt atribuite corect, respectiv, trisomiei libere, translocației cu un acrocentric neomolog și translocației t(13;13)."
+  },
+  {
+    "id": "pascanu2005:c4:g047",
+    "trece": true,
+    "pica": [],
+    "motiv": "Pp. 43, 47 și 49: intervalul Edwards este 1/3000–1/8000 la nou-născuții vii. Intervalele Patau și Down sunt atribuite corect."
+  },
+  {
+    "id": "pascanu2005:c4:g052",
+    "trece": true,
+    "pica": [],
+    "motiv": "Pp. 44 și 49: microretrognatismul, urechile de faun, microftalmia și ptoza congenitală corespund descrierii Edwards. Macroglosia și petele Brushfield apar în descrierea Down."
+  },
+  {
+    "id": "pascanu2005:c4:g053",
+    "trece": true,
+    "pica": [],
+    "motiv": "Pp. 49–50: 5–10% este supraviețuirea până la un an în rândul copiilor afectați, cu întârziere psihomotorie severă la supraviețuitori. Cei 95% se referă la pierderile spontane dintre produșii de concepție afectați."
+  }
+]
