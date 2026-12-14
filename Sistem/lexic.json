@@ -86,9 +86,9 @@
   "fl:t:g1": {
    "element": "G1",
    "treapta": 3,
-   "stapanit": "2026-12-09T19:23:53",
+   "stapanit": "2026-12-14T19:01:44",
    "greseli_t3": 0,
-   "ultima": "2026-12-09T19:23:53"
+   "ultima": "2026-12-14T19:01:44"
   },
   "p:hepat-": {
    "element": "hepat-",
@@ -463,9 +463,9 @@
   "fl:t:g0": {
    "element": "G0",
    "treapta": 3,
-   "stapanit": "2026-12-09T19:05:27",
-   "greseli_t3": 0,
-   "ultima": "2026-12-09T19:05:27"
+   "stapanit": "2026-12-14T19:02:03",
+   "greseli_t3": 2,
+   "ultima": "2026-12-14T19:02:03"
   },
   "p:auto-": {
    "element": "auto-",
@@ -497,15 +497,15 @@
   },
   "t:g0": {
    "element": "G0",
-   "glosa_neclara": "2026-12-09T03:55:18",
+   "glosa_neclara": "2026-12-14T16:16:08",
    "raspuns_neclar": "g0",
    "verdict_neclar": "corect",
    "treapta_neclar": 2,
-   "motiv_neclar": "Apare raspunsul.",
+   "motiv_neclar": null,
    "neclar_rezolvat": null,
-   "treapta": 2,
+   "treapta": 3,
    "stapanit": null,
-   "ultima": "2026-12-09T19:35:03"
+   "ultima": "2026-12-14T16:16:03"
   },
   "p:junct-": {
    "element": "junct-",
@@ -745,8 +745,8 @@
   "fl:t:sce": {
    "element": "SCE",
    "treapta": 3,
-   "stapanit": "2026-12-09T19:17:58",
-   "ultima": "2026-12-09T19:17:58"
+   "stapanit": "2026-12-14T19:01:46",
+   "ultima": "2026-12-14T19:01:46"
   },
   "p:izo-": {
    "element": "izo-",
@@ -798,9 +798,9 @@
   },
   "t:idiograma": {
    "element": "idiogramă",
-   "treapta": 2,
+   "treapta": 3,
    "stapanit": null,
-   "ultima": "2026-12-09T19:25:12"
+   "ultima": "2026-12-14T16:15:50"
   },
   "t:homogametic": {
    "element": "homogametic",
@@ -896,9 +896,9 @@
   },
   "t:sce": {
    "element": "SCE",
-   "treapta": 2,
+   "treapta": 3,
    "stapanit": null,
-   "ultima": "2026-12-09T19:30:18"
+   "ultima": "2026-12-14T16:15:29"
   },
   "t:endomitoza": {
    "element": "endomitoză",
@@ -974,9 +974,9 @@
   },
   "t:meioza": {
    "element": "meioză",
-   "treapta": 2,
+   "treapta": 3,
    "stapanit": null,
-   "ultima": "2026-12-09T22:57:19"
+   "ultima": "2026-12-14T16:15:42"
   },
   "p:tahi-": {
    "element": "tahi-",
@@ -1153,6 +1153,18 @@
    "treapta": 1,
    "stapanit": null,
    "ultima": "2026-12-13T14:09:20"
+  },
+  "t:anafaza": {
+   "element": "anafază",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-14T16:15:25"
+  },
+  "t:zigoten": {
+   "element": "zigoten",
+   "treapta": 2,
+   "stapanit": null,
+   "ultima": "2026-12-14T16:15:56"
   }
  },
  "istoric": [
@@ -2118,6 +2130,114 @@
     }
    ],
    "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-14T16:15:09",
+   "cheie": "aplicatie-ce05b883-c230-4be6-9c99-62a49a309245",
+   "mod_lexic": "piese",
+   "materie": "",
+   "intindere": "Tot dicționarul · Pașcanu 2005 (LP) · cap. I · Ereditatea la nivel celular – citogenetica umană",
+   "random": true,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 3,
+   "t3_corecte": 3,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-14T19:01:46",
+   "cheie": "aplicatie-2dfac36b-e4cf-4af6-a97d-ad85a29004af",
+   "mod_lexic": "piese",
+   "materie": "",
+   "intindere": "Tot dicționarul · Pașcanu 2005 (LP) · cap. I · Ereditatea la nivel celular – citogenetica umană",
+   "random": true,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 3,
+   "t3_corecte": 2,
+   "t3_gresiti": [
+    "G0"
+   ],
+   "greseli": [
+    {
+     "element": "G0",
+     "treapta": 3,
+     "tip": "scriere",
+     "raspuns": "gap0"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-14T19:01:49",
+   "cheie": "aplicatie-df14c586-801c-449f-be14-890139c5fcf9",
+   "mod_lexic": "piese",
+   "materie": "",
+   "intindere": "Tot dicționarul · Pașcanu 2005 (LP) · cap. I · Ereditatea la nivel celular – citogenetica umană",
+   "random": true,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 0,
+   "t3_corecte": 0,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-14T19:01:52",
+   "cheie": "aplicatie-0015550e-742d-4781-b737-3092c6395525",
+   "mod_lexic": "piese",
+   "materie": "",
+   "intindere": "Tot dicționarul · Pașcanu 2005 (LP) · cap. I · Ereditatea la nivel celular – citogenetica umană",
+   "random": true,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 1,
+   "t3_corecte": 0,
+   "t3_gresiti": [
+    "G0"
+   ],
+   "greseli": [
+    {
+     "element": "G0",
+     "treapta": 3,
+     "tip": "scriere",
+     "raspuns": "go"
+    }
+   ],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-14T19:01:59",
+   "cheie": "aplicatie-73acbe72-5c78-412f-8b28-2af24910aa88",
+   "mod_lexic": "piese",
+   "materie": "",
+   "intindere": "Tot dicționarul · Pașcanu 2005 (LP) · cap. I · Ereditatea la nivel celular – citogenetica umană",
+   "random": true,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 0,
+   "t3_corecte": 0,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
+  },
+  {
+   "moment": "2026-12-14T19:02:04",
+   "cheie": "aplicatie-42c46126-f717-4efe-8f76-1e7bb630468a",
+   "mod_lexic": "piese",
+   "materie": "",
+   "intindere": "Tot dicționarul · Pașcanu 2005 (LP) · cap. I · Ereditatea la nivel celular – citogenetica umană",
+   "random": true,
+   "sursa": "aplicatie",
+   "reluare": false,
+   "t3_total": 1,
+   "t3_corecte": 1,
+   "t3_gresiti": [],
+   "greseli": [],
+   "acceptate_cu_greseala_de_tastare": []
   }
  ],
  "loturi_inchise": {},
@@ -2129,444 +2249,244 @@
   },
   "locuri_loturi": {
    "Farmacologie#1": "p:-izare",
-   "Genetică medicală#2": "t:testul micronucleilor"
+   "Genetică medicală#2": "t:testul micronucleilor",
+   "Genetică medicală#1": "t:zigoten"
   },
   "runda": {
-   "id": "08c0c3c5-fa24-4233-a948-cf2869f61f69",
+   "id": "be9256c4-d153-475d-b8d7-503c78c29dfb",
    "test": {
     "scope": {
      "k": "tot"
     },
-    "mod": "liste"
+    "mod": "nume"
    },
-   "numar": 7,
-   "i": 3,
-   "raspunsuri": {
-    "0": {
-     "res": {
-      "ok": false
-     },
-     "raw": "",
-     "alegere": 2
-    },
-    "1": {
-     "res": {
-      "ok": false
-     },
-     "raw": "",
-     "alegere": 3
-    },
-    "2": {
-     "res": {
-      "ok": false
-     },
-     "raw": "",
-     "alegere": 0
-    }
-   },
+   "numar": 26,
+   "i": 0,
+   "raspunsuri": {},
    "itemi": [
     {
-     "key": "date:gen-pascanu-c3-13b-03",
-     "id": "gen-pascanu-c3-13b-03",
+     "key": "date:gen-lp12-9-06",
+     "id": "gen-lp12-9-06",
      "d": {
-      "id": "gen-pascanu-c3-13b-03",
-      "modul": "13b",
-      "tip": "lista",
-      "intrebare": "Cei doi coloranți menționați pentru marcajul R",
-      "raspuns": "Giemsa, acridin orange",
+      "id": "gen-lp12-9-06",
+      "modul": "9",
+      "titlu_modul": "Meioza I (metafaza–telofaza) și meioza II",
+      "tip": "nume",
+      "intrebare": "Tipul de diviziune al meiozei II",
+      "raspuns": "ecuațională",
       "variante": [
-       "Giemsa, quinacrină",
-       "acridin orange, nitrat de argint",
-       "quinacrină, nitrat de argint"
+       "reducțională",
+       "inegală",
+       "multipolară"
       ],
-      "context": "După denaturare și tratamentul salin, marcajul R folosește Giemsa sau acridin orange.",
-      "leg": "t:marcaj r",
-      "sursa": "Pascanu 2005, p. 34 (PDF 37)",
       "accepta": [
-       "Giemsa, acridină oranj",
-       "soluție Giemsa, acridin orange"
-      ]
+       "ecuationala"
+      ],
+      "context": "Meioza II urmează fără interfază și fără sinteză de ADN; decurge asemănător mitozei, pornind de la o celulă haploidă cu cromozomi bicromatidici; este o diviziune ecuațională.",
+      "leg": "t:diviziune ecuationala"
      },
-     "leg": "t:marcaj r",
+     "leg": "t:diviziune ecuationala",
      "materii": {},
      "module": [
       {
        "materie": "Genetică medicală",
-       "modul": "13b",
-       "titlu": "Marcajul G și marcajul Q"
+       "modul": "9",
+       "titlu": "Meioza I (metafaza–telofaza) și meioza II"
       }
      ],
      "kind": "data",
      "t": 1,
-     "mod": "liste",
+     "mod": "nume",
      "opts": [
       {
-       "txt": "Giemsa, quinacrină"
+       "txt": "multipolară"
       },
       {
-       "txt": "Giemsa, acridin orange",
+       "txt": "reducțională"
+      },
+      {
+       "txt": "ecuațională",
        "right": true
       },
       {
-       "txt": "acridin orange, nitrat de argint"
-      },
-      {
-       "txt": "quinacrină, nitrat de argint"
+       "txt": "inegală"
       }
      ]
     },
     {
-     "key": "date:pascanu2005-c12-d3",
-     "id": "pascanu2005-c12-d3",
+     "key": "date:gen-lp12-9-05",
+     "id": "gen-lp12-9-05",
      "d": {
-      "id": "pascanu2005-c12-d3",
-      "modul": "14",
-      "tip": "lista",
-      "intrebare": "Cum se modifică parametrii triplului test în trisomia 18?",
-      "raspuns": "AFP↓, E3↓, hCG↓",
+      "id": "gen-lp12-9-05",
+      "modul": "9",
+      "titlu_modul": "Meioza I (metafaza–telofaza) și meioza II",
+      "tip": "nume",
+      "intrebare": "Ce lipsește între meioza I și meioza II",
+      "raspuns": "interfaza (sinteza de ADN)",
       "variante": [
-       "AFP↓, E3↓, hCG↑",
-       "AFP↑, E3↑, hCG↑",
-       "AFP↑, E3↓, hCG↓"
+       "profaza",
+       "citokineza",
+       "condensarea cromozomilor"
       ],
-      "leg": "t:sindromul edwards",
-      "context": "Spre deosebire de trisomia 21, în trisomia 18 (sindromul Edwards) toți parametrii triplului test sunt scăzuți.",
-      "sursa": "Pașcanu 2005, p. 149"
-     },
-     "leg": "t:sindromul edwards",
-     "materii": {},
-     "module": [
-      {
-       "materie": "Genetică medicală",
-       "modul": "14",
-       "titlu": "Analiza la microscop; indicațiile și limitele studiului cromozomial"
-      }
-     ],
-     "kind": "data",
-     "t": 1,
-     "mod": "liste",
-     "opts": [
-      {
-       "txt": "AFP↓, E3↓, hCG↓",
-       "right": true
-      },
-      {
-       "txt": "AFP↓, E3↓, hCG↑"
-      },
-      {
-       "txt": "AFP↑, E3↑, hCG↑"
-      },
-      {
-       "txt": "AFP↑, E3↓, hCG↓"
-      }
-     ]
-    },
-    {
-     "key": "date:gen-lp12-13a-11",
-     "id": "gen-lp12-13a-11",
-     "d": {
-      "id": "gen-lp12-13a-11",
-      "modul": "13a",
-      "titlu_modul": "Colorarea Giemsa și generațiile tehnicilor de bandare",
-      "tip": "lista",
-      "intrebare": "Bandările cu benzi pe toată lungimea cromozomului",
-      "raspuns": "G, Q, R",
-      "variante": [
-       "G, Q, C",
-       "C, NOR, G",
-       "Q, R, NOR"
-      ],
-      "context": "Clasificarea tehnicilor de bandare: (a) cu număr mare de benzi pe toată lungimea cromozomilor: G, Q, R; (b) care colorează doar anumite benzi sau regiuni: C (regiunile centromerice), NOR (organizatorii nucleolari ai acrocentricilor, cu nitrat de argint).",
-      "leg": "t:bandare (marcaj)",
-      "sursa": "Pascanu 2005, p. 33 (PDF 36)"
-     },
-     "leg": "t:bandare (marcaj)",
-     "materii": {},
-     "module": [
-      {
-       "materie": "Genetică medicală",
-       "modul": "13a",
-       "titlu": "Colorarea Giemsa și generațiile tehnicilor de bandare"
-      }
-     ],
-     "kind": "data",
-     "t": 1,
-     "mod": "liste",
-     "opts": [
-      {
-       "txt": "G, Q, C"
-      },
-      {
-       "txt": "C, NOR, G"
-      },
-      {
-       "txt": "Q, R, NOR"
-      },
-      {
-       "txt": "G, Q, R",
-       "right": true
-      }
-     ]
-    },
-    {
-     "key": "date:pascanu2005-c12-d23",
-     "id": "pascanu2005-c12-d23",
-     "d": {
-      "id": "pascanu2005-c12-d23",
-      "modul": "48",
-      "tip": "lista",
-      "intrebare": "Care sunt cele cinci categorii calitative ale riscului de recurență în sfatul genetic?",
-      "raspuns": "Total, foarte mare, mare, moderat, mic",
-      "variante": [
-       "Absolut, sever, intermediar, redus, neglijabil",
-       "Major, mediu, minor, nul",
-       "Dominant, recesiv, intermediar, scăzut, absent"
-      ],
-      "leg": "t:risc de recurenta",
-      "context": "Riscul de recurență calculat în sfatul genetic poate fi total, foarte mare, mare, moderat sau mic.",
-      "sursa": "Pașcanu 2005, p. 158"
-     },
-     "leg": "t:risc de recurenta",
-     "materii": {},
-     "module": [
-      {
-       "materie": "Genetică medicală",
-       "modul": "48",
-       "titlu": "Bolile genetice: impactul și clasificarea — memorare"
-      }
-     ],
-     "kind": "data",
-     "t": 1,
-     "mod": "liste",
-     "opts": [
-      {
-       "txt": "Major, mediu, minor, nul"
-      },
-      {
-       "txt": "Total, foarte mare, mare, moderat, mic",
-       "right": true
-      },
-      {
-       "txt": "Absolut, sever, intermediar, redus, neglijabil"
-      },
-      {
-       "txt": "Dominant, recesiv, intermediar, scăzut, absent"
-      }
-     ]
-    },
-    {
-     "key": "date:gen-lp12-11a-02",
-     "id": "gen-lp12-11a-02",
-     "d": {
-      "id": "gen-lp12-11a-02",
-      "modul": "11a",
-      "titlu_modul": "Erorile meiozei",
-      "tip": "lista",
-      "intrebare": "Ce produce crossing over-ul inegal",
-      "raspuns": "deleții, duplicații",
-      "variante": [
-       "inversii, translocații",
-       "deleții, inversii",
-       "duplicații, izocromozomi"
-      ],
-      "context": "Erorile de recombinare și distribuție a materialului genetic în meioză: Crossing over inegal: schimb inegal de material genetic, prin alinierea greșită a omologilor de origine paternă și maternă; pierderea unor secvențe de pe un cromozom și dedublarea lor pe celălalt: deleții, respectiv duplicații.",
-      "leg": "t:crossing over inegal"
-     },
-     "leg": "t:crossing over inegal",
-     "materii": {},
-     "module": [
-      {
-       "materie": "Genetică medicală",
-       "modul": "11a",
-       "titlu": "Erorile meiozei"
-      }
-     ],
-     "kind": "data",
-     "t": 1,
-     "mod": "liste",
-     "opts": [
-      {
-       "txt": "deleții, duplicații",
-       "right": true
-      },
-      {
-       "txt": "duplicații, izocromozomi"
-      },
-      {
-       "txt": "deleții, inversii"
-      },
-      {
-       "txt": "inversii, translocații"
-      }
-     ]
-    },
-    {
-     "key": "date:pascanu2005-c6-data-rob-frecv",
-     "id": "pascanu2005-c6-data-rob-frecv",
-     "d": {
-      "id": "pascanu2005-c6-data-rob-frecv",
-      "modul": "15",
-      "tip": "lista",
-      "intrebare": "Ce pereche este descrisă frecvent în fuziunile robertsoniene fără implicarea cromozomului 21?",
-      "raspuns": "13 și 14",
-      "variante": [
-       "9 și 22",
-       "11 și 22",
-       "14 și 18"
-      ],
-      "leg": "t:translocatie robertsoniana",
-      "context": "Fuziune centrică des întâlnită între doi autozomi acrocentrici, fără implicarea perechii 21.",
-      "sursa": "Pașcanu, Csép și Mureșan (2005), p. 68 (PDF 71)"
-     },
-     "leg": "t:translocatie robertsoniana",
-     "materii": {},
-     "module": [
-      {
-       "materie": "Genetică medicală",
-       "modul": "15",
-       "titlu": "Cariograma, idiograma și cariotipul"
-      }
-     ],
-     "kind": "data",
-     "t": 1,
-     "mod": "liste",
-     "opts": [
-      {
-       "txt": "9 și 22"
-      },
-      {
-       "txt": "13 și 14",
-       "right": true
-      },
-      {
-       "txt": "14 și 18"
-      },
-      {
-       "txt": "11 și 22"
-      }
-     ]
-    },
-    {
-     "key": "date:gen-pascanu-c2-003",
-     "id": "gen-pascanu-c2-003",
-     "d": {
-      "id": "gen-pascanu-c2-003",
-      "modul": "12",
-      "titlu_modul": "Etapele obținerii preparatului cromozomial",
-      "tip": "lista",
-      "intrebare": "Cele trei categorii de probe pentru culturi de lungă durată la Pașcanu",
-      "raspuns": "fibroblaste conjunctive, lichid amniotic, vilozități coriale",
-      "variante": [
-       "limfocite periferice, lichid amniotic, vilozități coriale",
-       "fibroblaste conjunctive, măduvă osoasă, vilozități coriale",
-       "fibroblaste conjunctive, lichid amniotic, sânge periferic"
-      ],
-      "leg": "t:culturi de lunga durata",
-      "context": "Culturile lungi folosesc fibroblaste conjunctive, celule epiteliale fetale din lichidul amniotic sau material din vilozități coriale.",
-      "sursa": "Pascanu 2005, p. 21 (PDF 24)",
       "accepta": [
-       "fibroblaste, lichid amniotic, vilozități coriale"
-      ]
-     },
-     "leg": "t:culturi de lunga durata",
-     "materii": {},
-     "module": [
-      {
-       "materie": "Genetică medicală",
-       "modul": "12",
-       "titlu": "Etapele obținerii preparatului cromozomial"
-      }
-     ],
-     "kind": "data",
-     "t": 1,
-     "mod": "liste",
-     "opts": [
-      {
-       "txt": "fibroblaste conjunctive, măduvă osoasă, vilozități coriale"
-      },
-      {
-       "txt": "fibroblaste conjunctive, lichid amniotic, sânge periferic"
-      },
-      {
-       "txt": "limfocite periferice, lichid amniotic, vilozități coriale"
-      },
-      {
-       "txt": "fibroblaste conjunctive, lichid amniotic, vilozități coriale",
-       "right": true
-      }
-     ]
-    },
-    {
-     "key": "date:gen-pascanu-c3-15-08",
-     "id": "gen-pascanu-c3-15-08",
-     "d": {
-      "id": "gen-pascanu-c3-15-08",
-      "modul": "15",
-      "tip": "lista",
-      "intrebare": "Care sunt cele trei criterii de calitate ale preparatului la exercițiul de microscopie?",
-      "raspuns": "numărul de metafaze, dispersia, claritatea",
-      "variante": [
-       "numărul de metafaze, dimensiunea medie, claritatea",
-       "numărul de lame, dispersia, claritatea",
-       "numărul de metafaze, dispersia, numărul de sateliți"
+       "interfaza",
+       "sinteza de adn"
       ],
-      "context": "Calitatea culturii se apreciază prin numărul de metafaze, dispersia și claritatea cromozomilor.",
-      "leg": "t:metafaza",
-      "sursa": "Pascanu 2005, p. 40 (PDF 43)",
-      "accepta": [
-       "numărul de metafaze, dispersia cromozomilor, claritatea cromozomilor"
-      ]
+      "context": "Meioza II urmează fără interfază și fără sinteză de ADN; decurge asemănător mitozei, pornind de la o celulă haploidă cu cromozomi bicromatidici; este o diviziune ecuațională.",
+      "leg": "t:meioza"
      },
-     "leg": "t:metafaza",
+     "leg": "t:meioza",
      "materii": {},
      "module": [
       {
        "materie": "Genetică medicală",
-       "modul": "15",
-       "titlu": "Cariograma, idiograma și cariotipul"
+       "modul": "9",
+       "titlu": "Meioza I (metafaza–telofaza) și meioza II"
       }
      ],
      "kind": "data",
      "t": 1,
-     "mod": "liste",
+     "mod": "nume",
      "opts": [
       {
-       "txt": "numărul de lame, dispersia, claritatea"
+       "txt": "citokineza"
       },
       {
-       "txt": "numărul de metafaze, dispersia, claritatea",
+       "txt": "interfaza (sinteza de ADN)",
        "right": true
       },
       {
-       "txt": "numărul de metafaze, dimensiunea medie, claritatea"
+       "txt": "condensarea cromozomilor"
       },
       {
-       "txt": "numărul de metafaze, dispersia, numărul de sateliți"
+       "txt": "profaza"
       }
      ]
     },
     {
-     "key": "date:gen-lp12-4-06",
-     "id": "gen-lp12-4-06",
+     "key": "date:gen-pas1-11b-06",
+     "id": "gen-pas1-11b-06",
      "d": {
-      "id": "gen-lp12-4-06",
+      "id": "gen-pas1-11b-06",
+      "modul": "11b",
+      "titlu_modul": "Fecundarea",
+      "tip": "nume",
+      "sursa": "Pascanu 2005, p. 19 (PDF 22); Pascanu 2005, p. 42 (PDF 45)",
+      "intrebare": "Ploidia zigotului format cu un gamet diploid",
+      "raspuns": "triploid (3n)",
+      "variante": [
+       "diploid (2n)",
+       "tetraploid (4n)",
+       "haploid (n)"
+      ],
+      "accepta": [
+       "triploid",
+       "3n"
+      ],
+      "context": "Dispermia (fecundarea unui ovul de doi spermatozoizi) și fecundarea cu un gamet diploid (2n) dau un zigot triploid (3n).",
+      "leg": "t:triploid"
+     },
+     "leg": "t:triploid",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "11b",
+       "titlu": "Fecundarea"
+      }
+     ],
+     "kind": "data",
+     "t": 1,
+     "mod": "nume",
+     "opts": [
+      {
+       "txt": "tetraploid (4n)"
+      },
+      {
+       "txt": "diploid (2n)"
+      },
+      {
+       "txt": "triploid (3n)",
+       "right": true
+      },
+      {
+       "txt": "haploid (n)"
+      }
+     ]
+    },
+    {
+     "key": "date:gen-pas1-11b-11",
+     "id": "gen-pas1-11b-11",
+     "d": {
+      "id": "gen-pas1-11b-11",
+      "modul": "11b",
+      "titlu_modul": "Fecundarea",
+      "tip": "nume",
+      "sursa": "Pascanu 2005, p. 19 (PDF 22)",
+      "intrebare": "Rezultatul izodisomiei globale paterne",
+      "raspuns": "molă hidatiformă completă",
+      "variante": [
+       "teratom ovarian",
+       "molă hidatiformă parțială",
+       "himeră"
+      ],
+      "accepta": [
+       "mola hidatiforma completa"
+      ],
+      "context": "Izodisomia globală: un gamet fără nucleu, fecundat de unul normal, al cărui set se dedublează; maternă → teratom ovarian, fără țesut placentar; paternă → molă hidatiformă completă, fără embrion.",
+      "leg": "t:izodisomie globala"
+     },
+     "leg": "t:izodisomie globala",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "11b",
+       "titlu": "Fecundarea"
+      }
+     ],
+     "kind": "data",
+     "t": 1,
+     "mod": "nume",
+     "opts": [
+      {
+       "txt": "molă hidatiformă completă",
+       "right": true
+      },
+      {
+       "txt": "himeră"
+      },
+      {
+       "txt": "teratom ovarian"
+      },
+      {
+       "txt": "molă hidatiformă parțială"
+      }
+     ]
+    },
+    {
+     "key": "date:gen-pas1-4-12",
+     "id": "gen-pas1-4-12",
+     "d": {
+      "id": "gen-pas1-4-12",
       "modul": "4",
       "titlu_modul": "Ciclul celular: interfaza și SCE",
-      "tip": "lista",
-      "intrebare": "Sindroamele de instabilitate genetică din curs",
-      "raspuns": "sindromul Bloom, ataxia-teleangiectazia",
+      "tip": "nume",
+      "sursa": "Pascanu 2005, p. 13 (PDF 16)",
+      "intrebare": "Exemplul de celule postmitotice din carte",
+      "raspuns": "neuronii",
       "variante": [
-       "sindromul Down, sindromul Bloom",
-       "ataxia-teleangiectazia, sindromul Turner",
-       "sindromul Klinefelter, sindromul Bloom"
+       "hepatocitele",
+       "limfocitele",
+       "celulele stem din măduva osoasă"
       ],
       "accepta": [
-       "Bloom, ataxia-teleangiectazia"
+       "neuroni"
       ],
-      "context": "SCE: normal 1–10; peste 10, periculoase pentru stabilitatea genomică; peste 100, în sindroamele de instabilitate genetică (sindromul Bloom, ataxia-teleangiectazia etc.).",
-      "leg": "t:sindromul bloom"
+      "context": "După diviziune, celula poate rămâne în ciclu, poate ieși temporar (G0, din care reintră sub acțiunea unor factori) sau definitiv (stadiu postmitotic, de exemplu neuronii).",
+      "leg": "t:postmitotic"
      },
-     "leg": "t:sindromul bloom",
+     "leg": "t:postmitotic",
      "materii": {},
      "module": [
       {
@@ -2577,70 +2497,261 @@
      ],
      "kind": "data",
      "t": 1,
-     "mod": "liste",
+     "mod": "nume",
      "opts": [
       {
-       "txt": "sindromul Klinefelter, sindromul Bloom"
+       "txt": "limfocitele"
       },
       {
-       "txt": "sindromul Down, sindromul Bloom"
-      },
-      {
-       "txt": "sindromul Bloom, ataxia-teleangiectazia",
+       "txt": "neuronii",
        "right": true
       },
       {
-       "txt": "ataxia-teleangiectazia, sindromul Turner"
+       "txt": "hepatocitele"
+      },
+      {
+       "txt": "celulele stem din măduva osoasă"
       }
      ]
     },
     {
-     "key": "date:gen-pascanu-c2-056",
-     "id": "gen-pascanu-c2-056",
+     "key": "date:gen-lp12-5a-03",
+     "id": "gen-lp12-5a-03",
      "d": {
-      "id": "gen-pascanu-c2-056",
-      "modul": "14",
-      "titlu_modul": "Analiza la microscop; indicațiile și limitele studiului cromozomial",
-      "tip": "lista",
-      "intrebare": "Perechea obiectivelor puternice pentru examinarea mitozelor la imersie",
-      "raspuns": "90×, 100×",
+      "id": "gen-lp12-5a-03",
+      "modul": "5a",
+      "titlu_modul": "Mitoza: fazele",
+      "tip": "nume",
+      "intrebare": "Câte cromatide are fiecare cromozom în profaza mitozei",
+      "raspuns": "2 (bicromatidic)",
       "variante": [
-       "10×, 20×",
-       "20×, 40×",
-       "40×, 90×"
+       "1 (monocromatidic)",
+       "4",
+       "variabil"
       ],
-      "leg": "t:obiectiv cu imersie",
-      "context": "Sunt enumerate obiectivele puternice de 90× și 100×, la imersie.",
-      "sursa": "Pascanu 2005, p. 26 (PDF 29)",
       "accepta": [
-       "90, 100"
-      ]
+       "2",
+       "doua",
+       "bicromatidic"
+      ],
+      "context": "Profaza: cromozomii aderă de filamentele fusului de diviziune și se condensează (se supraspiralizează) progresiv; setul cromozomial: diploid, 2n = 46, bicromatidic.",
+      "leg": "t:profaza"
      },
-     "leg": "t:obiectiv cu imersie",
+     "leg": "t:profaza",
      "materii": {},
      "module": [
       {
        "materie": "Genetică medicală",
-       "modul": "14",
-       "titlu": "Analiza la microscop; indicațiile și limitele studiului cromozomial"
+       "modul": "5a",
+       "titlu": "Mitoza: fazele"
       }
      ],
      "kind": "data",
      "t": 1,
-     "mod": "liste",
+     "mod": "nume",
      "opts": [
       {
-       "txt": "90×, 100×",
+       "txt": "2 (bicromatidic)",
        "right": true
       },
       {
-       "txt": "40×, 90×"
+       "txt": "1 (monocromatidic)"
       },
       {
-       "txt": "10×, 20×"
+       "txt": "4"
       },
       {
-       "txt": "20×, 40×"
+       "txt": "variabil"
+      }
+     ]
+    },
+    {
+     "key": "date:gen-lp12-6b-04",
+     "id": "gen-lp12-6b-04",
+     "d": {
+      "id": "gen-lp12-6b-04",
+      "modul": "6b",
+      "titlu_modul": "Erorile mitozei: izocromozomii, mitoza multipolară, endomitoza",
+      "tip": "nume",
+      "intrebare": "Celula rezultată din endomitoză",
+      "raspuns": "4n, monocromatidici",
+      "variante": [
+       "2n, bicromatidici",
+       "4n, bicromatidici",
+       "n, monocromatidici"
+      ],
+      "accepta": [
+       "4n"
+      ],
+      "context": "Endoreduplicarea selectivă și endomitoza: citokineza cu separarea celulelor fiice nu are loc, dar interfaza s-a desfășurat normal (replicarea a avut loc): rezultă o celulă cu 4n cromozomi monocromatidici; endomitoza poate avea loc fiziologic, în procesele de regenerare.",
+      "leg": "t:endomitoza"
+     },
+     "leg": "t:endomitoza",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "6b",
+       "titlu": "Erorile mitozei: izocromozomii, mitoza multipolară, endomitoza"
+      }
+     ],
+     "kind": "data",
+     "t": 1,
+     "mod": "nume",
+     "opts": [
+      {
+       "txt": "4n, monocromatidici",
+       "right": true
+      },
+      {
+       "txt": "2n, bicromatidici"
+      },
+      {
+       "txt": "4n, bicromatidici"
+      },
+      {
+       "txt": "n, monocromatidici"
+      }
+     ]
+    },
+    {
+     "key": "date:gen-lp12-11a-04",
+     "id": "gen-lp12-11a-04",
+     "d": {
+      "id": "gen-lp12-11a-04",
+      "modul": "11a",
+      "titlu_modul": "Erorile meiozei",
+      "tip": "nume",
+      "intrebare": "Faza nondisjuncției cromatidiene, în meioză",
+      "raspuns": "anafaza II",
+      "variante": [
+       "anafaza I",
+       "metafaza II",
+       "telofaza I"
+      ],
+      "accepta": [
+       "anafaza 2"
+      ],
+      "context": "Erorile de recombinare și distribuție a materialului genetic în meioză: Nondisjuncția cromozomială: neseparare omologilor bicromatidici de origine paternă și maternă în prima diviziune meiotică (anafaza I): gameți cu diplosomie (n + 1), respectiv nulisomie (n − 1).",
+      "leg": "t:nondisjunctie cromatidiana (in meioza)",
+      "sursa": "Pascanu 2005, p. 17 (PDF 20); Pascanu 2005, p. 18 (PDF 21); Pascanu 2005, p. 42 (PDF 45)",
+      "context_surse": {
+       "Pascanu 2005, p. 42 (PDF 45)": "Nondisjuncția cromatidiană în meioză este nesepararea cromatidelor surori în anafaza a doua. Cartea asociază eroarea cu gameți cu diplosomie sau nulosomie."
+      }
+     },
+     "leg": "t:nondisjunctie cromatidiana (in meioza)",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "11a",
+       "titlu": "Erorile meiozei"
+      }
+     ],
+     "kind": "data",
+     "t": 1,
+     "mod": "nume",
+     "opts": [
+      {
+       "txt": "anafaza II",
+       "right": true
+      },
+      {
+       "txt": "anafaza I"
+      },
+      {
+       "txt": "telofaza I"
+      },
+      {
+       "txt": "metafaza II"
+      }
+     ]
+    },
+    {
+     "key": "date:gen-lp12-11b-04",
+     "id": "gen-lp12-11b-04",
+     "d": {
+      "id": "gen-lp12-11b-04",
+      "modul": "11b",
+      "titlu_modul": "Fecundarea",
+      "tip": "nume",
+      "intrebare": "La vârste înaintate, ce sex predomină",
+      "raspuns": "feminin",
+      "variante": [
+       "masculin",
+       "niciunul: raportul e 1:1",
+       "depinde de regiune"
+      ],
+      "accepta": [
+       "femei",
+       "mai multe femei",
+       "sex feminin"
+      ],
+      "nota": "Organismele 46,XY se pierd mai des, încă din viața intrauterină, așa că raportul de la naștere se inversează.",
+      "context": "Raportul sexelor la naștere nu este 1:1: rezultă mai mulți produși de concepție de sex masculin; pierderea progresivă mai accentuată a organismelor 46,XY, începând cu viața intrauterină, inversează raportul la vârste înaintate.",
+      "leg": "t:sex genetic"
+     },
+     "leg": "t:sex genetic",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "11b",
+       "titlu": "Fecundarea"
+      }
+     ],
+     "kind": "data",
+     "t": 2,
+     "mod": "nume",
+     "hint": "f _ m _ n _ n"
+    },
+    {
+     "key": "date:gen-lp12-9-03",
+     "id": "gen-lp12-9-03",
+     "d": {
+      "id": "gen-lp12-9-03",
+      "modul": "9",
+      "titlu_modul": "Meioza I (metafaza–telofaza) și meioza II",
+      "tip": "nume",
+      "intrebare": "Celulele de la sfârșitul telofazei I",
+      "raspuns": "n = 23, bicromatidici",
+      "variante": [
+       "n = 23, monocromatidici",
+       "2n = 46, bicromatidici",
+       "2n = 46, monocromatidici"
+      ],
+      "accepta": [
+       "n bicromatidici",
+       "23 bicromatidici"
+      ],
+      "context": "Telofaza I: două celule fiice cu număr haploid de cromozomi bicromatidici (n = 23); nu se separă complet, rămân legate printr-o punte citoplasmatică: diada.",
+      "leg": "t:meioza"
+     },
+     "leg": "t:meioza",
+     "materii": {},
+     "module": [
+      {
+       "materie": "Genetică medicală",
+       "modul": "9",
+       "titlu": "Meioza I (metafaza–telofaza) și meioza II"
+      }
+     ],
+     "kind": "data",
+     "t": 1,
+     "mod": "nume",
+     "opts": [
+      {
+       "txt": "2n = 46, monocromatidici"
+      },
+      {
+       "txt": "n = 23, monocromatidici"
+      },
+      {
+       "txt": "n = 23, bicromatidici",
+       "right": true
+      },
+      {
+       "txt": "2n = 46, bicromatidici"
       }
      ]
     }

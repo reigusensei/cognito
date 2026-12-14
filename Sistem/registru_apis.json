@@ -29817,7 +29817,14 @@
    "data": "2026-12-01",
    "creat": "2026-12-01T00:00:00",
    "surse": "Cartea „Aplicații practice în genetica umană” (Pașcanu, Csép, Mureșan, 2005) și caietul „Genetică medicală pentru studenți – lucrări practice” (Csép și colab., 2021). Paginile: Carte, cap. I, p. 7–10 · Caiet, „Cromozomii umani”, p. 3–5; Carte, cap. I, p. 7–10, 20 · Caiet, „Cromozomii umani”, p. 5; Carte, cap. I, p. 11–15 · Caiet, „Ciclul celular și erori de diviziune celulară”, p. 9–10; Carte, cap. I, p. 15–16 · Caiet, p. 10–11; Carte, cap. I, p. 16–18 · Caiet, p. 10–11; Carte, cap. I, p. 18–19; Carte, cap. II, p. 21–26; Carte, cap. II, p. 26–29; Carte, cap. III, p. 30–32; Carte, cap. III, p. 32–34; Carte, cap. III, p. 35–38; Carte, cap. III, p. 39–40; Carte, cap. IV, p. 41 (începutul capitolului)",
-   "presupune": "ADN, ARN, nucleotid, gene, proteine, perechile de baze (A–T, G–C), cromatina, eucromatina și heterocromatina, denaturarea și hibridizarea, transcripția și translația."
+   "presupune": "ADN, ARN, nucleotid, gene, proteine, perechile de baze (A–T, G–C), cromatina, eucromatina și heterocromatina, denaturarea și hibridizarea, transcripția și translația.",
+   "acoperire": [
+    {
+     "sursa": "pascanu2005",
+     "pagina_de": 7,
+     "pagina_la": 10
+    }
+   ]
   },
   "Farmacologie#1": {
    "materie": "Farmacologie",
@@ -29833,7 +29840,14 @@
    "data": "2026-12-09",
    "creat": "2026-12-09T18:27:23",
    "surse": "Pașcanu, Csép, Mureșan, „Aplicații practice în genetica umană” (2005), cap. I „Ereditatea la nivel celular – citogenetica umană”, p. 7–20 (PDF 10–23)",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "pascanu2005",
+     "pagina_de": 7,
+     "pagina_la": 20
+    }
+   ]
   },
   "Genetică medicală#3": {
    "materie": "Genetică medicală",
@@ -29841,7 +29855,14 @@
    "data": "2026-12-10",
    "creat": "2026-12-10T02:21:25",
    "surse": "Pascanu 2005, cap. II, p. 21–29 (PDF 24–32)",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "pascanu2005",
+     "pagina_de": 21,
+     "pagina_la": 29
+    }
+   ]
   },
   "Genetică medicală#4": {
    "materie": "Genetică medicală",
@@ -29849,7 +29870,14 @@
    "data": "2026-12-10",
    "creat": "2026-12-10T02:38:48",
    "surse": "Pascanu 2005, cap. III, p. 30–40 (PDF 33–43)",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "pascanu2005",
+     "pagina_de": 30,
+     "pagina_la": 40
+    }
+   ]
   },
   "Genetică medicală#5": {
    "materie": "Genetică medicală",
@@ -29857,7 +29885,14 @@
    "data": "2026-12-10",
    "creat": "2026-12-10T03:02:27",
    "surse": "Pascanu 2005, capitolul IV, pp. 41–50 (PDF 44–53)",
-   "presupune": "ADN, cromozomi, mitoză, meioză și fecundare"
+   "presupune": "ADN, cromozomi, mitoză, meioză și fecundare",
+   "acoperire": [
+    {
+     "sursa": "pascanu2005",
+     "pagina_de": 41,
+     "pagina_la": 50
+    }
+   ]
   },
   "Genetică medicală#6": {
    "materie": "Genetică medicală",
@@ -29865,7 +29900,14 @@
    "data": "2026-12-10",
    "creat": "2026-12-10T19:07:40",
    "surse": "Pașcanu, Csép și Mureșan, Aplicații practice în genetica umană (2005), pp. 51–57 (PDF 54–60)",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "pascanu2005",
+     "pagina_de": 51,
+     "pagina_la": 57
+    }
+   ]
   },
   "Genetică medicală#7": {
    "materie": "Genetică medicală",
@@ -29873,7 +29915,14 @@
    "data": "2026-12-10",
    "creat": "2026-12-10T19:18:45",
    "surse": "Pașcanu, Csép și Mureșan (2005), pp. 58–78 (PDF 61–81)",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "pascanu2005",
+     "pagina_de": 58,
+     "pagina_la": 78
+    }
+   ]
   },
   "Genetică medicală#8": {
    "materie": "Genetică medicală",
@@ -29881,7 +29930,14 @@
    "data": "2026-12-11",
    "creat": "2026-12-11T14:01:53",
    "surse": "Pașcanu 2005, p. 79–85",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "pascanu2005",
+     "pagina_de": 79,
+     "pagina_la": 85
+    }
+   ]
   },
   "Genetică medicală#9": {
    "materie": "Genetică medicală",
@@ -29889,7 +29945,14 @@
    "data": "2026-12-11",
    "creat": "2026-12-11T14:10:48",
    "surse": "Pașcanu 2005, pp. 86–96",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "pascanu2005",
+     "pagina_de": 86,
+     "pagina_la": 96
+    }
+   ]
   },
   "Genetică medicală#10": {
    "materie": "Genetică medicală",
@@ -29897,7 +29960,14 @@
    "data": "2026-12-11",
    "creat": "2026-12-11T14:23:36",
    "surse": "Pașcanu 2005, pp. 97–114",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "pascanu2005",
+     "pagina_de": 97,
+     "pagina_la": 114
+    }
+   ]
   },
   "Genetică medicală#11": {
    "materie": "Genetică medicală",
@@ -29905,7 +29975,14 @@
    "data": "2026-12-11",
    "creat": "2026-12-11T14:36:28",
    "surse": "Pașcanu 2005, pp. 115–129",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "pascanu2005",
+     "pagina_de": 115,
+     "pagina_la": 129
+    }
+   ]
   },
   "Genetică medicală#12": {
    "materie": "Genetică medicală",
@@ -29913,7 +29990,14 @@
    "data": "2026-12-11",
    "creat": "2026-12-11T14:48:09",
    "surse": "Pașcanu 2005, pp. 130–148",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "pascanu2005",
+     "pagina_de": 130,
+     "pagina_la": 148
+    }
+   ]
   },
   "Genetică medicală#13": {
    "materie": "Genetică medicală",
@@ -29921,7 +30005,14 @@
    "data": "2026-12-11",
    "creat": "2026-12-11T15:01:17",
    "surse": "Pașcanu 2005, pp. 149–158",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "pascanu2005",
+     "pagina_de": 149,
+     "pagina_la": 158
+    }
+   ]
   },
   "Genetică medicală#14": {
    "materie": "Genetică medicală",
@@ -29929,7 +30020,14 @@
    "data": "2026-12-11",
    "creat": "2026-12-11T16:22:04",
    "surse": "Pașcanu 2005, pp. 159–165",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "pascanu2005",
+     "pagina_de": 159,
+     "pagina_la": 165
+    }
+   ]
   },
   "Genetică medicală#15": {
    "materie": "Genetică medicală",
@@ -29937,7 +30035,14 @@
    "data": "2026-12-13",
    "creat": "2026-12-13T17:55:19",
    "surse": "Bănescu 2015, cap. 1, pp. 5–16 (PDF 11–22)",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "banescu2015",
+     "pagina_de": 5,
+     "pagina_la": 16
+    }
+   ]
   },
   "Genetică medicală#16": {
    "materie": "Genetică medicală",
@@ -29945,7 +30050,14 @@
    "data": "2026-12-13",
    "creat": "2026-12-13T20:01:53",
    "surse": "Bănescu 2015, pp. 7, 9, 13–14",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "banescu2015",
+     "pagina_de": 5,
+     "pagina_la": 16
+    }
+   ]
   },
   "Genetică medicală#17": {
    "materie": "Genetică medicală",
@@ -29953,7 +30065,14 @@
    "data": "2026-12-13",
    "creat": "2026-12-13T20:13:15",
    "surse": "Bănescu 2015, cap. 2, pp. 19–44 (PDF 25–50)",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "banescu2015",
+     "pagina_de": 19,
+     "pagina_la": 44
+    }
+   ]
   },
   "Genetică medicală#18": {
    "materie": "Genetică medicală",
@@ -29961,7 +30080,14 @@
    "data": "2026-12-13",
    "creat": "2026-12-13T20:48:54",
    "surse": "Bănescu et al. 2015, Noțiuni de genetică fundamentală și genetică medicală, cap. 2 Gena, pp. 19–44",
-   "presupune": "Termenii capitolului din loturile sarcinilor 266 și 273; aici intră doar adaosurile."
+   "presupune": "Termenii capitolului din loturile sarcinilor 266 și 273; aici intră doar adaosurile.",
+   "acoperire": [
+    {
+     "sursa": "banescu2015",
+     "pagina_de": 19,
+     "pagina_la": 44
+    }
+   ]
   },
   "Genetică medicală#19": {
    "materie": "Genetică medicală",
@@ -29969,7 +30095,14 @@
    "data": "2026-12-13",
    "creat": "2026-12-13T21:02:56",
    "surse": "Bănescu 2015, cap. 3, pp. 47–64 (PDF 53–70)",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "banescu2015",
+     "pagina_de": 47,
+     "pagina_la": 64
+    }
+   ]
   },
   "Genetică medicală#20": {
    "materie": "Genetică medicală",
@@ -29977,7 +30110,14 @@
    "data": "2026-12-13",
    "creat": "2026-12-13T21:25:45",
    "surse": "Bănescu et al. 2015, Noțiuni de genetică fundamentală și genetică medicală, cap. 3, pp. 47–64",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "banescu2015",
+     "pagina_de": 47,
+     "pagina_la": 64
+    }
+   ]
   },
   "Genetică medicală#21": {
    "materie": "Genetică medicală",
@@ -29985,7 +30125,14 @@
    "data": "2026-12-13",
    "creat": "2026-12-13T21:36:22",
    "surse": "Bănescu 2015, cap. 4, pp. 67–82 (PDF 73–88)",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "banescu2015",
+     "pagina_de": 67,
+     "pagina_la": 82
+    }
+   ]
   },
   "Genetică medicală#22": {
    "materie": "Genetică medicală",
@@ -29993,7 +30140,14 @@
    "data": "2026-12-13",
    "creat": "2026-12-13T21:50:14",
    "surse": "Bănescu 2015, pp. 67–82 (PDF 73–88)",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "banescu2015",
+     "pagina_de": 67,
+     "pagina_la": 82
+    }
+   ]
   },
   "Genetică medicală#23": {
    "materie": "Genetică medicală",
@@ -30001,7 +30155,14 @@
    "data": "2026-12-13",
    "creat": "2026-12-13T22:36:03",
    "surse": "Bănescu 2015, cap. 5, pp. 84–121 (PDF 90–127)",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "banescu2015",
+     "pagina_de": 84,
+     "pagina_la": 121
+    }
+   ]
   },
   "Genetică medicală#24": {
    "materie": "Genetică medicală",
@@ -30009,7 +30170,14 @@
    "data": "2026-12-14",
    "creat": "2026-12-14T02:39:37",
    "surse": "Bănescu și colab., Noțiuni de genetică fundamentală și genetică medicală, 2015, cap. 5, pp. 84–124 (PDF 90–130)",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "banescu2015",
+     "pagina_de": 84,
+     "pagina_la": 124
+    }
+   ]
   },
   "Genetică medicală#25": {
    "materie": "Genetică medicală",
@@ -30017,7 +30185,14 @@
    "data": "2026-12-14",
    "creat": "2026-12-14T02:49:06",
    "surse": "Bănescu 2015, cap. 6, pp. 125–132 (PDF 131–138)",
-   "presupune": ""
+   "presupune": "",
+   "acoperire": [
+    {
+     "sursa": "banescu2015",
+     "pagina_de": 125,
+     "pagina_la": 132
+    }
+   ]
   },
   "Genetică medicală#26": {
    "materie": "Genetică medicală",
@@ -30025,7 +30200,14 @@
    "data": "2026-12-14",
    "creat": "2026-12-14T04:29:05",
    "surse": "Bănescu et al. 2015, Noțiuni de genetică fundamentală și genetică medicală, cap. 6, p. 125–132 (PDF 131–138)",
-   "presupune": "Termenii capitolului deja în registru (lotul sarcinii 312 și capitolele 1–5): farmacogenetică, farmacogenomică, CYP2C9, CYP2C19, CYP2D6, VKORC1, TPMT, DPD, metabolizatorii, acetilator lent, deficit de G-6-PD, deficit de butirilcolinesterază, hipertermie malignă, porfirie, gută, hemocromatoză, hemofilie."
+   "presupune": "Termenii capitolului deja în registru (lotul sarcinii 312 și capitolele 1–5): farmacogenetică, farmacogenomică, CYP2C9, CYP2C19, CYP2D6, VKORC1, TPMT, DPD, metabolizatorii, acetilator lent, deficit de G-6-PD, deficit de butirilcolinesterază, hipertermie malignă, porfirie, gută, hemocromatoză, hemofilie.",
+   "acoperire": [
+    {
+     "sursa": "banescu2015",
+     "pagina_de": 125,
+     "pagina_la": 132
+    }
+   ]
   }
  }
 }
