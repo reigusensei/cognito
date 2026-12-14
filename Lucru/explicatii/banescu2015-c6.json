@@ -11,8 +11,8 @@
  },
  {
   "id": "banescu2015-c6-g03",
-  "de_ce": "Testarea caută diferențe genetice între indivizi care pot prezice cum va răspunde fiecare la tratament. Le poate căuta în întregul genom sau în gene candidate, adică gene bănuite că influențează răspunsul: polimorfisme mononucleotidice (SNP, diferențe de o singură bază), haplotipuri (combinații de variante moștenite împreună) și expresia genică.",
-  "capcana": "Dozarea medicamentului în plasmă măsoară ce se întâmplă după administrare, nu genele pacientului. Cariotipul arată numărul și structura cromozomilor, nu variații de o singură bază. Testarea nu se oprește la o singură genă fără haplotip și expresie."
+  "de_ce": "Testarea caută diferențe genetice între indivizi care pot prezice cum va răspunde fiecare la tratament. Le poate căuta în întregul genom sau în gene candidate, adică gene bănuite că influențează răspunsul. Se studiază polimorfismele mononucleotidice (SNP, diferențe de o singură bază), haplotipurile (combinații de variante moștenite împreună) și expresia genică, adică în ce măsură o genă este activă și își produce ARN-ul și proteina.",
+  "capcana": "Dozarea medicamentului în plasmă măsoară ce se întâmplă după administrare, nu genele pacientului. Cariotipul arată numărul și structura cromozomilor, nu variații de o singură bază. O analiză poate ținti anumite gene candidate, dar testarea nu se definește ca studiul unei singure gene: cuprinde și întregul genom, haplotipul și expresia genică."
  },
  {
   "id": "banescu2015-c6-g04",
@@ -41,38 +41,38 @@
  },
  {
   "id": "banescu2015-c6-g10",
-  "de_ce": "CYP2C9 este enzima care metabolizează anticoagulantele orale; alela *1 este cea normală, iar *2 și *3 sunt variante cu activitate redusă. Fenotipul lent apare când ambele alele sunt variante, fie identice (*2/*2, *3/*3), fie diferite (*2/*3, heterozigot compus).",
+  "de_ce": "CYP2C9 este enzima care metabolizează anticoagulantele orale; alela (forma genei) *1 este cea normală, iar *2 și *3 sunt variante cu activitate redusă. După carte, metabolizator lent este cel cu două alele variante, fie identice (*2/*2, *3/*3), fie diferite (*2/*3, heterozigot compus). La examen răspunzi după carte; în clasificarea CPIC (ghid internațional de farmacogenetică), *2/*2 este însă metabolizator intermediar, fiindcă *2 păstrează o parte din activitate.",
   "capcana": "Un singur *2 lângă *1 dă un metabolizator intermediar: a fi „heterozigot” nu ajunge ca să hotărăști, fiindcă *2/*3 este tot heterozigot, dar fără nicio alelă normală. *1/*1 este genotipul normal, pe care cartea îl numește „metabolizator rapid” (în literatură, „metabolizator normal”)."
  },
  {
   "id": "banescu2015-c6-g12",
-  "de_ce": "VKORC1 codifică vitamin K epoxid reductaza, enzima care reface forma activă a vitaminei K, necesară factorilor de coagulare; ea este ținta warfarinei și a acenocumarolului. Polimorfismele -1639 G>A și 1173 C>T au rolul major în variabilitatea răspunsului, iar alelele variante dau mai puțin ARNm, deci expresie diminuată a genei.",
-  "capcana": "VKORC1 este ținta anticoagulantului, nu un citocrom care îl metabolizează; acela este CYP2C9, iar c.430C>T definește alela CYP2C9*2. SNP-urile VKORC1 se folosesc la definirea haplotipurilor. Atenție: tabelul de la p. 126 spune că variantele VKORC1 cresc necesarul de anticoagulant, dar în literatură cele două polimorfisme de mai sus îl scad."
+  "de_ce": "VKORC1 codifică vitamin K epoxid reductaza, enzima care reface forma activă a vitaminei K, necesară factorilor de coagulare; warfarina și acenocumarolul acționează blocând-o, deci ea este ținta lor. Polimorfismele mononucleotidice (SNP, diferențe de o singură bază) -1639 G>A și 1173 C>T au rolul major în variabilitatea răspunsului. Alelele variante dau mai puțin ARNm (copia genei după care se face proteina), deci se produce mai puțină enzimă-țintă și, conform literaturii, ajunge o doză mai mică de anticoagulant ca să fie blocată.",
+  "capcana": "VKORC1 este ținta anticoagulantului, nu un citocrom care îl metabolizează; de metabolizare răspunde CYP2C9, iar c.430C>T definește alela CYP2C9*2, nu un polimorfism VKORC1. SNP-urile VKORC1 chiar se folosesc la definirea haplotipurilor, adică a combinațiilor de variante moștenite împreună. Atenție: tabelul de la p. 126 spune că variantele VKORC1 cresc necesarul de anticoagulant, dar în literatură cele două polimorfisme de mai sus îl scad."
  },
  {
   "id": "banescu2015-c6-g13",
-  "de_ce": "Cele două gene intervin în puncte diferite. CYP2C9 hotărăște cât de repede este eliminat anticoagulantul, deci variantele lui dau un efect farmacocinetic (metabolizator slab). VKORC1 este enzima pe care medicamentul o blochează, deci variantele ei schimbă răspunsul la aceeași concentrație, un efect farmacodinamic, pe care cartea îl exprimă prin niveluri țintă scăzute.",
+  "de_ce": "Cele două gene intervin în puncte diferite. CYP2C9 codifică enzima care metabolizează anticoagulantul, deci cu variantele ei medicamentul se elimină mai lent (metabolizator slab): un efect farmacocinetic, asupra cantității de medicament din organism. VKORC1 codifică enzima pe care anticoagulantul o blochează (ținta); variantele frecvente ale genei scad producerea acestei enzime, deci aceeași concentrație de medicament are un efect mai puternic: un efect farmacodinamic. „Niveluri țintă scăzute” din carte înseamnă mai puțină enzimă-țintă, nu o valoare mică de urmărit în tratament.",
   "capcana": "Variantele VKORC1 nu schimbă viteza de metabolizare hepatică, iar variantele CYP2C9 nu modifică ținta. Tabelul de la p. 126 atribuie variantelor VKORC1 un necesar crescut (rezistență); în literatură, variantele frecvente, care scad expresia genei, cer doze mai mici."
  },
  {
   "id": "banescu2015-c6-g14",
-  "de_ce": "CYP2C9*1/*3 are o alelă normală și una cu activitate redusă, deci pacientul este metabolizator intermediar. Cartea recomandă testarea CYP2C9 și VKORC1 înainte de anticoagulant, pentru doza optimă și evitarea hemoragiilor. Omeprazolul, dat de carte ca exemplu de inhibitor enzimatic, poate încetini și mai mult metabolizarea și crește riscul de supradozare (în literatură, efectul lui asupra warfarinei este în general mic).",
-  "capcana": "Reducerea dozei cu 60–75% este dată pentru metabolizatorii lenți, cu două alele variante, nu pentru un singur *3. Alelele variante CYP2C9 scad necesarul de anticoagulant, deci un heterozigot nu cere doze mai mari ca să compenseze."
+  "de_ce": "CYP2C9 este enzima care metabolizează warfarina, iar *1/*3 înseamnă o alelă (formă a genei) normală și una cu activitate redusă, adică metabolizator intermediar. Cartea recomandă înainte de anticoagulant testarea CYP2C9, care arată cât de repede este eliminat medicamentul, și a VKORC1, gena țintei lui, care arată cât de sensibil este pacientul; împreună ajută la alegerea dozei și la evitarea hemoragiilor severe. Omeprazolul este dat de carte ca exemplu de inhibitor enzimatic (frânează degradarea altor medicamente), cu risc de supradozare; în literatură, efectul lui asupra warfarinei este mic și nu privește forma ei mai activă, cea metabolizată de CYP2C9.",
+  "capcana": "Reducerea dozei cu 60–75% este dată de carte pentru homozigoții *2/*2 și *3/*3 (două alele variante identice), nu pentru cineva cu un singur *3. Alelele variante CYP2C9 scad necesarul de anticoagulant, deci un heterozigot nu cere doze mai mari decât un *1/*1 ca să compenseze."
  },
  {
   "id": "banescu2015-c6-g15",
-  "de_ce": "Clopidogrelul este un antiagregant plachetar administrat ca promedicament, activat în mare parte de CYP2C19. Alela *2 nu produce enzimă funcțională, așa că se formează mai puțin metabolit activ, inclusiv la heterozigot. Plachetele rămân active: apare rezistența la tratament, cu risc de tromboze, mai ales pe un stent.",
+  "de_ce": "Clopidogrelul este un antiagregant plachetar (împiedică plachetele să se lipească între ele) administrat ca promedicament, adică devine activ abia după ce este transformat, în mare parte de CYP2C19. Alela *2 nu produce enzimă funcțională, așa că și la heterozigot se formează de regulă mai puțin metabolit activ. Efectul antiagregant poate fi insuficient (rezistență la tratament), ceea ce crește riscul de tromboze, mai ales pe un stent; nu înseamnă că fiecare purtător va face tromboză.",
   "capcana": "Nu aplica regula de la warfarină (enzimă slabă, acumulare, sângerare): aici enzima este necesară pentru activare, deci lipsa ei scade efectul. O singură alelă *2 contează. Clopidogrelul nu este anticoagulant și nu acționează prin VKORC1."
  },
  {
   "id": "banescu2015-c6-g16",
-  "de_ce": "Scopul comun este individualizarea tratamentului: medicamentul și doza se aleg după genotip, iar răspunsul se poate prezice și optimiza. Medicina personalizată urmărește astfel eficiență mai mare și efecte adverse mai puține. În oncologie, genotipul ajută la alegerea pacienților care pot beneficia de un agent și a celor predispuși la reacții adverse.",
+  "de_ce": "Oamenii moștenesc variante genetice care schimbă activitatea enzimelor ce metabolizează medicamentele, iar de aici vin o parte din diferențele de eficiență și de reacții adverse. De aceea scopul este individualizarea tratamentului: medicamentul și doza se aleg după genotip (variantele genetice pe care le are pacientul), iar răspunsul se poate prezice și optimiza. Medicina personalizată urmărește astfel eficiență mai mare și efecte adverse mai puține; în oncologie, genotipul ajută la alegerea pacienților care pot beneficia de un agent și la identificarea celor predispuși la reacții adverse.",
   "capcana": "Testarea farmacogenetică se face pentru o decizie de tratament, nu pentru a pune diagnosticul bolii: boala este deja motivul prescripției."
  },
  {
   "id": "banescu2015-c6-g17",
-  "de_ce": "CYP2D6 este izoforma CYP450 cel mai mult studiată și participă la metabolizarea a cel puțin 20–25% dintre medicamente, între care beta-blocante și antidepresive. Cartea dă 68 de variante alelice (cataloagele actuale conțin mai multe). Aceste variante explică diferențele de activitate dintre persoane.",
-  "capcana": "75–90% aparține întregului sistem CYP450, nu doar lui CYP2D6. Lipsa metabolizării nu protejează: un medicament activ netransformat se acumulează, iar cartea spune că riscul de efecte adverse este foarte crescut (la un promedicament, problema este lipsa efectului)."
+  "de_ce": "CYP2D6 este o izoformă a citocromului P450, adică una dintre enzimele înrudite ale acestei familii, fiecare codificată de gena ei. Este izoforma cel mai mult studiată și participă la metabolizarea a cel puțin 20–25% dintre medicamente, între care beta-blocante și antidepresive. Cartea dă 68 de variante alelice (cataloagele actuale conțin mai multe), iar aceste variante explică diferențele de activitate dintre persoane.",
+  "capcana": "75–90% aparține întregului sistem CYP450, adică tuturor izoformelor la un loc, nu doar lui CYP2D6. Lipsa metabolizării nu protejează: un medicament activ netransformat se acumulează, iar cartea spune că riscul de efecte adverse este foarte crescut (la un promedicament, problema este lipsa efectului)."
  },
  {
   "id": "banescu2015-c6-g18",
@@ -86,7 +86,7 @@
  },
  {
   "id": "banescu2015-c6-g20",
-  "de_ce": "Hipertermia malignă este o reacție cu predispoziție genetică la anestezice inhalatorii și la succinilcolină: calciul eliberat necontrolat în mușchi întreține contracția și accelerează metabolismul. De aici vin creșterea CO2 (semn specific și precoce la pacientul ventilat), rigiditatea, hipertermia, acidoza și mioglobinuria, adică trecerea în urină a proteinei din mușchiul distrus, uneori cu stop cardiac.",
+  "de_ce": "Hipertermia malignă este o reacție cu predispoziție genetică la anestezice inhalatorii și la succinilcolină: calciul eliberat necontrolat în mușchi întreține contracția și accelerează metabolismul. De aici vin rigiditatea, hipertermia și producția mare de CO2, care duce la acidoză respiratorie (sânge acid prin acumulare de CO2) și la tahipnee (respirație rapidă, când pacientul respiră și singur), iar mușchiul distrus lasă mioglobina să treacă în urină (mioglobinurie), uneori cu stop cardiac. Cartea numește creșterea rapidă a CO2 semn specific și precoce la pacientul intubat și ventilat; în literatură este precoce, dar CO2 poate crește și din alte cauze, așa că se judecă împreună cu anestezicele primite și cu restul tabloului.",
   "capcana": "Deficitul de colinesterază apare tot la succinilcolină, dar aceasta nu mai este degradată la timp: urmează paralizie musculară prelungită și stop respirator, fără rigiditate și hipertermie marcată. În hipertermia malignă, și anestezicul inhalator poate declanșa reacția, nu numai succinilcolina."
  },
  {
@@ -96,7 +96,7 @@
  },
  {
   "id": "banescu2015-c6-g22",
-  "de_ce": "Acetilarea este reacția prin care acetiltransferaza inactivează izoniazida și arilaminele precum benzidina. La un acetilator lent, izoniazida se acumulează și poate produce neuropatie periferică toxică (afectarea nervilor membrelor). Benzidina, neutralizată insuficient, crește riscul de cancer de vezică urinară și mamar.",
-  "capcana": "Eliminarea prea rapidă, cu pierderea eficienței, ar fi problema unui acetilator rapid. Acetilarea lentă crește riscul de cancer la arilamine, nu îl scade. Hemoliza intravasculară ține de deficitul de G-6-PD."
+  "de_ce": "Acetilarea este reacția prin care acetiltransferaza leagă o grupare acetil de un compus; pentru izoniazidă, aceasta este calea de inactivare. La un acetilator lent (enzimă puțin activă), izoniazida se acumulează și poate produce neuropatie periferică toxică (afectarea nervilor membrelor). Pentru benzidină, o arilamină folosită la coloranți, cartea asociază deficitul de acetiltransferază cu risc crescut de cancer de vezică și mamar; în literatură, benzidina crește clar riscul de cancer vezical, dar nu s-a dovedit că acetilarea lentă îl mărește în plus.",
+  "capcana": "Eliminarea prea rapidă a izoniazidei, cu pierderea eficienței, ar fi problema unui acetilator rapid. Nu deduce un risc scăzut de cancer din acetilarea lentă: expunerea la benzidină este ea însăși cancerigenă pentru vezică, iar cartea trece acest risc la deficitul de acetiltransferază. Hemoliza intravasculară ține de deficitul de G-6-PD."
  }
 ]
